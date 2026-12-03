@@ -1,1 +1,360 @@
-\chapter{Placeholder 4}
+% Reading guide to Bowers & Kalton, Chapter 4: Consequences of completeness
+\chapter{Consequences of Completeness}
+\label{bk4}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.36\linewidth}@{}}
+\toprule
+B\&K & Topic & The book \\
+\midrule
+4.1 & Baire's theorem (Theorems~4.1, 4.7); $G_\delta$ sets, points of continuity
+      (Proposition~4.3); category (Definition~4.5) & \emph{Topology}, Chapter~10 \\
+4.2 & uniform boundedness (Theorems~4.9, 4.10); weakly bounded sets
+      (Theorems~4.12, 4.14); Banach--Steinhaus (Theorems~4.15, 4.16); divergent Fourier
+      series (Example~4.17); Dirichlet and Fej\'er kernels (Definitions~4.19, 4.20,
+      Lemmas~4.21, 4.22, Proposition~4.23) &
+  Section~\bookref{completeness-consequences:sec:ubp},
+  Section~\bookref{completeness-consequences:sec:fourier},
+  Theorem~\bookref{orthonormal-bases:thm:fejer} \\
+4.3 & open maps (Definition~4.24, Proposition~4.25); almost open maps
+      (Definition~4.27, Proposition~4.28); open mapping and bounded inverse theorems
+      (Theorem~4.29, Corollary~4.30); Banach--Mazur (Example~4.32); closed graph
+      theorem (Theorem~4.35) &
+  Theorem~\bookref{completeness-consequences:thm:open},
+  Corollary~\bookref{completeness-consequences:cor:inverse},
+  Exercise~\bookref{completeness-consequences:exr:quotient-l1},
+  Theorem~\bookref{completeness-consequences:thm:closed-graph} \\
+4.4 & Riemann--Lebesgue (Theorem~4.37); $\mathcal F$ not onto $c_0(\Z)$
+      (Proposition~4.38); infinite matrices (Proposition~4.39); the Hilbert transform
+      (Example~4.40); projections and complemented subspaces (Definition~4.41,
+      Theorem~4.42) &
+  Proposition~\bookref{completeness-consequences:prop:fourier-not-onto},
+  Definition~\bookref{completeness-consequences:def:complemented},
+  Proposition~\bookref{completeness-consequences:prop:projections} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Bowers and Kalton do differently}
+% =====================================================================
+
+\paragraph{Almost open maps.} They isolate the property ``the closure of $T(B_X)$
+contains a ball'' as \emph{almost open} (Definition~4.27) and prove separately that an
+almost open bounded operator from a Banach space is open (Proposition~4.28). In the
+book these are Steps~1 and~2 of the proof of
+Theorem~\bookref{completeness-consequences:thm:open}. The separation pays off in
+Exercise~4.6 below.
+
+\paragraph{Fej\'er in this chapter.} The Fej\'er kernel and the uniform convergence of
+Ces\`aro means appear here, as the positive counterpart to the divergence of Fourier
+series; the book proves them in Theorem~\bookref{orthonormal-bases:thm:fejer}, in the chapter on
+Hilbert bases.
+
+\paragraph{The Hilbert transform.} Example~4.40 and Exercise~4.13 introduce the Hilbert
+transform, which the book does not treat. See the remark under Exercise~4.13.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Indexing of the Fej\'er kernel]
+B\&K's Fej\'er kernel of degree $N$ averages $D_0,\dots,D_{N-1}$; the book's $F_N$ averages
+$D_0,\dots,D_N$, so their $K_N$ is the book's $F_{N-1}$. Exercise~4.11 uses yet another
+average, $\frac1N(S_1f+\dots+S_Nf)$. All have the same limits; the solution below shows how
+to pass from one to the other.
+\end{pitfall}
+
+\begin{pitfall}[Exercise~4.13 is a deep theorem]
+For $f\in L_p(\R)$ the integral $\int f(y)/(x-y)\,dy$ is not absolutely convergent in
+general: it must be read as a principal value. That the principal value exists almost
+everywhere and defines a bounded operator on $L_p$ for every $1<p<\infty$ is M.~Riesz's
+theorem, whose proof needs real-variable harmonic analysis (maximal functions, interpolation)
+that neither B\&K nor the book develops. The solution below proves what is in reach:
+the truncated integrals are defined for every $p$, and for $p=2$ the principal value exists
+in $L_2$ and is bounded, by Plancherel.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{bkexercise}{4.1}{$G_\delta$ and $F_\sigma$}
+$[0,1]$ is a $G_\delta$-set and $(0,1)$ is an $F_\sigma$-set in $\R$.
+\end{bkexercise}
+\solutionhead
+$[0,1]=\bigcap_{n\ge1}(-\frac1n,1+\frac1n)$, and $(0,1)=\bigcup_{n\ge3}[\frac1n,1-\frac1n]$.
+
+\begin{bkexercise}{4.2}{$C[0,1]$ is incomplete in $\norm\cdot_2$}
+$C[0,1]$ is not complete for $\norm f_2=(\int_0^1\abs f^2)^{1/2}$.
+\end{bkexercise}
+\solutionhead
+Let $f_n$ be $0$ on $[0,\frac12]$, $1$ on $[\frac12+\frac1n,1]$ and affine in between, and let
+$h=\mathbf 1_{(1/2,1]}$. Then $\abs{f_n-h}\le1$ and vanishes outside an interval of length
+$\frac1n$, so $\norm{f_n-h}_2\le n^{-1/2}$; hence $(f_n)$ is Cauchy for $\norm\cdot_2$.
+Suppose $f_n\to g$ in $\norm\cdot_2$ with $g$ continuous. Then $\norm{g-h}_2=0$, i.e.\ $g=h$
+almost everywhere. If $g(x)\ne0$ for some $x<\frac12$, then $g\ne0$ on an interval around $x$,
+where $h=0$: a set of positive measure, impossible. So $g=0$ on $[0,\frac12)$ and, likewise,
+$g=1$ on $(\frac12,1]$; this contradicts continuity at $\frac12$.
+
+\begin{bkexercise}{4.3}{Complete subspaces are $G_\delta$}
+If $M$, $E$ are complete metric spaces and $h\colon M\to E$ is a homeomorphism onto its
+image, then $h(M)$ is a $G_\delta$-set in $E$.
+\end{bkexercise}
+\solutionhead
+Let $F=\cl{h(M)}$ and $g=h^{-1}\colon h(M)\to M$. For $y\in F$ define the oscillation
+\[
+  \omega(y)=\inf_{r>0}\operatorname{diam}g\bigl(B(y,r)\cap h(M)\bigr)\in[0,\infty],
+\]
+the sets $B(y,r)\cap h(M)$ being non-empty since $y\in F$. Let
+$G_n=\{y\in F:\omega(y)<\frac1n\}$.
+
+\emph{$G_n$ is relatively open in $F$.} If $\omega(y)<\frac1n$, choose $r$ with
+$\operatorname{diam}g(B(y,r)\cap h(M))<\frac1n$; for $z\in F\cap B(y,r)$,
+$B(z,r-d(y,z))\subseteq B(y,r)$, so $\omega(z)<\frac1n$. Hence $G_n=F\cap W_n$ with $W_n$
+open in $E$.
+
+\emph{$h(M)=\bigcap_nG_n$.} If $y\in h(M)$, continuity of $g$ at $y$ gives $\omega(y)=0$.
+Conversely let $y\in F$ with $\omega(y)=0$, and $y_k\in h(M)$ with $y_k\to y$. Given $\eps>0$,
+choose $r$ with $\operatorname{diam}g(B(y,r)\cap h(M))<\eps$; for $k$ large, $y_k\in B(y,r)$, so
+$(g(y_k))$ is Cauchy in $M$. As $M$ is complete, $g(y_k)\to x\in M$, and by continuity of $h$,
+$y_k=h(g(y_k))\to h(x)$. So $y=h(x)\in h(M)$.
+
+Finally $F=\bigcap_n\{y:d(y,F)<\frac1n\}$ is a $G_\delta$, so
+$h(M)=F\cap\bigcap_nW_n$ is a countable intersection of open sets. (Completeness of $E$ is
+not needed.)
+
+\begin{bkexercise}{4.4}{Dense $G_\delta$ subspaces}
+A dense linear subspace $E$ of a Banach space $X$ that is a $G_\delta$-set equals $X$.
+\end{bkexercise}
+\solutionhead
+Suppose $x\in X\setminus E$. Translation by $x$ is a homeomorphism, so $x+E$ is also a dense
+$G_\delta$-set. By Baire's theorem (\emph{Topology}, Chapter~10) the intersection of two dense
+$G_\delta$-sets in a complete metric space is dense, in particular non-empty. But if
+$x+e=e'$ with $e,e'\in E$, then $x=e'-e\in E$: a contradiction. So $E=X$.
+
+\begin{bkexercise}{4.5}{Topologically complete normed spaces}
+A normed space homeomorphic to a complete metric space is a Banach space.
+\end{bkexercise}
+\solutionhead
+Let $\phi\colon M\to Y$ be a homeomorphism from a complete metric space and let $\hat Y$ be
+the completion of $Y$: its metric completion, to which the vector operations and the
+norm extend by uniform continuity (\emph{Topology}, Chapter~9), a Banach space in which $Y$
+is a dense linear subspace. Then
+$h=\iota\circ\phi\colon M\to\hat Y$, with $\iota$ the inclusion, is a homeomorphism onto its
+image $Y$, so $Y$ is a $G_\delta$ in $\hat Y$ by Exercise~4.3. By Exercise~4.4, $Y=\hat Y$, which
+is complete.
+
+\begin{bkexercise}{4.6}{Ranges are meagre or everything}
+For $T\in\mathcal L(X,Y)$ between Banach spaces and a closed subspace $M$ of $X$, either
+$T(M)$ is of the first category in $Y$ or $T(M)=Y$.
+\end{bkexercise}
+\solutionhead
+$M$ is a Banach space and $S=T|_M\in\mathcal L(M,Y)$. Suppose $S(M)$ is not of the first
+category. Since $S(M)=\bigcup_n\cl{S(nB_M)}\cap S(M)$ and a countable union of nowhere dense
+sets is first category, some $\cl{S(nB_M)}=n\cl{S(B_M)}$ has non-empty interior. Step~1 of the
+proof of Theorem~\bookref{completeness-consequences:thm:open} then shows, word for word, that
+$\cl{S(B_M)}$ contains a ball $rB_Y$; Step~2, which uses only this inclusion and the
+completeness of $M$, gives $\frac r2B_Y\subseteq S(B_M)$. So $S(M)$ contains a ball about $0$
+and, being a subspace, equals $Y$.
+
+\begin{bkexercise}{4.7}{Differentiation}
+On $X=C^{(1)}[0,1]$ and $Y=C[0,1]$, both with $\norm\cdot_\infty$, $Tf=f'$ has closed graph
+but is not continuous; hence $(C^{(1)}[0,1],\norm\cdot_\infty)$ is not a Banach space.
+\end{bkexercise}
+\solutionhead
+If $f_n\to f$ and $f_n'\to g$ uniformly, then letting $n\to\infty$ in
+$f_n(x)=f_n(0)+\int_0^xf_n'$ gives $f(x)=f(0)+\int_0^xg$; so $f\in C^{(1)}$ and $f'=g$: the
+graph is closed. With $f_n(x)=x^n$, $\norm{f_n}_\infty=1$ and $\norm{Tf_n}_\infty=n$, so $T$ is
+unbounded. If $X$ were complete, the closed graph theorem
+(Theorem~\bookref{completeness-consequences:thm:closed-graph}) would make $T$ bounded. Compare
+Example~\bookref{completeness-consequences:ex:differentiation}.
+
+\begin{bkexercise}{4.8}{Multiples of $\phi$}
+For $\phi\in C[0,1]$ not identically $0$, $M=\{\phi f:f\in C[0,1]\}$ is of the first category iff
+$\phi$ vanishes somewhere.
+\end{bkexercise}
+\solutionhead
+If $\phi$ has no zero, every $f=\phi\cdot(f/\phi)$ lies in $M$, so $M=C[0,1]$, which is of the
+second category by Baire's theorem. If $\phi(x_0)=0$, $M$ is the range of the bounded operator
+$f\mapsto\phi f$ on $C[0,1]$, and $M\ne C[0,1]$ because every element of $M$ vanishes at $x_0$
+while $\mathbf1$ does not. By Exercise~4.6 (with $M=X$), $M$ is of the first category.
+
+\begin{bkexercise}{4.9}{Coefficients of a trigonometric polynomial}
+If $f(\theta)=\sum_ka_ke^{ik\theta}$ (finite sum), then $\hat f(n)=a_n$.
+\end{bkexercise}
+\solutionhead
+\[
+  \hat f(n)=\sum_ka_k\frac1{2\pi}\int_0^{2\pi}e^{i(k-n)\theta}\,d\theta=a_n,
+\]
+since the integral is $2\pi$ for $k=n$, and $\bigl[e^{i(k-n)\theta}/(i(k-n))\bigr]_0^{2\pi}=0$
+otherwise.
+
+\begin{bkexercise}{4.10}{$L_1$ divergence of Fourier series}
+There is $f\in L_1(\mathbb T)$ with $\norm{f-S_Nf}_1\not\to0$.
+\end{bkexercise}
+\solutionhead
+$S_Nf=D_N*f$, so $\norm{S_Nf}_1\le\norm{D_N}_1\norm f_1$ by Fubini--Tonelli: $S_N$ is bounded on
+$L_1$. We show $\norm{S_N}\ge\norm{D_N}_1$. Let $F_M$ be the Fej\'er kernel, with $F_M\ge0$ and
+$\norm{F_M}_1=1$ (Lemma~\bookref{orthonormal-bases:lem:fejer-kernel}). Then
+$S_NF_M=D_N*F_M=\sigma_MD_N\to D_N$ uniformly as $M\to\infty$
+(Theorem~\bookref{orthonormal-bases:thm:fejer}), so
+$\norm{S_N}\ge\lim_M\norm{S_NF_M}_1=\norm{D_N}_1$, which tends to $\infty$
+(Lemma~\bookref{completeness-consequences:lem:lebesgue}). If $S_Nf\to f$ in $L_1$ for every $f$,
+the Banach--Steinhaus theorem (Theorem~\bookref{completeness-consequences:thm:banach-steinhaus})
+would give $\sup_N\norm{S_N}<\infty$. So some $f$ has $S_Nf\not\to f$ in $L_1$.
+
+\begin{bkexercise}{4.11}{Ces\`aro means in $L_1$}
+$\frac1N(S_1f+\dots+S_Nf)\to f$ in $L_1(\mathbb T)$ for every $f\in L_1(\mathbb T)$.
+\end{bkexercise}
+\solutionhead
+Let $\sigma_Nf=\frac1{N+1}(S_0f+\dots+S_Nf)=F_N*f$. Since $F_N\ge0$ and $\norm{F_N}_1=1$,
+Fubini--Tonelli gives $\norm{\sigma_Nf}_1\le\norm f_1$. For $g\in C(\mathbb T)$,
+$\sigma_Ng\to g$ uniformly (Theorem~\bookref{orthonormal-bases:thm:fejer}), hence in $L_1$.
+Continuous functions are dense in $L_1(\mathbb T)$ (\emph{Measure Theory}, Chapter~7): given
+$f$ and $\eps>0$ choose $g$ with $\norm{f-g}_1<\eps$; then
+$\norm{\sigma_Nf-f}_1\le\norm{\sigma_N(f-g)}_1+\norm{\sigma_Ng-g}_1+\norm{g-f}_1<3\eps$ for $N$
+large. So $\sigma_Nf\to f$ in $L_1$. Finally
+\[
+  \frac1N(S_1f+\dots+S_Nf)=\frac{N+1}N\sigma_Nf-\frac1NS_0f,
+\]
+and $S_0f=\hat f(0)$ is a constant of modulus at most $\norm f_1$; so the left side tends to
+$f$ in $L_1$.
+
+\begin{bkexercise}{4.12}{Adjoints of isomorphisms}
+If $T\in\mathcal L(X,Y)$ is a bijection between Banach spaces, then $T^*$ is a bijection;
+so the adjoint of an isomorphism is an isomorphism.
+\end{bkexercise}
+\solutionhead
+By the bounded inverse theorem (Corollary~\bookref{completeness-consequences:cor:inverse}),
+$T^{-1}\in\mathcal L(Y,X)$. By Exercise~3.8, $T^*(T^{-1})^*=(T^{-1}T)^*=I_{X^*}$ and
+$(T^{-1})^*T^*=(TT^{-1})^*=I_{Y^*}$. So $T^*$ is a bijection with bounded inverse $(T^{-1})^*$.
+
+\begin{bkexercise}{4.13}{The Hilbert transform}
+The Hilbert transform $Hf(x)=\int_{-\infty}^\infty\frac{f(y)}{x-y}\,dy$ is well-defined.
+\end{bkexercise}
+\solutionhead
+(See the pitfall above for what this proves and what it does not.) Let
+$k_\eps(x)=\mathbf1_{\abs x>\eps}/x$ and $k_{\eps,R}(x)=\mathbf1_{\eps<\abs x<R}/x$.
+
+\emph{Truncations, all $p$.} For $1<p<\infty$ and $q$ the conjugate exponent,
+$k_\eps\in L_q(\R)$, so by H\"older $H_\eps f(x)=\int_{\abs{x-y}>\eps}\frac{f(y)}{x-y}\,dy
+=(k_\eps*f)(x)$ is an absolutely convergent integral for every $x$, with
+$\abs{H_\eps f(x)}\le\norm{k_\eps}_q\norm f_p$. The question is the limit $\eps\to0$, which
+we now settle for $p=2$; we write $\hat f(\xi)=\int f(x)e^{-ix\xi}\,dx$ as in
+Section~\bookref{distributions:sec:fourier}.
+
+\emph{The multipliers.} Since $k_{\eps,R}$ is odd,
+\[
+  \hat k_{\eps,R}(\xi)=-2i\int_\eps^R\frac{\sin x\xi}x\,dx
+  =-2i\operatorname{sgn}(\xi)\int_{\eps\abs\xi}^{R\abs\xi}\frac{\sin u}u\,du.
+\]
+For $0\le a<b$, $\abs{\int_a^b\frac{\sin u}u\,du}\le3$: the part over $[a,b]\cap[0,1]$ is at
+most $1$, and for $1\le c<b$ integration by parts gives
+$\int_c^b\frac{\sin u}u\,du=\bigl[-\frac{\cos u}u\bigr]_c^b-\int_c^b\frac{\cos u}{u^2}\,du$, of
+modulus at most $\frac1b+\frac1c+\frac1c-\frac1b\le2$. So $\abs{\hat k_{\eps,R}}\le6$, and by the
+Dirichlet integral $\int_0^\infty\frac{\sin u}u\,du=\frac\pi2$, $\hat k_{\eps,R}(\xi)\to
+m_\eps(\xi)=-2i\operatorname{sgn}(\xi)\int_{\eps\abs\xi}^\infty\frac{\sin u}u\,du$ as
+$R\to\infty$, and $m_\eps(\xi)\to-i\pi\operatorname{sgn}\xi$ as $\eps\to0$, all bounded by $6$.
+
+\emph{$p=2$.} Let $f\in L_2$. Since $k_{\eps,R}\in L_1$, $\widehat{k_{\eps,R}*f}=
+\hat k_{\eps,R}\hat f$ (Fubini for $f\in L_1\cap L_2$, then by density), so by Plancherel
+(Theorem~\bookref{distributions:thm:plancherel}) $\norm{k_{\eps,R}*f}_2\le6\norm f_2$. As
+$R\to\infty$, $\hat k_{\eps,R}\hat f\to m_\eps\hat f$ in $L_2$ by dominated convergence, so
+$k_{\eps,R}*f$ converges in $L_2$; it also converges pointwise to $H_\eps f$, because
+$\abs{(k_\eps-k_{\eps,R})*f}\le\norm{k_\eps-k_{\eps,R}}_2\norm f_2\to0$. Hence
+$\widehat{H_\eps f}=m_\eps\hat f$. Letting $\eps\to0$, dominated convergence again shows that
+$H_\eps f$ converges in $L_2$ to the function $Hf$ with $\widehat{Hf}=-i\pi\operatorname{sgn}
+(\xi)\hat f$. So the principal value $Hf=\lim_{\eps\to0}H_\eps f$ exists in $L_2$, and
+$\norm{Hf}_2=\pi\norm f_2$: on $L_2$, $H$ is $\pi$ times a unitary operator.
+
+\begin{bkexercise}{4.14}{Limits along geometric-like sequences}
+Let $f\colon[1,\infty)\to\R$ be continuous and $(\xi_n)$ strictly increasing with $\xi_1\ge1$,
+$\xi_n\to\infty$ and $\xi_{n+1}/\xi_n\to1$. If $f(\xi_nx)\to0$ for every $x\ge1$, then
+$f(x)\to0$ as $x\to\infty$.
+\end{bkexercise}
+\solutionhead
+Fix $\eps>0$ and let $E_N=\{x\ge1:\abs{f(\xi_nx)}\le\eps\text{ for all }n\ge N\}$. Each $E_N$ is
+closed by continuity of $f$, and $\bigcup_NE_N=[1,\infty)$ by hypothesis. The space $[1,\infty)$
+is complete, so by Baire's theorem some $E_N$ has interior: there are $1\le a<b$ with
+$[a,b]\subseteq E_N$. Thus $\abs{f(t)}\le\eps$ for all $t\in I_n=[\xi_na,\xi_nb]$, $n\ge N$. Since
+$\xi_{n+1}/\xi_n\to1<b/a$, there is $N'\ge N$ with $\xi_{n+1}a<\xi_nb$ for $n\ge N'$: consecutive
+intervals $I_n$, $I_{n+1}$ overlap. As $\xi_n\to\infty$, $\bigcup_{n\ge N'}I_n=[\xi_{N'}a,\infty)$.
+So $\abs{f(t)}\le\eps$ for $t\ge\xi_{N'}a$.
+
+\begin{bkexercise}{4.15}{$L_2$ is meagre in $L_1$}
+$L_2(0,1)$ is of the first category in $L_1(0,1)$.
+\end{bkexercise}
+\solutionhead
+By Cauchy--Schwarz $\norm f_1\le\norm f_2$, so the inclusion $L_2(0,1)\to L_1(0,1)$ is bounded.
+Its range is not all of $L_1$: $x^{-1/2}$ is integrable but not square integrable. By
+Exercise~4.6, the range $L_2(0,1)$ is of the first category in $L_1(0,1)$.
+
+\begin{bkexercise}{4.16}{$L_p\ne L_q$}
+On a probability space with disjoint sets $E_n$ of positive measure, $L_p\ne L_q$ for
+$1\le p<q<\infty$.
+\end{bkexercise}
+\solutionhead
+Let $\mu_n=\mu(E_n)$; $\sum\mu_n\le1$, so $\mu_n\to0$. Put $\alpha=1-\frac pq>0$ and choose
+$n_1<n_2<\cdots$ with $\mu_{n_k}^\alpha\le2^{-k}$. Let
+$f=\sum_k\mu_{n_k}^{-1/q}\mathbf1_{E_{n_k}}$. As the sets are disjoint,
+\[
+  \int\abs f^p=\sum_k\mu_{n_k}^{1-p/q}\le\sum_k2^{-k}<\infty,\qquad
+  \int\abs f^q=\sum_k1=\infty.
+\]
+So $f\in L_p\setminus L_q$.
+
+\begin{bkexercise}{4.17}{Separability from a subspace and a quotient}
+If $V$ is a closed subspace of $X$ and $V$, $X/V$ are separable, then $X$ is separable.
+\end{bkexercise}
+\solutionhead
+Let $(v_k)$ be dense in $V$ and $x_j\in X$ with $(x_j+V)$ dense in $X/V$. Given $x\in X$ and
+$\eps>0$, choose $j$ with $\norm{(x-x_j)+V}<\eps$, then $v\in V$ with $\norm{x-x_j-v}<\eps$,
+then $k$ with $\norm{v-v_k}<\eps$. So $\norm{x-(x_j+v_k)}<2\eps$, and the countable set
+$\{x_j+v_k\}$ is dense. (Infinite dimension plays no role.)
+
+\begin{bkexercise}{4.18}{$c/c_0$}
+Identify $c/c_0$.
+\end{bkexercise}
+\solutionhead
+$c/c_0$ is isometrically isomorphic to the scalar field, via $\xi+c_0\mapsto\lim\xi$. Indeed
+$\lim\colon c\to\K$ is linear, bounded and onto with kernel $c_0$, so the induced map is a linear
+bijection. For the norm, if $\eta\in c_0$ then $\abs{\lim\xi}=\abs{\lim(\xi-\eta)}\le
+\norm{\xi-\eta}_\infty$; and $\eta=\xi-(\lim\xi)\mathbf1\in c_0$ gives equality. So
+$\norm{\xi+c_0}=\abs{\lim\xi}$.
+
+\begin{bkexercise}{4.19}{A quotient of $\ell_p$}
+For $1\le p\le\infty$ and $V=\{x\in\ell_p:x_{2k}=0\ \forall k\}$, $\ell_p/V$ is isometrically
+isomorphic to $\ell_p$.
+\end{bkexercise}
+\solutionhead
+Let $T\colon\ell_p\to\ell_p$, $Tx=(x_2,x_4,x_6,\dots)$: linear, onto, with kernel $V$, so the
+induced map $T_0(x+V)=Tx$ is a linear bijection of $\ell_p/V$ onto $\ell_p$. For $v\in V$, the
+even coordinates of $x-v$ are those of $x$, so $\norm{x-v}_p\ge\norm{Tx}_p$; and taking for $v$
+the odd part of $x$ gives equality. So $\norm{x+V}=\norm{Tx}_p$: $T_0$ is an isometry.
+
+\begin{bkexercise}{4.20}{An unbounded inverse}
+A bounded linear bijection between normed spaces with unbounded inverse.
+\end{bkexercise}
+\solutionhead
+Let $X=(\ell_1,\norm\cdot_1)$, $Y=(\ell_1,\norm\cdot_\infty)$ and $T$ the identity. Then
+$\norm{Tx}_\infty\le\norm x_1$, but $x=e_1+\dots+e_n$ has $\norm x_\infty=1$ and
+$\norm{T^{-1}x}_1=n$. (Here $Y$ is not complete.)
+
+\begin{bkexercise}{4.21}{Closed graph implies open mapping}
+Deduce the open mapping theorem from the closed graph theorem.
+\end{bkexercise}
+\solutionhead
+Let $T\in\mathcal L(X,Y)$ be onto, $X$, $Y$ Banach, $N=\ker T$ (closed) and
+$Q\colon X\to X/N$ the quotient map; $X/N$ is a Banach space
+(Theorem~\bookref{normed-spaces:thm:quotient}). The induced map $T_0(x+N)=Tx$ is a bounded
+linear bijection $X/N\to Y$, with $\norm{T_0}\le\norm T$. Its inverse $S$ is linear, and its graph
+$\{(y,z):T_0z=y\}$ is the image of the graph of $T_0$ under the swap $(z,y)\mapsto(y,z)$, hence
+closed. By the closed graph theorem $S$ is bounded, so $T_0$ is a homeomorphism and maps open
+sets to open sets. $Q$ is open: if $\norm{x+N}<1$, some $n\in N$ has $\norm{x-n}<1$, so $Q$ maps
+the open unit ball onto the open unit ball, and then each open $U$ onto
+$\bigcup_{x\in U}(Qx+r_xQ(B_X))$, open. Hence $T=T_0\circ Q$ is open.
