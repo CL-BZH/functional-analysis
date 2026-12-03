@@ -1,2 +1,162 @@
 % Solutions to the exercises of Chapter 5: Weak Topologies and Convexity
-% (none yet: the chapter is not written)
+\solchapter{ch:weak-topologies}{Weak Topologies and Convexity}
+
+% ---------------------------------------------------------------------
+\solution{weak-topologies:exr:sphere}
+Let $S$ be the unit sphere and $B$ the closed unit ball. $B$ is closed and
+convex, hence weakly closed by Mazur's theorem, and contains $S$; so the weak
+closure of $S$ is contained in $B$.
+
+Conversely let $\norm x<1$ and let $U=U(x;\phi_1,\dots,\phi_n;\eps)$ be a
+basic weak neighbourhood of $x$. As in the proof of
+Proposition~\ref*{book-weak-topologies:prop:weak-vs-norm}, there is $z\ne0$ in
+$\bigcap_i\Ker\phi_i$, and $x+tz\in U$ for all $t\in\R$. The function
+$t\mapsto\norm{x+tz}$ is continuous, smaller than $1$ at $t=0$ and tends to
+$\infty$ as $t\to\infty$; by the intermediate value theorem it takes the
+value $1$ at some $t$. So $U$ meets $S$, and $x$ is in the weak closure of
+$S$. Points with $\norm x=1$ are in $S$.
+
+% ---------------------------------------------------------------------
+\solution{weak-topologies:exr:radon-riesz}
+Expand the square:
+\[
+  \norm{x_n-x}_2^2=\norm{x_n}_2^2-2\operatorname{Re}\sum_kx_{n,k}
+  \overline{x_k}+\norm x_2^2 .
+\]
+The sum is $\phi_y(x_n)$ with $y=\overline x\in\ell^2$, which tends to
+$\phi_y(x)=\norm x_2^2$ by weak convergence. So the right side tends to
+$\norm x_2^2-2\norm x_2^2+\norm x_2^2=0$.
+
+In $c_0$, $e_n\rightharpoonup0$ (Example~\ref*{book-weak-topologies:ex:basis}),
+so $x_n=e_1+e_n\rightharpoonup e_1$, and $\norm{x_n}_\infty=1=\norm{e_1}_\infty$.
+But $\norm{x_n-e_1}_\infty=\norm{e_n}_\infty=1$.
+
+% ---------------------------------------------------------------------
+\solution{weak-topologies:exr:weak-continuity}
+A continuous functional is weakly continuous by definition of the weak
+topology. A weakly continuous functional is continuous, because every weakly
+open set is open.
+
+Let $T\in\Lin(X,Y)$. For $\psi\in\dual Y$, $\psi\circ T\in\dual X$ is weakly
+continuous on $X$. Since the weak topology of $Y$ is the initial topology of
+the maps $\psi\in\dual Y$, a map into $Y$ is continuous for it as soon as
+its compositions with all $\psi$ are continuous (\emph{Topology},
+Chapter~16). So $T$ is weak-to-weak continuous. Directly on sequences: if
+$x_n\rightharpoonup x$, then $\psi(Tx_n)=(\psi\circ T)(x_n)\to\psi(Tx)$ for
+every $\psi$, that is $Tx_n\rightharpoonup Tx$.
+
+% ---------------------------------------------------------------------
+\solution{weak-topologies:exr:no-nearest}
+(a) For $m\in\Ker\phi$, $\abs{\phi(x_0)}=\abs{\phi(x_0-m)}\le\norm\phi
+\norm{x_0-m}$, so $\dist(x_0,\Ker\phi)\ge\abs{\phi(x_0)}/\norm\phi$. For the
+reverse inequality, let $u$ be a unit vector with $\phi(u)\ne0$ and put
+$m=x_0-\frac{\phi(x_0)}{\phi(u)}u$; then $\phi(m)=0$ and $\norm{x_0-m}=
+\abs{\phi(x_0)}/\abs{\phi(u)}$. Taking the infimum over $u$, with
+$\sup_{\norm u=1}\abs{\phi(u)}=\norm\phi$, gives equality.
+
+(b) $K$ is closed and convex, as an affine hyperplane $x_0+\Ker\phi$ with
+$\phi(x_0)=1$ (for instance $x_0=2e_1$). For $x\in K$, $1=\phi(x)\le
+\norm\phi\norm x$, and by (a) applied to $x_0$,
+$\inf_K\norm x=\dist(0,x_0+\Ker\phi)=\dist(x_0,\Ker\phi)=1/\norm\phi$, with
+$\norm\phi=\norm y_1=1$ by Exercise~\ref*{book-hahn-banach:exr:c0-dual}. A
+point of minimal norm would be some $x\in K$ with $\norm x=1$ and
+$\phi(x)=1=\norm\phi$, so $\phi$ would attain its norm on the closed unit
+ball of $c_0$. By Exercise~\ref*{book-hahn-banach:exr:norming}~(b) this is
+impossible, since all $y_k=2^{-k}$ are non-zero.
+
+% ---------------------------------------------------------------------
+\solution{weak-topologies:exr:extreme}
+Write $B$ for the closed unit ball. In each case an extreme point $x$ has
+$\norm x=1$: if $\norm x<1$ and $u\ne0$ is small, $x=\frac12(x+u)+\frac12(x-u)$
+with $x\pm u\in B$. We also use that the extreme points of the closed unit
+disc of $\K$ are the $\lambda$ with $\abs\lambda=1$ (for $\K=\R$, the points
+$\pm1$).
+
+\emph{$\ell^1$: the $\lambda e_k$ with $\abs\lambda=1$.} Let $\norm x_1=1$
+with at least two non-zero coordinates, one of them $x_j$. Then
+$s=\abs{x_j}\in(0,1)$; let $u=x_je_j/s$ and $v=(x-x_je_j)/(1-s)$. Both have norm $1$,
+$u\ne v$ and $x=su+(1-s)v$; so $x$ is not extreme. Conversely, if
+$\lambda e_k=ty+(1-t)z$ with $y,z\in B$ and $0<t<1$, then $\lambda=ty_k+
+(1-t)z_k$ with $\abs{y_k},\abs{z_k}\le1$, so $y_k=z_k=\lambda$ by extremality
+in the disc; then $\norm y_1\le1$ forces $y_j=0$ for $j\ne k$, and similarly
+for $z$.
+
+\emph{$\ell^\infty$: the $x$ with $\abs{x_k}=1$ for every $k$.} If
+$\abs{x_k}<1$ for some $k$, then $x\pm\delta e_k\in B$ for small $\delta>0$.
+If $\abs{x_k}=1$ for all $k$ and $x=ty+(1-t)z$, each coordinate gives
+$y_k=z_k=x_k$.
+
+\emph{$c_0$: none.} If $x\in B$, then $x_k\to0$, so some $\abs{x_k}<\frac12$,
+and $x\pm\frac12e_k\in B$.
+
+\emph{$\ell^2$: all unit vectors.} In $\ell^2$,
+$\norm{ty+(1-t)z}_2^2=t\norm y_2^2+(1-t)\norm z_2^2-t(1-t)\norm{y-z}_2^2$
+(expand both sides). If $\norm x=1$ and $x=ty+(1-t)z$ with $y,z\in B$, the
+right side is at most $1-t(1-t)\norm{y-z}^2$, so $y=z$.
+
+% ---------------------------------------------------------------------
+\solution{weak-topologies:exr:minkowski}
+We prove by induction on $n$ that every point of a compact convex
+$K\subseteq\R^n$ is a convex combination of extreme points of $K$. For
+$n=0$, $K$ is a point. For $n=1$, $K=[a,b]$, whose extreme points are $a$
+and $b$. Let $n\ge2$ and $x\in K$.
+
+\emph{Case 1: $x$ is a boundary point of $K$ in $\R^n$.} Choose $x_k\notin K$
+with $x_k\to x$. By Theorem~\ref*{book-weak-topologies:thm:separation}~(ii)
+there are $\phi_k\in\dual{(\R^n)}$, of norm $1$ for the Euclidean norm, with
+$\phi_k(x_k)>\max_K\phi_k$. A subsequence converges to some $\phi$ of norm
+$1$ (the unit sphere of $\R^n$ is compact), and in the limit
+$\phi(x)\ge\max_K\phi$. Let $H=\{y:\phi(y)=\phi(x)\}$, a hyperplane, so that
+$K\cap H$ is a compact convex subset of a space isomorphic to $\R^{n-1}$ (by
+an affine map, which preserves convex combinations and extreme points). By
+induction, $x$ is a convex combination of extreme points of $K\cap H$. These
+are extreme in $K$: if $e\in K\cap H$ and $e=ty+(1-t)z$ with $y,z\in K$,
+$0<t<1$, then $\phi(y),\phi(z)\le\phi(x)=\phi(e)=t\phi(y)+(1-t)\phi(z)$ forces
+$\phi(y)=\phi(z)=\phi(x)$; so $y,z\in K\cap H$, and $y=z=e$.
+
+\emph{Case 2: $x$ is an interior point.} Let $L$ be any line through $x$.
+$K\cap L$ is a compact segment $[a,b]$ containing $x$, and its endpoints are
+boundary points of $K$ (points of $L$ just beyond them are not in $K$). By
+Case~1, $a$ and $b$ are convex combinations of extreme points, and so is
+$x\in[a,b]$.
+
+% ---------------------------------------------------------------------
+\solution{weak-topologies:exr:probability}
+Let $\phi\in\mathcal P$ and $\norm f_\infty\le1$. Then $1-f\ge0$ and $1+f\ge0$,
+so $\phi(f)\le\phi(\ind)=1$ and $\phi(f)\ge-1$; hence $\norm\phi\le1$. The set
+\[
+  \mathcal P=B^*\cap\{\phi:\phi(\ind)=1\}\cap\bigcap_{f\ge0}\{\phi:\phi(f)\ge0\}
+\]
+is an intersection of weak$^*$ closed sets (the evaluations
+$\phi\mapsto\phi(f)$ are weak$^*$ continuous, and $B^*$ is weak$^*$ compact,
+hence closed in the Hausdorff weak$^*$ topology). As a closed subset of the
+compact $B^*$, it is weak$^*$ compact.
+
+Let $\mu_n$ be Borel probability measures and $\phi_n(f)=\int f\,d\mu_n$,
+elements of $\mathcal P$. $\Cont(K)$ is separable (\emph{Topology},
+Chapter~22), so by Proposition~\ref*{book-weak-topologies:prop:alaoglu-seq} a
+subsequence converges weak$^*$ to some $\phi$. A weak$^*$ limit of a sequence
+in the weak$^*$ closed set $\mathcal P$ lies in $\mathcal P$, so
+$\phi(f)=\int f\,d\mu$ for a probability measure $\mu$, and $\int f\,d\mu_{n_k}
+\to\int f\,d\mu$ for every continuous $f$.
+
+% ---------------------------------------------------------------------
+\solution{weak-topologies:exr:strict}
+In $\ell^2$, if $\norm x=\norm y=1$, then
+\[
+  \Bigl\|\frac{x+y}2\Bigr\|_2^2=\frac12\norm x_2^2+\frac12\norm y_2^2
+  -\frac14\norm{x-y}_2^2=1-\frac14\norm{x-y}_2^2<1
+\]
+when $x\ne y$ (expand the squares). In $(\R^2,\norm\cdot_1)$, $(1,0)$ and
+$(0,1)$ have midpoint $(\frac12,\frac12)$ of norm $1$; in
+$(\R^2,\norm\cdot_\infty)$, $(1,1)$ and $(1,-1)$ have midpoint $(1,0)$ of norm
+$1$.
+
+Let $K$ be convex with two distinct points $x\ne y$ of minimal norm $d$.
+Then $d>0$ (otherwise $x=y=0$), and $\frac12(x+y)\in K$ has norm
+$d\norm{\frac12(x/d+y/d)}<d$ by strict convexity, a contradiction. In a
+reflexive space, $f=\norm\cdot$ is convex, continuous and coercive, so it
+attains its minimum on a non-empty closed convex set
+(Theorem~\ref*{book-weak-topologies:thm:minimiser}); with strict convexity the
+minimiser is unique. This applies to $\ell^2$, and to every Hilbert space
+(Chapter~\ref*{book-ch:inner-products} gives a direct proof).
