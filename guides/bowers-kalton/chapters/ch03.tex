@@ -1,1 +1,292 @@
-\chapter{Placeholder 3}
+% Reading guide to Bowers & Kalton, Chapter 3: The Hahn--Banach theorems
+\chapter{The Hahn--Banach Theorems}
+\label{bk3}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.36\linewidth}@{}}
+\toprule
+B\&K & Topic & The book \\
+\midrule
+3.1 & the axiom of choice and Zorn's lemma & \emph{Topology}, Appendix~A \\
+3.2 & sublinear functionals; the extension theorem (Theorem~3.4); real and complex
+      normed versions (Theorems~3.9, 3.15) &
+  Definition~\bookref{hahn-banach:def:sublinear},
+  Theorems~\bookref{hahn-banach:thm:extension}, \bookref{hahn-banach:thm:seminorm},
+  Corollary~\bookref{hahn-banach:cor:normed} \\
+3.3 & the invariant Hahn--Banach theorem (Theorem~3.16); Banach limits; operators
+      similar to orthogonal ones (Proposition~3.21) &
+  Exercise~\bookref{hahn-banach:exr:banach-limit} \\
+3.4 & Haar measure on compact abelian groups (Theorem~3.24) & --- \\
+3.5 & norming functionals (Proposition~3.29); biduals and reflexivity
+      (Theorem~3.32, Definition~3.33, Proposition~3.35) &
+  Corollary~\bookref{hahn-banach:cor:norming}, Section~\bookref{hahn-banach:sec:bidual},
+  Exercise~\bookref{hahn-banach:exr:l1-not-reflexive} \\
+3.6 & adjoints (Proposition~3.37, Corollary~3.38); the Volterra operator on $L_p$
+      & Section~\bookref{hahn-banach:sec:adjoint} \\
+3.7 & direct sums (Propositions~3.44, 3.45); quotients (Proposition~3.47) and the
+      induced injective operator (Proposition~3.49) &
+  Theorem~\bookref{normed-spaces:thm:quotient},
+  Corollary~\bookref{completeness-consequences:cor:quotient} \\
+3.8 & annihilators; duals of subspaces and quotients (Proposition~3.51) &
+  Theorem~\bookref{hahn-banach:thm:sub-quot} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Bowers and Kalton do differently}
+% =====================================================================
+
+\paragraph{Minimal sublinear functionals.} Their proof of the extension theorem does not
+extend one dimension at a time. They apply Zorn's lemma to the sublinear functionals
+below a given one, show that a minimal sublinear functional is linear (Lemmas~3.5--3.8),
+and obtain the extension in one stroke. The book uses the classical one-step extension
+(Lemma~\bookref{hahn-banach:lem:one-step}); both rely on Zorn's lemma.
+
+\paragraph{An invariant version.} Their Theorem~3.16 produces a dominated functional
+invariant under a commuting family of linear maps. It gives Banach limits at once, and
+also the existence of Haar measure on compact abelian metric groups (Section~3.4), and
+the remarkable Proposition~3.21: an invertible operator $S$ on a real Hilbert space with
+$c\norm x\le\norm{S^nx}\le C\norm x$ for all $n\in\N$ is similar to an orthogonal
+operator (equivalently, it preserves an equivalent inner product).
+The book only constructs Banach limits, in an exercise.
+
+\paragraph{Direct sums and quotients here.} Their Section~3.7 collects constructions
+(direct sums, quotients) that the book places in \bookch{ch:normed-spaces}, with
+complemented subspaces in \bookch{ch:completeness-consequences}.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[``Orthogonal operator'']
+In their Section~3.3 an orthogonal operator is one with $(Sx,Sy)=(x,y)$: an isometry, not
+necessarily onto. The book calls such maps isometries and reserves ``unitary'' (or
+orthogonal, in the real case) for surjective ones
+(Proposition~\bookref{hilbert-operators:prop:unitary}).
+\end{pitfall}
+
+\begin{pitfall}[Adjoint notation]
+Their $T^*$ is the Banach space adjoint, written $T'$ in the book; on Hilbert spaces
+both use $T^*$ for the Hilbert adjoint, which differs from $T'$ by the conjugate-linear
+Riesz identification.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+In Exercises 3.9--3.14 the scalars are real.
+
+\begin{bkexercise}{3.1}{Parallelogram law}
+In a real inner product space, $\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$.
+\end{bkexercise}
+\solutionhead
+Expand: $\norm{x\pm y}^2=\norm x^2\pm2(x,y)+\norm y^2$, and add.
+
+\begin{bkexercise}{3.2}{Polarisation}
+In a real inner product space, $(x,y)=\frac14(\norm{x+y}^2-\norm{x-y}^2)$.
+\end{bkexercise}
+\solutionhead
+Subtract the two expansions of Exercise~3.1: $\norm{x+y}^2-\norm{x-y}^2=4(x,y)$.
+
+\begin{bkexercise}{3.3}{Isometries}
+A bounded linear $S$ on a real Hilbert space satisfies $(Sx,Sy)=(x,y)$ for all $x$, $y$ iff
+$\norm{S^nx}=\norm x$ for all $n$ and $x$.
+\end{bkexercise}
+\solutionhead
+If $S$ preserves inner products, $\norm{Sx}=\norm x$, and by induction
+$\norm{S^nx}=\norm{S(S^{n-1}x)}=\norm{S^{n-1}x}=\norm x$. Conversely, $n=1$ gives
+$\norm{Sz}=\norm z$ for all $z$, and by polarisation
+$(Sx,Sy)=\frac14(\norm{S(x+y)}^2-\norm{S(x-y)}^2)=\frac14(\norm{x+y}^2-\norm{x-y}^2)=(x,y)$.
+
+\begin{bkexercise}{3.4}{Prescribing one value}
+If $x\ne0$ in $X$ and $y\in Y$, there is $T\in\mathcal L(X,Y)$ with $Tx=y$.
+\end{bkexercise}
+\solutionhead
+By Hahn--Banach there is $\phi\in X^*$ with $\phi(x)=\norm x$ and $\norm\phi=1$
+(Corollary~\bookref{hahn-banach:cor:norming}). Let $Tz=\phi(z)y/\norm x$; then $T$ is linear
+and bounded, $\norm T\le\norm y/\norm x$, and $Tx=y$.
+
+\begin{bkexercise}{3.5}{The canonical embedding}
+For a Banach space $X$, (a) $j\colon X\to X^{**}$ is an injective bounded linear map;
+(b) $j(X)$ is closed.
+\end{bkexercise}
+\solutionhead
+(a) $(jx)(\phi)=\phi(x)$ is linear in $\phi$ and $\abs{(jx)(\phi)}\le\norm\phi\norm x$, so
+$jx\in X^{**}$ with $\norm{jx}\le\norm x$; $j$ is linear in $x$. By
+Corollary~\bookref{hahn-banach:cor:norming}, there is $\phi$ of norm $1$ with
+$\phi(x)=\norm x$, so $\norm{jx}=\norm x$: $j$ is an isometry, hence injective.
+(b) If $jx_n\to\Phi$ in $X^{**}$, $(jx_n)$ is Cauchy, so $(x_n)$ is Cauchy ($j$ is
+isometric) and converges to some $x$; by continuity $jx_n\to jx$, so $\Phi=jx\in j(X)$
+(Exercise~1.10).
+
+\begin{bkexercise}{3.6}{Completeness of the target}
+If $\mathcal L(X,Y)$ is a Banach space (and $X\ne\{0\}$), then $Y$ is a Banach space.
+\end{bkexercise}
+\solutionhead
+(If $X=\{0\}$, $\mathcal L(X,Y)=\{0\}$ is complete whatever $Y$ is, so the hypothesis
+$X\ne\{0\}$ is needed.) Choose a unit vector $x_0$ and $\phi\in X^*$ with $\phi(x_0)=1$,
+$\norm\phi=1$. For $y\in Y$ let $T_y=\phi(\cdot)y$; then $\norm{T_y}=\norm y$ and $T_yx_0=y$.
+If $(y_n)$ is Cauchy in $Y$, $(T_{y_n})$ is Cauchy in $\mathcal L(X,Y)$, converges to some $T$,
+and $y_n=T_{y_n}x_0\to Tx_0$. So $Y$ is complete.
+
+\begin{bkexercise}{3.7}{Open maps}
+$T\in\mathcal L(X,Z)$ is open iff the image of the open unit ball is open.
+\end{bkexercise}
+\solutionhead
+One direction is the definition. Conversely, let $U$ be open and $x\in U$, with
+$B(x,r)\subseteq U$. Then $T(B(x,r))=Tx+rT(B(0,1))$ is open, as the image of an open set
+under the homeomorphism $z\mapsto Tx+rz$ of $Z$, and it contains $Tx$. So $T(U)$, the union of
+such sets, is open. (Completeness is not needed.)
+
+\begin{bkexercise}{3.8}{Adjoint of a product}
+For $S\in\mathcal L(X,Y)$, $T\in\mathcal L(Y,Z)$, $(TS)^*=S^*T^*$.
+\end{bkexercise}
+\solutionhead
+For $\phi\in Z^*$ and $x\in X$, $((TS)^*\phi)(x)=\phi(TSx)=(T^*\phi)(Sx)=(S^*T^*\phi)(x)$.
+
+\begin{bkexercise}{3.9}{Sublinear functionals as suprema}
+A sublinear $p$ is the maximum of the linear functionals below it; conversely a
+(finite) supremum of linear functionals is sublinear.
+\end{bkexercise}
+\solutionhead
+Fix $x_0$. On $\R x_0$ let $f(tx_0)=tp(x_0)$. Then $f\le p$ there: for $t\ge0$,
+$f(tx_0)=p(tx_0)$; for $t<0$, $tp(x_0)\le\abs tp(-x_0)=p(tx_0)$, because
+$0=p(0)\le p(x_0)+p(-x_0)$. By the extension theorem there is a linear $F\le p$ on $V$ with
+$F(x_0)=p(x_0)$; so the supremum is attained and equals $p(x_0)$. Conversely, if
+$q=\sup_{f\in A}f$ is finite, $q(tx)=tq(x)$ for $t\ge0$, and
+$f(x+y)=f(x)+f(y)\le q(x)+q(y)$ for each $f\in A$, so $q(x+y)\le q(x)+q(y)$.
+
+\begin{bkexercise}{3.10}{Fekete's lemma}
+If $a_{m+n}\le a_m+a_n$ and $(a_n/n)$ is bounded below, then $a_n/n\to\inf_na_n/n$.
+\end{bkexercise}
+\solutionhead
+Let $\alpha=\inf_na_n/n$, finite by hypothesis. Fix $m$ and write $n=km+r$ with
+$0\le r<m$. By subadditivity $a_n\le ka_m+a_r$ (with $a_0=0$, i.e.\ no term when $r=0$).
+Then $\frac{a_n}n\le\frac{km}n\cdot\frac{a_m}m+\frac{\max_{r<m}\abs{a_r}}n$, and as $n\to\infty$,
+$km/n\to1$; so $\limsup_na_n/n\le a_m/m$. Taking the infimum over $m$,
+$\limsup a_n/n\le\alpha\le\liminf a_n/n$.
+
+\begin{bkexercise}{3.11}{Averaging a sublinear functional}
+Let $p$ be sublinear and $T$ linear with $p(Tx)=p(x)$. Then
+$q(x)=\lim_n\frac1np(x+Tx+\dots+T^{n-1}x)$ exists and is sublinear with $q\le p$; and a
+linear $f\le p$ is $T$-invariant iff $f\le q$.
+\end{bkexercise}
+\solutionhead
+Let $S_n=I+T+\dots+T^{n-1}$ and $a_n=p(S_nx)$. Since $S_{m+n}=S_m+T^mS_n$ and
+$p(T^my)=p(y)$, $a_{m+n}\le a_m+a_n$. Also $p(y)\ge-p(-y)$, so
+$a_n\ge-p(-S_nx)\ge-\sum_{k<n}p(-T^kx)=-np(-x)$. By Fekete, $q(x)=\lim a_n/n=\inf a_n/n$
+exists, and $q(x)\le a_1=p(x)$. Positive homogeneity is clear, and
+$p(S_n(x+y))\le p(S_nx)+p(S_ny)$ gives subadditivity.
+
+If $f\le p$ is $T$-invariant, $f(x)=\frac1nf(S_nx)\le\frac1np(S_nx)$, so $f\le q$. Conversely,
+if $f\le q$: $S_n(x-Tx)=x-T^nx$, so $q(x-Tx)=\lim\frac1np(x-T^nx)\le
+\lim\frac1n(p(x)+p(-x))=0$, using $p(-T^nx)=p(-x)$; similarly $q(Tx-x)\le0$. Hence
+$f(x-Tx)\le0$ and $f(Tx-x)\le0$, so $f(Tx)=f(x)$.
+
+\begin{bkexercise}{3.12}{Characterising Banach limits}
+A linear functional $L$ on $\ell_\infty$ is a Banach limit iff $L(\xi)\le
+\limsup_{n\to\infty}\sup_k\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$ for all $\xi$.
+\end{bkexercise}
+\solutionhead
+Write $s_n(\xi)=\sup_k\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$ and $q(\xi)=\limsup_ns_n(\xi)$.
+
+If $L$ is a Banach limit, it is positive with $L(\mathbf1)=1$, so $L(\eta)\le\sup_k\eta_k$
+(apply positivity to $\sup\eta\cdot\mathbf1-\eta$). By shift invariance,
+$L(\xi)=L(\frac1n\sum_{i=1}^nT^i\xi)$, and the $k$-th term of $\frac1n\sum_{i=1}^nT^i\xi$ is
+$\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$. So $L(\xi)\le s_n(\xi)$ for every $n$, and $L\le q$.
+
+Conversely let $L\le q$. If $\xi_j\le M+\eps$ for $j>J$, then for $k\ge J$ the averages are at most
+$M+\eps$, and for $k<J$ at most $\frac Jn\norm\xi_\infty+M+\eps$; so
+$q(\xi)\le\limsup_j\xi_j$. Hence $L(\xi)\le\limsup\xi_j$ and, applied to $-\xi$,
+$L(\xi)\ge\liminf\xi_j$: $L$ is positive and equals the limit on convergent sequences.
+Finally, the averages of $\xi-T\xi$ are $\frac1n(\xi_{k+1}-\xi_{k+n+1})$, at most
+$\frac2n\norm\xi_\infty$, so $q(\xi-T\xi)\le0$ and $q(T\xi-\xi)\le0$; hence $L(T\xi)=L(\xi)$.
+
+\begin{bkexercise}{3.13}{Almost convergence}
+(a) $\xi$ has $L(\xi)=\alpha$ for every Banach limit $L$ iff
+$\lim_n\sup_k\abs{\frac1n(\xi_{k+1}+\dots+\xi_{k+n})-\alpha}=0$. (b) $(\sin n\theta)_n$ is almost
+convergent to $0$.
+\end{bkexercise}
+\solutionhead
+(a) Let $s_n$, $q$ be as in Exercise~3.12 and $i_n(\xi)=-s_n(-\xi)=\inf_k(\text{averages})$.
+The sequence $ns_n(\xi)$ is subadditive (a window of length $m+n$ splits into windows of
+lengths $m$ and $n$) and $s_n\ge-\norm\xi_\infty$, so by Fekete $s_n(\xi)\to q(\xi)=\inf_ns_n(\xi)$;
+likewise $i_n(\xi)\to\underline q(\xi)=\sup_ni_n(\xi)=-q(-\xi)$.
+The set of values $L(\xi)$ over Banach limits $L$ is the interval $[\underline q(\xi),q(\xi)]$:
+every Banach limit satisfies $L\le q$, hence $L(\xi)\ge-q(-\xi)$; and for $c$ in the interval,
+$f(t\xi)=tc$ satisfies $f\le q$ on $\R\xi$ ($tc\le tq(\xi)$ for $t\ge0$, $tc\le\abs tq(-\xi)$
+for $t<0$), so its extension $F\le q$ is a Banach limit with $F(\xi)=c$ (Exercise~3.12). So all
+Banach limits take the value $\alpha$ iff $q(\xi)=\underline q(\xi)=\alpha$, iff $s_n(\xi)\to\alpha$
+and $i_n(\xi)\to\alpha$, iff $\sup_k\abs{\text{average}-\alpha}=\max(s_n-\alpha,\alpha-i_n)\to0$.
+
+(b) If $\theta\in2\pi\Z$ the sequence is $0$. Otherwise, for all $k$,
+$\abs{\sum_{j=k+1}^{k+n}e^{ij\theta}}=\abs{\frac{e^{in\theta}-1}{e^{i\theta}-1}}\le
+\frac2{\abs{e^{i\theta}-1}}$, and the window sums of $\sin j\theta$ are the imaginary parts;
+so $\sup_k\abs{\text{average}}\le\frac2{n\abs{e^{i\theta}-1}}\to0$.
+
+\begin{bkexercise}{3.14}{Banach limits are not multiplicative}
+For every Banach limit $L$ there are $x,y\in\ell_\infty$ with $L(xy)\ne L(x)L(y)$.
+\end{bkexercise}
+\solutionhead
+Let $x=(1,0,1,0,\dots)$ and $y=Tx=(0,1,0,1,\dots)$. Then $xy=0$, so $L(xy)=0$; and
+$x+y=\mathbf1$ with $L(y)=L(Tx)=L(x)$, so $L(x)=L(y)=\frac12$ and $L(x)L(y)=\frac14$.
+
+\begin{bkexercise}{3.15}{The averaged inner product}
+In the proof of Proposition~3.21, $\langle x,y\rangle=L((S^nx,S^ny)_n)$ is an inner product.
+\end{bkexercise}
+\solutionhead
+The sequence is bounded by $C^2\norm x\norm y$, so $L$ applies. Bilinearity and symmetry
+follow from those of $(\cdot,\cdot)$ and the linearity of $L$. For positivity,
+$\norm{S^nx}^2\ge c^2\norm x^2$ for all $n$, so by positivity of $L$ and $L(\mathbf1)=1$,
+$\langle x,x\rangle=L((\norm{S^nx}^2)_n)\ge c^2\norm x^2$, which is positive for $x\ne0$.
+
+\begin{bkexercise}{3.16}{Extensions from $c_0$}
+A bounded linear functional on (real) $c_0$ has a unique norm-preserving extension to
+$\ell_\infty$.
+\end{bkexercise}
+\solutionhead
+Write $f(x)=\sum_kx_ky_k$ with $y\in\ell_1$, $\norm f=\norm y_1$ (Exercise~2.2), and let $F$ be
+a norm-preserving extension. Let $z\in\ell_\infty$ with $\norm z_\infty\le1$ and $z_k=0$ for
+$k\le N$, and let $u=\sum_{k\le N}\operatorname{sgn}(y_k)e_k\in c_0$. For $\abs t\le1$,
+$\norm{u+tz}_\infty\le1$, so
+\[
+  \sum_{k\le N}\abs{y_k}+tF(z)=F(u+tz)\le\norm F=\sum_k\abs{y_k},
+\]
+whence $\abs{F(z)}\le\sum_{k>N}\abs{y_k}$. For any $x\in\ell_\infty$, splitting
+$x=\sum_{k\le N}x_ke_k+z$ with $z$ the tail, $\abs{F(x)-\sum_{k\le N}x_ky_k}\le\norm x_\infty
+\sum_{k>N}\abs{y_k}\to0$. So $F(x)=\sum_kx_ky_k$: the extension is unique.
+
+\begin{bkexercise}{3.17}{Many extensions in $\ell_1$}
+$E=\{x\in\ell_1:x_{2k-1}=0\ \forall k\}$ is closed in $\ell_1$, and every non-zero
+$g\in E^*$ has more than one norm-preserving extension to $\ell_1$.
+\end{bkexercise}
+\solutionhead
+$E$ is the intersection of the kernels of the continuous coordinate functionals
+$x\mapsto x_{2k-1}$, hence closed. $E$ is isometric to $\ell_1$ through the even coordinates,
+so $g(x)=\sum_kx_{2k}b_k$ with $b\in\ell_\infty$ and $\norm g=\norm b_\infty=M>0$. A functional
+$z\in\ell_\infty=\ell_1^*$ extends $g$ iff $z_{2k}=b_k$ for all $k$, and has norm $M$ iff
+moreover $\abs{z_{2k-1}}\le M$ for all $k$. Choosing $z_1=0$ or $z_1=M$ (and the other odd
+coordinates $0$) gives two different norm-preserving extensions.
+
+\begin{bkexercise}{3.18}{A unique extension in $L_2$}
+On $E=\{f\in L_2(0,1):\int_0^1xf(x)\,dx=0\}$, let $\Lambda(f)=\int_0^1x^2f(x)\,dx$. Find its
+norm-preserving extension to $L_2(0,1)$ and $\norm\Lambda$.
+\end{bkexercise}
+\solutionhead
+$E=\{x\}^\perp$ is closed, and for $f\in E$ and every $a$, $\Lambda(f)=\int(x^2+ax)f$. The
+extension $F_a(f)=\int(x^2+ax)f$ has norm $\norm{x^2+ax}_2$, smallest when $x^2+ax\perp x$,
+that is $\frac14+\frac a3=0$, $a=-\frac34$; then $g(x)=x^2-\frac34x$ is the projection of $x^2$ on
+$E$, and $\Lambda=\inner\cdot g$ on $E$ with $g\in E$, so $\norm\Lambda=\norm g_2$. By
+Corollary~\bookref{inner-products:cor:reflexive}~(iii) this is the unique norm-preserving
+extension: $F(f)=\int_0^1(x^2-\frac34x)f(x)\,dx$. Finally
+\[
+  \norm g_2^2=\int_0^1\Bigl(x^4-\frac32x^3+\frac9{16}x^2\Bigr)dx=\frac15-\frac38+\frac3{16}
+  =\frac1{80},
+\]
+so $\norm\Lambda=\frac1{\sqrt{80}}=\frac1{4\sqrt5}$.
