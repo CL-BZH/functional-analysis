@@ -62,7 +62,7 @@ sections that Sasane flags as optional.
 | | Chapter | Status | Sasane | Bowers & Kalton | Jacob & Evans | Other |
 |---|---|---|---|---|---|---|
 | | **Part I — Banach Spaces and Operators** | | | | | |
-| 1 | Normed and Banach Spaces | planned | 1.1–1.5 | 1, 2.1–2.3 | 2, 3 | — |
+| 1 | Normed and Banach Spaces | drafted | 1.1–1.5 | 1, 2.1–2.3 | 2, 3 | — |
 | 2 | Bounded Linear Operators | planned | 2.1–2.4 | 1 | 4 | — |
 | 3 | The Hahn–Banach Theorems and Duality | planned | 2.7 (\*) | 3.1–3.8 | 5 | — |
 | 4 | Consequences of Completeness | planned | 2.5 (\*) | 4.1–4.4 | 6 | — |

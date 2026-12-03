@@ -1,25 +1,703 @@
-% Chapter 1: Normed and Banach Spaces -- not written yet
+% Chapter 1: Normed and Banach Spaces
 \chapter{Normed and Banach Spaces}
 \label{ch:normed-spaces}
 \chaptersubtitle{Vector spaces with a length}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item norms and the metric they define; Banach spaces
-  \item the series criterion for completeness
-  \item the spaces $\ell^p$, $c_0$, $c$, $C(K)$, $L^p$; the H\"older and
-        Minkowski inequalities
-  \item subspaces, quotients and products
-  \item finite-dimensional spaces; Riesz's lemma (from Topology)
-  \item separability
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+Functional analysis studies vector spaces whose elements are functions or
+sequences, so that a single point of the space is a whole curve, signal or
+model. To do analysis in such a space we need a notion of size, and the
+simplest one that is compatible with the linear structure is a
+\emph{norm}. A norm defines a metric, so everything from \emph{Topology}
+applies: convergence, continuity, completeness, compactness. What is new is
+the interplay between the metric and the linear operations, and the fact
+that the spaces are infinite-dimensional, where closed bounded sets are no
+longer compact and where different norms can define different
+convergences. The central notion of this chapter is that of a
+\emph{Banach space}, a normed space that is complete. We meet the
+sequence spaces $\ell^p$ and $c_0$, the function spaces $\Cont(K)$ and
+$L^p$, and we prove a criterion for completeness with series that will be
+used throughout the book. In machine learning, the parameters of a model,
+the model itself and the data distribution are all points of normed
+spaces, and the choice of norm (as in $\ell^1$ or $\ell^2$ regularization)
+shapes what is learned.
 
+You will learn:
+\begin{itemize}
+  \item norms, the metric they define, and how the norm interacts with
+        the linear operations;
+  \item the inequalities of Young, H\"older and Minkowski, and the
+        sequence spaces $\ell^p$;
+  \item Banach spaces, examples and counterexamples;
+  \item the series criterion: a normed space is complete if and only if
+        every absolutely convergent series converges;
+  \item subspaces, products and quotients of normed spaces;
+  \item finite-dimensional spaces and separability.
+\end{itemize}
+\prerequisites{Linear algebra; metric spaces, completeness and compactness
+(\emph{Topology}, Part~I); for $L^p$ only, the Lebesgue integral
+(\emph{Measure Theory}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Norms}
+\label{normed-spaces:sec:norms}
+% =====================================================================
+
+Throughout, $\K$ is $\R$ or $\C$, and vector spaces are over $\K$.
+
+\begin{definition}[Norm, normed space]
+\label{normed-spaces:def:norm}
+A \emph{norm} on a vector space $X$ is a map $\norm\cdot\colon X\to
+[0,\infty)$ such that, for all $x,y\in X$ and $\lambda\in\K$:
+\begin{enumerate}[label=(N\arabic*)]
+  \item $\norm x=0$ only if $x=0$;
+  \item $\norm{\lambda x}=\abs\lambda\norm x$ (homogeneity);
+  \item $\norm{x+y}\le\norm x+\norm y$ (triangle inequality).
+\end{enumerate}
+A \emph{normed space} is a vector space with a norm. A map satisfying
+(N2) and (N3) but perhaps not (N1) is a \emph{seminorm}.
+\end{definition}
+
+By (N2) with $\lambda=0$, $\norm0=0$; so a norm vanishes exactly at $0$.
+
+\begin{proposition}[The metric of a norm]
+\label{normed-spaces:prop:metric}
+In a normed space $X$, $d(x,y)=\norm{x-y}$ is a metric, and
+\begin{enumerate}[label=(\roman*)]
+  \item it is translation invariant, $d(x+z,y+z)=d(x,y)$, and homogeneous,
+        $d(\lambda x,\lambda y)=\abs\lambda d(x,y)$;
+  \item $\abs{\norm x-\norm y}\le\norm{x-y}$, so the norm is
+        $1$-Lipschitz;
+  \item addition $X\times X\to X$ and scalar multiplication $\K\times X\to
+        X$ are continuous;
+  \item balls are convex, and $\ball xr=x+r\,\ball01$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$d(x,y)=0$ iff $x-y=0$ by (N1). Symmetry: $d(y,x)=\norm{(-1)(x-y)}=
+\abs{-1}\norm{x-y}=d(x,y)$ by (N2). Triangle inequality:
+$d(x,z)=\norm{(x-y)+(y-z)}\le\norm{x-y}+\norm{y-z}$ by (N3).
+
+(i) $(x+z)-(y+z)=x-y$ and $\lambda x-\lambda y=\lambda(x-y)$.
+
+(ii) $\norm x=\norm{(x-y)+y}\le\norm{x-y}+\norm y$ gives $\norm x-\norm y\le
+\norm{x-y}$; exchanging $x$ and $y$ gives $\norm y-\norm x\le\norm{x-y}$.
+
+(iii) For addition,
+$\norm{(x+y)-(x_0+y_0)}\le\norm{x-x_0}+\norm{y-y_0}$. For scalar
+multiplication,
+\[
+  \norm{\lambda x-\lambda_0x_0}
+  =\norm{\lambda(x-x_0)+(\lambda-\lambda_0)x_0}
+  \le\abs\lambda\norm{x-x_0}+\abs{\lambda-\lambda_0}\norm{x_0},
+\]
+and $\abs\lambda\le\abs{\lambda_0}+1$ when $\abs{\lambda-\lambda_0}\le1$, so the
+right side tends to $0$ as $(\lambda,x)\to(\lambda_0,x_0)$.
+
+(iv) If $\norm{y-x}<r$, $\norm{z-x}<r$ and $t\in[0,1]$, then
+\[
+  \norm{(1-t)y+tz-x}=\norm{(1-t)(y-x)+t(z-x)}<(1-t)r+tr=r .
+\]
+And $y\in\ball xr$
+iff $\norm{(y-x)/r}<1$, that is, $y\in x+r\,\ball01$.
+\end{proof}
+
+\begin{intuition}
+A norm measures the length of a vector; the metric measures the length of
+the difference. Because the metric is translation invariant and
+homogeneous, the whole geometry of a normed space is determined by its
+open unit ball $\ball01$: every other ball is a translated, rescaled copy.
+Not every metric on a vector space comes from a norm
+(\cref{normed-spaces:exr:metric-from-norm}).
+\end{intuition}
+
+Every notion of \emph{Topology} for metric spaces (open and closed sets,
+convergence, Cauchy sequences, continuity, compactness) applies to a
+normed space with this metric, and we use it without further comment.
+In particular $x_n\to x$ means $\norm{x_n-x}\to0$.
+
+\begin{example}[First examples]
+\label{normed-spaces:ex:first}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item On $\K^n$, for $1\le p<\infty$, $\norm x_p=\bigl(\sum_{k=1}^n
+        \abs{x_k}^p\bigr)^{1/p}$, and $\norm x_\infty=\max_k\abs{x_k}$.
+        For $p=1,2,\infty$ the triangle inequality is elementary; for other
+        $p$ it is Minkowski's inequality
+        (\cref{normed-spaces:thm:minkowski}).
+  \item For a set $S$, the space $\Bnd(S)$ of bounded functions
+        $f\colon S\to\K$ with $\norm f_\infty=\sup_{s\in S}\abs{f(s)}$.
+        For a compact space $K$, the subspace $\Cont(K)$ of continuous
+        functions, with the same norm (a maximum, by compactness).
+  \item On $\Cont^1[a,b]$, the continuously differentiable functions,
+        $\norm f_{1,\infty}=\norm f_\infty+\norm{f'}_\infty$. Here $\norm
+        f_\infty$ alone is also a norm, but it does not control
+        derivatives (\cref{normed-spaces:exr:c1}).
+  \item On $\Cont[a,b]$, $\norm f_1=\int_a^b\abs f$ is a norm: if
+        $\int_a^b\abs f=0$ with $\abs f$ continuous and non-negative, then
+        $f=0$ (if $\abs{f(t_0)}>0$, then $\abs f>\frac12\abs{f(t_0)}$ on an
+        interval around $t_0$, whose contribution to the integral is
+        positive).
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{The inequalities of H\"older and Minkowski}
+\label{normed-spaces:sec:holder}
+% =====================================================================
+
+For $1<p<\infty$, the \emph{conjugate exponent} $q$ is defined by
+$\frac1p+\frac1q=1$, that is $q=\frac p{p-1}$; we also pair $p=1$ with
+$q=\infty$ and $p=\infty$ with $q=1$. For instance $2$ is its own
+conjugate, and $3$ and $\frac32$ are conjugate.
+
+\begin{lemma}[Young's inequality]
+\label{normed-spaces:lem:young}
+If $1<p<\infty$, $\frac1p+\frac1q=1$ and $a,b\ge0$, then
+\[
+  ab\le\frac{a^p}p+\frac{b^q}q .
+\]
+\end{lemma}
+
+\begin{proof}
+If $a=0$ or $b=0$ the left side is $0$. Otherwise write $a^p=e^s$ and
+$b^q=e^t$. The exponential is convex and $\frac1p+\frac1q=1$, so
+\[
+  ab=e^{s/p+t/q}\le\frac1pe^s+\frac1qe^t=\frac{a^p}p+\frac{b^q}q .
+  \qedhere
+\]
+\end{proof}
+
+For a sequence $x=(x_k)_{k\ge1}$ of scalars we write, for $1\le p<\infty$
+and for $p=\infty$,
+\[
+  \norm x_p=\Bigl(\sum_{k=1}^\infty\abs{x_k}^p\Bigr)^{1/p}\in[0,\infty],
+  \qquad
+  \norm x_\infty=\sup_k\abs{x_k}\in[0,\infty].
+\]
+Finite sequences ($\K^n$) are the special case where $x_k=0$ for $k>n$.
+
+\begin{theorem}[H\"older's inequality]
+\label{normed-spaces:thm:holder}
+Let $1\le p\le\infty$ with conjugate exponent $q$. For all sequences $x$,
+$y$,
+\[
+  \sum_{k=1}^\infty\abs{x_ky_k}\le\norm x_p\norm y_q ,
+\]
+whenever the right side is finite.
+\end{theorem}
+
+\begin{proof}
+\emph{$p=1$, $q=\infty$}: $\abs{x_ky_k}\le\abs{x_k}\norm y_\infty$; sum over
+$k$. The case $p=\infty$ is symmetric.
+
+\emph{$1<p<\infty$.} If $\norm x_p=0$ or $\norm y_q=0$, then $x=0$ or
+$y=0$ and both sides vanish. Otherwise let $u_k=\abs{x_k}/\norm x_p$ and
+$v_k=\abs{y_k}/\norm y_q$, so that $\sum_ku_k^p=1$ and $\sum_kv_k^q=1$. By
+Young's inequality, $u_kv_k\le\frac{u_k^p}p+\frac{v_k^q}q$; summing over
+$k$,
+\[
+  \sum_ku_kv_k\le\frac1p+\frac1q=1 .
+\]
+Multiplying by $\norm x_p\norm y_q$ gives the inequality.
+\end{proof}
+
+\begin{theorem}[Minkowski's inequality]
+\label{normed-spaces:thm:minkowski}
+For $1\le p\le\infty$ and sequences $x$, $y$,
+$\norm{x+y}_p\le\norm x_p+\norm y_p$.
+\end{theorem}
+
+\begin{proof}
+For $p=1$ and $p=\infty$ this follows from $\abs{x_k+y_k}\le\abs{x_k}+
+\abs{y_k}$. Let $1<p<\infty$, and assume the right side is finite.
+
+\emph{Finite sums first.} Fix $n$ and write $S=\sum_{k=1}^n\abs{x_k+y_k}^p$.
+Since $\abs{x_k+y_k}^p\le\abs{x_k}\abs{x_k+y_k}^{p-1}+\abs{y_k}
+\abs{x_k+y_k}^{p-1}$, H\"older's inequality (for finite sums) with the
+exponents $p$ and $q=\frac p{p-1}$, for which $(p-1)q=p$, gives
+\[
+  S\le\Bigl(\sum_{k=1}^n\abs{x_k}^p\Bigr)^{1/p}S^{1/q}
+  +\Bigl(\sum_{k=1}^n\abs{y_k}^p\Bigr)^{1/p}S^{1/q}
+  \le(\norm x_p+\norm y_p)\,S^{1/q} .
+\]
+If $S>0$, divide by $S^{1/q}$: as $1-\frac1q=\frac1p$, we get
+$S^{1/p}\le\norm x_p+\norm y_p$. This also holds if $S=0$.
+
+\emph{Then the limit.} The partial sums $S=S_n$ increase with $n$ and are
+bounded by $(\norm x_p+\norm y_p)^p$, so $\norm{x+y}_p=\lim_nS_n^{1/p}\le
+\norm x_p+\norm y_p$.
+\end{proof}
+
+\begin{definition}[Sequence spaces]
+\label{normed-spaces:def:lp}
+For $1\le p\le\infty$, $\ell^p$ is the set of sequences of scalars with
+$\norm x_p<\infty$, with the norm $\norm\cdot_p$. Further,
+\begin{itemize}
+  \item $c_0$ is the set of sequences converging to $0$;
+  \item $c$ is the set of convergent sequences;
+  \item $c_{00}$ is the set of sequences with finitely many non-zero terms;
+\end{itemize}
+all three with the norm $\norm\cdot_\infty$.
+\end{definition}
+
+By Minkowski's inequality, $\ell^p$ is closed under addition, and it is
+clearly closed under scalar multiplication; the norm axioms then follow
+from Minkowski's inequality and the corresponding properties of absolute
+values. A convergent sequence is bounded, so
+$c_{00}\subset c_0\subset c\subset\ell^\infty$, and these are subspaces.
+The $\ell^p$ spaces are nested:
+
+\begin{proposition}[Inclusions]
+\label{normed-spaces:prop:inclusions}
+If $1\le p<q\le\infty$, then $\ell^p\subset\ell^q$ and $\norm x_q\le\norm
+x_p$; the inclusion is strict.
+\end{proposition}
+
+\begin{proof}
+For $q=\infty$: $\abs{x_k}^p\le\sum_j\abs{x_j}^p$, so $\abs{x_k}\le\norm
+x_p$. Let $q<\infty$ and $x\ne0$ with $\norm x_p<\infty$. The sequence
+$u=x/\norm x_p$ has $\norm u_p=1$, so $\abs{u_k}\le1$ for all $k$, hence
+$\abs{u_k}^q\le\abs{u_k}^p$, and $\norm u_q^q\le\norm u_p^p=1$. So $\norm
+u_q\le1$, that is $\norm x_q\le\norm x_p$ by homogeneity. The sequence
+$x_k=k^{-1/p}$ is in $\ell^q$ (as $\sum_kk^{-q/p}$ converges for
+$\frac qp>1$, and $x\in\ell^\infty$) but not in $\ell^p$ (as $\sum_kk^{-1}$
+diverges).
+\end{proof}
+
+\begin{example}[Comparing norms on $\K^n$]
+\label{normed-spaces:ex:compare}
+On $\K^n$ the inequalities reverse direction up to constants: for $x\in
+\K^n$, H\"older's inequality with $y=(1,\dots,1)$ gives
+$\norm x_1\le n^{1/2}\norm x_2$, and $\norm x_2\le n^{1/2}\norm x_\infty$.
+For $n=100$ and $x=(1,\dots,1)$: $\norm x_1=100$, $\norm x_2=10$, $\norm
+x_\infty=1$, so both inequalities are equalities. The constants grow with
+$n$, which is a first sign that in infinite dimension the norms will not be
+equivalent.
+\end{example}
+
+\begin{pitfall}[Exponents below one]
+For $0<p<1$, the formula $\norm x_p$ is not a norm: on $\R^2$ with
+$p=\frac12$, $\norm{(1,0)}_p=\norm{(0,1)}_p=1$ while
+$\norm{(1,1)}_p=(1+1)^2=4>2$. The ``unit ball'' is not convex
+(\cref{normed-spaces:exr:p-less-one}), which by
+\cref{normed-spaces:prop:metric}~(iv) rules out every norm with this ball.
+\end{pitfall}
+
+\paragraph{Function spaces $L^p$.} For a measure space $(\Omega,\Sigma,\mu)$
+and $1\le p<\infty$, $L^p(\mu)$ is the space of (classes of almost
+everywhere equal) measurable functions with $\norm f_p=\bigl(\int\abs
+f^p\,d\mu\bigr)^{1/p}<\infty$, and $L^\infty(\mu)$ that of essentially
+bounded functions with $\norm f_\infty=\esssup\abs f$. H\"older's and
+Minkowski's inequalities hold with the same proofs, integrals replacing
+sums, and $\ell^p$ is $L^p$ of the counting measure on $\N$. These spaces
+are the subject of a chapter of \emph{Measure Theory}, and we quote from
+there what we need: $L^p(\mu)$ is a normed space, and it is complete
+(the Riesz--Fischer theorem).
+
+% =====================================================================
+\section{Banach spaces}
+\label{normed-spaces:sec:banach}
+% =====================================================================
+
+\begin{definition}[Banach space]
+\label{normed-spaces:def:banach}
+A \emph{Banach space} is a normed space that is complete for the metric of
+its norm.
+\end{definition}
+
+\begin{theorem}[The spaces $\ell^p$ are complete]
+\label{normed-spaces:thm:lp-complete}
+For $1\le p\le\infty$, $\ell^p$ is a Banach space.
+\end{theorem}
+
+\begin{proof}
+Let $(x^{(n)})_n$ be a Cauchy sequence in $\ell^p$, and let $\eps>0$.
+Choose $N$ such that
+\[
+  \norm{x^{(n)}-x^{(m)}}_p<\eps\qquad\text{for all }m,n\ge N.
+\]
+
+\emph{A candidate limit.} For each $k$, we have
+$\abs{x^{(n)}_k-x^{(m)}_k}\le\norm{x^{(n)}-x^{(m)}}_p$
+(\cref{normed-spaces:prop:inclusions}), so
+$(x^{(n)}_k)_n$ is a Cauchy sequence of scalars; let $x_k$ be its limit
+and $x=(x_k)_k$.
+
+\emph{Case $p<\infty$.} For every $K$ and $m,n\ge N$,
+$\sum_{k=1}^K\abs{x^{(n)}_k-x^{(m)}_k}^p<\eps^p$. Letting $m\to\infty$ in
+this finite sum gives $\sum_{k=1}^K\abs{x^{(n)}_k-x_k}^p\le\eps^p$, and
+letting $K\to\infty$ gives $\norm{x^{(n)}-x}_p\le\eps$ for $n\ge N$. In
+particular $x^{(N)}-x\in\ell^p$, so $x=x^{(N)}-(x^{(N)}-x)\in\ell^p$, and
+$x^{(n)}\to x$ in $\ell^p$.
+
+\emph{Case $p=\infty$.} For every $k$ and $m,n\ge N$,
+$\abs{x^{(n)}_k-x^{(m)}_k}<\eps$; letting $m\to\infty$,
+$\abs{x^{(n)}_k-x_k}\le\eps$ for all $k$, that is $\norm{x^{(n)}-x}_\infty
+\le\eps$ for $n\ge N$. As before, $x\in\ell^\infty$ and $x^{(n)}\to x$.
+\end{proof}
+
+\begin{proposition}[Closed subspaces]
+\label{normed-spaces:prop:closed-subspace}
+A subspace $M$ of a Banach space $X$ is a Banach space (with the restricted
+norm) if and only if it is closed in $X$. The closure of a subspace is a
+subspace.
+\end{proposition}
+
+\begin{proof}
+A subset of a complete metric space is complete iff it is closed
+(\emph{Topology}, Chapter~9). If $x,y\in\cl M$ and $\lambda\in\K$, choose
+$x_n\to x$ and $y_n\to y$ in $M$; then $x_n+\lambda y_n\in M$ tends to
+$x+\lambda y$ by continuity of the operations
+(\cref{normed-spaces:prop:metric}), so $x+\lambda y\in\cl M$.
+\end{proof}
+
+\begin{example}[Banach spaces]
+\label{normed-spaces:ex:banach}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $\K^n$ with any norm (\cref{normed-spaces:thm:finite-dim}).
+  \item $\Bnd(S)$ and, for a compact space $K$, $\Cont(K)$ with the
+        supremum norm: a uniform limit of bounded (continuous) functions
+        is bounded (continuous), and both spaces are complete
+        (\emph{Topology}, Chapter~9; the proof given there for metric
+        spaces $K$ works for any topological space).
+  \item $c_0$ and $c$ are closed in $\ell^\infty$, hence Banach spaces.
+        For $c_0$: if $x^{(n)}\in c_0$ tends to $x$ in $\ell^\infty$ and
+        $\eps>0$, choose $n$ with $\norm{x^{(n)}-x}_\infty<\frac\eps2$, then
+        $K$ with $\abs{x^{(n)}_k}<\frac\eps2$ for $k\ge K$; so $\abs{x_k}<
+        \eps$ for $k\ge K$, and $x\in c_0$. For $c$, see
+        \cref{normed-spaces:exr:c-closed}.
+  \item $L^p(\mu)$ for $1\le p\le\infty$ (\emph{Measure Theory}).
+\end{enumerate}
+\end{example}
+
+\begin{example}[Normed spaces that are not complete]
+\label{normed-spaces:ex:incomplete}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $c_{00}$ is not closed in $\ell^\infty$: the sequences
+        $x^{(n)}=(1,\frac12,\dots,\frac1n,0,0,\dots)$ are in $c_{00}$ and
+        tend to $(\frac1k)_k\notin c_{00}$, since
+        $\norm{x^{(n)}-(\frac1k)_k}_\infty=\frac1{n+1}$. So $c_{00}$ is not a
+        Banach space.
+  \item $\Cont[0,1]$ with the norm $\norm\cdot_1$ is not complete. Let
+        $f_n$ be $0$ on $[0,\frac12]$, $1$ on $[\frac12+\frac1n,1]$ and
+        linear in between ($n\ge2$). For $m\ge n$, $f_m-f_n$ vanishes
+        outside $[\frac12,\frac12+\frac1n]$ and takes values in $[0,1]$, so
+        $\norm{f_m-f_n}_1\le\frac1n$: the sequence is Cauchy. Suppose
+        $\norm{f_n-f}_1\to0$ with $f$ continuous. For $a\in(\frac12,1]$ and
+        $n$ with $\frac12+\frac1n\le a$,
+        \[
+          \int_a^1\abs{f-1}=\int_a^1\abs{f-f_n}\le\norm{f-f_n}_1\to0,
+        \]
+        so $\int_a^1\abs{f-1}=0$, and $f=1$ on $[a,1]$ by the argument of
+        \cref{normed-spaces:ex:first}~(d). Hence $f=1$ on $(\frac12,1]$.
+        In the same way, $\int_0^{1/2}\abs f\le\norm{f-f_n}_1\to0$ gives
+        $f=0$ on $[0,\frac12]$. Such an $f$ is not continuous at
+        $\frac12$: a contradiction. (Its completion is $L^1[0,1]$.)
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Series}
+\label{normed-spaces:sec:series}
+% =====================================================================
+
+In a normed space a series $\sum_kx_k$ \emph{converges} if its partial sums
+$s_n=\sum_{k=1}^nx_k$ converge, and it is \emph{absolutely convergent} if
+$\sum_k\norm{x_k}<\infty$. Completeness is exactly what makes absolute
+convergence imply convergence.
+
+\begin{theorem}[The series criterion]
+\label{normed-spaces:thm:series}
+A normed space $X$ is complete if and only if every absolutely convergent
+series in $X$ converges. Then $\norm{\sum_kx_k}\le\sum_k\norm{x_k}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Complete $\Rightarrow$ series converge.} For $m>n$,
+\[
+  \norm{s_m-s_n}=\Bigl\|\sum_{k=n+1}^mx_k\Bigr\|\le\sum_{k=n+1}^m\norm{x_k},
+\]
+which is small for large $n$ since $\sum_k\norm{x_k}$ converges. So
+$(s_n)$ is Cauchy and converges. Moreover $\norm{s_n}\le\sum_{k=1}^n
+\norm{x_k}\le\sum_k\norm{x_k}$, and the norm is continuous, so the bound
+passes to the limit.
+
+\emph{Series converge $\Rightarrow$ complete.} Let $(y_n)$ be a Cauchy
+sequence. Choose $n_1<n_2<\cdots$ such that $\norm{y_m-y_n}<2^{-j}$ for
+$m,n\ge n_j$; this is possible by the Cauchy property applied with
+$\eps=2^{-j}$ for $j=1,2,\dots$. Let $x_1=y_{n_1}$ and
+$x_{j+1}=y_{n_{j+1}}-y_{n_j}$. Then $\norm{x_{j+1}}<2^{-j}$, so $\sum_j
+\norm{x_j}<\infty$, and by assumption $\sum_jx_j$ converges. Its partial
+sums telescope: $\sum_{i=1}^jx_i=y_{n_j}$. So the subsequence $(y_{n_j})$
+converges, and a Cauchy sequence with a convergent subsequence converges
+(\emph{Topology}, Chapter~5).
+\end{proof}
+
+\begin{example}[Using the criterion]
+\label{normed-spaces:ex:series}
+In $\Cont[0,1]$ with $\norm\cdot_\infty$, the series
+$\sum_{k\ge1}\frac{\sin(k^2t)}{k^2}$ is absolutely convergent, since
+$\norm{\sin(k^2t)/k^2}_\infty\le\frac1{k^2}$ and $\sum_kk^{-2}=\frac{\pi^2}6
+\approx1.645$. Its sum is therefore a continuous function, of norm at most
+$1.645$. This is the Weierstrass $M$-test, here a corollary of the
+completeness of $\Cont[0,1]$.
+\end{example}
+
+% =====================================================================
+\section{Products and quotients}
+\label{normed-spaces:sec:quotients}
+% =====================================================================
+
+\paragraph{Products.} If $X$ and $Y$ are normed spaces, $\norm{(x,y)}=
+\norm x+\norm y$ is a norm on $X\times Y$, and so are
+$\max\{\norm x,\norm y\}$ and $(\norm x^2+\norm y^2)^{1/2}$; the three are
+equivalent, since
+$\max\{\norm x,\norm y\}\le(\norm x^2+\norm y^2)^{1/2}\le\norm x+\norm y\le
+2\max\{\norm x,\norm y\}$, and they define the product topology. A
+sequence converges iff both components do, so $X\times Y$ is a Banach space
+when $X$ and $Y$ are (\emph{Topology}, Chapter~9).
+
+\paragraph{Quotients.} Let $M$ be a subspace of $X$. The quotient vector
+space $X/M$ consists of the cosets $x+M$, and $\pi\colon X\to X/M$,
+$\pi(x)=x+M$, is linear and onto. We measure a coset by its distance to the
+origin:
+\[
+  \norm{x+M}=\dist(x,M)=\inf_{m\in M}\norm{x-m}.
+\]
+This does not depend on the representative: if $x+M=x'+M$, then
+$x'=x+m_0$ with $m_0\in M$, and $\{x'-m:m\in M\}=\{x-m:m\in M\}$.
+
+\begin{theorem}[Quotient spaces]
+\label{normed-spaces:thm:quotient}
+Let $M$ be a subspace of a normed space $X$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\norm{x+M}$ is a seminorm on $X/M$, and it is a norm if and only
+        if $M$ is closed.
+  \item $\norm{\pi(x)}\le\norm x$, so $\pi$ is continuous; and $\pi$ maps
+        the open unit ball of $X$ onto that of $X/M$.
+  \item If $X$ is a Banach space and $M$ is closed, $X/M$ is a Banach
+        space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) \emph{Homogeneity.} For $\lambda=0$ both sides vanish. For
+$\lambda\ne0$, $\lambda M=M$, so
+$\dist(\lambda x,M)=\inf_m\norm{\lambda x-\lambda m}=\abs\lambda
+\dist(x,M)$. \emph{Triangle inequality.} For $m_1,m_2\in M$,
+$\dist(x+y,M)\le\norm{x+y-m_1-m_2}\le\norm{x-m_1}+\norm{y-m_2}$; take the
+infimum over $m_1$, then over $m_2$. \emph{Definiteness.} $\dist(x,M)=0$
+iff $x\in\cl M$; so $\norm{x+M}=0$ implies $x+M=M$ (the zero coset) for
+every $x$ exactly when $\cl M\subset M$, that is, when $M$ is closed.
+
+(ii) $\dist(x,M)\le\norm{x-0}$. If $\norm{x+M}<1$, some $m\in M$ has
+$\norm{x-m}<1$, and $\pi(x-m)=x+M$.
+
+(iii) We use the series criterion. Let $\sum_k\xi_k$ be absolutely
+convergent in $X/M$. For each $k$, choose $x_k\in X$ with $\pi(x_k)=\xi_k$
+and $\norm{x_k}<\norm{\xi_k}+2^{-k}$ (possible by the definition of the
+infimum). Then $\sum_k\norm{x_k}<\sum_k\norm{\xi_k}+1<\infty$, so
+$\sum_kx_k$ converges in $X$ to some $x$. As $\pi$ is linear and
+continuous, $\sum_{k=1}^n\xi_k=\pi\bigl(\sum_{k=1}^nx_k\bigr)\to\pi(x)$.
+\end{proof}
+
+\begin{example}[A quotient of $\ell^\infty$]
+\label{normed-spaces:ex:quotient}
+In $\ell^\infty/c_0$, the norm of a coset is
+$\norm{x+c_0}=\limsup_k\abs{x_k}$ (\cref{normed-spaces:exr:quotient}).
+For $x=((-1)^k(1+\frac1k))_k$ we have $\norm x_\infty=2$, attained at $k=1$,
+while $\norm{x+c_0}=1$: modulo sequences tending to $0$, only the
+behaviour at infinity counts.
+\end{example}
+
+% =====================================================================
+\section{Finite dimension and separability}
+\label{normed-spaces:sec:finite}
+% =====================================================================
+
+The results of \emph{Topology} on finite-dimensional normed spaces are the
+following.
+
+\begin{theorem}[Finite dimension]
+\label{normed-spaces:thm:finite-dim}
+Let $X$ be a normed space.
+\begin{enumerate}[label=(\roman*)]
+  \item If $X$ is finite-dimensional, all norms on $X$ are equivalent,
+        and $X$ is complete.
+  \item Every finite-dimensional subspace of $X$ is closed.
+  \item (Riesz) The closed unit ball of $X$ is compact if and only if $X$
+        is finite-dimensional.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) and (iii) are proved in \emph{Topology}, Chapter~11: all norms on
+$\K^n$ are equivalent to $\norm\cdot_\infty$, for which $\K^n$ is complete,
+and an equivalent norm has the same Cauchy sequences. (ii) A
+finite-dimensional subspace $F$ is complete by (i), and a complete subset
+of a metric space is closed (\emph{Topology}, Chapter~9).
+\end{proof}
+
+\begin{example}[The unit ball of $\ell^2$]
+\label{normed-spaces:ex:ball}
+The unit vectors $e_n=(0,\dots,0,1,0,\dots)$ of $\ell^p$ satisfy $\norm
+{e_n-e_m}_p=2^{1/p}$ for $n\ne m$ (and $1$ for $p=\infty$). So $(e_n)$ is a
+sequence in the closed unit ball without a convergent subsequence, which
+shows directly that the ball is not compact.
+\end{example}
+
+\begin{definition}[Separable space]
+\label{normed-spaces:def:separable}
+A normed space is \emph{separable} if it has a countable dense subset.
+\end{definition}
+
+\begin{proposition}[Separability of sequence spaces]
+\label{normed-spaces:prop:separable}
+$\ell^p$ ($1\le p<\infty$) and $c_0$ are separable; $\ell^\infty$ is not.
+\end{proposition}
+
+\begin{proof}
+Let $D$ be the set of sequences with finitely many non-zero terms, all in
+$\Q$ (or in $\Q+i\Q$ when $\K=\C$). $D$ is countable, as a countable union
+over $n$ of the countable sets of such sequences vanishing after the
+$n$-th term. Let $x\in\ell^p$, $p<\infty$, and $\eps>0$. Choose $n$ with
+$\sum_{k>n}\abs{x_k}^p<\frac{\eps^p}2$, then rational $d_1,\dots,d_n$ with
+$\abs{x_k-d_k}^p<\frac{\eps^p}{2n}$. For $d=(d_1,\dots,d_n,0,\dots)\in D$,
+\[
+  \norm{x-d}_p^p=\sum_{k\le n}\abs{x_k-d_k}^p+\sum_{k>n}\abs{x_k}^p
+  <\frac{\eps^p}2+\frac{\eps^p}2=\eps^p .
+\]
+For $x\in c_0$ the same works with $\norm\cdot_\infty$: choose $n$ with
+$\abs{x_k}<\eps$ for $k>n$, and $\abs{x_k-d_k}<\eps$ for $k\le n$.
+
+For $\ell^\infty$, the indicator sequences $\ind_A$ of the subsets $A\subset
+\N$ form an uncountable family with $\norm{\ind_A-\ind_B}_\infty=1$ for
+$A\ne B$. A dense set must meet each of the disjoint balls
+$\ball{\ind_A}{\frac12}$, so it is uncountable.
+\end{proof}
+
+$\Cont(K)$ is separable for every compact metric space $K$, by the
+Stone--Weierstrass theorem (\emph{Topology}, Chapter~22); for instance the
+polynomials with rational coefficients are dense in $\Cont[a,b]$.
+
+\begin{mlthread}[Norms on parameters and on models]
+A model with $p$ parameters is a point $\theta\in\R^p$, and regularization
+adds a norm to the loss: $\lambda\norm\theta_2^2$ (ridge regression,
+weight decay) or $\lambda\norm\theta_1$ (the lasso). The unit ball of
+$\norm\cdot_1$ is a polytope whose corners lie on the axes, so the minimizer
+of a smooth loss over an $\ell^1$ ball often sits at a corner, where many
+coordinates vanish: $\ell^1$ regularization produces sparse models. The
+ball of $\norm\cdot_\infty$ describes adversarial perturbations of an image
+that change each pixel by at most $\eps$. One level up, the model itself is
+a function $f\colon\R^d\to\R$, a point of a function space, and the
+expected squared loss $\int\abs{f-f^*}^2\,d\mu$ is the squared distance to
+the target $f^*$ in $L^2(\mu)$, where $\mu$ is the data distribution.
+Which norm is used decides what ``close to the target'' means: a model
+can be close in $L^2(\mu)$ and far in $\norm\cdot_\infty$, if it is wrong
+on a set of small probability.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}lp{0.68\linewidth}@{}}
-Sasane & 1.1--1.5 \\
-Bowers \& Kalton & 1, 2.1--2.3 \\
-Jacob \& Evans & 2, 3 \\
-Other sources & ---
-\end{tabular}
+\textbf{Sasane.} His Chapter~1: vector spaces with the examples $\Cont[a,b]$,
+$\Cont^1[a,b]$, $\ell^p$ and $L^p[a,b]$ (1.1); norms (1.2), with H\"older's
+and Minkowski's inequalities in Exercise~1.8; the topology of a normed
+space (1.3); Banach spaces (1.4), with $\R^d$, $\Cont[a,b]$ and $\ell^p$
+(Theorems~1.5, 1.6, 1.9), absolutely convergent series (Theorem~1.7 and its
+converse, Exercise~1.37), and an application to differential equations
+(Theorem~1.8); compact sets and finite dimension (1.5). Separability is his
+Exercise~1.25, products his Exercise~1.38.
+
+\textbf{Bowers \& Kalton.} Normed and Banach spaces in their Chapter~1
+(Definitions~1.1--1.4); the spaces $\ell^p$, $\ell^\infty$, $c_0$, $c$
+(Section~2.1), $L^p$ and $\Cont(K)$ (2.2), and completeness (2.3), with the
+series criterion (Lemma~2.24, ``Cauchy summability criterion'') and the
+completeness of $L^p$, $L^\infty$ and $\Cont(K)$ (Theorems~2.25--2.27).
+Quotients are in their Section~3.7.
+
+\textbf{Jacob \& Evans.} Their Chapters~2 (infinite-dimensional vector
+spaces) and~3 (Banach spaces).
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A norm defines a translation-invariant, homogeneous metric for
+        which the linear operations are continuous.
+  \item H\"older's and Minkowski's inequalities make $\ell^p$ ($1\le
+        p\le\infty$) normed spaces, nested by $\ell^p\subset\ell^q$ for
+        $p<q$.
+  \item $\ell^p$, $c_0$, $c$, $\Cont(K)$ and $L^p$ are Banach spaces;
+        $c_{00}$ and $(\Cont[0,1],\norm\cdot_1)$ are not.
+  \item A normed space is complete iff every absolutely convergent series
+        converges.
+  \item Closed subspaces, finite products and quotients by closed
+        subspaces of Banach spaces are Banach spaces.
+  \item In finite dimension all norms are equivalent; the closed unit ball
+        is compact only in finite dimension. $\ell^p$ ($p<\infty$), $c_0$
+        and $\Cont[a,b]$ are separable, $\ell^\infty$ is not.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Metrics that come from norms]
+\label{normed-spaces:exr:metric-from-norm}
+Let $d$ be a metric on a vector space $X$. Show that $d(x,y)=\norm{x-y}$
+for some norm if and only if $d$ is translation invariant and homogeneous.
+Deduce that the discrete metric on $\R$ does not come from a norm.
+\end{exercise}
+
+\begin{exercise}[The limit of the $p$-norms]
+\label{normed-spaces:exr:p-limit}
+Let $x\in\ell^{p_0}$ for some $p_0<\infty$. Show that $\norm
+x_p\to\norm x_\infty$ as $p\to\infty$.
+\hint{for $x\ne0$, bound $\norm x_p^p$ above by
+$\norm x_\infty^{p-p_0}\norm x_{p_0}^{p_0}$ and below by
+$\abs{x_k}^p$ for one well-chosen $k$.}
+\end{exercise}
+
+\begin{exercise}[Exponents below one]
+\label{normed-spaces:exr:p-less-one}
+For $0<p<1$, show that $\{x\in\R^2:\abs{x_1}^p+\abs{x_2}^p\le1\}$ is not
+convex, and that $d_p(x,y)=\abs{x_1-y_1}^p+\abs{x_2-y_2}^p$ is nevertheless
+a metric on $\R^2$, translation invariant but not homogeneous.
+\end{exercise}
+
+\begin{exercise}[Density of finite sequences]
+\label{normed-spaces:exr:c00-dense}
+Show that $c_{00}$ is dense in $\ell^p$ for $1\le p<\infty$, and that its
+closure in $\ell^\infty$ is $c_0$.
+\end{exercise}
+
+\begin{exercise}[Convergent sequences]
+\label{normed-spaces:exr:c-closed}
+Show that $c$ is closed in $\ell^\infty$, and that $T(x)=(\lim_kx_k,\
+x_1-\lim_kx_k,\ x_2-\lim_kx_k,\dots)$ is a linear bijection from $c$ onto
+$c_0$ with $\frac12\norm x_\infty\le\norm{Tx}_\infty\le2\norm x_\infty$.
+\end{exercise}
+
+\begin{exercise}[Continuously differentiable functions]
+\label{normed-spaces:exr:c1}
+Show that $\Cont^1[0,1]$ with $\norm f_{1,\infty}=\norm f_\infty+\norm
+{f'}_\infty$ is a Banach space, and that with $\norm f_\infty$ alone it is
+not complete.
+\end{exercise}
+
+\begin{exercise}[The quotient $\ell^\infty/c_0$]
+\label{normed-spaces:exr:quotient}
+Show that $\norm{x+c_0}=\limsup_k\abs{x_k}$ for $x\in\ell^\infty$.
+\end{exercise}
+
+\begin{exercise}[Absolutely convergent Fourier series]
+\label{normed-spaces:exr:abs-fourier}
+Let $\K=\C$ and let $(a_k)_{k\ge1}$ be a sequence with $\sum_k\abs{a_k}<\infty$. Show
+that $f(t)=\sum_ka_ke^{ikt}$ defines a continuous $2\pi$-periodic function
+with $\norm f_\infty\le\sum_k\abs{a_k}$, and that $\norm f_2^2=\int_0^{2\pi}
+\abs f^2=2\pi\sum_k\abs{a_k}^2$ (sum over $k\ge1$).
+\end{exercise}
