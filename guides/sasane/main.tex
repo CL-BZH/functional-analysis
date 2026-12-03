@@ -1,0 +1,77 @@
+% =====================================================================
+%  Reading guide to Sasane, A Friendly Approach to Functional Analysis
+%  Chapter and result numbers of the book "Functional Analysis" are read
+%  from ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\usepackage{longtable}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Functional Analysis": \bookref{label} prints the
+% number of the chapter, section or result; \bookch{label} prints "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Sasane, \emph{A Friendly Approach to Functional Analysis}\\[0.3em]
+  \large Essential Textbooks in Mathematics, World Scientific, 2017\\[1.2em]
+  \normalsize a companion to the book \emph{Functional Analysis}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows Chapters~1 to~6 of Sasane's \emph{A Friendly Approach to
+Functional Analysis}, keeping his chapter numbers. His Chapter~0 is a motivating
+example (an optimal mining problem, solved later with the Euler--Lagrange
+equation of his Chapter~3), and his appendix recalls the Lebesgue integral, as
+\emph{Measure Theory} does for this series. The guide does not explain the
+theory again: that is the job of the book \emph{Functional Analysis}, referred to
+below as \emph{the book}. For each chapter of Sasane it has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to the
+        chapters and results of the book.
+  \item \textbf{What Sasane does differently}: definitions, proof strategies,
+        notation, order of results.
+  \item \textbf{Points to watch}: conventions that differ from the book, and
+        places where his informal style needs a supplement.
+  \item \textbf{Exercises}: Sasane solves all his exercises at the end of his book,
+        in a section of solutions arranged by chapter. The guide therefore does
+        not solve them again. It lists them, each described in our own words and
+        referred to by his number (2.20 is the twentieth exercise of his
+        Chapter~2), and points to the place in the book where the same result is
+        proved or used, or to the exercise of the book that is closest. Starred
+        exercises are marked by Sasane as more demanding.
+\end{itemize}
+
+\paragraph{Notation.} Sasane writes $\mathrm{CL}(X,Y)$ for the bounded (continuous
+linear) operators, which the book writes $\Lin(X,Y)$; $\mathrm{CL}(X)$ for
+$\Lin(X)$; $X'$ for the dual $\dual X$; $\mathrm K(X,Y)$ for the compact
+operators $\mathcal K(X,Y)$; $\ker$ for $\Ker$ and $\operatorname{ran}$ for $\Ran$;
+$\sigma(T)$, $\rho(T)$ as in the book; $T^*$ for the Hilbert space adjoint. His
+inner products are linear in the first argument, as in the book. He mostly works
+over $\R$, switching to $\C$ for spectral theory and quantum mechanics.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+\include{chapters/ch02}
+\include{chapters/ch03}
+\include{chapters/ch04}
+\include{chapters/ch05}
+\include{chapters/ch06}
+
+\backmatter
+\end{document}

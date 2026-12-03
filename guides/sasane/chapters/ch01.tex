@@ -1,0 +1,145 @@
+% Reading guide to Sasane, Chapter 1: Normed and Banach spaces
+\chapter{Normed and Banach Spaces}
+\label{sa1}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Sasane & Topic & The book \\
+\midrule
+1.1 & vector spaces; $\R^d$, $\Cont[a,b]$, $\Cont^1[a,b]$, sequence spaces,
+      $L^p$ & assumed; \bookch{ch:normed-spaces} \\
+1.2 & norms; $\norm\cdot_p$ on $\R^d$ and $\ell^p$; Hölder and Minkowski; the
+      norm of $\Cont^1$ &
+  Definition~\bookref{normed-spaces:def:norm},
+  Theorems~\bookref{normed-spaces:thm:holder},
+  \bookref{normed-spaces:thm:minkowski},
+  Definition~\bookref{normed-spaces:def:lp} \\
+1.3 & open and closed sets, density, separability, Weierstrass's theorem &
+  \emph{Topology}, Chapters~3--4 and~22;
+  Definition~\bookref{normed-spaces:def:separable},
+  Proposition~\bookref{normed-spaces:prop:separable} \\
+1.4 & sequences, Cauchy sequences, Banach spaces; $\R^d$, $\Cont[a,b]$, $\ell^p$
+      complete; absolutely convergent series; existence and uniqueness for
+      ODEs &
+  Definition~\bookref{normed-spaces:def:banach},
+  Theorems~\bookref{normed-spaces:thm:lp-complete},
+  \bookref{normed-spaces:thm:series}; \emph{Topology}, Chapters~9--10 \\
+1.5 & compact sets; Bolzano--Weierstrass; finite-dimensional spaces; the
+      non-compact unit ball of $\ell^2$ and $\Cont[0,1]$ &
+  Theorem~\bookref{normed-spaces:thm:finite-dim}, Example~\bookref{normed-spaces:ex:ball};
+  \emph{Topology}, Chapter~11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Sasane does differently}
+% =====================================================================
+
+\paragraph{Everything from scratch.} Sasane does not assume a course on metric
+spaces: open and closed sets, sequences, completeness of $\R$ (through monotone
+subsequences and Bolzano--Weierstrass, his Theorems~1.2--1.4) and compactness are
+developed inside normed spaces. The book takes these from \emph{Topology} and
+starts directly with norms. If you have read \emph{Topology}, his Sections~1.3 and
+1.5 can be read quickly.
+
+\paragraph{Motivation from optimisation.} His running example is the optimal
+mining problem of his Chapter~0, a minimisation over $\Cont^1[a,b]$; it explains
+his early interest in the $\Cont^1$ norm (his Example~1.10) and in the set of
+functions with prescribed end values, which is an affine subspace rather than a
+subspace (his Exercise~1.3). The book meets these in \bookch{ch:optimisation}.
+
+\paragraph{An application of completeness.} He proves the existence and
+uniqueness theorem for ordinary differential equations (his Theorem~1.8) in the
+section on Banach spaces, by iteration in $\Cont[a,b]$; \emph{Topology},
+Chapter~10, proves it with Banach's fixed point theorem, and the book uses it in
+\bookch{ch:integral-equations} and \bookch{ch:optimal-control}. His Exercise~1.28 shows why a Lipschitz condition is needed.
+
+\paragraph{$L^p$ informally.} His $L^p[a,b]$ (Example~1.6) is introduced before
+the Lebesgue integral, which is only recalled in his appendix; the book quotes
+\emph{Measure Theory} instead.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[The norm of $\Cont^1$]
+Sasane's norm on $\Cont^1[a,b]$ is $\norm x_{1,\infty}=\norm x_\infty+\norm{x'}_\infty$. With
+only $\norm x_\infty$, the space is not complete and differentiation is not
+continuous (the book's Example~\bookref{operators:ex:unbounded}); his
+Exercise~2.3 discusses this choice.
+\end{pitfall}
+
+\begin{pitfall}[Separable is a property of the space]
+Density and separability are defined for subsets of a normed space; whether
+$\ell^\infty$ is separable (it is not) depends on the norm, not only on the
+underlying set (Proposition~\bookref{normed-spaces:prop:separable}).
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+Sasane solves every exercise at the end of his book. The table describes each
+one and points to the related place in the book.
+
+{\small
+\begin{longtable}{@{}lp{0.47\linewidth}p{0.32\linewidth}@{}}
+\toprule
+No. & What is asked & In the book \\
+\midrule
+\endhead
+0.1 & evaluate the cost of the mining problem on two simple plans &
+  \bookch{ch:optimisation} \\
+1.1 & a strange vector space structure on the positive reals & --- \\
+1.2 & $\Cont[0,1]$ is infinite-dimensional & --- \\
+1.3 & functions with prescribed end values form a subspace only for zero values &
+  \bookch{ch:optimisation} \\
+1.4 & sup norms of a few functions & --- \\
+1.5 & the reverse triangle inequality & Proposition~\bookref{normed-spaces:prop:metric} \\
+1.6 & is $\abs x^2$ a norm? & Definition~\bookref{normed-spaces:def:norm} \\
+1.7 & subspaces of normed spaces are normed & --- \\
+1.8 & Hölder's inequality and the norm $\norm\cdot_p$ on $\R^d$ &
+  Theorem~\bookref{normed-spaces:thm:holder} \\
+1.9 & balls are convex & --- \\
+1.10 & the norm $\norm\cdot_\infty$ on $\Cont[a,b]$ & --- \\
+1.11 & a norm on $\Cont^n[a,b]$ & Exercise~\bookref{normed-spaces:exr:c1} \\
+1.12 & the $p$-adic absolute value on $\Q$ & --- \\
+1.13 & the max-entry norm on matrices & Example~\bookref{operators:ex:matrices} \\
+1.14--1.15 & open balls are open; openness depends on the ambient space &
+  \emph{Topology}, Chapter~4 \\
+1.16 & the topologies of $\norm\cdot_1$, $\norm\cdot_2$, $\norm\cdot_\infty$ on $\R^d$ agree &
+  Theorem~\bookref{normed-spaces:thm:finite-dim} \\
+1.17--1.21 & closed sets: intersections, closed balls, spheres, points &
+  \emph{Topology}, Chapter~4 \\
+1.22--1.24 & dense sets; irrationals in $\R$; $c_{00}$ in $\ell^2$ &
+  Exercise~\bookref{normed-spaces:exr:c00-dense} \\
+1.25 & separable spaces; $\ell^\infty$ is not separable &
+  Proposition~\bookref{normed-spaces:prop:separable} \\
+1.26 & Weierstrass's approximation theorem, via Bernstein-type polynomials &
+  \emph{Topology}, Chapter~22 \\
+1.27 ($\ast$) & equivalent norms and their topologies; all norms on $\R^d$ are
+  equivalent & Theorem~\bookref{normed-spaces:thm:finite-dim} \\
+1.28 & non-uniqueness for $x'=\sqrt{\abs x}$ & \emph{Topology}, Chapter~10 \\
+1.29, 1.31 & closed sets by sequences; closure & \emph{Topology}, Chapter~5 \\
+1.30 & $c_{00}$ is a non-closed subspace of $\ell^2$ &
+  Example~\bookref{normed-spaces:ex:incomplete} \\
+1.32 & $\ell^1\subsetneq\ell^2$, and $\ell^1$ is not closed in $\ell^2$ &
+  Proposition~\bookref{normed-spaces:prop:inclusions} \\
+1.33 & $c_0$ is a Banach space & Proposition~\bookref{normed-spaces:prop:closed-subspace} \\
+1.34 & the norm is continuous & Proposition~\bookref{normed-spaces:prop:metric} \\
+1.35 & $\ell^p$ is a normed space & Definition~\bookref{normed-spaces:def:lp} \\
+1.36 & $\Cont^1[a,b]$ with $\norm\cdot_{1,\infty}$ is a Banach space &
+  Exercise~\bookref{normed-spaces:exr:c1} \\
+1.37 ($\ast$) & convergence of absolutely convergent series implies completeness &
+  Theorem~\bookref{normed-spaces:thm:series} \\
+1.38 & finite products of normed spaces & Section~\bookref{normed-spaces:sec:quotients} \\
+1.39--1.40, 1.42 & compact subsets of $\R^d$ and $\R$ & \emph{Topology}, Chapter~11 \\
+1.41 ($\ast$) & the orthogonal group is compact; consequences & --- \\
+\bottomrule
+\end{longtable}}

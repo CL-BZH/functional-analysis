@@ -1,0 +1,158 @@
+% Reading guide to Sasane, Chapter 2: Continuous and linear maps
+\chapter{Continuous and Linear Maps}
+\label{sa2}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Sasane & Topic & The book \\
+\midrule
+2.1 & linear transformations; kernels & \bookch{ch:operators},
+  Proposition~\bookref{operators:prop:kernel-range} \\
+2.2 & continuous maps; continuity of linear maps (Theorem~2.6); integral
+      operators &
+  Theorem~\bookref{operators:thm:continuity},
+  Example~\bookref{operators:ex:integral} \\
+2.3 & the normed space $\mathrm{CL}(X,Y)$, operator norm (Theorem~2.7),
+      completeness (Theorem~2.8), shifts, diagonal operators &
+  Proposition~\bookref{operators:prop:norm-formulas},
+  Theorem~\bookref{operators:thm:LXY},
+  Examples~\bookref{operators:ex:diagonal}, \bookref{operators:ex:shifts} \\
+2.4 & composition; Neumann series (Theorem~2.9); invertibility; the
+      exponential (Theorem~2.10); strong and weak convergence of operators &
+  Section~\bookref{operators:sec:composition},
+  Theorem~\bookref{operators:thm:neumann},
+  Definition~\bookref{operators:def:exp},
+  Example~\bookref{operators:ex:strong} \\
+2.5 ($\ast$) & Baire's lemma, open mapping (Theorem~2.11), bounded inverse
+      (Corollary~2.4), closed graph (Exercise~2.29), uniform boundedness
+      (Theorem~2.12), Banach--Steinhaus (Corollary~2.5) &
+  \bookch{ch:completeness-consequences} \\
+2.6 & spectrum and resolvent; eigenvalues of shifts; the spectrum is compact
+      and non-empty (Theorem~2.13) & \bookch{ch:spectrum} \\
+2.7 ($\ast$) & duals of $\ell^p$ (Theorem~2.14); Hahn--Banach (Theorem~2.15) and
+      its corollaries; Hamel bases; Banach limits & \bookch{ch:hahn-banach} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Sasane does differently}
+% =====================================================================
+
+\paragraph{One long chapter for Part~I.} Sasane's Chapter~2 contains the material
+of the book's Chapters~\bookref{ch:operators}--\bookref{ch:completeness-consequences}
+and part of \bookch{ch:spectrum}, with the harder sections starred. The book splits
+it so that duality (Hahn--Banach) comes before the consequences of completeness,
+because weakly bounded sets and adjoints need it.
+
+\paragraph{Continuity first.} He studies continuous maps between normed spaces in
+general (preimages of open sets, his Section~2.2) before specialising to linear
+maps, since \emph{Topology} is not assumed. In the book these generalities are in
+\emph{Topology}, Chapter~7.
+
+\paragraph{Spectral theory early and in $\mathrm{CL}(X)$.} His Section~2.6 proves
+compactness and non-emptiness of the spectrum of an operator, with the shifts as
+examples. The book proves these in any Banach algebra
+(Theorem~\bookref{spectrum:thm:spectrum}) and adds the spectral radius formula,
+which Sasane leaves as Exercise~2.31.
+
+\paragraph{Hahn--Banach.} His proof (through his Lemma~2.3 and Zorn's lemma) is the
+one-step extension argument of the book
+(Lemma~\bookref{hahn-banach:lem:one-step},
+Theorem~\bookref{hahn-banach:thm:extension}), stated directly for norm-preserving
+extensions; he does not use sublinear functionals, so Banach limits (his
+Exercise~2.44) need a small detour, which the book's
+Exercise~\bookref{hahn-banach:exr:banach-limit} avoids. His dual of $\Cont[a,b]$
+(Exercise~2.37) uses functions of bounded variation (the Riesz--Stieltjes form), the
+book states it with measures
+(Theorem~\bookref{hahn-banach:thm:riesz-CK}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Operators on incomplete spaces]
+Several of his examples use $\Cont^1[a,b]$ or $c_{00}$; when a theorem of
+Section~2.5 is applied, check that the spaces are complete. Differentiation on
+$\Cont^1[0,1]$ with the supremum norm has closed graph but is unbounded
+(Example~\bookref{completeness-consequences:ex:differentiation}): the closed graph
+theorem needs a complete domain.
+\end{pitfall}
+
+\begin{pitfall}[Invertible means bounded inverse]
+Sasane's Example~2.16 (a bijection that is not invertible) is on an incomplete
+space; on Banach spaces a bounded bijection is always invertible
+(Corollary~\bookref{completeness-consequences:cor:inverse}).
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+{\small
+\begin{longtable}{@{}lp{0.47\linewidth}p{0.32\linewidth}@{}}
+\toprule
+No. & What is asked & In the book \\
+\midrule
+\endhead
+2.1 & which of two integral maps on $\Cont[0,1]$ is linear & --- \\
+2.2 & differentiation on the span of $e^{at}\cos bt$, $e^{at}\sin bt$: matrix,
+  inverse, integrals & --- \\
+2.3 & why $\Cont^1$ carries the norm $\norm\cdot_{1,\infty}$ &
+  Example~\bookref{operators:ex:unbounded} \\
+2.4 & the norm is continuous & Proposition~\bookref{normed-spaces:prop:metric} \\
+2.5--2.6 & preimages and images under $\cos$ & --- \\
+2.7--2.9 & continuity through open sets; compositions & \emph{Topology},
+  Chapter~7 \\
+2.10 & continuous $f$ with $f(x)+f(2x)=0$ & --- \\
+2.11 ($\ast$) & continuity of the determinant; invertible matrices are open &
+  Corollary~\bookref{operators:cor:open} \\
+2.12--2.13 & kernels and subspaces of $\R^n$ are closed &
+  Proposition~\bookref{operators:prop:kernel-range} \\
+2.14 & integration on $\Cont[a,b]$ is a bounded functional & --- \\
+2.15 & convolution by an $L^1$ function on $L^\infty$ & --- \\
+2.16 & even functions form a closed subspace of $L^2(\R)$ & --- \\
+2.17 & diagonal operators: norm, not always attained &
+  Example~\bookref{operators:ex:diagonal} \\
+2.18 & Schauder bases; the unit vectors are one for $\ell^p$, $p<\infty$ & Exercise~\bookref{normed-spaces:exr:c00-dense} \\
+2.19 & an invariant subspace of the averaging operator; the invariant subspace
+  problem & --- \\
+2.20 & invertible diagonal operators & Exercise~\bookref{operators:exr:diagonal-invertible} \\
+2.21 & $I+AB$ invertible implies $I+BA$ invertible & Exercise~\bookref{spectrum:exr:jacobson} \\
+2.22 & commutators cannot be the identity: trace argument, then operators &
+  Exercise~\bookref{hilbert-operators:exr:commutator} \\
+2.23 & solving a linear system by Neumann iteration & Exercise~\bookref{spectrum:exr:iteration} \\
+2.24 & a product formula for $(I-A)^{-1}$ & Theorem~\bookref{operators:thm:neumann} \\
+2.25 ($\ast$) & invertible operators form an open set; inversion is continuous &
+  Corollary~\bookref{operators:cor:open} \\
+2.26 & $e^{A+B}\ne e^Ae^B$ for matrices & Exercise~\bookref{operators:exr:exp} \\
+2.27 & Hamel bases of Banach spaces are finite or uncountable (Baire) & --- \\
+2.28 & a continuous surjection of $\R$ that is not open & --- \\
+2.29 & the closed graph theorem & Theorem~\bookref{completeness-consequences:thm:closed-graph} \\
+2.30 & the resolvent identity & Lemma~\bookref{spectrum:lem:resolvent} \\
+2.31 & spectral radius at most the norm, with strict inequality for a $2\times2$ matrix &
+  Theorem~\bookref{spectrum:thm:radius} \\
+2.32 & $\lambda\in\sigma(T)$ implies $\lambda^2\in\sigma(T^2)$ &
+  Proposition~\bookref{spectrum:prop:polynomial} \\
+2.33 & spectrum of a diagonal operator with entries tending to $0$ &
+  Example~\bookref{spectrum:ex:operators} \\
+2.34 & approximate eigenvalues & Exercise~\bookref{spectrum:exr:resolvent} \\
+2.35 & the position operator has no eigenvalues & Exercise~\bookref{spectral-theorem:exr:no-eigen} \\
+2.36 & $\dual{(c_0)}\cong\ell^1$ & Exercise~\bookref{hahn-banach:exr:c0-dual} \\
+2.37 ($\ast$) & the dual of $\Cont[a,b]$ by Riemann--Stieltjes integrals &
+  Theorem~\bookref{hahn-banach:thm:riesz-CK} \\
+2.38 & functionals separate points (complex case) & Corollary~\bookref{hahn-banach:cor:norming} \\
+2.39--2.40 & Hamel bases exist; linear maps are determined on them &
+  \emph{Topology}, Appendix~A \\
+2.41 & unbounded linear maps on infinite-dimensional spaces &
+  Exercise~\bookref{operators:exr:unbounded-functional} \\
+2.42--2.43 & $\R$ over $\Q$: uncountable Hamel bases; discontinuous additive
+  functions & --- \\
+2.44 ($\ast$) & Banach limits & Exercise~\bookref{hahn-banach:exr:banach-limit} \\
+\bottomrule
+\end{longtable}}

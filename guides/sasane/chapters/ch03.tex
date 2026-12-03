@@ -1,0 +1,105 @@
+% Reading guide to Sasane, Chapter 3: Differentiation
+\chapter{Differentiation}
+\label{sa3}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Sasane & Topic & The book \\
+\midrule
+3.1 & the (Fréchet) derivative; linear maps and the squaring map; continuity
+      (Theorem~3.1); chain rule (Exercise~3.4) &
+  Definition~\bookref{differentiation:def:frechet},
+  Example~\bookref{differentiation:ex:derivatives},
+  Theorem~\bookref{differentiation:thm:chain} \\
+3.2 & vanishing derivative at a minimum (Theorem~3.2); convex functions;
+      sufficiency in the convex case (Theorem~3.4) &
+  Theorem~\bookref{optimisation:thm:conditions},
+  Proposition~\bookref{optimisation:prop:convex} \\
+3.3 & the Euler--Lagrange equation (Theorem~3.5, Corollary~3.1); several
+      unknowns and several variables (Exercises~3.16, 3.17) &
+  Theorem~\bookref{optimisation:thm:euler-lagrange} \\
+3.4 & classical mechanics: Lagrangians, the falling stone, the harmonic
+      oscillator, a particle in a potential well, Hamilton's equations &
+  --- (see \bookch{ch:optimal-control} for Hamiltonians in control) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Sasane does differently}
+% =====================================================================
+
+\paragraph{Optimisation is the goal.} Sasane introduces the derivative only to
+derive necessary and sufficient conditions for extrema, and reaches the
+Euler--Lagrange equation within the chapter. The book separates calculus
+(\bookch{ch:differentiation}: chain rule, backpropagation, mean value inequality,
+inverse function theorem) from optimisation (\bookch{ch:optimisation}: second-order
+conditions, existence of minimisers, Lagrange multipliers, gradient descent),
+which Sasane does not treat.
+
+\paragraph{Euler--Lagrange through a lemma on $\Cont[a,b]$.} His proof of
+Theorem~3.5 rests on a lemma about continuous functions orthogonal to all
+admissible variations, as the book's proof rests on the du Bois-Reymond lemma
+(Lemma~\bookref{optimisation:lem:dubois}).
+
+\paragraph{Mechanics.} His Section~3.4 derives Newton's law from the principle of
+least action and introduces the Hamiltonian formulation and Poisson brackets,
+which prepare his Section~4.7 on quantum mechanics. The book has no counterpart,
+but its \bookch{ch:optimal-control} uses the same Hamiltonian
+$H=F+p^\top f$ formalism for control problems.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Domains with constraints]
+The functionals of the calculus of variations are defined on affine sets such as
+$\{x\in\Cont^1:x(a)=y_a,\ x(b)=y_b\}$, not on vector spaces; derivatives are taken in
+the directions of the subspace $\Cont^1_0$ (functions vanishing at both ends). Sasane
+handles this through his Exercise~3.6.
+\end{pitfall}
+
+\begin{pitfall}[Stationary is not minimal]
+The Euler--Lagrange equation is necessary, not sufficient. Sasane's examples are
+convex, where it is also sufficient (his Theorem~3.4, the book's
+Theorem~\bookref{optimisation:thm:euler-lagrange}); in mechanics the action is only
+stationary in general.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+{\small
+\begin{longtable}{@{}lp{0.47\linewidth}p{0.32\linewidth}@{}}
+\toprule
+No. & What is asked & In the book \\
+\midrule
+\endhead
+3.1 & derivative of $x\mapsto\int_0^1x(t^2)\,dt$ & Example~\bookref{differentiation:ex:derivatives} \\
+3.2 & differentiable maps are continuous & Section~\bookref{differentiation:sec:derivative} \\
+3.3 & derivative of $x\mapsto x'(1)^2$ on $\Cont^1[0,1]$ & Theorem~\bookref{differentiation:thm:chain} \\
+3.4 & chain rule along a segment & Theorem~\bookref{differentiation:thm:chain} \\
+3.5 & derivative of $\int x(t)^2\,dt$, and where it vanishes &
+  Exercise~\bookref{differentiation:exr:integral} \\
+3.6 & the set of functions with fixed end values is an affine subspace &
+  Section~\bookref{optimisation:sec:euler-lagrange} \\
+3.7 & norms are convex & --- \\
+3.8 & sublevel sets of convex functions are convex & Corollary~\bookref{weak-topologies:cor:wlsc} \\
+3.9 & Jensen's inequality for finitely many points & --- \\
+3.10 & $\sqrt{1+x^2}$ is convex & Exercise~\bookref{optimisation:exr:shortest} \\
+3.11 & the arc length functional is convex & Exercise~\bookref{optimisation:exr:shortest} \\
+3.12 & convexity of $\int x^2$ and its minimum & Proposition~\bookref{optimisation:prop:convex} \\
+3.13--3.15 & extremal curves for the Euclidean, Galilean and Minkowski
+  ``lengths'' & Example~\bookref{optimisation:ex:classical} \\
+3.16--3.17 & Euler--Lagrange for vector-valued unknowns and for several
+  variables & Theorem~\bookref{optimisation:thm:euler-lagrange} \\
+3.18 & identities for Poisson brackets & --- \\
+3.19 & the Poisson bracket of position and momentum & --- \\
+\bottomrule
+\end{longtable}}
