@@ -1,23 +1,528 @@
-% Chapter 9: Reproducing Kernel Hilbert Spaces -- not written yet
+% Chapter 9: Reproducing Kernel Hilbert Spaces
 \chapter{Reproducing Kernel Hilbert Spaces}
 \label{ch:rkhs}
-\chaptersubtitle{Hilbert spaces of functions with continuous evaluations}
+\chaptersubtitle{The functional analysis of kernel methods}
 
-\begin{chapterplan}
+\begin{chapterintro}
+In $L^2$ a function is only defined almost everywhere, so ``the value of $f$
+at $x$'' is meaningless. A \emph{reproducing kernel Hilbert space} is a
+Hilbert space of genuine functions in which evaluation at each point is a
+continuous linear functional. By the Riesz--Fréchet theorem, evaluation at
+$x$ is then an inner product with a vector $k_x$ of the space, and the
+function $k(x,y)=k_x(y)$ of two variables, the \emph{reproducing kernel},
+determines everything. Conversely, every positive definite kernel, such as
+the Gaussian kernel $e^{-\norm{x-y}^2/2\sigma^2}$, is the reproducing kernel of
+exactly one such space (Moore--Aronszajn). This is the mathematics of kernel
+methods: a learning problem over an infinite-dimensional space of functions
+reduces, by the \emph{representer theorem}, to a finite linear algebra
+problem involving only the Gram matrix $(k(x_i,x_j))$ of the data. We derive
+kernel ridge regression from the Tikhonov regularisation of
+\cref{ch:hilbert-operators}, formulate support vector machines, embed
+probability distributions into the space to compare them (maximum mean
+discrepancy), and approximate translation-invariant kernels with random
+Fourier features.
+
+You will learn:
 \begin{itemize}
-  \item positive definite kernels; examples and constructions
-  \item reproducing kernels; the Moore--Aronszajn theorem
-  \item feature maps and the kernel trick
-  \item the representer theorem; kernel ridge regression
-  \item support vector machines; Bochner's theorem and random features
+  \item positive definite kernels, their feature maps and how to build them;
+  \item reproducing kernel Hilbert spaces and the Moore--Aronszajn theorem;
+  \item the representer theorem, kernel ridge regression and support vector
+        machines;
+  \item kernel mean embeddings and the maximum mean discrepancy;
+  \item Bochner's theorem and random Fourier features.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:inner-products,ch:orthonormal-bases,ch:hilbert-operators}.}
+\end{chapterintro}
 
+In this chapter the scalars are real, as in most applications; $E$ is any
+non-empty set (of inputs). The complex theory is the same with conjugates in
+the appropriate places.
+
+% =====================================================================
+\section{Positive definite kernels}
+\label{rkhs:sec:kernels}
+% =====================================================================
+
+\begin{definition}[Positive definite kernel]
+\label{rkhs:def:kernel}
+A function $k\colon E\times E\to\R$ is a \emph{positive definite kernel} if it
+is symmetric, $k(x,y)=k(y,x)$, and for all $n$, $x_1,\dots,x_n\in E$ and
+$c_1,\dots,c_n\in\R$,
+\[
+  \sum_{i,j=1}^nc_ic_jk(x_i,x_j)\ge0 ;
+\]
+that is, every \emph{Gram matrix} $K=(k(x_i,x_j))_{i,j}$ is positive
+semidefinite.
+\end{definition}
+
+The name is traditional; ``positive semidefinite kernel'' would be more
+accurate. Taking $n=1$ and $n=2$ gives $k(x,x)\ge0$ and the Cauchy--Schwarz
+inequality $k(x,y)^2\le k(x,x)k(y,y)$, since a positive semidefinite
+$2\times2$ matrix has non-negative determinant.
+
+\begin{proposition}[Feature maps give kernels]
+\label{rkhs:prop:feature}
+If $F$ is a real Hilbert space and $\Phi\colon E\to F$ any map, then
+$k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ is a positive definite kernel.
+\end{proposition}
+
+\begin{proof}
+$\sum_{i,j}c_ic_jk(x_i,x_j)=\norm{\sum_ic_i\Phi(x_i)}^2\ge0$.
+\end{proof}
+
+We shall see that every positive definite kernel is of this form
+(\cref{rkhs:thm:moore-aronszajn}). The map $\Phi$ is a \emph{feature map}
+and $F$ a \emph{feature space}; they are not unique.
+
+\begin{proposition}[Building kernels]
+\label{rkhs:prop:closure}
+If $k_1$, $k_2$, \dots{} are positive definite kernels on $E$, so are:
+\begin{enumerate}[label=(\roman*)]
+  \item $ak_1+bk_2$ for $a,b\ge0$;
+  \item the pointwise limit $\lim_nk_n$, when it exists;
+  \item the product $k_1k_2$ (Schur's product theorem);
+  \item $f(x)k_1(x,y)f(y)$ for any $f\colon E\to\R$;
+  \item $\exp(k_1)$, and more generally $\sum_ma_mk_1^m$ for a power series
+        with $a_m\ge0$ converging on the range of $k_1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i), (ii) and (iv) are immediate from the definition (for (iv), replace
+$c_i$ by $c_if(x_i)$). (iii) Let $A=(k_1(x_i,x_j))$ and $B=(k_2(x_i,x_j))$.
+By the spectral theorem for symmetric matrices, $A=\sum_l\lambda_lu_lu_l^\top$
+with $\lambda_l\ge0$. Then the entrywise product is
+$A\circ B=\sum_l\lambda_lD_lBD_l$, where $D_l$ is the diagonal matrix with
+diagonal $u_l$; each $D_lBD_l$ is positive semidefinite
+($c^\top D_lBD_lc=(D_lc)^\top B(D_lc)$), and so is the sum. (v) follows from
+(i)--(iii): the partial sums are kernels, and they converge pointwise.
+\end{proof}
+
+\begin{example}[Standard kernels]
+\label{rkhs:ex:kernels}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The \emph{linear kernel} $x^\top y$ and the \emph{polynomial kernels}
+        $(c+x^\top y)^d$, $c\ge0$, on $\R^d$, by (i) and (iii).
+  \item The \emph{Gaussian kernel} $k(x,y)=\exp(-\norm{x-y}^2/2\sigma^2)$ on
+        $\R^d$: write it as $f(x)\exp(x^\top y/\sigma^2)f(y)$ with
+        $f(x)=\exp(-\norm x^2/2\sigma^2)$, and apply (v) and (iv).
+  \item $k(s,t)=\min(s,t)$ on $[0,\infty)$: it equals $\inner{\ind_{[0,s]}}
+        {\ind_{[0,t]}}_{L^2}$, so \cref{rkhs:prop:feature} applies. It is the
+        covariance of Brownian motion.
+  \item The \emph{Laplacian kernel} $\exp(-\norm{x-y}/\sigma)$ and the
+        Matérn kernels, by Bochner's theorem (\cref{rkhs:thm:bochner}).
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Reproducing kernel Hilbert spaces}
+\label{rkhs:sec:rkhs}
+% =====================================================================
+
+\begin{definition}[RKHS]
+\label{rkhs:def:rkhs}
+A \emph{reproducing kernel Hilbert space} (RKHS) on $E$ is a Hilbert space
+$H$ of functions $E\to\R$ (with the usual addition and scalar
+multiplication) in which every evaluation $f\mapsto f(x)$, $x\in E$, is
+continuous.
+\end{definition}
+
+By Riesz--Fréchet, for each $x$ there is a unique $k_x\in H$ with
+\[
+  f(x)=\inner f{k_x}_H\qquad\text{for all }f\in H
+  \qquad\text{(reproducing property)},
+\]
+and $k(x,y)=k_x(y)=\inner{k_x}{k_y}_H$ is the \emph{reproducing kernel} of
+$H$. It is symmetric and positive definite (\cref{rkhs:prop:feature} with
+$\Phi(x)=k_x$): the map $x\mapsto k_x$ is a canonical feature map. The norm of
+evaluation at $x$ is $\norm{k_x}=\sqrt{k(x,x)}$, so
+\[
+  \abs{f(x)-g(x)}\le\sqrt{k(x,x)}\,\norm{f-g}_H :
+\]
+convergence in $H$ implies pointwise convergence, uniform on sets where $k(x,x)$
+is bounded. The span of the $k_x$ is dense in $H$, since $f\perp k_x$ for all
+$x$ means $f(x)=0$ for all $x$.
+
+\begin{example}[RKHS and non-RKHS]
+\label{rkhs:ex:rkhs}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $\R^n$, viewed as functions on $E=\{1,\dots,n\}$, is an RKHS with
+        kernel $k(i,j)=\delta_{ij}$; with the inner product $x^\top Ay$ ($A$
+        positive definite), the kernel is $A^{-1}$.
+  \item $L^2[0,1]$ is not an RKHS: its elements are classes of functions, and
+        on the subspace of continuous functions with the $L^2$ norm,
+        evaluation is not continuous (\cref{rkhs:exr:not-rkhs}).
+  \item Let $H$ be the space of absolutely continuous $f\colon[0,1]\to\R$ with
+        $f(0)=0$ and $f'\in L^2[0,1]$, with $\inner fg=\int_0^1f'g'$. The map
+        $f\mapsto f'$ is an isometry of $H$ onto $L^2[0,1]$ (its inverse is
+        $g\mapsto\int_0^tg$, \emph{Measure Theory}, Chapter~11), so $H$ is a
+        Hilbert space. For $t\in[0,1]$, $f(t)=\int_0^1f'\ind_{[0,t]}=\inner f{k_t}$
+        where $k_t'=\ind_{[0,t]}$, $k_t(0)=0$, that is $k_t(s)=\min(s,t)$. So $H$
+        is the RKHS of the Brownian motion kernel; it is a first Sobolev
+        space.
+  \item If $(e_j)$ is an orthonormal basis of an RKHS, then
+        $k(x,y)=\sum_je_j(x)e_j(y)$, by Parseval applied to $k_x$ and $k_y$
+        (\cref{orthonormal-bases:thm:onb}~(v)).
+\end{enumerate}
+\end{example}
+
+\begin{theorem}[Moore--Aronszajn]
+\label{rkhs:thm:moore-aronszajn}
+Every positive definite kernel $k$ on $E$ is the reproducing kernel of a
+unique RKHS $H_k$ of functions on $E$. The functions
+$\sum_{i=1}^na_ik_{x_i}$ (with $k_x=k(x,\cdot)$) form a dense subspace, with
+\[
+  \Bigl\langle\sum_ia_ik_{x_i},\sum_jb_jk_{y_j}\Bigr\rangle
+  =\sum_{i,j}a_ib_jk(x_i,y_j).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{The pre-Hilbert space.} Let $H_0$ be the span of the functions $k_x$.
+For $f=\sum_ia_ik_{x_i}$ and $g=\sum_jb_jk_{y_j}$ define $\inner fg$ by the
+formula. It does not depend on the representations of $f$ and $g$, since it
+equals $\sum_jb_jf(y_j)$ and also $\sum_ia_ig(x_i)$. It is bilinear,
+symmetric and $\inner ff\ge0$ by positive definiteness. Taking $g=k_x$ gives
+the reproducing property $\inner f{k_x}=f(x)$ on $H_0$. The Cauchy--Schwarz
+inequality holds for positive semidefinite symmetric bilinear forms (the proof
+of \cref{inner-products:thm:cs} applies, as in
+\cref{hilbert-operators:prop:positive-cs}), so
+$\abs{f(x)}\le\inner ff^{1/2}k(x,x)^{1/2}$; if $\inner ff=0$, then $f=0$. So
+$H_0$ is an inner product space.
+
+\emph{Completion.} Let $F$ be the completion of $H_0$, a Hilbert space
+containing $H_0$ as a dense subspace (\cref{inner-products:exr:completion}).
+For $u\in F$ let $(Ju)(x)=\inner u{k_x}_F$. The map $J$ from $F$ to functions
+on $E$ is linear, it is the identity on $H_0$ (reproducing property), and it is
+injective: if $\inner u{k_x}=0$ for all $x$, then $u$ is orthogonal to the
+dense subspace $H_0$, so $u=0$. Let $H_k=J(F)$ with the inner product
+$\inner{Ju}{Jv}=\inner uv_F$. Then $H_k$ is a Hilbert space of functions,
+containing $H_0$, and $(Ju)(x)=\inner u{k_x}_F=\inner{Ju}{k_x}_{H_k}$: the
+evaluations are continuous and $k$ is the reproducing kernel.
+
+\emph{Uniqueness.} If $H$ is any RKHS with kernel $k$, it contains every
+$k_x$, and the inner products of these are $k(x,y)$; so $H_0\subseteq H$ with
+the inner product of the theorem. Its closure in $H$ is $H$, since the $k_x$
+span a dense subspace. For $f\in H$, choose $f_n\in H_0$ converging to $f$ in
+$H$; $(f_n)$ is Cauchy in $H_0$, so it also converges in $H_k$ to some $g$, and
+both $f$ and $g$ are the pointwise limit of $f_n$. So $f=g$, $H\subseteq H_k$
+isometrically, and by symmetry $H=H_k$.
+\end{proof}
+
+The RKHS can also be described from any feature map: if
+$k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$, then $H_k$ consists of the functions
+$f_w(x)=\inner w{\Phi(x)}_F$, $w\in F$, with
+$\norm{f}_{H_k}=\min\{\norm w_F:f=f_w\}$ (\cref{rkhs:exr:feature-rkhs}). For
+the linear kernel on $\R^d$, $H_k$ is the space of linear functions
+$x\mapsto w^\top x$ with norm $\norm w$; for the Gaussian kernel, $H_k$ is an
+infinite-dimensional space of real-analytic functions.
+
+% =====================================================================
+\section{The representer theorem}
+\label{rkhs:sec:representer}
+% =====================================================================
+
+Given data $(x_1,y_1),\dots,(x_n,y_n)\in E\times\R$, learning in an RKHS means
+minimising over $f\in H$ an objective that depends on $f$ only through its
+values $f(x_i)$ and its norm.
+
+\begin{theorem}[Representer theorem]
+\label{rkhs:thm:representer}
+Let $H$ be an RKHS with kernel $k$, $x_1,\dots,x_n\in E$,
+$L\colon\R^n\to\R\cup\{+\infty\}$ any function, and $\Omega\colon[0,\infty)\to\R$
+strictly increasing. Every minimiser of
+\[
+  J(f)=L\bigl(f(x_1),\dots,f(x_n)\bigr)+\Omega(\norm f_H)
+\]
+lies in the finite-dimensional space $M=\spn\{k_{x_1},\dots,k_{x_n}\}$:
+it has the form $f=\sum_i\alpha_ik_{x_i}$.
+\end{theorem}
+
+\begin{proof}
+Write $f=P_Mf+g$ with $g\perp M$. Then $f(x_i)=\inner f{k_{x_i}}=
+\inner{P_Mf}{k_{x_i}}=(P_Mf)(x_i)$, so the first term of $J$ is the same for $f$
+and $P_Mf$, while $\norm f^2=\norm{P_Mf}^2+\norm g^2$. If $g\ne0$,
+$\Omega(\norm{P_Mf})<\Omega(\norm f)$ and $J(P_Mf)<J(f)$; so a minimiser has
+$g=0$.
+\end{proof}
+
+For $f=\sum_j\alpha_jk_{x_j}$, $f(x_i)=(K\alpha)_i$ and $\norm f^2=
+\alpha^\top K\alpha$, where $K=(k(x_i,x_j))$ is the Gram matrix: the
+infinite-dimensional problem becomes a problem in $\alpha\in\R^n$, in which
+the inputs only appear through $K$. Replacing a linear method's inner
+products $x_i^\top x_j$ by $k(x_i,x_j)$, which amounts to running it on the
+features $k_{x_i}$, is the \emph{kernel trick}.
+
+\begin{theorem}[Kernel ridge regression]
+\label{rkhs:thm:krr}
+For $\lambda>0$, the problem
+\[
+  \min_{f\in H}\ \sum_{i=1}^n\bigl(y_i-f(x_i)\bigr)^2+\lambda\norm f_H^2
+\]
+has a unique solution, $f=\sum_i\alpha_ik_{x_i}$ with
+$\alpha=(K+\lambda I)^{-1}y$. Its prediction at $x\in E$ is
+$f(x)=\kappa(x)^\top(K+\lambda I)^{-1}y$, with $\kappa(x)=(k(x_i,x))_i$.
+\end{theorem}
+
+\begin{proof}
+Let $S\colon H\to\R^n$ be the \emph{sampling operator} $Sf=(f(x_i))_i$,
+bounded since evaluations are. Its adjoint is $S^*c=\sum_ic_ik_{x_i}$, because
+$\inner{Sf}c=\sum_ic_if(x_i)=\inner f{\sum_ic_ik_{x_i}}_H$; hence $SS^*=K$. The
+problem is to minimise $\norm{Sf-y}^2+\lambda\norm f^2$, whose unique solution
+is $f=(S^*S+\lambda I)^{-1}S^*y$ by \cref{hilbert-operators:exr:tikhonov}.
+From $(S^*S+\lambda I)S^*=S^*(SS^*+\lambda I)$, and since $K+\lambda I$ is
+invertible ($K\ge0$), we get $(S^*S+\lambda I)^{-1}S^*=S^*(K+\lambda I)^{-1}$. So
+$f=S^*\alpha$ with $\alpha=(K+\lambda I)^{-1}y$, and $f(x)=\inner f{k_x}=
+\sum_i\alpha_ik(x_i,x)$.
+\end{proof}
+
+The identity $(S^*S+\lambda I)^{-1}S^*=S^*(SS^*+\lambda I)^{-1}$ trades an
+operator on the possibly infinite-dimensional $H$ for an $n\times n$ matrix:
+it is the kernel trick in operator form. With the linear kernel on $\R^d$, it
+is the familiar equivalence between the primal ridge solution
+$(X^\top X+\lambda I)^{-1}X^\top y$ and the dual one
+$X^\top(XX^\top+\lambda I)^{-1}y$. The predictor of kernel ridge regression is
+also the posterior mean of Gaussian process regression with covariance $k$
+and noise variance $\lambda$.
+
+\paragraph{Support vector machines.} For classification with labels
+$y_i\in\{-1,1\}$, the soft-margin support vector machine minimises
+\[
+  \frac1n\sum_{i=1}^n\max\bigl(0,1-y_i(f(x_i)+b)\bigr)+\lambda\norm f_H^2
+\]
+over $f\in H$ and $b\in\R$, using the \emph{hinge loss}. For fixed $b$, the
+representer theorem applies, so $f=\sum_i\alpha_ik_{x_i}$, and the problem
+becomes a convex quadratic program in $(\alpha,b)$. Its Lagrangian dual
+(Schölkopf \& Smola, Chapter~7; Suzuki, Section~4.3) shows that one can take
+$\alpha_i=\beta_iy_i$ with $0\le\beta_i\le\frac1{2n\lambda}$, and that
+$\beta_i=0$ for every point classified with margin $y_i(f(x_i)+b)>1$: only
+the \emph{support vectors}, the points on or inside the margin, enter the
+classifier $x\mapsto\operatorname{sign}(f(x)+b)$. Existence of a minimiser in
+$H$ follows from \cref{weak-topologies:thm:minimiser} (the objective is convex,
+continuous and coercive in $f$), or directly from the finite-dimensional
+reduction.
+
+% =====================================================================
+\section{Embedding probability distributions}
+\label{rkhs:sec:mmd}
+% =====================================================================
+
+Let $E$ be a measurable space, $k$ a bounded measurable positive definite
+kernel whose RKHS $H$ consists of measurable functions, and $P$ a probability
+measure on $E$. For $f\in H$, $\abs{f(x)}\le\norm f\sqrt{k(x,x)}\le\norm fC$,
+so $f\mapsto\mathbb E_Pf=\int f\,dP$ is a bounded linear functional on $H$. By
+Riesz--Fréchet there is a unique $\mu_P\in H$, the \emph{kernel mean
+embedding} of $P$, with
+\[
+  \mathbb E_P f=\inner f{\mu_P}_H\quad(f\in H),\qquad
+  \mu_P(x)=\inner{\mu_P}{k_x}=\mathbb E_{X\sim P}\,k(X,x).
+\]
+
+\begin{definition}[Maximum mean discrepancy]
+\label{rkhs:def:mmd}
+$\operatorname{MMD}(P,Q)=\sup\{\mathbb E_Pf-\mathbb E_Qf:\norm f_H\le1\}$.
+\end{definition}
+
+\begin{proposition}[MMD in closed form]
+\label{rkhs:prop:mmd}
+$\operatorname{MMD}(P,Q)=\norm{\mu_P-\mu_Q}_H$, and
+\[
+  \operatorname{MMD}(P,Q)^2=\mathbb E\,k(X,X')+\mathbb E\,k(Y,Y')
+  -2\,\mathbb E\,k(X,Y),
+\]
+where $X,X'\sim P$ and $Y,Y'\sim Q$ are independent.
+\end{proposition}
+
+\begin{proof}
+$\mathbb E_Pf-\mathbb E_Qf=\inner f{\mu_P-\mu_Q}$, and the supremum over the unit
+ball is $\norm{\mu_P-\mu_Q}$ (\cref{hahn-banach:cor:norming}, or directly
+with $f=(\mu_P-\mu_Q)/\norm{\mu_P-\mu_Q}$). Next,
+$\inner{\mu_P}{\mu_Q}=\mathbb E_P\mu_Q=\mathbb E_{X\sim P}\mathbb E_{Y\sim Q}
+k(Y,X)$; the other terms of the expansion
+\[
+  \norm{\mu_P-\mu_Q}^2=\inner{\mu_P}{\mu_P}+\inner{\mu_Q}{\mu_Q}
+  -2\inner{\mu_P}{\mu_Q}
+\]
+are computed in the same way.
+\end{proof}
+
+The closed form can be estimated from samples by averaging $k$ over pairs of
+points, which gives a two-sample test and a training objective for
+generative models. Whether $\operatorname{MMD}(P,Q)=0$ forces $P=Q$ depends on
+the kernel: it does for \emph{characteristic} kernels, such as the Gaussian
+kernel on $\R^d$, but not for the linear kernel, whose MMD only compares the
+means (\cref{rkhs:exr:mmd}).
+
+% =====================================================================
+\section{Bochner's theorem and random features}
+\label{rkhs:sec:bochner}
+% =====================================================================
+
+A kernel on $\R^d$ is \emph{translation invariant} if $k(x,y)=\varphi(x-y)$.
+
+\begin{theorem}[Bochner]
+\label{rkhs:thm:bochner}
+A continuous function $\varphi\colon\R^d\to\R$ with $\varphi(-z)=\varphi(z)$
+defines a positive definite kernel $\varphi(x-y)$ if and only if there is a
+finite positive Borel measure $\Lambda$ on $\R^d$ with
+$\varphi(z)=\int_{\R^d}e^{i\omega^\top z}\,d\Lambda(\omega)$.
+\end{theorem}
+
+We use only the easy direction: if $\varphi$ has this form, then
+\[
+  \sum_{i,j}c_ic_j\varphi(x_i-x_j)=\int\Bigl|\sum_ic_ie^{i\omega^\top x_i}
+  \Bigr|^2d\Lambda(\omega)\ge0 .
+\]
+The converse, whose proof uses the Fourier transform of measures, is in
+Suzuki, Section~1.5. Up to normalisation, $\Lambda$ is the distribution of a
+random frequency $\omega$, and $\varphi(z)/\varphi(0)$ is its characteristic
+function. For the Gaussian kernel, $\Lambda$ is the Gaussian $N(0,\sigma^{-2}I)$
+(\cref{rkhs:exr:rff}); for the Laplacian kernel in dimension one, it is a
+Cauchy distribution.
+
+Since $\varphi$ is real and even, with $\varphi(0)=1$,
+$\varphi(x-y)=\mathbb E_\omega\cos(\omega^\top(x-y))$, and with $b$ uniform
+on $[0,2\pi]$ and independent of $\omega$,
+\[
+  \varphi(x-y)=\mathbb E\bigl[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)\bigr].
+\]
+\emph{Random Fourier features} draw $(\omega_j,b_j)$, $j=1,\dots,D$, and use
+the explicit feature map $z(x)=\sqrt{2/D}\,(\cos(\omega_j^\top x+b_j))_{j\le D}$,
+for which $z(x)^\top z(y)$ is an unbiased Monte Carlo estimate of $k(x,y)$,
+with error of order $D^{-1/2}$. A linear method on these $D$ features
+approximates the kernel method at a cost linear, rather than cubic, in the
+number of data points.
+
+\begin{mlthread}[Kernels and neural networks]
+Kernel methods and neural networks meet in two ways. A network with a
+random, frozen first layer and a trained linear last layer is a random
+feature model, and as its width grows it converges to a kernel method whose
+kernel is the expectation of the product of features. More strikingly,
+a wide network trained by gradient descent with small learning rate stays
+close to its linearisation around the initialisation, and its training
+dynamics are those of kernel regression with the \emph{neural tangent
+kernel} $k(x,y)=\nabla_\theta f(x;\theta_0)^\top\nabla_\theta f(y;\theta_0)$,
+a feature-map kernel in the sense of \cref{rkhs:prop:feature}. Gaussian
+processes, the Bayesian counterpart of kernel ridge regression, also arise as
+limits of infinitely wide random networks. The RKHS norm then measures the
+complexity of the functions a model can learn, and generalisation bounds
+for kernel methods (Suzuki, Section~5.5) are stated in terms of it.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}lp{0.68\linewidth}@{}}
-Sasane & --- \\
-Bowers \& Kalton & --- \\
-Jacob \& Evans & --- \\
-Other sources & Suzuki 1, 3.1, 4.1--4.3, 4.5; Sch\"olkopf \& Smola 2, 4.1--4.2, 7
-\end{tabular}
+\textbf{Sasane}, \textbf{Bowers \& Kalton} and \textbf{Jacob \& Evans} do not
+treat reproducing kernels.
+
+\textbf{Suzuki}, \emph{Kernel Methods for Machine Learning with Math and
+Python}. Chapter~1: positive definite kernels (Propositions~1--4, with the
+Schur product as Proposition~3), standard kernels (Examples~5--11) and
+Bochner's theorem (Section~1.5, Proposition~5); Section~3.1: RKHS
+(Propositions~32--33) and the Moore--Aronszajn theorem (Proposition~34,
+proved with Cauchy sequences of functions rather than an abstract
+completion); Section~4.1 kernel ridge regression, 4.3 kernel SVM (with the
+KKT conditions, Proposition~43), 4.5 random Fourier features
+(Proposition~45); Chapter~5 for the MMD (Section~5.2) and characteristic
+kernels (5.4); Chapter~6 for Gaussian processes. Its Python code
+complements this chapter.
+
+\textbf{Schölkopf \& Smola}, \emph{Learning with Kernels}. Chapter~2: kernels,
+feature spaces and the construction of the RKHS (with the Cauchy--Schwarz
+inequality for kernels, Proposition~2.7); Section~4.2: the representer
+theorem (Theorem~4.2, and its semiparametric version, Theorem~4.3, which
+covers the offset $b$); Chapter~7: support vector classification and its
+dual.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A kernel is positive definite iff all its Gram matrices are positive
+        semidefinite; inner products of feature maps are kernels, and
+        kernels are closed under sums, products, limits and exponentials.
+  \item An RKHS is a Hilbert space of functions with continuous evaluations;
+        $f(x)=\inner f{k_x}$, and norm convergence implies pointwise
+        convergence.
+  \item Moore--Aronszajn: every positive definite kernel has a unique RKHS,
+        the completion of the span of the $k_x$.
+  \item Representer theorem: regularised empirical risk minimisers lie in
+        $\spn\{k_{x_i}\}$; kernel ridge regression is $\alpha=(K+\lambda
+        I)^{-1}y$, obtained by Tikhonov regularisation of the sampling
+        operator.
+  \item Distributions embed as mean elements $\mu_P$, and
+        $\operatorname{MMD}(P,Q)=\norm{\mu_P-\mu_Q}$ has a closed form.
+  \item Bochner: translation-invariant kernels are Fourier transforms of
+        positive measures; sampling frequencies gives random features.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[The Brownian bridge kernel]
+\label{rkhs:exr:bridge}
+Let $H$ be the space of absolutely continuous $f$ on $[0,1]$ with
+$f(0)=f(1)=0$ and $f'\in L^2$, with $\inner fg=\int_0^1f'g'$. Show that $H$ is
+an RKHS with kernel $k(s,t)=\min(s,t)-st$.
+\end{exercise}
+
+\begin{exercise}[RKHS from a feature map]
+\label{rkhs:exr:feature-rkhs}
+Let $k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$. Show that $W\colon w\mapsto f_w$,
+$f_w(x)=\inner w{\Phi(x)}$, maps $F$ onto $H_k$, with kernel
+$N^\perp$ where $N=\cspan\Phi(E)$, and that $\norm{f_w}_{H_k}=
+\norm{P_Nw}_F=\min\{\norm v:f_v=f_w\}$.
+\end{exercise}
+
+\begin{exercise}[Evaluation in $L^2$]
+\label{rkhs:exr:not-rkhs}
+On $\Cont[0,1]$ with the $L^2$ norm, show that $f\mapsto f(\frac12)$ is not
+continuous. Deduce that no RKHS on $[0,1]$ can have the $L^2$ norm and contain
+all continuous functions.
+\end{exercise}
+
+\begin{exercise}[Uniform convergence]
+\label{rkhs:exr:uniform}
+Let $k$ be a kernel on a compact metric space $E$, continuous on $E\times E$.
+Show that every $f\in H_k$ is continuous, that $\norm f_\infty\le
+\sup_x\sqrt{k(x,x)}\,\norm f_{H_k}$, and that the inclusion
+$H_k\to\Cont(E)$ is bounded.
+\end{exercise}
+
+\begin{exercise}[Ridge regression twice]
+\label{rkhs:exr:ridge}
+For the linear kernel $k(x,y)=xy$ on $E=\R$, compute the kernel ridge
+regression predictor from \cref{rkhs:thm:krr} and check that it is
+$f(x)=\frac{\sum_ix_iy_i}{\sum_ix_i^2+\lambda}x$, the ridge regression
+line through the origin.
+\end{exercise}
+
+\begin{exercise}[Exponentiated kernels]
+\label{rkhs:exr:schur}
+Let $A=(a_i^\top a_j)$ and $B=(b_i^\top b_j)$ be the Gram matrices of vectors
+$a_1,\dots,a_n\in\R^p$ and $b_1,\dots,b_n\in\R^q$. Show that the entrywise
+product $A\circ B$ is the Gram matrix of the matrices $a_ib_i^\top$ for the
+Frobenius inner product. Since every positive semidefinite matrix is a Gram
+matrix (for instance by the Cholesky factorisation), this proves Schur's
+product theorem without diagonalising. Deduce from it and the power series
+of $\exp$ that $\exp(-\gamma\norm{x-y}^2)$ is positive definite for
+$\gamma>0$.
+\end{exercise}
+
+\begin{exercise}[Random features for the Gaussian kernel]
+\label{rkhs:exr:rff}
+Let $\omega\sim N(0,\sigma^{-2}I_d)$ and $b$ uniform on $[0,2\pi]$,
+independent. Show that $\mathbb E\cos(\omega^\top z)=e^{-\norm z^2/2\sigma^2}$ and
+that $\mathbb E[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)]=
+e^{-\norm{x-y}^2/2\sigma^2}$.
+\end{exercise}
+
+\begin{exercise}[MMD for simple kernels]
+\label{rkhs:exr:mmd}
+For distributions $P$, $Q$ on $\R^d$ with finite second moments (the
+boundedness of $k$ can be relaxed here), compute $\operatorname{MMD}(P,Q)$
+for the linear kernel and for the kernel $(1+x^\top y)^2$. Show that the
+first only detects differences of means, and the second differences of
+means and of second moments.
+\end{exercise}

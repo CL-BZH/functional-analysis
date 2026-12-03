@@ -1,2 +1,121 @@
 % Solutions to the exercises of Chapter 9: Reproducing Kernel Hilbert Spaces
-% (none yet: the chapter is not written)
+\solchapter{ch:rkhs}{Reproducing Kernel Hilbert Spaces}
+
+% ---------------------------------------------------------------------
+\solution{rkhs:exr:bridge}
+An absolutely continuous $f$ with $f(0)=0$ satisfies $f(t)=\int_0^tf'$
+(\emph{Measure Theory}, Chapter~11), so $f(1)=0$ means $\int_0^1f'=0$. Hence
+$f\mapsto f'$ is an isometry of $H$ onto $L_0=\{g\in L^2[0,1]:\int_0^1g=0\}$
+(onto, because for $g\in L_0$ the function $t\mapsto\int_0^tg$ is in $H$).
+$L_0=\{\ind\}^\perp$ is a closed subspace of $L^2$, so $H$ is a Hilbert space.
+For $f\in H$ and $t\in[0,1]$, using $f'\perp\ind$,
+\[
+  f(t)=\int_0^1f'\ind_{[0,t]}=\int_0^1f'\bigl(\ind_{[0,t]}-t\bigr)
+  =\inner f{k_t},
+\]
+where $k_t$ is the element of $H$ with $k_t'=\ind_{[0,t]}-t$, which lies in
+$L_0$. Integrating from $0$, $k_t(s)=\min(s,t)-ts$; it vanishes at $0$ and
+$1$. So evaluations are continuous and the kernel is $\min(s,t)-st$.
+
+% ---------------------------------------------------------------------
+\solution{rkhs:exr:feature-rkhs}
+$W$ is linear, and $f_w=0$ iff $w\perp\Phi(x)$ for all $x$, iff $w\in N^\perp$.
+So $W$ restricted to $N$ is injective, and $f_w=f_{P_Nw}$ for all $w$; hence
+$W$ maps $N$ bijectively onto $G=W(F)$. Give $G$ the inner product
+$\inner{f_v}{f_w}_G=\inner{P_Nv}{P_Nw}_F$, which makes $W|_N$ an isometry and
+$G$ a Hilbert space of functions. For $w\in F$ and $x\in E$, since
+$\Phi(x)\in N$,
+\[
+  f_w(x)=\inner w{\Phi(x)}_F=\inner{P_Nw}{\Phi(x)}_F
+  =\inner{f_w}{f_{\Phi(x)}}_G ,
+\]
+and $f_{\Phi(x)}(y)=\inner{\Phi(x)}{\Phi(y)}=k(x,y)$, that is $f_{\Phi(x)}=k_x$.
+So $G$ is an RKHS with kernel $k$, and $G=H_k$ with the same norm by the
+uniqueness in the Moore--Aronszajn theorem. Finally $f_v=f_w$ iff
+$P_Nv=P_Nw$, and then $\norm v^2=\norm{P_Nv}^2+\norm{v-P_Nv}^2\ge\norm{P_Nw}^2$,
+with equality for $v=P_Nw$.
+
+% ---------------------------------------------------------------------
+\solution{rkhs:exr:not-rkhs}
+Let $f_n$ be the continuous tent function equal to $1$ at $\frac12$, to $0$
+outside $(\frac12-\frac1n,\frac12+\frac1n)$, and linear in between. Then
+$f_n(\frac12)=1$ while $\norm{f_n}_2^2\le\frac2n\to0$. So evaluation at
+$\frac12$ is not bounded for the $L^2$ norm on $\Cont[0,1]$. If an RKHS on
+$[0,1]$ with the $L^2$ norm contained $\Cont[0,1]$, the restriction of the
+continuous evaluation at $\frac12$ to $\Cont[0,1]$ would be continuous.
+
+% ---------------------------------------------------------------------
+\solution{rkhs:exr:uniform}
+$C=\sup_x\sqrt{k(x,x)}$ is finite, $k$ being continuous on the compact
+$E\times E$. Each $k_x=k(x,\cdot)$ is continuous, so every $f\in H_0=
+\spn\{k_x\}$ is continuous. For $f\in H_k$,
+$\abs{f(x)}=\abs{\inner f{k_x}}\le\norm f\sqrt{k(x,x)}\le C\norm f$, so
+$\norm f_\infty\le C\norm f_{H_k}$. If $f_n\in H_0$ and $f_n\to f$ in $H_k$
+(possible as $H_0$ is dense), then $\norm{f_n-f}_\infty\le C\norm{f_n-f}\to0$,
+so $f$ is a uniform limit of continuous functions, hence continuous. The
+inclusion $H_k\to\Cont(E)$ is then linear with norm at most $C$.
+
+% ---------------------------------------------------------------------
+\solution{rkhs:exr:ridge}
+Write $\mathbf x=(x_1,\dots,x_n)^\top$. Then $K=\mathbf x\mathbf x^\top$ and
+$\kappa(x)=x\mathbf x$, so
+$f(x)=x\,\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda I)^{-1}y$. From
+$\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda I)=(\mathbf x^\top\mathbf x+
+\lambda)\mathbf x^\top$ we get $\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda
+I)^{-1}=(\mathbf x^\top\mathbf x+\lambda)^{-1}\mathbf x^\top$, so
+\[
+  f(x)=\frac{\mathbf x^\top y}{\mathbf x^\top\mathbf x+\lambda}\,x
+  =\frac{\sum_ix_iy_i}{\sum_ix_i^2+\lambda}\,x .
+\]
+This is the minimiser of $\sum_i(y_i-wx_i)^2+\lambda w^2$ over $w\in\R$
+(differentiate in $w$), as it must be: the RKHS of $k(x,y)=xy$ consists of the
+functions $wx$ with norm $\abs w$.
+
+% ---------------------------------------------------------------------
+\solution{rkhs:exr:schur}
+With the Frobenius inner product $\inner PQ=\operatorname{tr}(P^\top Q)$,
+\[
+  \inner{a_ib_i^\top}{a_jb_j^\top}=\operatorname{tr}(b_ia_i^\top a_jb_j^\top)
+  =(a_i^\top a_j)\operatorname{tr}(b_ib_j^\top)=(a_i^\top a_j)(b_i^\top b_j)
+  =(A\circ B)_{ij},
+\]
+so $A\circ B$ is a Gram matrix, hence positive semidefinite. Consequently the
+product of two positive definite kernels is positive definite (apply this to
+the Gram matrices on $x_1,\dots,x_n$). Then $(x^\top y)^m$ is positive definite
+for every $m$, so is $\exp(2\gamma x^\top y)=\sum_m\frac{(2\gamma)^m}{m!}(x^\top
+y)^m$ as a pointwise limit of positive combinations, and so is
+$e^{-\gamma\norm x^2}e^{2\gamma x^\top y}e^{-\gamma\norm y^2}=e^{-\gamma
+\norm{x-y}^2}$ (Proposition~\ref*{book-rkhs:prop:closure}~(iv)).
+
+% ---------------------------------------------------------------------
+\solution{rkhs:exr:rff}
+The characteristic function of $\omega\sim N(0,\sigma^{-2}I_d)$ is
+$\mathbb E e^{i\omega^\top z}=e^{-\norm z^2/2\sigma^2}$, which is real; so
+$\mathbb E\cos(\omega^\top z)=\operatorname{Re}\mathbb Ee^{i\omega^\top z}=
+e^{-\norm z^2/2\sigma^2}$. Next,
+$2\cos(u+b)\cos(v+b)=\cos(u-v)+\cos(u+v+2b)$, and for $b$ uniform on
+$[0,2\pi]$, independent of $\omega$, $\mathbb E\cos(u+v+2b)=0$ for every fixed
+$u,v$. With $u=\omega^\top x$, $v=\omega^\top y$, conditioning on $\omega$
+gives $\mathbb E[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)]=\mathbb E
+\cos(\omega^\top(x-y))=e^{-\norm{x-y}^2/2\sigma^2}$.
+
+% ---------------------------------------------------------------------
+\solution{rkhs:exr:mmd}
+Let $m_P=\mathbb E_PX$, $M_P=\mathbb E_PXX^\top$, and similarly for $Q$. If
+$k(x,y)=\inner{\Phi(x)}{\Phi(y)}$ with a feature map into $\R^N$ and the
+moments exist, the closed form of
+Proposition~\ref*{book-rkhs:prop:mmd} becomes, by independence,
+$\operatorname{MMD}^2=\norm{\mathbb E\Phi(X)}^2+\norm{\mathbb E\Phi(Y)}^2-2
+\inner{\mathbb E\Phi(X)}{\mathbb E\Phi(Y)}=\norm{\mathbb E\Phi(X)-\mathbb E
+\Phi(Y)}^2$.
+\begin{itemize}
+  \item Linear kernel, $\Phi(x)=x$: $\operatorname{MMD}(P,Q)=\norm{m_P-m_Q}$.
+        Two distributions with the same mean, such as $N(0,1)$ and
+        $N(0,4)$, have MMD zero.
+  \item $(1+x^\top y)^2=1+2x^\top y+(x^\top y)^2$, and $(x^\top y)^2=
+        \inner{xx^\top}{yy^\top}_F$; so $\Phi(x)=(1,\sqrt2x,xx^\top)$ and
+        \[
+          \operatorname{MMD}(P,Q)^2=2\norm{m_P-m_Q}^2+\norm{M_P-M_Q}_F^2 .
+        \]
+        It vanishes iff the means and second moments agree.
+\end{itemize}

@@ -71,7 +71,7 @@ sections that Sasane flags as optional.
 | 6 | Inner Products and Orthogonal Projections | drafted | 4.1–4.3, 4.5 | 7.1 | 8 | — |
 | 7 | Orthonormal Bases and Fourier Series | drafted | 4.4 | 7.1 | 8 | — |
 | 8 | Operators on Hilbert Spaces | drafted | 4.6–4.7 | 7.2 | 8 | — |
-| 9 | Reproducing Kernel Hilbert Spaces | planned | — | — | — | Suzuki 1, 3.1, 4.1–4.3, 4.5; Schölkopf & Smola 2, 4.1–4.2, 7 |
+| 9 | Reproducing Kernel Hilbert Spaces | drafted | — | — | — | Suzuki 1, 3.1, 4.1–4.3, 4.5; Schölkopf & Smola 2, 4.1–4.2, 7 |
 | | **Part III — Spectral Theory** | | | | | |
 | 10 | Spectrum and Banach Algebras | planned | 2.6 | 8.1–8.3 | 10 | — |
 | 11 | Compact Operators and Fredholm Theory | planned | 5.1–5.3 | 6.1–6.2, 8 (Fredholm alternative) | 7 | — |
