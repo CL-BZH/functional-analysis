@@ -1,23 +1,561 @@
-% Chapter 2: Bounded Linear Operators -- not written yet
+% Chapter 2: Bounded Linear Operators
 \chapter{Bounded Linear Operators}
 \label{ch:operators}
 \chaptersubtitle{Linear maps that do not blow up}
 
-\begin{chapterplan}
-\begin{itemize}
-  \item continuity and boundedness of linear maps; the operator norm
-  \item the Banach space $\mathcal L(X,Y)$
-  \item examples: shifts, multiplication, integral and differential operators
-  \item composition; the Neumann series and invertible operators
-  \item isomorphisms and isometries
-\end{itemize}
-\end{chapterplan}
+\begin{chapterintro}
+The maps that respect the structure of normed spaces are the continuous
+linear maps. For a linear map, continuity is equivalent to a simple
+inequality $\norm{Tx}\le M\norm x$, and the smallest such $M$, the
+\emph{operator norm}, turns the continuous linear maps between two normed
+spaces into a normed space of their own, complete when the target is. In
+finite dimension every linear map is continuous; in infinite dimension
+this fails, and differentiation is the standard example of a natural
+linear map that is not continuous. We compute the norms of matrices, of
+multiplication, shift and integral operators, and prove the Neumann series
+theorem: an operator close to the identity is invertible. With it,
+integral equations of Volterra type can be solved for every right-hand
+side. In machine learning, every linear layer of a network is an operator,
+its operator norm is its Lipschitz constant, and bounding these norms is
+how one controls the sensitivity of a network to its input.
 
+You will learn:
+\begin{itemize}
+  \item why continuity, boundedness and Lipschitz continuity coincide for
+        linear maps;
+  \item the operator norm and the Banach space $\Lin(X,Y)$;
+  \item the norms of matrices, diagonal, shift and integral operators;
+  \item composition, strong convergence and norm convergence of operators;
+  \item invertibility, the Neumann series and the exponential of an
+        operator;
+  \item isomorphisms, operators bounded below, kernels and ranges.
+\end{itemize}
+\prerequisites{\cref{ch:normed-spaces}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Continuous linear maps}
+\label{operators:sec:continuous}
+% =====================================================================
+
+Let $X$ and $Y$ be normed spaces over $\K$; we use the same symbol
+$\norm\cdot$ for both norms. A linear map $T\colon X\to Y$ is also called
+an \emph{operator}, and we write $Tx$ for $T(x)$.
+
+\begin{definition}[Bounded operator]
+\label{operators:def:bounded}
+A linear map $T\colon X\to Y$ is \emph{bounded} if there is $M\ge0$ with
+$\norm{Tx}\le M\norm x$ for all $x\in X$.
+\end{definition}
+
+``Bounded'' refers to the image of the unit ball, not to the whole range:
+$T$ is bounded iff it maps the closed unit ball into a bounded set (take
+$M=\sup_{\norm x\le1}\norm{Tx}$ and use homogeneity). A non-zero linear map
+is never bounded as a function on $X$, since $\norm{T(tx)}=t\norm{Tx}$.
+
+\begin{theorem}[Continuity of linear maps]
+\label{operators:thm:continuity}
+For a linear map $T\colon X\to Y$, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $T$ is continuous at $0$;
+  \item $T$ is continuous;
+  \item $T$ is bounded;
+  \item $T$ is Lipschitz.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(iv)$\Rightarrow$(ii)$\Rightarrow$(i) are clear.
+
+(i)$\Rightarrow$(iii). By continuity at $0$ with $\eps=1$, there is
+$\delta>0$ such that $\norm x\le\delta$ implies $\norm{Tx}=\norm{Tx-T0}\le1$.
+For $x\ne0$, the vector $u=\frac\delta{\norm x}x$ has $\norm u=\delta$, so
+$\norm{Tu}\le1$, and by linearity
+\[
+  \norm{Tx}=\frac{\norm x}\delta\norm{Tu}\le\frac1\delta\norm x .
+\]
+This also holds for $x=0$. So $T$ is bounded with $M=\frac1\delta$.
+
+(iii)$\Rightarrow$(iv). $\norm{Tx-Ty}=\norm{T(x-y)}\le M\norm{x-y}$.
+\end{proof}
+
+\begin{intuition}
+Linearity transports what happens near $0$ to every point and every
+scale. So a linear map is either tame everywhere (it stretches every
+vector by at most a fixed factor) or wild everywhere (it is discontinuous
+at every point).
+\end{intuition}
+
+\begin{proposition}[Finite-dimensional domain]
+\label{operators:prop:finite-dim}
+If $X$ is finite-dimensional, every linear map $T\colon X\to Y$ is
+bounded.
+\end{proposition}
+
+\begin{proof}
+Let $e_1,\dots,e_n$ be a basis of $X$. The map $\sum_kx_ke_k\mapsto\sum_k
+\abs{x_k}$ is a norm on $X$, and all norms on $X$ are equivalent
+(\cref{normed-spaces:thm:finite-dim}): there is $C$ with $\sum_k\abs{x_k}\le
+C\norm x$. Then
+\[
+  \Bigl\|T\Bigl(\sum_kx_ke_k\Bigr)\Bigr\|\le\sum_k\abs{x_k}\norm{Te_k}
+  \le\Bigl(\max_k\norm{Te_k}\Bigr)C\norm x .
+  \qedhere
+\]
+\end{proof}
+
+\begin{example}[Unbounded operators]
+\label{operators:ex:unbounded}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Differentiation $D\colon f\mapsto f'$ from $\Cont^1[0,1]$ to
+        $\Cont[0,1]$, both with the supremum norm, is linear and
+        unbounded: $f_n(t)=\sin(nt)$ has $\norm{f_n}_\infty\le1$ and
+        $\norm{Df_n}_\infty=n$ (attained at $t=0$). With the norm
+        $\norm f_{1,\infty}=\norm f_\infty+\norm{f'}_\infty$ on the domain,
+        the same map has $\norm{Df}_\infty\le\norm f_{1,\infty}$: whether an
+        operator is bounded depends on the norms.
+  \item On $c_{00}$ with $\norm\cdot_\infty$, $\phi(x)=\sum_kx_k$ is a
+        linear functional, and $\phi(1,\dots,1,0,\dots)=n$ for $n$ ones,
+        while the norm of that sequence is $1$. So $\phi$ is unbounded.
+        Every infinite-dimensional normed space carries unbounded linear
+        functionals (\cref{operators:exr:unbounded-functional}), but none
+        can be written down explicitly on a Banach space.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{The operator norm}
+\label{operators:sec:norm}
+% =====================================================================
+
+The set $\Lin(X,Y)$ of bounded linear maps $X\to Y$ is a vector space:
+if $\norm{Sx}\le M\norm x$ and $\norm{Tx}\le N\norm x$, then
+$\norm{(S+\lambda T)x}\le(M+\abs\lambda N)\norm x$. We write $\Lin(X)$ for
+$\Lin(X,X)$ and $\dual X=\Lin(X,\K)$ for the \emph{dual space} of
+continuous linear functionals.
+
+\begin{proposition}[Four formulas for one number]
+\label{operators:prop:norm-formulas}
+For $T\in\Lin(X,Y)$ and $X\ne\{0\}$, the following four numbers are equal:
+\[
+  \inf\{M\ge0:\norm{Tx}\le M\norm x\ \forall x\},\quad
+  \sup_{\norm x\le1}\norm{Tx},\quad
+  \sup_{\norm x=1}\norm{Tx},\quad
+  \sup_{x\ne0}\frac{\norm{Tx}}{\norm x}.
+\]
+Moreover the infimum is attained: $\norm{Tx}\le\norm T\norm x$ for all $x$,
+where $\norm T$ denotes this common value.
+\end{proposition}
+
+\begin{proof}
+Call the four numbers $a,b,c,d$. If $x\ne0$, then $u=x/\norm x$ has norm
+one and $\norm{Tu}=\norm{Tx}/\norm x$; so the sets over which $c$ and $d$
+are suprema are equal, and $c=d$. Clearly $c\le b$. If $0<\norm x\le1$,
+then $\norm{Tx}\le\norm{Tx}/\norm x\le d$, and $T0=0$, so $b\le d$. Hence
+$b=c=d$. By definition of $d$, $\norm{Tx}\le d\norm x$ for all $x$, so $d$
+is one of the $M$ in the definition of $a$, and $a\le d$; and every such $M$
+satisfies $M\ge\norm{Tx}/\norm x$ for all $x\ne0$, so $M\ge d$ and $a\ge d$.
+The infimum is $d$, which is itself admissible.
+\end{proof}
+
+\begin{theorem}[The space of operators]
+\label{operators:thm:LXY}
+$T\mapsto\norm T$ is a norm on $\Lin(X,Y)$. If $Y$ is a Banach space, so is
+$\Lin(X,Y)$; in particular the dual $\dual X$ of every normed space is a
+Banach space.
+\end{theorem}
+
+\begin{proof}
+\emph{Norm.} If $\norm T=0$, then $\norm{Tx}\le0$ for all $x$, so $T=0$.
+$\norm{\lambda T}=\sup_{\norm x\le1}\abs\lambda\norm{Tx}=\abs\lambda\norm T$.
+For $\norm x\le1$, $\norm{(S+T)x}\le\norm{Sx}+\norm{Tx}\le\norm S+\norm T$;
+take the supremum.
+
+\emph{Completeness.} Let $(T_n)$ be Cauchy in $\Lin(X,Y)$ and $\eps>0$;
+choose $N$ with $\norm{T_n-T_m}<\eps$ for $m,n\ge N$. For each $x$,
+$\norm{T_nx-T_mx}\le\norm{T_n-T_m}\norm x$, so $(T_nx)$ is Cauchy in $Y$;
+let $Tx$ be its limit. $T$ is linear, as a pointwise limit of linear maps.
+For $m,n\ge N$ and $\norm x\le1$, $\norm{T_nx-T_mx}<\eps$; letting
+$m\to\infty$, $\norm{T_nx-Tx}\le\eps$. So $T_N-T$ is bounded, hence so is
+$T=T_N-(T_N-T)$, and $\norm{T_n-T}\le\eps$ for $n\ge N$: $T_n\to T$ in
+$\Lin(X,Y)$. The field $\K$ is complete, so $\dual X$ is a Banach space.
+\end{proof}
+
+\begin{example}[Matrices]
+\label{operators:ex:matrices}
+A matrix $A=(a_{ij})\in\K^{m\times n}$ defines an operator from $\K^n$ to
+$\K^m$, and its norm depends on the norms chosen. With $\norm\cdot_1$ on
+both sides, $\norm A$ is the largest column sum
+$\max_j\sum_i\abs{a_{ij}}$; with $\norm\cdot_\infty$, it is the largest row
+sum $\max_i\sum_j\abs{a_{ij}}$ (\cref{operators:exr:matrix-norms}); with
+$\norm\cdot_2$, it is the largest singular value
+(\cref{ch:spectral-theorem}). For
+\[
+  A=\begin{pmatrix}1&-2\\3&4\end{pmatrix}:\qquad
+  \norm A_{1\to1}=\max(4,6)=6,\qquad
+  \norm A_{\infty\to\infty}=\max(3,7)=7 .
+\]
+\end{example}
+
+\begin{example}[Diagonal operators]
+\label{operators:ex:diagonal}
+Let $(\lambda_k)$ be a bounded sequence of scalars and $1\le p\le\infty$.
+The \emph{diagonal} (or multiplication) operator $D(x_k)_k=(\lambda_kx_k)_k$
+maps $\ell^p$ to itself, with $\norm D=\sup_k\abs{\lambda_k}$. Indeed
+$\abs{\lambda_kx_k}\le(\sup_j\abs{\lambda_j})\abs{x_k}$ gives $\norm{Dx}_p\le
+\sup_j\abs{\lambda_j}\norm x_p$; and $De_k=\lambda_ke_k$ with $\norm{e_k}_p=1$
+gives $\norm D\ge\abs{\lambda_k}$ for every $k$. For $\lambda_k=1-\frac1k$,
+$\norm D=1$, but $\norm{Dx}_p<\norm x_p$ for every $x\ne0$ ($p<\infty$): the
+supremum in the definition of the operator norm need not be attained.
+\end{example}
+
+\begin{example}[Shifts]
+\label{operators:ex:shifts}
+On $\ell^p$ the \emph{right shift} $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ and
+the \emph{left shift} $L(x_1,x_2,\dots)=(x_2,x_3,\dots)$ are bounded with
+norm $1$: $R$ is an isometry, $\norm{Rx}_p=\norm x_p$, and $\norm{Lx}_p\le
+\norm x_p$ with equality when $x_1=0$. They satisfy $LR=I$ but $RL\ne I$,
+since $RL$ replaces $x_1$ by $0$. So $R$ has a left inverse but is not onto,
+and $L$ has a right inverse but is not one-to-one, which cannot happen for
+square matrices.
+\end{example}
+
+\begin{example}[Integral operators]
+\label{operators:ex:integral}
+Let $k\colon[a,b]\times[a,b]\to\K$ be continuous. For $f\in\Cont[a,b]$,
+\[
+  (Kf)(s)=\int_a^bk(s,t)f(t)\,dt
+\]
+defines a continuous function (by uniform continuity of $k$ on the compact
+square), and $K$ is linear. Since $\abs{(Kf)(s)}\le\int_a^b\abs{k(s,t)}\,dt
+\cdot\norm f_\infty$,
+\[
+  \norm K\le\max_{s\in[a,b]}\int_a^b\abs{k(s,t)}\,dt ,
+\]
+and in fact equality holds (\cref{operators:exr:integral-norm}). For
+$k(s,t)=st$ on $[0,1]^2$, $\int_0^1st\,dt=\frac s2$, so $\norm K=\frac12$.
+The \emph{Volterra operator} $(Vf)(s)=\int_a^sf(t)\,dt$ is the case
+$k(s,t)=\ind_{t\le s}$, which is not continuous, but the same bound gives
+$\norm V\le b-a$, and $V\ind=s-a$ shows $\norm V=b-a$.
+\end{example}
+
+% =====================================================================
+\section{Composition and convergence of operators}
+\label{operators:sec:composition}
+% =====================================================================
+
+\begin{proposition}[Submultiplicativity]
+\label{operators:prop:submult}
+If $T\in\Lin(X,Y)$ and $S\in\Lin(Y,Z)$, then $ST\in\Lin(X,Z)$ and
+$\norm{ST}\le\norm S\norm T$. In particular $\norm{T^n}\le\norm T^n$ for
+$T\in\Lin(X)$.
+\end{proposition}
+
+\begin{proof}
+$\norm{STx}\le\norm S\norm{Tx}\le\norm S\norm T\norm x$.
+\end{proof}
+
+With composition as product, $\Lin(X)$ is an algebra with unit $I$, and
+$\norm I=1$ when $X\ne\{0\}$. When $X$ is a Banach space, $\Lin(X)$ is a
+\emph{Banach algebra} (\cref{ch:spectrum}). The inequality
+$\norm{ST}\le\norm S\norm T$ can be strict: for the projections
+$P=\operatorname{diag}(1,0)$ and $Q=\operatorname{diag}(0,1)$ on $\K^2$,
+$\norm{PQ}=0<1=\norm P\norm Q$.
+
+Operators can converge in several ways. Besides convergence in norm,
+$\norm{T_n-T}\to0$, there is \emph{strong} (pointwise) convergence:
+$T_nx\to Tx$ for every $x\in X$. Norm convergence implies strong
+convergence, since $\norm{T_nx-Tx}\le\norm{T_n-T}\norm x$, but not
+conversely.
+
+\begin{example}[Strong but not norm convergence]
+\label{operators:ex:strong}
+On $\ell^2$, let $P_n$ keep the first $n$ coordinates and set the others to
+$0$. For every $x$, $\norm{x-P_nx}_2^2=\sum_{k>n}\abs{x_k}^2\to0$, so
+$P_n\to I$ strongly. But $(I-P_n)e_{n+1}=e_{n+1}$, so $\norm{I-P_n}=1$ for
+all $n$: there is no convergence in norm. In the same way the powers of the
+left shift satisfy $L^nx\to0$ for every $x$ while $\norm{L^n}=1$
+(\cref{operators:exr:left-shift}).
+\end{example}
+
+% =====================================================================
+\section{Invertibility and the Neumann series}
+\label{operators:sec:neumann}
+% =====================================================================
+
+An operator $T\in\Lin(X,Y)$ is \emph{invertible} if there is
+$S\in\Lin(Y,X)$ with $ST=I_X$ and $TS=I_Y$. Then $T$ is a bijection and
+$S=T^{-1}$. The requirement that the inverse be bounded is essential: the
+diagonal operator with $\lambda_k=\frac1k$ on $\ell^2$ is injective, and
+its inverse on the range is the diagonal operator with entries $k$, which
+is unbounded. (When $X$ and $Y$ are Banach spaces, a bounded bijection
+always has a bounded inverse: this is the bounded inverse theorem of
+\cref{ch:completeness-consequences}.)
+
+\begin{theorem}[Neumann series]
+\label{operators:thm:neumann}
+Let $X$ be a Banach space and $A\in\Lin(X)$ with $\sum_n\norm{A^n}<\infty$,
+for instance with $\norm A<1$. Then $I-A$ is invertible, and
+\[
+  (I-A)^{-1}=\sum_{n=0}^\infty A^n,\qquad
+  \norm{(I-A)^{-1}}\le\sum_{n=0}^\infty\norm{A^n}
+  \ \Bigl(\le\frac1{1-\norm A}\ \text{if }\norm A<1\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+$\Lin(X)$ is a Banach space (\cref{operators:thm:LXY}), and the series
+$\sum_nA^n$ is absolutely convergent (if $\norm A<1$, then $\norm{A^n}\le
+\norm A^n$, a geometric series). By the series criterion
+(\cref{normed-spaces:thm:series}) it converges to some $S\in\Lin(X)$ with
+$\norm S\le\sum_n\norm{A^n}$. Let $S_N=\sum_{n=0}^NA^n$. Then
+\[
+  (I-A)S_N=S_N(I-A)=I-A^{N+1}.
+\]
+As $N\to\infty$, $S_N\to S$, $A^{N+1}\to0$ in norm (the terms of a
+convergent series tend to $0$), and multiplication by the fixed operator
+$I-A$ is continuous on $\Lin(X)$ (\cref{operators:prop:submult}). So
+$(I-A)S=S(I-A)=I$.
+\end{proof}
+
+\begin{corollary}[Invertible operators form an open set]
+\label{operators:cor:open}
+Let $X$, $Y$ be Banach spaces and $T\in\Lin(X,Y)$ invertible. If
+$\norm{S-T}<\norm{T^{-1}}^{-1}$, then $S$ is invertible, and
+\[
+  \norm{S^{-1}-T^{-1}}\le\frac{\norm{T^{-1}}^2\norm{S-T}}
+  {1-\norm{T^{-1}}\norm{S-T}} .
+\]
+In particular $T\mapsto T^{-1}$ is continuous on the open set of
+invertible operators.
+\end{corollary}
+
+\begin{proof}
+Write $S=T-(T-S)=T(I-A)$ with $A=T^{-1}(T-S)\in\Lin(X)$, of norm
+$\norm A\le\norm{T^{-1}}\norm{S-T}<1$. By the Neumann series $I-A$ is
+invertible, hence so is $S$, with $S^{-1}=(I-A)^{-1}T^{-1}$. Then
+\[
+  S^{-1}-T^{-1}=\bigl((I-A)^{-1}-I\bigr)T^{-1}
+  =\Bigl(\sum_{n\ge1}A^n\Bigr)T^{-1},
+\]
+of norm at most $\frac{\norm A}{1-\norm A}\norm{T^{-1}}$, which is the
+bound stated, using $\norm A\le\norm{T^{-1}}\norm{S-T}$ and the fact that
+$t\mapsto\frac t{1-t}$ is increasing on $[0,1)$.
+\end{proof}
+
+\begin{example}[A Volterra integral equation]
+\label{operators:ex:volterra}
+For $g\in\Cont[0,1]$ and $\lambda\in\K$, consider the equation
+\[
+  f(s)-\lambda\int_0^sf(t)\,dt=g(s),\qquad s\in[0,1],
+\]
+that is $(I-\lambda V)f=g$. Here $\norm{\lambda V}=\abs\lambda$, which may
+exceed $1$; but $\norm{V^n}\le\frac1{n!}$
+(\cref{operators:exr:volterra}), so $\sum_n\norm{(\lambda V)^n}\le
+\sum_n\frac{\abs\lambda^n}{n!}=e^{\abs\lambda}$. By the Neumann series the
+equation has a unique solution for every $g$ and every $\lambda$, with
+$\norm f_\infty\le e^{\abs\lambda}\norm g_\infty$. For $g=\ind$ (the
+constant $1$), $(\lambda V)^n\ind=\frac{(\lambda s)^n}{n!}$, and the solution
+is $f(s)=\sum_n\frac{(\lambda s)^n}{n!}=e^{\lambda s}$: indeed
+$e^{\lambda s}-\lambda\int_0^se^{\lambda t}\,dt=e^{\lambda s}-(e^{\lambda s}-1)
+=1$.
+\end{example}
+
+\begin{definition}[Exponential]
+\label{operators:def:exp}
+For $A\in\Lin(X)$, $X$ a Banach space, $e^A=\sum_{n\ge0}\frac{A^n}{n!}$, an
+absolutely convergent series since $\norm{A^n/n!}\le\norm A^n/n!$.
+\end{definition}
+
+As for matrices, $t\mapsto e^{tA}x_0$ solves the linear differential
+equation $x'=Ax$, $x(0)=x_0$, in the Banach space $X$, and $e^{A+B}=e^Ae^B$
+when $AB=BA$, but not in general
+(\cref{operators:exr:exp}).
+
+% =====================================================================
+\section{Isomorphisms, kernels and ranges}
+\label{operators:sec:isomorphisms}
+% =====================================================================
+
+\begin{definition}[Isomorphism, isometry]
+\label{operators:def:isomorphism}
+An \emph{isomorphism} of normed spaces is an invertible $T\in\Lin(X,Y)$;
+equivalently, a linear bijection with $c\norm x\le\norm{Tx}\le C\norm x$
+for some $0<c\le C$. An \emph{isometry} is a linear map with $\norm{Tx}=
+\norm x$ for all $x$.
+\end{definition}
+
+The equivalence holds because $\norm{T^{-1}y}\le\frac1c\norm y$ for
+$y=Tx$ is the same as $c\norm x\le\norm{Tx}$. Two norms on the same space
+are equivalent exactly when the identity is an isomorphism between them.
+An isometry is injective; an isometry onto $Y$ is an isomorphism with
+inverse an isometry. For example $c$ and $c_0$ are isomorphic
+(\cref{normed-spaces:exr:c-closed}), and $R$ is an isometry of $\ell^p$
+onto the closed subspace $\{x:x_1=0\}$.
+
+\begin{definition}[Bounded below]
+\label{operators:def:below}
+$T\in\Lin(X,Y)$ is \emph{bounded below} if $\norm{Tx}\ge c\norm x$ for some
+$c>0$ and all $x$.
+\end{definition}
+
+\begin{proposition}[Kernel and range]
+\label{operators:prop:kernel-range}
+Let $T\in\Lin(X,Y)$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\Ker T=T^{-1}(\{0\})$ is a closed subspace of $X$.
+  \item If $T$ is bounded below, it is injective; if moreover $X$ is a
+        Banach space, $\Ran T=T(X)$ is closed in $Y$, and $T$ is an
+        isomorphism of $X$ onto $\Ran T$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The preimage of the closed set $\{0\}$ under a continuous map is
+closed, and of a subspace under a linear map is a subspace.
+
+(ii) $Tx=0$ gives $c\norm x\le0$, so $x=0$. Let $y_n=Tx_n\to y$ in $Y$.
+Then $\norm{x_n-x_m}\le\frac1c\norm{y_n-y_m}$, so $(x_n)$ is Cauchy and
+converges to some $x\in X$. By continuity $Tx=\lim Tx_n=y$, so $y\in\Ran T$.
+The inequalities $c\norm x\le\norm{Tx}\le\norm T\norm x$ show that $T$ is an
+isomorphism onto its range.
+\end{proof}
+
+The range of an operator need not be closed: the diagonal operator with
+$\lambda_k=\frac1k$ on $\ell^2$ has a range containing $c_{00}$, hence dense
+(\cref{normed-spaces:exr:c00-dense}), but not equal to $\ell^2$, since
+$(\frac1k)_k=Dx$ would force $x_k=1$ for all $k$.
+
+\begin{proposition}[Kernels of functionals]
+\label{operators:prop:functional-kernel}
+A linear functional $\phi\colon X\to\K$ is continuous if and only if
+$\Ker\phi$ is closed.
+\end{proposition}
+
+\begin{proof}
+If $\phi$ is continuous, its kernel is closed by
+\cref{operators:prop:kernel-range}. Conversely, let $\Ker\phi$ be closed
+and $\phi\ne0$, and choose $x_0$ with $\phi(x_0)=1$. Since $x_0\notin
+\Ker\phi$, which is closed, there is $r>0$ with
+$\ball{x_0}r\cap\Ker\phi=\varnothing$. We claim that $\abs{\phi(y)}<1$ for
+$\norm y<r$. Otherwise some $y$ with $\norm y<r$ has $\abs{\phi(y)}\ge1$;
+then $z=x_0-\frac{y}{\phi(y)}$ has $\phi(z)=1-1=0$ and
+$\norm{z-x_0}=\frac{\norm y}{\abs{\phi(y)}}<r$, so $z\in\ball{x_0}r\cap
+\Ker\phi$, a contradiction. Now let $y\ne0$. For $0<t<r/\norm y$, the claim applied to $ty$ gives
+$t\abs{\phi(y)}<1$; letting $t\to r/\norm y$ yields $\abs{\phi(y)}\le
+\frac1r\norm y$. So $\phi$ is bounded.
+\end{proof}
+
+\begin{mlthread}[Lipschitz constants of networks]
+A linear layer $x\mapsto Wx+b$ is Lipschitz with constant $\norm W$, the
+operator norm for the norms chosen on inputs and outputs, and common
+activations such as ReLU or $\tanh$ are $1$-Lipschitz. A network
+$x\mapsto W_L\sigma(\cdots\sigma(W_1x))$ is therefore Lipschitz with
+constant at most $\norm{W_L}\cdots\norm{W_1}$, by the same argument as
+\cref{operators:prop:submult}. This bound controls how far the output can
+move when the input is perturbed, and it underlies certified robustness
+against adversarial perturbations and the stability of the discriminator
+in Wasserstein GANs. \emph{Spectral normalization} divides each weight
+matrix by its operator norm for $\norm\cdot_2$ (its largest singular
+value), so that every layer, and hence the network, is $1$-Lipschitz.
+Operators between function spaces also appear directly: \emph{neural
+operators} learn maps such as $g\mapsto f$ in \cref{operators:ex:volterra},
+from a right-hand side to the solution of a differential equation.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}lp{0.68\linewidth}@{}}
-Sasane & 2.1--2.4 \\
-Bowers \& Kalton & 1 \\
-Jacob \& Evans & 4 \\
-Other sources & ---
-\end{tabular}
+\textbf{Sasane.} His Chapter~2: linear transformations (2.1) and continuous
+maps (2.2), with the equivalence of continuity and boundedness
+(Theorem~2.6) and integral operators (Example~2.10); the normed space
+$\Lin(X,Y)$ (2.3, Theorem~2.7 for the operator norm, Theorem~2.8 for
+completeness); composition, invertibility, the Neumann series (Theorem~2.9)
+and the exponential (Theorem~2.10) in 2.4, with strong and weak convergence
+of operators (Example~2.14) and the diagonal operator
+(Exercise~2.20). His notation $\mathrm{CL}(X,Y)$ is the
+book's $\Lin(X,Y)$, and his $X'$ the book's $\dual X$.
+
+\textbf{Bowers \& Kalton.} Bounded operators in their Chapter~1
+(Definition~1.5, Proposition~1.6 for continuity, Definition~1.9 and
+Propositions~1.10--1.11 for $\Lin(X,Y)$, Definition~1.12 for isomorphisms).
+
+\textbf{Jacob \& Evans.} Their Chapter~4 (linear operators and linear
+functionals).
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A linear map is continuous iff it is bounded iff it is Lipschitz;
+        in finite dimension every linear map is bounded.
+  \item The operator norm makes $\Lin(X,Y)$ a normed space, complete when
+        $Y$ is; the dual $\dual X$ is always a Banach space.
+  \item Norms of matrices depend on the norms chosen; diagonal operators
+        have norm $\sup\abs{\lambda_k}$; integral operators on $\Cont[a,b]$
+        have norm $\max_s\int\abs{k(s,t)}\,dt$.
+  \item $\norm{ST}\le\norm S\norm T$; norm convergence implies strong
+        convergence, not conversely.
+  \item If $\sum\norm{A^n}<\infty$ in a Banach space, $I-A$ is invertible
+        with inverse $\sum A^n$; invertible operators form an open set.
+  \item Operators bounded below on a Banach space have closed range; a
+        functional is continuous iff its kernel is closed.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Norms of matrices]
+\label{operators:exr:matrix-norms}
+For $A\in\K^{m\times n}$, show that the norm of $A$ from $(\K^n,\norm\cdot
+_1)$ to $(\K^m,\norm\cdot_1)$ is the largest column sum
+$\max_j\sum_i\abs{a_{ij}}$, and from $(\K^n,\norm\cdot_\infty)$ to
+$(\K^m,\norm\cdot_\infty)$ the largest row sum $\max_i\sum_j\abs{a_{ij}}$.
+\end{exercise}
+
+\begin{exercise}[The norm of an integral operator]
+\label{operators:exr:integral-norm}
+Show that equality holds in the bound of \cref{operators:ex:integral}.
+\hint{if the maximum is attained at $s_0$, test $K$ on
+$f_\eps(t)=\overline{k(s_0,t)}/(\abs{k(s_0,t)}+\eps)$.}
+\end{exercise}
+
+\begin{exercise}[Powers of the Volterra operator]
+\label{operators:exr:volterra}
+On $\Cont[0,1]$, show that $\abs{(V^nf)(s)}\le\frac{s^n}{n!}\norm f_\infty$,
+hence $\norm{V^n}\le\frac1{n!}$, and that $\norm{V^n}^{1/n}\to0$.
+\end{exercise}
+
+\begin{exercise}[The left shift]
+\label{operators:exr:left-shift}
+On $\ell^p$, $1\le p<\infty$, show that $\norm{L^n}=1$ for all $n$ and that
+$L^nx\to0$ for every $x$. What happens on $\ell^\infty$?
+\end{exercise}
+
+\begin{exercise}[Invertible diagonal operators]
+\label{operators:exr:diagonal-invertible}
+Show that the diagonal operator of \cref{operators:ex:diagonal} is
+invertible in $\Lin(\ell^p)$ if and only if $\inf_k\abs{\lambda_k}>0$, and
+compute the norm of its inverse.
+\end{exercise}
+
+\begin{exercise}[Unbounded functionals exist]
+\label{operators:exr:unbounded-functional}
+Let $X$ be an infinite-dimensional normed space. Using a basis of $X$ as a
+vector space (it exists by Zorn's lemma, \emph{Topology}, Appendix~A),
+construct a linear functional on $X$ that is not continuous.
+\end{exercise}
+
+\begin{exercise}[Exponentials]
+\label{operators:exr:exp}
+Show that $e^{A+B}=e^Ae^B$ when $AB=BA$, and find $2\times2$ matrices for
+which $e^{A+B}\ne e^Ae^B$.
+\end{exercise}
+
+\begin{exercise}[A Fredholm equation with a small kernel]
+\label{operators:exr:fredholm}
+Let $k$ be continuous on $[0,1]^2$ with $\abs{k}\le\frac12$. Show that
+$f(s)-\int_0^1k(s,t)f(t)\,dt=g(s)$ has a unique solution $f\in\Cont[0,1]$
+for every $g\in\Cont[0,1]$, with $\norm f_\infty\le2\norm g_\infty$, and
+that the iteration $f_{n+1}=g+Kf_n$ converges to it from any $f_0$.
+\end{exercise}

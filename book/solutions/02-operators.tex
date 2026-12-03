@@ -1,2 +1,144 @@
 % Solutions to the exercises of Chapter 2: Bounded Linear Operators
-% (none yet: the chapter is not written)
+\solchapter{ch:operators}{Bounded Linear Operators}
+
+% ---------------------------------------------------------------------
+\solution{operators:exr:matrix-norms}
+\emph{The norm $\norm\cdot_1$.} Let $c=\max_j\sum_i\abs{a_{ij}}$. For
+$x\in\K^n$,
+\[
+  \norm{Ax}_1=\sum_i\Bigl|\sum_ja_{ij}x_j\Bigr|
+  \le\sum_j\abs{x_j}\sum_i\abs{a_{ij}}\le c\norm x_1 ,
+\]
+so $\norm A\le c$. If column $j_0$ has the largest sum, the basis vector
+$e_{j_0}$ has $\norm{e_{j_0}}_1=1$ and $\norm{Ae_{j_0}}_1=\sum_i
+\abs{a_{ij_0}}=c$. So $\norm A=c$.
+
+\emph{The norm $\norm\cdot_\infty$.} Let $r=\max_i\sum_j\abs{a_{ij}}$. For
+every $i$, $\abs{(Ax)_i}\le\sum_j\abs{a_{ij}}\abs{x_j}\le r\norm x_\infty$,
+so $\norm A\le r$. If row $i_0$ has the largest sum, let
+$x_j=\overline{a_{i_0j}}/\abs{a_{i_0j}}$ when $a_{i_0j}\ne0$ and $x_j=1$
+otherwise. Then $\norm x_\infty=1$ and $(Ax)_{i_0}=\sum_j\abs{a_{i_0j}}=r$,
+so $\norm{Ax}_\infty\ge r$ and $\norm A=r$.
+
+% ---------------------------------------------------------------------
+\solution{operators:exr:integral-norm}
+Let $m=\max_s\int_a^b\abs{k(s,t)}\,dt$. The function $s\mapsto\int_a^b
+\abs{k(s,t)}\,dt$ is continuous (by uniform continuity of $k$), so the
+maximum is attained at some $s_0$. If $m=0$, then $k=0$ and there is
+nothing to prove. Otherwise, for $\eps>0$ let
+\[
+  f_\eps(t)=\frac{\overline{k(s_0,t)}}{\abs{k(s_0,t)}+\eps} .
+\]
+It is continuous, with $\norm{f_\eps}_\infty\le1$. Since $\frac{u^2}{u+\eps}
+\ge u-\eps$ for $u\ge0$ (this is $u^2\ge u^2-\eps^2$),
+\[
+  \norm K\ge\abs{(Kf_\eps)(s_0)}
+  =\int_a^b\frac{\abs{k(s_0,t)}^2}{\abs{k(s_0,t)}+\eps}\,dt
+  \ge\int_a^b\bigl(\abs{k(s_0,t)}-\eps\bigr)\,dt=m-\eps(b-a) .
+\]
+Letting $\eps\to0$ gives $\norm K\ge m$, and the reverse inequality was
+proved in the text.
+
+% ---------------------------------------------------------------------
+\solution{operators:exr:volterra}
+By induction on $n$. For $n=0$, $\abs{f(s)}\le\norm f_\infty$. If the bound
+holds for $n$, then for $s\in[0,1]$
+\[
+  \abs{(V^{n+1}f)(s)}=\Bigl|\int_0^s(V^nf)(t)\,dt\Bigr|
+  \le\int_0^s\frac{t^n}{n!}\norm f_\infty\,dt
+  =\frac{s^{n+1}}{(n+1)!}\norm f_\infty .
+\]
+Taking the supremum over $s\in[0,1]$ gives $\norm{V^nf}_\infty\le
+\frac1{n!}\norm f_\infty$, that is $\norm{V^n}\le\frac1{n!}$. (Testing on the
+constant $\ind$, with $V^n\ind=\frac{s^n}{n!}$, shows equality.) Finally, the
+$\frac n2$ largest factors of $n!$ are each at least $\frac n2$, so
+$n!\ge(\frac n2)^{n/2}$ and $\norm{V^n}^{1/n}\le(n!)^{-1/n}\le
+\sqrt{2/n}\to0$.
+
+% ---------------------------------------------------------------------
+\solution{operators:exr:left-shift}
+$L^n(x_1,x_2,\dots)=(x_{n+1},x_{n+2},\dots)$, so $\norm{L^nx}_p\le\norm x_p$
+and $\norm{L^n}\le1$; and $L^ne_{n+1}=e_1$ gives $\norm{L^n}=1$. For
+$1\le p<\infty$,
+\[
+  \norm{L^nx}_p^p=\sum_{k>n}\abs{x_k}^p\longrightarrow0,
+\]
+since this is the tail of the convergent series $\sum_k\abs{x_k}^p$. On
+$\ell^\infty$ the norms are still $\norm{L^n}=1$, but
+$\norm{L^nx}_\infty=\sup_{k>n}\abs{x_k}$ decreases to
+$\limsup_k\abs{x_k}$. So $L^nx\to0$ if and only if $x\in c_0$; for the
+constant sequence $x=(1,1,\dots)$, $L^nx=x$ for all $n$.
+
+% ---------------------------------------------------------------------
+\solution{operators:exr:diagonal-invertible}
+Let $\delta=\inf_k\abs{\lambda_k}$. If $\delta>0$, the diagonal operator
+$D'$ with entries $\frac1{\lambda_k}$ is bounded, of norm
+$\sup_k\frac1{\abs{\lambda_k}}=\frac1\delta$ by
+Example~\ref*{book-operators:ex:diagonal}, and $DD'=D'D=I$ coordinatewise.
+So $D$ is invertible and $\norm{D^{-1}}=\frac1\delta$.
+
+Conversely, suppose $D$ is invertible. From $De_k=\lambda_ke_k$ we get
+$e_k=\lambda_kD^{-1}e_k$, so $1=\norm{e_k}_p\le\abs{\lambda_k}\norm{D^{-1}}$
+and $\abs{\lambda_k}\ge\norm{D^{-1}}^{-1}$ for every $k$. Hence $\delta>0$.
+(If some $\lambda_k=0$, $D$ is not even injective.)
+
+% ---------------------------------------------------------------------
+\solution{operators:exr:unbounded-functional}
+Let $B$ be a basis of $X$ as a vector space, so that every $x\in X$ is
+uniquely a finite linear combination of elements of $B$. Dividing each
+element by its norm, we may assume $\norm b=1$ for $b\in B$. Since $X$ is
+infinite-dimensional, $B$ is infinite; choose distinct $b_1,b_2,\dots$ in
+$B$. Define $\phi$ on $B$ by $\phi(b_n)=n$ and $\phi(b)=0$ for the other
+elements of $B$, and extend $\phi$ linearly:
+$\phi(\sum_i\alpha_i\beta_i)=\sum_i\alpha_i\phi(\beta_i)$ for distinct
+$\beta_i\in B$, which is well defined by uniqueness of the coordinates.
+Then $\phi$ is linear and $\abs{\phi(b_n)}=n$ while $\norm{b_n}=1$, so
+$\phi$ is not bounded, hence not continuous
+(Theorem~\ref*{book-operators:thm:continuity}).
+
+% ---------------------------------------------------------------------
+\solution{operators:exr:exp}
+\emph{Commuting operators.} Let $a_j=A^j/j!$ and $b_k=B^k/k!$, with
+$\norm{a_j}\le\alpha_j=\norm A^j/j!$ and $\norm{b_k}\le\beta_k=\norm B^k/k!$.
+When $AB=BA$, the binomial formula holds, so
+\[
+  \sum_{j+k=n}a_jb_k=\frac1{n!}\sum_{j=0}^n\binom njA^jB^{n-j}
+  =\frac{(A+B)^n}{n!} .
+\]
+Let $P_N=\bigl(\sum_{j\le N}a_j\bigr)\bigl(\sum_{k\le N}b_k\bigr)$ and
+$Q_N=\sum_{n\le N}\frac{(A+B)^n}{n!}=\sum_{j+k\le N}a_jb_k$. Since
+multiplication is continuous on $\Lin(X)$ (Proposition~\ref*{book-operators:prop:submult}),
+$P_N\to e^Ae^B$, and $Q_N\to e^{A+B}$ by definition. The difference
+$P_N-Q_N$ is the sum of the $a_jb_k$ with $j,k\le N<j+k$, so
+\[
+  \norm{P_N-Q_N}\le\sum_{j,k\le N<j+k}\alpha_j\beta_k
+  =\Bigl(\sum_{j\le N}\alpha_j\Bigr)\Bigl(\sum_{k\le N}\beta_k\Bigr)
+   -\sum_{n\le N}\frac{(\norm A+\norm B)^n}{n!} ,
+\]
+using the binomial formula for the real numbers $\norm A$, $\norm B$. The
+right side tends to $e^{\norm A}e^{\norm B}-e^{\norm A+\norm B}=0$. So $e^Ae^B=e^{A+B}$.
+
+\emph{A counterexample.} Let
+$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and
+$B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$. Then $A^2=B^2=0$, so
+\[
+  e^Ae^B=(I+A)(I+B)=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+  \begin{pmatrix}1&0\\1&1\end{pmatrix}=\begin{pmatrix}2&1\\1&1\end{pmatrix}.
+\]
+But $C=A+B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ has $C^2=I$, so
+separating even and odd powers,
+$e^C=\cosh(1)I+\sinh(1)C$, whose diagonal entries are
+$\cosh1\approx1.543\ne2$.
+
+% ---------------------------------------------------------------------
+\solution{operators:exr:fredholm}
+Let $K$ be the integral operator with kernel $k$. By
+Example~\ref*{book-operators:ex:integral},
+$\norm K\le\max_s\int_0^1\abs{k(s,t)}\,dt\le\frac12$. The equation is
+$(I-K)f=g$ in the Banach space $\Cont[0,1]$; by the Neumann series
+(Theorem~\ref*{book-operators:thm:neumann}), $I-K$ is invertible with
+$\norm{(I-K)^{-1}}\le\frac1{1-1/2}=2$. So $f=(I-K)^{-1}g$ is the unique
+solution, and $\norm f_\infty\le2\norm g_\infty$. For the iteration, $f=g+Kf$
+gives $f_{n+1}-f=K(f_n-f)$, so $\norm{f_n-f}_\infty\le2^{-n}\norm{f_0-f}
+_\infty\to0$. (Starting from $f_0=0$, $f_n$ is the partial sum
+$\sum_{j<n}K^jg$ of the Neumann series.)
