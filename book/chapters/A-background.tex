@@ -1,22 +1,229 @@
-% Appendix A: Results Used from Topology and Measure Theory -- not written yet
+% Appendix A: Results Used from Topology and Measure Theory
 \chapter{Results Used from Topology and Measure Theory}
 \label{ch:background}
 \chaptersubtitle{What this book takes from the other books of the series}
 
-\begin{chapterplan}
+\begin{chapterintro}
+This appendix lists, without proofs, the results from the other books of the
+series that are used in this one, with the chapters where they are proved:
+\emph{Topology} for metric and topological spaces, completeness, compactness,
+Baire's theorem and function spaces, and \emph{Measure Theory} for the Lebesgue
+integral and the spaces $L^p$. It ends with the few facts from linear algebra and
+complex analysis that are quoted along the way. The statements are given in the
+form in which they are used.
+\prerequisites{none.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Metric spaces and completeness}
+\label{background:sec:metric}
+% =====================================================================
+
+From \emph{Topology}, Chapters~5--9 and 12.
 \begin{itemize}
-  \item metric and topological spaces, completeness, Baire's theorem
-  \item compactness, Tychonoff's theorem, Arzel\`a--Ascoli, Stone--Weierstrass
-  \item Zorn's lemma
-  \item the Lebesgue integral and the spaces $L^p$
+  \item A Cauchy sequence with a convergent subsequence converges; convergent
+        sequences are Cauchy and bounded (Chapter~5).
+  \item A closed subset of a complete metric space is complete, and a complete
+        subset of a metric space is closed (Chapter~9, Theorem on complete
+        subsets).
+  \item $\Cont_b(X)$, the bounded continuous functions on a metric (or
+        topological) space with the supremum norm, is complete; so is
+        $\Cont(K)$ for compact $K$ (Chapter~9).
+  \item In a normed space, completeness is equivalent to the convergence of
+        absolutely convergent series (Chapter~9; reproved as
+        \cref{normed-spaces:thm:series}).
+  \item A uniformly continuous map from a dense subset of a metric space into a
+        complete metric space extends uniquely to a continuous map on the whole
+        space (Chapter~9, Extension from a dense subset).
+  \item Every metric space has a completion, unique up to isometry (Chapter~9);
+        for normed spaces we construct it in \cref{hahn-banach:thm:embedding}.
+  \item Equivalent norms define the same convergent and Cauchy sequences
+        (Chapter~12).
 \end{itemize}
-\end{chapterplan}
+
+% =====================================================================
+\section{Fixed points and Baire's theorem}
+\label{background:sec:baire}
+% =====================================================================
+
+From \emph{Topology}, Chapter~10.
+\begin{itemize}
+  \item \emph{Banach's fixed point theorem.} A contraction of a non-empty complete
+        metric space has a unique fixed point, the limit of the iterates from any
+        starting point.
+  \item \emph{Picard--Lindelöf.} If $F\colon[0,T]\times\R^n\to\R^n$ is continuous and
+        Lipschitz in the second variable, $y'=F(t,y)$, $y(0)=y_0$ has a unique
+        solution on $[0,T]$. Used for linear differential equations in
+        \cref{ch:integral-equations,ch:optimal-control}.
+  \item \emph{The Bellman equation} of a discounted Markov decision process has a
+        unique solution, by the contraction principle.
+  \item \emph{Baire's theorem.} In a non-empty complete metric space, a countable
+        union of closed sets with empty interior has empty interior;
+        equivalently, countable intersections of dense open sets are dense.
+  \item \emph{The uniform boundedness principle}, as stated in
+        \cref{completeness-consequences:thm:ubp}.
+\end{itemize}
+
+% =====================================================================
+\section{Compactness}
+\label{background:sec:compactness}
+% =====================================================================
+
+From \emph{Topology}, Chapters~6, 11, 14 and 20.
+\begin{itemize}
+  \item A metric space is compact iff it is sequentially compact iff it is complete
+        and totally bounded; a subset of a complete metric space has compact
+        closure iff it is totally bounded (Chapters~6 and 11).
+  \item \emph{Heine--Borel.} A subset of $\K^n$ is compact iff it is closed and bounded;
+        all norms on a finite-dimensional space are equivalent; finite-dimensional
+        subspaces of normed spaces are closed (Chapter~11).
+  \item \emph{Riesz's lemma.} If $W$ is a closed proper subspace of a normed space $V$
+        and $0<\theta<1$, there is a unit vector at distance at least $\theta$ from $W$.
+        Consequently the closed unit ball of a normed space is compact iff the space
+        is finite-dimensional (Chapter~11).
+  \item A continuous real function on a compact space attains its bounds; a
+        continuous function on a compact metric space is uniformly continuous
+        (Chapters~8 and 11).
+  \item A subset of a separable metric space is separable, and a compact metric
+        space is separable (Chapters~6 and 14).
+  \item \emph{Tychonoff's theorem.} A product of compact spaces is compact
+        (Chapter~20); used for Banach--Alaoglu (\cref{weak-topologies:thm:alaoglu}).
+\end{itemize}
+
+% =====================================================================
+\section{Topological spaces}
+\label{background:sec:topological}
+% =====================================================================
+
+From \emph{Topology}, Chapters~13--17.
+\begin{itemize}
+  \item The \emph{initial topology} of a family of maps $f_i\colon X\to Y_i$ is the
+        coarsest topology making all $f_i$ continuous; a base of neighbourhoods
+        of $x$ consists of the finite intersections of the sets $f_i^{-1}(V)$, $V$
+        a neighbourhood of $f_i(x)$; a map $g\colon Z\to X$ is continuous iff all
+        $f_i\circ g$ are; a net converges iff its images under all $f_i$ converge
+        (Chapters~15 and 16). The product topology and the weak and weak$^*$
+        topologies are initial topologies.
+  \item A second countable space is separable; for metric spaces the converse
+        holds (Chapter~14).
+\end{itemize}
+
+% =====================================================================
+\section{Function spaces}
+\label{background:sec:function-spaces}
+% =====================================================================
+
+From \emph{Topology}, Chapter~22.
+\begin{itemize}
+  \item \emph{Arzelà--Ascoli.} For a compact metric space $K$, a subset of $\Cont(K)$ has
+        compact closure iff it is bounded and equicontinuous.
+  \item \emph{Stone--Weierstrass.} A subalgebra of $\Cont(K,\R)$ containing the
+        constants and separating points is dense; for complex functions it must
+        also be closed under conjugation. In particular polynomials are dense in
+        $\Cont[a,b]$ (Weierstrass), and trigonometric polynomials in
+        $\Cont(\mathbb T)$ (also proved here by Fejér's theorem,
+        \cref{orthonormal-bases:thm:fejer}).
+  \item $\Cont(K)$ is separable for compact metric $K$.
+\end{itemize}
+
+% =====================================================================
+\section{Set theory}
+\label{background:sec:sets}
+% =====================================================================
+
+From \emph{Topology}, Appendix~A.
+\begin{itemize}
+  \item \emph{Zorn's lemma.} A non-empty partially ordered set in which every chain
+        has an upper bound has a maximal element. Used for Hamel bases
+        (\cref{operators:exr:unbounded-functional}), the Hahn--Banach theorem,
+        orthonormal bases and maximal ideals.
+  \item Every vector space has a basis (a Hamel basis).
+\end{itemize}
+
+% =====================================================================
+\section{Measure and integration}
+\label{background:sec:measure}
+% =====================================================================
+
+From \emph{Measure Theory}.
+\begin{itemize}
+  \item \emph{Convergence theorems.} Monotone convergence, Fatou's lemma and
+        dominated convergence; differentiation under the integral sign
+        (Chapter~6).
+  \item \emph{Riemann and Lebesgue.} Riemann integrable functions are Lebesgue
+        integrable with the same integral; step and continuous functions are
+        dense in $L^1$ of an interval (Chapter~7).
+  \item \emph{Fubini--Tonelli.} For $\sigma$-finite measures, iterated integrals of
+        non-negative measurable functions may be exchanged, and so may those of
+        integrable functions (Chapter~8).
+  \item \emph{Differentiation.} Lebesgue's differentiation theorem; absolutely
+        continuous functions are exactly the indefinite integrals
+        $F(x)=F(a)+\int_a^xf$, $f\in L^1$, with $F'=f$ almost everywhere; integration
+        by parts holds for absolutely continuous functions (Chapter~10).
+  \item \emph{Radon--Nikodym.} A finite signed measure absolutely continuous with
+        respect to a $\sigma$-finite measure has an integrable density (Chapter~11).
+  \item \emph{$L^p$ spaces.} Hölder's and Minkowski's inequalities; $L^p(\mu)$ is
+        complete for $1\le p\le\infty$ (Riesz--Fischer), and a convergent sequence in
+        $L^p$ has an almost everywhere convergent subsequence; simple functions,
+        and on $\R^d$ continuous functions with bounded support, are dense in $L^p$
+        for $p<\infty$; $\dual{(L^p)}\cong L^q$ for $1\le p<\infty$ and $\sigma$-finite
+        $\mu$ (Chapter~12).
+  \item \emph{Conditional expectation} as an orthogonal projection in $L^2$
+        (Chapter~15).
+\end{itemize}
+
+% =====================================================================
+\section{Linear algebra and complex analysis}
+\label{background:sec:other}
+% =====================================================================
+
+The following standard facts are quoted without proof.
+\begin{itemize}
+  \item \emph{Spectral theorem for matrices.} A real symmetric (complex Hermitian)
+        matrix has an orthonormal basis of eigenvectors with real eigenvalues; a
+        positive semidefinite matrix is a Gram matrix (for instance by the
+        Cholesky factorisation). The infinite-dimensional version is
+        \cref{spectral-theorem:thm:spectral}.
+  \item \emph{Cayley--Hamilton.} A square matrix is a root of its characteristic
+        polynomial; used in \cref{optimal-control:thm:kalman}.
+  \item \emph{Complex analysis.} A function holomorphic on a disc is the sum of its
+        Taylor series on the whole disc; a bounded entire function is constant
+        (Liouville). Used in \cref{spectrum:thm:spectrum,spectrum:thm:radius}.
+\end{itemize}
 
 \begin{sources}
-\begin{tabular}{@{}lp{0.68\linewidth}@{}}
-Sasane & Appendix (The Lebesgue integral) \\
-Bowers \& Kalton & Appendices A--B \\
-Jacob \& Evans & Appendices I--III \\
-Other sources & ---
-\end{tabular}
+\textbf{Sasane} recalls the Lebesgue integral in an appendix. \textbf{Bowers \&
+Kalton} summarise measure theory in their Appendix~A and other results
+(compactifications, Urysohn's lemma, Tychonoff's theorem) in Appendix~B.
+\textbf{Jacob \& Evans} have appendices on completions, nets and the Riesz
+representation theorem; the earlier volumes of their \emph{Course in Analysis}
+contain the background.
 \end{sources}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Complete subspaces]
+\label{background:exr:complete}
+Show directly that a subspace of a Banach space is complete for the induced
+norm iff it is closed.
+\end{exercise}
+
+\begin{exercise}[A compact set of functions]
+\label{background:exr:lipschitz}
+Show that $\{f\in\Cont[0,1]:f(0)=0,\ \abs{f(s)-f(t)}\le\abs{s-t}\}$ is compact in
+$\Cont[0,1]$, and deduce that the inclusion of $\Cont^1[0,1]$, with the norm
+$\norm f_\infty+\norm{f'}_\infty$, into $\Cont[0,1]$ is a compact operator.
+\end{exercise}
+
+\begin{exercise}[Exponential polynomials]
+\label{background:exr:exponentials}
+Show that the linear combinations of the functions $t\mapsto e^{nt}$, $n\in\N$, are
+dense in $\Cont[0,1]$.
+\end{exercise}
+
+\begin{exercise}[Density in $L^2$]
+\label{background:exr:density}
+Show that the polynomials are dense in $L^2[a,b]$, and that the subspace of
+continuous functions vanishing near $a$ and $b$ is dense in $L^2[a,b]$.
+\end{exercise}

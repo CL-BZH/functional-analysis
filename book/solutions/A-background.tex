@@ -1,2 +1,42 @@
 % Solutions to the exercises of Appendix A: Results Used from Topology and Measure Theory
-% (none yet: the chapter is not written)
+\solchapter{ch:background}{Results Used from Topology and Measure Theory}
+
+% ---------------------------------------------------------------------
+\solution{background:exr:complete}
+Let $M$ be a subspace of a Banach space $X$. If $M$ is closed and $(x_n)$ is Cauchy in
+$M$, it is Cauchy in $X$, so it converges to some $x\in X$, and $x\in M$ because $M$ is
+closed. Conversely, if $M$ is complete and $x_n\in M$ converge to $x\in X$, the sequence
+is Cauchy, so it converges in $M$ to some $y$; limits in $X$ are unique, so $x=y\in M$.
+(Completeness of $X$ is only used in the first direction.)
+
+% ---------------------------------------------------------------------
+\solution{background:exr:lipschitz}
+Let $L$ be the set. Its elements satisfy $\abs{f(t)}=\abs{f(t)-f(0)}\le t\le1$, so $L$ is
+bounded, and they are $1$-Lipschitz, so $L$ is equicontinuous. $L$ is closed in
+$\Cont[0,1]$: the conditions $f(0)=0$ and $\abs{f(s)-f(t)}\le\abs{s-t}$ are preserved by
+uniform (even pointwise) limits. By Arzelà--Ascoli, $L$ is compact.
+
+If $\norm f_\infty+\norm{f'}_\infty\le1$, then $\abs f\le1$ and, by the mean value theorem,
+$f$ is $1$-Lipschitz. So the unit ball of $\Cont^1[0,1]$ is a bounded equicontinuous
+subset of $\Cont[0,1]$, relatively compact by Arzelà--Ascoli: the inclusion is a compact
+operator.
+
+% ---------------------------------------------------------------------
+\solution{background:exr:exponentials}
+Let $A$ be the span of the $e_n(t)=e^{nt}$, $n\in\N$. Since $e_ne_m=e_{n+m}$, $A$ is a
+subalgebra of $\Cont([0,1],\R)$; it contains the constants ($e_0=1$) and separates
+points ($e_1$ is injective). By Stone--Weierstrass it is dense in $\Cont([0,1],\R)$, and
+for complex functions apply this to real and imaginary parts.
+
+% ---------------------------------------------------------------------
+\solution{background:exr:density}
+Continuous functions are dense in $L^2[a,b]$ (\emph{Measure Theory}, Chapter~12), and
+for continuous $g$ and a polynomial $p$ with $\norm{g-p}_\infty<\eps$ (Weierstrass),
+$\norm{g-p}_2\le(b-a)^{1/2}\eps$. So polynomials are dense in $L^2[a,b]$.
+
+For the second statement, let $g$ be continuous and, for small $\delta>0$, let
+$\chi_\delta$ be the continuous piecewise linear function equal to $0$ on
+$[a,a+\delta]\cup[b-\delta,b]$, to $1$ on $[a+2\delta,b-2\delta]$, and linear in between.
+Then $g\chi_\delta$ vanishes near $a$ and $b$, and $g-g\chi_\delta$ is bounded by
+$\norm g_\infty$ and vanishes outside a set of measure $4\delta$, so
+$\norm{g-g\chi_\delta}_2\le2\delta^{1/2}\norm g_\infty\to0$.

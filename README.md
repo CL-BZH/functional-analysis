@@ -84,7 +84,7 @@ sections that Sasane flags as optional.
 | | **Part V — Towards Distributions** | | | | | |
 | 17 | A First Look at Distributions | drafted | 6.1–6.5 | — | 22–25 | — |
 | | **Appendix** | | | | | |
-| A | Results Used from Topology and Measure Theory | planned | Lebesgue integral appendix | Appendices A–B | Appendices I–III | — |
+| A | Results Used from Topology and Measure Theory | drafted | Lebesgue integral appendix | Appendices A–B | Appendices I–III | — |
 
 ## What each chapter will contain
 
