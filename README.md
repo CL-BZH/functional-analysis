@@ -15,7 +15,9 @@ textbooks:
   for what the other two leave out.
 
 Part IV also follows Sasane's lecture notes *Optimisation in Function
-Spaces* (LSE, MA305).
+Spaces* (LSE, MA305), and the chapters on kernels (9 and 12) follow
+Suzuki, *Kernel Methods for Machine Learning with Math and Python*, and
+Schölkopf & Smola, *Learning with Kernels*.
 
 The repository will hold the same two kinds of documents as the other
 books of the series.
@@ -40,17 +42,24 @@ their results instead of proving them again:
 - [*Measure theory*](https://github.com/CL-BZH/measure-theory): the
   Lebesgue integral and the spaces $L^p$.
 
-**Status: planned.** Nothing is written yet. This README records the plan:
-the chapters, and where each one is in the textbooks.
+**Status: in progress.** The status column below says, for each chapter,
+whether it is *planned*, *drafted* (written, not yet checked) or *reviewed*
+(checked by the author).
+
+The PDFs are rebuilt by GitHub Actions on every push to `main`:
+
+- [the book](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Functional_Analysis.pdf)
+- [solutions to the exercises](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Functional_Analysis_Solutions.pdf)
 
 ## Contents and concordance
 
 Sections of Sasane and of Bowers & Kalton, chapters of Jacob & Evans
-(Volume V, Chapters 1–27), and chapters of Sasane's MA305 notes.
+(Volume V), and, in the last column, chapters of Sasane's MA305 notes and
+sections of the kernel books.
 A dash means that the textbook does not treat the topic; (\*) marks
 sections that Sasane flags as optional.
 
-| | Chapter | Status | Sasane | Bowers & Kalton | Jacob & Evans | MA305 |
+| | Chapter | Status | Sasane | Bowers & Kalton | Jacob & Evans | Other |
 |---|---|---|---|---|---|---|
 | | **Part I — Banach Spaces and Operators** | | | | | |
 | 1 | Normed and Banach Spaces | planned | 1.1–1.5 | 1, 2.1–2.3 | 2, 3 | — |
@@ -62,16 +71,16 @@ sections that Sasane flags as optional.
 | 6 | Inner Products and Orthogonal Projections | planned | 4.1–4.3, 4.5 | 7.1 | 8 | — |
 | 7 | Orthonormal Bases and Fourier Series | planned | 4.4 | 7.1 | 8 | — |
 | 8 | Operators on Hilbert Spaces | planned | 4.6–4.7 | 7.2 | 8 | — |
-| 9 | Reproducing Kernel Hilbert Spaces | planned | — | — | — | — |
+| 9 | Reproducing Kernel Hilbert Spaces | planned | — | — | — | Suzuki 1, 3.1, 4.1–4.3, 4.5; Schölkopf & Smola 2, 4.1–4.2, 7 |
 | | **Part III — Spectral Theory** | | | | | |
 | 10 | Spectrum and Banach Algebras | planned | 2.6 | 8.1–8.3 | 10 | — |
 | 11 | Compact Operators and Fredholm Theory | planned | 5.1–5.3 | 6.1–6.2, 8 (Fredholm alternative) | 7 | — |
-| 12 | The Spectral Theorem for Compact Self-adjoint Operators | planned | 5.4 (\*) | 7.3 | 8, 11 | — |
+| 12 | The Spectral Theorem for Compact Self-adjoint Operators | planned | 5.4 (\*) | 7.3 | 8, 11 | Suzuki 3.3, 4.2, 6.4 |
 | 13 | Integral and Differential Equations | planned | — | 7.4 | 15, 18 | — |
 | | **Part IV — Calculus and Optimisation** | | | | | |
-| 14 | Differentiation in Normed Spaces | planned | 3.1 | — | — | 1 |
-| 15 | Optimisation in Function Spaces | planned | 3.2–3.4 | 5.6 (Mazur) | — | 2 |
-| 16 | Optimal Control | planned | — | — | — | 3–5 |
+| 14 | Differentiation in Normed Spaces | planned | 3.1 | — | — | MA305 1 |
+| 15 | Optimisation in Function Spaces | planned | 3.2–3.4 | 5.6 (Mazur) | — | MA305 2; Schölkopf & Smola 6 |
+| 16 | Optimal Control | planned | — | — | — | MA305 3–5 |
 | | **Part V — Towards Distributions** | | | | | |
 | 17 | A First Look at Distributions | planned | 6.1–6.5 | — | 22–25 | — |
 | | **Appendix** | | | | | |
@@ -135,6 +144,24 @@ sections that Sasane flags as optional.
 17. Test functions and distributions; distributional derivatives; weak
     solutions; tempered distributions and the Fourier transform. This
     chapter leads to the book of the series on distribution theory.
+
+## Layout
+
+```
+book/
+  main.tex            the book
+  chapters.tex        one \include per chapter (generated)
+  chapters/           one file per chapter
+  solutions.tex       the solutions volume
+  solutions/          one file of solutions per chapter
+tex/                  packages and macros shared by all documents
+tools/
+  make_placeholders.py  the plan of the book; writes the files of the
+                        chapters that are not written yet
+STYLE.md              conventions
+```
+
+Build with `make` in `book/` (and `make solutions` for the solutions).
 
 ## Conventions
 
