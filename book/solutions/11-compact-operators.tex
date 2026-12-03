@@ -1,2 +1,98 @@
 % Solutions to the exercises of Chapter 11: Compact Operators and Fredholm Theory
-% (none yet: the chapter is not written)
+\solchapter{ch:compact-operators}{Compact Operators and Fredholm Theory}
+
+% ---------------------------------------------------------------------
+\solution{compact-operators:exr:diagonal}
+If $\lambda_k\to0$, let $D_n$ be the diagonal operator with entries
+$\lambda_1,\dots,\lambda_n,0,0,\dots$, of finite rank. Then $D-D_n$ is diagonal
+with entries $0,\dots,0,\lambda_{n+1},\dots$, so $\norm{D-D_n}=\sup_{k>n}
+\abs{\lambda_k}\to0$ (Example~\ref*{book-operators:ex:diagonal}), and $D$ is
+compact by Theorem~\ref*{book-compact-operators:thm:properties}~(i).
+Conversely, if $\abs{\lambda_{k_j}}\ge\eps$ along a subsequence, the bounded
+sequence $(e_{k_j})$ has images with
+$\norm{De_{k_i}-De_{k_j}}_p=(\abs{\lambda_{k_i}}^p+\abs{\lambda_{k_j}}^p)^{1/p}\ge
+\eps$ for $i\ne j$, so no subsequence of the images converges.
+
+% ---------------------------------------------------------------------
+\solution{compact-operators:exr:integral}
+Let $\norm f_\infty\le1$. Then $\abs{(Kf)(s)}\le(b-a)\norm k_\infty$, and
+\[
+  \abs{(Kf)(s)-(Kf)(s')}\le(b-a)\sup_{t}\abs{k(s,t)-k(s',t)}.
+\]
+By uniform continuity of $k$ on the compact square, the right side is less
+than any given $\eps$ when $\abs{s-s'}<\delta$, with $\delta$ independent of
+$f$. So $K(B)$ is bounded and equicontinuous, and relatively compact in
+$\Cont[a,b]$ by the Arzelà--Ascoli theorem (\emph{Topology}, Chapter~22).
+
+% ---------------------------------------------------------------------
+\solution{compact-operators:exr:hs}
+For $x\in H$, $x=\sum_k\inner x{e_k}e_k$ and $T$ is continuous, so
+$Tx=\sum_k\inner x{e_k}Te_k$. Hence, by Cauchy--Schwarz in $\ell^2$ and Bessel,
+\[
+  \norm{(T-T_n)x}\le\sum_{k>n}\abs{\inner x{e_k}}\norm{Te_k}
+  \le\norm x\Bigl(\sum_{k>n}\norm{Te_k}^2\Bigr)^{1/2},
+\]
+so $\norm{T-T_n}\le(\sum_{k>n}\norm{Te_k}^2)^{1/2}\to0$. Each $T_n$ has finite
+rank, so $T$ is compact. (If the basis is uncountable, only countably many
+$Te_k$ are non-zero, since $\sum_k\norm{Te_k}^2<\infty$, and the same argument
+applies to them.)
+
+% ---------------------------------------------------------------------
+\solution{compact-operators:exr:not-compact}
+$Re_k=e_{k+1}$ and $Le_{k+1}=e_k$, and $\norm{e_j-e_k}_p=2^{1/p}$ for $j\ne k$
+($\norm{e_j-e_k}_\infty=1$), so the images of the bounded sequence $(e_k)$ have
+no convergent subsequence.
+
+If $\varphi\ne0$, there are $\delta>0$ and an interval $I$ with
+$\abs\varphi\ge\delta$ on $I$. Choose continuous $f_n$ with $\norm{f_n}_\infty=1$
+supported in disjoint subintervals of $I$. Then $\norm{\varphi f_n}_\infty\ge\delta$
+and, the supports being disjoint, $\norm{\varphi f_n-\varphi f_m}_\infty\ge\delta$
+for $n\ne m$. So $M_\varphi$ is not compact.
+
+% ---------------------------------------------------------------------
+\solution{compact-operators:exr:closed-range}
+If $\Ran K$ is closed, it is a Banach space and $K\colon X\to\Ran K$ is a
+bounded surjection. By the open mapping theorem, $K(B_X)$ contains a ball
+$\delta B$ of $\Ran K$. As $K(B_X)$ is relatively compact, so is $\delta B$, so
+the closed unit ball of $\Ran K$ is compact, and $\Ran K$ is
+finite-dimensional by Riesz's theorem.
+
+% ---------------------------------------------------------------------
+\solution{compact-operators:exr:reflexive}
+Let $(x_n)$ be bounded. By
+Theorem~\ref*{book-weak-topologies:thm:reflexive-compact}~(iii), a subsequence
+converges weakly, and $T$ maps it to a norm-convergent sequence. So $T$ is
+compact.
+
+% ---------------------------------------------------------------------
+\solution{compact-operators:exr:hilbert-alternative}
+With $\Phi\colon y\mapsto\inner\cdot y$ the conjugate-linear isometry of $H$ onto
+$\dual H$, $\Phi K^*=K'\Phi$ (Section~\ref*{book-hilbert-operators:sec:adjoint}). $K'$ is compact by Schauder's
+theorem, so $K^*=\Phi^{-1}K'\Phi$ is compact ($\Phi$ is isometric). By
+Theorem~\ref*{book-compact-operators:thm:riesz}, $\Ran(I-K)$ is closed, so by
+Proposition~\ref*{book-hilbert-operators:prop:ker-ran},
+$\Ran(I-K)=(\Ker(I-K)^*)^\perp=\Ker(I-K^*)^\perp$. Finally
+$\Phi(I-K^*)=(I-K')\Phi$, so $\Phi$ maps $\Ker(I-K^*)$ bijectively onto
+$\Ker(I-K')$; a conjugate-linear bijection maps linearly independent sets to
+linearly independent sets, so the dimensions agree, and
+$\dim\Ker(I-K)=\dim\Ker(I-K')$ by
+Theorem~\ref*{book-compact-operators:thm:index}.
+
+% ---------------------------------------------------------------------
+\solution{compact-operators:exr:degenerate}
+A solution has the form $f=g+\mu(a+bs)$ with $a=\int_0^1f$ and
+$b=\int_0^1tf(t)\,dt$. Integrating against $1$ and $t$,
+\[
+  (1-\mu)a-\tfrac\mu2b=\int_0^1g,\qquad
+  -\tfrac\mu2a+\bigl(1-\tfrac\mu3\bigr)b=\int_0^1tg(t)\,dt .
+\]
+Conversely, if $(a,b)$ solves this system, $f=g+\mu(a+bs)$ has $\int f=a$ and
+$\int tf=b$, hence solves the equation. The determinant is
+$(1-\mu)(1-\frac\mu3)-\frac{\mu^2}4=1-\frac43\mu+\frac{\mu^2}{12}$, which vanishes
+iff $\mu^2-16\mu+12=0$, that is $\mu=8\pm2\sqrt{13}$. For other $\mu$ the
+solution exists and is unique for every $g$; for these two values the
+homogeneous equation has non-zero solutions (a non-zero solution $(a,b)$ of the
+system with $g=0$ gives $f=\mu(a+bs)\ne0$). They are the inverses of the
+eigenvalues $\frac{4\pm\sqrt{13}}6$ of the matrix
+$\bigl(\begin{smallmatrix}1&1/2\\1/2&1/3\end{smallmatrix}\bigr)$ of $K$ on
+$\spn\{1,s\}$.
