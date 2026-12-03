@@ -64,11 +64,11 @@ sections that Sasane flags as optional.
 | | **Part I — Banach Spaces and Operators** | | | | | |
 | 1 | Normed and Banach Spaces | drafted | 1.1–1.5 | 1, 2.1–2.3 | 2, 3 | — |
 | 2 | Bounded Linear Operators | drafted | 2.1–2.4 | 1 | 4 | — |
-| 3 | The Hahn–Banach Theorems and Duality | planned | 2.7 (\*) | 3.1–3.8 | 5 | — |
+| 3 | The Hahn–Banach Theorems and Duality | drafted | 2.7 (\*) | 3.1–3.8 | 5 | — |
 | 4 | Consequences of Completeness | drafted | 2.5 (\*) | 4.1–4.4 | 6 | — |
 | 5 | Weak Topologies and Convexity | drafted | — | 5.1–5.8 | 12, 13 | — |
 | | **Part II — Hilbert Spaces** | | | | | |
-| 6 | Inner Products and Orthogonal Projections | planned | 4.1–4.3, 4.5 | 7.1 | 8 | — |
+| 6 | Inner Products and Orthogonal Projections | drafted | 4.1–4.3, 4.5 | 7.1 | 8 | — |
 | 7 | Orthonormal Bases and Fourier Series | planned | 4.4 | 7.1 | 8 | — |
 | 8 | Operators on Hilbert Spaces | planned | 4.6–4.7 | 7.2 | 8 | — |
 | 9 | Reproducing Kernel Hilbert Spaces | planned | — | — | — | Suzuki 1, 3.1, 4.1–4.3, 4.5; Schölkopf & Smola 2, 4.1–4.2, 7 |
@@ -100,9 +100,10 @@ sections that Sasane flags as optional.
    $C(K)$; the bidual and reflexivity; adjoint operators; Banach limits.
 4. Uniform boundedness, open mapping, closed graph and bounded inverse,
    building on Baire's theorem from *Topology*; divergent Fourier series.
-5. Locally convex spaces; the geometric Hahn–Banach theorem and separation
-   of convex sets; weak and weak\* topologies; Banach–Alaoglu (by
-   Tychonoff), Goldstine, Mazur; extreme points and Krein–Milman.
+5. The geometric Hahn–Banach theorem and separation of convex sets in
+   normed spaces; weak and weak\* topologies; Mazur; Banach–Alaoglu (by
+   Tychonoff); weak compactness in reflexive spaces and existence of
+   minimizers; extreme points and Krein–Milman (stated).
 
 **Part II.**
 

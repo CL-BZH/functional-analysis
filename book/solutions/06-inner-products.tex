@@ -1,2 +1,149 @@
 % Solutions to the exercises of Chapter 6: Inner Products and Orthogonal Projections
-% (none yet: the chapter is not written)
+\solchapter{ch:inner-products}{Inner Products and Orthogonal Projections}
+
+% ---------------------------------------------------------------------
+\solution{inner-products:exr:lp}
+Take $x=e_1$ and $y=e_2$. For $1\le p<\infty$, $\norm{x\pm y}_p=2^{1/p}$, so
+the parallelogram law would read $2\cdot2^{2/p}=2+2$, that is $2^{2/p}=2$,
+which holds only for $p=2$. For $p=\infty$, $\norm{x\pm y}_\infty=1$ and
+$1+1\ne4$. In $\Cont[0,1]$, $f=1$ and $g(t)=t$ give $\norm{f+g}_\infty=2$,
+$\norm{f-g}_\infty=1$, and $4+1\ne2+2$. Since $\ell^2$ satisfies the law, it
+holds exactly for $p=2$.
+
+% ---------------------------------------------------------------------
+\solution{inner-products:exr:jvn}
+Clearly $\inner xy=\inner yx$, $\inner{-x}y=-\inner xy$ (as $\norm{-x\pm y}=
+\norm{x\mp y}$), $\inner0y=0$, and $\inner xx=\frac14\norm{2x}^2=\norm x^2$, which
+is positive for $x\ne0$. It remains to prove linearity in $x$.
+
+\emph{Additivity.} The parallelogram law for the pairs $(x+y,x'+y)$ and
+$(x-y,x'-y)$ gives
+\begin{align*}
+  \norm{x+x'+2y}^2+\norm{x-x'}^2&=2\norm{x+y}^2+2\norm{x'+y}^2,\\
+  \norm{x+x'-2y}^2+\norm{x-x'}^2&=2\norm{x-y}^2+2\norm{x'-y}^2 .
+\end{align*}
+Subtracting, $4\inner{x+x'}{2y}=8(\inner xy+\inner{x'}y)$, that is
+$\inner{x+x'}{2y}=2\inner xy+2\inner{x'}y$. With $x'=0$, $\inner x{2y}=
+2\inner xy$ for every $x$; applying this to $x+x'$ gives
+$\inner{x+x'}y=\inner xy+\inner{x'}y$.
+
+\emph{Homogeneity.} By additivity and $\inner{-x}y=-\inner xy$,
+$\inner{nx}y=n\inner xy$ for $n\in\Z$. For $q=m/n$ with $n\ge1$,
+$n\inner{qx}y=\inner{mx}y=m\inner xy$, so $\inner{qx}y=q\inner xy$. For
+$t\in\R$, take rationals $q_k\to t$; since the norm is continuous,
+$\inner{q_kx}y\to\inner{tx}y$, and so $\inner{tx}y=t\inner xy$.
+
+% ---------------------------------------------------------------------
+\solution{inner-products:exr:legendre}
+The minimiser is the orthogonal projection of $f(t)=\abs t$ onto the
+polynomials of degree at most $2$ in $L^2[-1,1]$, which is
+$\sum_{j\le2}\inner f{u_j}u_j$ with the orthonormal $u_j$ of
+Example~\ref*{book-inner-products:ex:legendre}. Since $\int_{-1}^1\abs t=1$ and
+$\int_{-1}^1\abs t^3=\frac12$:
+\[
+  \inner f{u_0}=\tfrac1{\sqrt2},\qquad \inner f{u_1}=0\ \text{(odd
+  integrand)},\qquad
+  \inner f{u_2}=\sqrt{\tfrac58}\bigl(3\cdot\tfrac12-1\bigr)=\tfrac12\sqrt{\tfrac58}.
+\]
+So
+\[
+  q(t)=\frac12+\frac12\cdot\frac58(3t^2-1)=\frac{15t^2+3}{16} .
+\]
+
+% ---------------------------------------------------------------------
+\solution{inner-products:exr:least-squares}
+The best $a+bt$ is the projection of $t^2$ onto $\spn\{1,t\}$ in $L^2[0,1]$.
+The normal equations $\inner{t^2-a-bt}1=0$ and $\inner{t^2-a-bt}t=0$ read
+\[
+  \tfrac13-a-\tfrac b2=0,\qquad \tfrac14-\tfrac a2-\tfrac b3=0 .
+\]
+From the first, $a=\frac13-\frac b2$; substituting, $\frac1{12}-\frac b{12}=0$,
+so $b=1$ and $a=-\frac16$. The minimal value is
+\[
+  \int_0^1\Bigl(t^2-t+\frac16\Bigr)^2dt
+  =\frac15-\frac12+\frac13+\frac19-\frac16+\frac1{36}=\frac1{180},
+\]
+using $(t^2-t+\frac16)^2=t^4-2t^3+\frac43t^2-\frac13t+\frac1{36}$.
+
+% ---------------------------------------------------------------------
+\solution{inner-products:exr:convex-projections}
+(a) Let $p=P_Kx$ and $p'=P_Ky$. By the characterisation of
+Theorem~\ref*{book-inner-products:thm:closest},
+$\operatorname{Re}\inner{x-p}{p'-p}\le0$ and $\operatorname{Re}\inner{y-p'}{p-p'}
+\le0$. Adding, and writing the sum as $\inner{(x-y)-(p-p')}{p'-p}$,
+\[
+  \operatorname{Re}\inner{x-y}{p'-p}+\norm{p-p'}^2\le0,
+\]
+so $\norm{p-p'}^2\le\norm{x-y}\norm{p-p'}$ by Cauchy--Schwarz, and
+$\norm{p-p'}\le\norm{x-y}$.
+
+(b) \emph{Unit ball.} If $\norm x\le1$, then $p=x$. Otherwise let
+$u=x/\norm x$ and $p=u$. For $\norm k\le1$,
+\[
+  \operatorname{Re}\inner{x-u}{k-u}=(\norm x-1)\bigl(\operatorname{Re}
+  \inner uk-1\bigr)\le0,
+\]
+since $\operatorname{Re}\inner uk\le\norm k\le1$.
+
+\emph{Non-negative cone.} Write $x=x^+-x^-$ with $x^\pm_k=\max(\pm x_k,0)$; both
+are in $\ell^2$, $x^+\in K$, and $x^+_kx^-_k=0$. For $k\in K$,
+\[
+  \inner{x-x^+}{k-x^+}=-\sum_jx^-_j(k_j-x^+_j)=-\sum_jx^-_jk_j\le0 .
+\]
+So $P_Kx=x^+$.
+
+% ---------------------------------------------------------------------
+\solution{inner-products:exr:pseudoinverse}
+(a) By definition $AA^+y=P_{\Ran A}y$, so $AX=P_{\Ran A}$. For $x\in\K^n$, the
+vector $z=P_{(\Ker A)^\perp}x$ lies in $(\Ker A)^\perp$ and $Az=Ax=
+P_{\Ran A}(Ax)$, as $x-z\in\Ker A$; so $A^+Ax=z$, and $XA=P_{(\Ker A)^\perp}$.
+Then $AXA=P_{\Ran A}A=A$, and $XAX=P_{(\Ker A)^\perp}A^+=A^+$ because $A^+$
+takes values in $(\Ker A)^\perp$. Orthogonal projections satisfy
+$P^*=P$ (Proposition~\ref*{book-inner-products:prop:orthogonal-projections}),
+so also $(AX)^*=AX$ and $(XA)^*=XA$; these four identities are the Penrose
+equations, which characterise $A^+$.
+
+(b) Let $N=(\Ker A)^\perp$. As $(\Ran A^*)^\perp=\Ker A$ (the argument
+before Definition~\ref*{book-inner-products:def:pseudoinverse} with $A^*$ in
+place of $A$) and subspaces of $\K^n$ are closed, $\Ran A^*=N$. The operator
+$B_\alpha=A^*A+\alpha I$ satisfies $\inner{B_\alpha x}x=\norm{Ax}^2+\alpha\norm
+x^2$, so it is injective, hence invertible. It maps $N$ into $N$: if
+$z\perp\Ker A$ and $k\in\Ker A$, $\inner{A^*Az}k=\inner{Az}{Ak}=0$. So
+$x_\alpha=B_\alpha^{-1}A^*y$ is the unique solution of $B_\alpha x=A^*y$ in $N$
+(the restriction of $B_\alpha$ to $N$ is injective, hence onto $N$).
+Let $x_+=A^+y\in N$. Since $y-P_{\Ran A}y\in(\Ran A)^\perp=\Ker A^*$,
+$A^*Ax_+=A^*P_{\Ran A}y=A^*y$. Hence $z=x_\alpha-x_+\in N$ satisfies
+$B_\alpha z=-\alpha x_+$, and taking the inner product with $z$,
+\[
+  \norm{Az}^2+\alpha\norm z^2=-\alpha\inner{x_+}z .
+\]
+The continuous function $z\mapsto\norm{Az}$ is positive on the compact unit
+sphere of $N$, so it has a minimum $c>0$ there, and $\norm{Az}\ge c\norm z$ on
+$N$. So $(c^2+\alpha)\norm z^2\le\alpha\norm{x_+}\norm z$ and
+$\norm{x_\alpha-x_+}\le\frac{\alpha}{c^2+\alpha}\norm{x_+}\to0$.
+
+% ---------------------------------------------------------------------
+\solution{inner-products:exr:energy}
+By Lax--Milgram, $a(u,w)=\inner fw$ for all $w$. For $v\in H$, using
+bilinearity and symmetry,
+\[
+  E(v)-E(u)=\tfrac12a(v,v)-\tfrac12a(u,u)-a(u,v-u)
+  =\tfrac12a(v-u,v-u)\ge\tfrac c2\norm{v-u}^2 .
+\]
+So $E(v)>E(u)$ for $v\ne u$, and $u$ is the unique minimiser.
+
+% ---------------------------------------------------------------------
+\solution{inner-products:exr:completion}
+Identify $H$ with its dense image in the completion $\widehat H$. For
+$x,y\in\widehat H$ choose $x_n\to x$, $y_n\to y$ in $H$. Then
+\[
+  \abs{\inner{x_n}{y_n}-\inner{x_m}{y_m}}\le\norm{x_n-x_m}\norm{y_n}
+  +\norm{x_m}\norm{y_n-y_m},
+\]
+and the sequences are bounded, so $(\inner{x_n}{y_n})$ is Cauchy; the same
+estimate shows that its limit, which we call $\inner xy$, does not depend on
+the approximating sequences, and that it agrees with the original inner
+product on $H$. Linearity in the first argument and conjugate symmetry pass
+to the limit, and $\inner xx=\lim\norm{x_n}^2=\norm x^2$, which is positive for
+$x\ne0$. So the complete norm of $\widehat H$ is induced by an inner product,
+and $\widehat H$ is a Hilbert space.

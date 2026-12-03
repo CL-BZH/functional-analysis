@@ -1,23 +1,574 @@
-% Chapter 6: Inner Products and Orthogonal Projections -- not written yet
+% Chapter 6: Inner Products and Orthogonal Projections
 \chapter{Inner Products and Orthogonal Projections}
 \label{ch:inner-products}
-\chaptersubtitle{Geometry with angles}
+\chaptersubtitle{Geometry in infinite dimension}
 
-\begin{chapterplan}
+\begin{chapterintro}
+An inner product adds angles to lengths. With it come orthogonality,
+Pythagoras' theorem, and above all orthogonal projection: in a Hilbert space,
+every point has a unique nearest point in any closed convex set, and the
+nearest point in a closed subspace is obtained by dropping a perpendicular.
+This single theorem gives least squares, the Moore--Penrose pseudoinverse,
+conditional expectation, and the Riesz--Fréchet theorem, which identifies a
+Hilbert space with its own dual. Hilbert spaces are the infinite-dimensional
+spaces that behave most like $\R^n$, and most of the functional analysis of
+machine learning (kernels, Gaussian processes, regularisation, principal
+components) takes place in them.
+
+You will learn:
 \begin{itemize}
-  \item inner products; Cauchy--Schwarz; the parallelogram law
-  \item Hilbert spaces; orthogonality
-  \item the projection theorem and best approximation
-  \item least squares and the Moore--Penrose pseudoinverse
-  \item the Riesz--Fr\'echet representation theorem
+  \item inner products, the Cauchy--Schwarz inequality, the parallelogram
+        law and polarisation;
+  \item the closest point theorem for closed convex sets and the projection
+        theorem $H=M\oplus M^\perp$;
+  \item orthogonal projections and how to recognise them;
+  \item least squares, the normal equations and the pseudoinverse;
+  \item the Riesz--Fréchet representation theorem and the Lax--Milgram
+        theorem.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:normed-spaces,ch:operators,ch:hahn-banach}; for
+some remarks, \cref{ch:weak-topologies}.}
+\end{chapterintro}
 
+% =====================================================================
+\section{Inner product spaces}
+\label{inner-products:sec:inner}
+% =====================================================================
+
+\begin{definition}[Inner product]
+\label{inner-products:def:inner}
+An \emph{inner product} on a vector space $H$ over $\K$ is a map
+$H\times H\to\K$, $(x,y)\mapsto\inner xy$, such that for all
+$x,y,z\in H$ and $\lambda\in\K$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\inner{x+\lambda y}z=\inner xz+\lambda\inner yz$ (linearity in the
+        first argument);
+  \item $\inner yx=\overline{\inner xy}$ (conjugate symmetry);
+  \item $\inner xx>0$ for $x\ne0$ (positivity).
+\end{enumerate}
+\end{definition}
+
+It follows that $\inner x{y+\lambda z}=\inner xy+\overline\lambda\inner xz$:
+the inner product is \emph{sesquilinear}, conjugate-linear in the second
+argument (over $\R$ it is bilinear and symmetric). Some books, in particular
+in physics, use the opposite convention. We write $\norm x=\inner xx^{1/2}$.
+
+\begin{theorem}[Cauchy--Schwarz inequality]
+\label{inner-products:thm:cs}
+$\abs{\inner xy}\le\norm x\norm y$, with equality if and only if $x$ and $y$
+are linearly dependent. Consequently $\norm\cdot$ is a norm.
+\end{theorem}
+
+\begin{proof}
+If $y=0$ both sides vanish. Otherwise let $\lambda=\inner xy/\norm y^2$, so
+that $z=x-\lambda y$ satisfies $\inner zy=0$. Then
+\[
+  0\le\norm z^2=\inner{x-\lambda y}x=\norm x^2-\lambda\inner yx
+  =\norm x^2-\frac{\abs{\inner xy}^2}{\norm y^2},
+\]
+which is the inequality, with equality iff $z=0$, that is iff $x$ is a
+multiple of $y$. For the triangle inequality,
+$\norm{x+y}^2=\norm x^2+2\operatorname{Re}\inner xy+\norm y^2\le
+(\norm x+\norm y)^2$. The other norm axioms are immediate.
+\end{proof}
+
+\begin{definition}[Hilbert space]
+\label{inner-products:def:hilbert}
+An \emph{inner product space} is a vector space with an inner product,
+normed by $\norm x=\inner xx^{1/2}$; a \emph{Hilbert space} is a complete
+inner product space.
+\end{definition}
+
+\begin{example}[Inner product spaces]
+\label{inner-products:ex:spaces}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $\K^n$ with $\inner xy=\sum_kx_k\overline{y_k}$; $\ell^2$ with the same
+        formula, the series converging by Hölder's inequality.
+  \item $L^2(\mu)$ with $\inner fg=\int f\overline g\,d\mu$, complete by the
+        Riesz--Fischer theorem (\emph{Measure Theory}, Chapter~12).
+  \item $\Cont[a,b]$ with $\inner fg=\int_a^bf\overline g$: an inner product
+        space that is not complete; its completion is $L^2[a,b]$.
+  \item Matrices $\K^{m\times n}$ with $\inner AB=\operatorname{tr}(B^*A)=
+        \sum_{i,j}a_{ij}\overline{b_{ij}}$, the \emph{Frobenius} inner product;
+        $B^*$ is the conjugate transpose.
+  \item $\Cont^1[0,1]$ with $\inner fg=\int_0^1(f\overline g+f'\overline{g'})$.
+        Its completion is the Sobolev space $H^1(0,1)$ of
+        \cref{ch:distributions}.
+\end{enumerate}
+\end{example}
+
+The inner product is continuous: $\abs{\inner xy-\inner{x'}{y'}}\le
+\norm{x-x'}\norm y+\norm{x'}\norm{y-y'}$. Two identities follow by expanding
+$\norm{x\pm y}^2=\norm x^2\pm2\operatorname{Re}\inner xy+\norm y^2$:
+\begin{align*}
+  \norm{x+y}^2+\norm{x-y}^2&=2\norm x^2+2\norm y^2
+  &&\text{(parallelogram law)},\\
+  \inner xy&=\frac14\sum_{k=0}^{3}i^k\norm{x+i^ky}^2
+  &&\text{(polarisation, $\K=\C$)},
+\end{align*}
+and over $\R$, $\inner xy=\frac14(\norm{x+y}^2-\norm{x-y}^2)$. Polarisation
+shows that the norm determines the inner product, so a linear isometry
+between inner product spaces preserves inner products. The parallelogram
+law characterises the norms that come from inner products
+(\cref{inner-products:exr:jvn}); it fails in $\ell^p$ for $p\ne2$
+(\cref{inner-products:exr:lp}) and in $\Cont[0,1]$ with the supremum norm.
+
+% =====================================================================
+\section{Orthogonality}
+\label{inner-products:sec:orthogonality}
+% =====================================================================
+
+Vectors $x$, $y$ are \emph{orthogonal}, $x\perp y$, if $\inner xy=0$; then
+$\norm{x+y}^2=\norm x^2+\norm y^2$ (Pythagoras), and more generally
+$\norm{\sum_kx_k}^2=\sum_k\norm{x_k}^2$ for finitely many pairwise orthogonal
+vectors. For $A\subseteq H$, the \emph{orthogonal complement} is
+\[
+  A^\perp=\{x\in H:\inner xa=0\text{ for all }a\in A\}.
+\]
+It is a closed subspace, as an intersection of kernels of the continuous
+functionals $x\mapsto\inner xa$, and $A^\perp=(\cl{\spn A})^\perp$ by linearity
+and continuity. The notation agrees with the annihilators of
+\cref{hahn-banach:def:annihilator} once $\dual H$ is identified with $H$
+(\cref{inner-products:thm:riesz}).
+
+\begin{proposition}[Gram--Schmidt]
+\label{inner-products:prop:gram-schmidt}
+Let $x_1,x_2,\dots$ be a finite or infinite sequence of linearly independent
+vectors. Define $u_1=x_1/\norm{x_1}$ and, recursively,
+\[
+  v_n=x_n-\sum_{k<n}\inner{x_n}{u_k}u_k,\qquad u_n=v_n/\norm{v_n}.
+\]
+Then the $u_n$ are orthonormal ($\inner{u_j}{u_k}=\delta_{jk}$) and
+$\spn\{u_1,\dots,u_n\}=\spn\{x_1,\dots,x_n\}$ for every $n$.
+\end{proposition}
+
+\begin{proof}
+By induction: if $u_1,\dots,u_{n-1}$ are orthonormal with the same span as
+$x_1,\dots,x_{n-1}$, then $v_n\ne0$ (else $x_n$ would be in that span) and
+$\inner{v_n}{u_j}=\inner{x_n}{u_j}-\inner{x_n}{u_j}=0$ for $j<n$. The spans
+agree since $v_n\in x_n+\spn\{x_1,\dots,x_{n-1}\}$.
+\end{proof}
+
+\begin{example}[Legendre polynomials]
+\label{inner-products:ex:legendre}
+Gram--Schmidt applied to $1,t,t^2,\dots$ in $L^2[-1,1]$ gives
+\[
+  u_0=\tfrac1{\sqrt2},\qquad u_1=\sqrt{\tfrac32}\,t,\qquad
+  u_2=\sqrt{\tfrac58}\,(3t^2-1),\ \dots,
+\]
+multiples of the Legendre polynomials $P_n(t)=\frac1{2^nn!}\frac{d^n}{dt^n}
+(t^2-1)^n$, with $u_n=\sqrt{n+\frac12}\,P_n$. For instance
+$v_2=t^2-\inner{t^2}{u_0}u_0=t^2-\frac13$, as $t^2\perp u_1$ by symmetry, and
+$\int_{-1}^1(t^2-\frac13)^2=\frac8{45}$.
+\end{example}
+
+% =====================================================================
+\section{The closest point and projection theorems}
+\label{inner-products:sec:projection}
+% =====================================================================
+
+\begin{theorem}[Closest point]
+\label{inner-products:thm:closest}
+Let $K$ be a non-empty closed convex subset of a Hilbert space $H$ and
+$x\in H$. There is a unique $p\in K$ with $\norm{x-p}=\dist(x,K)$. It is
+characterised among the points of $K$ by
+\[
+  \operatorname{Re}\inner{x-p}{k-p}\le0\qquad\text{for all }k\in K .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Existence.} Let $d=\dist(x,K)$ and $k_n\in K$ with
+$\norm{x-k_n}\to d$. The parallelogram law applied to $x-k_n$ and $x-k_m$
+gives
+\[
+  \norm{k_n-k_m}^2=2\norm{x-k_n}^2+2\norm{x-k_m}^2
+  -4\Bigl\|x-\frac{k_n+k_m}2\Bigr\|^2
+  \le2\norm{x-k_n}^2+2\norm{x-k_m}^2-4d^2 ,
+\]
+since $\frac12(k_n+k_m)\in K$. The right side tends to $0$, so $(k_n)$ is
+Cauchy. It converges to some $p$, in $K$ since $K$ is closed, and
+$\norm{x-p}=d$.
+
+\emph{Uniqueness.} If $p$, $p'$ both work, the same inequality with
+$k_n=p$, $k_m=p'$ gives $\norm{p-p'}^2\le2d^2+2d^2-4d^2=0$.
+
+\emph{Characterisation.} If $p$ is nearest, $k\in K$ and $0<t\le1$, then
+$p+t(k-p)\in K$ and
+\[
+  \norm{x-p}^2\le\norm{x-p-t(k-p)}^2
+  =\norm{x-p}^2-2t\operatorname{Re}\inner{x-p}{k-p}+t^2\norm{k-p}^2 .
+\]
+Dividing by $t$ and letting $t\to0$ gives the inequality. Conversely, if
+it holds, then for $k\in K$,
+$\norm{x-k}^2=\norm{x-p}^2-2\operatorname{Re}\inner{x-p}{k-p}+\norm{k-p}^2
+\ge\norm{x-p}^2$.
+\end{proof}
+
+\begin{intuition}
+The inequality says that the angle between $x-p$ and any direction $k-p$
+pointing into $K$ is at least a right angle. The existence proof uses only
+the parallelogram law and completeness: this is why Hilbert spaces need no
+reflexivity argument, although they are reflexive
+(\cref{inner-products:cor:reflexive}).
+\end{intuition}
+
+The map $P_K\colon x\mapsto p$ is the \emph{metric projection} onto $K$. It is
+$1$-Lipschitz (\cref{inner-products:exr:convex-projections}), and for simple
+sets it has explicit formulas: onto the closed unit ball,
+$P_Kx=x/\max(1,\norm x)$; onto the cone of non-negative sequences in real
+$\ell^2$, $P_Kx=(\max(x_k,0))_k$. These projections are the building block
+of projected gradient methods.
+
+\begin{theorem}[Projection theorem]
+\label{inner-products:thm:projection}
+Let $M$ be a closed subspace of a Hilbert space $H$. Every $x\in H$ can be
+written uniquely as $x=p+q$ with $p\in M$ and $q\in M^\perp$; $p=P_Mx$ is the
+point of $M$ nearest to $x$. The map $P_M$ is linear, $P_M^2=P_M$,
+$\Ran P_M=M$, $\Ker P_M=M^\perp$, $\inner{P_Mx}y=\inner x{P_My}$ for all $x$,
+$y$, and $\norm{P_M}=1$ if $M\ne\{0\}$. Thus $H=M\oplus M^\perp$, and
+$M^{\perp\perp}=M$.
+\end{theorem}
+
+\begin{proof}
+Let $p$ be the nearest point of $M$ to $x$. Applying the characterisation of
+\cref{inner-products:thm:closest} with $k=p\pm m$ and $k=p\pm im$ ($m\in
+M$) gives $\inner{x-p}m=0$, so $q=x-p\in M^\perp$. If $x=p'+q'$ is another
+such decomposition, $p-p'=q'-q\in M\cap M^\perp=\{0\}$. Uniqueness gives
+linearity: $(p_1+\lambda p_2)+(q_1+\lambda q_2)$ decomposes $x_1+\lambda x_2$.
+$P_M$ is the identity on $M$, so $P_M^2=P_M$ and $\Ran P_M=M$, and
+$P_Mx=0$ iff $x\in M^\perp$. Next $\inner{P_Mx}y=\inner{P_Mx}{P_My}
+=\inner x{P_My}$, as the cross terms with $M^\perp$ vanish. Pythagoras gives
+$\norm x^2=\norm{P_Mx}^2+\norm{x-P_Mx}^2\ge\norm{P_Mx}^2$, with equality on $M$.
+Finally $M\subseteq M^{\perp\perp}$, and if $x\in M^{\perp\perp}$ then
+$x-P_Mx\in M^\perp\cap M^{\perp\perp}=\{0\}$.
+\end{proof}
+
+\begin{corollary}[Density and complements]
+\label{inner-products:cor:density}
+For any subspace $M$ of a Hilbert space, $M^{\perp\perp}=\cl M$, and $M$ is
+dense if and only if $M^\perp=\{0\}$. Every closed subspace of a Hilbert
+space is complemented.
+\end{corollary}
+
+\begin{proof}
+$M^\perp=(\cl M)^\perp$, so $M^{\perp\perp}=(\cl M)^{\perp\perp}=\cl M$ by the
+theorem. The second statement follows, and the third is $H=M\oplus M^\perp$.
+\end{proof}
+
+A projection $P$ (that is, $P^2=P$) is \emph{orthogonal} if $\Ran P\perp
+\Ker P$; the orthogonal projections are exactly the maps $P_M$.
+
+\begin{proposition}[Recognising orthogonal projections]
+\label{inner-products:prop:orthogonal-projections}
+For a projection $P\ne0$ on a Hilbert space, the following are equivalent:
+(i) $P$ is orthogonal; (ii) $\inner{Px}y=\inner x{Py}$ for all $x$, $y$;
+(iii) $\norm P=1$ (that is, $P$ is bounded with $\norm P\le1$).
+\end{proposition}
+
+\begin{proof}
+(i)$\Rightarrow$(ii),(iii). Write $x=Px+(x-Px)$, with $x-Px\in\Ker P$
+orthogonal to $Px\in\Ran P$. Pythagoras gives $\norm x^2=\norm{Px}^2+
+\norm{x-Px}^2$, so $\norm P\le1$, hence $\norm P=1$ as $P\ne0$
+(\cref{completeness-consequences:exr:projections}). Similarly
+$\inner{Px}y=\inner{Px}{Py}=\inner x{Py}$, the cross terms between $\Ran P$
+and $\Ker P$ vanishing. In particular $P$ is bounded, $M=\Ran P=\Ker(I-P)$ is
+closed, and by the uniqueness in \cref{inner-products:thm:projection},
+$P=P_M$.
+
+(ii)$\Rightarrow$(i). If $x\in\Ran P$ and $y\in\Ker P$, then
+$\inner xy=\inner{Px}y=\inner x{Py}=0$.
+
+(iii)$\Rightarrow$(i). Let $x\in\Ran P$, $y\in\Ker P$ and $t\in\K$. Then
+$P(x+ty)=x$, so $\norm x\le\norm{x+ty}$ for all $t$: the point of the line
+$\{x+ty\}$ nearest to $0$, or equivalently the point of $\K y$ nearest to
+$-x$, is $0$. By the projection theorem applied to $M=\K y$, $x\perp y$.
+\end{proof}
+
+% =====================================================================
+\section{Least squares and the pseudoinverse}
+\label{inner-products:sec:least-squares}
+% =====================================================================
+
+If $M=\spn\{y_1,\dots,y_n\}$ is finite-dimensional, $P_Mx=\sum_jc_jy_j$
+where the coefficients are determined by $x-P_Mx\perp y_i$ for every $i$,
+that is by the \emph{normal equations}
+\[
+  \sum_jc_j\inner{y_j}{y_i}=\inner x{y_i},\qquad i=1,\dots,n .
+\]
+The matrix $G=(\inner{y_j}{y_i})$ is the \emph{Gram matrix}; it is
+invertible when the $y_j$ are linearly independent (if $Gc=0$ then
+$\norm{\sum_jc_jy_j}^2=0$). If the $y_j$ are orthonormal, $G=I$ and
+$P_Mx=\sum_j\inner x{y_j}y_j$.
+
+\begin{example}[Linear regression]
+\label{inner-products:ex:regression}
+Given data $(t_i,s_i)$, $i=1,\dots,m$, the least squares line $s=a+bt$
+minimises $\sum_i(s_i-a-bt_i)^2=\norm{s-a\mathbf 1-bt}^2$ in $\R^m$, so
+$a\mathbf 1+bt$ is the projection of the data vector $s$ onto
+$\spn\{\mathbf 1,t\}$. The normal equations read
+$am+b\sum t_i=\sum s_i$ and $a\sum t_i+b\sum t_i^2=\sum t_is_i$. In
+$L^2[0,1]$, the same computation for $s(t)=t^2$ gives the best affine
+approximation $t-\frac16$ (\cref{inner-products:exr:least-squares}).
+\end{example}
+
+For a matrix $A\in\K^{m\times n}$, viewed as a map $\K^n\to\K^m$ with the
+Euclidean inner products, the equation $Ax=y$ may have no solution (if
+$y\notin\Ran A$) or many (if $\Ker A\ne\{0\}$). Projections resolve both
+problems. Let $A^*$ be the conjugate transpose, so that $\inner{Ax}y=
+\inner x{A^*y}$; then $(\Ran A)^\perp=\Ker A^*$, since $y\perp Ax$ for all $x$
+iff $A^*y=0$.
+
+\begin{definition}[Pseudoinverse]
+\label{inner-products:def:pseudoinverse}
+The \emph{Moore--Penrose pseudoinverse} of $A$ is the map
+$A^+\colon\K^m\to\K^n$ sending $y$ to the unique $x\in(\Ker A)^\perp$ with
+$Ax=P_{\Ran A}y$.
+\end{definition}
+
+The restriction of $A$ to $(\Ker A)^\perp$ is a bijection onto $\Ran A$
+(injective since $(\Ker A)^\perp\cap\Ker A=\{0\}$, onto since
+$A=AP_{(\Ker A)^\perp}$), so $A^+=(A|_{(\Ker A)^\perp})^{-1}P_{\Ran A}$ is well
+defined and linear.
+
+\begin{proposition}[Minimum-norm least squares]
+\label{inner-products:prop:pseudoinverse}
+For $y\in\K^m$, the vectors minimising $\norm{Ax-y}$ are those with
+$Ax=P_{\Ran A}y$, equivalently the solutions of $A^*Ax=A^*y$; among them,
+$A^+y$ is the unique one of minimal norm. If $A$ is invertible,
+$A^+=A^{-1}$; if $A$ is injective, $A^+=(A^*A)^{-1}A^*$.
+\end{proposition}
+
+\begin{proof}
+$\norm{Ax-y}$ is minimal iff $Ax$ is the point of $\Ran A$ nearest to $y$,
+that is $Ax=P_{\Ran A}y$, iff $y-Ax\perp\Ran A$, iff $A^*(y-Ax)=0$. The set
+of minimisers is $A^+y+\Ker A$, and since $A^+y\perp\Ker A$, Pythagoras gives
+$\norm{A^+y+k}^2=\norm{A^+y}^2+\norm k^2$. If $A$ is injective, $A^*A$ is
+invertible (if $A^*Ax=0$ then $\norm{Ax}^2=0$) and the unique minimiser is
+$(A^*A)^{-1}A^*y$.
+\end{proof}
+
+The pseudoinverse is the limit of ridge regression:
+$(A^*A+\alpha I)^{-1}A^*\to A^+$ as $\alpha\to0^+$
+(\cref{inner-products:exr:pseudoinverse}).
+
+% =====================================================================
+\section{The Riesz--Fréchet theorem}
+\label{inner-products:sec:riesz}
+% =====================================================================
+
+\begin{theorem}[Riesz--Fréchet]
+\label{inner-products:thm:riesz}
+Let $H$ be a Hilbert space. For every $\phi\in\dual H$ there is a unique
+$y\in H$ with $\phi(x)=\inner xy$ for all $x$, and $\norm\phi=\norm y$. The
+map $\Phi\colon y\mapsto\inner\cdot y$ is a conjugate-linear isometric
+bijection of $H$ onto $\dual H$.
+\end{theorem}
+
+\begin{proof}
+For $y\in H$, $\phi_y=\inner\cdot y$ is linear with $\abs{\phi_y(x)}\le
+\norm x\norm y$, and $\phi_y(y)=\norm y^2$; so $\norm{\phi_y}=\norm y$, and
+$\Phi$ is conjugate-linear and isometric, hence injective. For surjectivity,
+let $\phi\ne0$ and $M=\Ker\phi$, a closed proper subspace. By
+\cref{inner-products:cor:density}, $M^\perp\ne\{0\}$; choose $z\in M^\perp$ with
+$\norm z=1$. For every $x$, $\phi(x)z-\phi(z)x\in M$, so it is orthogonal to
+$z$:
+\[
+  0=\inner{\phi(x)z-\phi(z)x}z=\phi(x)-\phi(z)\inner xz .
+\]
+So $\phi(x)=\inner x{\overline{\phi(z)}z}$.
+\end{proof}
+
+\begin{corollary}[Consequences]
+\label{inner-products:cor:reflexive}
+Let $H$ be a Hilbert space.
+\begin{enumerate}[label=(\roman*)]
+  \item $\dual H$ is a Hilbert space for $\inner{\phi_x}{\phi_y}=\inner yx$,
+        and $H$ is reflexive.
+  \item A sequence converges weakly, $x_n\rightharpoonup x$, iff
+        $\inner{x_n}y\to\inner xy$ for every $y\in H$; every bounded sequence
+        has a weakly convergent subsequence.
+  \item Every continuous linear functional on a subspace $M$ has a unique
+        norm-preserving extension to $H$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) The formula is an inner product on $\dual H$ inducing the dual norm, and
+$\dual H$ is complete (\cref{operators:thm:LXY}). A functional on $\dual H$ is,
+by Riesz--Fréchet in $\dual H$, of the form $\phi_y\mapsto\inner{\phi_y}
+{\phi_x}=\inner xy=\phi_y(x)$ for some $x$, that is, evaluation at $x$.
+
+(ii) The first statement is Riesz--Fréchet; the second is
+\cref{weak-topologies:thm:reflexive-compact}. (A direct proof in a separable
+Hilbert space is a diagonal argument, as in
+\cref{weak-topologies:prop:alaoglu-seq}.)
+
+(iii) A norm-preserving extension of $f\in\dual M$ to $\cl M$ exists and is
+unique by continuity, so let $M$ be closed. By Riesz--Fréchet in the Hilbert
+space $M$, $f=\inner\cdot y$ with $y\in M$, and $\inner\cdot y$ is an extension
+to $H$ of norm $\norm y=\norm f$. Any extension is $\inner\cdot{y'}$ with
+$\inner m{y'-y}=0$ for $m\in M$, so $y'-y\in M^\perp$ and
+$\norm{y'}^2=\norm y^2+\norm{y'-y}^2$. A norm-preserving one has
+$\norm{y'}=\norm y$, hence $y'=y$.
+\end{proof}
+
+Contrast (iii) with \cref{hahn-banach:exr:non-unique}, where the extension in
+$\ell^1$ is not unique. The Riesz--Fréchet theorem also produces solutions of
+equations, which is how it is used for differential equations.
+
+\begin{theorem}[Lax--Milgram]
+\label{inner-products:thm:lax-milgram}
+Let $H$ be a Hilbert space and $a\colon H\times H\to\K$ sesquilinear (linear in
+the first argument, conjugate-linear in the second), bounded and coercive:
+there are $C$, $c>0$ with
+\[
+  \abs{a(u,v)}\le C\norm u\norm v,\qquad\operatorname{Re}a(u,u)\ge c\norm u^2 .
+\]
+Then for every $f\in H$ there is a unique $u\in H$ with $a(u,v)=\inner fv$ for
+all $v\in H$, and $\norm u\le\frac1c\norm f$.
+\end{theorem}
+
+\begin{proof}
+For fixed $u$, $v\mapsto\overline{a(u,v)}$ is a bounded linear functional,
+so by Riesz--Fréchet there is a unique $Au\in H$ with $a(u,v)=\inner{Au}v$
+for all $v$. By uniqueness, $A$ is linear, and $\norm{Au}=\sup_{\norm v\le1}
+\abs{a(u,v)}\le C\norm u$. Coercivity gives $c\norm u^2\le\operatorname{Re}
+\inner{Au}u\le\norm{Au}\norm u$, so $\norm{Au}\ge c\norm u$: $A$ is bounded
+below, hence injective with closed range (\cref{operators:prop:kernel-range}).
+If $w\perp\Ran A$, then $0=\operatorname{Re}\inner{Aw}w\ge c\norm w^2$, so
+$w=0$; the range is dense, hence equal to $H$. So $A$ is invertible with
+$\norm{A^{-1}}\le\frac1c$, and $u=A^{-1}f$ is the unique solution.
+\end{proof}
+
+If $a$ is symmetric ($a(v,u)=\overline{a(u,v)}$), it is an inner product
+equivalent to the original one, and Lax--Milgram is Riesz--Fréchet in this
+new inner product. In the real symmetric case, $u$ is also the unique
+minimiser of the energy $\frac12a(v,v)-\inner fv$
+(\cref{inner-products:exr:energy}). In \cref{ch:integral-equations,ch:distributions}
+the form $a$ comes from a differential operator, and $u$ is a weak solution
+of a boundary value problem.
+
+\begin{mlthread}[Regression as projection]
+Least squares regression is orthogonal projection of the vector of
+targets onto the span of the features, and the normal equations
+$A^*Ax=A^*y$ are the orthogonality conditions. In the overparameterised
+regime ($n>m$, more parameters than data), there are infinitely many
+interpolating solutions, and gradient descent on $\norm{Ax-y}^2$ started at
+$x=0$ stays in $\Ran A^*=(\Ker A)^\perp$ (every gradient $2A^*(Ax-y)$ lies
+there) and therefore converges to the minimum-norm interpolant $A^+y$: an
+``implicit regularisation'' that the projection theorem explains. In
+probability, the conditional expectation $\mathbb E[Y\mid X]$ of a square
+integrable $Y$ is the orthogonal projection of $Y$ onto the closed subspace
+of $L^2$ consisting of square integrable functions of $X$ (\emph{Measure
+Theory}, Chapter~15): the best predictor of $Y$ from $X$ in mean square is a
+nearest point. Kernel methods (\cref{ch:rkhs}) apply the same geometry in a
+Hilbert space of functions, where the Riesz--Fréchet theorem turns point
+evaluation into an inner product with a ``kernel'' vector.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}lp{0.68\linewidth}@{}}
-Sasane & 4.1--4.3, 4.5 \\
-Bowers \& Kalton & 7.1 \\
-Jacob \& Evans & 8 \\
-Other sources & Suzuki 2.2--2.4
-\end{tabular}
+\textbf{Sasane.} His Chapter~4: inner product spaces (4.1, the
+Cauchy--Schwarz inequality as Theorem~4.1, the parallelogram law as
+Theorem~4.2, with $\ell^p$ in Example~4.4), orthogonality and Gram--Schmidt
+(4.2, Theorems~4.3, 4.4, Legendre polynomials in Example~4.6), best
+approximation (4.3, Theorems~4.5--4.8 and Corollary~4.1, least squares in
+Exercise~4.18), and the Riesz representation theorem (4.5,
+Theorem~4.10). He writes $\perp$ for orthogonal complements as we do.
+
+\textbf{Bowers \& Kalton.} Their Section~7.1: Definition~7.1, the
+Cauchy--Schwarz inequality (Theorem~7.2), Pythagoras and the parallelogram
+law (Theorems~7.9, 7.10), the closest point lemma (Lemma~7.11), orthogonal
+projections (Proposition~7.13, Definition~7.14, Lemma~7.15) and the
+Riesz--Fréchet theorem (Theorem~7.16).
+
+\textbf{Jacob \& Evans.} Their Chapter~8 (Hilbert spaces and their
+operators).
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item An inner product gives a norm through $\norm x^2=\inner xx$, with
+        $\abs{\inner xy}\le\norm x\norm y$; such norms are those satisfying
+        the parallelogram law.
+  \item In a Hilbert space, every closed convex set has a unique nearest
+        point to each $x$, characterised by $\operatorname{Re}\inner{x-p}
+        {k-p}\le0$.
+  \item $H=M\oplus M^\perp$ for every closed subspace $M$; orthogonal
+        projections are the projections of norm $1$, or equivalently the
+        symmetric ones.
+  \item Least squares is projection; the normal equations use the Gram
+        matrix; $A^+y$ is the least squares solution of minimal norm.
+  \item Riesz--Fréchet: $\dual H\cong H$ (conjugate-linearly); Hilbert spaces
+        are reflexive; Lax--Milgram solves coercive variational equations.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Which $\ell^p$ are Hilbert spaces?]
+\label{inner-products:exr:lp}
+Show that the norm of $\ell^p$, $1\le p\le\infty$, satisfies the
+parallelogram law only for $p=2$, and that the supremum norm on
+$\Cont[0,1]$ does not satisfy it.
+\end{exercise}
+
+\begin{exercise}[Jordan--von Neumann]
+\label{inner-products:exr:jvn}
+Let $\norm\cdot$ be a norm on a real vector space satisfying the
+parallelogram law, and $\inner xy=\frac14(\norm{x+y}^2-\norm{x-y}^2)$. Show
+that this is an inner product inducing the norm.
+\hint{prove $\inner{x+x'}y=\inner xy+\inner{x'}y$ from the parallelogram law,
+deduce $\inner{qx}y=q\inner xy$ for rational $q$, and conclude by continuity.}
+\end{exercise}
+
+\begin{exercise}[Best quadratic approximation]
+\label{inner-products:exr:legendre}
+Find the polynomial $q$ of degree at most $2$ minimising $\int_{-1}^1
+(\abs t-q(t))^2\,dt$.
+\end{exercise}
+
+\begin{exercise}[Least squares in $L^2$]
+\label{inner-products:exr:least-squares}
+Find $a,b\in\R$ minimising $\int_0^1(t^2-a-bt)^2\,dt$, and the minimal
+value.
+\end{exercise}
+
+\begin{exercise}[Projections onto convex sets]
+\label{inner-products:exr:convex-projections}
+Let $K$ be a non-empty closed convex subset of a Hilbert space.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\norm{P_Kx-P_Ky}\le\norm{x-y}$.
+  \item Verify the formulas for $P_K$ given in the text for the closed unit
+        ball and for the non-negative cone of real $\ell^2$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[The pseudoinverse]
+\label{inner-products:exr:pseudoinverse}
+Let $A\in\K^{m\times n}$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $X=A^+$ satisfies $AXA=A$, $XAX=X$, and that $AX$ and
+        $XA$ are the orthogonal projections onto $\Ran A$ and $(\Ker A)^\perp$.
+  \item Show that $(A^*A+\alpha I)^{-1}A^*y\to A^+y$ as $\alpha\to0^+$.
+        \hint{both vectors lie in $(\Ker A)^\perp$, on which
+        $\norm{Az}\ge c\norm z$ for some $c>0$.}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Energy minimisation]
+\label{inner-products:exr:energy}
+In a real Hilbert space, let $a$ be a bounded, coercive, symmetric bilinear
+form and $f\in H$. Show that the solution $u$ of the Lax--Milgram theorem is
+the unique minimiser of $E(v)=\frac12a(v,v)-\inner fv$.
+\end{exercise}
+
+\begin{exercise}[Completion of an inner product space]
+\label{inner-products:exr:completion}
+Show that the completion of an inner product space
+(\cref{hahn-banach:thm:embedding}) is a Hilbert space whose inner product
+extends the original one.
+\end{exercise}
