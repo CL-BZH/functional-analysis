@@ -1,2 +1,120 @@
 % Solutions to the exercises of Chapter 10: Spectrum and Banach Algebras
-% (none yet: the chapter is not written)
+\solchapter{ch:spectrum}{Spectrum and Banach Algebras}
+
+% ---------------------------------------------------------------------
+\solution{spectrum:exr:iteration}
+Choose $\rho$ with $r(A)<\rho<1$. By the spectral radius formula,
+$\norm{A^n}^{1/n}<\rho$ for $n\ge N$, so $\norm{A^n}\le\rho^n$ eventually and
+$\sum_n\norm{A^n}<\infty$. By the Neumann series
+(Theorem~\ref*{book-operators:thm:neumann}), $I-A$ is invertible with inverse
+$\sum_nA^n$. By induction $x_k=A^kx_0+\sum_{j<k}A^jb$, and $\norm{A^kx_0}\le
+\norm{A^k}\norm{x_0}\to0$, so $x_k\to(I-A)^{-1}b$.
+
+If $X=\C^n$ and $r(A)\ge1$, let $\lambda$ be an eigenvalue with $\abs\lambda\ge1$
+and $v\ne0$ an eigenvector. If $\lambda=1$, take $x_0=0$ and $b=v$: then
+$x_k=kv$ diverges. Otherwise take $b=0$ and $x_0=v$: then $x_k=\lambda^kv$, and
+$(\lambda^k)$ does not converge when $\abs\lambda\ge1$, $\lambda\ne1$ (if
+$\lambda^k\to c$ then $c=\lambda c$, so $c=0$, impossible as $\abs{\lambda^k}\ge1$).
+
+% ---------------------------------------------------------------------
+\solution{spectrum:exr:resolvent}
+Let $\lambda\in\rho(a)$ and $\abs{\mu-\lambda}<1/\norm{R(\lambda)}$. Then
+$\mu-a=(\lambda-a)\bigl(1-(\lambda-\mu)R(\lambda)\bigr)$, and the second factor
+is invertible by the Neumann series; so $\mu\in\rho(a)$. Hence the open disc
+of radius $1/\norm{R(\lambda)}$ about $\lambda$ misses $\sigma(a)$, that is
+$\dist(\lambda,\sigma(a))\ge1/\norm{R(\lambda)}$.
+
+Let $\lambda$ be a boundary point of $\sigma(T)$; it lies in $\sigma(T)$, which is
+closed, and there are $\lambda_n\in\rho(T)$ with $\lambda_n\to\lambda$. Then
+$\norm{R(\lambda_n)}\ge1/\abs{\lambda_n-\lambda}\to\infty$. Choose unit vectors
+$y_n$ with $\norm{R(\lambda_n)y_n}\ge\frac12\norm{R(\lambda_n)}$ and let
+$x_n=R(\lambda_n)y_n/\norm{R(\lambda_n)y_n}$, a unit vector. Then
+$\norm{(\lambda_n-T)x_n}=1/\norm{R(\lambda_n)y_n}\to0$, and
+\[
+  \norm{(\lambda-T)x_n}\le\norm{(\lambda_n-T)x_n}+\abs{\lambda-\lambda_n}\to0 .
+\]
+So $\lambda$ is an approximate eigenvalue.
+
+% ---------------------------------------------------------------------
+\solution{spectrum:exr:polynomial}
+\emph{A lemma.} If $c_1,\dots,c_k$ commute, their product $P$ is invertible iff
+each $c_j$ is. If each is, so is $P$. Conversely, write $P=c_1b$ with
+$b=c_2\cdots c_k$, which commutes with $c_1$; then $c_1(bP^{-1})=1$ and
+$(P^{-1}b)c_1=P^{-1}P=1$, so $c_1$ has a left and a right inverse, hence is
+invertible; the same holds for each $c_j$.
+
+If $p$ is constant, $p(a)=c1$ and both sides equal $\{c\}$ (the spectrum of
+$a$ is non-empty). Otherwise, for $\mu\in\C$, factor $p(z)-\mu=c\prod_j(z-z_j)$
+with $c\ne0$. Then $\mu-p(a)=-c\prod_j(a-z_j)$, a product of commuting
+elements. By the lemma, $\mu\in\sigma(p(a))$ iff some $z_j\in\sigma(a)$. Since the
+$z_j$ are exactly the solutions of $p(z)=\mu$, this means $\mu=p(z)$ for some
+$z\in\sigma(a)$.
+
+If $a$ is invertible, $0\notin\sigma(a)$ and $0\notin\sigma(a^{-1})$. For
+$\lambda\ne0$, $\lambda^{-1}-a^{-1}=-\lambda^{-1}a^{-1}(\lambda-a)$, which is
+invertible iff $\lambda-a$ is. So $\sigma(a^{-1})=\{\lambda^{-1}:\lambda\in\sigma(a)\}$.
+
+% ---------------------------------------------------------------------
+\solution{spectrum:exr:multiplication}
+If $\lambda\notin\varphi([0,1])$, then $1/(\lambda-\varphi)$ is continuous and
+$M_{1/(\lambda-\varphi)}$ is a bounded inverse of $\lambda-M_\varphi$. If
+$\lambda=\varphi(t_0)$, every function in the range of $\lambda-M_\varphi$ vanishes
+at $t_0$, so the constant $1$ is not in it and $\lambda\in\sigma(M_\varphi)$.
+
+If $(\lambda-\varphi)f=0$ with $f\ne0$ continuous, then $f\ne0$ on some open
+interval, on which $\varphi=\lambda$. Conversely, if $\varphi=\lambda$ on $[c,d]$
+with $c<d$, any non-zero continuous $f$ vanishing outside $[c,d]$ satisfies
+$M_\varphi f=\lambda f$.
+
+% ---------------------------------------------------------------------
+\solution{spectrum:exr:shifts}
+For $\abs\lambda<1$, $x=(1,\lambda,\lambda^2,\dots)\in\ell^2$ and
+$Lx=(\lambda,\lambda^2,\dots)=\lambda x$. If $Rx=\lambda x$, the first coordinate
+gives $\lambda x_1=0$ and the others $x_k=\lambda x_{k+1}$. If $\lambda=0$, then
+$x_k=0$ for all $k$; if $\lambda\ne0$, then $x_1=0$ and inductively $x_{k+1}=
+x_k/\lambda=0$. So $R$ has no eigenvalue.
+
+Since $\norm L=1$, $\sigma(L)$ lies in the closed unit disc; it contains the
+open disc and is closed, so it is the closed disc. Finally
+$\sigma(R)=\sigma(L^*)=\overline{\sigma(L)}$ is the closed disc too.
+
+% ---------------------------------------------------------------------
+\solution{spectrum:exr:jacobson}
+Let $c=(1-ab)^{-1}$. Then
+\[
+  (1-ba)(1+bca)=1-ba+b(1-ab)ca=1-ba+ba=1,
+\]
+and similarly $(1+bca)(1-ba)=1-ba+bc(1-ab)a=1$. For $\lambda\ne0$,
+$\lambda-ab=\lambda(1-(\lambda^{-1}a)b)$ is invertible iff
+$\lambda-ba=\lambda(1-b(\lambda^{-1}a))$ is. So $\sigma(ab)$ and $\sigma(ba)$
+agree outside $0$.
+
+On $\ell^2$, $LR=I$ has spectrum $\{1\}$, while $RL$ is the orthogonal
+projection onto $\{x:x_1=0\}$, which is neither $0$ nor $I$; its spectrum is
+$\{0,1\}$ (for $\lambda\ne0,1$, $(\lambda-P)^{-1}=\lambda^{-1}(I-P)+
+(\lambda-1)^{-1}P$).
+
+% ---------------------------------------------------------------------
+\solution{spectrum:exr:positive}
+$A$ is self-adjoint, and by
+Proposition~\ref*{book-hilbert-operators:prop:positive-cs},
+$\norm A=\sup_{\norm x=1}\inner{Ax}x$, which belongs to $\sigma(A)$ by
+Theorem~\ref*{book-spectrum:thm:hilbert}~(ii). Also $\sigma(A)\subseteq[0,\norm A]$
+is compact and non-empty, so $m=\min\sigma(A)\ge0$ exists. For $\alpha>0$,
+$\sigma(A+\alpha I)=\sigma(A)+\alpha\subseteq[m+\alpha,\infty)$, so $A+\alpha I$
+is invertible, and its inverse is self-adjoint, hence normal, with spectrum
+$\{(\lambda+\alpha)^{-1}:\lambda\in\sigma(A)\}$ by
+Exercise~\ref*{book-spectrum:exr:polynomial}. By
+Theorem~\ref*{book-spectrum:thm:hilbert}~(i),
+$\norm{(A+\alpha I)^{-1}}=r((A+\alpha I)^{-1})=\max_{\lambda\in\sigma(A)}
+\frac1{\lambda+\alpha}=\frac1{m+\alpha}$.
+
+% ---------------------------------------------------------------------
+\solution{spectrum:exr:CK}
+Suppose that for every $x\in K$ there is $f$ with $\chi(f)\ne f(x)$. Then
+$f_x=f-\chi(f)\ind$ satisfies $\chi(f_x)=0$ and $f_x(x)\ne0$. The open sets
+$\{f_x\ne0\}$ cover $K$; choose a finite subcover indexed by $x_1,\dots,x_m$
+and let $g=\sum_jf_{x_j}\overline{f_{x_j}}$. Then $g>0$ on $K$, so $1/g\in\Cont(K)$
+and $g$ is invertible, whence $\chi(g)\ne0$. But
+$\chi(g)=\sum_j\chi(f_{x_j})\chi(\overline{f_{x_j}})=0$. So there is $x$ with
+$\chi(f)=f(x)$ for all $f$.

@@ -73,7 +73,7 @@ sections that Sasane flags as optional.
 | 8 | Operators on Hilbert Spaces | drafted | 4.6–4.7 | 7.2 | 8 | — |
 | 9 | Reproducing Kernel Hilbert Spaces | drafted | — | — | — | Suzuki 1, 3.1, 4.1–4.3, 4.5; Schölkopf & Smola 2, 4.1–4.2, 7 |
 | | **Part III — Spectral Theory** | | | | | |
-| 10 | Spectrum and Banach Algebras | planned | 2.6 | 8.1–8.3 | 10 | — |
+| 10 | Spectrum and Banach Algebras | drafted | 2.6 | 8.1–8.3 | 10 | — |
 | 11 | Compact Operators and Fredholm Theory | planned | 5.1–5.3 | 6.1–6.2, 8 (Fredholm alternative) | 7 | — |
 | 12 | The Spectral Theorem for Compact Self-adjoint Operators | planned | 5.4 (\*) | 7.3 | 8, 11 | Suzuki 3.3, 4.2, 6.4 |
 | 13 | Integral and Differential Equations | planned | — | 7.4 | 15, 18 | — |
