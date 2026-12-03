@@ -1,2 +1,94 @@
 % Solutions to the exercises of Chapter 16: Optimal Control
-% (none yet: the chapter is not written)
+\solchapter{ch:optimal-control}{Optimal Control}
+
+% ---------------------------------------------------------------------
+\solution{optimal-control:exr:double-integrator}
+Here $A=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$, $B=(0,1)^\top$,
+$AB=(1,0)^\top$, so $[B\ AB]$ has rank $2$. As $A^2=0$, $e^{sA}=I+sA$ and
+$e^{sA}B=(s,1)^\top$, so
+\[
+  W_T=\int_0^T\begin{pmatrix}s^2&s\\s&1\end{pmatrix}ds
+  =\begin{pmatrix}T^3/3&T^2/2\\T^2/2&T\end{pmatrix},\qquad
+  W_T^{-1}=\frac{12}{T^4}\begin{pmatrix}T&-T^2/2\\-T^2/2&T^3/3\end{pmatrix}.
+\]
+With $y=(1,0)^\top$ (as $x_0=0$), $W_T^{-1}y=(12/T^3,-6/T^2)^\top$ and
+$B^\top e^{(T-s)A^\top}=(T-s,1)$, so
+\[
+  u(s)=\frac{12(T-s)}{T^3}-\frac6{T^2}=\frac{6(T-2s)}{T^3},
+\]
+with energy $y^\top W_T^{-1}y=12/T^3$. Check: $x_2(T)=\int_0^Tu=0$ and
+$x_1(T)=\int_0^T(T-s)u(s)\,ds=\frac6{T^3}\int_0^T(T^2-3Ts+2s^2)\,ds=1$.
+
+% ---------------------------------------------------------------------
+\solution{optimal-control:exr:uncontrollable}
+$AB=(1,0)^\top$, so $[B\ AB]$ has rank $1$: not controllable. From $0$,
+$x(T)=\int_0^T(e^{T-s}u(s),0)^\top ds$, so the reachable set is the axis
+$\R\times\{0\}$: the second coordinate never moves, and any value of the first
+is reached (take $u$ constant). With $B=(1,1)^\top$, $AB=(1,2)^\top$ and
+$\det\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)=1$, so the system is
+controllable.
+
+% ---------------------------------------------------------------------
+\solution{optimal-control:exr:scalar}
+$H=x^2+u^2+pu$, so $\partial_uH=2u+p=0$, $p'=-\partial_xH=-2x$, $p(1)=0$. Then
+$x'=u=-p/2$ and $x''=-p'/2=x$, with $x(0)=1$ and $x'(1)=-p(1)/2=0$. So
+$x(t)=\cosh(1-t)/\cosh1$ and $u=x'=-\sinh(1-t)/\cosh1$. This is a
+linear--quadratic problem, whose cost is strictly convex in $u$, so the
+conditions are sufficient and this $u$ is the optimal control. Substituting
+$u=x'$, the problem is the free end point problem of
+Exercise~\ref*{book-optimisation:exr:free}, with the same solution and the same
+minimum $\tanh1$: the Pontryagin conditions are the Euler--Lagrange equation and
+the natural boundary condition $x'(1)=0$ in disguise.
+
+% ---------------------------------------------------------------------
+\solution{optimal-control:exr:riccati}
+With $p=Px$ and $x'=(A-BR^{-1}B^\top P)x$,
+\[
+  p'=P'x+Px'=\bigl(-PA-A^\top P+PBR^{-1}B^\top P-Q\bigr)x+P\bigl(A-BR^{-1}B^\top P\bigr)x
+  =-A^\top p-Qx,
+\]
+and $p(T)=P(T)x(T)=0$. With $u=-R^{-1}B^\top p$, $x'=Ax+Bu$, and
+$\partial_uH=Ru+B^\top p=0$. So the conditions of
+Theorem~\ref*{book-optimal-control:thm:pontryagin} hold, which by convexity of the
+cost means $I'(u)=0$, hence $u$ is the optimal control.
+
+For $A=0$, $B=Q=R=1$: $P'=P^2-1$, $P(T)=0$. The function $P(t)=\tanh(T-t)$ works,
+since $\frac d{dt}\tanh(T-t)=-(1-\tanh^2(T-t))$. The feedback law is
+$u(t)=-\tanh(T-t)\,x(t)$: strong correction far from the final time, none at the
+end.
+
+% ---------------------------------------------------------------------
+\solution{optimal-control:exr:hjb}
+For $W=\frac12\xi^\top P\xi$, $\partial_tW=\frac12\xi^\top P'\xi$ and $\nabla_\xi W=P\xi$
+($P$ symmetric). The function $v\mapsto\xi^\top P(A\xi+Bv)+\frac12\xi^\top Q\xi+
+\frac12v^\top Rv$ is strictly convex, with gradient $B^\top P\xi+Rv$, so its minimum is
+at $v=-R^{-1}B^\top P\xi$, with value
+$\xi^\top PA\xi-\frac12\xi^\top PBR^{-1}B^\top P\xi+\frac12\xi^\top Q\xi$. Writing
+$\xi^\top PA\xi=\frac12\xi^\top(PA+A^\top P)\xi$, the equation becomes
+\[
+  \tfrac12\xi^\top\bigl(P'+PA+A^\top P-PBR^{-1}B^\top P+Q\bigr)\xi=0\quad
+  \text{for all }\xi,
+\]
+which holds when $P$ solves the Riccati equation. The final condition
+$W(\xi,T)=0$ is $P(T)=0$.
+
+% ---------------------------------------------------------------------
+\solution{optimal-control:exr:gradient}
+Here $f(x,u)=-x+u$, $F=\frac12(x-1)^2$, so $H=\frac12(x-1)^2+p(-x+u)$. At $u=0$ the
+state is $x=0$. The adjoint equation is $p'=-\partial_xH=-(x-1)+p=p+1$, $p(1)=0$,
+whose solution is $p(t)=e^{t-1}-1$. The gradient is
+$\partial_uH=p$: $\nabla I(0)(t)=e^{t-1}-1<0$ for $t<1$. Increasing the control
+anywhere lowers the cost, more so early on, since the state then has longer to
+approach $1$.
+
+% ---------------------------------------------------------------------
+\solution{optimal-control:exr:discrete}
+By backward induction, the optimal cost $V_k(x)$ from $x$ at step $k$ satisfies
+$V_N(x)=x^2$ and $V_k(x)=\min_u\bigl(x^2+u^2+V_{k+1}(x+u)\bigr)$. If
+$V_{k+1}(x)=p_{k+1}x^2$ with $p=p_{k+1}>0$, the function $u^2+p(x+u)^2$ is minimal at
+$u=-\frac p{1+p}x$, with value $\frac{p^2x^2}{(1+p)^2}+\frac{px^2}{(1+p)^2}=\frac p{1+p}x^2$.
+So $V_k(x)=p_kx^2$ with $p_k=1+\frac{p_{k+1}}{1+p_{k+1}}$, and the optimal feedback
+is $u_k=-\frac{p_{k+1}}{1+p_{k+1}}x_k$. The map $g(p)=1+\frac p{1+p}$ sends $[1,2]$ into
+itself with $\abs{g'(p)}=(1+p)^{-2}\le\frac14$, so it is a contraction, and the
+iterates converge to its fixed point, the positive root of $p^2-p-1=0$, that is
+$\frac{1+\sqrt5}2$.

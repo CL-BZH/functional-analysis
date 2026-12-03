@@ -1,21 +1,375 @@
-% Chapter 16: Optimal Control -- not written yet
+% Chapter 16: Optimal Control
 \chapter{Optimal Control}
 \label{ch:optimal-control}
-\chaptersubtitle{Steering a system at least cost}
+\chaptersubtitle{Steering a system, and doing it well}
 
-\begin{chapterplan}
+\begin{chapterintro}
+A control system $x'(t)=f(x(t),u(t))$ describes a state $x$, such as the
+position and speed of a vehicle, driven by an input $u$ we may choose. Two
+questions arise. \emph{Controllability}: can every state be reached? For linear
+systems the answer is a rank condition, and the cheapest control reaching a
+target is a minimum-norm solution of a linear equation in the Hilbert space
+$L^2$, given by the pseudoinverse of \cref{ch:inner-products}.
+\emph{Optimality}: which control minimises a cost $\int F(x,u,t)\,dt$? The
+derivative of the cost with respect to the control is computed by solving an
+\emph{adjoint} (costate) equation backwards in time, and its vanishing gives
+the Pontryagin conditions; for linear dynamics and quadratic costs this leads
+to the Riccati equation and a feedback law. Finally, dynamic programming
+describes the optimal cost as a function of the state, solution of the
+Hamilton--Jacobi--Bellman equation, whose discrete counterpart is the Bellman
+equation of reinforcement learning. The costate is the continuous-time
+version of backpropagation, and the value function that of the value
+functions of reinforcement learning.
+
+You will learn:
 \begin{itemize}
-  \item linear control systems and controllability
-  \item optimal control problems; the Pontryagin maximum principle
-  \item links with dynamic programming and reinforcement learning
+  \item the solution of linear control systems and the Kalman rank condition;
+  \item the controllability Gramian and minimum-energy controls;
+  \item the adjoint method and the Pontryagin conditions for optimal controls;
+  \item the linear--quadratic regulator and the Riccati equation;
+  \item dynamic programming, the Hamilton--Jacobi--Bellman equation and its
+        links with reinforcement learning.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:operators,ch:inner-products,ch:differentiation,%
+ch:optimisation}; the Picard--Lindelöf theorem and the Bellman equation
+(\emph{Topology}, Chapter~10).}
+\end{chapterintro}
 
+% =====================================================================
+\section{Linear control systems and controllability}
+\label{optimal-control:sec:controllability}
+% =====================================================================
+
+A \emph{linear control system} is
+\[
+  x'(t)=Ax(t)+Bu(t),\qquad x(0)=x_0,
+\]
+with $A\in\R^{n\times n}$, $B\in\R^{n\times m}$, state $x(t)\in\R^n$ and control
+$u(t)\in\R^m$. For $u\in L^2([0,T],\R^m)$ (or continuous $u$), the solution is
+given by the \emph{variation of constants formula}
+\[
+  x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu(s)\,ds ,
+\]
+where $e^{tA}$ is the exponential of \cref{operators:def:exp}. Differentiating,
+\[
+  x'=Ae^{tA}x_0+Bu(t)+\int_0^tAe^{(t-s)A}Bu(s)\,ds=Ax+Bu
+\]
+for continuous $u$; for $L^2$ controls the equation holds almost everywhere.
+
+\begin{definition}[Controllability]
+\label{optimal-control:def:controllable}
+The system is \emph{controllable} on $[0,T]$ if for all $x_0,x_f\in\R^n$ there is a
+control $u\in L^2([0,T],\R^m)$ with $x(T)=x_f$.
+\end{definition}
+
+Since $x(T)=e^{TA}x_0+L_Tu$ with the bounded operator
+\[
+  L_T\colon L^2([0,T],\R^m)\to\R^n,\qquad L_Tu=\int_0^Te^{(T-s)A}Bu(s)\,ds,
+\]
+the system is controllable iff $L_T$ is onto. Its adjoint is
+$(L_T^*z)(s)=B^\top e^{(T-s)A^\top}z$, since
+$\inner{L_Tu}z=\int_0^T\inner{u(s)}{B^\top e^{(T-s)A^\top}z}\,ds$, and
+\[
+  W_T=L_TL_T^*=\int_0^Te^{sA}BB^\top e^{sA^\top}\,ds\in\R^{n\times n}
+\]
+is the \emph{controllability Gramian}, a positive semidefinite matrix.
+
+\begin{theorem}[Kalman's criterion]
+\label{optimal-control:thm:kalman}
+For every $T>0$, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item the system is controllable on $[0,T]$;
+  \item $W_T$ is invertible;
+  \item the $n\times nm$ matrix $[B\ AB\ \cdots\ A^{n-1}B]$ has rank $n$.
+\end{enumerate}
+In particular controllability does not depend on $T$.
+\end{theorem}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii). $L_T$ is onto iff $L_T^*$ is injective
+($(\Ran L_T)^\perp=\Ker L_T^*$, and subspaces of $\R^n$ are closed), iff
+$W_T=L_TL_T^*$ is injective, because $z^\top W_Tz=\norm{L_T^*z}^2$.
+
+(ii)$\Leftrightarrow$(iii). $L_T^*z=0$ means $z^\top e^{tA}B=0$ for $t\in[0,T]$.
+Differentiating $k$ times at $t=0$ gives $z^\top A^kB=0$ for all $k$; conversely, if
+$z^\top A^kB=0$ for all $k$, the power series of $e^{tA}$ gives $z^\top e^{tA}B=0$.
+By the Cayley--Hamilton theorem, $A^k$ for $k\ge n$ is a linear combination of
+$I,A,\dots,A^{n-1}$, so $z^\top A^kB=0$ for all $k$ iff it holds for $k<n$, that is iff
+$z$ is orthogonal to the columns of $[B\ AB\ \cdots\ A^{n-1}B]$. So $L_T^*$ is injective
+iff these columns span $\R^n$.
+\end{proof}
+
+\begin{proposition}[Minimum-energy control]
+\label{optimal-control:prop:min-energy}
+If the system is controllable, the control steering $x_0$ to $x_f$ in time $T$
+with the smallest energy $\int_0^T\norm{u}^2$ is
+\[
+  u(s)=B^\top e^{(T-s)A^\top}W_T^{-1}\bigl(x_f-e^{TA}x_0\bigr),
+\]
+and its energy is $y^\top W_T^{-1}y$ with $y=x_f-e^{TA}x_0$.
+\end{proposition}
+
+\begin{proof}
+We need $L_Tu=y$ with $\norm u$ minimal: by
+\cref{inner-products:prop:pseudoinverse} (whose proof works for any bounded
+operator with closed range between Hilbert spaces), the solution is the one in
+$(\Ker L_T)^\perp=\Ran L_T^*$, that is $u=L_T^*z$ with $L_TL_T^*z=y$, so
+$z=W_T^{-1}y$. Its energy is $\norm{L_T^*z}^2=z^\top W_Tz=y^\top W_T^{-1}y$.
+\end{proof}
+
+For the double integrator $x_1'=x_2$, $x_2'=u$ (a mass pushed by a force), the
+cheapest way to move from rest at $0$ to rest at $1$ in time $T$ uses the linear
+force $u(s)=6(T-2s)/T^3$, with energy $12/T^3$
+(\cref{optimal-control:exr:double-integrator}): halving the time multiplies the
+energy by $8$.
+
+% =====================================================================
+\section{Optimal control and the adjoint method}
+\label{optimal-control:sec:pontryagin}
+% =====================================================================
+
+Consider a nonlinear system $x'=f(x,u)$, $x(0)=x_0$, with $f\colon\R^n\times\R^m
+\to\R^n$ of class $\Cont^1$ with bounded derivative in $x$, so that for every
+continuous control $u$ there is a unique solution $x=x_u$ on $[0,T]$ (Picard--Lindelöf).
+The cost is
+\[
+  I(u)=\int_0^TF\bigl(x_u(t),u(t),t\bigr)\,dt
+\]
+with $F$ of class $\Cont^1$, and we minimise $I$ over $u\in\Cont([0,T],\R^m)$. The
+\emph{Hamiltonian} is $H(x,u,p,t)=F(x,u,t)+p^\top f(x,u)$.
+
+\begin{lemma}[The control-to-state map]
+\label{optimal-control:lem:state}
+The map $u\mapsto x_u$ from $\Cont([0,T],\R^m)$ to $\Cont([0,T],\R^n)$ is $\Cont^1$, and
+its derivative at $u$ in the direction $v$ is the solution $\delta x$ of the
+linearised equation
+\[
+  \delta x'=f_x(x_u,u)\,\delta x+f_u(x_u,u)\,v,\qquad\delta x(0)=0 .
+\]
+\end{lemma}
+
+\begin{proof}[Sketch]
+$x_u$ is the unique solution of $\Phi(x,u)=0$, where
+\[
+  \Phi(x,u)(t)=x(t)-x_0-\int_0^tf\bigl(x(s),u(s)\bigr)\,ds .
+\]
+This is a $\Cont^1$ map on the
+product $\Cont([0,T],\R^n)\times\Cont([0,T],\R^m)$ (as in
+\cref{differentiation:ex:derivatives}~(e)). Its partial derivative
+$\partial_x\Phi=I-V$, with $(Vh)(t)=\int_0^tf_x(x,u)h$, is invertible because $V$ is a
+Volterra operator with $\norm{V^k}\le(MT)^k/k!$ (as in \cref{operators:exr:volterra}).
+The implicit function theorem (\cref{differentiation:cor:implicit}) gives the
+statement, and differentiating $\Phi(x_u,u)=0$ gives the linearised equation.
+\end{proof}
+
+\begin{theorem}[Adjoint method and Pontryagin's conditions]
+\label{optimal-control:thm:pontryagin}
+For a control $u$ with state $x=x_u$, let $p$ solve the \emph{adjoint (costate)
+equation}, backwards in time,
+\[
+  p'(t)=-\partial_xH=-f_x(x,u)^\top p-F_x(x,u,t)^\top,\qquad p(T)=0 .
+\]
+Then $I'(u)v=\int_0^T\partial_uH(x,u,p,t)\,v\,dt$; the $L^2$ gradient of $I$ at $u$ is
+$\partial_uH(x(t),u(t),p(t),t)^\top$. Consequently, if $u_0$ is an optimal control,
+with state $x_0$ and costate $p_0$, then
+\[
+  x_0'=\partial_pH,\qquad p_0'=-\partial_xH,\qquad\partial_uH(x_0,u_0,p_0,t)=0
+  \quad\text{on }[0,T].
+\]
+\end{theorem}
+
+\begin{proof}
+By the chain rule and the lemma, $I'(u)v=\int_0^T(F_x\,\delta x+F_u\,v)\,dt$. Using
+the adjoint equation, the linearised equation and $\delta x(0)=0$, $p(T)=0$,
+\[
+  \int_0^TF_x\,\delta x=\int_0^T\bigl(-p'-f_x^\top p\bigr)^\top\delta x
+  =\int_0^Tp^\top\bigl(\delta x'-f_x\,\delta x\bigr)=\int_0^Tp^\top f_u\,v ,
+\]
+after integrating $-p'^\top\delta x$ by parts (the boundary terms vanish). So
+$I'(u)v=\int(F_u+p^\top f_u)v=\int\partial_uH\,v$. At an optimal $u_0$, $I'(u_0)=0$, so
+$\int\partial_uH\,v=0$ for every continuous $v$, and the continuous function
+$\partial_uH$ vanishes. The equation $x'=\partial_pH=f$ is the state equation.
+\end{proof}
+
+The theorem is the continuous-time form of backpropagation: the state is
+computed forwards, the costate backwards, and the gradient with respect to the
+control at time $t$ is read off from both, at the cost of two differential
+equations whatever the dimension of the control. With constraints on the
+control values, $u(t)\in\mathcal U$, the condition $\partial_uH=0$ is replaced by
+the \emph{Pontryagin minimum principle}: $u_0(t)$ minimises $v\mapsto
+H(x_0(t),v,p_0(t),t)$ over $\mathcal U$ for each $t$; its proof requires needle
+variations rather than derivatives (MA305 notes, Section~4.2). A terminal
+cost $\Phi(x(T))$ changes the final condition to $p(T)=\nabla\Phi(x(T))$, and a
+prescribed final state leaves $p(T)$ free (MA305 notes, Section~4.4).
+
+\paragraph{The linear--quadratic regulator.} For $x'=Ax+Bu$ and
+\[
+  I(u)=\frac12\int_0^T\bigl(x^\top Qx+u^\top Ru\bigr)\,dt,\qquad Q\ge0,\ R>0
+  \text{ symmetric},
+\]
+$I$ is a continuous, strictly convex quadratic function of $u\in L^2$ (as $x$ is
+affine in $u$) with $I(u)\ge\frac12\lambda_{\min}(R)\norm u_2^2$, so it has a unique
+minimiser (\cref{optimisation:ex:risk}). The conditions of the theorem read
+$\partial_uH=Ru+B^\top p=0$, $p'=-A^\top p-Qx$, $p(T)=0$: the optimal control is
+$u=-R^{-1}B^\top p$. Looking for $p(t)=P(t)x(t)$ with a symmetric matrix function
+$P$, one finds that it suffices that $P$ solve the \emph{Riccati equation}
+\[
+  P'=-PA-A^\top P+PBR^{-1}B^\top P-Q,\qquad P(T)=0
+\]
+(\cref{optimal-control:exr:riccati}). This nonlinear equation is solved
+backwards from $t=T$; for $Q\ge0$ and $R>0$ its solution exists on all of $[0,T]$
+(it cannot blow up, since $\frac12\xi^\top P(t)\xi$ turns out to be the optimal cost
+from $\xi$ at time $t$, which lies between $0$ and the cost of the zero control),
+and MA305 notes, Theorem~4.3.2, shows that it yields the optimal state and
+costate. The optimal control is then the
+\emph{feedback law} $u(t)=-R^{-1}B^\top P(t)x(t)$: it depends only on the current
+state, and its gain can be computed offline.
+
+% =====================================================================
+\section{Dynamic programming}
+\label{optimal-control:sec:dynamic-programming}
+% =====================================================================
+
+The \emph{value function} $V(\xi,\tau)$ is the optimal cost from the state $\xi$ at
+time $\tau$: the infimum of $\int_\tau^TF(x,u,t)\,dt$ over controls on $[\tau,T]$, with
+$x(\tau)=\xi$. Bellman's \emph{principle of optimality} says that the tail of an
+optimal control is optimal for the tail problem (MA305 notes, Theorem~5.1.1);
+it suggests the following equation for $V$.
+
+\begin{theorem}[Hamilton--Jacobi--Bellman, verification]
+\label{optimal-control:thm:hjb}
+Let $W\colon\R^n\times[0,T]\to\R$ be continuous, $\Cont^1$ on $\R^n\times(0,T)$, with
+$W(\xi,T)=0$ and
+\[
+  \partial_tW(\xi,t)+\min_{v\in\R^m}\bigl(\nabla_\xi W(\xi,t)^\top f(\xi,v)+F(\xi,v,t)\bigr)=0 .
+\]
+Then $\int_\tau^TF(x,u,t)\,dt\ge W(x(\tau),\tau)$ for every continuous control $u$ on
+$[\tau,T]$, with equality if $u(t)$ attains the minimum at $(x(t),t)$ for every $t$.
+So $W=V$, and a control attaining the minimum in the equation is optimal.
+\end{theorem}
+
+\begin{proof}
+Along any trajectory, $\frac d{dt}W(x(t),t)=\partial_tW+\nabla W^\top f(x,u)\ge-F(x,u,t)$
+by the equation, with equality when $u(t)$ attains the minimum. Integrating
+from $\tau$ to $T$ (and letting the end points tend to $\tau$ and $T$ to use the
+continuity of $W$), $0-W(x(\tau),\tau)\ge-\int_\tau^TF$.
+\end{proof}
+
+For the linear--quadratic regulator, $W(\xi,t)=\frac12\xi^\top P(t)\xi$ satisfies the
+equation exactly when $P$ solves the Riccati equation, and the minimising $v$ is
+the feedback law (\cref{optimal-control:exr:hjb}). Along an optimal trajectory, the
+costate is the gradient of the value function: $p_0(t)=\nabla_\xi V(x_0(t),t)$ (for
+the regulator, $p=Px$), which explains why the adjoint equation computes
+sensitivities of the optimal cost.
+
+In discrete time, with a discount factor $\gamma<1$ and an infinite horizon, the
+value function of a Markov decision process satisfies the \emph{Bellman equation}
+$V(s)=\max_a\bigl(r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\bigr)$, whose right-hand side
+is a $\gamma$-contraction for the supremum norm; Banach's theorem gives existence,
+uniqueness and the convergence of value iteration (\emph{Topology}, Chapter~10).
+Over a finite horizon, the same backward recursion computes the value exactly
+(\cref{optimal-control:exr:discrete}).
+
+\begin{mlthread}[Control, backpropagation and reinforcement learning]
+Optimal control and machine learning share their two main algorithms. The
+adjoint method of \cref{optimal-control:thm:pontryagin} is backpropagation
+through time for continuous-time models: neural ODEs compute gradients by
+integrating the adjoint equation backwards, and recurrent networks trained by
+backpropagation through time are discretised versions of the same
+computation. Dynamic programming is the foundation of reinforcement learning:
+value iteration and Q-learning are fixed point iterations for the Bellman
+operator, actor--critic methods learn the value function (the critic) and a
+policy (the actor) simultaneously, and policy gradient methods differentiate
+the expected return with respect to the policy parameters, as the adjoint method
+differentiates a cost with respect to a control. The linear--quadratic regulator
+is the standard test problem of learning-based control, since its optimal
+policy is known in closed form through the Riccati equation.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}lp{0.68\linewidth}@{}}
-Sasane & --- \\
-Bowers \& Kalton & --- \\
-Jacob \& Evans & --- \\
-Other sources & MA305 3--5
-\end{tabular}
+\textbf{MA305 notes.} Chapter~3: control systems, existence of solutions
+(Theorems~3.2.1, 3.2.2), the matrix exponential (3.3, Theorems~3.3.2--3.3.5), the
+variation of constants formula (Theorems~3.4.1, 3.4.2), controllability and the
+Kalman criterion through the Cayley--Hamilton theorem (3.5, Theorems~3.5.2,
+3.5.3); Chapter~4: the simplest optimal control problem and its proof by
+variations (Theorem~4.1.1), the Hamiltonian (4.2), vector controls
+(Theorem~4.3.1), the Riccati equation (Theorem~4.3.2) and a final state
+constraint (Theorem~4.4.1); Chapter~5: the optimality principle
+(Theorem~5.1.1) and Bellman's equation with its verification theorem
+(Theorem~5.2.1). Our proof of the Pontryagin conditions uses the implicit
+function theorem instead of explicit estimates.
+
+\textbf{Sasane}, \textbf{Bowers \& Kalton} and \textbf{Jacob \& Evans} do not treat
+control theory; Sasane's Section~2.4 has the exponential of an operator.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu$; the system is controllable iff the
+        Gramian $W_T=L_TL_T^*$ is invertible iff $\operatorname{rank}[B\ AB\cdots
+        A^{n-1}B]=n$.
+  \item The minimum-energy control is the minimum-norm solution
+        $u=L_T^*W_T^{-1}y$.
+  \item The gradient of a cost with respect to the control is $\partial_uH$, with a
+        costate solving the adjoint equation backwards; optimal controls satisfy
+        $\partial_uH=0$.
+  \item The linear--quadratic regulator has the feedback solution
+        $u=-R^{-1}B^\top Px$, with $P$ solving a Riccati equation.
+  \item The value function solves the Hamilton--Jacobi--Bellman equation; its
+        gradient is the costate; in discrete time, the Bellman equation is a
+        contraction.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[The double integrator]
+\label{optimal-control:exr:double-integrator}
+For $x_1'=x_2$, $x_2'=u$, check the Kalman criterion, compute $W_T$, and find the
+minimum-energy control from $(0,0)$ to $(1,0)$ in time $T$ and its energy.
+\end{exercise}
+
+\begin{exercise}[An uncontrollable system]
+\label{optimal-control:exr:uncontrollable}
+For $A=\operatorname{diag}(1,2)$ and $B=(1,0)^\top$, show that the system is not
+controllable, and find the set of states reachable from $0$. What if
+$B=(1,1)^\top$?
+\end{exercise}
+
+\begin{exercise}[A scalar regulator]
+\label{optimal-control:exr:scalar}
+Minimise $\int_0^1(x^2+u^2)\,dt$ subject to $x'=u$, $x(0)=1$. Write the Pontryagin
+conditions, solve them, and compare with
+\cref{optimisation:exr:free}.
+\end{exercise}
+
+\begin{exercise}[The Riccati equation]
+\label{optimal-control:exr:riccati}
+Show that if $P$ solves the Riccati equation and $x'=(A-BR^{-1}B^\top P)x$, then
+$p=Px$ satisfies $p'=-A^\top p-Qx$ and $p(T)=0$, so that $u=-R^{-1}B^\top p$ satisfies
+the conditions of the linear--quadratic regulator. For $n=m=1$, $A=0$,
+$B=Q=R=1$, solve the Riccati equation and write the feedback law.
+\end{exercise}
+
+\begin{exercise}[The value of the regulator]
+\label{optimal-control:exr:hjb}
+Show that $W(\xi,t)=\frac12\xi^\top P(t)\xi$ satisfies the Hamilton--Jacobi--Bellman
+equation of the linear--quadratic regulator if $P$ solves the Riccati equation,
+and that the minimum is attained at $v=-R^{-1}B^\top P\xi$.
+\end{exercise}
+
+\begin{exercise}[Gradient of a cost]
+\label{optimal-control:exr:gradient}
+For the system $x'=-x+u$, $x(0)=0$, and $I(u)=\frac12\int_0^1(x(t)-1)^2\,dt$, write
+the adjoint equation and the $L^2$ gradient of $I$ at $u=0$.
+\end{exercise}
+
+\begin{exercise}[Discrete dynamic programming]
+\label{optimal-control:exr:discrete}
+For $x_{k+1}=x_k+u_k$ ($k=0,\dots,N-1$) and the cost $\sum_{k<N}(x_k^2+u_k^2)+x_N^2$, show
+that the optimal cost from $x$ at step $k$ is $p_kx^2$ with $p_N=1$ and
+$p_k=1+\frac{p_{k+1}}{1+p_{k+1}}$, find the optimal feedback, and show that $p_k$
+converges, as $N-k\to\infty$, to the golden ratio.
+\end{exercise}
