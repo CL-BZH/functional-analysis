@@ -1,1 +1,289 @@
-\chapter{Placeholder 6}
+% Reading guide to Bowers & Kalton, Chapter 6: Compact operators and Fredholm theory
+\chapter{Compact Operators and Fredholm Theory}
+\label{bk6}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.36\linewidth}@{}}
+\toprule
+B\&K & Topic & The book \\
+\midrule
+6.1 & shifts and multiplication operators (Examples~6.2, 6.3); finite rank and compact
+      operators (Definitions~6.4--6.7, Examples~6.8--6.10) &
+  Definition~\bookref{compact-operators:def:compact},
+  Example~\bookref{compact-operators:ex:compact} \\
+    & total boundedness, sequential compactness (Definition~6.11, Theorems~6.12, 6.16) &
+  \emph{Topology}, Chapter~11 \\
+    & $\mathcal K(X,Y)$ closed, an ideal (Theorems~6.14, 6.17); diagonal operators
+      (Proposition~6.20); integral operators (Example~6.21, Propositions~6.22, 6.23) &
+  Theorem~\bookref{compact-operators:thm:properties},
+  Exercise~\bookref{compact-operators:exr:diagonal},
+  Section~\bookref{compact-operators:sec:integral} \\
+    & the approximation problem (Proposition~6.25); Schauder's theorem
+      (Theorem~6.26); the Volterra operator (Example~6.27) &
+  Theorems~\bookref{compact-operators:thm:finite-rank} (Hilbert spaces),
+  \bookref{compact-operators:thm:schauder} \\
+6.2 & $\lambda I-K$: finite-dimensional kernel, closed range, finite codimension
+      (Lemmas~6.29--6.31, Corollary~6.32); rank--nullity (Theorem~6.33); Riesz's
+      lemma (Lemma~6.34); eigenvalues of compact operators (Lemma~6.36, Theorem~6.37) &
+  Theorems~\bookref{compact-operators:thm:riesz},
+  \bookref{compact-operators:thm:index},
+  \bookref{compact-operators:thm:spectrum} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Bowers and Kalton do differently}
+% =====================================================================
+
+\paragraph{Rank--nullity.} Their main theorem, $\dim\ker T=\dim X/\operatorname{ran}T$ for
+$T=\lambda I-K$, is the book's Fredholm alternative
+(Theorem~\bookref{compact-operators:thm:index}), proved along similar lines (Riesz's lemma and the
+stabilisation of kernels and ranges, which Exercise~6.12 asks you to redo for the adjoint).
+
+\paragraph{The approximation problem.} Proposition~6.25 relates ``every compact operator is a
+limit of finite-rank operators'' to a statement about continuous kernels, and mentions
+Enflo's negative answer. The book proves approximability only in Hilbert spaces;
+Exercise~6.13 does it for $C[0,1]$.
+
+\paragraph{Weakly compact operators.} Exercises~6.15--6.19 develop weakly compact operators
+(Gantmacher's and Pettis's theorems), which the book does not treat.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[``Fredholm operator'']
+In their Section~6.1 a \emph{Fredholm operator} is an integral operator $T_K$ with kernel $K$
+(after Fredholm's integral equations). In the book, and in most of the literature, a Fredholm
+operator is one with finite-dimensional kernel and cokernel and closed range.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{bkexercise}{6.1}{Eigenvalues of the left shift}
+On $\ell_q$, $1\le q<\infty$, $\lambda$ is an eigenvalue of the left shift $S$ iff $\abs\lambda<1$.
+What if $q=\infty$?
+\end{bkexercise}
+\solutionhead
+$S\eta=\lambda\eta$ means $\eta_{k+1}=\lambda\eta_k$ for all $k$, i.e.\
+$\eta=\eta_1(1,\lambda,\lambda^2,\dots)$. A non-zero such $\eta$ lies in $\ell_q$ iff
+$\sum\abs\lambda^{qk}<\infty$, iff $\abs\lambda<1$; it lies in $\ell_\infty$ iff $\abs\lambda\le1$. So
+for $q=\infty$ the eigenvalues are the closed unit disc.
+
+\begin{bkexercise}{6.2}{Images of the ball under reflexivity}
+If $X$ is reflexive and $T\in\mathcal L(X,Y)$, then $T(B_X)$ is closed.
+\end{bkexercise}
+\solutionhead
+$B_X$ is weakly compact (Theorem~\bookref{weak-topologies:thm:reflexive-compact}) and $T$ is
+weak-to-weak continuous ($\phi\circ T\in X^*$ for $\phi\in Y^*$), so $T(B_X)$ is weakly compact,
+hence weakly closed, hence norm closed.
+
+\begin{bkexercise}{6.3}{Weak$^*$-to-norm continuity of adjoints}
+If $T^*\colon(Y^*,w^*)\to(X^*,\norm\cdot)$ is continuous, then $T^*$ has finite rank.
+\end{bkexercise}
+\solutionhead
+By continuity at $0$ there are $y_1,\dots,y_k\in Y$ and $\eps>0$ with $\norm{T^*y^*}<1$ whenever
+$\abs{y^*(y_i)}<\eps$ for all $i$. If $y^*\in N=\{y_1,\dots,y_k\}^\perp$, then $ty^*$ satisfies this
+for every $t>0$, so $\norm{T^*y^*}<1/t$ for all $t$: $T^*y^*=0$. Thus $T^*$ vanishes on $N$, and
+factors through $Y^*/N$, which injects into $\K^k$ by $y^*+N\mapsto(y^*(y_i))_i$. So
+$\operatorname{rank}T^*\le k$.
+
+\begin{bkexercise}{6.4}{Compact operators and weak convergence}
+If $T$ is compact and $x_n\rightharpoonup0$, then $Tx_n\to0$ in norm.
+\end{bkexercise}
+\solutionhead
+$(x_n)$ is bounded, say by $M$ (Proposition~\bookref{weak-topologies:prop:weak-sequences}), and
+$Tx_n\rightharpoonup0$. If $\norm{Tx_n}\not\to0$, some subsequence has $\norm{Tx_{n_k}}\ge\eps$. It
+lies in the relatively compact $T(MB_X)$, so a further subsequence converges in norm to some $y$,
+with $\norm y\ge\eps$. A norm limit is a weak limit, so $y=0$: a contradiction.
+
+\begin{bkexercise}{6.5}{The converse for reflexive $X$}
+If $X$ is reflexive and $T$ maps weakly null sequences to norm null ones, $T$ is compact.
+\end{bkexercise}
+\solutionhead
+Let $(x_n)$ be in $B_X$. As $X$ is reflexive, a subsequence converges weakly to some $x$
+(Theorem~\bookref{weak-topologies:thm:reflexive-compact}). Then $x_{n_k}-x\rightharpoonup0$, so
+$Tx_{n_k}\to Tx$. Every sequence in $T(B_X)$ has a convergent subsequence, so $T(B_X)$ is
+relatively compact (\emph{Topology}, Chapter~11). This is
+Exercise~\bookref{compact-operators:exr:reflexive}.
+
+\begin{bkexercise}{6.6}{Points at distance one}
+If $X$ is reflexive and $E$ an (infinite-dimensional) closed proper subspace, some $x$ with
+$\norm x=1$ has $d(x,E)=1$.
+\end{bkexercise}
+\solutionhead
+By Hahn--Banach there is $\phi\in X^*$ with $\norm\phi=1$ and $\phi|_E=0$
+(Corollary~\bookref{hahn-banach:cor:distance}). $\phi$ is weakly continuous and $B_X$ weakly
+compact, so $\abs\phi$ attains its supremum $1$ on $B_X$ at some $x$; then $\norm x=1$. For $e\in E$,
+$\norm{x-e}\ge\abs{\phi(x-e)}=\abs{\phi(x)}=1$, so $d(x,E)\ge1$, and $d(x,E)\le\norm x=1$.
+(Infinite dimension is not needed.)
+
+\begin{bkexercise}{6.7}{Compact operators attain their norm}
+If $X$ is reflexive and $T\colon X\to X$ compact, some unit $x$ has $\norm{Tx}=\norm T$.
+\end{bkexercise}
+\solutionhead
+If $T=0$ any unit vector works. Otherwise take unit $x_n$ with $\norm{Tx_n}\to\norm T$; a
+subsequence converges weakly to some $x$ with $\norm x\le1$, and by Exercise~6.4,
+$Tx_{n_k}\to Tx$ in norm. So $\norm{Tx}=\norm T>0$; then $x\ne0$ and
+$\norm T\ge\norm{T(x/\norm x)}=\norm T/\norm x$ forces $\norm x=1$.
+
+\begin{bkexercise}{6.8}{Dense range forces separability}
+If $T$ is compact with dense range, $Y$ is separable.
+\end{bkexercise}
+\solutionhead
+$T(X)=\bigcup_nT(nB_X)$, and each $T(nB_X)$ is relatively compact, hence totally bounded, hence
+separable. A countable union of separable sets is separable, and a space with a dense separable
+subset is separable.
+
+\begin{bkexercise}{6.9}{Compact surjections}
+If $T$ is compact and onto, $Y$ is finite-dimensional.
+\end{bkexercise}
+\solutionhead
+By the open mapping theorem, $T(B_X)\supseteq\delta B_Y$ for some $\delta>0$. So the closed ball
+$\frac\delta2\cl{B_Y}$ is a closed subset of the compact $\cl{T(B_X)}$, hence compact, and $Y$ is
+finite-dimensional (Riesz's lemma, \emph{Topology}, Chapter~11).
+
+\begin{bkexercise}{6.10}{Closed infinite-dimensional range}
+If $T(X)$ is closed and infinite-dimensional, can $T$ be compact?
+\end{bkexercise}
+\solutionhead
+No. $Z=T(X)$ is a Banach space and $T\colon X\to Z$ is onto. If $T$ were compact, $T(B_X)$
+would be relatively compact in $Y$, with closure inside the closed set $Z$; so $T\colon X\to Z$
+would be compact, and $Z$ finite-dimensional by Exercise~6.9. (This is
+Exercise~\bookref{compact-operators:exr:closed-range}.)
+
+\begin{bkexercise}{6.11}{Dimension of the dual}
+$E$ is infinite-dimensional iff $E^*$ is; if $\dim E<\infty$, $\dim E^*=\dim E$.
+\end{bkexercise}
+\solutionhead
+If $e_1,\dots,e_n$ is a basis of $E$, linear functionals on a finite-dimensional normed space are
+continuous, so the dual basis $e_j^*(\sum a_ie_i)=a_j$ lies in $E^*$, and it is a basis of $E^*$:
+$\dim E^*=n$. If $E$ is infinite-dimensional, take any $n$ and independent $x_1,\dots,x_n$; the
+coordinate functionals on $F=\operatorname{span}\{x_i\}$ are continuous and extend by Hahn--Banach
+to $f_1,\dots,f_n\in E^*$ with $f_j(x_i)=\delta_{ij}$, which are independent. So $E^*$ is
+infinite-dimensional. Conversely, if $E^*$ is infinite-dimensional, $E$ cannot be
+finite-dimensional by the first part.
+
+\begin{bkexercise}{6.12}{Stabilisation}
+Let $T=\lambda I-K$, $\lambda\ne0$, $K$ compact. (a) $\ker((T^*)^m)=\ker((T^*)^N)$ for some $N$
+and all $m\ge N$. (b) Then $\operatorname{ran}(T^m)=\operatorname{ran}(T^N)$ for $m\ge N$.
+\end{bkexercise}
+\solutionhead
+(a) $T^*=\lambda I-K^*$ with $K^*$ compact (Schauder,
+Theorem~\bookref{compact-operators:thm:schauder}). Write $S=T^*$, $L=K^*$, $N_m=\ker S^m$; these
+increase, and $S^m=\lambda^mI-L_m$ with $L_m$ compact (expand binomially), so each $N_m$ is
+finite-dimensional (Lemma~6.29). Suppose $N_m\ne N_{m+1}$ for all $m$. By Riesz's lemma in its
+finite-dimensional form (Lemma~6.34) choose $u_m\in N_{m+1}$ with $\norm{u_m}=1$ and
+$d(u_m,N_m)=1$. For $m>n$,
+\[
+  Lu_m-Lu_n=\lambda u_m-(Su_m+\lambda u_n-Su_n),
+\]
+and $Su_m\in N_m$, $u_n\in N_{n+1}\subseteq N_m$, $Su_n\in N_n\subseteq N_m$; so
+$\norm{Lu_m-Lu_n}\ge\abs\lambda$. Then $(Lu_m)$ has no convergent subsequence, contradicting the
+compactness of $L$. So $N_N=N_{N+1}$ for some $N$, and by induction $N_m=N_N$ for $m\ge N$: if
+$S^{m+1}u=0$ then $S^{m-N}u\in N_{N+1}=N_N$, so $S^mu=0$.
+
+(b) $T^m=\lambda^mI-K_m$ with $K_m$ compact, so $\operatorname{ran}T^m$ is closed (Lemma~6.30),
+and $\operatorname{ran}T^m\subseteq\operatorname{ran}T^N$. If $x_0\in\operatorname{ran}T^N\setminus
+\operatorname{ran}T^m$, Exercise~5.20 gives $f\in X^*$ with $f(x_0)=1$ and $f=0$ on
+$\operatorname{ran}T^m$. The latter says $(T^*)^mf=(T^m)^*f=0$, so $f\in\ker(T^*)^N$, i.e.\ $f$
+vanishes on $\operatorname{ran}T^N\ni x_0$: a contradiction.
+
+\begin{bkexercise}{6.13}{Approximation in $C[0,1]$}
+Every compact operator on $C[0,1]$ is a norm limit of finite-rank operators.
+\end{bkexercise}
+\solutionhead
+Let $P_ng$ be the piecewise linear interpolant of $g$ at the nodes $k/n$, $0\le k\le n$. $P_n$ is
+linear, of rank $n+1$, and $\norm{P_n}=1$. Since $P_ng(x)$ is a convex combination of the values
+of $g$ at two nodes within $\frac1n$ of $x$, $\norm{P_ng-g}_\infty\le\omega_g(\frac1n)\to0$, with
+$\omega_g$ the modulus of continuity. The convergence is uniform on compact sets $A$: given $\eps$,
+take an $\eps$-net $g_1,\dots,g_m$ of $A$; for $g\in A$ and $\norm{g-g_i}<\eps$,
+$\norm{P_ng-g}\le\norm{P_n(g-g_i)}+\norm{P_ng_i-g_i}+\norm{g_i-g}\le2\eps+\max_i\norm{P_ng_i-g_i}$.
+Apply this to the compact set $A=\cl{T(B)}$: $\norm{P_nT-T}=\sup_{f\in B}\norm{P_nTf-Tf}\to0$, and
+$P_nT$ has finite rank.
+
+\begin{bkexercise}{6.14}{A degenerate kernel}
+$T_Kf(x)=\int_0^1\sin((x-y)\pi)f(y)\,dy$ on $C[0,1]$ is compact. Find its kernel and range.
+\end{bkexercise}
+\solutionhead
+$\sin(\pi(x-y))=\sin\pi x\cos\pi y-\cos\pi x\sin\pi y$, so
+\[
+  T_Kf=a(f)\sin\pi x-b(f)\cos\pi x,\qquad a(f)=\int_0^1f(y)\cos\pi y\,dy,\quad
+  b(f)=\int_0^1f(y)\sin\pi y\,dy.
+\]
+$T_K$ has rank at most $2$, hence is compact. As $\sin\pi x$, $\cos\pi x$ are independent,
+$\ker T_K=\{f:a(f)=b(f)=0\}$, a closed subspace of codimension $2$. Since
+$(a,b)(\cos\pi y)=(\frac12,0)$ and $(a,b)(\sin\pi y)=(0,\frac12)$, the map $f\mapsto(a(f),b(f))$ is
+onto, and $\operatorname{ran}T_K=\operatorname{span}\{\sin\pi x,\cos\pi x\}$.
+
+\begin{bkexercise}{6.15}{Weakly compact operators}
+$T$ is weakly compact iff $T^{**}(X^{**})\subseteq Y$.
+\end{bkexercise}
+\solutionhead
+We identify $Y$ with $j(Y)\subseteq Y^{**}$; on $Y$ the weak$^*$ topology of $Y^{**}$ restricts to
+the weak topology, and $T^{**}$ is weak$^*$-to-weak$^*$ continuous (an adjoint, Proposition~5.44)
+with $T^{**}|_X=T$ (Proposition~3.39).
+
+If $T^{**}(X^{**})\subseteq Y$: $B_{X^{**}}$ is weak$^*$ compact, so $T^{**}(B_{X^{**}})$ is weak$^*$
+compact and lies in $Y$, hence is weakly compact in $Y$; it contains $T(B_X)$, which is therefore
+relatively weakly compact.
+
+Conversely, let $W$, the weak closure of $T(B_X)$, be weakly compact. Then $j(W)$ is weak$^*$
+compact, hence weak$^*$ closed in $Y^{**}$. By Goldstine's theorem $B_X$ is weak$^*$ dense in
+$B_{X^{**}}$, so by continuity $T^{**}(B_{X^{**}})\subseteq\cl{T(B_X)}^{w^*}\subseteq j(W)\subseteq Y$;
+scaling gives $T^{**}(X^{**})\subseteq Y$.
+
+\begin{bkexercise}{6.16}{Gantmacher's theorem}
+If $T$ is weakly compact, so is $T^*$.
+\end{bkexercise}
+\solutionhead
+By Exercise~6.15 we must show $T^{***}(Y^{***})\subseteq X^*$. Let $\Phi\in Y^{***}$ and
+$y^*=\Phi\circ j_Y\in Y^*$. For $x^{**}\in X^{**}$, $T^{**}x^{**}=j_Y(y)$ for some $y\in Y$ by
+Exercise~6.15, so
+\[
+  (T^{***}\Phi)(x^{**})=\Phi(T^{**}x^{**})=\Phi(j_Yy)=y^*(y)=(T^{**}x^{**})(y^*)
+  =x^{**}(T^*y^*).
+\]
+So $T^{***}\Phi=j_{X^*}(T^*y^*)\in X^*$.
+
+\begin{bkexercise}{6.17}{Sums}
+Sums of weakly compact operators are weakly compact.
+\end{bkexercise}
+\solutionhead
+$(S+T)^{**}=S^{**}+T^{**}$ maps $X^{**}$ into $Y$ (Exercise~6.15), as $Y$ is a subspace.
+
+\begin{bkexercise}{6.18}{An ideal}
+If $T$ is weakly compact and $A$, $B$ bounded, $BTA$ is weakly compact.
+\end{bkexercise}
+\solutionhead
+By Exercise~3.8, $(BTA)^{**}=B^{**}T^{**}A^{**}$. $A^{**}$ maps $W^{**}$ into $X^{**}$, $T^{**}$ maps
+$X^{**}$ into $Y$, and $B^{**}|_Y=B$ (Proposition~3.39) maps $Y$ into $Z$. Conclude by
+Exercise~6.15.
+
+\begin{bkexercise}{6.19}{Pettis's theorems}
+(a) If $X$ is reflexive, every $T\in\mathcal L(X,\ell_1)$ is compact. (b) If $X$ is reflexive,
+every $S\in\mathcal L(c_0,X)$ is compact.
+\end{bkexercise}
+\solutionhead
+\emph{Schur's theorem: in $\ell_1$, weakly null sequences are norm null.} Suppose
+$x^{(n)}\rightharpoonup0$ but, after passing to a subsequence, $\norm{x^{(n)}}_1\ge\eps$. Each coordinate
+tends to $0$ (test against $e_k\in\ell_\infty$). Inductively choose $n_1<n_2<\cdots$ and
+$0=N_0<N_1<\cdots$ such that $\sum_{k\le N_{j-1}}\abs{x^{(n_j)}_k}<\frac\eps5$ (possible as
+coordinates tend to $0$) and $\sum_{k>N_j}\abs{x^{(n_j)}_k}<\frac\eps5$ (a tail). Then the block
+$B_j=(N_{j-1},N_j]$ carries mass at least $\frac{3\eps}5$ of $x^{(n_j)}$. Let $y\in\ell_\infty$ have
+$y_k=\overline{\operatorname{sgn}x^{(n_j)}_k}$ for $k\in B_j$. Then
+$\abs{\sum_ky_kx^{(n_j)}_k}\ge\frac{3\eps}5-\frac{2\eps}5=\frac\eps5$ for all $j$, contradicting
+weak nullity.
+
+(a) If $x_n\rightharpoonup0$ in $X$, then $Tx_n\rightharpoonup0$ in $\ell_1$, so $Tx_n\to0$ by Schur.
+By Exercise~6.5, $T$ is compact.
+
+(b) $S^*\colon X^*\to\ell_1$ and $X^*$ is reflexive, so $S^*$ is compact by (a), and $S$ is compact
+by Schauder's theorem (Theorem~\bookref{compact-operators:thm:schauder}).
