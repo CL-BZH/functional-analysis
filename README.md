@@ -78,7 +78,7 @@ sections that Sasane flags as optional.
 | 12 | The Spectral Theorem for Compact Self-adjoint Operators | drafted | 5.4 (\*) | 7.3 | 8, 11 | Suzuki 3.3, 4.2, 6.4 |
 | 13 | Integral and Differential Equations | drafted | — | 7.4 | 15, 18 | — |
 | | **Part IV — Calculus and Optimisation** | | | | | |
-| 14 | Differentiation in Normed Spaces | planned | 3.1 | — | — | MA305 1 |
+| 14 | Differentiation in Normed Spaces | drafted | 3.1 | — | — | MA305 1 |
 | 15 | Optimisation in Function Spaces | planned | 3.2–3.4 | 5.6 (Mazur) | — | MA305 2; Schölkopf & Smola 6 |
 | 16 | Optimal Control | planned | — | — | — | MA305 3–5 |
 | | **Part V — Towards Distributions** | | | | | |

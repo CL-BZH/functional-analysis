@@ -1,21 +1,407 @@
-% Chapter 14: Differentiation in Normed Spaces -- not written yet
+% Chapter 14: Differentiation in Normed Spaces
 \chapter{Differentiation in Normed Spaces}
 \label{ch:differentiation}
-\chaptersubtitle{Linear approximation in infinite dimension}
+\chaptersubtitle{Linear approximation of nonlinear maps}
 
-\begin{chapterplan}
+\begin{chapterintro}
+To optimise a functional such as an energy $\int_a^bF(t,x(t),x'(t))\,dt$, or a
+loss depending on millions of parameters, one needs derivatives of maps
+between normed spaces. The definition is the one of several-variable
+calculus: the derivative of $f$ at $x$ is the bounded linear map $f'(x)$ that
+best approximates $f(x+h)-f(x)$ for small $h$. Because it is a linear map, the
+derivative composes: the chain rule $(g\circ f)'(x)=g'(f(x))f'(x)$ holds in any
+normed spaces. Evaluated from the output backwards, with adjoints, the chain
+rule becomes \emph{backpropagation}, the algorithm that computes gradients of
+neural networks. In a Hilbert space the derivative of a real function is
+represented by a vector, the gradient, through the Riesz--Fréchet theorem;
+the gradient depends on the inner product, a fact behind preconditioning and
+natural gradients. We also prove the mean value inequality, define higher
+derivatives, and prove the inverse function theorem with Banach's fixed point
+theorem.
+
+You will learn:
 \begin{itemize}
-  \item Fr\'echet and G\^ateaux derivatives
-  \item the chain rule, and backpropagation as its reverse-mode evaluation
-  \item the mean value inequality; higher derivatives
+  \item Fréchet and Gateaux derivatives, and how they differ;
+  \item to differentiate linear, bilinear and integral maps on function
+        spaces;
+  \item the chain rule, and backpropagation as its reverse-mode evaluation;
+  \item gradients in Hilbert spaces;
+  \item the mean value inequality and second derivatives;
+  \item the inverse and implicit function theorems.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:operators,ch:hahn-banach,ch:inner-products}; Banach's
+fixed point theorem (\emph{Topology}, Chapter~10).}
+\end{chapterintro}
 
+In this chapter $X$, $Y$, $Z$ are normed spaces over $\R$ (complex spaces can
+be regarded as real ones), $U\subseteq X$ is open, and $f\colon U\to Y$.
+
+% =====================================================================
+\section{The derivative}
+\label{differentiation:sec:derivative}
+% =====================================================================
+
+\begin{definition}[Fréchet derivative]
+\label{differentiation:def:frechet}
+$f$ is \emph{(Fréchet) differentiable} at $x\in U$ if there is
+$A\in\Lin(X,Y)$ with
+\[
+  f(x+h)=f(x)+Ah+r(h),\qquad\frac{\norm{r(h)}}{\norm h}\to0\text{ as }h\to0 .
+\]
+Then $f'(x)=A$ is the \emph{derivative} of $f$ at $x$, also written $Df(x)$. If
+$f$ is differentiable at every point of $U$ and $x\mapsto f'(x)\in\Lin(X,Y)$ is
+continuous, $f$ is \emph{continuously differentiable}, or $\Cont^1$.
+\end{definition}
+
+The derivative is unique: if $A$ and $B$ both work, $(A-B)h=o(\norm h)$, so for a
+unit vector $u$ and $t\to0^+$, $\norm{(A-B)u}=\norm{(A-B)(tu)}/t\to0$. A
+differentiable map is continuous at $x$, since $Ah+r(h)\to0$. When
+$X=\R$, $f'(x)\in\Lin(\R,Y)\cong Y$ is identified with the vector
+$f'(x)1=\lim_{t\to0}(f(x+t)-f(x))/t$.
+
+\begin{example}[Derivatives]
+\label{differentiation:ex:derivatives}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item A bounded linear map $T$ is its own derivative at every point:
+        $T(x+h)=Tx+Th$.
+  \item A bounded bilinear map $B\colon X\times Y\to Z$
+        ($\norm{B(x,y)}\le C\norm x\norm y$) has
+        $B'(x,y)(h,k)=B(x,k)+B(h,y)$, since the remainder $B(h,k)$ is at most
+        $C\norm h\norm k\le C\norm{(h,k)}^2$. Products of real functions,
+        inner products and composition $(S,T)\mapsto ST$ of operators are
+        bounded bilinear maps.
+  \item On a real inner product space, $f(x)=\norm x^2$ has $f'(x)h=2\inner xh$;
+        for a bounded self-adjoint $A$, $f(x)=\inner{Ax}x$ has
+        $f'(x)h=2\inner{Ax}h$.
+  \item The squaring map $S(x)=x^2$ on $\Cont[a,b]$ has $S'(x)h=2xh$, since
+        $S(x+h)-S(x)-2xh=h^2$ and $\norm{h^2}_\infty=\norm h_\infty^2$.
+  \item Let $F\colon\R\to\R$ be $\Cont^1$ and $I(x)=\int_a^bF(x(t))\,dt$ on
+        $\Cont[a,b]$. Then $I'(x)h=\int_a^bF'(x(t))h(t)\,dt$. By the mean
+        value theorem, $F(x(t)+h(t))-F(x(t))-F'(x(t))h(t)=
+        (F'(\xi_t)-F'(x(t)))h(t)$ with $\xi_t$ between $x(t)$ and
+        $x(t)+h(t)$; as $F'$ is uniformly continuous on a neighbourhood of the
+        compact range of $x$, the bracket is uniformly small when $\norm
+        h_\infty$ is, so the remainder is $o(\norm h_\infty)$.
+  \item Inversion $\operatorname{inv}(T)=T^{-1}$ on the open set of invertible
+        operators of $\Lin(X)$, $X$ a Banach space, has derivative
+        $H\mapsto-T^{-1}HT^{-1}$ (\cref{differentiation:exr:inverse}).
+\end{enumerate}
+\end{example}
+
+\begin{definition}[Gateaux derivative]
+\label{differentiation:def:gateaux}
+The \emph{directional derivative} of $f$ at $x$ in the direction $h$ is
+$\partial_hf(x)=\lim_{t\to0}\frac{f(x+th)-f(x)}t$, when it exists. $f$ is
+\emph{Gateaux differentiable} at $x$ if $\partial_hf(x)$ exists for every $h$
+and $h\mapsto\partial_hf(x)$ is a bounded linear map.
+\end{definition}
+
+A Fréchet differentiable map is Gateaux differentiable with
+$\partial_hf(x)=f'(x)h$ (take $th$ in place of $h$). The converse fails: the
+function $f(x,y)=x^4y/(x^8+y^2)$, $f(0,0)=0$, on $\R^2$ is Gateaux
+differentiable at $0$ with derivative $0$, but is not even continuous at $0$
+(\cref{differentiation:exr:gateaux}). Gateaux derivatives are often the easiest
+to compute, and the mean value inequality below shows that a Gateaux
+derivative which is continuous in $x$ is a Fréchet derivative
+(\cref{differentiation:exr:gateaux-frechet}).
+
+% =====================================================================
+\section{The chain rule and backpropagation}
+\label{differentiation:sec:chain}
+% =====================================================================
+
+\begin{theorem}[Chain rule]
+\label{differentiation:thm:chain}
+If $f\colon U\to Y$ is differentiable at $x$, $V\subseteq Y$ is open with
+$f(U)\subseteq V$, and $g\colon V\to Z$ is differentiable at $f(x)$, then
+$g\circ f$ is differentiable at $x$ and $(g\circ f)'(x)=g'(f(x))f'(x)$.
+\end{theorem}
+
+\begin{proof}
+Let $A=f'(x)$, $B=g'(f(x))$, $f(x+h)=f(x)+Ah+r(h)$ and $g(f(x)+k)=g(f(x))+Bk+
+s(k)$, with $r(h)=o(\norm h)$, $s(k)=o(\norm k)$. With $k=Ah+r(h)$,
+\[
+  g(f(x+h))=g(f(x))+BAh+Br(h)+s(k).
+\]
+$\norm{Br(h)}\le\norm B\norm{r(h)}=o(\norm h)$. For $\norm h$ small,
+$\norm{r(h)}\le\norm h$, so $\norm k\le(\norm A+1)\norm h$; given $\eps>0$,
+$\norm{s(k)}\le\eps\norm k$ once $\norm k$ is small, hence
+$\norm{s(k)}\le\eps(\norm A+1)\norm h$ for small $h$. So $s(k)=o(\norm h)$.
+\end{proof}
+
+\paragraph{Gradients.} If $H$ is a real Hilbert space and $f\colon U\to\R$ is
+differentiable at $x$, the derivative $f'(x)\in\dual H$ is represented by a
+unique vector $\nabla f(x)\in H$, the \emph{gradient}:
+$f'(x)h=\inner{\nabla f(x)}h$ (Riesz--Fréchet). Among unit vectors $h$, the
+directional derivative $\inner{\nabla f(x)}h$ is largest for
+$h=\nabla f(x)/\norm{\nabla f(x)}$: the gradient points in the direction of
+steepest ascent. The gradient depends on the inner product: for
+$\inner xy_M=\inner{Mx}y$ with $M$ positive and invertible, the gradient becomes
+$M^{-1}\nabla f(x)$. In $L^2[a,b]$, the functional $I$ of
+\cref{differentiation:ex:derivatives}~(e) (extended to $L^2$ when $F'$ is
+Lipschitz, which makes the remainder $O(\norm h_2^2)$) has gradient $\nabla I(x)=F'\circ x$, a function.
+
+\paragraph{Backpropagation.} Let a network compute $y=f_L(\cdots f_1(x))$
+through layers $f_l\colon X_{l-1}\to X_l$ between real Hilbert spaces, with
+intermediate values $x_0=x$, $x_l=f_l(x_{l-1})$, followed by a loss
+$\ell\colon X_L\to\R$. By the chain rule,
+\[
+  (\ell\circ f_L\circ\dots\circ f_1)'(x)=\ell'(x_L)\,f_L'(x_{L-1})\cdots f_1'(x_0) .
+\]
+Taking adjoints, the gradient with respect to the input is
+\[
+  \nabla(\ell\circ F)(x)=f_1'(x_0)^*\cdots f_L'(x_{L-1})^*\nabla\ell(x_L) .
+\]
+\emph{Reverse-mode} evaluation computes it from right to left: start with
+$g_L=\nabla\ell(x_L)$ and set $g_{l-1}=f_l'(x_{l-1})^*g_l$. Each step applies one
+adjoint (a transposed Jacobian) to one vector; the cost is a small multiple of
+the cost of evaluating the network, whatever the dimension of $x$. Evaluating
+from left to right (\emph{forward mode}) would instead propagate the full
+derivative $f_l'\cdots f_1'$, a linear map whose size grows with the input
+dimension. When a layer also depends on parameters, $f_l(x_{l-1};\theta_l)$,
+the gradient with respect to $\theta_l$ is $\partial_\theta f_l(x_{l-1};
+\theta_l)^*g_l$, computed along the way: this is backpropagation. For a linear
+layer $x\mapsto Wx$ with $W$ a matrix, $\partial_W(Wx)^*g=gx^\top$, with the
+Frobenius inner product on matrices (\cref{differentiation:exr:backprop}).
+
+% =====================================================================
+\section{The mean value inequality and higher derivatives}
+\label{differentiation:sec:mean-value}
+% =====================================================================
+
+There is no mean value \emph{equality} for vector-valued maps:
+$\gamma(t)=(\cos t,\sin t)$ has $\gamma(2\pi)-\gamma(0)=0$, but $\gamma'(t)\ne0$
+for all $t$. The inequality survives.
+
+\begin{theorem}[Mean value inequality]
+\label{differentiation:thm:mean-value}
+Let $f$ be differentiable on $U$, and let the segment $[x,y]=\{x+t(y-x):t\in
+[0,1]\}$ lie in $U$. Then
+\[
+  \norm{f(y)-f(x)}\le\sup_{z\in[x,y]}\norm{f'(z)}\,\norm{y-x} .
+\]
+More generally, $\norm{f(y)-f(x)-A(y-x)}\le\sup_{z\in[x,y]}\norm{f'(z)-A}\norm{y-x}$
+for every $A\in\Lin(X,Y)$.
+\end{theorem}
+
+\begin{proof}
+By Hahn--Banach choose $\phi\in\dual Y$ with $\norm\phi=1$ and
+$\phi(f(y)-f(x))=\norm{f(y)-f(x)}$. The real function
+$g(t)=\phi(f(x+t(y-x)))$ is differentiable on $[0,1]$ by the chain rule, with
+$g'(t)=\phi(f'(x+t(y-x))(y-x))$. By the real mean value theorem,
+$\norm{f(y)-f(x)}=g(1)-g(0)=g'(\tau)\le\norm{f'(z)}\norm{y-x}$ for some
+$z\in[x,y]$. For the general form apply this to $f-A$.
+\end{proof}
+
+\begin{corollary}[Zero derivative]
+\label{differentiation:cor:constant}
+If $U$ is open and connected and $f'=0$ on $U$, then $f$ is constant.
+\end{corollary}
+
+The proof is \cref{differentiation:exr:constant}.
+
+\paragraph{Second derivatives.} If $f$ is differentiable on $U$, $f'\colon
+U\to\Lin(X,Y)$ is a map between normed spaces, and its derivative at $x$, if it
+exists, is $f''(x)\in\Lin(X,\Lin(X,Y))$. This space is isometric to the space of
+bounded bilinear maps $X\times X\to Y$, via $f''(x)(h,k)=(f''(x)h)k$. If $f''$
+exists and is continuous on $U$ ($f$ is $\Cont^2$), $f''(x)$ is symmetric:
+$f''(x)(h,k)=f''(x)(k,h)$ (Schwarz's theorem; apply the finite-dimensional
+result to $(s,t)\mapsto\phi(f(x+sh+tk))$ for $\phi\in\dual Y$). For real $f$ on a
+real Hilbert space, $f''(x)$ is represented by a self-adjoint operator, the
+\emph{Hessian} $\nabla^2f(x)$: $f''(x)(h,k)=\inner{\nabla^2f(x)h}k$.
+
+\begin{proposition}[Taylor's formula of order two]
+\label{differentiation:prop:taylor}
+If $f\colon U\to\R$ is $\Cont^2$ and $[x,x+h]\subseteq U$, then
+\[
+  f(x+h)=f(x)+f'(x)h+\tfrac12f''(x)(h,h)+o(\norm h^2) .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $g(t)=f(x+th)$, which is $\Cont^2$ on $[0,1]$ with $g'(t)=f'(x+th)h$ and
+$g''(t)=f''(x+th)(h,h)$, by the chain rule. Taylor's formula for $g$ gives
+$f(x+h)=f(x)+f'(x)h+\frac12f''(x+\tau h)(h,h)$ for some $\tau\in(0,1)$, and
+\[
+  \abs{f''(x+\tau h)(h,h)-f''(x)(h,h)}\le\norm{f''(x+\tau h)-f''(x)}\norm h^2
+  =o(\norm h^2)
+\]
+by continuity of $f''$.
+\end{proof}
+
+% =====================================================================
+\section{The inverse function theorem}
+\label{differentiation:sec:inverse}
+% =====================================================================
+
+\begin{theorem}[Inverse function theorem]
+\label{differentiation:thm:inverse}
+Let $X$, $Y$ be Banach spaces, $f\colon U\to Y$ of class $\Cont^1$, and
+$x_0\in U$ with $f'(x_0)$ invertible in $\Lin(X,Y)$. There are open sets
+$V\ni x_0$ and $W\ni f(x_0)$ such that $f$ maps $V$ bijectively onto $W$, and
+the inverse $g\colon W\to V$ is $\Cont^1$ with $g'(y)=f'(g(y))^{-1}$.
+\end{theorem}
+
+\begin{proof}
+Let $A=f'(x_0)$. Replacing $f$ by $A^{-1}f(x_0+\cdot)-A^{-1}f(x_0)$ we may assume
+$X=Y$, $x_0=0$, $f(0)=0$ and $f'(0)=I$. Choose $r>0$ with $\cball0r\subseteq U$
+and $\norm{f'(x)-I}\le\frac12$ for $\norm x\le r$.
+
+\emph{Solving $f(x)=y$.} For $\norm y<r/2$, let $\Phi_y(x)=x-f(x)+y$. By the mean
+value inequality applied to $x\mapsto x-f(x)$, whose derivative has norm at most
+$\frac12$ on $\cball0r$, $\norm{\Phi_y(x)-\Phi_y(x')}\le\frac12\norm{x-x'}$ there,
+and $\norm{\Phi_y(x)}\le\norm{\Phi_y(x)-\Phi_y(0)}+\norm y<\frac r2+\frac r2$. So
+$\Phi_y$ is a contraction of the complete metric space $\cball0r$ into itself,
+and by Banach's fixed point theorem it has a unique fixed point: $f(x)=y$ has a
+unique solution $x=g(y)$ in $\cball0r$, in fact with $\norm x<r$. Let
+$W=\ball0{r/2}$ and $V=\ball0r\cap f^{-1}(W)$, open; $f\colon V\to W$ is a
+bijection.
+
+\emph{Lipschitz inverse.} For $x,x'\in V$,
+$\norm{x-x'}\le\norm{(x-f(x))-(x'-f(x'))}+\norm{f(x)-f(x')}\le\frac12\norm{x-x'}+
+\norm{f(x)-f(x')}$, so $\norm{g(y)-g(y')}\le2\norm{y-y'}$.
+
+\emph{Differentiability.} For $x\in V$, $\norm{f'(x)-I}\le\frac12$, so $f'(x)$ is
+invertible with $\norm{f'(x)^{-1}}\le2$ (Neumann series). Let $y,y+k\in W$,
+$x=g(y)$, $h=g(y+k)-x$, so $\norm h\le2\norm k$ and $f(x+h)-f(x)=k$. Then
+\begin{align*}
+  g(y+k)-g(y)-f'(x)^{-1}k&=h-f'(x)^{-1}\bigl(f(x+h)-f(x)\bigr)\\
+  &=-f'(x)^{-1}\bigl(f(x+h)-f(x)-f'(x)h\bigr),
+\end{align*}
+of norm at most $2\,o(\norm h)=o(\norm k)$. So $g'(y)=f'(g(y))^{-1}$, which is
+continuous in $y$ as a composition of continuous maps ($g$, $f'$ and inversion,
+\cref{operators:cor:open}).
+\end{proof}
+
+\begin{corollary}[Implicit function theorem]
+\label{differentiation:cor:implicit}
+Let $X$, $Y$, $Z$ be Banach spaces, $F\colon U\to Z$ of class $\Cont^1$ on an
+open $U\subseteq X\times Y$, $(x_0,y_0)\in U$ with $F(x_0,y_0)=0$, and suppose
+the partial derivative $\partial_yF(x_0,y_0)\in\Lin(Y,Z)$ is invertible. Then
+there are neighbourhoods $V$ of $x_0$ and $W$ of $y_0$ and a $\Cont^1$ map
+$\varphi\colon V\to W$ such that, for $(x,y)\in V\times W$, $F(x,y)=0$ iff
+$y=\varphi(x)$; and $\varphi'(x)=-\partial_yF(x,\varphi(x))^{-1}\partial_xF(x,
+\varphi(x))$.
+\end{corollary}
+
+\begin{proof}[Sketch]
+Apply the inverse function theorem to $G(x,y)=(x,F(x,y))$ from $X\times Y$ to
+$X\times Z$, whose derivative at $(x_0,y_0)$ is $(h,k)\mapsto(h,\partial_xFh+
+\partial_yFk)$, invertible with an explicit inverse. The local inverse has the
+form $(x,z)\mapsto(x,\psi(x,z))$, and $\varphi(x)=\psi(x,0)$. The formula for
+$\varphi'$ follows by differentiating $F(x,\varphi(x))=0$ with the chain rule.
+\end{proof}
+
+\begin{mlthread}[Automatic differentiation]
+Every deep learning framework implements \cref{differentiation:thm:chain} in
+reverse mode: the forward pass records the intermediate values $x_l$, and the
+backward pass applies the adjoints $f_l'(x_{l-1})^*$, the
+``vector--Jacobian products'', in reverse order. The adjoint formulation also
+handles layers that are not given by explicit formulas. A layer defined
+implicitly by an equation $F(x,y)=0$, such as an equilibrium (deep
+equilibrium models) or the solution of an optimisation problem (differentiable
+optimisation layers), has derivative $-\partial_yF^{-1}\partial_xF$ by the
+implicit function theorem, and its vector--Jacobian product requires one
+linear solve with $\partial_yF^*$. For a layer defined by an ordinary
+differential equation (neural ODEs), the adjoint is computed by solving a
+second, ``adjoint'' differential equation backwards in time, which is the
+costate equation of optimal control (\cref{ch:optimal-control}). The choice of
+inner product hidden in a gradient is also a modelling choice: the natural
+gradient replaces the Euclidean inner product on parameters by the Fisher
+information metric, which amounts to preconditioning by its inverse.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}lp{0.68\linewidth}@{}}
-Sasane & 3.1 \\
-Bowers \& Kalton & --- \\
-Jacob \& Evans & --- \\
-Other sources & MA305 1
-\end{tabular}
+\textbf{Sasane.} His Section~3.1: the derivative (Examples~3.1, 3.2 for linear
+maps and the squaring map), continuity of differentiable maps (Theorem~3.1,
+Exercise~3.2) and the chain rule (Exercise~3.4). He uses only the first
+derivative; the mean value inequality, higher derivatives and the inverse
+function theorem are not in his book.
+
+\textbf{MA305 notes.} Chapter~1: normed spaces, continuity and $\Lin(X,Y)$
+(Sections~1.2--1.3, Theorems~1.3.1, 1.3.2) and the derivative (Section~1.4,
+Theorem~1.4.1, with the squaring map and integral functionals as examples).
+
+\textbf{Bowers \& Kalton} and \textbf{Jacob \& Evans} do not treat
+differentiation in normed spaces in these volumes.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $f'(x)$ is the bounded linear map with $f(x+h)=f(x)+f'(x)h+o(\norm h)$;
+        Gateaux derivatives are directional and weaker.
+  \item Linear maps are their own derivatives; bilinear maps obey the
+        product rule; integral functionals differentiate under the integral.
+  \item Chain rule: $(g\circ f)'=g'(f)f'$; applied backwards with adjoints, it
+        is backpropagation.
+  \item In a Hilbert space, the gradient represents the derivative and
+        depends on the inner product.
+  \item Mean value inequality: $\norm{f(y)-f(x)}\le\sup\norm{f'}\norm{y-x}$;
+        second derivatives are symmetric bilinear maps, and Taylor's formula
+        holds.
+  \item Inverse and implicit function theorems hold in Banach spaces, by the
+        contraction principle.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[An integral functional]
+\label{differentiation:exr:integral}
+Let $I(x)=\int_0^1\bigl(x(t)^2+\sin x(t)\bigr)\,dt$ on $\Cont[0,1]$. Compute
+$I'(x)$, and the gradient of $I$ in the inner product of $L^2[0,1]$.
+\end{exercise}
+
+\begin{exercise}[Gateaux but not Fréchet]
+\label{differentiation:exr:gateaux}
+Show that $f(x,y)=x^4y/(x^8+y^2)$, $f(0,0)=0$, has all directional derivatives
+equal to $0$ at the origin, but is not continuous there.
+\end{exercise}
+
+\begin{exercise}[Continuous Gateaux derivatives]
+\label{differentiation:exr:gateaux-frechet}
+Suppose $f$ is Gateaux differentiable on $U$ with derivative $A(x)$, and
+$x\mapsto A(x)\in\Lin(X,Y)$ is continuous. Show that $f$ is Fréchet
+differentiable with $f'=A$.
+\hint{rerun the proof of the mean value inequality with $g'(t)=
+\phi(A(x+th)h)$.}
+\end{exercise}
+
+\begin{exercise}[The supremum norm]
+\label{differentiation:exr:sup-norm}
+Show that $N(x)=\norm x_\infty$ on $\Cont[0,1]$ is not Gateaux differentiable at
+the constant function $1$, and that the norm of a real Hilbert space is
+Fréchet differentiable at every $x\ne0$, with gradient $x/\norm x$.
+\end{exercise}
+
+\begin{exercise}[Derivative of the inverse]
+\label{differentiation:exr:inverse}
+Show that $T\mapsto T^{-1}$ is differentiable on the open set of invertible
+operators of $\Lin(X)$, $X$ a Banach space, with derivative
+$H\mapsto-T^{-1}HT^{-1}$. For invertible matrices, deduce the derivative of
+$A\mapsto x^\top A^{-1}y$.
+\end{exercise}
+
+\begin{exercise}[Backpropagation by hand]
+\label{differentiation:exr:backprop}
+For $W_1\in\R^{m\times d}$, $W_2\in\R^{1\times m}$, an activation $\sigma$
+applied entrywise, and
+$L(W_1,W_2)=\frac12\bigl(W_2\sigma(W_1x)-y\bigr)^2$ with fixed $x\in\R^d$,
+$y\in\R$, compute the gradients of $L$ with respect to $W_2$ and $W_1$ for the
+Frobenius inner product, by the reverse-mode chain rule.
+\end{exercise}
+
+\begin{exercise}[Zero derivative]
+\label{differentiation:exr:constant}
+Prove \cref{differentiation:cor:constant}.
+\end{exercise}
+
+\begin{exercise}[A nonlinear integral equation]
+\label{differentiation:exr:nonlinear}
+Show that for $h\in\Cont[0,1]$ with small norm, the equation
+$u(s)-\int_0^1stu(t)^2\,dt=h(s)$ has a unique solution $u\in\Cont[0,1]$ near $0$,
+depending in a $\Cont^1$ way on $h$.
+\end{exercise}
