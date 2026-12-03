@@ -69,7 +69,7 @@ sections that Sasane flags as optional.
 | 5 | Weak Topologies and Convexity | drafted | — | 5.1–5.8 | 12, 13 | — |
 | | **Part II — Hilbert Spaces** | | | | | |
 | 6 | Inner Products and Orthogonal Projections | drafted | 4.1–4.3, 4.5 | 7.1 | 8 | — |
-| 7 | Orthonormal Bases and Fourier Series | planned | 4.4 | 7.1 | 8 | — |
+| 7 | Orthonormal Bases and Fourier Series | drafted | 4.4 | 7.1 | 8 | — |
 | 8 | Operators on Hilbert Spaces | planned | 4.6–4.7 | 7.2 | 8 | — |
 | 9 | Reproducing Kernel Hilbert Spaces | planned | — | — | — | Suzuki 1, 3.1, 4.1–4.3, 4.5; Schölkopf & Smola 2, 4.1–4.2, 7 |
 | | **Part III — Spectral Theory** | | | | | |
