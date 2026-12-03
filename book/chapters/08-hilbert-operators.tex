@@ -1,22 +1,444 @@
-% Chapter 8: Operators on Hilbert Spaces -- not written yet
+% Chapter 8: Operators on Hilbert Spaces
 \chapter{Operators on Hilbert Spaces}
 \label{ch:hilbert-operators}
-\chaptersubtitle{Adjoints and their consequences}
+\chaptersubtitle{Adjoints, symmetry and positivity}
 
-\begin{chapterplan}
+\begin{chapterintro}
+On a Hilbert space every bounded operator $T$ has an adjoint $T^*$ acting on
+the same space, defined by $\inner{Tx}y=\inner x{T^*y}$. It generalises the
+conjugate transpose of a matrix, and it sorts operators into classes that
+generalise those of linear algebra: self-adjoint operators (real symmetric or
+Hermitian matrices), unitary operators (orthogonal or unitary matrices),
+normal operators, positive operators (positive semidefinite matrices) and
+orthogonal projections. These classes are the subject of spectral theory
+(\cref{ch:spectrum,ch:spectral-theorem}). We end with the use of Hilbert
+space operators in quantum mechanics, where observables are self-adjoint
+operators, time evolution is unitary, and the uncertainty principle is an
+inequality about commutators. In machine learning, covariance operators,
+kernel matrices and Hessians are self-adjoint and positive, and unitary
+(norm-preserving) layers keep signals and gradients from exploding or
+vanishing.
+
+You will learn:
 \begin{itemize}
-  \item the Hilbert adjoint
-  \item self-adjoint, normal, unitary and positive operators
-  \item orthogonal projections as operators
-  \item an excursion in quantum mechanics
+  \item the Hilbert space adjoint and its properties, including
+        $\norm{T^*T}=\norm T^2$;
+  \item self-adjoint operators and the formula
+        $\norm T=\sup_{\norm x=1}\abs{\inner{Tx}x}$;
+  \item normal, unitary and positive operators, and square roots of
+        positive operators;
+  \item the uncertainty principle and unitary time evolution in quantum
+        mechanics.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:operators,ch:hahn-banach,ch:inner-products}.}
+\end{chapterintro}
 
+% =====================================================================
+\section{The adjoint}
+\label{hilbert-operators:sec:adjoint}
+% =====================================================================
+
+In this chapter $H$ and $K$ are Hilbert spaces.
+
+\begin{theorem}[The adjoint]
+\label{hilbert-operators:thm:adjoint}
+For $T\in\Lin(H,K)$ there is a unique map $T^*\colon K\to H$ with
+$\inner{Tx}y=\inner x{T^*y}$ for all $x\in H$, $y\in K$. It is linear and
+bounded, and for $S,T\in\Lin(H,K)$, $R\in\Lin(K,L)$, $\lambda\in\K$:
+\[
+  (S+T)^*=S^*+T^*,\quad(\lambda T)^*=\overline\lambda T^*,\quad
+  (RT)^*=T^*R^*,\quad T^{**}=T,\quad\norm{T^*}=\norm T,\quad
+  \norm{T^*T}=\norm T^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+For fixed $y$, $x\mapsto\inner{Tx}y$ is a bounded linear functional on $H$,
+so by Riesz--Fréchet there is a unique $T^*y\in H$ with $\inner{Tx}y=
+\inner x{T^*y}$. Uniqueness gives the linearity of $T^*$ and the algebraic
+rules; for instance $\inner x{(RT)^*z}=\inner{RTx}z=\inner{Tx}{R^*z}=
+\inner x{T^*R^*z}$. Next, $\norm{T^*y}^2=\inner{TT^*y}y\le\norm T
+\norm{T^*y}\norm y$, so $\norm{T^*}\le\norm T$; then $T^{**}=T$ (from
+$\inner{T^*y}x=\overline{\inner x{T^*y}}=\inner y{Tx}$) gives the reverse
+inequality. Finally $\norm{T^*T}\le\norm T^2$, and
+$\norm{Tx}^2=\inner{T^*Tx}x\le\norm{T^*T}\norm x^2$.
+\end{proof}
+
+The identity $\norm{T^*T}=\norm T^2$ makes $\Lin(H)$ a
+\emph{C$^*$-algebra}; it has no analogue for general Banach spaces. The
+Banach space adjoint $T'\colon\dual K\to\dual H$ of \cref{hahn-banach:def:adjoint}
+and $T^*$ are related by the Riesz--Fréchet maps $\Phi_H\colon y\mapsto
+\inner\cdot y$: $\Phi_HT^*=T'\Phi_K$, since $(T'\inner\cdot y)(x)=\inner{Tx}y=
+\inner x{T^*y}$. Because the $\Phi$'s are conjugate-linear, $T\mapsto T^*$ is
+conjugate-linear while $T\mapsto T'$ is linear.
+
+\begin{proposition}[Kernels and ranges]
+\label{hilbert-operators:prop:ker-ran}
+For $T\in\Lin(H,K)$: $\Ker T^*=(\Ran T)^\perp$, $\cl{\Ran T}=(\Ker T^*)^\perp$,
+$\Ker T=(\Ran T^*)^\perp$ and $\cl{\Ran T^*}=(\Ker T)^\perp$. $T$ is invertible
+if and only if $T^*$ is, and then $(T^*)^{-1}=(T^{-1})^*$.
+\end{proposition}
+
+\begin{proof}
+$y\in\Ker T^*$ iff $\inner x{T^*y}=0$ for all $x$ iff $\inner{Tx}y=0$ for all
+$x$. The second formula follows from $M^{\perp\perp}=\cl M$
+(\cref{inner-products:cor:density}), and the others by exchanging $T$ and
+$T^*$. If $ST=I$ and $TS=I$, taking adjoints gives $T^*S^*=I$ and $S^*T^*=I$;
+the converse uses $T^{**}=T$.
+\end{proof}
+
+\begin{example}[Adjoints]
+\label{hilbert-operators:ex:adjoints}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item A matrix $A\in\K^{m\times n}$ has adjoint the conjugate transpose
+        $A^*$.
+  \item On $\ell^2$, the right and left shifts satisfy $R^*=L$ and $L^*=R$,
+        and the diagonal operator with entries $\lambda_k$ has adjoint the
+        diagonal operator with entries $\overline{\lambda_k}$.
+  \item On $L^2(\mu)$, the multiplication operator $M_\varphi f=\varphi f$ by
+        $\varphi\in L^\infty(\mu)$ is bounded with $\norm{M_\varphi}\le
+        \norm\varphi_\infty$ (with equality when $\mu$ is $\sigma$-finite,
+        \cref{hilbert-operators:exr:multiplication}), and
+        $M_\varphi^*=M_{\overline\varphi}$, since $\int\varphi f\overline g=
+        \int f\overline{\overline\varphi g}$.
+  \item An integral operator $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$ on $L^2[a,b]$
+        with continuous kernel $k$ has adjoint the integral operator with
+        kernel $\overline{k(t,s)}$ (\cref{hilbert-operators:exr:integral}).
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Self-adjoint, normal and unitary operators}
+\label{hilbert-operators:sec:classes}
+% =====================================================================
+
+\begin{definition}[Classes of operators]
+\label{hilbert-operators:def:classes}
+An operator $T\in\Lin(H)$ is
+\emph{self-adjoint} (or Hermitian) if $T^*=T$;
+\emph{normal} if $TT^*=T^*T$;
+\emph{unitary} if $T^*T=TT^*=I$;
+\emph{positive}, written $T\ge0$, if $\inner{Tx}x\ge0$ for all $x$.
+An operator $V\in\Lin(H,K)$ is an \emph{isometry} if $V^*V=I$, that is,
+$\inner{Vx}{Vy}=\inner xy$ for all $x$, $y$.
+\end{definition}
+
+Self-adjoint and unitary operators are normal. Diagonal operators on $\ell^2$
+are normal; they are self-adjoint iff all $\lambda_k$ are real, unitary iff
+all $\abs{\lambda_k}=1$, positive iff all $\lambda_k\ge0$. The right shift is
+an isometry ($R^*R=LR=I$) but not unitary ($RR^*=RL\ne I$) and not normal.
+For any $T\in\Lin(H,K)$, $T^*T$ is self-adjoint and positive:
+$\inner{T^*Tx}x=\norm{Tx}^2$.
+
+\begin{proposition}[Quadratic forms]
+\label{hilbert-operators:prop:quadratic}
+Let $T\in\Lin(H)$, $H$ a complex Hilbert space.
+\begin{enumerate}[label=(\roman*)]
+  \item (Polarisation) $\inner{Tx}y=\frac14\sum_{k=0}^3i^k\inner{T(x+i^ky)}
+        {x+i^ky}$; so if $\inner{Tx}x=0$ for all $x$, then $T=0$.
+  \item $T$ is self-adjoint if and only if $\inner{Tx}x\in\R$ for all $x$. In
+        particular positive operators are self-adjoint.
+  \item $T$ is normal if and only if $\norm{Tx}=\norm{T^*x}$ for all $x$; then
+        $\Ker T=\Ker T^*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By sesquilinearity,
+\[
+  \inner{T(x+i^ky)}{x+i^ky}=\inner{Tx}x+\overline{i^k}\inner{Tx}y
+  +i^k\inner{Ty}x+\inner{Ty}y .
+\]
+Multiply by $i^k$ and sum over $k=0,\dots,3$: the coefficients of
+$\inner{Tx}x$ and $\inner{Ty}y$ are $\sum_ki^k=0$, that of $\inner{Ty}x$ is
+$\sum_ki^{2k}=0$, and that of $\inner{Tx}y$ is $\sum_k\abs{i^k}^2=4$.
+
+(ii) $\overline{\inner{Tx}x}=\inner x{Tx}=\inner{T^*x}x$, so $\inner{Tx}x$ is
+real for all $x$ iff $\inner{(T-T^*)x}x=0$ for all $x$, iff $T=T^*$ by (i).
+
+(iii) $\norm{Tx}^2-\norm{T^*x}^2=\inner{(T^*T-TT^*)x}x$, and $T^*T-TT^*$ is
+self-adjoint; apply (i).
+\end{proof}
+
+Over $\R$, (i) and (ii) fail: rotation by a right angle in $\R^2$ has
+$\inner{Tx}x=0$ for all $x$. In real Hilbert spaces one therefore requires
+positive operators to be self-adjoint as part of the definition.
+
+\begin{theorem}[Norm of a self-adjoint operator]
+\label{hilbert-operators:thm:sa-norm}
+If $T\in\Lin(H)$ is self-adjoint, $\norm T=\sup_{\norm x=1}\abs{\inner{Tx}x}$.
+Its eigenvalues are real, and eigenvectors for distinct eigenvalues are
+orthogonal.
+\end{theorem}
+
+\begin{proof}
+Let $m$ be the supremum; clearly $m\le\norm T$. For all $x$, $y$, using
+$\inner{Ty}x=\overline{\inner{Tx}y}$,
+\[
+  4\operatorname{Re}\inner{Tx}y=\inner{T(x+y)}{x+y}-\inner{T(x-y)}{x-y}
+  \le m\bigl(\norm{x+y}^2+\norm{x-y}^2\bigr)=2m\bigl(\norm x^2+\norm y^2\bigr).
+\]
+For $\norm x=1$ and $Tx\ne0$, take $y=Tx/\norm{Tx}$: then $4\norm{Tx}\le4m$.
+So $\norm T\le m$. If $Tx=\lambda x$ with $x\ne0$, then $\lambda\norm x^2=
+\inner{Tx}x$ is real. If also $Ty=\mu y$ with $\mu\ne\lambda$, then
+$\lambda\inner xy=\inner{Tx}y=\inner x{Ty}=\mu\inner xy$, so $\inner xy=0$.
+\end{proof}
+
+\begin{proposition}[Unitary operators]
+\label{hilbert-operators:prop:unitary}
+For $U\in\Lin(H,K)$, the following are equivalent: $U$ is unitary
+($U^*U=I_H$, $UU^*=I_K$); $U$ is an isometry onto $K$; $U$ maps some (every)
+orthonormal basis of $H$ onto an orthonormal basis of $K$.
+\end{proposition}
+
+\begin{proof}
+A unitary $U$ is an isometry ($\norm{Ux}^2=\inner{U^*Ux}x$) and onto
+($UU^*=I$). An isometry onto $K$ is a bijection with $U^*U=I$, so
+$U^*=U^{-1}$ and $UU^*=I$. An isometry preserves inner products, so maps an
+orthonormal basis $(e_i)$ to an orthonormal family whose closed span is
+$\cl{U(\spn\{e_i\})}=\cl{U(H)}$; this is $K$ iff $U$ is onto ($U(H)$ is
+closed, being complete). Conversely, if $(Ue_i)$ is an orthonormal basis of
+$K$, $U$ maps $\sum_ic_ie_i$ to $\sum_ic_iUe_i$, which is isometric by Parseval
+and onto.
+\end{proof}
+
+\begin{example}[Unitary operators]
+\label{hilbert-operators:ex:unitary}
+The bilateral shift $(x_n)_{n\in\Z}\mapsto(x_{n-1})_{n\in\Z}$ on $\ell^2(\Z)$;
+translation $f\mapsto f(\cdot-a)$ on $L^2(\R)$ or $L^2(\mathbb T)$; the
+Fourier map $f\mapsto\hat f$ of $L^2(\mathbb T)$ onto $\ell^2(\Z)$
+(\cref{orthonormal-bases:thm:trig}), which conjugates translation by $a$ into
+multiplication by $e^{-ina}$ (\cref{hilbert-operators:exr:translation}); and
+$e^{iA}$ for self-adjoint $A$ (\cref{hilbert-operators:sec:quantum}).
+\end{example}
+
+% =====================================================================
+\section{Positive operators and projections}
+\label{hilbert-operators:sec:positive}
+% =====================================================================
+
+For self-adjoint $S$, $T$ we write $S\le T$ if $T-S\ge0$. This is a partial
+order; $0\le T\le I$ means $0\le\inner{Tx}x\le\norm x^2$.
+
+\begin{proposition}[Cauchy--Schwarz for positive operators]
+\label{hilbert-operators:prop:positive-cs}
+If $A\ge0$ (and $A$ is self-adjoint over $\R$), then
+$\abs{\inner{Ax}y}^2\le\inner{Ax}x\inner{Ay}y$. Consequently
+$\norm A=\sup_{\norm x=1}\inner{Ax}x$, and $Ax=0$ iff $\inner{Ax}x=0$.
+\end{proposition}
+
+\begin{proof}
+$[x,y]=\inner{Ax}y$ is a sesquilinear form with $[x,x]\ge0$ and
+$[y,x]=\overline{[x,y]}$, and the proof of the Cauchy--Schwarz inequality
+(\cref{inner-products:thm:cs}) only uses these properties (when $[y,y]=0$,
+expand $[x+ty,x+ty]\ge0$ for real $t$ of both signs to get $\operatorname{Re}
+[x,y]=0$, and similarly $\operatorname{Im}[x,y]=0$). The norm formula is
+\cref{hilbert-operators:thm:sa-norm}. If $\inner{Ax}x=0$, the inequality
+gives $\inner{Ax}y=0$ for all $y$.
+\end{proof}
+
+\begin{theorem}[Square roots]
+\label{hilbert-operators:thm:sqrt}
+Every positive operator $A$ has a positive square root $B$ ($B\ge0$,
+$B^2=A$), which commutes with every operator commuting with $A$.
+\end{theorem}
+
+\begin{proof}
+Scaling, we may assume $\norm A\le1$. Then $C=I-A$ satisfies $0\le C\le I$,
+so $\norm C\le1$ by \cref{hilbert-operators:prop:positive-cs}. The binomial
+series $\sqrt{1-s}=1-\sum_{n\ge1}a_ns^n$ has coefficients $a_n=
+\frac{(2n-2)!}{2^{2n-1}n!(n-1)!}>0$, and $\sum_{n\ge1}a_n=1$. Indeed, for
+$0\le s<1$, $\sum_{n\le N}a_ns^n\le1-\sqrt{1-s}\le1$; letting $s\to1$, the
+partial sums $\sum_{n\le N}a_n$ are at most $1$, so the series converges to
+some $L\le1$; and $1-\sqrt{1-s}=\sum_na_ns^n\le L$ gives $L\ge1$ as $s\to1$. Hence
+$B=I-\sum_{n\ge1}a_nC^n$ converges absolutely in $\Lin(H)$. The Cauchy
+product argument of \cref{operators:exr:exp} (valid because the series
+converge absolutely and all terms are powers of $C$, which commute), together
+with the identity $(1-\sum a_ns^n)^2=1-s$ of power series, gives
+$B^2=I-C=A$. $B$ is self-adjoint, and for $\norm x=1$,
+\[
+  \inner{Bx}x=1-\sum_{n\ge1}a_n\inner{C^nx}x\ge1-\sum_{n\ge1}a_n=0,
+\]
+since $\abs{\inner{C^nx}x}\le\norm C^n\le1$. If $TA=AT$, then $TC=CT$, so $T$
+commutes with every partial sum, hence with $B$.
+\end{proof}
+
+The positive square root is unique; we prove this for compact operators in
+\cref{ch:spectral-theorem}, where it is also computed from the spectral
+decomposition. We write $\abs T=(T^*T)^{1/2}$; then $\norm{\abs Tx}=\norm{Tx}$,
+since $\norm{\abs Tx}^2=\inner{T^*Tx}x$.
+
+By \cref{inner-products:prop:orthogonal-projections}, the orthogonal
+projections are the operators with $P=P^2=P^*$. They are positive
+($\inner{Px}x=\norm{Px}^2$), and for two of them, $P\le Q$ iff
+$\Ran P\subseteq\Ran Q$ (\cref{hilbert-operators:exr:projections}).
+
+% =====================================================================
+\section{A glimpse of quantum mechanics}
+\label{hilbert-operators:sec:quantum}
+% =====================================================================
+
+In quantum mechanics, the state of a system is a unit vector $\psi$ of a
+complex Hilbert space $H$ (up to a phase factor), and an \emph{observable},
+such as position, momentum or energy, is a self-adjoint operator $A$. The
+expected value of $A$ in the state $\psi$ is $\inner{A\psi}\psi$, real by
+\cref{hilbert-operators:prop:quadratic}, and its variance is
+$\operatorname{Var}_\psi(A)=\norm{(A-\inner{A\psi}\psi)\psi}^2$. When
+$A\psi=\lambda\psi$, the observable has the sharp value $\lambda$, with
+variance $0$.
+
+\begin{theorem}[Uncertainty principle]
+\label{hilbert-operators:thm:uncertainty}
+Let $A$, $B$ be bounded self-adjoint operators and $\psi$ a unit vector. Then
+\[
+  \operatorname{Var}_\psi(A)\operatorname{Var}_\psi(B)
+  \ge\frac14\abs{\inner{[A,B]\psi}\psi}^2,\qquad[A,B]=AB-BA .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $A_0=A-\inner{A\psi}\psi I$ and $B_0=B-\inner{B\psi}\psi I$, self-adjoint
+with $[A_0,B_0]=[A,B]$. Then
+$\inner{[A,B]\psi}\psi=\inner{B_0\psi}{A_0\psi}-\inner{A_0\psi}{B_0\psi}=
+-2i\operatorname{Im}\inner{A_0\psi}{B_0\psi}$, so by Cauchy--Schwarz
+\[
+  \abs{\inner{[A,B]\psi}\psi}\le2\abs{\inner{A_0\psi}{B_0\psi}}
+  \le2\norm{A_0\psi}\norm{B_0\psi}.
+\]
+Square both sides.
+\end{proof}
+
+Position $Q$ and momentum $P$ satisfy $[Q,P]=i\hbar I$, which gives
+Heisenberg's inequality $\Delta Q\,\Delta P\ge\hbar/2$. But no bounded
+operators can satisfy $[Q,P]=cI$ with $c\ne0$
+(\cref{hilbert-operators:exr:commutator}): position and momentum on
+$L^2(\R)$, $(Q\psi)(x)=x\psi(x)$ and $P\psi=-i\hbar\psi'$, are
+\emph{unbounded} self-adjoint operators, defined on dense subspaces, whose
+theory is beyond this book (Sasane, Section~4.7; Jacob \& Evans, Chapter~9).
+
+Time evolution is governed by the energy observable, the Hamiltonian $H_0$,
+through the Schrödinger equation $i\hbar\psi'(t)=H_0\psi(t)$. When $H_0$ is
+bounded, the solution is $\psi(t)=U(t)\psi(0)$ with $U(t)=e^{-itH_0/\hbar}$,
+defined by the exponential series (\cref{operators:def:exp}). Since
+$(e^{-itH_0})^*=e^{itH_0^*}=e^{itH_0}$ and these commute, $U(t)$ is unitary:
+probabilities $\norm{\psi(t)}^2=1$ are conserved.
+
+\begin{mlthread}[Symmetric and orthogonal operators in learning]
+Self-adjoint positive operators are everywhere in machine learning. The
+covariance of a random vector, the Gram matrix $(k(x_i,x_j))$ of a kernel,
+the Hessian of a twice differentiable loss at a minimum, and $A^*A$ in least
+squares are all positive; positivity is what makes the associated quadratic
+forms convex and their eigenvalues (variances, curvatures) non-negative.
+The infinite-dimensional versions, covariance operators of random functions
+and integral operators of kernels, are the subject of
+\cref{ch:rkhs,ch:spectral-theorem}. Tikhonov regularisation replaces
+$(A^*A)^{-1}A^*$ by $(A^*A+\alpha I)^{-1}A^*$, whose norm is at most
+$1/(2\sqrt\alpha)$ (\cref{hilbert-operators:exr:tikhonov}). Unitary and
+orthogonal operators preserve norms; recurrent networks with orthogonal or
+unitary recurrence matrices avoid the exponential growth or decay of signals
+and gradients through many time steps, and orthogonal layers make
+normalising flows easy to invert, since $U^{-1}=U^*$.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}lp{0.68\linewidth}@{}}
-Sasane & 4.6--4.7 \\
-Bowers \& Kalton & 7.2 \\
-Jacob \& Evans & 8 \\
-Other sources & Suzuki 2.5
-\end{tabular}
+\textbf{Sasane.} His Section~4.6: adjoints (Theorem~4.11, matrices in
+Example~4.14, shifts in Example~4.15, properties in Theorems~4.12, 4.13 and
+Corollary~4.2), orthogonal projections (Theorem~4.14, Exercise~4.35),
+self-adjoint operators and their norm (Theorems~4.15, 4.16), unitary
+operators (Exercise~4.46) and the Cayley transform (Exercise~4.47); his
+Section~4.7 on quantum mechanics treats position and momentum, the
+uncertainty principle (Theorem~4.17, Example~4.18) and unitary groups
+(Theorem~4.18), with unbounded operators handled informally.
+
+\textbf{Bowers \& Kalton.} Section~7.2: the adjoint on a Hilbert space
+(Lemma~7.17), Hermitian operators (Definitions~7.18, 7.19) and an integral
+operator (Example~7.20).
+
+\textbf{Jacob \& Evans.} Their Chapter~8, and Chapter~9 for unbounded
+operators.
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\inner{Tx}y=\inner x{T^*y}$ defines $T^*$; $\norm{T^*}=\norm T$,
+        $\norm{T^*T}=\norm T^2$, $\Ker T^*=(\Ran T)^\perp$.
+  \item Self-adjoint operators have real quadratic forms and real
+        eigenvalues, and $\norm T=\sup_{\norm x=1}\abs{\inner{Tx}x}$.
+  \item Normal: $\norm{Tx}=\norm{T^*x}$; unitary: isometric and onto, mapping
+        orthonormal bases to orthonormal bases.
+  \item Positive operators have positive square roots; $T^*T\ge0$; the
+        orthogonal projections are the $P=P^2=P^*$.
+  \item In quantum mechanics, observables are self-adjoint, evolution is
+        unitary, and $\operatorname{Var}(A)\operatorname{Var}(B)\ge
+        \frac14\abs{\inner{[A,B]\psi}\psi}^2$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Adjoints of integral operators]
+\label{hilbert-operators:exr:integral}
+Let $k$ be continuous on $[a,b]^2$. Show that $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$
+defines a bounded operator on $L^2[a,b]$ with $\norm K\le
+(\int\!\!\int\abs k^2)^{1/2}$, and that $K^*$ is the integral operator with
+kernel $\overline{k(t,s)}$. When is $K$ self-adjoint? Compute $V^*$ for the
+Volterra operator.
+\end{exercise}
+
+\begin{exercise}[Multiplication operators]
+\label{hilbert-operators:exr:multiplication}
+Let $\mu$ be $\sigma$-finite and $\varphi\in L^\infty(\mu)$. Show that
+$\norm{M_\varphi}=\norm\varphi_\infty$, and that $M_\varphi$ is self-adjoint
+iff $\varphi$ is real almost everywhere, unitary iff $\abs\varphi=1$ almost
+everywhere, and positive iff $\varphi\ge0$ almost everywhere.
+\end{exercise}
+
+\begin{exercise}[Hellinger--Toeplitz]
+\label{hilbert-operators:exr:hellinger}
+Let $T\colon H\to H$ be linear (not assumed bounded) with $\inner{Tx}y=
+\inner x{Ty}$ for all $x,y\in H$. Show that $T$ is bounded.
+\end{exercise}
+
+\begin{exercise}[No bounded canonical pair]
+\label{hilbert-operators:exr:commutator}
+Let $A$, $B$ be bounded operators on a normed space with $AB-BA=I$. Show by
+induction that $AB^n-B^nA=nB^{n-1}$, deduce $n\norm{B^{n-1}}\le2\norm A
+\norm B\norm{B^{n-1}}$, and conclude that this is impossible.
+\end{exercise}
+
+\begin{exercise}[Tikhonov regularisation]
+\label{hilbert-operators:exr:tikhonov}
+Let $T\in\Lin(H,K)$, $y\in K$ and $\alpha>0$. Show that $T^*T+\alpha I$ is
+invertible with $\norm{(T^*T+\alpha I)^{-1}}\le\frac1\alpha$, that
+$x_\alpha=(T^*T+\alpha I)^{-1}T^*y$ is the unique minimiser of
+$\norm{Tx-y}^2+\alpha\norm x^2$, and that $\norm{x_\alpha}\le\frac1{2\sqrt\alpha}
+\norm y$.
+\end{exercise}
+
+\begin{exercise}[Translation and Fourier coefficients]
+\label{hilbert-operators:exr:translation}
+For $a\in\R$, let $(\tau_af)(t)=f(t-a)$ on $L^2(\mathbb T)$. Show that
+$\tau_a$ is unitary, that $\widehat{\tau_af}(n)=e^{-ina}\hat f(n)$, and
+deduce that $\tau_a$ is unitarily equivalent to a diagonal operator on
+$\ell^2(\Z)$.
+\end{exercise}
+
+\begin{exercise}[Ordering projections]
+\label{hilbert-operators:exr:projections}
+For orthogonal projections $P$, $Q$, show that the following are
+equivalent: $P\le Q$; $\norm{Px}\le\norm{Qx}$ for all $x$;
+$\Ran P\subseteq\Ran Q$; $QP=P$; $PQ=P$.
+\end{exercise}
+
+\begin{exercise}[Spin]
+\label{hilbert-operators:exr:pauli}
+On $\C^2$ let $\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}$,
+$\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$,
+$\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$. Show that they are
+self-adjoint and unitary, that $[\sigma_x,\sigma_y]=2i\sigma_z$, and that the
+uncertainty principle for $\sigma_x$, $\sigma_y$ is an equality in the state
+$\psi=e_1$.
+\end{exercise}

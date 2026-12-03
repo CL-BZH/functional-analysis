@@ -1,2 +1,135 @@
 % Solutions to the exercises of Chapter 8: Operators on Hilbert Spaces
-% (none yet: the chapter is not written)
+\solchapter{ch:hilbert-operators}{Operators on Hilbert Spaces}
+
+% ---------------------------------------------------------------------
+\solution{hilbert-operators:exr:integral}
+For $f\in L^2[a,b]$ and $s\in[a,b]$, Cauchy--Schwarz gives
+$\abs{(Kf)(s)}^2\le\int_a^b\abs{k(s,t)}^2\,dt\,\norm f_2^2$. $Kf$ is
+continuous: $\abs{(Kf)(s)-(Kf)(s')}\le\sup_t\abs{k(s,t)-k(s',t)}\norm f_1$,
+and $k$ is uniformly continuous. Integrating in $s$,
+$\norm{Kf}_2^2\le\int\!\!\int\abs k^2\cdot\norm f_2^2$.
+
+For $f,g\in L^2$, the function $(s,t)\mapsto k(s,t)f(t)\overline{g(s)}$ is
+integrable on the square (it is bounded by $\norm k_\infty\abs{f(t)}
+\abs{g(s)}$, and $f,g\in L^1$), so by Fubini
+\[
+  \inner{Kf}g=\int_a^b\!\!\int_a^bk(s,t)f(t)\overline{g(s)}\,dt\,ds
+  =\int_a^bf(t)\,\overline{\int_a^b\overline{k(s,t)}g(s)\,ds}\;dt .
+\]
+So $(K^*g)(t)=\int_a^b\overline{k(s,t)}g(s)\,ds$: renaming the variables,
+$K^*$ has kernel $k^*(s,t)=\overline{k(t,s)}$.
+
+$K$ is self-adjoint iff $k(s,t)=\overline{k(t,s)}$ for all $s$, $t$. The
+condition is sufficient by the formula. Conversely, if $K=K^*$, the
+continuous kernel $h=k-k^*$ defines the zero operator, so
+$\int\!\!\int h(s,t)f(t)\overline{g(s)}=0$ for all continuous $f$, $g$. Linear
+combinations of products $\overline{g(s)}f(t)$ are dense in $\Cont([a,b]^2)$ by
+Stone--Weierstrass (\emph{Topology}, Chapter~22), so $\int\!\!\int h\varphi=0$
+for every continuous $\varphi$, in particular for $\varphi=\overline h$; hence
+$h=0$.
+
+The Fubini computation only uses that the kernel is bounded and measurable,
+so it applies to the Volterra operator, with kernel $\ind_{t\le s}$:
+$(V^*g)(t)=\int_t^bg(s)\,ds$.
+
+% ---------------------------------------------------------------------
+\solution{hilbert-operators:exr:multiplication}
+$\norm{\varphi f}_2^2=\int\abs\varphi^2\abs f^2\le\norm\varphi_\infty^2
+\norm f_2^2$. Conversely, for $0<\eps<\norm\varphi_\infty$, the set
+$E=\{\abs\varphi>\norm\varphi_\infty-\eps\}$ has positive measure; as $\mu$ is
+$\sigma$-finite, $E$ contains a set $F$ with $0<\mu(F)<\infty$. For
+$f=\ind_F$, $\norm{\varphi f}_2^2\ge(\norm\varphi_\infty-\eps)^2\norm f_2^2$.
+So $\norm{M_\varphi}=\norm\varphi_\infty$.
+
+Since $M_\varphi^*=M_{\overline\varphi}$, $M_\varphi M_\psi=M_{\varphi\psi}$ and
+$\norm{M_\chi}=\norm\chi_\infty$:
+\begin{itemize}
+  \item $M_\varphi=M_\varphi^*$ iff $\norm{\varphi-\overline\varphi}_\infty=0$
+        iff $\varphi$ is real almost everywhere;
+  \item $M_\varphi^*M_\varphi=M_\varphi M_\varphi^*=M_{\abs\varphi^2}=I$ iff
+        $\norm{\abs\varphi^2-1}_\infty=0$ iff $\abs\varphi=1$ almost
+        everywhere;
+  \item $\inner{M_\varphi f}f=\int\varphi\abs f^2$, which is $\ge0$ if
+        $\varphi\ge0$. Conversely, if $M_\varphi\ge0$, then $\varphi$ is real
+        (positive operators are self-adjoint), and if $\{\varphi<-\eps\}$ had
+        positive measure, a subset $F$ of finite positive measure would give
+        $\inner{M_\varphi\ind_F}{\ind_F}\le-\eps\mu(F)<0$.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\solution{hilbert-operators:exr:hellinger}
+We show that the graph is closed. Let $x_n\to x$ and $Tx_n\to z$. For every
+$y\in H$,
+\[
+  \inner zy=\lim_n\inner{Tx_n}y=\lim_n\inner{x_n}{Ty}=\inner x{Ty}=\inner{Tx}y .
+\]
+So $z=Tx$, and $T$ is bounded by the closed graph theorem.
+
+% ---------------------------------------------------------------------
+\solution{hilbert-operators:exr:commutator}
+The case $n=1$ is the hypothesis. If $AB^n-B^nA=nB^{n-1}$, then
+\[
+  AB^{n+1}-B^{n+1}A=(AB^n-B^nA)B+B^n(AB-BA)=nB^n+B^n=(n+1)B^n .
+\]
+Taking norms, $n\norm{B^{n-1}}\le\norm A\norm{B^n}+\norm{B^n}\norm A\le2\norm A
+\norm B\norm{B^{n-1}}$. If $B^{n-1}\ne0$ for all $n$, then $n\le2\norm A\norm B$
+for all $n$, which is absurd. Otherwise let $m\ge1$ be the least integer with
+$B^m=0$ (note $B^0=I\ne0$, the space being non-zero); then
+$mB^{m-1}=AB^m-B^mA=0$, contradicting $B^{m-1}\ne0$.
+
+% ---------------------------------------------------------------------
+\solution{hilbert-operators:exr:tikhonov}
+Let $S=T^*T+\alpha I$, self-adjoint with $\inner{Sx}x=\norm{Tx}^2+\alpha\norm x^2
+\ge\alpha\norm x^2$. By Cauchy--Schwarz $\norm{Sx}\ge\alpha\norm x$, so $S$ is
+bounded below: injective with closed range. Its range is dense since
+$(\Ran S)^\perp=\Ker S^*=\Ker S=\{0\}$. So $S$ is invertible, with
+$\norm{S^{-1}}\le\frac1\alpha$.
+
+Let $J(x)=\norm{Tx-y}^2+\alpha\norm x^2$. Expanding,
+\[
+  J(x_\alpha+h)-J(x_\alpha)=2\operatorname{Re}\inner{Sx_\alpha-T^*y}h
+  +\norm{Th}^2+\alpha\norm h^2=\norm{Th}^2+\alpha\norm h^2,
+\]
+which is positive for $h\ne0$. So $x_\alpha$ is the unique minimiser.
+
+Finally, $Sx_\alpha=T^*y$ gives, after taking the inner product with
+$x_\alpha$, $\norm{Tx_\alpha}^2+\alpha\norm{x_\alpha}^2=\inner y{Tx_\alpha}\le
+\norm y\norm{Tx_\alpha}$. Hence $\alpha\norm{x_\alpha}^2\le u\norm y-u^2$ with
+$u=\norm{Tx_\alpha}$, and the right side is at most $\frac14\norm y^2$. So
+$\norm{x_\alpha}\le\frac{\norm y}{2\sqrt\alpha}$.
+
+% ---------------------------------------------------------------------
+\solution{hilbert-operators:exr:translation}
+By periodicity and translation invariance of Lebesgue measure,
+$\int_{-\pi}^\pi\abs{f(t-a)}^2\,dt=\int_{-\pi}^\pi\abs{f(t)}^2\,dt$, so $\tau_a$ is
+an isometry, and it is onto with inverse $\tau_{-a}$; hence it is unitary.
+Substituting $u=t-a$,
+\[
+  \widehat{\tau_af}(n)=\frac1{2\pi}\int_{-\pi}^\pi f(u)e^{-in(u+a)}\,du
+  =e^{-ina}\hat f(n).
+\]
+With the unitary $\mathcal F\colon f\mapsto\hat f$ of
+Theorem~\ref*{book-orthonormal-bases:thm:trig}, this says
+$\mathcal F\tau_a\mathcal F^{-1}=D$, the diagonal operator on $\ell^2(\Z)$
+with entries $e^{-ina}$.
+
+% ---------------------------------------------------------------------
+\solution{hilbert-operators:exr:projections}
+Since $\inner{Px}x=\norm{Px}^2$, $P\le Q$ is equivalent to $\norm{Px}\le
+\norm{Qx}$ for all $x$. If this holds and $x\in\Ran P$, then $\norm x=
+\norm{Px}\le\norm{Qx}\le\norm x$, so $\norm{x-Qx}^2=\norm x^2-\norm{Qx}^2=0$ and
+$x\in\Ran Q$. If $\Ran P\subseteq\Ran Q$, then $QPx=Px$ for all $x$. If $QP=P$,
+taking adjoints gives $PQ=P$. If $PQ=P$, then $\norm{Px}=\norm{PQx}\le\norm{Qx}$.
+
+% ---------------------------------------------------------------------
+\solution{hilbert-operators:exr:pauli}
+Each matrix equals its conjugate transpose and has square $I$, so it is
+self-adjoint and unitary. Multiplying,
+\[
+  \sigma_x\sigma_y=\begin{pmatrix}i&0\\0&-i\end{pmatrix}=i\sigma_z,\qquad
+  \sigma_y\sigma_x=\begin{pmatrix}-i&0\\0&i\end{pmatrix}=-i\sigma_z,
+\]
+so $[\sigma_x,\sigma_y]=2i\sigma_z$. For $\psi=e_1$: $\sigma_xe_1=e_2$ and
+$\sigma_ye_1=ie_2$ are orthogonal to $e_1$, so both expectations vanish and
+both variances equal $\norm{e_2}^2=1$. The right side is
+$\frac14\abs{\inner{2i\sigma_ze_1}{e_1}}^2=\frac14\abs{2i}^2=1$: equality.
