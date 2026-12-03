@@ -1,1 +1,502 @@
-\chapter{Placeholder 5}
+% Reading guide to Bowers & Kalton, Chapter 5: Consequences of convexity
+\chapter{Consequences of Convexity}
+\label{bk5}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.36\linewidth}@{}}
+\toprule
+B\&K & Topic & The book \\
+\midrule
+5.1 & general topology: bases, compactness, Hausdorff spaces, convergence &
+  \emph{Topology}, Chapters~3--8 \\
+5.2 & topological vector spaces; balanced and absorbent neighbourhoods
+      (Lemma~5.8, Propositions~5.9, 5.10, 5.13); local convexity (Definition~5.16) & --- \\
+5.3 & metrizable examples: $\ell_p^2$ and $L_p(0,1)$ for $0<p<1$ (Proposition~5.12,
+      Examples~5.18, 5.19) &
+  Exercise~\bookref{normed-spaces:exr:p-less-one} \\
+5.4 & separation in locally convex spaces (Theorems~5.20, 5.22); topologies from
+      seminorms (Theorem~5.24); Minkowski functionals (Proposition~5.26); weak and weak$^*$
+      topologies (Definitions~5.27, 5.32, Propositions~5.30, 5.31, 5.34) &
+  Theorem~\bookref{weak-topologies:thm:separation} (normed spaces),
+  Lemma~\bookref{weak-topologies:lem:minkowski},
+  Section~\bookref{weak-topologies:sec:weak},
+  Section~\bookref{weak-topologies:sec:weak-star} \\
+5.5 & finite dimension (Lemma~5.36, Proposition~5.37); Tychonoff, Banach--Alaoglu,
+      Goldstine (Theorems~5.38--5.40); reflexivity and weak compactness
+      (Theorem~5.41); weak continuity of operators (Propositions~5.42, 5.44) &
+  Theorem~\bookref{weak-topologies:thm:alaoglu},
+  Theorem~\bookref{weak-topologies:thm:reflexive-compact} \\
+5.6 & Mazur's theorem (Theorem~5.45); minimising convex functions
+      (Proposition~5.50) &
+  Theorem~\bookref{weak-topologies:thm:mazur},
+  Theorem~\bookref{weak-topologies:thm:minimiser} \\
+5.7 & extreme points; Krein--Milman (Theorem~5.53, Corollary~5.54); extremal sets
+      (Definition~5.55, Lemma~5.56) &
+  Section~\bookref{weak-topologies:sec:extreme} \\
+5.8 & extreme points of $\mathcal P(K)$ (Proposition~5.57); Milman's theorem
+      (Theorem~5.59) &
+  Exercise~\bookref{weak-topologies:exr:probability} \\
+5.9 & Haar measure on compact groups (Theorem~5.62) & --- \\
+5.10 & the Banach--Stone theorem (Theorem~5.64) & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Bowers and Kalton do differently}
+% =====================================================================
+
+\paragraph{Locally convex spaces.} B\&K set up topological vector spaces and locally
+convex spaces in general, prove the separation theorem there (Theorem~5.20), and then
+obtain the weak and weak$^*$ topologies as special cases. The book stays in normed spaces
+and describes the weak and weak$^*$ topologies directly; the price is that the
+Krein--Milman theorem for weak$^*$ compact sets is stated there without proof. For
+Exercises~5.20--5.22 we use B\&K's Theorem~5.20.
+
+\paragraph{Spaces that are not locally convex.} Section~5.3 shows that $L_p(0,1)$, $0<p<1$,
+is a complete metric vector space with no non-zero continuous linear functional (their
+Example~5.19); Exercises~5.12--5.16 continue this theme with $L_0$.
+
+\paragraph{Applications.} Haar measure on compact groups (via Kakutani's fixed point
+argument) and the Banach--Stone theorem ($C(K_1)\cong C(K_2)$ isometrically iff
+$K_1$, $K_2$ are homeomorphic) are not in the book.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Extremal sets]
+B\&K's Definition~5.55 calls $F\subseteq K$ extremal if whenever $u,v\in K$ and
+$(1-t)u+tv\in F$ for all $t\in(0,1)$, then $u,v\in F$. The more common definition (a
+\emph{face}) asks this when the condition holds for \emph{some} $t\in(0,1)$; a face is
+extremal in their sense. In Exercise~5.27 we prove the stronger, face property.
+\end{pitfall}
+
+\begin{pitfall}[A typo in Exercise~5.13]
+``$d(f_n,f)\to0$ iff $f\to0$ in measure'' should read ``iff $f_n\to f$ in measure''.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{bkexercise}{5.1}{$(a,b)$ is not compact}
+Find an open cover of $(a,b)$ with no finite subcover.
+\end{bkexercise}
+\solutionhead
+$U_n=(a+\frac{b-a}n,b)$, $n\ge2$, cover $(a,b)$, and increase with $n$; a finite subfamily
+is contained in some $U_N$, which misses $a+\frac{b-a}{2N}$.
+
+\begin{bkexercise}{5.2}{Compactness basics}
+(a) Closed subsets of compact spaces are compact. (b) Continuous images of compact spaces
+are compact. (c) Compact subsets of Hausdorff spaces are closed. (d) A continuous map
+from a compact space to a Hausdorff space is closed.
+\end{bkexercise}
+\solutionhead
+(a) If $C\subseteq X$ is closed and $\mathcal U$ covers $C$, then $\mathcal U\cup\{X\setminus C\}$
+covers $X$; take a finite subcover and discard $X\setminus C$.
+(b) If $\mathcal V$ is an open cover of $f(X)$, the sets $f^{-1}(V)$ cover $X$; a finite
+subcover $f^{-1}(V_1),\dots,f^{-1}(V_n)$ gives $f(X)\subseteq V_1\cup\dots\cup V_n$.
+(c) Let $K$ be compact and $x\notin K$. For $y\in K$ choose disjoint open $U_y\ni x$,
+$V_y\ni y$. Finitely many $V_{y_1},\dots,V_{y_n}$ cover $K$, and
+$U_{y_1}\cap\dots\cap U_{y_n}$ is a neighbourhood of $x$ disjoint from $K$. So $X\setminus K$
+is open.
+(d) A closed $C\subseteq X$ is compact by (a), $f(C)$ is compact by (b), hence closed by (c).
+
+\begin{bkexercise}{5.3}{Injections from compact spaces}
+A continuous injection $\phi$ from a compact space $K$ into a Hausdorff space $E$ is a
+homeomorphism onto $\phi(K)$.
+\end{bkexercise}
+\solutionhead
+$\phi(K)$ is Hausdorff, and $\phi\colon K\to\phi(K)$ is a continuous bijection, closed by
+Exercise~5.2(d). For closed $C\subseteq K$, $(\phi^{-1})^{-1}(C)=\phi(C)$ is closed, so
+$\phi^{-1}$ is continuous (Exercise~5.4).
+
+\begin{bkexercise}{5.4}{Closed bijections}
+A continuous closed bijection is a homeomorphism.
+\end{bkexercise}
+\solutionhead
+For $C$ closed, $(\phi^{-1})^{-1}(C)=\phi(C)$ is closed, so $\phi^{-1}$ is continuous.
+
+\begin{bkexercise}{5.5}{Separating compact sets}
+Disjoint compact sets $A$, $B$ in a Hausdorff space have disjoint open neighbourhoods.
+\end{bkexercise}
+\solutionhead
+Fix $a\in A$. As in Exercise~5.2(c), there are disjoint open $U^a\ni a$ and $V^a\supseteq B$
+(intersect, respectively unite, finitely many sets). The $U^a$ cover $A$; choose
+$a_1,\dots,a_m$ with $A\subseteq U=U^{a_1}\cup\dots\cup U^{a_m}$, and let
+$V=V^{a_1}\cap\dots\cap V^{a_m}\supseteq B$. Each $U^{a_j}$ is disjoint from $V^{a_j}\supseteq V$,
+so $U\cap V=\emptyset$.
+
+\begin{bkexercise}{5.6}{Compact Hausdorff spaces are normal}
+Disjoint closed sets in a compact Hausdorff space have disjoint open neighbourhoods.
+\end{bkexercise}
+\solutionhead
+Disjoint closed sets in a compact space are compact (Exercise~5.2(a)); apply
+Exercise~5.5.
+
+\begin{bkexercise}{5.7}{$C(X)$ separates points}
+If $X$ is compact Hausdorff and $a\ne b$, some $f\in C(X)$ has $f(a)=0$, $f(b)=1$.
+\end{bkexercise}
+\solutionhead
+Singletons are compact, hence closed (Exercise~5.2(c)). $X$ is normal (Exercise~5.6), so
+Urysohn's lemma gives $f\colon X\to[0,1]$ continuous with $f=0$ on $\{a\}$ and $f=1$ on $\{b\}$.
+
+\begin{bkexercise}{5.8}{Uniqueness of limits}
+In a Hausdorff space a sequence has at most one limit.
+\end{bkexercise}
+\solutionhead
+If $x_n\to x$ and $x_n\to\tilde x\ne x$, take disjoint open $U\ni x$, $V\ni\tilde x$; for $n$
+large $x_n\in U\cap V=\emptyset$.
+
+\begin{bkexercise}{5.9}{Second countable iff separable}
+A metric space is second countable iff it is separable.
+\end{bkexercise}
+\solutionhead
+If $(B_n)$ is a countable base, pick $x_n\in B_n$ for each non-empty $B_n$: every non-empty
+open set contains some $B_n$, hence some $x_n$. Conversely, if $\{x_n\}$ is dense, the balls
+$B(x_n,\frac1k)$ form a base: if $x\in U$ open, choose $r$ with $B(x,r)\subseteq U$, $k$ with
+$\frac2k<r$, and $n$ with $d(x,x_n)<\frac1k$; then $x\in B(x_n,\frac1k)\subseteq B(x,\frac2k)
+\subseteq U$.
+
+\begin{bkexercise}{5.10}{Pulled-back metrics}
+(a) If $f\colon A\to M$ is injective, $d_A(x,y)=d(f(x),f(y))$ is a metric on $A$.
+(b) $\rho(x,y)=\abs{\log(y/x)}$ is a metric on $(0,\infty)$.
+\end{bkexercise}
+\solutionhead
+(a) Symmetry and the triangle inequality are inherited from $d$, and $d_A(x,y)=0$ gives
+$f(x)=f(y)$, hence $x=y$ by injectivity. (b) Apply (a) to $\log\colon(0,\infty)\to\R$, which
+is injective, since $\rho(x,y)=\abs{\log y-\log x}$.
+
+\begin{bkexercise}{5.11}{An incomplete metric on $\R$}
+$d(x,y)=\abs{\phi(x)-\phi(y)}$, $\phi(x)=x/(1+\abs x)$, is a metric on $\R$ that is not
+complete.
+\end{bkexercise}
+\solutionhead
+$\phi$ is strictly increasing, hence injective, so $d$ is a metric by Exercise~5.10(a).
+$\phi(n)=\frac n{n+1}\to1$, so $(n)$ is $d$-Cauchy. If $d(n,x)\to0$ then $\phi(n)\to\phi(x)<1$,
+a contradiction; so $(n)$ has no limit.
+
+\begin{bkexercise}{5.12}{$L_p$ for $0<p<1$}
+$d(f,g)=\int_0^1\abs{f-g}^p$ is a complete metric on $L_p(0,1)$, $0<p<1$.
+\end{bkexercise}
+\solutionhead
+For $s,t\ge0$, $(s+t)^p\le s^p+t^p$ (Proposition~5.12), so
+$\abs{f-h}^p\le\abs{f-g}^p+\abs{g-h}^p$, which integrates to the triangle inequality;
+$d(f,g)=0$ iff $f=g$ almost everywhere. By induction and monotone convergence,
+$(\sum_ka_k)^p\le\sum_ka_k^p$ for $a_k\ge0$.
+
+Let $(f_n)$ be Cauchy, and choose $n_1<n_2<\cdots$ with $d(f_{n_{k+1}},f_{n_k})<2^{-k}$. Put
+$g=\sum_k\abs{f_{n_{k+1}}-f_{n_k}}$; then $\int g^p\le\sum_k2^{-k}<\infty$, so $g<\infty$ almost
+everywhere and $f_{n_k}$ converges almost everywhere to some $f$. Since
+$\abs{f-f_{n_k}}\le\sum_{j\ge k}\abs{f_{n_{j+1}}-f_{n_j}}$, $d(f,f_{n_k})\le\sum_{j\ge k}2^{-j}\to0$;
+in particular $f\in L_p$. A Cauchy sequence with a convergent subsequence converges, so
+$f_n\to f$.
+
+\begin{bkexercise}{5.13}{$L_0$ and convergence in measure}
+$d(f,g)=\int_0^1\min(1,\abs{f-g})$ is a metric on $L_0(0,1)$; $d(f_n,f)\to0$ iff $f_n\to f$ in
+measure; and $L_0(0,1)$ is a topological vector space.
+\end{bkexercise}
+\solutionhead
+\emph{Metric.} $d\le1$ is finite. $\psi(t)=\min(1,t)$ is non-decreasing and subadditive on
+$[0,\infty)$ (if $s$ or $t$ is at least $1$ the right side of $\psi(s+t)\le\psi(s)+\psi(t)$ is at
+least $1$; otherwise it is $s+t$). So $\psi(\abs{f-h})\le\psi(\abs{f-g})+\psi(\abs{g-h})$, giving
+the triangle inequality; and $d(f,g)=0$ iff $f=g$ almost everywhere.
+
+\emph{Convergence in measure.} Let $0<\eps<1$ and $g_n=\abs{f_n-f}$. On $\{g_n>\eps\}$,
+$\psi(g_n)\ge\eps$, so $\lambda(g_n>\eps)\le d(f_n,f)/\eps$; and
+$d(f_n,f)\le\eps+\lambda(g_n>\eps)$. The first inequality gives ``only if'', the second ``if''.
+
+\emph{Continuity of the operations.} $d$ is translation invariant, so
+$d(f+g,f'+g')\le d(f,f')+d(g,g')$ and addition is continuous. For scalar multiplication it
+suffices, $d$ being a metric, to take $a_n\to a$ and $f_n\to f$ in measure and show
+$a_nf_n-af=a_n(f_n-f)+(a_n-a)f\to0$ in measure. With $\abs{a_n}\le M$,
+$\lambda(\abs{a_n(f_n-f)}>\eps)\le\lambda(\abs{f_n-f}>\eps/M)\to0$. Since $f$ is finite almost
+everywhere, $\lambda(\abs f>R)\to0$ as $R\to\infty$, and
+$\lambda(\abs{(a_n-a)f}>\eps)\le\lambda(\abs f>\eps/\abs{a_n-a})\to0$. Finally
+$\lambda(\abs{g+h}>\eps)\le\lambda(\abs g>\frac\eps2)+\lambda(\abs h>\frac\eps2)$.
+
+\begin{bkexercise}{5.14}{No continuous functionals on $L_0$}
+Every continuous linear functional on $L_0(0,1)$ is zero.
+\end{bkexercise}
+\solutionhead
+Let $\Lambda$ be continuous; there is $\delta>0$ with $\abs{\Lambda g}<1$ whenever $d(g,0)<\delta$.
+Fix $f$, choose $n>1/\delta$, and split $[0,1]$ into intervals $I_1,\dots,I_n$ of length $\frac1n$.
+For every $m\in\N$, $\min(1,\abs{mf\mathbf1_{I_j}})\le\mathbf1_{I_j}$, so
+$d(mf\mathbf1_{I_j},0)\le\frac1n<\delta$ and $\abs{\Lambda(f\mathbf1_{I_j})}<\frac1m$. Hence
+$\Lambda(f\mathbf1_{I_j})=0$ for each $j$, and $\Lambda f=\sum_j\Lambda(f\mathbf1_{I_j})=0$.
+
+\begin{bkexercise}{5.15}{The limit $p\to0$}
+On a probability space: (a) $\norm f_p\le\norm f_q$ for $0<p<q\le1$; (b) if $\norm f_r<\infty$ for
+some $r\le1$, then $\lim_{p\to0^+}\norm f_p=\exp\int\log\abs f\,d\mu$ (with $e^{-\infty}=0$).
+\end{bkexercise}
+\solutionhead
+(a) H\"older with exponents $\frac qp$ and its conjugate: $\int\abs f^p\cdot1\le
+(\int\abs f^q)^{p/q}$.
+
+(b) Since $\log x\le\frac1r(x^r-1)<\frac{x^r}r$ for $x>0$, $\log^+\abs f$ is integrable and
+$I=\int\log\abs f\in[-\infty,\infty)$ is defined.
+
+\emph{Lower bound.} For $g\ge0$ with $c=\int g\in(0,\infty)$, integrating
+$\log g\le\log c+\frac{g-c}c$ gives $\int\log g\le\log\int g$ (if $c=0$, both sides are
+$-\infty$). With $g=\abs f^p$: $pI\le\log\int\abs f^p$, so $\norm f_p\ge e^I$ for all $p\le r$.
+
+\emph{Upper bound.} $\log\int\abs f^p\le\int\abs f^p-1$, so
+$\log\norm f_p\le\int\frac{\abs f^p-1}p$. For fixed $x>0$, $p\mapsto\frac{x^p-1}p$ is
+non-decreasing (a difference quotient of the convex function $p\mapsto e^{p\log x}$) and tends
+to $\log x$ as $p\to0^+$; for $x=0$ it equals $-\frac1p\to-\infty=\log0$. These functions are
+bounded above by the integrable $\frac{\abs f^r-1}r$ for $p\le r$, so by monotone convergence
+$\int\frac{\abs f^p-1}p\to I$. Hence $\limsup_{p\to0}\norm f_p\le e^I$, and the limit is $e^I$.
+
+\begin{bkexercise}{5.16}{Is $\norm{f-g}_0$ a metric?}
+With $\norm f_0=\exp\int\log\abs f\,d\mu$, is $d(f,g)=\norm{f-g}_0$ a metric on $L_0(\mu)$?
+\end{bkexercise}
+\solutionhead
+No, unless the measure is trivial. If $A$ is measurable with $0<\mu(A)<1$, then
+$\norm{\mathbf1_A}_0=0$ because $\log\abs{\mathbf1_A}=-\infty$ on $A^c$, a set of positive measure;
+so $d(\mathbf1_A,0)=0$ although $\mathbf1_A\ne0$. The triangle inequality fails too:
+$d(\mathbf1_A,0)+d(0,-\mathbf1_{A^c})=0$, while $d(\mathbf1_A,-\mathbf1_{A^c})=\norm{\mathbf1}_0=1$.
+($d$ can even be infinite, e.g.\ $f(x)=e^{1/x}$ on $(0,1)$.) If $\mu$ takes only the values $0$
+and $1$, every measurable function is almost everywhere constant (the distribution function
+$t\mapsto\mu(\operatorname{Re}f\le t)$ jumps from $0$ to $1$ at a single point, and likewise for
+$\operatorname{Im}f$), and then $d(a,b)=\abs{a-b}$ is a metric.
+
+\begin{bkexercise}{5.17}{Minkowski functionals generate the topology}
+In a locally convex space with a base $\eta$ of absolutely convex neighbourhoods of $0$, the
+Minkowski functionals $p_U$, $U\in\eta$, generate the topology; hence $x_n\to0$ iff
+$p_U(x_n)\to0$ for all $U\in\eta$.
+\end{bkexercise}
+\solutionhead
+Each $p_U$ is a seminorm (Proposition~5.26), and $p_U\le\eps$ on $\eps U$, so $p_U$ is continuous
+at $0$; by $\abs{p_U(x)-p_U(y)}\le p_U(x-y)$ it is continuous everywhere. Hence the topology
+$\tau_p$ generated by the seminorms (Theorem~5.24) is coarser than the given topology $\tau$.
+Conversely, if $p_U(x)<1$ there is $t<1$ with $x\in tU\subseteq U$ ($U$ is balanced); so $U$
+contains the $\tau_p$-neighbourhood $\{p_U<1\}$. Both topologies are translation invariant and
+have the same neighbourhoods of $0$, so they coincide. Then $x_n\to0$ implies $p_U(x_n)\to0$ by
+continuity; and if $p_U(x_n)\to0$ for all $U$, every neighbourhood of $0$ contains some
+$\{p_U<1\}$, which contains $x_n$ for $n$ large.
+
+\begin{bkexercise}{5.18}{The sphere of $\ell_2$}
+$\{x\in\ell_2:\norm x_2=1\}$ is norm closed but not weakly closed.
+\end{bkexercise}
+\solutionhead
+It is the preimage of $\{1\}$ under the continuous norm. For $y\in\ell_2$,
+$\inner{e_n}y=\bar y_n\to0$, so $e_n\rightharpoonup0$; thus $0$, which is not on the sphere, is in
+its weak closure. (In fact the weak closure is the whole ball:
+Exercise~\bookref{weak-topologies:exr:sphere}.)
+
+\begin{bkexercise}{5.19}{$C-K$ is closed}
+In a topological vector space, $C-K$ is closed if $C$ is closed and $K$ compact.
+\end{bkexercise}
+\solutionhead
+Let $z\notin C-K$. For $y\in K$, $z+y\notin C$, so there is a neighbourhood $W_y$ of $0$ with
+$(z+y+W_y)\cap C=\emptyset$, and, by continuity of addition at $(0,0)$, a neighbourhood $V_y$ of
+$0$ with $V_y+V_y\subseteq W_y$. Cover $K$ by $y_1+V_{y_1},\dots,y_n+V_{y_n}$ and let
+$V=\bigcap_iV_{y_i}$. If $z+v=c-k$ with $v\in V$, $c\in C$, $k\in y_i+V_{y_i}$, then
+$c=z+y_i+(k-y_i)+v\in z+y_i+W_{y_i}$, a contradiction. So $z+V$ misses $C-K$, which is therefore
+closed. (Hausdorffness is not needed.)
+
+\begin{bkexercise}{5.20}{Annihilating a closed subspace}
+In a locally convex space, if $K$ is a closed subspace and $x_0\notin K$, some $f\in E^*$ has
+$f(x_0)=1$ and $f|_K=0$.
+\end{bkexercise}
+\solutionhead
+By Theorem~5.20 (applied in $E$ viewed as a real space) there is a continuous real-linear $u$
+with $u(x_0)>\sup_Ku$. As $K$ is a subspace, $u$ is bounded above on $K$ only if $u|_K=0$; hence
+$u(x_0)>0$. In the real case put $f=u/u(x_0)$. In the complex case, $g(x)=u(x)-iu(ix)$ is
+continuous and complex-linear, vanishes on $K$ (since $iK=K$), and $\operatorname{Re}g(x_0)=u(x_0)
+>0$; put $f=g/g(x_0)$.
+
+\begin{bkexercise}{5.21}{Separating a compact and a closed convex set}
+In a real locally convex space, if $K$ is compact convex, $C$ closed convex, both non-empty
+and disjoint, some continuous $\phi$ has $\inf_C\phi>\sup_K\phi$.
+\end{bkexercise}
+\solutionhead
+$C-K$ is convex, closed by Exercise~5.19, and does not contain $0$. By Theorem~5.20 there is a
+continuous linear $\psi$ with $0=\psi(0)>\sup_{C-K}\psi$. Let $\phi=-\psi$ and
+$\delta=\inf_{C-K}\phi>0$. Then $\phi(x)\ge\phi(y)+\delta$ for $x\in C$, $y\in K$, and $\sup_K\phi$
+is finite ($K$ compact), so $\inf_C\phi\ge\sup_K\phi+\delta>\sup_K\phi$.
+
+\begin{bkexercise}{5.22}{Weak$^*$ continuous functionals on a weak$^*$ closed subspace}
+Let $E$ be a weak$^*$ closed subspace of $X^*$ ($X$ real Banach) and $\phi$ a weak$^*$ continuous
+functional on $E$ with $\norm\phi=1$. For $\eps>0$ there is $x$ with $\norm x<1+\eps$ and
+$\phi(e^*)=e^*(x)$ for all $e^*\in E$.
+\end{bkexercise}
+\solutionhead
+Let $C=\{e^*\in E:\phi(e^*)=1\}$ and $K=(1+\eps)^{-1}B_{X^*}$ in $(X^*,w^*)$, a locally convex
+space. $C$ is convex and weak$^*$ closed ($E$ is closed and $\phi$ continuous on it), and non-empty
+since $\phi\ne0$. $K$ is convex and weak$^*$ compact (Banach--Alaoglu). They are disjoint: on
+$K$, $\abs{\phi}\le(1+\eps)^{-1}<1$. By Exercise~5.21 and Proposition~5.34 (weak$^*$ continuous
+functionals are evaluations) there is $x\in X$ with
+\[
+  \inf_{e^*\in C}e^*(x)>\sup_{x^*\in K}x^*(x)=\frac{\norm x}{1+\eps}.
+\]
+Fix $e_0\in C$; then $C=e_0+(E\cap\ker\phi)$, and $e^*(x)$ is bounded below on this affine
+subspace only if $e^*(x)=0$ on $E\cap\ker\phi$. Hence $e^*(x)=\lambda\phi(e^*)$ on $E$, with
+$\lambda=e_0(x)=\inf_Ce^*(x)>\norm x/(1+\eps)\ge0$. Then $x'=x/\lambda$ satisfies
+$e^*(x')=\phi(e^*)$ on $E$ and $\norm{x'}<1+\eps$.
+
+\begin{bkexercise}{5.23}{A minimisation}
+On a real reflexive space, $f(x)=\frac12\norm x^2-\phi(x)$ attains its minimum.
+\end{bkexercise}
+\solutionhead
+$f$ is continuous and convex (a convex non-decreasing function of the convex $\norm x$, plus a
+linear term), and $f(x)\ge\frac12\norm x(\norm x-2\norm\phi)\to\infty$ as $\norm x\to\infty$. By
+Theorem~\bookref{weak-topologies:thm:minimiser} (with $K=X$) it attains its minimum. Directly:
+$f\ge0=f(0)$ outside $RB_X$, $R=2\norm\phi$, so $m=\inf f=\inf_{RB_X}f$; the sets
+$\{x\in RB_X:f(x)\le t\}$, $t>m$, are non-empty, convex, closed, hence weakly closed (Mazur),
+nested, in the weakly compact $RB_X$; their intersection is non-empty, and $f=m$ there.
+
+\begin{bkexercise}{5.24}{Weak convergence in $C[0,1]$}
+A bounded sequence in $C[0,1]$ tends to $0$ weakly iff it tends to $0$ pointwise.
+\end{bkexercise}
+\solutionhead
+If $f_n\rightharpoonup0$, apply the functionals $f\mapsto f(s)$. Conversely, every $\Lambda\in
+C[0,1]^*$ is $f\mapsto\int f\,d\mu$ for a finite (signed or complex) Borel measure $\mu$
+(Theorem~\bookref{hahn-banach:thm:riesz-CK}). If $\abs{f_n}\le M$ and $f_n\to0$ pointwise,
+dominated convergence with respect to $\abs\mu$ gives $\Lambda f_n\to0$.
+
+\begin{bkexercise}{5.25}{$ne_n$ in $\ell_p$}
+$(ne_n)$ does not tend weakly to $0$ in $\ell_p$, $1\le p<\infty$.
+\end{bkexercise}
+\solutionhead
+Weakly convergent sequences are bounded
+(Proposition~\bookref{weak-topologies:prop:weak-sequences}), while $\norm{ne_n}_p=n$.
+
+\begin{bkexercise}{5.26}{Spikes in $L_p$}
+For $1<p<\infty$, $f_n=n^{1/p}\mathbf1_{[0,1/n]}$ tends to $0$ weakly but not in norm in
+$L_p(0,1)$.
+\end{bkexercise}
+\solutionhead
+$\norm{f_n}_p=1$. Every functional is $f\mapsto\int fg$ with $g\in L_q$, $q<\infty$ (\emph{Measure
+Theory}, Chapter~12). By H\"older,
+\[
+  \Bigl\lvert\int f_ng\Bigr\rvert\le n^{1/p}\Bigl(\frac1n\Bigr)^{1/p}
+  \Bigl(\int_0^{1/n}\abs g^q\Bigr)^{1/q}=\Bigl(\int_0^{1/n}\abs g^q\Bigr)^{1/q}\to0
+\]
+by dominated convergence.
+
+\begin{bkexercise}{5.27}{Probability measures}
+For $K$ compact Hausdorff (real scalars), $\mathcal P(K)$ is convex and weak$^*$ closed in
+$M(K)$, and is extremal in $B_{M(K)}$.
+\end{bkexercise}
+\solutionhead
+\emph{Convex and closed.} By the uniqueness in the Riesz representation theorem (their
+Theorem~A.35), a regular
+measure $\mu$ is positive iff $\int f\,d\mu\ge0$ for all $f\ge0$ in $C(K)$, and then
+$\norm\mu=\mu(K)=\int\mathbf1\,d\mu$. So
+\[
+  \mathcal P(K)=\{\mu:\textstyle\int\mathbf1\,d\mu=1\}\cap\bigcap_{f\ge0}\{\mu:\int f\,d\mu\ge0\},
+\]
+an intersection of weak$^*$ closed half-spaces and a hyperplane: convex and weak$^*$ closed. It
+lies in the unit ball, so it is weak$^*$ compact; it contains the Dirac measures.
+
+\emph{Extremal.} Let $u,v\in B_{M(K)}$ and $w=(1-t)u+tv\in\mathcal P(K)$ for some $t\in(0,1)$.
+Then $1=w(K)=(1-t)u(K)+tv(K)$ with $u(K)\le\norm u\le1$ and $v(K)\le1$, so $u(K)=v(K)=1$; by
+Exercise~5.28, $u,v\in\mathcal P(K)$. This is the face property, which implies B\&K's
+extremality.
+
+\begin{bkexercise}{5.28}{Norm one and mass one}
+If $\norm\nu_{M(K)}\le1$ and $\nu(K)=1$, then $\nu$ is a probability measure.
+\end{bkexercise}
+\solutionhead
+Write $d\nu=h\,d\abs\nu$ with $\abs h=1$ (polar decomposition, a consequence of the
+Radon--Nikodym theorem, \emph{Measure Theory}, Chapter~11). Then
+\[
+  0\le\int(1-\operatorname{Re}h)\,d\abs\nu=\abs\nu(K)-\operatorname{Re}\nu(K)\le1-1=0,
+\]
+so $\operatorname{Re}h=1$, hence $h=1$, $\abs\nu$-almost everywhere. Thus $\nu=\abs\nu\ge0$ and
+$\nu(K)=1$. (In the real case this is simply: $1=\nu^+(K)-\nu^-(K)\le\nu^+(K)+\nu^-(K)\le1$ forces
+$\nu^-=0$.)
+
+\begin{bkexercise}{5.29}{Topological groups}
+A group with a topology is a topological group iff $(x,y)\mapsto x^{-1}y$ is continuous.
+\end{bkexercise}
+\solutionhead
+If multiplication $m$ and inversion $\iota$ are continuous, so is
+$g=m\circ(\iota\times\mathrm{id})$. Conversely, $\iota(x)=g(x,e)$ is continuous, and so is
+$m(x,y)=g(\iota(x),y)$.
+
+\begin{bkexercise}{5.30}{The dual ball of a separable space is metrizable}
+If $X$ is separable, $B_{X^*}$ is metrizable in the weak$^*$ topology.
+\end{bkexercise}
+\solutionhead
+Let $(x_n)$ be dense in $X$ and $\rho(x^*,y^*)=\sum_n2^{-n}\min(1,\abs{x^*(x_n)-y^*(x_n)})$ on
+$B_{X^*}$. It is symmetric and satisfies the triangle inequality, and $\rho(x^*,y^*)=0$ forces
+$x^*=y^*$ on a dense set, hence everywhere: $\rho$ is a metric. For fixed $y^*$,
+$x^*\mapsto\rho(x^*,y^*)$ is a uniform limit of weak$^*$ continuous functions, hence weak$^*$
+continuous, so $\rho$-balls are weak$^*$ open: the identity $(B_{X^*},w^*)\to(B_{X^*},\rho)$ is
+continuous. It is a bijection from a compact space (Banach--Alaoglu) to a Hausdorff one, hence a
+homeomorphism (Exercise~5.3). So $\rho$ induces the weak$^*$ topology.
+
+\begin{bkexercise}{5.31}{Norming functionals via Banach--Alaoglu}
+Use the compactness argument of Banach--Alaoglu to find $x^*$ with $\norm{x^*}=1$ and
+$x^*(x)=\norm x$.
+\end{bkexercise}
+\solutionhead
+Let $x\ne0$ (the case $x=0$, $X\ne\{0\}$, follows by applying the result to any non-zero
+vector), and real scalars (for complex ones, apply the result to the real space and complexify as in
+Exercise~5.20). Let $P=\prod_{y\in X}[-\norm y,\norm y]$, compact by Tychonoff. For a
+finite-dimensional subspace $F\ni x$, let $A_F$ be the set of $g\in P$ with $g(x)=\norm x$ and
+$g(\alpha y+\beta z)=\alpha g(y)+\beta g(z)$ for $y,z\in F$. Each $A_F$ is closed, being defined by
+conditions on finitely many coordinates at a time. Each $A_F$ is non-empty: extending
+$tx\mapsto t\norm x$ from $\R x$ to $F$ one dimension at a time with
+Lemma~\bookref{hahn-banach:lem:one-step} (finitely many steps, no Zorn) gives a linear $h$ on $F$
+with $h\le\norm\cdot$; set $g=h$ on $F$ and $0$ elsewhere. Since $A_{F_1}\cap\dots\cap A_{F_n}\supseteq
+A_{F_1+\dots+F_n}$, the family has the finite intersection property, and by compactness some $g$
+lies in every $A_F$. Then $g$ is linear on $X$ (any $y,z$ lie in a common $F$),
+$\abs{g(y)}\le\norm y$ and $g(x)=\norm x$: $x^*=g$ works.
+
+\begin{bkexercise}{5.32}{Compact sets are bounded}
+A compact subset of a topological vector space is bounded.
+\end{bkexercise}
+\solutionhead
+Let $V$ be a neighbourhood of $0$ and $W\subseteq V$ a balanced open neighbourhood of $0$
+(Proposition~5.9). For each $x$, $x/n\to0$, so $x\in nW$ for $n$ large; and $nW\subseteq(n+1)W$
+since $W$ is balanced. The open sets $nW$ cover the compact $K$, so $K\subseteq NW\subseteq NV$ for
+some $N$.
+
+\begin{bkexercise}{5.33}{The Heine--Borel property}
+(a) A Banach space has the Heine--Borel property iff it is finite-dimensional. (b)
+$(X^*,w^*)$ has it for every Banach space $X$.
+\end{bkexercise}
+\solutionhead
+(a) In a normed space, bounded in the sense of Exercise~5.32 means norm bounded (take $V$ the
+unit ball; conversely $\norm\cdot\le R$ on $E$ gives $E\subseteq nV$ for any ball $V$ about $0$ and
+$n$ large). In finite dimension all norms are equivalent (Lemma~5.36), so closed bounded sets are
+compact. In infinite dimension the closed unit ball is closed, bounded and not compact (Riesz's
+lemma, \emph{Topology}, Chapter~11).
+
+(b) Let $A\subseteq X^*$ be weak$^*$ closed and weak$^*$ bounded. For $x\in X$,
+$V_x=\{x^*:\abs{x^*(x)}<1\}$ is a weak$^*$ neighbourhood of $0$, so $A\subseteq n_xV_x$, i.e.\
+$\sup_{x^*\in A}\abs{x^*(x)}\le n_x$. By the uniform boundedness principle
+(Theorem~\bookref{completeness-consequences:thm:ubp}), $A\subseteq RB_{X^*}$ for some $R$, which is
+weak$^*$ compact; so $A$ is compact (Exercise~5.2(a)).
+
+\begin{bkexercise}{5.34}{$C[0,1]$ is not reflexive}
+Show that $B_{C[0,1]}$ is not weakly compact.
+\end{bkexercise}
+\solutionhead
+Let $\Lambda f=\int_0^{1/2}f-\int_{1/2}^1f$. For $\norm f_\infty\le1$, $\Lambda f\le1$, with equality
+iff $\int_0^{1/2}(1-f)+\int_{1/2}^1(1+f)=0$, i.e.\ $f=1$ on $[0,\frac12]$ and $f=-1$ on $[\frac12,1]$,
+impossible for continuous $f$. So $\Lambda(B)\subseteq(-1,1)$ ($B$ is symmetric). The functions
+$f_n$ equal to $1$ on $[0,\frac12-\frac1n]$, $-1$ on $[\frac12+\frac1n,1]$ and affine in between
+have $\Lambda f_n\ge1-\frac2n$; by convexity and symmetry of $B$, $\Lambda(B)=(-1,1)$, which is not
+compact. $\Lambda$ is weakly continuous, so $B$ is not weakly compact, and $C[0,1]$ is not reflexive
+(Theorem~\bookref{weak-topologies:thm:reflexive-compact}).
+
+\begin{bkexercise}{5.35}{$(X^*,w^*)$ is meagre in itself}
+If $X$ is an infinite-dimensional Banach space, $(X^*,w^*)$ is of the first category in itself.
+\end{bkexercise}
+\solutionhead
+$X^*=\bigcup_nnB_{X^*}$, and each $nB_{X^*}$ is weak$^*$ closed (it is the intersection of the sets
+$\{\abs{x^*(x)}\le n\norm x\}$). It has empty weak$^*$ interior: a weak$^*$ open set containing $y^*$
+contains $y^*+\{x^*:\abs{x^*(x_i)}<\eps,\ i\le k\}\supseteq y^*+\{x_1,\dots,x_k\}^\perp$, and
+$\{x_1,\dots,x_k\}^\perp$, of codimension at most $k$ in the infinite-dimensional $X^*$, contains a
+non-zero vector and all its multiples, so it is unbounded. ($X^*$ is infinite-dimensional: if not,
+$X^{**}$ and hence $X\hookrightarrow X^{**}$ would be finite-dimensional.) So each $nB_{X^*}$ is
+nowhere dense.
