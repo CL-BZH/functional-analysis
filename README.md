@@ -65,7 +65,7 @@ sections that Sasane flags as optional.
 | 1 | Normed and Banach Spaces | drafted | 1.1–1.5 | 1, 2.1–2.3 | 2, 3 | — |
 | 2 | Bounded Linear Operators | drafted | 2.1–2.4 | 1 | 4 | — |
 | 3 | The Hahn–Banach Theorems and Duality | planned | 2.7 (\*) | 3.1–3.8 | 5 | — |
-| 4 | Consequences of Completeness | planned | 2.5 (\*) | 4.1–4.4 | 6 | — |
+| 4 | Consequences of Completeness | drafted | 2.5 (\*) | 4.1–4.4 | 6 | — |
 | 5 | Weak Topologies and Convexity | planned | — | 5.1–5.8 | 12, 13 | — |
 | | **Part II — Hilbert Spaces** | | | | | |
 | 6 | Inner Products and Orthogonal Projections | planned | 4.1–4.3, 4.5 | 7.1 | 8 | — |

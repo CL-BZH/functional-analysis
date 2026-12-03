@@ -1,2 +1,123 @@
 % Solutions to the exercises of Chapter 4: Consequences of Completeness
-% (none yet: the chapter is not written)
+\solchapter{ch:completeness-consequences}{Consequences of Completeness}
+
+% ---------------------------------------------------------------------
+\solution{completeness-consequences:exr:norms}
+$\int_0^1\abs f\le\int_0^1\norm f_\infty=\norm f_\infty$. The functions
+$f_n(t)=t^n$ have $\norm{f_n}_\infty=1$ and $\norm{f_n}_1=\frac1{n+1}\to0$, so
+no inequality $\norm f_\infty\le C\norm f_1$ holds: the norms are not
+equivalent. $(\Cont[0,1],\norm\cdot_\infty)$ is complete (\emph{Topology},
+Chapter~9). If $(\Cont[0,1],\norm\cdot_1)$ were complete too,
+Corollary~\ref*{book-completeness-consequences:cor:norms} with
+$\norm\cdot_a=\norm\cdot_1$, $\norm\cdot_b=\norm\cdot_\infty$ and $C=1$ would
+make them equivalent. So it is not complete.
+
+% ---------------------------------------------------------------------
+\solution{completeness-consequences:exr:dense-convergence}
+Let $x\in X$ and $\eps>0$. Choose $d\in D$ with $\norm{x-d}<\eps$, and $N$
+such that $\norm{T_md-T_nd}<\eps$ for $m,n\ge N$. Then for $m,n\ge N$,
+\[
+  \norm{T_mx-T_nx}\le\norm{T_m(x-d)}+\norm{T_md-T_nd}+\norm{T_n(d-x)}
+  <(2M+1)\eps .
+\]
+So $(T_nx)$ is Cauchy, and converges since $Y$ is complete.
+
+% ---------------------------------------------------------------------
+\solution{completeness-consequences:exr:quadrature}
+(a) $\abs{Q_n(f)}\le\sum_j\abs{w_{n,j}}\norm f_\infty$. Let $f$ be the
+continuous function equal to $\operatorname{sign}(w_{n,j})$ at $t_{n,j}$,
+linear between consecutive nodes and constant before the first and after
+the last. Then $\norm f_\infty\le1$ and $Q_n(f)=\sum_j\abs{w_{n,j}}$.
+
+(b) If $Q_n(f)\to\int_a^bf$ for all $f$, the Banach--Steinhaus theorem on
+the Banach space $\Cont[a,b]$ gives $\sup_n\norm{Q_n}<\infty$, which is the
+bound by (a); and polynomials are among the $f$. Conversely, if the bound
+holds and $Q_n(p)\to\int p$ for polynomials, then $Q_n(f)$ converges for all
+$f$ by Exercise~\ref*{book-completeness-consequences:exr:dense-convergence},
+since polynomials are dense (\emph{Topology}, Chapter~22). The limit is a
+continuous functional (Theorem~\ref*{book-completeness-consequences:thm:banach-steinhaus})
+agreeing with the continuous functional $f\mapsto\int_a^bf$ on the dense set
+of polynomials, so the two are equal.
+
+(c) If $w_{n,j}\ge0$, then $\sum_j\abs{w_{n,j}}=Q_n(1)\to b-a$, so the
+sums are bounded and (b) applies. This covers the composite trapezoidal and
+Simpson rules and Gaussian quadrature; Newton--Cotes rules with many
+equally spaced nodes have weights of both signs with $\sum_j\abs{w_{n,j}}\to
+\infty$, and fail to converge for some continuous $f$.
+
+% ---------------------------------------------------------------------
+\solution{completeness-consequences:exr:weakly-continuous}
+We show that the graph is closed and apply the closed graph theorem. Let
+$x_n\to x$ and $Tx_n\to y$. For every $\psi\in\dual Y$, $\psi(Tx_n)\to
+\psi(Tx)$ by continuity of $\psi\circ T$, and $\psi(Tx_n)\to\psi(y)$ by
+continuity of $\psi$. So $\psi(y-Tx)=0$ for all $\psi$, and $y=Tx$ by
+Corollary~\ref*{book-hahn-banach:cor:norming}.
+
+% ---------------------------------------------------------------------
+\solution{completeness-consequences:exr:projections}
+Choose $x$ with $Px\ne0$. Then $P(Px)=Px$ gives $\norm{Px}\le\norm P\norm{Px}$,
+so $\norm P\ge1$. $(I-P)^2=I-2P+P^2=I-P$, and $(I-P)x=0$ iff $Px=x$, while
+$P(I-P)=0$; so $\Ran(I-P)\subseteq\Ker P$, and conversely if $Px=0$ then
+$x=(I-P)x$. So $\Ran(I-P)=\Ker P$.
+
+For $P_A$, which sets the coordinates outside $A$ to $0$,
+$\norm{P_Ax}_p\le\norm x_p$, with equality when $x$ is supported in $A$; so
+$\norm{P_A}=1$ if $A\ne\varnothing$.
+
+On $\R^2$, $P(x,y)=(x+y,0)$ satisfies $P^2=P$, and $P(\frac1{\sqrt2},
+\frac1{\sqrt2})=(\sqrt2,0)$, so $\norm P\ge\sqrt2>1$. It projects onto the
+first axis along the line $y=-x$, which is not perpendicular to it; in
+Chapter~\ref*{book-ch:inner-products} we show that a non-zero projection on a Hilbert
+space has norm $1$ exactly when it is orthogonal.
+
+% ---------------------------------------------------------------------
+\solution{completeness-consequences:exr:fourier-injective}
+For a trigonometric polynomial $p=\sum_{\abs n\le N}c_ne^{int}$,
+$\frac1{2\pi}\int fp=\sum_nc_n\hat f(-n)=0$. For $g\in\Cont(\mathbb T)$ choose
+trigonometric polynomials $p_k\to g$ uniformly (\emph{Topology},
+Chapter~22); then $\abs{\int f(g-p_k)}\le2\pi\norm f_1\norm{g-p_k}_\infty\to0$,
+so $\int fg=0$.
+
+Let $s=\overline f/\abs f$ where $f\ne0$ and $s=0$ elsewhere, a bounded
+measurable function with $fs=\abs f$. Choose continuous periodic $h_k$ with
+$\norm{h_k-s}_1\to0$ (\emph{Measure Theory}, Chapter~12); passing to a
+subsequence, $h_k\to s$ almost everywhere. The map $r(z)=z$ for
+$\abs z\le1$, $r(z)=z/\abs z$ for $\abs z>1$, is continuous on $\C$, so
+$g_k=r\circ h_k$ is continuous and periodic, $\abs{g_k}\le1$, and $g_k\to
+r\circ s=s$ almost everywhere. By dominated convergence (with dominating
+function $\abs f$),
+\[
+  \int_{-\pi}^\pi\abs f=\int fs=\lim_k\int fg_k=0 .
+\]
+So $f=0$ almost everywhere.
+
+% ---------------------------------------------------------------------
+\solution{completeness-consequences:exr:residual}
+With $\phi_N$ as in the proof of
+Theorem~\ref*{book-completeness-consequences:thm:du-bois-reymond}, let
+$F_n=\{f:\abs{\phi_N(f)}\le n\text{ for all }N\}$, a closed set. The set $B$
+of $f$ with $\sup_N\abs{\phi_N(f)}<\infty$ is $\bigcup_nF_n$. If some $F_n$
+contained a ball $\ball{f_0}r$, then for $\norm g_\infty<r$,
+$\abs{\phi_N(g)}\le\abs{\phi_N(f_0+g)}+\abs{\phi_N(f_0)}\le2n$, so
+$\norm{\phi_N}\le\frac{2n}r$ for all $N$, contradicting $\norm{\phi_N}=L_N\to
+\infty$. So each $U_n=\Cont(\mathbb T)\setminus F_n$ is open and dense, and the
+set of the exercise is $\bigcap_nU_n$, a $G_\delta$, dense by Baire's
+theorem (\emph{Topology}, Chapter~10).
+
+% ---------------------------------------------------------------------
+\solution{completeness-consequences:exr:quotient-l1}
+Since $\norm{x_k}\le1$, the series $\sum_ka_kx_k$ converges absolutely for
+$a\in\ell^1$, and $\norm{T(a)}\le\norm a_1$; $T$ is linear, so $T\in
+\Lin(\ell^1,X)$ with $\norm T\le1$.
+
+\emph{$T(B_{\ell^1})$ is dense in $B_X$.} Let $\norm y<1$ and choose $t$ with
+$\norm y<t<1$. As $y/t$ is in the closed unit ball, for $\eps>0$ there is
+$k$ with $\norm{y/t-x_k}<\eps$; then $te_k\in B_{\ell^1}$ and
+$\norm{y-T(te_k)}<t\eps<\eps$.
+
+So $\cl{T(B_{\ell^1})}\supseteq B_X$: this is the conclusion of Step~1 of
+the proof of the open mapping theorem with $r=1$, and Step~2, which only
+uses this and the completeness of $\ell^1$, gives $T(B_{\ell^1})\supseteq
+\frac12B_X$. In particular $T$ is onto. By
+Corollary~\ref*{book-completeness-consequences:cor:quotient},
+$\ell^1/\Ker T$ is isomorphic to $X$.
