@@ -1,1 +1,213 @@
-\chapter{Placeholder 8}
+% Reading guide to Bowers & Kalton, Chapter 8: Banach algebras
+\chapter{Banach Algebras}
+\label{bk8}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.36\linewidth}@{}}
+\toprule
+B\&K & Topic & The book \\
+\midrule
+8.1 & Banach algebras and examples (Definitions~8.1--8.5, Example~8.6); invertibility,
+      Neumann series, the open group of invertibles (Definitions~8.7, 8.11,
+      Propositions~8.10, 8.12) &
+  Section~\bookref{spectrum:sec:algebras} \\
+    & spectrum and resolvent (Definition~8.13, Examples~8.14--8.18); non-empty compact
+      spectrum (Theorem~8.19); Gelfand--Mazur (Theorem~8.20); spectral radius formula
+      (Definition~8.21, Lemma~8.22, Theorem~8.23) &
+  Theorem~\bookref{spectrum:thm:spectrum},
+  Corollary~\bookref{spectrum:cor:gelfand-mazur},
+  Theorem~\bookref{spectrum:thm:radius} \\
+    & the Fredholm alternative (Theorem~8.25); Volterra operator and shifts
+      (Examples~8.26--8.29) &
+  Section~\bookref{spectrum:sec:operators},
+  Theorem~\bookref{compact-operators:thm:spectrum} \\
+8.2 & ideals (Definition~8.31, Proposition~8.32); multiplicative linear functionals
+      (Definition~8.34, Theorem~8.35); maximal ideals (Propositions~8.38, 8.39,
+      Theorem~8.40); the Gelfand spectrum and transform (Definitions~8.41, 8.43,
+      Theorems~8.42, 8.47; Examples~8.48--8.50) &
+  Section~\bookref{spectrum:sec:commutative},
+  Theorem~\bookref{spectrum:thm:characters} \\
+8.3 & the Wiener algebra; Wiener's inversion theorem (Theorem~8.52) &
+  Theorem~\bookref{spectrum:thm:wiener} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Bowers and Kalton do differently}
+% =====================================================================
+
+\paragraph{Vocabulary.} B\&K's \emph{multiplicative linear functionals} are the book's
+\emph{characters}, and their \emph{spectrum of the algebra} $\Sigma(A)$ (the set of characters with
+the weak$^*$ topology, also called the maximal ideal space) is not the spectrum $\operatorname{Sp}(a)$
+of an element, written $\sigma(a)$ in the book.
+
+\paragraph{The Gelfand transform.} B\&K go further than the book in the commutative theory:
+they topologise $\Sigma(A)$, define the Gelfand transform $a\mapsto\hat a\in C(\Sigma(A))$ and show it is
+isometric iff $\norm{x^2}=\norm x^2$ for all $x$ (Theorem~8.47). The book proves only what Wiener's
+theorem needs: $\sigma(a)$ is the set of values of the characters at $a$.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Exercises~8.14 and~8.15]
+In Exercise~8.14, ``$C(\Sigma)$ is the collection of all functions having an absolutely convergent
+Taylor series'' must be read as: the image of the Gelfand transform in $C(\Sigma)$ is that
+collection; $C(\Sigma)$ itself contains every continuous function on the disc. In Exercise~8.15 the
+hypothesis must be $f(z)\ne0$ for all $\abs z\le1$, the closed disc: $f(z)=1-z$ has an absolutely
+convergent Taylor series and no zero in the open disc, but $1/f=\sum z^k$ does not.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{bkexercise}{8.1}{Inverses}
+An inverse is unique; an element with a left and a right inverse is invertible.
+\end{bkexercise}
+\solutionhead
+If $ba=1$ and $ac=1$, then $b=b(ac)=(ba)c=c$. Applied to two inverses this gives uniqueness, and
+in general it shows that the left inverse is also a right inverse.
+
+\begin{bkexercise}{8.2}{Invertible products}
+If $xy$ and $yx$ are invertible, so are $x$ and $y$, and $(xy)^{-1}=y^{-1}x^{-1}$.
+\end{bkexercise}
+\solutionhead
+Let $u=(xy)^{-1}$ and $v=(yx)^{-1}$. Then $x(yu)=1$ and $(vy)x=v(yx)=1$, so $x$ has a right and a
+left inverse and is invertible by Exercise~8.1; likewise $(ux)y=1$ and $y(xv)=1$. Finally
+$(xy)(y^{-1}x^{-1})=1$, so $(xy)^{-1}=y^{-1}x^{-1}$. (Commutativity plays no role.)
+
+\begin{bkexercise}{8.3}{Neumann series}
+If $\sum\norm{a^n}<\infty$, then $1-a$ is invertible with inverse $\sum a^n$.
+\end{bkexercise}
+\solutionhead
+The series converges absolutely, hence converges in the Banach space $A$, to some $s$, and
+$a^{N+1}\to0$. With $s_N=\sum_{n\le N}a^n$, $(1-a)s_N=s_N(1-a)=1-a^{N+1}\to1$; by continuity of
+multiplication, $(1-a)s=s(1-a)=1$.
+
+\begin{bkexercise}{8.4}{Spectrum of the inverse}
+For invertible $T$, $\lambda\in\operatorname{Sp}(T)$ iff $\frac1\lambda\in\operatorname{Sp}(T^{-1})$.
+\end{bkexercise}
+\solutionhead
+$0$ lies in neither spectrum, so take $\lambda\ne0$. Then
+$\lambda I-T=-\lambda T(\lambda^{-1}I-T^{-1})$, and $-\lambda T$ is invertible; so $\lambda I-T$ is
+invertible iff $\lambda^{-1}I-T^{-1}$ is.
+
+\begin{bkexercise}{8.5}{The group of invertibles}
+The invertible elements of a unital Banach algebra form a group.
+\end{bkexercise}
+\solutionhead
+$1$ is invertible; if $a$, $b$ are invertible, so are $ab$ (with inverse $b^{-1}a^{-1}$) and $a^{-1}$
+(with inverse $a$); associativity is inherited from $A$.
+
+\begin{bkexercise}{8.6}{Invertibility through characters}
+In a commutative unital (complex) Banach algebra, $x$ is invertible iff $\phi(x)\ne0$ for every
+multiplicative linear functional $\phi$.
+\end{bkexercise}
+\solutionhead
+If $xy=1$, then $\phi(x)\phi(y)=\phi(1)=1$. Conversely, if $x$ is not invertible, $xA$ is an ideal not
+containing $1$ ($A$ is commutative), hence proper; it lies in a maximal ideal $M$
+(Proposition~8.38), which is closed (Proposition~8.39) and is the kernel of a multiplicative
+linear functional $\phi$ (Theorem~8.40, via Gelfand--Mazur). Then $\phi(x)=0$. (This is
+Theorem~\bookref{spectrum:thm:characters}.)
+
+\begin{bkexercise}{8.7}{A topological divisor of zero}
+Find a topological divisor of zero that is not a divisor of zero.
+\end{bkexercise}
+\solutionhead
+In $C[0,1]$ let $x(t)=t$. If $xy=0$, then $y=0$ on $(0,1]$, hence everywhere: $x$ is not a divisor
+of zero. Let $y_n(t)=\max(0,1-nt)$; $\norm{y_n}_\infty=1$ and $\norm{xy_n}_\infty\le\frac1n$, and
+$xy_n=y_nx$.
+
+\begin{bkexercise}{8.8}{The boundary of the invertibles}
+Every $x\in\partial G(A)$ is a topological divisor of zero.
+\end{bkexercise}
+\solutionhead
+$G(A)$ is open, so $x\notin G(A)$, and there are $x_n\in G(A)$ with $x_n\to x$. Then
+$\norm{x_n^{-1}}\to\infty$: otherwise, along a subsequence with $\norm{x_n^{-1}}\le M$,
+$\norm{1-x_n^{-1}x}\le M\norm{x_n-x}<1$ eventually, so $x_n^{-1}x$ is invertible (Exercise~8.3) and so is
+$x=x_n(x_n^{-1}x)$. Let $y_n=x_n^{-1}/\norm{x_n^{-1}}$. Then
+\[
+  xy_n=\frac{(x-x_n)x_n^{-1}+1}{\norm{x_n^{-1}}},\qquad
+  \norm{xy_n}\le\norm{x-x_n}+\frac1{\norm{x_n^{-1}}}\to0,
+\]
+and likewise $\norm{y_nx}\to0$.
+
+\begin{bkexercise}{8.9}{Maximal ideals are prime}
+In a commutative unital Banach algebra every maximal ideal is prime.
+\end{bkexercise}
+\solutionhead
+Let $M$ be maximal, $ab\in M$ and $a\notin M$. Then $M+aX$ is an ideal strictly containing $M$, so it
+is $X$, and $1=m+ac$ for some $m\in M$, $c\in X$. Hence $b=mb+c(ab)\in M$.
+
+\begin{bkexercise}{8.10}{Multiplication by $e^{i\theta}$}
+$\widehat{Mf}(n)=\hat f(n-1)$; relate $M$ to the shift on $\ell_2(\Z)$.
+\end{bkexercise}
+\solutionhead
+$\widehat{Mf}(n)=\frac1{2\pi}\int_0^{2\pi}f(\theta)e^{-i(n-1)\theta}\,d\theta=\hat f(n-1)$. Let
+$\mathcal F\colon L_2\to\ell_2(\Z)$, $f\mapsto(\hat f(n))_n$, which is unitary since $(e^{in\theta})$ is an
+orthonormal basis (Theorem~\bookref{orthonormal-bases:thm:trig}), and $(R\xi)_n=\xi_{n-1}$ the
+(bilateral) right shift. Then $\mathcal FM=R\mathcal F$, i.e.\ $M=\mathcal F^{-1}R\mathcal F$: $M$ is
+unitarily equivalent to the right shift.
+
+\begin{bkexercise}{8.11}{Maximal ideals have codimension one}
+An ideal of a complex commutative unital Banach algebra is maximal iff it has codimension $1$.
+\end{bkexercise}
+\solutionhead
+A maximal ideal is the kernel of a non-zero linear functional (Theorem~8.40), hence of
+codimension $1$. Conversely, if $I$ has codimension $1$, it is proper, and $X=I+\C y$ for any
+$y\notin I$; so an ideal $J\supsetneq I$ contains some such $y$ and equals $X$. Hence $I$ is maximal.
+
+\begin{bkexercise}{8.12}{A norm condition forcing $A=\C$}
+If $\norm x\norm y\le M\norm{xy}$ for all $x$, $y$, then $A=\C1$.
+\end{bkexercise}
+\solutionhead
+Let $x\in A$. $\operatorname{Sp}(x)$ is non-empty and compact (Theorem~8.19), so it has a boundary
+point $\lambda$, a limit of points $\mu_n\notin\operatorname{Sp}(x)$; then $\mu_n1-x\in G(A)$ converge
+to $\lambda1-x\notin G(A)$, so $\lambda1-x\in\partial G(A)$. By Exercise~8.8 there are unit $y_n$ with
+$(\lambda1-x)y_n\to0$, and $\norm{\lambda1-x}=\norm{\lambda1-x}\norm{y_n}\le M\norm{(\lambda1-x)y_n}\to0$.
+So $x=\lambda1$.
+
+\begin{bkexercise}{8.13}{The spectral radius as a limit}
+$\lim_n\norm{a^n}^{1/n}=\inf_n\norm{a^n}^{1/n}$.
+\end{bkexercise}
+\solutionhead
+If $a^m=0$ for some $m$, then $a^n=0$ for $n\ge m$ and both sides are $0$. Otherwise
+$\theta_n=\log\norm{a^n}$ is finite and $\theta_{m+n}\le\theta_m+\theta_n$ by submultiplicativity. The
+first half of the proof of Fekete's lemma (Exercise~3.10) does not use the lower bound: writing
+$n=km+r$, $\theta_n\le k\theta_m+\theta_r$ (with $\theta_0=0$), so
+$\limsup_n\theta_n/n\le\theta_m/m$ for each $m$. Hence
+$\limsup\theta_n/n\le\inf_m\theta_m/m\le\liminf\theta_n/n$, and the limit exists in
+$[-\infty,\infty)$ and equals the infimum. Exponentiate. (Compare
+Theorem~\bookref{spectrum:thm:radius}.)
+
+\begin{bkexercise}{8.14}{The spectrum of $\ell_1(\Z_+)$}
+Identify $\Sigma(A)$ for $A=\ell_1(\Z_+)$ and its Gelfand transforms.
+\end{bkexercise}
+\solutionhead
+Write $t=e_1$, so $t^k=e_k$ and $\xi=\sum_k\xi_kt^k$ (convergent in $A$). If $\phi$ is multiplicative
+and $\lambda=\phi(t)$, then $\abs\lambda\le\norm\phi\norm t=1$ (Theorem~8.35) and, by continuity,
+$\phi(\xi)=\sum_k\xi_k\lambda^k$. Conversely, for $\abs\lambda\le1$, $\phi_\lambda(\xi)=\sum_k\xi_k\lambda^k$ is
+linear, $\phi_\lambda(1)=1$, and multiplicative because the Cauchy product of absolutely convergent
+series converges to the product of their sums. So $\lambda\mapsto\phi_\lambda$ is a bijection from the
+closed disc $\cl{\mathbb D}$ onto $\Sigma$. It is weak$^*$ continuous ($\lambda\mapsto\phi_\lambda(\xi)$
+is a uniformly convergent series of continuous functions), and $\cl{\mathbb D}$ is compact, so it is a
+homeomorphism (Exercise~5.3): $\Sigma\cong\cl{\mathbb D}$. The Gelfand transform is
+$\hat\xi(\lambda)=\sum_k\xi_k\lambda^k$; it is injective (a power series vanishing on the disc has zero
+coefficients), and its image is exactly the set of functions on $\cl{\mathbb D}$ given by an absolutely
+convergent Taylor series. (Equivalently, $A$ is the closed subalgebra of the Wiener algebra $W$ of
+sequences vanishing on negative indices, and $\hat\xi$ on the circle is the Gelfand transform in $W$.)
+
+\begin{bkexercise}{8.15}{Wiener's theorem on the disc}
+If $f$ has an absolutely convergent Taylor series and no zero in $\cl{\mathbb D}$, so has $1/f$.
+\end{bkexercise}
+\solutionhead
+(See the pitfall: the closed disc is needed.) Let $f(z)=\sum a_kz^k$ with $a\in A=\ell_1(\Z_+)$. By
+Exercise~8.14, $\phi(a)=\hat a(\lambda)=f(\lambda)\ne0$ for every $\phi=\phi_\lambda\in\Sigma(A)$, so $a$ is
+invertible in $A$ by Exercise~8.6. If $b=a^{-1}$, then $\hat a\hat b=\widehat{ab}=1$, i.e.\
+$1/f(z)=\sum_kb_kz^k$ with $\sum\abs{b_k}<\infty$.
