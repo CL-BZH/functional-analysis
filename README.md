@@ -1,0 +1,144 @@
+# Functional Analysis
+
+A course in functional analysis, at the level of the last undergraduate
+year or the first graduate year, written to be read alongside three
+textbooks:
+
+- **Sasane**, *A Friendly Approach to Functional Analysis* — a gentle
+  introduction with complete solutions, which treats calculus in normed
+  spaces and ends with a glimpse of distributions;
+- **Bowers & Kalton**, *An Introductory Course in Functional Analysis* —
+  the classical theory: Hahn–Banach, the consequences of completeness and
+  of convexity, weak topologies, Fredholm theory, Banach algebras;
+- **Jacob & Evans**, *A Course in Analysis, Vol. V: Functional Analysis,
+  Some Operator Theory, Theory of Distributions* — the complete reference,
+  for what the other two leave out.
+
+Part IV also follows Sasane's lecture notes *Optimisation in Function
+Spaces* (LSE, MA305).
+
+The repository will hold the same two kinds of documents as the other
+books of the series.
+
+- **The book** (`book/`) explains each topic once. Each chapter ends with a
+  box giving the matching sections of the textbooks, and with exercises;
+  the solutions are in a separate volume.
+- **The reading guides** (`guides/`), one to Sasane and one to Bowers &
+  Kalton. A guide does not explain the theory again. For each chapter of
+  its textbook it says where the material is in the book, what the author
+  does differently and what to watch for, and it deals with the textbook's
+  exercises. Sasane solves all of his own exercises, so that guide points to
+  his solutions; Bowers & Kalton give hints only, so that guide solves
+  their exercises in full.
+
+**Prerequisites.** The book builds on two others of the series and cites
+their results instead of proving them again:
+
+- [*Topology*](https://github.com/CL-BZH/topology): metric and topological
+  spaces, completeness and Baire's theorem, compactness, nets, Tychonoff's
+  theorem, Zorn's lemma, Arzelà–Ascoli and Stone–Weierstrass;
+- [*Measure theory*](https://github.com/CL-BZH/measure-theory): the
+  Lebesgue integral and the spaces $L^p$.
+
+**Status: planned.** Nothing is written yet. This README records the plan:
+the chapters, and where each one is in the textbooks.
+
+## Contents and concordance
+
+Sections of Sasane and of Bowers & Kalton, chapters of Jacob & Evans
+(Volume V, Chapters 1–27), and chapters of Sasane's MA305 notes.
+A dash means that the textbook does not treat the topic; (\*) marks
+sections that Sasane flags as optional.
+
+| | Chapter | Status | Sasane | Bowers & Kalton | Jacob & Evans | MA305 |
+|---|---|---|---|---|---|---|
+| | **Part I — Banach Spaces and Operators** | | | | | |
+| 1 | Normed and Banach Spaces | planned | 1.1–1.5 | 1, 2.1–2.3 | 2, 3 | — |
+| 2 | Bounded Linear Operators | planned | 2.1–2.4 | 1 | 4 | — |
+| 3 | The Hahn–Banach Theorems and Duality | planned | 2.7 (\*) | 3.1–3.8 | 5 | — |
+| 4 | Consequences of Completeness | planned | 2.5 (\*) | 4.1–4.4 | 6 | — |
+| 5 | Weak Topologies and Convexity | planned | — | 5.1–5.8 | 12, 13 | — |
+| | **Part II — Hilbert Spaces** | | | | | |
+| 6 | Inner Products and Orthogonal Projections | planned | 4.1–4.3, 4.5 | 7.1 | 8 | — |
+| 7 | Orthonormal Bases and Fourier Series | planned | 4.4 | 7.1 | 8 | — |
+| 8 | Operators on Hilbert Spaces | planned | 4.6–4.7 | 7.2 | 8 | — |
+| 9 | Reproducing Kernel Hilbert Spaces | planned | — | — | — | — |
+| | **Part III — Spectral Theory** | | | | | |
+| 10 | Spectrum and Banach Algebras | planned | 2.6 | 8.1–8.3 | 10 | — |
+| 11 | Compact Operators and Fredholm Theory | planned | 5.1–5.3 | 6.1–6.2, 8 (Fredholm alternative) | 7 | — |
+| 12 | The Spectral Theorem for Compact Self-adjoint Operators | planned | 5.4 (\*) | 7.3 | 8, 11 | — |
+| 13 | Integral and Differential Equations | planned | — | 7.4 | 15, 18 | — |
+| | **Part IV — Calculus and Optimisation** | | | | | |
+| 14 | Differentiation in Normed Spaces | planned | 3.1 | — | — | 1 |
+| 15 | Optimisation in Function Spaces | planned | 3.2–3.4 | 5.6 (Mazur) | — | 2 |
+| 16 | Optimal Control | planned | — | — | — | 3–5 |
+| | **Part V — Towards Distributions** | | | | | |
+| 17 | A First Look at Distributions | planned | 6.1–6.5 | — | 22–25 | — |
+| | **Appendix** | | | | | |
+| A | Results Used from Topology and Measure Theory | planned | Lebesgue integral appendix | Appendices A–B | Appendices I–III | — |
+
+## What each chapter will contain
+
+**Part I.**
+
+1. Norms, Banach spaces, the series criterion for completeness; the spaces
+   $\ell^p$, $c_0$, $C(K)$, $L^p$ and the Hölder and Minkowski inequalities;
+   subspaces, quotients and products; finite-dimensional spaces (recalled
+   from *Topology*).
+2. The space $\mathcal L(X,Y)$ and the operator norm; the Neumann series and
+   invertibility; shifts, multiplication and integral operators.
+3. The extension theorem by Zorn's lemma; duals of $\ell^p$, $c_0$ and
+   $C(K)$; the bidual and reflexivity; adjoint operators; Banach limits.
+4. Uniform boundedness, open mapping, closed graph and bounded inverse,
+   building on Baire's theorem from *Topology*; divergent Fourier series.
+5. Locally convex spaces; the geometric Hahn–Banach theorem and separation
+   of convex sets; weak and weak\* topologies; Banach–Alaoglu (by
+   Tychonoff), Goldstine, Mazur; extreme points and Krein–Milman.
+
+**Part II.**
+
+6. Inner products, Cauchy–Schwarz, the parallelogram law; the projection
+   theorem and best approximation; least squares and the Moore–Penrose
+   pseudoinverse; the Riesz–Fréchet representation theorem.
+7. Bessel and Parseval; Gram–Schmidt; every separable Hilbert space is
+   $\ell^2$; trigonometric and Legendre bases.
+8. Adjoint, self-adjoint, normal, unitary and positive operators;
+   orthogonal projections; a glimpse of quantum mechanics.
+9. Positive definite kernels, the Moore–Aronszajn theorem, the representer
+   theorem, kernel ridge regression and support vector machines.
+
+**Part III.**
+
+10. Spectrum and resolvent; the spectral radius formula; Gelfand–Mazur;
+    commutative Banach algebras and the Wiener algebra.
+11. Compact operators as limits of finite-rank operators; the
+    Riesz–Schauder theory; the Fredholm alternative and a rank–nullity
+    theorem.
+12. The spectral theorem for compact self-adjoint operators; Hilbert–Schmidt
+    operators; Mercer's theorem; the singular value decomposition of a
+    compact operator; kernel PCA.
+13. Fredholm integral equations; Sturm–Liouville problems.
+
+**Part IV.**
+
+14. Fréchet and Gateaux derivatives; the chain rule (and backpropagation as
+    its reverse-mode evaluation); the mean value inequality; higher
+    derivatives.
+15. Necessary conditions for extrema; convexity; existence of minimizers by
+    weak compactness and lower semicontinuity; the Euler–Lagrange equation;
+    gradient descent in Hilbert space.
+16. Controllability; the Pontryagin maximum principle and its links with
+    dynamic programming and reinforcement learning.
+
+**Part V.**
+
+17. Test functions and distributions; distributional derivatives; weak
+    solutions; tempered distributions and the Fourier transform. This
+    chapter leads to the book of the series on distribution theory.
+
+## Conventions
+
+The same as the other books of the series: LaTeX with the shared macro
+files, chapters ending with a sources box, a summary and exercises, full
+solutions in a separate volume, and boxes linking the mathematics to
+machine learning.
