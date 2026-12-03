@@ -19,8 +19,8 @@ Spaces* (LSE, MA305), and the chapters on kernels (9 and 12) follow
 Suzuki, *Kernel Methods for Machine Learning with Math and Python*, and
 Schölkopf & Smola, *Learning with Kernels*.
 
-The repository will hold the same two kinds of documents as the other
-books of the series.
+The repository holds the same two kinds of documents as the other books
+of the series.
 
 - **The book** (`book/`) explains each topic once. Each chapter ends with a
   box giving the matching sections of the textbooks, and with exercises;
@@ -42,14 +42,17 @@ their results instead of proving them again:
 - [*Measure theory*](https://github.com/CL-BZH/measure-theory): the
   Lebesgue integral and the spaces $L^p$.
 
-**Status: in progress.** The status column below says, for each chapter,
-whether it is *planned*, *drafted* (written, not yet checked) or *reviewed*
-(checked by the author).
+**Status: drafted.** All chapters, the solutions and both reading guides
+are written; they have not yet been checked by the author. The status
+column below says, for each chapter, whether it is *planned*, *drafted*
+(written, not yet checked) or *reviewed* (checked by the author).
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Functional_Analysis.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Functional_Analysis_Solutions.pdf)
+- [reading guide to Sasane](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Guide_Sasane.pdf)
+- [reading guide to Bowers & Kalton](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Guide_Bowers_Kalton.pdf)
 
 ## Contents and concordance
 
@@ -86,7 +89,7 @@ sections that Sasane flags as optional.
 | | **Appendix** | | | | | |
 | A | Results Used from Topology and Measure Theory | drafted | Lebesgue integral appendix | Appendices A–B | Appendices I–III | — |
 
-## What each chapter will contain
+## What each chapter contains
 
 **Part I.**
 
@@ -99,7 +102,8 @@ sections that Sasane flags as optional.
 3. The extension theorem by Zorn's lemma; duals of $\ell^p$, $c_0$ and
    $C(K)$; the bidual and reflexivity; adjoint operators; Banach limits.
 4. Uniform boundedness, open mapping, closed graph and bounded inverse,
-   building on Baire's theorem from *Topology*; divergent Fourier series.
+   building on Baire's theorem from *Topology*; divergent Fourier series;
+   operators with closed range.
 5. The geometric Hahn–Banach theorem and separation of convex sets in
    normed spaces; weak and weak\* topologies; Mazur; Banach–Alaoglu (by
    Tychonoff); weak compactness in reflexive spaces and existence of
@@ -115,7 +119,9 @@ sections that Sasane flags as optional.
 8. Adjoint, self-adjoint, normal, unitary and positive operators;
    orthogonal projections; a glimpse of quantum mechanics.
 9. Positive definite kernels, the Moore–Aronszajn theorem, the representer
-   theorem, kernel ridge regression and support vector machines.
+   theorem, kernel ridge regression and support vector machines; kernel
+   mean embeddings of distributions; Bochner's theorem and random
+   features.
 
 **Part III.**
 
@@ -127,18 +133,19 @@ sections that Sasane flags as optional.
 12. The spectral theorem for compact self-adjoint operators; Hilbert–Schmidt
     operators; Mercer's theorem; the singular value decomposition of a
     compact operator; kernel PCA.
-13. Fredholm integral equations; Sturm–Liouville problems.
+13. Integral equations with symmetric kernels; Green's functions;
+    Sturm–Liouville problems; weak solutions and the Lax–Milgram theorem.
 
 **Part IV.**
 
 14. Fréchet and Gateaux derivatives; the chain rule (and backpropagation as
     its reverse-mode evaluation); the mean value inequality; higher
-    derivatives.
+    derivatives; the inverse and implicit function theorems.
 15. Necessary conditions for extrema; convexity; existence of minimizers by
     weak compactness and lower semicontinuity; the Euler–Lagrange equation;
     gradient descent in Hilbert space.
-16. Controllability; the Pontryagin maximum principle and its links with
-    dynamic programming and reinforcement learning.
+16. Controllability; the Pontryagin maximum principle and the adjoint
+    method; dynamic programming and its links with reinforcement learning.
 
 **Part V.**
 
@@ -155,6 +162,7 @@ book/
   chapters/           one file per chapter
   solutions.tex       the solutions volume
   solutions/          one file of solutions per chapter
+guides/               the reading guides (see guides/README.md)
 tex/                  packages and macros shared by all documents
 tools/
   make_placeholders.py  the plan of the book; writes the files of the
@@ -162,7 +170,8 @@ tools/
 STYLE.md              conventions
 ```
 
-Build with `make` in `book/` (and `make solutions` for the solutions).
+Build with `make` in `book/` (and `make solutions` for the solutions), and
+with `make` in each folder of `guides/`.
 
 ## Conventions
 
