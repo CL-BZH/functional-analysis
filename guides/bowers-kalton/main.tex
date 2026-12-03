@@ -1,0 +1,82 @@
+% =====================================================================
+%  Reading guide to Bowers & Kalton, An Introductory Course in Functional Analysis
+%  Chapter and result numbers of the book "Functional Analysis" are read
+%  from ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\usepackage{longtable}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Functional Analysis": \bookref{label} prints the
+% number of the chapter, section or result; \bookch{label} prints "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+% An exercise of Bowers & Kalton solved in full, restated in our words:
+%   \begin{bkexercise}{2.7}{Title} ... \end{bkexercise}
+%   \solutionhead ...
+\newtcolorbox{bkexercise}[2]{bookbox=bookdef,
+  title={#1\ifstrempty{#2}{}{\ (#2)}}}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Bowers \& Kalton, \emph{An Introductory Course in Functional Analysis}\\[0.3em]
+  \large Universitext, Springer, 2014\\[1.2em]
+  \normalsize a companion to the book \emph{Functional Analysis}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows the eight chapters of Bowers and Kalton's \emph{An Introductory
+Course in Functional Analysis}, keeping their chapter numbers; their appendices on
+measure theory and on results from other areas are covered by \emph{Measure Theory}
+and \emph{Topology} (see the book's Appendix~\bookref{ch:background}). The guide does
+not explain the theory again: that is the job of the book \emph{Functional Analysis},
+referred to below as \emph{the book}. For each chapter it has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to the
+        chapters and results of the book.
+  \item \textbf{What Bowers and Kalton do differently}: definitions, proof
+        strategies, notation, order of results.
+  \item \textbf{Points to watch}: conventions that differ from the book, and places
+        to read carefully.
+  \item \textbf{Exercises}: Bowers and Kalton give hints but no solutions. The guide
+        solves every exercise in full. Each is restated in our own words and referred
+        to by their number (2.7 is the seventh exercise of their Chapter~2). Results of
+        Bowers and Kalton are cited by their numbers (Theorem~2.20); results of the
+        book by ``the book''.
+\end{itemize}
+
+\paragraph{Notation.} Bowers and Kalton write $\mathcal L(X,Y)$ and $X^*$ as the book
+does, $T^*$ for the Banach space adjoint (the book's $T'$) as well as for the Hilbert
+space adjoint, $\ker T$ for $\Ker T$, $B_X$ for the closed unit ball, $\operatorname{Sp}(a)$
+for the spectrum $\sigma(a)$, $\mathcal K(X,Y)$ for the compact operators, $(x,y)$ for an
+inner product, $E^\perp$ and $F_\perp$ for annihilators and pre-annihilators (the book's
+$M^\perp$ and ${}^\perp N$). Their $\ell_p$ and $L_p$ are the book's $\ell^p$ and $L^p$.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+\include{chapters/ch02}
+\include{chapters/ch03}
+\include{chapters/ch04}
+\include{chapters/ch05}
+\include{chapters/ch06}
+\include{chapters/ch07}
+\include{chapters/ch08}
+
+\backmatter
+\end{document}

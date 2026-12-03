@@ -1,0 +1,322 @@
+% Reading guide to Bowers & Kalton, Chapter 2: Classical Banach spaces and their duals
+\chapter{Classical Banach Spaces and Their Duals}
+\label{bk2}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.36\linewidth}@{}}
+\toprule
+B\&K & Topic & The book \\
+\midrule
+2.1 & $\ell_p$, $\ell_\infty$, $c_0$, $c$; duals: $\ell_p^*=\ell_q$ (Lemma~2.2,
+      Theorem~2.5), $\ell_1^*=\ell_\infty$ (Lemma~2.4), $c_0^*=\ell_1$
+      (Theorem~2.8) &
+  Definition~\bookref{normed-spaces:def:lp},
+  Theorem~\bookref{hahn-banach:thm:lp-dual},
+  Exercise~\bookref{hahn-banach:exr:c0-dual} \\
+2.2 & $L_p$ spaces and their duals for finite measures (Theorem~2.13);
+      $\Cont(K)$; measures and the Riesz representation theorem
+      (Theorem~2.20); the Cantor function; $c$ as $\Cont(\N\cup\{\infty\})$ &
+  Theorems~\bookref{hahn-banach:thm:Lp-dual},
+  \bookref{hahn-banach:thm:riesz-CK} \\
+2.3 & completeness of $L_p$, $L_\infty$ and $\Cont(K)$ (Theorems~2.25--2.27); the
+      series criterion (Lemma~2.24) &
+  Theorems~\bookref{normed-spaces:thm:lp-complete},
+  \bookref{normed-spaces:thm:series} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Bowers and Kalton do differently}
+% =====================================================================
+
+\paragraph{Duals before Hahn--Banach.} The duals of the classical spaces are computed
+in Chapter~2, before the general theory, as in the book's
+Section~\bookref{hahn-banach:sec:duals}. They prove the dual of $L_p$ for finite
+measures, with the Radon--Nikodym theorem, in the text; the book quotes the
+$\sigma$-finite case from \emph{Measure Theory}.
+
+\paragraph{A preview of Hahn--Banach.} Their Theorem~2.23, stated for real Banach
+spaces in Section~2.2 and proved in Chapter~3, is used to explain why $\ell_1$ is not
+the dual of $\ell_\infty$; the book uses Banach limits for this
+(Exercise~\bookref{hahn-banach:exr:banach-limit}).
+
+\paragraph{The Cantor function.} Their Example~2.21 builds the Cantor function and the
+Cantor measure, a singular measure, as an element of $\Cont[0,1]^*$ that is not given by
+an integrable density. The book does not use it.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Two descriptions of the Cantor set]
+In Example~2.21 the Cantor set is defined with \emph{non-terminating} ternary
+expansions. With that convention, $\frac23=0.1222\ldots_3$ is not in it, although it is
+in the middle-thirds set. The two sets differ by a countable set of end points; see the
+solution of Exercise~2.16.
+\end{pitfall}
+
+\begin{pitfall}[A norm that is not a norm]
+On $c_0$, $\norm x_2$ can be infinite (take $x_k=k^{-1/2}$), so Exercise~2.9 must be read
+on a subspace where $\norm\cdot_2$ is finite; see its solution.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{bkexercise}{2.1}{$c_0\subseteq c\subseteq\ell_\infty$}
+$c_0$ is a closed subspace of $c$, and $c$ is a closed subspace of $\ell_\infty$.
+\end{bkexercise}
+\solutionhead
+Let $x^{(n)}\in c$ converge to $x$ in $\ell_\infty$. For $\eps>0$ choose $n$ with
+$\norm{x-x^{(n)}}_\infty<\eps$ and then $N$ with $\abs{x^{(n)}_k-x^{(n)}_l}<\eps$ for
+$k,l\ge N$; then $\abs{x_k-x_l}<3\eps$ for $k,l\ge N$, so $x$ is Cauchy, hence convergent:
+$c$ is closed. The map $\lim\colon c\to\K$ satisfies $\abs{\lim x-\lim y}\le
+\norm{x-y}_\infty$, so it is continuous, and $c_0$ is its kernel, a closed subspace of
+$c$. (Both are subspaces by the algebra of limits.)
+
+\begin{bkexercise}{2.2}{The duals of $c_0$ and $\ell_1$}
+$c_0^*$ is identified with $\ell_1$, and $\ell_1^*$ with $\ell_\infty$.
+\end{bkexercise}
+\solutionhead
+For $c_0$ this is the book's Exercise~\bookref{hahn-banach:exr:c0-dual}: $y\in\ell_1$ acts by
+$\phi_y(x)=\sum_kx_ky_k$, with $\norm{\phi_y}\le\norm y_1$; given $\phi\in c_0^*$, put
+$y_k=\phi(e_k)$ and test $\phi$ on the finitely supported sequences
+$x_k=\overline{y_k}/\abs{y_k}$ ($k\le n$, $y_k\ne0$) to get $\sum_{k\le n}\abs{y_k}\le
+\norm\phi$; then $\phi=\phi_y$ on the dense subspace $c_{00}$, hence everywhere. For
+$\ell_1$: $y\in\ell_\infty$ acts by $\phi_y(x)=\sum_kx_ky_k$, with $\abs{\phi_y(x)}\le
+\norm y_\infty\norm x_1$; given $\phi\in\ell_1^*$, $y_k=\phi(e_k)$ has $\abs{y_k}\le\norm\phi$,
+and $\phi=\phi_y$ on $c_{00}$, which is dense in $\ell_1$. In both cases $y\mapsto\phi_y$ is a
+linear isometry onto the dual (the book's Theorem~\bookref{hahn-banach:thm:lp-dual} with
+$p=1$).
+
+\begin{bkexercise}{2.3}{The dual of $L_1$}
+For a finite positive measure $\mu$, $L_1(\mu)^*$ is identified with $L_\infty(\mu)$.
+\end{bkexercise}
+\solutionhead
+For $g\in L_\infty$, $\phi_g(f)=\int fg\,d\mu$ satisfies $\abs{\phi_g(f)}\le\norm g_\infty
+\norm f_1$. Conversely $\norm{\phi_g}\ge\norm g_\infty$: for $0<M<\norm g_\infty$, the set
+$A=\{\abs g>M\}$ has $\mu(A)>0$, and $f=\ind_A\overline g/\abs g$ gives
+$\phi_g(f)=\int_A\abs g\ge M\mu(A)=M\norm f_1$. So $g\mapsto\phi_g$ is an isometry, in
+particular injective.
+
+Surjectivity. Let $\phi\in L_1(\mu)^*$, first with real scalars. For measurable $A$ put
+$\nu(A)=\phi(\ind_A)$. If $A=\bigcup_kA_k$ disjointly, $\norm{\ind_A-\sum_{k\le n}\ind_{A_k}}_1=
+\mu(\bigcup_{k>n}A_k)\to0$ ($\mu$ is finite), so $\nu(A)=\sum_k\nu(A_k)$: $\nu$ is a finite
+signed measure, and $\nu\ll\mu$ since $\ind_A=0$ in $L_1$ when $\mu(A)=0$. By the
+Radon--Nikodym theorem there is $g\in L_1(\mu)$ with $\phi(\ind_A)=\int_Ag\,d\mu$. Moreover
+$\abs{\int_Ag}\le\norm\phi\mu(A)$ for all $A$, so taking $A=\{g>\norm\phi+\eps\}$ and
+$A=\{g<-\norm\phi-\eps\}$ shows that these sets are null: $\norm g_\infty\le\norm\phi$. By
+linearity $\phi(f)=\int fg$ for simple $f$, and simple functions are dense in $L_1$, while
+both sides are continuous in $f$; so $\phi=\phi_g$. For complex scalars, apply this to the
+real and imaginary parts of $\phi$ on real functions, and extend by linearity. (This is
+\emph{Measure Theory}, Chapter~12, for $p=1$.)
+
+\begin{bkexercise}{2.4}{Total variation of a measure with density}
+For $g\in L_1(0,1)$ and $\nu(A)=\int_Ag\,dt$, $\abs\nu(A)=\int_A\abs g\,dt$ for Borel $A$.
+\end{bkexercise}
+\solutionhead
+Recall $\abs\nu(A)=\sup\sum_j\abs{\nu(A_j)}$ over finite measurable partitions of $A$. For
+any partition, $\sum_j\abs{\int_{A_j}g}\le\sum_j\int_{A_j}\abs g=\int_A\abs g$. Conversely, fix
+$m\ge3$ and split $A$ into $Z=A\cap\{g=0\}$ and the sets
+$A_j=\{t\in A:g(t)\ne0,\ \arg g(t)\in[2\pi j/m,2\pi(j+1)/m)\}$, $j<m$. On $A_j$,
+$\operatorname{Re}(e^{-2\pi ij/m}g)\ge\cos(2\pi/m)\abs g$, so
+$\abs{\nu(A_j)}\ge\operatorname{Re}\bigl(e^{-2\pi ij/m}\int_{A_j}g\bigr)\ge\cos(2\pi/m)\int_{A_j}
+\abs g$. Summing, $\abs\nu(A)\ge\cos(2\pi/m)\int_A\abs g$; let $m\to\infty$. (For real $g$ the
+two sets $\{g\ge0\}$, $\{g<0\}$ suffice.)
+
+\begin{bkexercise}{2.5}{$\Cont(K)$ is a Banach space}
+For a compact metric space $K$, $\Cont(K)$ with the supremum norm is complete.
+\end{bkexercise}
+\solutionhead
+Continuous functions on a compact set are bounded, so the norm is finite. If $(f_n)$ is
+Cauchy, $(f_n(x))$ is Cauchy for each $x$; let $f(x)$ be its limit. Given $\eps$, take $N$
+with $\abs{f_n(x)-f_m(x)}<\eps$ for all $x$ and $m,n\ge N$; letting $m\to\infty$,
+$\abs{f_n(x)-f(x)}\le\eps$ for all $x$: $f_n\to f$ uniformly. A uniform limit of continuous
+functions is continuous: for $x_0$, choose $n$ with $\norm{f-f_n}<\eps$ and $\delta$ with
+$\abs{f_n(x)-f_n(x_0)}<\eps$ for $d(x,x_0)<\delta$; then $\abs{f(x)-f(x_0)}<3\eps$. So $f\in\Cont(K)$
+and $\norm{f_n-f}\to0$.
+
+\begin{bkexercise}{2.6}{Evaluation and the $L_1$ norm}
+$\delta_0(f)=f(0)$ is bounded on $\Cont[0,1]$ for $\norm\cdot_\infty$ but not for
+$\norm\cdot_1$.
+\end{bkexercise}
+\solutionhead
+$\abs{f(0)}\le\norm f_\infty$. For $f_n(t)=\max(0,1-nt)$, $f_n(0)=1$ and
+$\norm{f_n}_1=\frac1{2n}\to0$, so no inequality $\abs{f(0)}\le C\norm f_1$ holds.
+
+\begin{bkexercise}{2.7}{$\ell_p$ is complete}
+Deduce completeness of $\ell_p$, $1\le p\le\infty$, from the results on $L_p$.
+\end{bkexercise}
+\solutionhead
+$\ell_p=L_p(\N,\mu)$ with $\mu$ the counting measure on all subsets of $\N$, which is
+$\sigma$-finite; integrals are sums and $\norm f_\infty$ is $\sup_k\abs{f(k)}$, since only the
+empty set is null. Theorems~2.25 and~2.26 then say that $\ell_p$ is complete.
+
+\begin{bkexercise}{2.8}{$c_0$ is complete}
+A Cauchy sequence in $c_0$ converges in $c_0$.
+\end{bkexercise}
+\solutionhead
+Let $(x^{(n)})$ be Cauchy in $c_0$; it is Cauchy in the Banach space $\ell_\infty$, so it
+converges to some $x\in\ell_\infty$. Given $\eps$, choose $n$ with $\norm{x-x^{(n)}}_\infty<\eps$
+and then $K$ with $\abs{x^{(n)}_k}<\eps$ for $k\ge K$; then $\abs{x_k}<2\eps$ for $k\ge K$. So $x\in
+c_0$. (This is also Exercise~2.1 with completeness of $\ell_\infty$.)
+
+\begin{bkexercise}{2.9}{$\norm\cdot_2$ on sequences tending to $0$}
+Show that $c_0$ is not a Banach space for $\norm\cdot_2$.
+\end{bkexercise}
+\solutionhead
+As written the statement needs interpretation, since $\norm x_2=\infty$ for some $x\in c_0$
+(for $x_k=k^{-1/2}$): $\norm\cdot_2$ is not a norm on $c_0$. On $c_0\cap\ell_2=\ell_2$ it is a
+complete norm. What is true is that the finitely supported sequences $c_{00}\subseteq c_0$
+are not complete for $\norm\cdot_2$: $x^{(n)}=(1,\frac12,\dots,\frac1n,0,\dots)$ is Cauchy,
+since $\norm{x^{(n)}-x^{(m)}}_2^2=\sum_{k=m+1}^nk^{-2}\to0$, and it converges in $\ell_2$ to
+$(1/k)_k\notin c_{00}$; as limits in $\ell_2$ are unique, it has no limit in $c_{00}$.
+
+\begin{bkexercise}{2.10}{Comparing $\ell_p$ norms}
+(a) For $1\le p<q\le\infty$, $\norm\cdot_p$ and $\norm\cdot_q$ are equivalent on $\R^n$.
+(b) $\ell_p\subseteq\ell_q$, strictly.
+\end{bkexercise}
+\solutionhead
+(a) If $\norm x_p=1$, then $\abs{x_k}\le1$, so $\abs{x_k}^q\le\abs{x_k}^p$ and $\norm x_q\le1$;
+by homogeneity $\norm x_q\le\norm x_p$. Conversely, Hölder with exponents $q/p$ and its
+conjugate gives $\sum_k\abs{x_k}^p\le n^{1-p/q}(\sum_k\abs{x_k}^q)^{p/q}$, that is
+$\norm x_p\le n^{1/p-1/q}\norm x_q$ (for $q=\infty$, $\norm x_p\le n^{1/p}\norm x_\infty$).
+(b) The first inequality, applied to finite sections and then letting $n\to\infty$,
+gives $\norm x_q\le\norm x_p$ for sequences, so $\ell_p\subseteq\ell_q$. The sequence
+$x_k=k^{-1/p}$ is in $\ell_q$ for $q>p$ (as $q/p>1$; bounded if $q=\infty$) but not in
+$\ell_p$ (harmonic series).
+
+\begin{bkexercise}{2.11}{From $\ell_r$ to $\ell_\infty$}
+If $x\in\ell_r$, then $x\in\ell_p$ for all $p\ge r$, and $\norm x_p\to\norm x_\infty$.
+\end{bkexercise}
+\solutionhead
+The inclusion is Exercise~2.10. For the limit, this is the book's
+Exercise~\bookref{normed-spaces:exr:p-limit}: if $x\ne0$, $x_k\to0$, so
+$\norm x_\infty=\abs{x_j}$ for some $j$, and $\norm x_p\ge\abs{x_j}$; for $p>r$,
+$\abs{x_k}^p\le\norm x_\infty^{p-r}\abs{x_k}^r$, so $\norm x_\infty\le\norm x_p\le
+\norm x_\infty^{1-r/p}\norm x_r^{r/p}\to\norm x_\infty$.
+
+\begin{bkexercise}{2.12}{$L_p$ norms on finite measure spaces}
+(a) If $\mu(\Omega)<\infty$ and $p<q$, then $\norm f_p\le C_{p,q}\norm f_q$. (b) Finiteness of
+$\mu$ is needed. (c) A function on $[0,1]$ in $L_p$ but not in $L_q$.
+\end{bkexercise}
+\solutionhead
+(a) For $q<\infty$, Hölder with exponents $r=q/p$ and $r'$ applied to $\abs f^p\cdot1$ gives
+$\int\abs f^p\le(\int\abs f^q)^{p/q}\mu(\Omega)^{1-p/q}$, so $\norm f_p\le\mu(\Omega)^{1/p-1/q}
+\norm f_q$. For $q=\infty$, $\int\abs f^p\le\norm f_\infty^p\mu(\Omega)$.
+(b) On $\R$ with Lebesgue measure, $f_n=\ind_{[0,n]}$ has $\norm{f_n}_p/\norm{f_n}_q=
+n^{1/p-1/q}\to\infty$.
+(c) For $q<\infty$, $f(x)=x^{-1/q}$ on $(0,1]$: $\int_0^1x^{-p/q}\,dx<\infty$ as $p/q<1$, and
+$\int_0^1x^{-1}\,dx=\infty$. For $q=\infty$, $f(x)=\log(1/x)$ is in every $L_p$ and unbounded.
+
+\begin{bkexercise}{2.13}{Probability spaces}
+If $\mu(\Omega)=1$: (a) $\norm f_p\le\norm f_q$ for $p<q$; (b) for $f\in L_\infty$,
+$\norm f_p\to\norm f_\infty$.
+\end{bkexercise}
+\solutionhead
+(a) Exercise~2.12 with $\mu(\Omega)=1$, so $C_{p,q}=1$. (b) By (a), $\norm f_p\le
+\norm f_\infty$. For $0<M<\norm f_\infty$, the set $A=\{\abs f>M\}$ has $\mu(A)>0$ and
+$\norm f_p\ge M\mu(A)^{1/p}\to M$. So $\liminf\norm f_p\ge M$ for all such $M$, and the limit is
+$\norm f_\infty$. (If $\norm f_\infty=0$ there is nothing to prove.)
+
+\begin{bkexercise}{2.14}{Unit balls in the plane}
+(a) Describe the unit balls of $\norm\cdot_1$, $\norm\cdot_2$, $\norm\cdot_\infty$ on $\R^2$.
+(b) $\norm{(x,y)}_E=(x^2/a^2+y^2/b^2)^{1/2}$ is a norm; describe its unit ball.
+\end{bkexercise}
+\solutionhead
+(a) $\abs x+\abs y\le1$ is the square with vertices $(\pm1,0)$, $(0,\pm1)$; $x^2+y^2\le1$ is
+the closed disc; $\max(\abs x,\abs y)\le1$ is the square $[-1,1]^2$.
+(b) $\norm{(x,y)}_E=\norm{T(x,y)}_2$ with the invertible linear map
+$T(x,y)=(x/a,y/b)$, so it is a norm (as in Exercise~1.14). Its unit ball is the filled
+ellipse $x^2/a^2+y^2/b^2\le1$ with semi-axes $\abs a$ and $\abs b$.
+
+\begin{bkexercise}{2.15}{The space $c$ as $\Cont(\N\cup\{\infty\})$}
+(a) Closed subsets of complete metric spaces are complete. (b) $\N$ is locally compact,
+and its one-point compactification is a compact metric space. (c) It is homeomorphic to
+$\{1/n:n\in\N\}\cup\{0\}$. (d) Hence $c$ is a Banach space.
+\end{bkexercise}
+\solutionhead
+(a) A Cauchy sequence in the closed set $F$ converges in the whole space, and its limit is
+in $F$ (Exercise~1.10).
+(b) For $n\in\N$, the ball of radius $\frac12$ about $n$ is $\{n\}$, which is open and compact;
+so every point has a compact neighbourhood, and $\N$ is locally compact (and Hausdorff).
+Its one-point compactification $\N\cup\{\infty\}$ is compact Hausdorff; by (c) it is
+homeomorphic to a compact subset of $\R$, hence metrisable.
+(c) Let $S=\{1/n\}\cup\{0\}$ and $\varphi(n)=1/n$, $\varphi(\infty)=0$, a bijection. Open sets
+of $\N\cup\{\infty\}$ are the subsets of $\N$ and the sets containing $\infty$ whose
+complement is a compact, that is finite, subset of $\N$. In $S$ every point $1/n$ is
+isolated, and the open sets containing $0$ are those containing all but finitely many
+$1/n$. So $\varphi$ maps open sets onto open sets in both directions: it is a
+homeomorphism.
+(d) The map $x\mapsto f_x$, $f_x(n)=x_n$, $f_x(\infty)=\lim_nx_n$, is a linear bijection of $c$
+onto $\Cont(\N\cup\{\infty\})$ (continuity at $\infty$ is exactly convergence of $x_n$ to
+$f_x(\infty)$), and it is isometric for the supremum norms, since $\abs{\lim x_n}\le
+\sup_n\abs{x_n}$. By Exercise~2.5 and Exercise~1.17, $c$ is a Banach space.
+
+\begin{bkexercise}{2.16}{Cantor's middle-thirds set}
+Let $K$ be the set left after removing middle thirds indefinitely. (a) Compare $K$ with
+the set $C$ of Example~2.21. (b) $\frac14\in K$. (c) $K$ is uncountable. (d) $m(K)=0$.
+(e) $\mu_G(K)=1$.
+\end{bkexercise}
+\solutionhead
+At step $n$ the removed open intervals are those whose points have $n$-th ternary digit
+$1$ in every expansion; precisely, $x\in[0,1]$ survives the first $n$ steps iff it has a
+ternary expansion whose first $n$ digits lie in $\{0,2\}$. Hence $K$ is the set of $x$
+having \emph{some} ternary expansion with all digits in $\{0,2\}$.
+
+(a) A number has at most two expansions, and two only if one terminates. If $x\in K$
+and its $\{0,2\}$-expansion does not terminate, it is the non-terminating expansion,
+so $x\in C$. If it terminates, $x=0$ or $x=0.d_1\dots d_{N-1}2000\ldots_3$, whose
+non-terminating expansion $0.d_1\dots d_{N-1}1222\ldots_3$ contains a $1$; such $x$
+($\frac23$, $\frac29$, $\frac89$, \dots) are in $K$ but not in $C$ (nor is $0$, which has no
+non-terminating expansion). Conversely $C\subseteq K$. So $K=C\cup E$ with $E$ countable
+(rationals with terminating expansions): the two sets agree up to a countable set,
+which is what the hint intends; with the convention ``$x\in C$ iff some expansion avoids
+the digit $1$'', $C=K$.
+
+(b) $\frac14=\sum_{k\ge1}2\cdot9^{-k}=0.020202\ldots_3$, since $2\sum_k9^{-k}=\frac29\cdot\frac98=\frac14$;
+it is in $K$ and is not an end point of any removed interval (its expansion does not
+terminate).
+
+(c) The map $\varphi\colon\{0,2\}^\N\to K$, $\varphi(d)=\sum_jd_j3^{-j}$, is injective: two
+different ternary expansions of the same number have the forms
+$0.d_1\dots d_{N-1}a000\ldots$ and $0.d_1\dots d_{N-1}(a-1)222\ldots$ with $a\in\{1,2\}$, so
+one of them contains the digit $1$. By Cantor's diagonal argument $\{0,2\}^\N$ is uncountable
+(given a list of sequences, change the $n$-th digit of the $n$-th one to get a sequence not
+in the list), so $K$ is uncountable.
+
+(d) After $n$ steps $K$ is covered by $2^n$ intervals of length $3^{-n}$, so
+$m(K)\le(2/3)^n\to0$.
+
+(e) $G$ is constant on each removed open interval $(a,b)$ (all points of it share the
+first digit $1$ after a common $\{0,2\}$-prefix, so $G$ takes the same value there, and
+by continuity on $[a,b]$), so $\mu_G((a,b))\le G(b)-G(a)=0$. The complement of $K$ is a
+countable union of such intervals, so $\mu_G([0,1]\setminus K)=0$ and
+$\mu_G(K)=\mu_G([0,1])=G(1)-G(0)=1$. The Cantor measure lives on a Lebesgue-null set.
+
+\begin{bkexercise}{2.17}{The Cantor function is continuous}
+With $E_{n,k}=[a_{n,k},b_{n,k}]$ the $2^n$ intervals of step $n$ and $G_n$ the piecewise
+linear functions of the statement (rising linearly from $\frac{k-1}{2^n}$ to $\frac k{2^n}$ on
+$E_{n,k}$ and equal to $\frac k{2^n}$ on the gap after it), $G_n\to G$ uniformly, so $G$ is
+continuous.
+\end{bkexercise}
+\solutionhead
+From the digit description, $G$ is non-decreasing (if $x<y$, compare expansions at the
+first differing digit; the binary values compare the same way, and replacing digits
+after a first $1$ by $0$ preserves the order, possibly turning a strict inequality into an
+equality). Points of $E_{n,k}$ have their first $n$ digits (in the $\{0,2\}$ sense) equal to
+the digits $d_1\dots d_n$ encoding $k-1$ in binary via $d_j/2$; hence
+$G(a_{n,k})=\frac{k-1}{2^n}$ (the expansion of $a_{n,k}$ continues with $0$'s, or $G$ is computed
+from the non-terminating form, with the same value), $G(b_{n,k})=\frac k{2^n}$ (it continues
+with $2$'s), and on the gap between $E_{n,k}$ and $E_{n,k+1}$, whose points have a first
+digit $1$ at a place $\le n$ after the common prefix, $G=\frac k{2^n}$. Since $G$ is
+non-decreasing, on $E_{n,k}$ both $G$ and $G_n$ take values in $[\frac{k-1}{2^n},\frac k{2^n}]$, and
+on the gaps they agree. So $\norm{G-G_n}_\infty\le2^{-n}$. Each $G_n$ is continuous
+(piecewise linear and matching at the end points), and a uniform limit of continuous
+functions is continuous (Exercise~2.5).
