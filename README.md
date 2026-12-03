@@ -75,7 +75,7 @@ sections that Sasane flags as optional.
 | | **Part III — Spectral Theory** | | | | | |
 | 10 | Spectrum and Banach Algebras | drafted | 2.6 | 8.1–8.3 | 10 | — |
 | 11 | Compact Operators and Fredholm Theory | drafted | 5.1–5.3 | 6.1–6.2, 8 (Fredholm alternative) | 7 | — |
-| 12 | The Spectral Theorem for Compact Self-adjoint Operators | planned | 5.4 (\*) | 7.3 | 8, 11 | Suzuki 3.3, 4.2, 6.4 |
+| 12 | The Spectral Theorem for Compact Self-adjoint Operators | drafted | 5.4 (\*) | 7.3 | 8, 11 | Suzuki 3.3, 4.2, 6.4 |
 | 13 | Integral and Differential Equations | planned | — | 7.4 | 15, 18 | — |
 | | **Part IV — Calculus and Optimisation** | | | | | |
 | 14 | Differentiation in Normed Spaces | planned | 3.1 | — | — | MA305 1 |

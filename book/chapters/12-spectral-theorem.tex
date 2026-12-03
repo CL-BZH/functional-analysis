@@ -1,22 +1,473 @@
-% Chapter 12: The Spectral Theorem for Compact Self-adjoint Operators -- not written yet
+% Chapter 12: The Spectral Theorem for Compact Self-adjoint Operators
 \chapter{The Spectral Theorem for Compact Self-adjoint Operators}
 \label{ch:spectral-theorem}
-\chaptersubtitle{Diagonalizing in infinite dimension}
+\chaptersubtitle{Diagonalisation in Hilbert space}
 
-\begin{chapterplan}
+\begin{chapterintro}
+A real symmetric matrix has an orthonormal basis of eigenvectors. The same
+holds for compact self-adjoint operators on Hilbert spaces: every such
+operator is a ``diagonal operator in disguise'', $Kx=\sum_n\lambda_n\inner x
+{u_n}u_n$, with real eigenvalues tending to $0$. From this one theorem we
+derive the singular value decomposition of every compact operator and the
+best low-rank approximations (Eckart--Young), the Hilbert--Schmidt operators,
+which on $L^2$ are exactly the integral operators with square-integrable
+kernels, and Mercer's theorem, which expands a continuous positive definite
+kernel as $k(s,t)=\sum_n\lambda_ne_n(s)e_n(t)$ and describes its RKHS in
+coordinates. The machine learning payoff is direct: principal component
+analysis is the spectral theorem for a covariance operator, kernel PCA is the
+same in an RKHS, and the Karhunen--Loève expansion writes a random function
+as a series with uncorrelated coefficients.
+
+You will learn:
 \begin{itemize}
-  \item the spectral theorem for compact self-adjoint operators
-  \item Hilbert--Schmidt operators
-  \item the singular value decomposition of a compact operator
-  \item Mercer's theorem; kernel PCA; the Karhunen--Lo\`eve expansion
+  \item the spectral theorem for compact self-adjoint operators and the
+        functional calculus it provides;
+  \item the singular value decomposition of compact operators and the
+        Eckart--Young theorem;
+  \item Hilbert--Schmidt operators and integral operators on $L^2$;
+  \item Mercer's theorem and the RKHS of a Mercer kernel;
+  \item principal component analysis, kernel PCA and the Karhunen--Loève
+        expansion.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:orthonormal-bases,ch:hilbert-operators,ch:rkhs,%
+ch:compact-operators}.}
+\end{chapterintro}
 
+% =====================================================================
+\section{The spectral theorem}
+\label{spectral-theorem:sec:theorem}
+% =====================================================================
+
+In this chapter $H$ is a Hilbert space over $\K$, real or complex.
+
+\begin{lemma}[An extreme eigenvalue]
+\label{spectral-theorem:lem:extreme}
+Let $K\ne0$ be compact and self-adjoint. Then $\norm K$ or $-\norm K$ is an
+eigenvalue of $K$.
+\end{lemma}
+
+\begin{proof}
+By \cref{hilbert-operators:thm:sa-norm} (whose proof works over $\R$ too)
+there are unit vectors $x_n$ with $\inner{Kx_n}{x_n}\to\lambda$, where
+$\lambda=\pm\norm K$. Then
+\[
+  \norm{Kx_n-\lambda x_n}^2=\norm{Kx_n}^2-2\lambda\inner{Kx_n}{x_n}+\lambda^2
+  \le2\lambda^2-2\lambda\inner{Kx_n}{x_n}\to0 .
+\]
+By compactness, along a subsequence $Kx_n\to y$; then $\lambda x_n\to y$, so
+$\norm y=\abs\lambda\ne0$, and $Ky=\lim K(\lambda x_n)=\lambda y$.
+\end{proof}
+
+\begin{theorem}[Spectral theorem]
+\label{spectral-theorem:thm:spectral}
+Let $K$ be a compact self-adjoint operator on $H$. There are a finite or
+infinite orthonormal sequence $(u_n)$ and non-zero real numbers $\lambda_n$
+with $\abs{\lambda_1}\ge\abs{\lambda_2}\ge\dots$, and $\lambda_n\to0$ if the
+sequence is infinite, such that $Ku_n=\lambda_nu_n$ and
+\[
+  Kx=\sum_n\lambda_n\inner x{u_n}u_n\qquad\text{for all }x\in H .
+\]
+Moreover $H=\Ker K\oplus\cspan\{u_n\}$; adding an orthonormal basis of $\Ker K$
+to the $u_n$ gives an orthonormal basis of $H$ consisting of eigenvectors of
+$K$, and $\norm K=\abs{\lambda_1}$.
+\end{theorem}
+
+\begin{proof}
+Eigenvalues of $K$ are real and eigenvectors for distinct eigenvalues are
+orthogonal (\cref{hilbert-operators:thm:sa-norm}). By
+\cref{compact-operators:thm:spectrum} (its proof works over $\R$ for the
+eigenvalues), the non-zero eigenvalues form a finite set or a sequence
+tending to $0$, each with a finite-dimensional eigenspace. Choose an
+orthonormal basis of each eigenspace and list all these vectors as $(u_n)$, by
+decreasing $\abs{\lambda_n}$. Let $M=\cspan\{u_n\}$. $K$ maps $M$ into $M$, and
+so maps $M^\perp$ into $M^\perp$: if $y\perp M$ and $m\in M$, $\inner{Ky}m=
+\inner y{Km}=0$. The restriction of $K$ to $M^\perp$ is compact and self-adjoint;
+it has no non-zero eigenvalue (its eigenvectors would be eigenvectors of $K$,
+orthogonal to all eigenvectors of $K$ for non-zero eigenvalues), so it is $0$
+by \cref{spectral-theorem:lem:extreme}. Hence $M^\perp\subseteq\Ker K$, and
+$\Ker K\subseteq M^\perp$ because $u_n=Ku_n/\lambda_n\in\Ran K\subseteq
+(\Ker K^*)^\perp=(\Ker K)^\perp$. So $H=M\oplus\Ker K$. For $x\in H$, $x=
+\sum_n\inner x{u_n}u_n+z$ with $z\in\Ker K$, and applying the continuous $K$
+gives the expansion. Its norm is $\sup_n\abs{\lambda_n}$ by the diagonal
+form (\cref{operators:ex:diagonal}).
+\end{proof}
+
+In other words, the unitary map $x\mapsto(\inner x{e_i})$ onto $\ell^2$ given by an
+orthonormal basis of eigenvectors transforms $K$ into a diagonal operator.
+The theorem fails without compactness: the multiplication operator
+$f\mapsto tf(t)$ on $L^2[0,1]$ is self-adjoint and has no eigenvalues at all.
+Its spectral theory requires spectral measures (Jacob \& Evans, Chapter~11).
+
+\begin{corollary}[Functional calculus]
+\label{spectral-theorem:cor:calculus}
+With the notation of the theorem, let $P_0$ be the orthogonal projection onto
+$\Ker K$ and $f$ a bounded function on $\sigma(K)$. Then
+\[
+  f(K)x=f(0)P_0x+\sum_nf(\lambda_n)\inner x{u_n}u_n
+\]
+defines a bounded operator with $\norm{f(K)}\le\sup_{\sigma(K)}\abs f$,
+agreeing with the usual $f(K)$ for polynomials and with
+$(\mu-K)^{-1}$ for $f(\lambda)=(\mu-\lambda)^{-1}$, $\mu\notin\sigma(K)$. A
+positive compact operator has a unique positive square root, $K^{1/2}=f(K)$
+with $f(\lambda)=\sqrt\lambda$.
+\end{corollary}
+
+\begin{proof}
+In the eigenbasis, $f(K)$ is a diagonal operator whose entries are values of
+$f$ on $\sigma(K)$, which contains every $\lambda_n$, and $0$ if $\Ker K\ne\{0\}$;
+so it is bounded by $\sup_{\sigma(K)}\abs f$. The formula is multiplicative in $f$,
+which gives the statements on polynomials and resolvents. For uniqueness of
+the square root, let $B\ge0$ with $B^2=K$. Then $BK=B^3=KB$, so $B$ maps each
+eigenspace $E_\lambda=\Ker(\lambda-K)$, $\lambda\ne0$, into itself, and also
+$\Ker K$. On the finite-dimensional $E_\lambda$, $B$ is a positive
+self-adjoint matrix with $B^2=\lambda I$; its eigenvalues are non-negative
+square roots of $\lambda$, so $B=\sqrt\lambda I$ there. On $\Ker K$,
+$\norm{Bx}^2=\inner{B^2x}x=0$. So $B=f(K)$.
+\end{proof}
+
+% =====================================================================
+\section{The singular value decomposition}
+\label{spectral-theorem:sec:svd}
+% =====================================================================
+
+\begin{theorem}[Singular value decomposition]
+\label{spectral-theorem:thm:svd}
+Let $T\in\mathcal K(H,H')$. There are orthonormal sequences $(v_n)$ in $H$ and
+$(w_n)$ in $H'$ and numbers $\sigma_1\ge\sigma_2\ge\dots>0$, tending to $0$ if
+infinitely many, such that
+\[
+  Tx=\sum_n\sigma_n\inner x{v_n}w_n,\qquad Tv_n=\sigma_nw_n,\qquad
+  T^*w_n=\sigma_nv_n .
+\]
+The $\sigma_n$, the \emph{singular values} of $T$, are the square roots of the
+non-zero eigenvalues of $T^*T$, repeated according to multiplicity, and
+$\norm T=\sigma_1$.
+\end{theorem}
+
+\begin{proof}
+$T^*T$ is compact, self-adjoint and positive, so the spectral theorem gives
+orthonormal eigenvectors $v_n$ with eigenvalues $\sigma_n^2>0$, and $T^*T=0$ on
+$\{v_n\}^\perp$, so $T=0$ there ($\norm{Tx}^2=\inner{T^*Tx}x$). Put
+$w_n=Tv_n/\sigma_n$; then $\inner{w_n}{w_m}=\inner{T^*Tv_n}{v_m}/(\sigma_n\sigma_m)=
+\delta_{nm}$ and $T^*w_n=T^*Tv_n/\sigma_n=\sigma_nv_n$. For $x\in H$,
+$x=\sum_n\inner x{v_n}v_n+z$ with $Tz=0$, so $Tx=\sum_n\sigma_n\inner x{v_n}w_n$.
+Finally $\norm T^2=\norm{T^*T}=\sigma_1^2$.
+\end{proof}
+
+For a matrix $A\in\K^{m\times n}$ with Euclidean norms this is the usual
+singular value decomposition, and $\norm A_{2\to2}=\sigma_1(A)$, as announced
+in \cref{operators:ex:matrices}. The pseudoinverse of
+\cref{inner-products:def:pseudoinverse} is $A^+y=\sum_n\sigma_n^{-1}\inner y{w_n}
+v_n$.
+
+\begin{theorem}[Eckart--Young--Schmidt]
+\label{spectral-theorem:thm:eckart-young}
+Let $T$ be compact with singular value decomposition as above, and
+$T_n=\sum_{k\le n}\sigma_k\inner\cdot{v_k}w_k$. Then $\norm{T-T_n}=\sigma_{n+1}$
+(or $0$ if $T$ has rank $\le n$), and $\norm{T-F}\ge\sigma_{n+1}$ for every
+operator $F$ of rank at most $n$.
+\end{theorem}
+
+\begin{proof}
+$T-T_n=\sum_{k>n}\sigma_k\inner\cdot{v_k}w_k$ has norm $\sigma_{n+1}$, by the
+theorem applied to it. If $F$ has rank at most $n$, the map
+$x\mapsto Fx$ restricted to the $(n+1)$-dimensional space
+$V=\spn\{v_1,\dots,v_{n+1}\}$ has a non-trivial kernel; choose a unit vector
+$x\in V$ with $Fx=0$. Then $\norm{(T-F)x}^2=\norm{Tx}^2=\sum_{k\le n+1}\sigma_k^2
+\abs{\inner x{v_k}}^2\ge\sigma_{n+1}^2$.
+\end{proof}
+
+% =====================================================================
+\section{Hilbert--Schmidt operators}
+\label{spectral-theorem:sec:hs}
+% =====================================================================
+
+\begin{definition}[Hilbert--Schmidt operator]
+\label{spectral-theorem:def:hs}
+$T\in\Lin(H,H')$ is \emph{Hilbert--Schmidt} if $\norm T_{HS}^2=\sum_i\norm{Te_i}^2<
+\infty$ for an orthonormal basis $(e_i)$ of $H$.
+\end{definition}
+
+The sum does not depend on the basis, and equals $\sum_n\sigma_n^2$; moreover
+$\norm T\le\norm T_{HS}$ (\cref{spectral-theorem:exr:hs}). Hilbert--Schmidt
+operators are compact (\cref{compact-operators:exr:hs}). On $\K^{m\times n}$,
+$\norm\cdot_{HS}$ is the Frobenius norm.
+
+\begin{theorem}[Integral operators on $L^2$]
+\label{spectral-theorem:thm:integral}
+Let $\mu$ be a $\sigma$-finite measure with $L^2(\mu)$ separable, and
+$k\in L^2(\mu\times\mu)$. Then $(T_kf)(s)=\int k(s,t)f(t)\,d\mu(t)$ defines a
+Hilbert--Schmidt operator on $L^2(\mu)$ with $\norm{T_k}_{HS}=\norm k_{L^2(\mu\times
+\mu)}$, and $T_k^*=T_{k^*}$ with $k^*(s,t)=\overline{k(t,s)}$. In particular
+$T_k$ is compact, and self-adjoint when $k^*=k$.
+\end{theorem}
+
+\begin{proof}
+By Fubini--Tonelli, $k_s=k(s,\cdot)\in L^2(\mu)$ for almost every $s$, and
+$\int\norm{k_s}_2^2\,d\mu(s)=\norm k_2^2$. For such $s$, $(T_kf)(s)=
+\inner{k_s}{\overline f}$ is defined, and $\abs{(T_kf)(s)}\le\norm{k_s}\norm f$,
+so $\norm{T_kf}_2\le\norm k_2\norm f_2$. Let $(e_j)$ be an orthonormal basis of
+$L^2(\mu)$; so is $(\overline{e_j})$. By Parseval,
+$\sum_j\abs{(T_ke_j)(s)}^2=\sum_j\abs{\inner{k_s}{\overline{e_j}}}^2=\norm{k_s}^2$,
+and integrating in $s$ (monotone convergence),
+$\sum_j\norm{T_ke_j}^2=\norm k_2^2$. The adjoint is computed with Fubini as in
+\cref{hilbert-operators:exr:integral}, which is justified since
+$\int\!\!\int\abs{k(s,t)f(t)g(s)}<\infty$ by Cauchy--Schwarz in
+$L^2(\mu\times\mu)$.
+\end{proof}
+
+Conversely, every Hilbert--Schmidt operator on $L^2(\mu)$ is of this form,
+with kernel $\sum_n\sigma_nw_n(s)\overline{v_n(t)}$, a series converging in
+$L^2(\mu\times\mu)$. Thus for integral operators the spectral theorem applies as
+soon as the kernel is square integrable and symmetric.
+
+% =====================================================================
+\section{Mercer's theorem}
+\label{spectral-theorem:sec:mercer}
+% =====================================================================
+
+Let $E$ be a compact metric space and $\mu$ a finite Borel measure on $E$ whose
+support is $E$ (every non-empty open set has positive measure), for example
+Lebesgue measure on $[a,b]$. Let $k$ be a continuous, real, positive definite
+kernel on $E$ (\cref{rkhs:def:kernel}). The integral operator $T_k$ on
+$L^2(\mu)$ (real) is compact and self-adjoint, and it is positive:
+$\inner{T_kf}f=\int\!\!\int k(s,t)f(s)f(t)\,d\mu\,d\mu\ge0$, since for continuous
+$f$ this double integral is a limit of Riemann-type sums
+$\sum_{i,j}k(x_i,x_j)f(x_i)f(x_j)\mu(A_i)\mu(A_j)\ge0$ over finer and finer
+partitions $(A_i)$ of $E$ with $x_i\in A_i$, and continuous functions are dense
+in $L^2(\mu)$.
+
+\begin{theorem}[Mercer]
+\label{spectral-theorem:thm:mercer}
+Let $(e_n)$ be an orthonormal sequence of eigenfunctions of $T_k$ for its
+non-zero eigenvalues $\lambda_1\ge\lambda_2\ge\dots>0$, as in the spectral
+theorem. Then each $e_n$ can be taken continuous, and
+\[
+  k(s,t)=\sum_n\lambda_ne_n(s)e_n(t),
+\]
+the series converging absolutely and uniformly on $E\times E$. In particular
+$\sum_n\lambda_n=\int_Ek(s,s)\,d\mu(s)<\infty$.
+\end{theorem}
+
+\begin{proof}
+\emph{Continuity.} $T_kf$ is continuous for every $f\in L^2$, by uniform
+continuity of $k$ and Cauchy--Schwarz:
+$\abs{(T_kf)(s)-(T_kf)(s')}\le\sup_t\abs{k(s,t)-k(s',t)}\mu(E)^{1/2}\norm f_2$.
+So $e_n=T_ke_n/\lambda_n$ has a continuous representative.
+
+\emph{Diagonal bound.} Let $k_N(s,t)=k(s,t)-\sum_{n\le N}\lambda_ne_n(s)e_n(t)$, a
+continuous symmetric kernel, whose integral operator $T_k-\sum_{n\le N}
+\lambda_n\inner\cdot{e_n}e_n$ is positive by the spectral theorem. Then
+$k_N(s,s)\ge0$ for all $s$: if $k_N(s_0,s_0)<0$, then $k_N<0$ on a neighbourhood
+$U\times U$ of $(s_0,s_0)$, and $f=\ind_U$ ($\mu(U)>0$) gives $\inner{T_{k_N}f}f<0$.
+So $\sum_{n\le N}\lambda_ne_n(s)^2\le k(s,s)\le C$ for all $s$ and $N$.
+
+\emph{Convergence.} By Cauchy--Schwarz, for $M<N$,
+\[
+  \sum_{n=M}^N\lambda_n\abs{e_n(s)e_n(t)}\le\Bigl(\sum_{n=M}^N\lambda_ne_n(s)^2
+  \Bigr)^{1/2}\Bigl(\sum_{n=M}^N\lambda_ne_n(t)^2\Bigr)^{1/2}
+  \le C^{1/2}\Bigl(\sum_{n=M}^N\lambda_ne_n(s)^2\Bigr)^{1/2} .
+\]
+So for fixed $s$ the series converges absolutely, uniformly in $t$, to a
+continuous function $g_s(t)$. For $f\in L^2$, $\int g_s(t)f(t)\,d\mu(t)=
+\sum_n\lambda_ne_n(s)\inner f{e_n}=(T_kf)(s)=\int k(s,t)f(t)\,d\mu(t)$, using the
+expansion of $T_kf$ and the continuity of both sides in $s$ (the eigenfunction
+series of $T_kf=\sum_n\lambda_n\inner f{e_n}e_n$ converges uniformly by the same
+estimate). So $g_s=k(s,\cdot)$ almost everywhere, hence everywhere, both
+being continuous and $\mu$ having full support. In particular
+$\sum_n\lambda_ne_n(s)^2=k(s,s)$ for every $s$. The partial sums of this
+series are continuous, increase with $N$ and converge to the continuous
+function $k(s,s)$ on the compact $E$, so by Dini's theorem the convergence is
+uniform. The estimate above then shows that the full series converges
+uniformly on $E\times E$. Integrating the diagonal series term by term gives
+$\sum_n\lambda_n=\int k(s,s)\,d\mu$.
+\end{proof}
+
+\begin{corollary}[The RKHS of a Mercer kernel]
+\label{spectral-theorem:cor:mercer-rkhs}
+In the setting of Mercer's theorem, $k(s,t)=\inner{\Phi(s)}{\Phi(t)}_{\ell^2}$
+with the feature map $\Phi(s)=(\sqrt{\lambda_n}e_n(s))_n$, and the RKHS of $k$ is
+\[
+  H_k=\Bigl\{\sum_na_ne_n:\sum_n\frac{a_n^2}{\lambda_n}<\infty\Bigr\},\qquad
+  \Bigl\langle\sum_na_ne_n,\sum_nb_ne_n\Bigr\rangle_{H_k}=\sum_n
+  \frac{a_nb_n}{\lambda_n},
+\]
+the series converging uniformly. The functions $\sqrt{\lambda_n}e_n$ form an
+orthonormal basis of $H_k$.
+\end{corollary}
+
+The proof is \cref{spectral-theorem:exr:mercer-rkhs}. The RKHS norm penalises
+the coefficients on eigenfunctions with small eigenvalues: functions in $H_k$
+are those whose expansion decays faster than the spectrum of the kernel. For
+smooth kernels such as the Gaussian kernel the eigenvalues decay very fast,
+and $H_k$ consists of very smooth functions.
+
+% =====================================================================
+\section{Principal components}
+\label{spectral-theorem:sec:pca}
+% =====================================================================
+
+\paragraph{PCA.} For centred data $x_1,\dots,x_m\in\R^d$, the empirical covariance
+$C=\frac1m\sum_ix_ix_i^\top$ is positive. By the spectral theorem
+$C=\sum_n\lambda_nu_nu_n^\top$, and for orthonormal $v_1,\dots,v_q$ the captured
+variance $\sum_{j\le q}v_j^\top Cv_j=\frac1m\sum_i\norm{P_Vx_i}^2$, with
+$V=\spn\{v_j\}$, is at most $\lambda_1+\dots+\lambda_q$, with equality for
+$v_j=u_j$ (\cref{spectral-theorem:exr:ky-fan}). So the first $q$ principal
+directions span the $q$-dimensional subspace closest to the data in mean
+square; equivalently, the truncated SVD of the data matrix is its best rank-$q$
+approximation.
+
+\paragraph{Kernel PCA.} Replace $x_i$ by its feature $k_{x_i}$ in an RKHS $H$,
+assuming the features centred. The covariance operator
+$Cf=\frac1m\sum_if(x_i)k_{x_i}$ is positive and of finite rank, with range in
+$\spn\{k_{x_i}\}$. An eigenfunction with eigenvalue $\lambda>0$ has the form
+$f=\sum_j\alpha_jk_{x_j}$, and $Cf=\lambda f$ holds when $K\alpha=m\lambda\alpha$,
+with $K$ the Gram matrix; normalising, $\norm f_H^2=\alpha^\top K\alpha=1$ means
+$\norm\alpha^2=1/(m\lambda)$ (\cref{spectral-theorem:exr:kpca}). The $q$-th
+nonlinear principal component of a new point $x$ is
+$f(x)=\sum_j\alpha_jk(x_j,x)$. Everything is computed from the Gram matrix.
+
+\paragraph{Karhunen--Loève.} Let $(X_t)_{t\in E}$ be a centred random process on a
+compact metric space $E$, measurable in $(t,\omega)$, with continuous
+covariance $k(s,t)=\mathbb E[X_sX_t]$, which is a positive definite kernel. With
+$\lambda_n$, $e_n$ as in Mercer's theorem (for a measure $\mu$ as above), the
+random variables $\xi_n=\lambda_n^{-1/2}\int_EX_te_n(t)\,d\mu(t)$ satisfy
+$\mathbb E[\xi_n\xi_m]=\delta_{nm}$ (by Fubini and the eigenvalue equation), and
+\[
+  \mathbb E\Bigl[\Bigl(X_t-\sum_{n\le N}\sqrt{\lambda_n}\,\xi_ne_n(t)\Bigr)^2\Bigr]
+  =k(t,t)-\sum_{n\le N}\lambda_ne_n(t)^2\longrightarrow0
+\]
+uniformly in $t$, by Mercer's theorem (expand the square, using
+$\mathbb E[X_t\xi_n]=\sqrt{\lambda_n}e_n(t)$). So
+$X_t=\sum_n\sqrt{\lambda_n}\xi_ne_n(t)$: a random function is a series of fixed
+functions with uncorrelated random coefficients, of decreasing variances
+$\lambda_n$. For a Gaussian process the $\xi_n$ are independent standard
+Gaussians, and truncating the series gives the most efficient finite
+representation in mean square. For Brownian motion on $[0,1]$, with
+$k(s,t)=\min(s,t)$, $e_n(t)=\sqrt2\sin((n-\frac12)\pi t)$ and
+$\lambda_n=((n-\frac12)\pi)^{-2}$ (\cref{spectral-theorem:exr:brownian}).
+
+\begin{mlthread}[Spectral methods in learning]
+Principal component analysis and its kernel version are the spectral
+theorem applied to an empirical covariance operator, and the Eckart--Young
+theorem is why truncating singular value decompositions is the optimal way
+to compress a matrix: low-rank adaptation of large models, latent semantic
+analysis and matrix completion all rest on it. Spectral clustering embeds
+the nodes of a similarity graph with the first eigenvectors of a graph
+Laplacian. In kernel ridge regression, writing the solution in the
+eigenbasis of the kernel operator shows that regularisation multiplies the
+component on the $n$-th eigenfunction by the ``filter factor''
+$\lambda_n/(\lambda_n+\lambda)$ (\cref{spectral-theorem:exr:filters}): components with
+eigenvalue much smaller than $\lambda$ are suppressed, and the number of
+eigenvalues above $\lambda$, the \emph{effective dimension}, controls the
+statistical difficulty of learning. Gaussian processes are sampled and
+compressed through their Karhunen--Loève expansions.
+\end{mlthread}
+
+% =====================================================================
 \begin{sources}
-\begin{tabular}{@{}lp{0.68\linewidth}@{}}
-Sasane & 5.4 \\
-Bowers \& Kalton & 7.3 \\
-Jacob \& Evans & 8, 11 \\
-Other sources & Suzuki 3.3, 4.2, 6.4
-\end{tabular}
+\textbf{Sasane.} His starred Section~5.4: the spectral theorem for compact
+self-adjoint operators (Theorem~5.8), proved through Lemmas~5.1--5.3 (the norm
+of a self-adjoint operator, an extreme eigenvalue, invariant subspaces), and
+Exercises~5.6, 5.7.
+
+\textbf{Bowers \& Kalton.} The spectral theorem for compact Hermitian operators
+on separable Hilbert spaces (Theorem~7.30, Lemmas~7.32, 7.34), and their
+Section~7.3 on Hilbert--Schmidt integral operators (Definitions~7.35, 7.36,
+Propositions~7.37, 7.38) with the eigenfunction expansion of Hermitian
+kernels (Theorem~7.39).
+
+\textbf{Jacob \& Evans.} Their Chapters~8 and~11 (spectral theory of
+self-adjoint operators, beyond the compact case).
+
+\textbf{Suzuki.} Section~2.6 (compact and Hilbert--Schmidt operators,
+Propositions~27--31), Section~3.3 (Mercer's theorem, Propositions~39--42, with
+a proof along the same lines), Section~4.2 (kernel PCA) and Section~6.4 (the
+Karhunen--Loève expansion).
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A compact self-adjoint operator has an orthonormal basis of
+        eigenvectors, with real eigenvalues tending to $0$:
+        $Kx=\sum\lambda_n\inner x{u_n}u_n$.
+  \item Functions of $K$ are defined on the eigenbasis; positive compact
+        operators have unique positive square roots.
+  \item Every compact operator has a singular value decomposition, and
+        truncating it gives the best approximation of each rank.
+  \item Hilbert--Schmidt operators on $L^2$ are the integral operators with
+        square-integrable kernels.
+  \item Mercer: a continuous positive definite kernel is
+        $\sum\lambda_ne_n(s)e_n(t)$, uniformly; its RKHS is described by the
+        decay of coefficients relative to $\lambda_n$.
+  \item PCA, kernel PCA and the Karhunen--Loève expansion are spectral
+        decompositions of covariance operators.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Brownian motion]
+\label{spectral-theorem:exr:brownian}
+Find the eigenvalues and eigenfunctions of the operator with kernel
+$\min(s,t)$ on $L^2[0,1]$, by showing that an eigenfunction satisfies
+$\lambda f''=-f$, $f(0)=0$, $f'(1)=0$. Deduce from Mercer's theorem that
+$\sum_{n\ge1}\frac8{(2n-1)^2\pi^2}=1$.
+\end{exercise}
+
+\begin{exercise}[Singular values of the Volterra operator]
+\label{spectral-theorem:exr:volterra}
+Show that $VV^*$ on $L^2[0,1]$ is the integral operator with kernel
+$\min(s,t)$, and deduce the singular values of $V$ and its norm on
+$L^2[0,1]$.
+\end{exercise}
+
+\begin{exercise}[Hilbert--Schmidt norm]
+\label{spectral-theorem:exr:hs}
+Show that $\sum_i\norm{Te_i}^2=\sum_j\norm{T^*f_j}^2$ for orthonormal bases
+$(e_i)$ of $H$ and $(f_j)$ of $H'$, so that $\norm T_{HS}$ does not depend on the
+basis, that it equals $(\sum_n\sigma_n^2)^{1/2}$ for compact $T$, and that
+$\norm T\le\norm T_{HS}$.
+\end{exercise}
+
+\begin{exercise}[Ky Fan's maximum principle]
+\label{spectral-theorem:exr:ky-fan}
+Let $K$ be compact and positive with eigenvalues $\lambda_1\ge\lambda_2\ge\dots$
+(listed with multiplicity, followed by zeros). Show that for orthonormal
+$v_1,\dots,v_q$, $\sum_{j\le q}\inner{Kv_j}{v_j}\le\sum_{n\le q}\lambda_n$, with
+equality when $v_j=u_j$.
+\hint{write $\inner{Kv_j}{v_j}=\sum_n\lambda_n\abs{\inner{v_j}{u_n}}^2$, and use
+that the weights $c_n=\sum_j\abs{\inner{v_j}{u_n}}^2$ lie in $[0,1]$ and sum to
+at most $q$.}
+\end{exercise}
+
+\begin{exercise}[The RKHS of a Mercer kernel]
+\label{spectral-theorem:exr:mercer-rkhs}
+Prove \cref{spectral-theorem:cor:mercer-rkhs}, using
+\cref{rkhs:exr:feature-rkhs}.
+\end{exercise}
+
+\begin{exercise}[Filter factors]
+\label{spectral-theorem:exr:filters}
+Let $T$ be compact with singular value decomposition $(\sigma_n,v_n,w_n)$, and
+$\alpha>0$. Show that the Tikhonov solution of
+\cref{hilbert-operators:exr:tikhonov} is
+$x_\alpha=\sum_n\frac{\sigma_n}{\sigma_n^2+\alpha}\inner y{w_n}v_n$, compare with
+the truncated SVD solution $\sum_{n\le N}\sigma_n^{-1}\inner y{w_n}v_n$, and
+interpret for kernel ridge regression.
+\end{exercise}
+
+\begin{exercise}[Kernel PCA]
+\label{spectral-theorem:exr:kpca}
+In the setting of kernel PCA, show that $f=\sum_j\alpha_jk_{x_j}$ satisfies
+$Cf=\lambda f$ whenever $K\alpha=m\lambda\alpha$, and that then
+$\norm f_H^2=m\lambda\norm\alpha^2$.
+\end{exercise}
+
+\begin{exercise}[A self-adjoint operator without eigenvalues]
+\label{spectral-theorem:exr:no-eigen}
+Show that $(Mf)(t)=tf(t)$ on $L^2[0,1]$ is self-adjoint, positive, has no
+eigenvalues, and has spectrum $[0,1]$. Why does this not contradict the
+spectral theorem?
+\end{exercise}
