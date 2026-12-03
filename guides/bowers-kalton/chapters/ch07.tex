@@ -1,1 +1,414 @@
-\chapter{Placeholder 7}
+% Reading guide to Bowers & Kalton, Chapter 7: Hilbert space theory
+\chapter{Hilbert Space Theory}
+\label{bk7}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.36\linewidth}@{}}
+\toprule
+B\&K & Topic & The book \\
+\midrule
+7.1 & inner products, Cauchy--Schwarz (Theorem~7.2), parallelogram law and
+      polarisation (Theorem~7.10); closest points and projections (Lemma~7.11,
+      Proposition~7.13, Definition~7.14, Lemma~7.15); Riesz--Fr\'echet (Theorem~7.16) &
+  Chapter~\bookref{ch:inner-products}: Theorems~\bookref{inner-products:thm:cs},
+  \bookref{inner-products:thm:closest}, \bookref{inner-products:thm:projection},
+  \bookref{inner-products:thm:riesz} \\
+7.2 & adjoints and hermitian operators (Definitions~7.18, 7.19); orthonormal bases,
+      Bessel, Parseval (Definitions~7.21, 7.24, Theorems~7.23, 7.25); separable
+      Hilbert spaces (Corollary~7.26, Theorem~7.28); the Fourier basis (Example~7.29);
+      the spectral theorem for compact hermitian operators (Theorem~7.30) &
+  Theorem~\bookref{hilbert-operators:thm:adjoint},
+  Chapter~\bookref{ch:orthonormal-bases},
+  Theorem~\bookref{orthonormal-bases:thm:trig},
+  Theorem~\bookref{spectral-theorem:thm:spectral} \\
+7.3 & Hilbert--Schmidt integral operators (Definitions~7.35, 7.36,
+      Propositions~7.37, 7.38, Theorem~7.39) &
+  Section~\bookref{spectral-theorem:sec:hs} \\
+7.4 & Sturm--Liouville systems (Example~7.40, Theorem~7.41); the sine basis
+      (Example~7.42, Theorem~7.43) &
+  Section~\bookref{integral-equations:sec:sturm-liouville},
+  Example~\bookref{integral-equations:ex:sine} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Bowers and Kalton do differently}
+% =====================================================================
+
+\paragraph{One chapter.} B\&K compress into one chapter what the book spreads over
+Chapters~\bookref{ch:inner-products}--\bookref{ch:hilbert-operators},
+\bookref{ch:spectral-theorem} and~\bookref{ch:integral-equations}. Their goal is the spectral
+theorem for compact hermitian operators and its use for Sturm--Liouville problems with
+Dirichlet conditions; the book adds the singular value decomposition, Mercer's theorem,
+reproducing kernels and the weak formulation.
+
+\paragraph{Uniform convexity.} Exercises~7.25--7.27 prove that Hilbert spaces and $L_p$,
+$p>2$, are uniformly convex, and that uniformly convex spaces are reflexive (Milman--Pettis).
+The book does not treat uniform convexity.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Signs in Exercise~7.5]
+With B\&K's convention (linear in the first variable),
+$(Ax,y)=\frac14\sum_{k=0}^3i^k(A(x+i^ky),x+i^ky)$: the term in $x+iy$ carries $+i$ and the term
+in $x-iy$ carries $-i$, as in Proposition~\bookref{hilbert-operators:prop:quadratic}. With the
+opposite signs the right side is $(Ay,x)$; check with $H=\C$, $A=I$, $x=1$, $y=i$.
+\end{pitfall}
+
+\begin{pitfall}[Exercises~7.7 and~7.10 in complex spaces]
+$\norm A=\sup_{\norm x\le1}\abs{(Ax,x)}$ is false for general operators on a complex space: for
+$Ae_1=0$, $Ae_2=e_1$ on $\C^2$ the right side is $\frac12$. It holds for hermitian (indeed normal)
+$A$; in general the supremum lies between $\frac12\norm A$ and $\norm A$. Likewise an isometry of
+a complex Hilbert space fixing $0$ need only be real-linear: $z\mapsto\bar z$ on $\C$.
+\end{pitfall}
+
+\begin{pitfall}[Exercise~7.18]
+The printed boundary conditions $y(0)=y(2\pi)=1$ do not single out the exponentials; the
+natural conditions on the circle are periodic. We solve the printed problem and then prove the
+basis property from the periodic problem $-y''+y=f$.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{bkexercise}{7.1}{Equality in the triangle inequality}
+For non-zero $x$, $y$ in a Hilbert space, $\norm{x+y}=\norm x+\norm y$ iff $y=cx$ with $c>0$.
+\end{bkexercise}
+\solutionhead
+$\norm{x+y}^2=\norm x^2+2\operatorname{Re}(x,y)+\norm y^2$, so equality holds iff
+$\operatorname{Re}(x,y)=\norm x\norm y$. Since $\operatorname{Re}(x,y)\le\abs{(x,y)}\le\norm x\norm y$,
+this forces equality in Cauchy--Schwarz, so $y=cx$: indeed $z=y-\frac{(y,x)}{\norm x^2}x$ is
+orthogonal to $x$ and $\norm z^2=\norm y^2-\abs{(y,x)}^2/\norm x^2=0$. Then
+$\operatorname{Re}(x,cx)=\operatorname{Re}(\bar c)\norm x^2=\abs c\norm x^2$ forces $c\ge0$, and $c\ne0$ as
+$y\ne0$. The converse is immediate.
+
+\begin{bkexercise}{7.2}{Algebra of adjoints}
+$(T+S)^*=T^*+S^*$, $(\alpha T)^*=\bar\alpha T^*$, $(ST)^*=T^*S^*$.
+\end{bkexercise}
+\solutionhead
+For all $x$, $y$: $((T+S)x,y)=(x,T^*y+S^*y)$, $(\alpha Tx,y)=(x,\bar\alpha T^*y)$ and
+$(STx,y)=(Tx,S^*y)=(x,T^*S^*y)$. The adjoint is unique (Example~7.8).
+
+\begin{bkexercise}{7.3}{Products of hermitian operators}
+For hermitian $T$, $S$, $TS$ is hermitian iff $TS=ST$.
+\end{bkexercise}
+\solutionhead
+$(TS)^*=S^*T^*=ST$ by Exercise~7.2, so $(TS)^*=TS$ iff $ST=TS$.
+
+\begin{bkexercise}{7.4}{The parallelogram law characterises inner products}
+A normed space satisfying the parallelogram law is an inner product space.
+\end{bkexercise}
+\solutionhead
+\emph{Real case} (Exercise~\bookref{inner-products:exr:jvn}). Let
+$R(x,y)=\frac14(\norm{x+y}^2-\norm{x-y}^2)$; it is symmetric, $R(x,x)=\norm x^2$, $R(-x,y)=-R(x,y)$
+and $R(0,y)=0$. Applying the parallelogram law to $u+w,v$ and to $u-w,v$ and subtracting,
+\[
+  R(u+v,w)+R(u-v,w)=2R(u,w).
+\]
+With $u=v$ this gives $R(2u,w)=2R(u,w)$; with $u=\frac{x+x'}2$, $v=\frac{x-x'}2$ it gives
+$R(x,w)+R(x',w)=R(x+x',w)$. So $R(nx,y)=nR(x,y)$ for $n\in\Z$, hence $R(qx,y)=qR(x,y)$ for
+$q\in\mathbb Q$, and by continuity of $R$ in $x$, for all real $q$. Thus $R$ is an inner product
+inducing the norm.
+
+\emph{Complex case.} The real case applies to $X$ as a real space. Let
+$(x,y)=\frac14\sum_{k=0}^3i^k\norm{x+i^ky}^2=R(x,y)+iR(x,iy)$. Since $\norm{ix\pm iy}=\norm{x\pm y}$,
+$R(ix,iy)=R(x,y)$, hence $R(ix,y)=R(i\cdot ix,iy)=-R(x,iy)$. Then
+$(ix,y)=R(ix,y)+iR(x,y)=i(x,y)$, so $(\cdot,y)$ is complex-linear;
+$(y,x)=R(x,y)+iR(ix,y)=\overline{(x,y)}$; and $R(x,ix)=\frac14(\abs{1+i}^2-\abs{1-i}^2)\norm x^2=0$, so
+$(x,x)=\norm x^2$.
+
+\begin{bkexercise}{7.5}{Polarisation for operators}
+Express $(Ax,y)$ through the values of $(Az,z)$.
+\end{bkexercise}
+\solutionhead
+For a scalar $\alpha$,
+$(A(x+\alpha y),x+\alpha y)=(Ax,x)+\bar\alpha(Ax,y)+\alpha(Ay,x)+\abs\alpha^2(Ay,y)$. Taking
+$\alpha=\pm1$ and subtracting gives $2(Ax,y)+2(Ay,x)$; taking $\alpha=\pm i$ and subtracting gives
+$-2i(Ax,y)+2i(Ay,x)$. Multiplying the second by $i$ and adding,
+\[
+  (Ax,y)=\tfrac14\bigl[(A(x+y),x+y)-(A(x-y),x-y)+i(A(x+iy),x+iy)-i(A(x-iy),x-iy)\bigr].
+\]
+(See the pitfall above for the signs.)
+
+\begin{bkexercise}{7.6}{Operators determined by their forms}
+(a) If $(Ax,y)=(Bx,y)$ for all $x,y$ then $A=B$. (b) In a complex space, $(Ax,x)=(Bx,x)$ for all
+$x$ suffices. (c) What is needed in a real space?
+\end{bkexercise}
+\solutionhead
+(a) $((A-B)x,y)=0$ for all $y$; take $y=(A-B)x$. (b) Apply Exercise~7.5 to $C=A-B$: all
+$(Cx,y)$ vanish, and use (a). (c) It suffices that $A$ and $B$ be hermitian (more generally,
+that $C=A-B$ be symmetric): then $(C(x+y),x+y)-(C(x-y),x-y)=2(Cx,y)+2(Cy,x)=4(Cx,y)$. Some
+assumption is needed: the rotation $A(x_1,x_2)=(-x_2,x_1)$ of $\R^2$ has $(Ax,x)=0$ but $A\ne0$.
+
+\begin{bkexercise}{7.7}{The norm through the quadratic form}
+$\norm A=\sup_{x\in B_H}\abs{(Ax,x)}$ (for hermitian $A$; see the pitfall).
+\end{bkexercise}
+\solutionhead
+Let $M=\sup_{x\in B_H}\abs{(Ax,x)}$; clearly $M\le\norm A$. If $A$ is hermitian (real or complex
+space), $(Ay,x)=\overline{(Ax,y)}$, so for unit $x$, $y$,
+\[
+  4\operatorname{Re}(Ax,y)=(A(x+y),x+y)-(A(x-y),x-y)\le M(\norm{x+y}^2+\norm{x-y}^2)=4M.
+\]
+Replacing $y$ by $e^{i\theta}y$ gives $\abs{(Ax,y)}\le M$, and taking $y=Ax/\norm{Ax}$ gives
+$\norm{Ax}\le M$. So $\norm A=M$ (Theorem~\bookref{hilbert-operators:thm:sa-norm}). For an
+arbitrary $A$ on a complex space, Exercise~7.5 gives $4\abs{(Ax,y)}\le M\sum_k\norm{x+i^ky}^2=8M$
+for unit vectors, so $M\le\norm A\le2M$, and the example in the pitfall shows that $2$ is
+attained.
+
+\begin{bkexercise}{7.8}{Hermitian iff real form}
+On a complex Hilbert space, $T=T^*$ iff $(Tx,x)\in\R$ for all $x$.
+\end{bkexercise}
+\solutionhead
+If $T=T^*$, $(Tx,x)=(x,Tx)=\overline{(Tx,x)}$. Conversely, $(T^*x,x)=(x,Tx)=\overline{(Tx,x)}=(Tx,x)$
+for all $x$, so $T^*=T$ by Exercise~7.6(b).
+
+\begin{bkexercise}{7.9}{The $C^*$-identity}
+$\norm{T^*T}=\norm T^2$.
+\end{bkexercise}
+\solutionhead
+$\norm{T^*T}\le\norm{T^*}\norm T=\norm T^2$. Conversely
+$\norm{Tx}^2=(T^*Tx,x)\le\norm{T^*T}\norm x^2$.
+
+\begin{bkexercise}{7.10}{Isometries fixing $0$ are linear}
+If $T(0)=0$ and $\norm{Tx-Ty}=\norm{x-y}$, $T$ is a linear isometry (real spaces; see the pitfall).
+\end{bkexercise}
+\solutionhead
+With $y=0$, $\norm{Tx}=\norm x$. Then
+$(Tx,Ty)=\frac12(\norm{Tx}^2+\norm{Ty}^2-\norm{Tx-Ty}^2)=(x,y)$. Expanding,
+\[
+  \norm{T(x+y)-Tx-Ty}^2=\norm{(x+y)-x-y}^2=0,
+\]
+because every inner product of images equals the corresponding inner product of the points.
+Likewise $\norm{T(\alpha x)-\alpha Tx}^2=\alpha^2\norm x^2+\alpha^2\norm x^2-2\alpha(T(\alpha x),Tx)=0$
+for real $\alpha$. In a complex space the same computation with the real inner product
+$\operatorname{Re}(\cdot,\cdot)$ shows that $T$ is real-linear.
+
+\begin{bkexercise}{7.11}{Operator adjoint and Hilbert adjoint}
+$v_{T_O^*\phi}=T_A^*v_\phi$.
+\end{bkexercise}
+\solutionhead
+$(T_O^*\phi)(x)=\phi(Tx)=(Tx,v_\phi)=(x,T_A^*v_\phi)$ for all $x$, so the Riesz vector of $T_O^*\phi$
+is $T_A^*v_\phi$.
+
+\begin{bkexercise}{7.12}{Orthogonal complements}
+$H=V\oplus V^\perp$ for $V$ closed.
+\end{bkexercise}
+\solutionhead
+Let $Px$ be the closest point of $V$ to $x$ (Lemma~7.11); $x-Px\perp V$ (Lemma~7.15), so
+$x=Px+(x-Px)\in V+V^\perp$. If $z\in V\cap V^\perp$, $(z,z)=0$. As
+$\norm x^2=\norm{Px}^2+\norm{x-Px}^2$, the decomposition is also a topological (indeed orthogonal)
+direct sum (Theorem~\bookref{inner-products:thm:projection}).
+
+\begin{bkexercise}{7.13}{The double complement}
+$(V^\perp)^\perp=V$ for closed $V$; in general $(V^\perp)^\perp=\cl V$.
+\end{bkexercise}
+\solutionhead
+$V\subseteq V^{\perp\perp}$ always. If $V$ is closed and $x\in V^{\perp\perp}$, write $x=v+w$ with
+$v\in V$, $w\in V^\perp$; then $w=x-v\in V^{\perp\perp}$ too, so $(w,w)=0$ and $x=v$. For any $V$,
+$V^\perp=(\cl V)^\perp$ by continuity of the inner product, so $V^{\perp\perp}=\cl V$.
+
+\begin{bkexercise}{7.14}{Continuity of the inner product}
+If $x_n\to x$ and $y_n\to y$, then $(x_n,y_n)\to(x,y)$.
+\end{bkexercise}
+\solutionhead
+$\abs{(x_n,y_n)-(x,y)}\le\norm{x_n-x}\norm{y_n}+\norm x\norm{y_n-y}\to0$, $(y_n)$ being bounded.
+
+\begin{bkexercise}{7.15}{Hellinger--Toeplitz}
+A linear $T$ with $(Tx,y)=(x,Ty)$ for all $x$, $y$ is bounded.
+\end{bkexercise}
+\solutionhead
+If $x_n\to x$ and $Tx_n\to z$, then for every $y$,
+$(z,y)=\lim(Tx_n,y)=\lim(x_n,Ty)=(x,Ty)=(Tx,y)$, so $z=Tx$. The graph is closed, and $T$ is
+bounded by the closed graph theorem
+(Exercise~\bookref{hilbert-operators:exr:hellinger}).
+
+\begin{bkexercise}{7.16}{Almost parallel unit vectors}
+If $x_n,y_n\in B_H$ and $(x_n,y_n)\to1$, then $\norm{x_n-y_n}\to0$.
+\end{bkexercise}
+\solutionhead
+$\norm{x_n-y_n}^2=\norm{x_n}^2+\norm{y_n}^2-2\operatorname{Re}(x_n,y_n)\le2-2\operatorname{Re}(x_n,y_n)\to0$.
+
+\begin{bkexercise}{7.17}{Weak continuity of the inner product}
+On an infinite-dimensional $H$, $(\cdot,\cdot)$ is separately but not jointly weakly continuous.
+\end{bkexercise}
+\solutionhead
+$x\mapsto(x,y)$ is a continuous linear functional, hence weakly continuous, and
+$y\mapsto(x,y)$ is its conjugate counterpart. Let $(e_n)$ be orthonormal; $e_n\rightharpoonup0$ by
+Bessel's inequality, so $(e_n,e_n)\to(0,0)$ in $(H,w)\times(H,w)$. Joint continuity would give
+$(e_n,e_n)\to0$, but $(e_n,e_n)=1$.
+
+\begin{bkexercise}{7.18}{The exponential basis from an ODE}
+Solve $y''+\lambda^2y=0$, $y(0)=y(2\pi)=1$, and show that $(e^{in\theta})_{n\in\Z}$ is an
+orthonormal basis of $L_2(\mathbb T,\frac{d\theta}{2\pi})$.
+\end{bkexercise}
+\solutionhead
+\emph{The printed problem.} For $\lambda=0$, $y=1+B\theta$ and $y(2\pi)=1$ forces $y=1$. For
+$\lambda\ne0$, $y=A\cos\lambda\theta+B\sin\lambda\theta$, $A=1$, and $\cos2\pi\lambda+B\sin2\pi\lambda=1$.
+If $2\lambda\notin\Z$ the unique solution is $y=\cos\lambda(\theta-\pi)/\cos\pi\lambda$. If
+$\lambda\in\Z\setminus\{0\}$, every $y=\cos\lambda\theta+B\sin\lambda\theta$ works: these are the
+$2\pi$-periodic solutions, combinations of $e^{\pm i\lambda\theta}$. If $\lambda\in\Z+\frac12$ there is
+no solution. Periodicity is what distinguishes the integers, and we now use it.
+
+\emph{A compact hermitian operator.} Let $g(s)=\frac{\cosh(s-\pi)}{2\sinh\pi}$ for $s\in[0,2\pi]$,
+extended $2\pi$-periodically; $g$ is continuous, even ($g(2\pi-s)=g(s)$), $g''=g$ on $(0,2\pi)$ and
+$g'(0^+)-g'(2\pi^-)=-1$. The kernel $K(\theta,t)=g(\theta-t)$ is continuous and symmetric, so
+$Tf(\theta)=\int_0^{2\pi}g(\theta-t)f(t)\,dt$ is a compact hermitian (Hilbert--Schmidt) operator
+on $L_2(0,2\pi)$.
+
+\emph{The $e_n$ are eigenvectors.} By periodicity $Te_n=c_ne_n$ with
+$c_n=\int_0^{2\pi}g(s)e^{-ins}\,ds$. Integrating by parts twice, using $g''=g$, the jump of $g'$ and
+the periodicity of $g$: $c_n=\int_0^{2\pi}g''e^{-ins}=1-n^2c_n$, so $c_n=\frac1{1+n^2}$.
+
+\emph{There are no other eigenvectors.} For continuous $f$ and $\theta\in[0,2\pi]$,
+\[
+  u(\theta)=Tf(\theta)=\int_0^\theta g(\theta-t)f(t)\,dt+\int_\theta^{2\pi}g(\theta-t+2\pi)f(t)\,dt,
+\]
+with $g$ smooth on $[0,2\pi]$. Differentiating twice (the boundary terms cancel the first time
+since $g(0)=g(2\pi)$, and contribute $(g'(0)-g'(2\pi))f(\theta)=-f(\theta)$ the second time) gives
+$u\in C^2$, $2\pi$-periodic with its derivatives, and $-u''+u=f$. If $Tf=\mu f$ with $\mu\ne0$, then
+$f=Tf/\mu$ is continuous, hence $C^2$, and $f''=(1-\frac1\mu)f$ with $f$, $f'$ periodic. Such an
+$f$ is $0$ unless $1-\frac1\mu=-k^2$ with $k\in\{0,1,2,\dots\}$, and then
+$f\in\operatorname{span}\{e^{ik\theta},e^{-ik\theta}\}$. Also $\ker T=\{0\}$: if $Tf=0$, then for every
+$2\pi$-periodic $h\in C^2$, $h=T(-h''+h)$ (the difference $v$ solves $v''=v$ periodically, so
+$v=0$), so $(f,h)=(f,T(-h''+h))=(Tf,-h''+h)=0$; such $h$ are dense in $L_2$, so $f=0$.
+
+\emph{Conclusion.} By the spectral theorem (Theorem~7.30), $L_2$ is the closed span of $\ker T$
+and the eigenvectors for non-zero eigenvalues, that is, of the $e_n$. They are orthonormal for
+$\frac{d\theta}{2\pi}$, so they form an orthonormal basis. (Compare
+Theorem~\bookref{orthonormal-bases:thm:trig}, proved with Fej\'er's theorem.)
+
+\begin{bkexercise}{7.19}{$\sum1/n^2=\pi^2/6$ twice}
+(a) with $f(x)=x$ on $[0,\pi)$ and the sine basis; (b) with $f(\theta)=\theta$ on $[0,2\pi)$ and the
+exponential basis.
+\end{bkexercise}
+\solutionhead
+(a) $\int_0^\pi x\sin nx\,dx=\frac{\pi(-1)^{n+1}}n$, so the coefficients of $x$ in the basis
+$\sqrt{2/\pi}\sin nx$ have squares $\frac2\pi\cdot\frac{\pi^2}{n^2}$. Parseval:
+$\frac{\pi^3}3=\int_0^\pi x^2=2\pi\sum\frac1{n^2}$.
+
+(b) $\frac1{2\pi}\int_0^{2\pi}\theta^2\,d\theta=\frac{4\pi^2}3$; $(f,e_0)=\pi$; for $n\ne0$, integrating
+by parts, $(f,e_n)=\frac1{2\pi}\bigl[\frac{\theta e^{-in\theta}}{-in}\bigr]_0^{2\pi}=\frac in$. Parseval:
+$\frac{4\pi^2}3=\pi^2+2\sum_{n\ge1}\frac1{n^2}$. (Compare
+Example~\bookref{orthonormal-bases:ex:basel}.)
+
+\begin{bkexercise}{7.20}{Trace and eigenvalues}
+For the kernel (7.23), $\int_0^\pi K(x,x)\,dx=\sum_n\lambda_n$.
+\end{bkexercise}
+\solutionhead
+$K(x,x)=\frac1\pi x(x-\pi)$, so $\int_0^\pi K(x,x)\,dx=\frac1\pi\bigl(\frac{\pi^3}3-\frac{\pi^3}2\bigr)
+=-\frac{\pi^2}6$, while $\sum_n\lambda_n=-\sum_n\frac1{n^2}=-\frac{\pi^2}6$ by Exercise~7.19.
+
+\begin{bkexercise}{7.21}{$\sum1/n^4=\pi^4/90$}
+Compute the integral in (7.26).
+\end{bkexercise}
+\solutionhead
+By Theorem~7.39 and (7.25), $\sum_n\frac1{n^4}=\int_0^\pi\!\!\int_0^\pi\abs{K}^2=I_1+I_2$, with
+\[
+  I_1=\frac1{\pi^2}\int_0^\pi(x-\pi)^2\frac{x^3}3\,dx,\qquad
+  I_2=\frac1{\pi^2}\int_0^\pi x^2\frac{(\pi-x)^3}3\,dx .
+\]
+The substitution $x\mapsto\pi-x$ shows $I_2=I_1$, and
+$\int_0^\pi x^3(\pi-x)^2\,dx=\pi^6B(4,3)=\pi^6\frac{3!\,2!}{6!}=\frac{\pi^6}{60}$. So
+$I_1+I_2=\frac2{\pi^2}\cdot\frac{\pi^6}{180}=\frac{\pi^4}{90}$. (Compare
+Exercise~\bookref{orthonormal-bases:exr:zeta4}.)
+
+\begin{bkexercise}{7.22}{Change of measure}
+For probability measures $\mu\ll\nu$ with $\phi=d\mu/d\nu$, $Vf=\sqrt\phi f$ is an isometry
+$L_2(\mu)\to L_2(\nu)$, onto iff $\nu\ll\mu$.
+\end{bkexercise}
+\solutionhead
+$\int\abs{\sqrt\phi f}^2d\nu=\int\abs f^2\phi\,d\nu=\int\abs f^2d\mu$. It is well defined: if $f=0$
+$\mu$-a.e., then $\int_{\{f\ne0\}}\phi\,d\nu=0$, so $\phi=0$ $\nu$-a.e.\ on $\{f\ne0\}$ and $\sqrt\phi f=0$
+$\nu$-a.e. If $\nu\ll\mu$: $\mu(\phi=0)=\int_{\{\phi=0\}}\phi\,d\nu=0$, so $\nu(\phi=0)=0$; for
+$g\in L_2(\nu)$, $f=g/\sqrt\phi$ is defined $\nu$-a.e., hence $\mu$-a.e., with $\int\abs f^2d\mu=
+\int\abs g^2d\nu$ and $Vf=g$. Conversely, if $V$ is onto, $\sqrt\phi f=1$ $\nu$-a.e.\ for some $f$, so
+$\phi>0$ $\nu$-a.e.; if $\mu(A)=0$ then $\int_A\phi\,d\nu=0$ forces $\nu(A)=0$.
+
+\begin{bkexercise}{7.23}{A Sobolev-type Hilbert space}
+On $H=\{f$ absolutely continuous, $f(0)=0$, $f'\in L_2\}$: (a) $(f,g)=\int_0^1f'g'$ is a complete
+inner product; (b) $Tf=f'$ is an isomorphism onto $L_2(0,1)$; (c) $f\mapsto f(a)$ is bounded;
+find its representer.
+\end{bkexercise}
+\solutionhead
+(b) $T$ is linear and $\norm{Tf}_2^2=(f,f)$. It is onto: for $h\in L_2\subseteq L_1$,
+$F(x)=\int_0^xh$ is absolutely continuous with $F'=h$ almost everywhere and $F(0)=0$
+(\emph{Measure Theory}, Chapter~10); so $T^{-1}h(x)=\int_0^xh$.
+
+(a) $(\cdot,\cdot)$ is bilinear and symmetric, and $(f,f)=0$ gives $f'=0$ a.e., so
+$f(x)=\int_0^xf'=0$. $H$ is isometric to $L_2$ by (b), hence complete.
+
+(c) $f(a)=\int_0^af'=\int_0^1f'\mathbf1_{[0,a]}$, so $\abs{f(a)}\le\sqrt a\norm f$ and
+$f(a)=(f,\phi_a)$ with $\phi_a'=\mathbf1_{[0,a]}$, $\phi_a(0)=0$: $\phi_a(x)=\min(x,a)$. So $H$ is a
+reproducing kernel Hilbert space with kernel $\min(x,a)$, the covariance of Brownian motion
+(compare Exercise~\bookref{spectral-theorem:exr:brownian}).
+
+\begin{bkexercise}{7.24}{Compact operators are approximable}
+A compact operator on a Hilbert space is a norm limit of finite-rank operators.
+\end{bkexercise}
+\solutionhead
+$T(B_H)$ is relatively compact, hence separable, so $M=\cl{\operatorname{ran}T}$ is separable and
+has an orthonormal basis $(e_k)$ (finite or countable; if finite, $T$ has finite rank). Let $P_n$ be
+the orthogonal projection onto $\operatorname{span}\{e_1,\dots,e_n\}$; $\norm{P_n}\le1$ and $P_ny\to y$ for
+$y\in M$. As in Exercise~6.13, the convergence is uniform on the compact set $\cl{T(B_H)}$, so
+$\norm{P_nT-T}\to0$, and $P_nT$ has finite rank. (This is
+Theorem~\bookref{compact-operators:thm:finite-rank}.)
+
+\begin{bkexercise}{7.25}{Hilbert spaces are uniformly convex}
+For $\eps>0$ there is $\delta>0$ such that $\norm x,\norm y\le1$ and $\norm{x+y}>2-\delta$ imply
+$\norm{x-y}<\eps$.
+\end{bkexercise}
+\solutionhead
+Given $\eps$, let $\delta=\eps^2/4$. If $\norm x,\norm y\le1$ and $\norm{x+y}>2-\delta$, the
+parallelogram law gives $\norm{x-y}^2=2\norm x^2+2\norm y^2-\norm{x+y}^2<4-(2-\delta)^2<4\delta=\eps^2$.
+
+\begin{bkexercise}{7.26}{Milman--Pettis}
+Uniformly convex spaces are reflexive, in steps (a)--(d).
+\end{bkexercise}
+\solutionhead
+We take real scalars (for complex ones apply the argument to real parts).
+
+(a) $j(X)$ is a closed proper subspace of $X^{**}$ (Exercise~3.5). Riesz's lemma (Lemma~6.34)
+gives $x^{**}$ with $\norm{x^{**}}=1$ and $d(x^{**},X)>1-\eps$.
+
+(b) $\norm{x^{**}}=1$ is a supremum over $B_{X^*}$, so some unit $x^*$ has $x^{**}(x^*)>1-\frac\eps2$, and
+some $x\in B_X$ has $x^*(x)>1-\frac\eps2$. The norm of $x^{**}-x$ in $X^{**}$ is also a supremum over
+$B_{X^*}$ and exceeds $1-\eps$; so some $y^*\in B_{X^*}$ (normalised, which only increases the value)
+has $y^*(x^{**}-x)=x^{**}(y^*)-y^*(x)>1-\eps$.
+
+(c) The set $\{z^{**}:z^{**}(x^*)>1-\frac\eps2,\ z^{**}(y^*)-y^*(x)>1-\eps\}$ is weak$^*$ open and contains
+$x^{**}$; by Goldstine's theorem it contains some $y\in B_X$. Then $x^*(y)>1-\frac\eps2$ and
+$y^*(y-x)>1-\eps$, so $\norm{x+y}\ge x^*(x+y)>2-\eps$ and $\norm{x-y}\ge y^*(y-x)>1-\eps$.
+
+(d) Let $X$ be uniformly convex and $\delta$ correspond to $\frac12$: $\norm x,\norm y\le1$ and
+$\norm{x+y}>2-\delta$ imply $\norm{x-y}<\frac12$. If $X$ were not reflexive, (a)--(c) with
+$\eps=\min(\delta,\frac12)$ would give $x,y\in B_X$ with $\norm{x+y}>2-\delta$ and $\norm{x-y}>\frac12$.
+
+\begin{bkexercise}{7.27}{$L_p$ is uniformly convex for $p>2$}
+(a) $\frac12(\abs{1+t}^p+\abs{1-t}^p)\ge1+c^p\abs t^p$; (b) $\frac12(\norm{f+g}_p^p+\norm{f-g}_p^p)\ge
+\norm f_p^p+c^p\norm g_p^p$; (c) $L_p(0,1)$ is uniformly convex (real scalars).
+\end{bkexercise}
+\solutionhead
+(a) Let $\Phi(t)=\abs{1+t}^p+\abs{1-t}^p$, even, and $h(t)=(\Phi(t)-2)/t^p$ for $t>0$. By strict
+convexity of $\abs\cdot^p$, $\Phi(t)>2$, so $h>0$; $h$ is continuous; $h(t)\to2$ as $t\to\infty$. For
+$0<t<1$, $\Phi''(t)=p(p-1)((1+t)^{p-2}+(1-t)^{p-2})\ge p(p-1)$ and $\Phi(0)=2$, $\Phi'(0)=0$, so
+$h(t)\ge\frac{p(p-1)}2t^{2-p}\to\infty$ as $t\to0$ (here $p>2$). Hence $m=\inf_{t>0}h(t)>0$, and
+$m\le2$. With $c^p=\frac m2\le1$, $\frac12\Phi(t)\ge1+c^p\abs t^p$ for all $t$.
+
+(b) For reals $a\ne0$, $b$, apply (a) with $t=b/a$ and multiply by $\abs a^p$:
+$\frac12(\abs{a+b}^p+\abs{a-b}^p)\ge\abs a^p+c^p\abs b^p$; for $a=0$ this reads $\abs b^p\ge c^p\abs b^p$,
+true as $c^p\le1$. Put $a=f(s)$, $b=g(s)$ and integrate.
+
+(c) Let $\norm x_p,\norm y_p\le1$, $\norm{x+y}_p>2-\delta$. Apply (b) to $f=\frac{x+y}2$, $g=\frac{x-y}2$:
+\[
+  c^p\Bigl\|\frac{x-y}2\Bigr\|_p^p\le\frac12(\norm x_p^p+\norm y_p^p)-\Bigl\|\frac{x+y}2\Bigr\|_p^p
+  \le1-\Bigl(1-\frac\delta2\Bigr)^p.
+\]
+Given $\eps$, choose $\delta$ with $1-(1-\frac\delta2)^p<c^p(\frac\eps2)^p$; then $\norm{x-y}_p<\eps$.
