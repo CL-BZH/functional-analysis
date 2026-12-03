@@ -1,2 +1,123 @@
 % Solutions to the exercises of Chapter 15: Optimisation in Function Spaces
-% (none yet: the chapter is not written)
+\solchapter{ch:optimisation}{Optimisation in Function Spaces}
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:second-order}
+$q(x)=\sum_kx_k^2/k^2=\inner{Dx}x$ with $D$ the bounded diagonal operator with
+entries $k^{-2}$, and $r(x)=\sum_kx_k^4$ is the restriction to the diagonal of the
+bounded $4$-linear form $\sum_kx_ky_kz_kw_k$ (bounded by Cauchy--Schwarz and
+$\norm\cdot_4\le\norm\cdot_2$); both are $\Cont^\infty$, so $f=q-r$ is $\Cont^2$, with
+$f'(0)=0$ and $f''(0)(h,h)=2\sum_kh_k^2/k^2>0$ for $h\ne0$ ($r''(0)=0$). But
+$f(te_k)=\frac{t^2}{k^2}-t^4<0$ for $t>\frac1k$; the points $\frac2ke_k$ tend to $0$
+and have $f<0=f(0)$. So $0$ is not a local minimum. The uniform bound
+$f''(0)(h,h)\ge c\norm h^2$ fails since $f''(0)(e_k,e_k)=2/k^2\to0$.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:shortest}
+$F''(\eta)=(1+\eta^2)^{-3/2}>0$, so $F$ is strictly convex. The Euler--Lagrange
+equation says $F_\eta=x'/\sqrt{1+x'^2}$ is constant; as $\eta\mapsto\eta/\sqrt{1+\eta^2}$
+is injective, $x'$ is constant and $x$ is the affine function through the end
+points. By convexity it is a minimum (Theorem~\ref*{book-optimisation:thm:euler-lagrange}).
+If $y\ne x$ is another admissible graph, then $y'\ne x'$ on some interval (both
+have the same value at $a$), and strict convexity gives
+$F(\frac{x'+y'}2)<\frac12(F(x')+F(y'))$ there, so
+$I(\frac{x+y}2)<\frac12(I(x)+I(y))=I(x)$ if $I(y)=I(x)$, contradicting
+minimality. So the line is the unique minimiser.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:brachistochrone}
+$F_\eta=\eta/\sqrt{\xi(1+\eta^2)}$, so
+\[
+  F-x'F_\eta=\frac{1+x'^2}{\sqrt{x(1+x'^2)}}-\frac{x'^2}{\sqrt{x(1+x'^2)}}
+  =\frac1{\sqrt{x(1+x'^2)}},
+\]
+and the Beltrami identity says $x(1+x'^2)=c$. For the cycloid,
+$\frac{dx}{d\theta}=r\sin\theta$ and $\frac{dt}{d\theta}=r(1-\cos\theta)$, so
+$x'=\frac{\sin\theta}{1-\cos\theta}$ and
+\[
+  1+x'^2=\frac{(1-\cos\theta)^2+\sin^2\theta}{(1-\cos\theta)^2}=\frac2{1-\cos\theta},
+\]
+whence $x(1+x'^2)=2r$, a constant.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:free}
+$F=\eta^2+\xi^2$ is convex, with $F_\eta=2x'$ and $F_\xi=2x$. A minimiser satisfies
+$x''=x$, $x(0)=1$, and the natural boundary condition $x'(1)=0$. So
+$x=\cosh t+B\sinh t$ with $\sinh1+B\cosh1=0$, that is
+\[
+  x(t)=\cosh t-\tanh(1)\sinh t=\frac{\cosh(1-t)}{\cosh1}.
+\]
+Conversely, for this $x$ and any $h\in\Cont^1$ with $h(0)=0$, integration by parts
+gives $I'(x)h=\int(2x-2x'')h+2x'(1)h(1)=0$, so by convexity $x$ is a minimiser.
+Since $(xx')'=x'^2+xx''=x'^2+x^2$, the minimum is $[xx']_0^1=-x'(0)=\tanh1$.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:wirtinger}
+Work in $X=\{x\in\Cont^1[0,\pi]:x(0)=x(\pi)=0\}$, a Banach space, with
+$f(x)=\int x'^2$ and $g(x)=\int x^2$, so $g'(x)h=2\int xh\ne0$ when $g(x)=1$. At a
+minimiser, Theorem~\ref*{book-optimisation:thm:lagrange} gives
+$\int x'h'=\lambda\int xh$ for all $h\in X$; if $x\in\Cont^2$, integration by parts
+gives $\int(-x''-\lambda x)h=0$ for all $h\in X$, hence $-x''=\lambda x$. With
+$x(0)=x(\pi)=0$ and $x\ne0$, $\lambda=n^2$ and $x=c\sin nt$, $c=\pm\sqrt{2/\pi}$
+from $\int x^2=1$. Then $f(x)=\int x'^2=\lambda\int x^2=n^2$, smallest for $n=1$.
+
+Directly: let $b_n=\frac2\pi\int_0^\pi x\sin(nt)\,dt$. Integrating by parts, with
+$x(0)=x(\pi)=0$, $\frac2\pi\int_0^\pi x'\cos(nt)\,dt=nb_n$ for $n\ge1$. The functions
+$\sqrt{2/\pi}\sin nt$ form an orthonormal basis of $L^2[0,\pi]$
+(Example~\ref*{book-integral-equations:ex:sine}) and the $\sqrt{2/\pi}\cos nt$,
+$n\ge1$, an orthonormal family, so by Parseval and Bessel
+\[
+  \int_0^\pi x^2=\frac\pi2\sum_nb_n^2\le\frac\pi2\sum_nn^2b_n^2\le\int_0^\pi x'^2 .
+\]
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:strong}
+$f$ is bounded below: $f(y)\ge f(0)-\norm{\nabla f(0)}\norm y+\frac\mu2\norm y^2$. Let
+$m=\inf f$. For $x,y$ with midpoint $z$, apply strong convexity at $z$ to $x$ and to
+$y$ and add; as $x-z=-(y-z)=\frac{x-y}2$, the gradient terms cancel:
+\[
+  f(x)+f(y)\ge2f(z)+\frac\mu4\norm{x-y}^2\ge2m+\frac\mu4\norm{x-y}^2 .
+\]
+If $f(x_n)\to m$, then $\frac\mu4\norm{x_n-x_k}^2\le f(x_n)+f(x_k)-2m\to0$, so $(x_n)$ is
+Cauchy and converges to some $x^*$, with $f(x^*)=m$ by continuity. If $x^*$ and $y^*$
+are both minimisers, the inequality gives $\norm{x^*-y^*}=0$.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:quadratic}
+$\nabla f(x)=Ax-b$, and $f(y)-f(x)-\inner{Ax-b}{y-x}=\frac12\inner{A(y-x)}{y-x}\ge
+\frac\mu2\norm{y-x}^2$: strong convexity. $\norm{\nabla f(x)-\nabla f(y)}\le\norm A
+\norm{x-y}\le L\norm{x-y}$. $\sigma(A)\subseteq[\mu,L]$
+(Theorem~\ref*{book-spectrum:thm:hilbert}), so $A$ is invertible and
+$\nabla f(x^*)=0$ for $x^*=A^{-1}b$. Then
+$x_{k+1}-x^*=x_k-x^*-\frac1L(Ax_k-Ax^*)=(I-\frac AL)(x_k-x^*)$. The operator $I-A/L$ is
+self-adjoint with spectrum in $[0,1-\frac\mu L]$, so its norm is at most
+$1-\frac\mu L$, and $\norm{x_k-x^*}\le(1-\frac\mu L)^k\norm{x_0-x^*}$. (This is better than
+the general rate $(1-\frac\mu L)^{k/2}$.)
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:projected}
+By Proposition~\ref*{book-optimisation:prop:variational-inequality} with
+$\eta=\frac1L$, $x^*=P_C(x^*-\frac1L\nabla f(x^*))=T(x^*)$.
+
+\emph{Monotonicity.} Adding the strong convexity inequalities at $x$ and at $y$
+gives $\inner{\nabla f(x)-\nabla f(y)}{x-y}\ge\mu\norm{x-y}^2$.
+
+\emph{Co-coercivity.} Fix $x$ and let $\varphi(y)=f(y)-\inner{\nabla f(x)}y$, convex and
+$L$-smooth, minimal at $y=x$ (its gradient vanishes there). By the descent lemma,
+$\varphi(x)\le\varphi(y-\frac1L\nabla\varphi(y))\le\varphi(y)-\frac1{2L}\norm{\nabla\varphi(y)}^2$,
+that is
+\[
+  f(y)-f(x)-\inner{\nabla f(x)}{y-x}\ge\frac1{2L}\norm{\nabla f(y)-\nabla f(x)}^2 .
+\]
+Adding this to the same inequality with $x$ and $y$ exchanged,
+$\inner{\nabla f(x)-\nabla f(y)}{x-y}\ge\frac1L\norm{\nabla f(x)-\nabla f(y)}^2$.
+
+\emph{Contraction.} With $G(x)=x-\frac1L\nabla f(x)$ and
+$\delta=\inner{\nabla f(x)-\nabla f(y)}{x-y}$,
+\[
+  \norm{G(x)-G(y)}^2=\norm{x-y}^2-\frac2L\delta+\frac1{L^2}\norm{\nabla f(x)-\nabla f(y)}^2
+  \le\norm{x-y}^2-\frac1L\delta\le\Bigl(1-\frac\mu L\Bigr)\norm{x-y}^2 .
+\]
+As $P_C$ is $1$-Lipschitz (Exercise~\ref*{book-inner-products:exr:convex-projections}),
+$T=P_C\circ G$ is a contraction with constant $(1-\frac\mu L)^{1/2}$, and the projected
+gradient iterates converge linearly to $x^*$.

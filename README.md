@@ -79,7 +79,7 @@ sections that Sasane flags as optional.
 | 13 | Integral and Differential Equations | drafted | — | 7.4 | 15, 18 | — |
 | | **Part IV — Calculus and Optimisation** | | | | | |
 | 14 | Differentiation in Normed Spaces | drafted | 3.1 | — | — | MA305 1 |
-| 15 | Optimisation in Function Spaces | planned | 3.2–3.4 | 5.6 (Mazur) | — | MA305 2; Schölkopf & Smola 6 |
+| 15 | Optimisation in Function Spaces | drafted | 3.2–3.4 | 5.6 (Mazur) | — | MA305 2; Schölkopf & Smola 6 |
 | 16 | Optimal Control | planned | — | — | — | MA305 3–5 |
 | | **Part V — Towards Distributions** | | | | | |
 | 17 | A First Look at Distributions | planned | 6.1–6.5 | — | 22–25 | — |
