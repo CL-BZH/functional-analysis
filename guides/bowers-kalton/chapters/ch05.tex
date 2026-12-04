@@ -12,23 +12,25 @@
 B\&K & Topic & The book \\
 \midrule
 5.1 & general topology: bases, compactness, Hausdorff spaces, convergence &
-  \emph{Topology}, Chapters~3--8 \\
+  \emph{Topology}, Chapters~13--17, 20, 21 \\
 5.2 & topological vector spaces; balanced and absorbent neighbourhoods
-      (Lemma~5.8, Propositions~5.9, 5.10, 5.13); local convexity (Definition~5.16) & --- \\
-5.3 & metrizable examples: $\ell_p^2$ and $L_p(0,1)$ for $0<p<1$ (Proposition~5.12,
-      Examples~5.18, 5.19) &
+      (Lemma~5.8, Propositions~5.9, 5.10); the dual space (Definition~5.11) & --- \\
+5.3 & examples: $L_p(0,1)$ for $0<p<1$, $L_0(0,1)$, $\R^\N$ (Examples~A--C,
+      Propositions~5.12, 5.13) &
   Exercise~\bookref{normed-spaces:exr:p-less-one} \\
-5.4 & separation in locally convex spaces (Theorems~5.20, 5.22); topologies from
+5.4 & local convexity (Definitions~5.14, 5.16, Examples~5.18, 5.19); separation in
+      locally convex spaces (Theorems~5.20, 5.22); topologies from
       seminorms (Theorem~5.24); Minkowski functionals (Proposition~5.26); weak and weak$^*$
-      topologies (Definitions~5.27, 5.32, Propositions~5.30, 5.31, 5.34) &
+      topologies (Definitions~5.27, 5.32, Propositions~5.30, 5.31, 5.34); finite
+      dimension (Lemma~5.36, Proposition~5.37); Tychonoff and Banach--Alaoglu
+      (Theorems~5.38, 5.39) &
   Theorem~\bookref{weak-topologies:thm:separation} (normed spaces),
   Lemma~\bookref{weak-topologies:lem:minkowski},
   Section~\bookref{weak-topologies:sec:weak},
-  Section~\bookref{weak-topologies:sec:weak-star} \\
-5.5 & finite dimension (Lemma~5.36, Proposition~5.37); Tychonoff, Banach--Alaoglu,
-      Goldstine (Theorems~5.38--5.40); reflexivity and weak compactness
+  Section~\bookref{weak-topologies:sec:weak-star},
+  Theorem~\bookref{weak-topologies:thm:alaoglu} \\
+5.5 & Goldstine (Theorem~5.40); reflexivity and weak compactness
       (Theorem~5.41); weak continuity of operators (Propositions~5.42, 5.44) &
-  Theorem~\bookref{weak-topologies:thm:alaoglu},
   Theorem~\bookref{weak-topologies:thm:reflexive-compact} \\
 5.6 & Mazur's theorem (Theorem~5.45); minimising convex functions
       (Proposition~5.50) &
@@ -59,10 +61,10 @@ Exercises~5.20--5.22 we use B\&K's Theorem~5.20.
 
 \paragraph{Spaces that are not locally convex.} Section~5.3 shows that $L_p(0,1)$, $0<p<1$,
 is a complete metric vector space with no non-zero continuous linear functional (their
-Example~5.19); Exercises~5.12--5.16 continue this theme with $L_0$.
+Example~A; see also Example~5.19 in Section~5.4); Exercises~5.12--5.16 continue this theme with $L_0$.
 
-\paragraph{Applications.} Haar measure on compact groups (via Kakutani's fixed point
-argument) and the Banach--Stone theorem ($C(K_1)\cong C(K_2)$ isometrically iff
+\paragraph{Applications.} Haar measure on compact groups (via a minimal invariant set,
+Krein--Milman and Milman's theorem) and the Banach--Stone theorem ($C(K_1)\cong C(K_2)$ isometrically iff
 $K_1$, $K_2$ are homeomorphic) are not in the book.
 
 % =====================================================================
@@ -70,7 +72,7 @@ $K_1$, $K_2$ are homeomorphic) are not in the book.
 % =====================================================================
 
 \begin{pitfall}[Extremal sets]
-B\&K's Definition~5.55 calls $F\subseteq K$ extremal if whenever $u,v\in K$ and
+B\&K's Definition~5.55 calls a non-empty compact convex $F\subseteq K$ extremal if whenever $u,v\in K$ and
 $(1-t)u+tv\in F$ for all $t\in(0,1)$, then $u,v\in F$. The more common definition (a
 \emph{face}) asks this when the condition holds for \emph{some} $t\in(0,1)$; a face is
 extremal in their sense. In Exercise~5.27 we prove the stronger, face property.
@@ -434,13 +436,15 @@ continuous. It is a bijection from a compact space (Banach--Alaoglu) to a Hausdo
 homeomorphism (Exercise~5.3). So $\rho$ induces the weak$^*$ topology.
 
 \begin{bkexercise}{5.31}{Norming functionals via Banach--Alaoglu}
-Use the compactness argument of Banach--Alaoglu to find $x^*$ with $\norm{x^*}=1$ and
+Use the Banach--Alaoglu theorem to find $x^*$ with $\norm{x^*}=1$ and
 $x^*(x)=\norm x$.
 \end{bkexercise}
 \solutionhead
 Let $x\ne0$ (the case $x=0$, $X\ne\{0\}$, follows by applying the result to any non-zero
 vector), and real scalars (for complex ones, apply the result to the real space and complexify as in
-Exercise~5.20). Let $P=\prod_{y\in X}[-\norm y,\norm y]$, compact by Tychonoff. For a
+Exercise~5.20). We use the proof of Banach--Alaoglu (Tychonoff's theorem) rather than its
+statement: showing that the relevant closed subsets of $B_{X^*}$ are non-empty would already
+need Hahn--Banach. Let $P=\prod_{y\in X}[-\norm y,\norm y]$, compact by Tychonoff. For a
 finite-dimensional subspace $F\ni x$, let $A_F$ be the set of $g\in P$ with $g(x)=\norm x$ and
 $g(\alpha y+\beta z)=\alpha g(y)+\beta g(z)$ for $y,z\in F$. Each $A_F$ is closed, being defined by
 conditions on finitely many coordinates at a time. Each $A_F$ is non-empty: extending
