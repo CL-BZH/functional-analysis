@@ -70,6 +70,10 @@ orthogonal, in the real case) for surjective ones
 (Proposition~\bookref{hilbert-operators:prop:unitary}).
 \end{pitfall}
 
+\begin{pitfall}[Exercise~3.6]
+As stated it needs $X\ne\{0\}$: if $X=\{0\}$, $\mathcal L(X,Y)=\{0\}$ is complete whatever $Y$ is.
+\end{pitfall}
+
 \begin{pitfall}[Adjoint notation]
 Their $T^*$ is the Banach space adjoint, written $T'$ in the book; on Hilbert spaces
 both use $T^*$ for the Hilbert adjoint, which differs from $T'$ by the conjugate-linear
@@ -191,7 +195,8 @@ $f(x-Tx)\le0$ and $f(Tx-x)\le0$, so $f(Tx)=f(x)$.
 
 \begin{bkexercise}{3.12}{Characterising Banach limits}
 A linear functional $L$ on $\ell_\infty$ is a Banach limit iff $L(\xi)\le
-\limsup_{n\to\infty}\sup_k\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$ for all $\xi$.
+\limsup_{n\to\infty}\sup_k\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$ for all $\xi$. (B\&K write
+$\lim$: the limit exists, as the solution of Exercise~3.13 shows.)
 \end{bkexercise}
 \solutionhead
 Write $s_n(\xi)=\sup_k\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$ and $q(\xi)=\limsup_ns_n(\xi)$.
@@ -202,7 +207,8 @@ $L(\xi)=L(\frac1n\sum_{i=1}^nT^i\xi)$, and the $k$-th term of $\frac1n\sum_{i=1}
 $\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$. So $L(\xi)\le s_n(\xi)$ for every $n$, and $L\le q$.
 
 Conversely let $L\le q$. If $\xi_j\le M+\eps$ for $j>J$, then for $k\ge J$ the averages are at most
-$M+\eps$, and for $k<J$ at most $\frac Jn\norm\xi_\infty+M+\eps$; so
+$M+\eps$, and for $k<J$ at most
+$\frac Jn\norm\xi_\infty+\frac{n-J}n(M+\eps)\le\frac{2J}n\norm\xi_\infty+M+\eps$ (as $\abs M\le\norm\xi_\infty$, for $\eps$ small); so
 $q(\xi)\le\limsup_j\xi_j$. Hence $L(\xi)\le\limsup\xi_j$ and, applied to $-\xi$,
 $L(\xi)\ge\liminf\xi_j$: $L$ is positive and equals the limit on convergent sequences.
 Finally, the averages of $\xi-T\xi$ are $\frac1n(\xi_{k+1}-\xi_{k+n+1})$, at most
