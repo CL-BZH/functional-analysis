@@ -103,7 +103,7 @@ diagonal $u_l$; each $D_lBD_l$ is positive semidefinite
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item The \emph{linear kernel} $x^\top y$ and the \emph{polynomial kernels}
-        $(c+x^\top y)^d$, $c\ge0$, on $\R^d$, by (i) and (iii).
+        $(c+x^\top y)^m$, $c\ge0$, $m\in\N$, on $\R^d$, by (i) and (iii).
   \item The \emph{Gaussian kernel} $k(x,y)=\exp(-\norm{x-y}^2/2\sigma^2)$ on
         $\R^d$: write it as $f(x)\exp(x^\top y/\sigma^2)f(y)$ with
         $f(x)=\exp(-\norm x^2/2\sigma^2)$, and apply (v) and (iv).
@@ -232,7 +232,7 @@ values $f(x_i)$ and its norm.
 \label{rkhs:thm:representer}
 Let $H$ be an RKHS with kernel $k$, $x_1,\dots,x_n\in E$,
 $L\colon\R^n\to\R\cup\{+\infty\}$ any function, and $\Omega\colon[0,\infty)\to\R$
-strictly increasing. Every minimiser of
+strictly increasing. If $J$ below is not identically $+\infty$, every minimiser of
 \[
   J(f)=L\bigl(f(x_1),\dots,f(x_n)\bigr)+\Omega(\norm f_H)
 \]
@@ -311,7 +311,8 @@ reduction.
 
 Let $E$ be a measurable space, $k$ a bounded measurable positive definite
 kernel whose RKHS $H$ consists of measurable functions, and $P$ a probability
-measure on $E$. For $f\in H$, $\abs{f(x)}\le\norm f\sqrt{k(x,x)}\le\norm fC$,
+measure on $E$. For $f\in H$, $\abs{f(x)}\le\norm f\sqrt{k(x,x)}\le\norm fC$ with
+$C=\sup_x\sqrt{k(x,x)}$,
 so $f\mapsto\mathbb E_Pf=\int f\,dP$ is a bounded linear functional on $H$. By
 Riesz--Fréchet there is a unique $\mu_P\in H$, the \emph{kernel mean
 embedding} of $P$, with

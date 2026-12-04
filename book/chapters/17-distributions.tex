@@ -201,7 +201,7 @@ Let $\rho\ge0$ be integrable on $\R^d$ with $\int\rho=1$, and
 $\rho_\eps(x)=\eps^{-d}\rho(x/\eps)$. Then $\rho_\eps\to\delta$ in $\mathcal D'(\R^d)$ as
 $\eps\to0$ (\cref{distributions:exr:mollifier}); for example the Gaussian densities
 of variance $\eps^2$ tend to $\delta$. Also $\sin(nx)\to0$ in $\mathcal D'(\R)$ (integrate
-by parts once), while $n\sin(nx)$ does not converge pointwise anywhere but tends to
+by parts once), while $n\sin(nx)$ does not converge pointwise except at the multiples of $\pi$, but tends to
 $0$ in $\mathcal D'$ too (integrate by parts twice).
 \end{example}
 
@@ -331,8 +331,9 @@ approximation of the identity, $\frac1n\sum_i\rho_\eps(\cdot-x_i)$, and the choi
 bandwidth $\eps$ trades the variance of a spiky estimate against the bias of an
 over-smoothed one. Distributional derivatives make sense of non-smooth models:
 a one-dimensional ReLU network $\sum_jc_jr(w_jx+b_j)$ has second derivative
-$\sum_jc_jw_j^2\delta_{-b_j/w_j}$ (for $w_j\ne0$), a sum of point masses at its
-breakpoints, and the total mass $\sum_j\abs{c_jw_j^2}$ of this measure is a natural
+$\sum_jc_j\abs{w_j}\delta_{-b_j/w_j}$ (for $w_j\ne0$, since
+$\delta(w_jx+b_j)=\abs{w_j}^{-1}\delta_{-b_j/w_j}$), a sum of point masses at its
+breakpoints, and the total mass $\sum_j\abs{c_jw_j}$ of this measure is a natural
 measure of complexity in the analysis of wide shallow networks. On the Fourier
 side, Bochner's theorem (\cref{rkhs:thm:bochner}) identifies translation-invariant
 kernels with positive measures in frequency, and the MMD of a translation-invariant
