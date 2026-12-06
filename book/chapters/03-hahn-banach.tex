@@ -42,7 +42,9 @@ You will learn:
 
 Recall that $\dual X=\Lin(X,\K)$ is a Banach space for every normed space
 $X$ (\cref{operators:thm:LXY}). We write $\pair x\phi=\phi(x)$ when it helps
-to treat $x$ and $\phi$ symmetrically. To ``compute'' $\dual X$ means to find
+to treat $x$ and $\phi$ symmetrically. (For distributions,
+\cref{ch:distributions} puts the functional first, as is
+customary there.) To ``compute'' $\dual X$ means to find
 a familiar Banach space $Z$ and an isometric isomorphism of $Z$ onto
 $\dual X$; one then writes $\dual X\cong Z$.
 
@@ -83,17 +85,37 @@ also holds if $S_n=0$. Letting $n\to\infty$, $\norm y_q\le\norm\phi$.
 \emph{Step 3: $\phi=\phi_y$.}
 Finally, $\phi$ and $\phi_y$ are continuous and agree on every $e_k$, hence
 on $c_{00}$, which is dense in $\ell^p$ because $p<\infty$
-(\cref{normed-spaces:exr:c00-dense}). So $\phi=\phi_y$, which proves that
-the map is onto, and $\norm y_q\le\norm{\phi_y}\le\norm y_q$ proves that it
-is isometric.
+(\cref{normed-spaces:cor:c00-dense}). So $\phi=\phi_y$, which proves that
+the map is onto; and Step~2 applied to $\phi=\phi_y$ gives $\norm y_q\le
+\norm{\phi_y}$, which with Step~1 proves that it is isometric.
 \end{proof}
 
-The pairing $\sum_kx_ky_k$ has no complex conjugate: it is bilinear. The
-same argument shows that $\dual{(c_0)}\cong\ell^1$
-(\cref{hahn-banach:exr:c0-dual}). For $p=\infty$ the theorem fails:
-$y\mapsto\phi_y$ is still an isometry of $\ell^1$ into $\dual{(\ell^\infty)}$,
-but it is not onto (\cref{hahn-banach:exr:banach-limit}), and
-$\dual{(\ell^\infty)}$ has no concrete description in terms of sequences.
+\begin{theorem}[The dual of $c_0$]
+\label{hahn-banach:thm:c0-dual}
+The map $y\mapsto\phi_y$, $\phi_y(x)=\sum_kx_ky_k$, is an isometric
+isomorphism of $\ell^1$ onto $\dual{(c_0)}$.
+\end{theorem}
+
+\begin{proof}
+For $y\in\ell^1$ and $x\in c_0$, $\sum_k\abs{x_ky_k}\le\norm x_\infty
+\norm y_1$, so $\phi_y\in\dual{(c_0)}$ with $\norm{\phi_y}\le\norm y_1$, and
+$y\mapsto\phi_y$ is linear. Let $\phi\in\dual{(c_0)}$ and $y_k=\phi(e_k)$. For
+$n\ge1$, let $x^{(n)}_k=\overline{y_k}/\abs{y_k}$ if $k\le n$ and $y_k\ne0$,
+and $x^{(n)}_k=0$ otherwise. Then $x^{(n)}\in c_{00}$, $\norm{x^{(n)}}_\infty
+\le1$ and $\sum_{k\le n}\abs{y_k}=\phi(x^{(n)})\le\norm\phi$. So $y\in\ell^1$
+and $\norm y_1\le\norm\phi$. The functionals $\phi$ and $\phi_y$ are
+continuous and agree on each $e_k$, hence on $c_{00}$, which is dense in $c_0$
+(\cref{normed-spaces:cor:c00-dense}). So $\phi=\phi_y$: the map is onto, and
+$\norm y_1\le\norm{\phi_y}\le\norm y_1$ shows that it is isometric.
+\end{proof}
+
+The pairing $\sum_kx_ky_k$ has no complex conjugate: it is bilinear. For
+$p=\infty$ the theorem fails: $y\mapsto\phi_y$ is still an isometry of $\ell^1$
+into $\dual{(\ell^\infty)}$ (Step~1 of the proof gives $\norm{\phi_y}\le\norm
+y_1$, and the sequence $x$ with $x_k=\overline{y_k}/\abs{y_k}$ where $y_k\ne0$,
+$x_k=0$ elsewhere, has $\norm x_\infty\le1$
+and $\phi_y(x)=\norm y_1$), but it is
+not onto (\cref{hahn-banach:exr:banach-limit}).
 
 The same computation, with sums replaced by integrals, gives the dual of
 $L^p$; the only new difficulty is to produce the function $y$, and this is
@@ -106,11 +128,19 @@ conjugate exponent. Then $g\mapsto\phi_g$, $\phi_g(f)=\int fg\,d\mu$, is an
 isometric isomorphism of $L^q(\mu)$ onto $\dual{(L^p(\mu))}$.
 \end{theorem}
 
-This is proved in \emph{Measure Theory}, Chapter~12, for real scalars; the
-complex case follows by applying the real case to the real and imaginary
-parts of $\phi$ restricted to real functions. For $\Cont(K)$ the dual is a
-space of measures. We state the result without proof; it will only be used
-in examples.
+This is proved in \emph{Measure Theory}, Chapter~12, for real scalars. In
+the complex case, apply the real case to the real and imaginary parts of
+$\phi$ restricted to real functions: this gives real $g_1,g_2\in L^q$ with
+$\phi(f)=\int f(g_1+ig_2)\,d\mu$ for real $f$, hence for all $f$ by linearity;
+so $\phi=\phi_g$ with $g=g_1+ig_2$. Then $\norm{\phi_g}\le\norm g_q$ by
+Hölder's inequality, and equality is obtained by testing, as in Step~2 of
+\cref{hahn-banach:thm:lp-dual}: for $1<p<\infty$ on $f=\abs g^{q-2}\overline g$
+(zero where $g=0$), for which $\int\abs f^p=\int\abs g^q=\phi_g(f)$; for $p=1$
+on $f=\frac{\overline g}{\abs g}\ind_A$, with $A$ a set of finite positive
+measure on which $\abs g>\norm g_\infty-\eps$ (it exists by
+$\sigma$-finiteness). For $\Cont(K)$ the dual is a space of measures. We state
+the result without proof (see Rudin, \emph{Real and Complex Analysis},
+Theorem~6.19); it will only be used in examples.
 
 \begin{theorem}[Riesz representation theorem for $\Cont(K)$]
 \label{hahn-banach:thm:riesz-CK}
@@ -124,7 +154,9 @@ $\norm\phi=\abs\mu(K)$, the total variation of $\mu$.
 \label{hahn-banach:ex:CK}
 The evaluation $\delta_t(f)=f(t)$ is the functional of the Dirac measure at
 $t$, with $\norm{\delta_t}=1$. The functional $f\mapsto\int_0^1f(t)w(t)\,dt$,
-for $w\in L^1[0,1]$, has norm $\norm w_1$. And $\phi(f)=f(1)-f(0)$
+for $w\in L^1[0,1]$, has norm at most $\norm w_1$, and in fact equal to it:
+the measure $w\,dt$ has total variation $\norm w_1$ (Rudin, \emph{Real and
+Complex Analysis}, Theorem~6.13). And $\phi(f)=f(1)-f(0)$
 corresponds to $\delta_1-\delta_0$, with norm $2$: $\abs{\phi(f)}\le2
 \norm f_\infty$, with equality for $f(t)=2t-1$.
 \end{example}
@@ -184,8 +216,10 @@ $(M,f)$.
 \emph{Step 2: chains have upper bounds.}
 If $\{(N_i,g_i)\}$ is a chain, then $N=\bigcup_iN_i$ is a subspace
 (two elements of $N$ lie in a common $N_i$, the chain being totally
-ordered), and $g(x)=g_i(x)$ for $x\in N_i$ is well defined, linear and
-$\le p$; so $(N,g)$ is an upper bound of the chain. By Zorn's lemma
+ordered), and $g(x)=g_i(x)$ for $x\in N_i$ is well defined (if $x\in
+N_i\cap N_j$, one of $g_i$, $g_j$ extends the other), linear (two points of $N$
+lie in a common $N_i$, on which $g=g_i$) and $\le p$; so
+$(N,g)$ is an upper bound of the chain. By Zorn's lemma
 (\emph{Topology}, Appendix~A), $\mathcal P$ has a maximal element $(N,F)$.
 
 \emph{Step 3: a maximal extension is defined everywhere.}
@@ -331,8 +365,8 @@ functional on $\dual X$ by evaluation, $(Jx)(\phi)=\phi(x)$.
 \begin{theorem}[The canonical embedding]
 \label{hahn-banach:thm:embedding}
 $J\colon X\to X^{**}$ is a linear isometry. Consequently every normed space
-$X$ is isometric to a dense subspace of a Banach space, its
-\emph{completion} $\widehat X=\cl{J(X)}\subseteq X^{**}$.
+$X$ is isometric to a dense subspace of the Banach space
+$\widehat X=\cl{J(X)}\subseteq X^{**}$.
 \end{theorem}
 
 \begin{proof}
@@ -343,6 +377,10 @@ linear in $x$. By \cref{hahn-banach:cor:norming}, $\norm{Jx}=\sup_{\norm\phi
 (\emph{Topology}, Chapter~9), and $J(X)$ is dense in it.
 \end{proof}
 
+A Banach space containing an isometric dense copy of $X$ is called a
+\emph{completion} of $X$; any two are isometrically isomorphic
+(\emph{Topology}, Chapter~9).
+
 \begin{definition}[Reflexive space]
 \label{hahn-banach:def:reflexive}
 A normed space $X$ is \emph{reflexive} if $J$ is onto $X^{**}$.
@@ -352,6 +390,24 @@ A reflexive space is isometric to the Banach space $X^{**}$, hence
 complete. Finite-dimensional spaces are reflexive: $\dim\dual X=\dim X$
 (the dual basis), so $\dim X^{**}=\dim X$, and the injective linear map $J$
 is onto.
+
+\begin{proposition}[Separable duals]
+\label{hahn-banach:prop:separable-dual}
+If $\dual X$ is separable, then so is $X$.
+\end{proposition}
+
+\begin{proof}
+If $X=\{0\}$ there is nothing to prove. The unit sphere $S$ of $\dual X$ is a
+subset of a separable metric space, hence separable (\emph{Topology},
+Chapter~14); let $(\phi_n)$ be dense in $S$. Since $\norm{\phi_n}=1$, there is
+$x_n$ with $\norm{x_n}=1$ and $\abs{\phi_n(x_n)}\ge\frac12$. Let $M$ be the span
+of the $x_n$. If $M$ were not dense, \cref{hahn-banach:cor:density} would give
+$\phi\in\dual X$, which we may normalise to $\norm\phi=1$, vanishing on $M$.
+Then $\norm{\phi_n-\phi}\ge\abs{(\phi_n-\phi)(x_n)}=\abs{\phi_n(x_n)}\ge\frac12$
+for every $n$, contradicting the density of $(\phi_n)$ in $S$. So $M$ is
+dense. The combinations of the $x_n$ with rational coefficients (in $\Q+i\Q$
+if $\K=\C$) form a countable set, dense in $M$ and hence in $X$.
+\end{proof}
 
 \begin{example}[Reflexive and non-reflexive sequence spaces]
 \label{hahn-banach:ex:reflexive}
@@ -364,20 +420,26 @@ is onto.
         \phi_y(x)=(Jx)(\phi_y)$ for all $y$. Every element of
         $\dual{(\ell^p)}$ is a $\phi_y$, so $\Phi=Jx$.
   \item $c_0$ is not reflexive. Under the identifications
-        $\dual{(c_0)}\cong\ell^1$ (\cref{hahn-banach:exr:c0-dual}) and
+        $\dual{(c_0)}\cong\ell^1$ (\cref{hahn-banach:thm:c0-dual}) and
         $\dual{(\ell^1)}\cong\ell^\infty$, the functional $Jx$ is
         $y\mapsto\sum_kx_ky_k$, that is the sequence $x$ itself, viewed in
         $\ell^\infty$. So $J(c_0)$ corresponds to $c_0\subsetneq\ell^\infty$,
         and $J$ is not onto.
-  \item $\ell^1$, $\ell^\infty$, $\Cont[0,1]$ and $L^1[0,1]$ are not reflexive
-        (\cref{hahn-banach:exr:l1-not-reflexive}).
+  \item $\ell^1$ is not reflexive. If it were, $\dual{(\ell^\infty)}\cong
+        (\ell^1)^{**}=J(\ell^1)$ would be separable, as $\ell^1$ is
+        (\cref{normed-spaces:prop:separable}); then $\ell^\infty\cong
+        \dual{(\ell^1)}$ would be separable by
+        \cref{hahn-banach:prop:separable-dual}, which it is not. Likewise
+        $\ell^\infty$, $\Cont[0,1]$ and $L^1[0,1]$ are not reflexive
+        (\cref{hahn-banach:exr:l1-not-reflexive}; not used later).
 \end{enumerate}
 \end{example}
 
 \begin{remark}
 Reflexivity asks that the specific map $J$ be onto. There are Banach spaces
 (James's space) that are isometric to their bidual through some other map
-but are not reflexive. Reflexive spaces are the ones in which bounded
+but are not reflexive (R.~C. James, \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA}~37,
+1951). Reflexive spaces are the ones in which bounded
 sequences have weakly convergent subsequences, which is what makes them
 the natural setting for existence theorems in optimisation
 (\cref{ch:weak-topologies,ch:optimisation}).
@@ -398,7 +460,8 @@ $\pair x{T'\psi}=\pair{Tx}\psi$.
 \begin{proposition}[Properties of the adjoint]
 \label{hahn-banach:prop:adjoint}
 $T'\in\Lin(\dual Y,\dual X)$ and $\norm{T'}=\norm T$. The map $T\mapsto T'$
-is linear, $(ST)'=T'S'$, and $I_X'=I_{\dual X}$.
+is linear, $(ST)'=T'S'$, and $I_X'=I_{\dual X}$. The bi-adjoint
+$T''=(T')'\colon X^{**}\to Y^{**}$ satisfies $T''J_X=J_YT$.
 \end{proposition}
 
 \begin{proof}
@@ -411,6 +474,8 @@ $T'\psi$ is a composition of continuous linear maps, and $\norm{T'\psi}\le
 \]
 so $\norm T\le\norm{T'}$. The algebraic rules follow from
 $(\psi\circ S)\circ T=\psi\circ(ST)$ and from linearity of composition.
+Finally, for $x\in X$ and $\psi\in\dual Y$,
+$(T''J_Xx)(\psi)=(J_Xx)(T'\psi)=(T'\psi)(x)=\psi(Tx)=(J_YTx)(\psi)$.
 \end{proof}
 
 The Banach space adjoint is linear: $(\lambda T)'=\lambda T'$. The Hilbert
@@ -441,11 +506,21 @@ $N\subseteq\dual X$, the \emph{pre-annihilator} of $N$ is
 ${}^\perp N=\{x\in X:\phi(x)=0\text{ for all }\phi\in N\}$.
 \end{definition}
 
-Both are closed subspaces, as intersections of kernels of continuous linear
-maps ($\phi\mapsto\phi(x)$, resp.\ $x\mapsto\phi(x)$). By
-\cref{hahn-banach:cor:distance}, ${}^\perp(M^\perp)=\cspan M$, the closed
-linear span of $M$: it is a closed subspace containing $M$, and a point
-$x_0\notin\cspan M$ is not killed by the functional the corollary provides.
+\begin{lemma}[Annihilators]
+\label{hahn-banach:lem:annihilators}
+$M^\perp$ and ${}^\perp N$ are closed subspaces, and ${}^\perp(M^\perp)=\cspan
+M$, the closed linear span of $M$.
+\end{lemma}
+
+\begin{proof}
+They are intersections of kernels of continuous linear maps ($\phi\mapsto
+\phi(x)$, resp.\ $x\mapsto\phi(x)$). ${}^\perp(M^\perp)$ is a closed subspace
+containing $M$, hence $\cspan M$. Conversely, if $x_0\notin\cspan M$, then
+$\dist(x_0,\cspan M)>0$ ($\cspan M$ is closed), and
+\cref{hahn-banach:cor:distance} applied to the subspace $\cspan M$ gives
+$\phi$ vanishing on $\cspan M\supseteq M$, so $\phi\in M^\perp$, with
+$\phi(x_0)\ne0$; so $x_0\notin{}^\perp(M^\perp)$.
+\end{proof}
 
 \begin{proposition}[Kernels and ranges]
 \label{hahn-banach:prop:ker-ran}
@@ -459,7 +534,8 @@ In particular $T$ has dense range if and only if $T'$ is injective.
 
 \begin{proof}
 $\psi\in\Ker T'$ iff $\psi(Tx)=0$ for all $x$ iff $\psi\in(\Ran T)^\perp$.
-Taking pre-annihilators and using ${}^\perp(M^\perp)=\cspan M=\cl M$ for the
+Taking pre-annihilators and using ${}^\perp(M^\perp)=\cspan M=\cl M$
+(\cref{hahn-banach:lem:annihilators}) for the
 subspace $M=\Ran T$ gives the second formula. For the third, by
 \cref{hahn-banach:cor:norming}, $Tx=0$ iff $\psi(Tx)=0$ for all $\psi\in\dual
 Y$ iff $(T'\psi)(x)=0$ for all $\psi$ iff $x\in{}^\perp(\Ran T')$. The last
@@ -501,10 +577,14 @@ $F-\phi\in M^\perp$, whence $\norm{\phi+M^\perp}\le\norm F=\norm{\phi|_M}$.
 \pi}\le\norm\psi$ because $\norm\pi\le1$
 (\cref{normed-spaces:thm:quotient}). The map is linear and injective since
 $\pi$ is onto. If $\phi\in M^\perp$, then $\psi(x+M)=\phi(x)$ is well defined,
-and $\psi\circ\pi=\phi$; so the map is onto. Finally, $\pi$ maps the open
+linear, and bounded: for every $m\in M$, $\abs{\psi(x+M)}=\abs{\phi(x-m)}\le
+\norm\phi\norm{x-m}$, so $\abs{\psi(x+M)}\le\norm\phi\norm{x+M}$. And
+$\psi\circ\pi=\phi$; so the map is onto. Finally, $\pi$ maps the open
 unit ball of $X$ onto the open unit ball of $X/M$
 (\cref{normed-spaces:thm:quotient}), so
-$\norm\psi=\sup_{\norm x<1}\abs{\psi(\pi x)}=\norm{\psi\circ\pi}$.
+$\norm\psi=\sup_{\norm x<1}\abs{\psi(\pi x)}=\norm{\psi\circ\pi}$; here
+the supremum of $\abs\psi$ over the open unit ball is $\norm\psi$, since
+$\abs{\psi(t\xi)}=t\abs{\psi(\xi)}$ for $\norm\xi\le1$ and $t\uparrow1$.
 \end{proof}
 
 \begin{mlthread}[Dual norms in learning]
@@ -516,7 +596,8 @@ governed by the $\ell^1$-norm of the weights. For a linear classifier
 trained with a loss that decreases with the margin $y\pair xw$, the
 worst-case loss over such perturbations is the loss at the reduced margin
 $y\pair xw-\eps\norm w_q$: adversarial training becomes training with an
-$\ell^q$ penalty inside the loss. Duality also turns hard optimisation problems into
+$\ell^q$ penalty inside the loss. Duality
+also turns hard optimisation problems into
 tractable ones: the Wasserstein-1 distance between distributions $P$ and
 $Q$ is, by the Kantorovich--Rubinstein formula, $\sup\{\mathbb E_Pf-\mathbb
 E_Qf\}$ over $1$-Lipschitz functions $f$, a supremum over a unit ball of
@@ -573,12 +654,6 @@ Proposition~3.51). Their Section~3.4 on Haar measure is not covered here.
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
-\begin{exercise}[The dual of $c_0$]
-\label{hahn-banach:exr:c0-dual}
-Show that $y\mapsto\phi_y$, $\phi_y(x)=\sum_kx_ky_k$, is an isometric
-isomorphism of $\ell^1$ onto $\dual{(c_0)}$.
-\end{exercise}
-
 \begin{exercise}[Dual norms on $\R^n$]
 \label{hahn-banach:exr:dual-norm}
 Let $w\in\R^n$, $1\le p\le\infty$ and $\eps>0$. Show that
@@ -619,14 +694,6 @@ On real $\ell^\infty$, let $p(x)=\limsup_n\frac1n(x_1+\dots+x_n)$.
 \end{enumerate}
 \end{exercise}
 
-\begin{exercise}[Separable duals]
-\label{hahn-banach:exr:separable-dual}
-Show that if $\dual X$ is separable, then so is $X$.
-\hint{take $\phi_n$ dense in the unit sphere of $\dual X$ and unit vectors
-$x_n$ with $\abs{\phi_n(x_n)}\ge\frac12$; use
-\cref{hahn-banach:cor:density} on the span of the $x_n$.}
-\end{exercise}
-
 \begin{exercise}[Non-reflexive spaces]
 \label{hahn-banach:exr:l1-not-reflexive}
 \leavevmode
@@ -635,8 +702,8 @@ $x_n$ with $\abs{\phi_n(x_n)}\ge\frac12$; use
         is.
   \item Show that a reflexive space is separable if and only if its dual
         is.
-  \item Deduce that $\ell^1$, $\ell^\infty$, $\Cont[0,1]$ and $L^1[0,1]$ are
-        not reflexive. (You may use that $L^1[0,1]$ is separable.)
+  \item Deduce that $\ell^\infty$, $\Cont[0,1]$ and $L^1[0,1]$ are not
+        reflexive. (You may use that $L^1[0,1]$ is separable.)
 \end{enumerate}
 \hint{for (a), if $\dual X$ is reflexive and $J(X)\ne X^{**}$, apply
 \cref{hahn-banach:cor:distance} in $X^{**}$ to the closed subspace

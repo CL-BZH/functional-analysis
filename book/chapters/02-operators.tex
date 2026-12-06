@@ -119,8 +119,9 @@ C\norm x$. Then
         linear functional, and $\phi(1,\dots,1,0,\dots)=n$ for $n$ ones,
         while the norm of that sequence is $1$. So $\phi$ is unbounded.
         Every infinite-dimensional normed space carries unbounded linear
-        functionals (\cref{operators:exr:unbounded-functional}), but none
-        can be written down explicitly on a Banach space.
+        functionals (\cref{operators:exr:unbounded-functional}); on a
+        Banach space, their construction uses a Hamel basis, hence Zorn's
+        lemma.
 \end{enumerate}
 \end{example}
 
@@ -187,10 +188,14 @@ $\Lin(X,Y)$. The field $\K$ is complete, so $\dual X$ is a Banach space.
 A matrix $A=(a_{ij})\in\K^{m\times n}$ defines an operator from $\K^n$ to
 $\K^m$, and its norm depends on the norms chosen. With $\norm\cdot_1$ on
 both sides, $\norm A$ is the largest column sum
-$\max_j\sum_i\abs{a_{ij}}$; with $\norm\cdot_\infty$, it is the largest row
-sum $\max_i\sum_j\abs{a_{ij}}$ (\cref{operators:exr:matrix-norms}); with
+$c=\max_j\sum_i\abs{a_{ij}}$: indeed $\norm{Ax}_1=\sum_i\abs{\sum_ja_{ij}x_j}
+\le\sum_j\abs{x_j}\sum_i\abs{a_{ij}}\le c\norm x_1$, with equality for $x$ the
+basis vector of a column of largest sum. With $\norm\cdot_\infty$, it is the
+largest row sum $\max_i\sum_j\abs{a_{ij}}$ (\cref{operators:exr:matrix-norms});
+with
 $\norm\cdot_2$, it is the largest singular value
-(\cref{ch:spectral-theorem}). For
+(\cref{ch:spectral-theorem}). Writing $\norm A_{p\to p}$ for the norm of $A$
+from $(\K^n,\norm\cdot_p)$ to $(\K^m,\norm\cdot_p)$, for
 \[
   A=\begin{pmatrix}1&-2\\3&4\end{pmatrix}:\qquad
   \norm A_{1\to1}=\max(4,6)=6,\qquad
@@ -227,17 +232,23 @@ Let $k\colon[a,b]\times[a,b]\to\K$ be continuous. For $f\in\Cont[a,b]$,
 \[
   (Kf)(s)=\int_a^bk(s,t)f(t)\,dt
 \]
-defines a continuous function (by uniform continuity of $k$ on the compact
-square), and $K$ is linear. Since $\abs{(Kf)(s)}\le\int_a^b\abs{k(s,t)}\,dt
+defines a continuous function, since
+$\abs{Kf(s)-Kf(s')}\le(b-a)\sup_t\abs{k(s,t)-k(s',t)}\,\norm f_\infty$, which
+tends to $0$ as $s'\to s$ by uniform continuity of $k$ on the compact
+square; and $K$ is linear. Since $\abs{(Kf)(s)}\le\int_a^b\abs{k(s,t)}\,dt
 \cdot\norm f_\infty$,
 \[
   \norm K\le\max_{s\in[a,b]}\int_a^b\abs{k(s,t)}\,dt ,
 \]
-and in fact equality holds (\cref{operators:exr:integral-norm}). For
-$k(s,t)=st$ on $[0,1]^2$, $\int_0^1st\,dt=\frac s2$, so $\norm K=\frac12$.
-The \emph{Volterra operator} $(Vf)(s)=\int_a^sf(t)\,dt$ is the case
-$k(s,t)=\ind_{t\le s}$, which is not continuous, but the same bound gives
-$\norm V\le b-a$, and $V\ind=s-a$ shows $\norm V=b-a$.
+the maximum existing since $s\mapsto\int_a^b\abs{k(s,t)}\,dt$ is continuous (by
+the same estimate); in fact equality holds
+(\cref{operators:exr:integral-norm}). For $k(s,t)=st$ on $[0,1]^2$,
+$\int_0^1st\,dt=\frac s2$, so $\norm K\le\frac12$, and $K\ind=\frac s2$, of
+norm $\frac12$, gives $\norm K=\frac12$. The \emph{Volterra operator}
+$(Vf)(s)=\int_a^sf(t)\,dt$ is the case $k(s,t)=\ind_{t\le s}$, which is not
+continuous; but $\abs{Vf(s)-Vf(s')}\le\abs{s-s'}\norm f_\infty$, so $Vf$ is
+continuous, the same bound gives $\norm V\le b-a$, and $V\ind=s-a$ shows
+$\norm V=b-a$.
 \end{example}
 
 % =====================================================================
@@ -273,8 +284,9 @@ conversely.
 \label{operators:ex:strong}
 On $\ell^2$, let $P_n$ keep the first $n$ coordinates and set the others to
 $0$. For every $x$, $\norm{x-P_nx}_2^2=\sum_{k>n}\abs{x_k}^2\to0$, so
-$P_n\to I$ strongly. But $(I-P_n)e_{n+1}=e_{n+1}$, so $\norm{I-P_n}=1$ for
-all $n$: there is no convergence in norm. In the same way the powers of the
+$P_n\to I$ strongly. But $(I-P_n)e_{n+1}=e_{n+1}$, so $\norm{I-P_n}\ge1$
+(in fact $=1$, as $\norm{x-P_nx}_2\le\norm x_2$) for all $n$: there is no
+convergence in norm. In the same way the powers of the
 left shift satisfy $L^nx\to0$ for every $x$ while $\norm{L^n}=1$
 (\cref{operators:exr:left-shift}).
 \end{example}
@@ -351,8 +363,11 @@ For $g\in\Cont[0,1]$ and $\lambda\in\K$, consider the equation
   f(s)-\lambda\int_0^sf(t)\,dt=g(s),\qquad s\in[0,1],
 \]
 that is $(I-\lambda V)f=g$. Here $\norm{\lambda V}=\abs\lambda$, which may
-exceed $1$; but $\norm{V^n}\le\frac1{n!}$
-(\cref{operators:exr:volterra}), so $\sum_n\norm{(\lambda V)^n}\le
+exceed $1$; but $\norm{V^n}\le\frac1{n!}$. Indeed, by induction on $n$,
+$\abs{(V^nf)(s)}\le\frac{s^n}{n!}\norm f_\infty$: this holds for $n=0$, and if
+it holds for $n$, then $\abs{(V^{n+1}f)(s)}\le\int_0^s\frac{t^n}{n!}\norm
+f_\infty\,dt=\frac{s^{n+1}}{(n+1)!}\norm f_\infty$.
+So $\sum_n\norm{(\lambda V)^n}\le
 \sum_n\frac{\abs\lambda^n}{n!}=e^{\abs\lambda}$. By the Neumann series the
 equation has a unique solution for every $g$ and every $\lambda$, with
 $\norm f_\infty\le e^{\abs\lambda}\norm g_\infty$. For $g=\ind$ (the
@@ -387,16 +402,60 @@ at $s=1$ is $e^3-\sum_{n\le8}\frac{3^n}{n!}\approx0.076$).}
 \label{operators:fig:volterra}
 \end{figure}
 
+For $A\in\Lin(X)$, $X$ a Banach space, the series $\sum_{n\ge0}\frac{A^n}{n!}$
+is absolutely convergent, since $\norm{A^n/n!}\le\norm A^n/n!$
+(\cref{operators:prop:submult}); so it converges in the Banach space
+$\Lin(X)$ (\cref{operators:thm:LXY,normed-spaces:thm:series}), with sum of
+norm at most $e^{\norm A}$.
+
 \begin{definition}[Exponential]
 \label{operators:def:exp}
-For $A\in\Lin(X)$, $X$ a Banach space, $e^A=\sum_{n\ge0}\frac{A^n}{n!}$, an
-absolutely convergent series since $\norm{A^n/n!}\le\norm A^n/n!$.
+For $A\in\Lin(X)$, $X$ a Banach space, $e^A=\sum_{n\ge0}\frac{A^n}{n!}$.
 \end{definition}
 
-As for matrices, $t\mapsto e^{tA}x_0$ solves the linear differential
-equation $x'=Ax$, $x(0)=x_0$, in the Banach space $X$, and $e^{A+B}=e^Ae^B$
-when $AB=BA$, but not in general
-(\cref{operators:exr:exp}).
+\begin{proposition}[Properties of the exponential]
+\label{operators:prop:exp}
+Let $A,B\in\Lin(X)$, $X$ a Banach space.
+\begin{enumerate}[label=(\roman*)]
+  \item If $AB=BA$, then $e^{A+B}=e^Ae^B$; in particular $e^A$ is invertible,
+        with inverse $e^{-A}$.
+  \item $t\mapsto e^{tA}$ is differentiable from $\R$ to $\Lin(X)$, with
+        derivative $Ae^{tA}=e^{tA}A$. So $t\mapsto e^{tA}x_0$ solves
+        $x'=Ax$, $x(0)=x_0$, in $X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $a_j=A^j/j!$ and $b_k=B^k/k!$, with $\norm{a_j}\le\alpha_j=\norm
+A^j/j!$ and $\norm{b_k}\le\beta_k=\norm B^k/k!$. Since $AB=BA$, the binomial
+formula holds, so $\sum_{j+k=n}a_jb_k=\frac{(A+B)^n}{n!}$. Let
+$P_N=\bigl(\sum_{j\le N}a_j\bigr)\bigl(\sum_{k\le N}b_k\bigr)$ and
+$Q_N=\sum_{n\le N}\frac{(A+B)^n}{n!}=\sum_{j+k\le N}a_jb_k$.
+As multiplication is
+continuous on $\Lin(X)$ (\cref{operators:prop:submult}), $P_N\to e^Ae^B$, and
+$Q_N\to e^{A+B}$. The difference $P_N-Q_N$ is the sum of the $a_jb_k$ with
+$j,k\le N<j+k$, so
+\[
+  \norm{P_N-Q_N}\le\sum_{j,k\le N<j+k}\alpha_j\beta_k
+  =\Bigl(\sum_{j\le N}\alpha_j\Bigr)\Bigl(\sum_{k\le N}\beta_k\Bigr)
+   -\sum_{n\le N}\frac{(\norm A+\norm B)^n}{n!} ,
+\]
+by the binomial formula for the reals $\norm A$, $\norm B$. The right side
+tends to $e^{\norm A}e^{\norm B}-e^{\norm A+\norm B}=0$. With $B=-A$,
+$e^Ae^{-A}=e^0=I=e^{-A}e^A$.
+
+(ii) By (i), $e^{(t+h)A}-e^{tA}=e^{tA}(e^{hA}-I)$, and
+\[
+  \Bigl\|\frac{e^{hA}-I}h-A\Bigr\|
+  =\Bigl\|\sum_{n\ge2}\frac{h^{n-1}A^n}{n!}\Bigr\|
+  \le\abs h\norm A^2e^{\abs h\norm A}\to0\qquad(h\to0).
+\]
+So $\frac{e^{(t+h)A}-e^{tA}}h\to e^{tA}A$, and $e^{tA}A=Ae^{tA}$ since $A$
+commutes with each partial sum. Applying this to $x_0$ gives the last
+statement; $e^{0A}x_0=x_0$.
+\end{proof}
+
+In general $e^{A+B}\ne e^Ae^B$ (\cref{operators:exr:exp}).
 
 % =====================================================================
 \section{Isomorphisms, kernels and ranges}
@@ -449,7 +508,7 @@ isomorphism onto its range.
 
 The range of an operator need not be closed: the diagonal operator with
 $\lambda_k=\frac1k$ on $\ell^2$ has a range containing $c_{00}$, hence dense
-(\cref{normed-spaces:exr:c00-dense}), but not equal to $\ell^2$, since
+(\cref{normed-spaces:cor:c00-dense}), but not equal to $\ell^2$, since
 $(\frac1k)_k=Dx$ would force $x_k=1$ for all $k$.
 
 \begin{proposition}[Kernels of functionals]
@@ -467,7 +526,8 @@ $\ball{x_0}r\cap\Ker\phi=\varnothing$. We claim that $\abs{\phi(y)}<1$ for
 $\norm y<r$. Otherwise some $y$ with $\norm y<r$ has $\abs{\phi(y)}\ge1$;
 then $z=x_0-\frac{y}{\phi(y)}$ has $\phi(z)=1-1=0$ and
 $\norm{z-x_0}=\frac{\norm y}{\abs{\phi(y)}}<r$, so $z\in\ball{x_0}r\cap
-\Ker\phi$, a contradiction. Now let $y\ne0$. For $0<t<r/\norm y$, the claim applied to $ty$ gives
+\Ker\phi$, a contradiction. Now let $y\ne0$. For
+$0<t<r/\norm y$, the claim applied to $ty$ gives
 $t\abs{\phi(y)}<1$; letting $t\to r/\norm y$ yields $\abs{\phi(y)}\le
 \frac1r\norm y$. So $\phi$ is bounded.
 \end{proof}
@@ -517,7 +577,8 @@ functionals).
         $Y$ is; the dual $\dual X$ is always a Banach space.
   \item Norms of matrices depend on the norms chosen; diagonal operators
         have norm $\sup\abs{\lambda_k}$; integral operators on $\Cont[a,b]$
-        have norm $\max_s\int\abs{k(s,t)}\,dt$.
+        have norm at most $\max_s\int\abs{k(s,t)}\,dt$ (with equality,
+        \cref{operators:exr:integral-norm}).
   \item $\norm{ST}\le\norm S\norm T$; norm convergence implies strong
         convergence, not conversely.
   \item If $\sum\norm{A^n}<\infty$ in a Banach space, $I-A$ is invertible
@@ -547,8 +608,8 @@ $f_\eps(t)=\overline{k(s_0,t)}/(\abs{k(s_0,t)}+\eps)$.}
 
 \begin{exercise}[Powers of the Volterra operator]
 \label{operators:exr:volterra}
-On $\Cont[0,1]$, show that $\abs{(V^nf)(s)}\le\frac{s^n}{n!}\norm f_\infty$,
-hence $\norm{V^n}\le\frac1{n!}$, and that $\norm{V^n}^{1/n}\to0$.
+On $\Cont[0,1]$, show that $\norm{V^n}=\frac1{n!}$ (the bound $\le$ is in
+\cref{operators:ex:volterra}), and that $\norm{V^n}^{1/n}\to0$.
 \end{exercise}
 
 \begin{exercise}[The left shift]
@@ -573,8 +634,7 @@ construct a linear functional on $X$ that is not continuous.
 
 \begin{exercise}[Exponentials]
 \label{operators:exr:exp}
-Show that $e^{A+B}=e^Ae^B$ when $AB=BA$, and find $2\times2$ matrices for
-which $e^{A+B}\ne e^Ae^B$.
+Find $2\times2$ matrices $A$, $B$ for which $e^{A+B}\ne e^Ae^B$.
 \end{exercise}
 
 \begin{exercise}[A Fredholm equation with a small kernel]

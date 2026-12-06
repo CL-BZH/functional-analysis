@@ -2,25 +2,6 @@
 \solchapter{ch:hahn-banach}{The Hahn--Banach Theorems and Duality}
 
 % ---------------------------------------------------------------------
-\solution{hahn-banach:exr:c0-dual}
-For $y\in\ell^1$ and $x\in c_0$, $\sum_k\abs{x_ky_k}\le\norm x_\infty
-\norm y_1$, so $\phi_y\in\dual{(c_0)}$ with $\norm{\phi_y}\le\norm y_1$, and
-$y\mapsto\phi_y$ is linear.
-
-Let $\phi\in\dual{(c_0)}$ and $y_k=\phi(e_k)$. For $n\ge1$, let
-$x^{(n)}_k=\overline{y_k}/\abs{y_k}$ if $k\le n$ and $y_k\ne0$, and
-$x^{(n)}_k=0$ otherwise. Then $x^{(n)}\in c_{00}\subseteq c_0$,
-$\norm{x^{(n)}}_\infty\le1$ and
-\[
-  \sum_{k\le n}\abs{y_k}=\phi(x^{(n)})\le\norm\phi .
-\]
-So $y\in\ell^1$ and $\norm y_1\le\norm\phi$. The functionals $\phi$ and
-$\phi_y$ are continuous and agree on each $e_k$, hence on $c_{00}$, which is
-dense in $c_0$ (Exercise~\ref*{book-normed-spaces:exr:c00-dense}). So
-$\phi=\phi_y$: the map is onto, and $\norm y_1\le\norm{\phi_y}\le\norm y_1$
-shows that it is isometric.
-
-% ---------------------------------------------------------------------
 \solution{hahn-banach:exr:dual-norm}
 By Hölder's inequality, $\pair\delta w\le\norm\delta_p\norm w_q\le\eps
 \norm w_q$. If $w=0$ there is nothing more to prove; let $w\ne0$ and write
@@ -43,7 +24,7 @@ So the maximum is $\eps\norm w_q$.
 $x_k\ne0$ and $y_k=0$ when $x_k=0$. Then $\abs{y_k}\le1$, with equality for
 some $k$, so $\norm y_\infty=1$, and $\phi_y(x)=\sum_k\abs{x_k}=\norm x_1$.
 
-(b) By Exercise~\ref*{book-hahn-banach:exr:c0-dual}, $\norm{\phi_y}=
+(b) By Theorem~\ref*{book-hahn-banach:thm:c0-dual}, $\norm{\phi_y}=
 \norm y_1$. If only $y_{k_1},\dots,y_{k_m}$ are non-zero, the sequence $x$
 with $x_{k_j}=\overline{y_{k_j}}/\abs{y_{k_j}}$ and other terms $0$ is in
 $c_0$, has norm $1$, and $\phi_y(x)=\norm y_1$. Conversely, suppose that
@@ -87,7 +68,9 @@ whose $\limsup$ is at most $\eps$. So $a_n(x)\to\ell$ and $p(x)=\ell$.
 (b) On the subspace $c$, $f(x)=\lim x_n$ is linear and $f=p$ there. By the
 Hahn--Banach extension theorem there is a linear $\Lambda$ on $\ell^\infty$
 with $\Lambda=f$ on $c$ and $\Lambda\le p$. If $x_k\le\limsup_jx_j+\eps$ for
-$k>N$, then $a_n(x)\le\frac1n\sum_{k\le N}x_k+\frac{n-N}n\bigl(\limsup_jx_j+\eps\bigr)$ for
+$k>N$, then
+$a_n(x)\le\frac1n\sum_{k\le N}x_k+\frac{n-N}n\bigl(\limsup_jx_j+\eps\bigr)$
+for
 $n>N$; hence
 $p(x)\le\limsup_nx_n$. So
 \[
@@ -103,22 +86,6 @@ $2\Lambda(z)=\Lambda(z)+\Lambda(Lz)=1$ and $\Lambda(z)=\frac12$.
 (c) If $\Lambda=\phi_y$ with $y\in\ell^1$, then $y_k=\Lambda(e_k)=\lim_n
 (e_k)_n=0$ for all $k$, so $\Lambda=0$; but $\Lambda(1,1,\dots)=1$. So the
 isometry $y\mapsto\phi_y$ of $\ell^1$ into $\dual{(\ell^\infty)}$ is not onto.
-
-% ---------------------------------------------------------------------
-\solution{hahn-banach:exr:separable-dual}
-If $X=\{0\}$ there is nothing to prove. The unit sphere $S$ of $\dual X$ is a
-subset of a separable metric space, hence separable (\emph{Topology},
-Chapter~14); let $(\phi_n)$ be dense in $S$. Since $\norm{\phi_n}=1$, there
-is $x_n$ with $\norm{x_n}=1$ and $\abs{\phi_n(x_n)}\ge\frac12$. Let $M$ be the
-span of the $x_n$. If $M$ were not dense,
-Corollary~\ref*{book-hahn-banach:cor:density} would give $\phi\in\dual X$,
-which we may normalise to $\norm\phi=1$, vanishing on $M$. Then for every $n$,
-\[
-  \norm{\phi_n-\phi}\ge\abs{(\phi_n-\phi)(x_n)}=\abs{\phi_n(x_n)}\ge\tfrac12,
-\]
-contradicting the density of $(\phi_n)$ in $S$. So $M$ is dense. The linear
-combinations of the $x_n$ with rational coefficients (in $\Q+i\Q$ if
-$\K=\C$) form a countable set, dense in $M$ and hence in $X$.
 
 % ---------------------------------------------------------------------
 \solution{hahn-banach:exr:l1-not-reflexive}
@@ -137,20 +104,19 @@ $0=\xi(J_Xx)=(J_Xx)(\phi)=\phi(x)$ for all $x$, so $\phi=0$ and $\xi=0$, a
 contradiction.
 
 (b) If $\dual X$ is separable, so is $X$, by
-Exercise~\ref*{book-hahn-banach:exr:separable-dual}. If $X$ is reflexive and
-separable, $X^{**}=J(X)$ is separable, being isometric to $X$; applying the
-same exercise to $\dual X$, whose dual is $X^{**}$, shows that $\dual X$ is
-separable.
+Proposition~\ref*{book-hahn-banach:prop:separable-dual}. If $X$ is reflexive
+and separable, $X^{**}=J(X)$ is separable, being isometric to $X$; applying
+the same proposition to $\dual X$, whose dual is $X^{**}$, shows that
+$\dual X$ is separable.
 
 (c) First, reflexivity is preserved by isometric isomorphisms $T\colon X\to
-Y$: the bi-adjoint $T''\colon X^{**}\to Y^{**}$ is an isomorphism with
-$T''J_X=J_YT$, since $(T''J_Xx)(\psi)=(J_Xx)(T'\psi)=\psi(Tx)$; so $J_Y$ is
-onto iff $J_X$ is.
+Y$. By Proposition~\ref*{book-hahn-banach:prop:adjoint}, $T''J_X=J_YT$, and
+$T''$ is an isomorphism, with inverse $(T^{-1})''$, since $(ST)'=T'S'$ and
+$I'=I$. So $J_YT=T''J_X$ and $J_Y=T''J_XT^{-1}$, and $J_Y$ is onto iff $J_X$
+is.
 \begin{itemize}
-  \item $\ell^1$ is separable, and its dual $\ell^\infty$ is not
-        (Proposition~\ref*{book-normed-spaces:prop:separable}); by (b),
-        $\ell^1$ is not reflexive.
-  \item $\ell^\infty\cong\dual{(\ell^1)}$, which is not reflexive by (a).
+  \item $\ell^\infty\cong\dual{(\ell^1)}$, which is not reflexive by (a),
+        since $\ell^1$ is not (Example~\ref*{book-hahn-banach:ex:reflexive}).
   \item $\Cont[0,1]$ is separable (\emph{Topology}, Chapter~22). For
         $s\ne t$, a continuous $f$ with $\norm f_\infty=1$, $f(s)=1$,
         $f(t)=-1$ gives $\norm{\delta_s-\delta_t}=2$. The open balls of
@@ -159,8 +125,9 @@ onto iff $J_X$ is.
         separable, and (b) applies.
   \item $L^1[0,1]$ is separable, and its dual is $L^\infty[0,1]$
         (Theorem~\ref*{book-hahn-banach:thm:Lp-dual}), in which the
-        indicators $\ind_{[0,t]}$ are at mutual distance $1$; the same
-        argument applies.
+        indicators $\ind_{[0,t]}$ are at mutual distance $1$; the open balls
+        of radius $\frac12$ about them are disjoint, and the same argument
+        applies.
 \end{itemize}
 
 % ---------------------------------------------------------------------

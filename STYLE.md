@@ -85,7 +85,7 @@ in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
 | $\lVert x\rVert$, $\langle x, y\rangle$ | `\norm`, `\inner` | norm, inner product |
 | $B(x; r)$, $B[x; r]$ | `\ball{x}{r}`, `\cball{x}{r}` | open and closed balls |
 | $\mathcal L(X, Y)$, $\mathcal L(X)$ | `\Lin` | bounded linear operators |
-| $X^*$, $\langle x^*, x\rangle$ | `\dual{X}`, `\pair` | dual space and duality pairing |
+| $X^*$, $\langle x, x^*\rangle$ | `\dual{X}`, `\pair` | dual space and pairing (Ch. 17: $\langle T,\varphi\rangle$) |
 | $\operatorname{Ker} T$, $\operatorname{Ran} T$ | `\Ker`, `\Ran` | kernel and range |
 | $\operatorname{span} S$ | `\spn`, `\cspan` | linear span, closed linear span |
 | $C(K)$, $\mathcal B(X)$ | `\Cont`, `\Bnd` | continuous functions, bounded functions |
