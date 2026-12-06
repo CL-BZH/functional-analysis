@@ -88,7 +88,8 @@ with $\norm{I-P_n}=1$. Conversely, a uniform bound on the norms is what one
 needs to pass from convergence on a dense set to convergence everywhere
 (\cref{completeness-consequences:exr:dense-convergence}): for
 $\sup_n\norm{T_n}<\infty$ and $Y$ complete, $(T_nx)$ converges for every $x$ as
-soon as it converges on a dense subset. This is the principle behind most convergence proofs for
+soon as it converges on a dense subset. This is
+the principle behind most convergence proofs for
 approximation schemes, for instance quadrature rules
 (\cref{completeness-consequences:exr:quadrature}).
 
@@ -168,8 +169,9 @@ diverges.
 grows, and its oscillations do not cancel in absolute value. Right: the
 Lebesgue constants $L_N$, computed numerically by
 \texttt{tools/lebesgue\_constants.py}, and the lower bound of
-\cref{completeness-consequences:lem:lebesgue}. Both grow like $\ln N$, which
-is slow but unbounded.}
+\cref{completeness-consequences:lem:lebesgue}. The bound grows like
+$\frac4{\pi^2}\ln N$, slowly but without bound, and here $L_N$ stays about
+$1.03$ above it.}
 \label{completeness-consequences:fig:dirichlet}
 \end{figure}
 
@@ -182,13 +184,17 @@ particular the Fourier series of $f$ diverges at $0$.
 \begin{proof}
 The functionals $\phi_N(f)=S_Nf(0)=\frac1{2\pi}\int_{-\pi}^\pi f(t)D_N(t)
 \,dt$ on $\Cont(\mathbb T)$ satisfy $\abs{\phi_N(f)}\le L_N\norm f_\infty$.
-Testing on the continuous functions $f_\eps=D_N/(\abs{D_N}+\eps)$, of norm at
-most $1$, gives, as in \cref{operators:exr:integral-norm},
+Testing on the functions $f_\eps=D_N/(\abs{D_N}+\eps)$, continuous (the
+denominator is positive) and of norm at most $1$, gives, as in
+\cref{operators:exr:integral-norm},
 \[
   \phi_N(f_\eps)=\frac1{2\pi}\int_{-\pi}^\pi\frac{D_N^2}{\abs{D_N}+\eps}
-  \ge L_N-\eps ,
+  \ge\frac1{2\pi}\int_{-\pi}^\pi(\abs{D_N}-\eps)=L_N-\eps ,
 \]
-so $\norm{\phi_N}=L_N\to\infty$. If $(\phi_N(f))_N$ were bounded for every
+since $D_N$ is real and
+$D_N^2\ge D_N^2-\eps^2=(\abs{D_N}-\eps)(\abs{D_N}+\eps)$;
+so $\norm{\phi_N}=L_N\to\infty$ (\cref{completeness-consequences:lem:lebesgue}).
+If $(\phi_N(f))_N$ were bounded for every
 $f$, the uniform boundedness principle on the Banach space $\Cont(\mathbb T)$
 would bound the $\norm{\phi_N}$.
 \end{proof}
@@ -201,18 +207,57 @@ average the partial sums (\cref{ch:orthonormal-bases}), or to measure
 convergence in $L^2$ rather than pointwise.
 
 The second negative result uses the open mapping theorem of the next
-section. Every $f\in L^1(\mathbb T)$ has $\abs{\hat f(n)}\le\norm f_1$, and
-$\hat f(n)\to0$ (the \emph{Riemann--Lebesgue lemma}): this is clear for
-trigonometric polynomials $\sum_{\abs n\le N}c_ne^{int}$, whose coefficients
-vanish for $\abs n>N$; these are dense in $\Cont(\mathbb T)$ for the
-supremum norm (\emph{Topology}, Chapter~22), hence in $L^1(\mathbb T)$,
+section. Let $\ell^\infty(\Z)$ be the space of bounded two-sided sequences
+$(a_n)_{n\in\Z}$ with the supremum norm, and $c_0(\Z)$ the subspace of those
+with $a_n\to0$ as $\abs n\to\infty$; as for $\ell^\infty$ and $c_0$
+(\cref{normed-spaces:lem:lp}), the first is a Banach space and the second a
+closed subspace.
+
+\begin{lemma}[Riemann--Lebesgue lemma]
+\label{completeness-consequences:lem:riemann-lebesgue}
+$\mathcal F\colon f\mapsto\hat f$ is a bounded operator from $L^1(\mathbb T)$
+to $c_0(\Z)$, of norm at most $1$: $\hat f(n)\to0$ as $\abs n\to\infty$.
+\end{lemma}
+
+\begin{proof}
+$\abs{\hat f(n)}\le\frac1{2\pi}\int\abs f=\norm f_1$, so $\mathcal F$ is a
+bounded operator into $\ell^\infty(\Z)$. It maps the trigonometric
+polynomials $\sum_{\abs n\le N}c_ne^{int}$ into $c_0(\Z)$, as their
+coefficients vanish for $\abs n>N$. These are dense in $\Cont(\mathbb T)$ for
+the supremum norm (\emph{Topology}, Chapter~22), hence in $L^1(\mathbb T)$,
 since continuous periodic functions are dense in $L^1(\mathbb T)$
-(\emph{Measure Theory}, Chapter~12) and $\norm\cdot_1\le\norm\cdot_\infty$;
-and the bounded map $f\mapsto\hat f$ sends the closure of a set into the
-closure of its image, which is in the closed subspace $c_0(\Z)$ of
-$\ell^\infty(\Z)$. So $\mathcal F\colon f\mapsto\hat f$ is a bounded operator
-from $L^1(\mathbb T)$ to $c_0(\Z)$. It is injective
-(\cref{completeness-consequences:exr:fourier-injective}). Is it onto?
+(\emph{Measure Theory}, Chapter~12) and $\norm\cdot_1\le\norm\cdot_\infty$.
+A continuous map sends the closure of a set into the closure of its image,
+so $\mathcal F$ maps $L^1(\mathbb T)$ into the closure of $c_0(\Z)$, which is
+$c_0(\Z)$.
+\end{proof}
+
+\begin{lemma}[Injectivity of the Fourier transform]
+\label{completeness-consequences:lem:fourier-injective}
+If $f\in L^1(\mathbb T)$ and $\hat f(n)=0$ for every $n\in\Z$, then $f=0$
+almost everywhere.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $\int fg=0$ for continuous $g$.} For a trigonometric
+polynomial $p=\sum_{\abs n\le N}c_ne^{int}$, $\frac1{2\pi}\int fp=\sum_n
+c_n\hat f(-n)=0$. For $g\in\Cont(\mathbb T)$ choose trigonometric
+polynomials $p_k\to g$ uniformly (\emph{Topology}, Chapter~22); then
+$\abs{\int f(g-p_k)}\le2\pi\norm f_1\norm{g-p_k}_\infty\to0$, so $\int fg=0$.
+
+\emph{Step 2: $\int\abs f=0$.} Let $s=\overline f/\abs f$ where $f\ne0$ and
+$s=0$ elsewhere, a bounded measurable function with $fs=\abs f$. Choose
+continuous periodic $h_k$ with $\norm{h_k-s}_1\to0$ (\emph{Measure Theory},
+Chapter~12); passing to a subsequence, $h_k\to s$ almost everywhere. The map
+$r(z)=z$ for $\abs z\le1$, $r(z)=z/\abs z$ for $\abs z>1$, is continuous on
+$\C$, so $g_k=r\circ h_k$ is continuous and periodic, $\abs{g_k}\le1$, and
+$g_k\to r\circ s=s$ almost everywhere. By dominated convergence (with
+dominating function $\abs f$) and Step~1,
+$\int_{-\pi}^\pi\abs f=\int fs=\lim_k\int fg_k=0$. So $f=0$ almost
+everywhere.
+\end{proof}
+
+So $\mathcal F\colon L^1(\mathbb T)\to c_0(\Z)$ is injective. Is it onto?
 
 \begin{proposition}[Not every null sequence is a Fourier transform]
 \label{completeness-consequences:prop:fourier-not-onto}
@@ -237,7 +282,9 @@ sets. For a linear map $T\colon X\to Y$ between normed spaces, this is
 equivalent to $T(B_X)\supseteq\delta B_Y$ for some $\delta>0$, where $B_X$,
 $B_Y$ are the open unit balls: if this holds and $U\ni x$ is open, with
 $\ball x\eps\subseteq U$, then $T(U)\supseteq Tx+\eps T(B_X)\supseteq
-\ball{Tx}{\eps\delta}$. An open linear map is onto, since $T(X)$ contains a
+\ball{Tx}{\eps\delta}$. Conversely, if $T$ is open, $T(B_X)$ is an open set
+containing $0$, so it contains some ball $\delta B_Y$.
+An open linear map is onto, since $T(X)$ contains a
 ball around $0$ and is a subspace.
 
 \begin{theorem}[Open mapping theorem]
@@ -251,7 +298,8 @@ $Y=\bigcup_n\cl{T(nB_X)}$, a countable union of closed sets. By Baire's
 theorem (\emph{Topology}, Chapter~10) one of them, $\cl{T(nB_X)}=n\cl{T(B_X)}$,
 has non-empty interior, hence so does $C=\cl{T(B_X)}$: say $\ball{y_0}r
 \subseteq C$. $C$ is convex and symmetric, as the closure of a convex
-symmetric set. If $\norm y<r$, then $y_0+y$ and $-y_0+y=-(y_0-y)$ are in
+symmetric set (\cref{normed-spaces:prop:metric}~(v)). If
+$\norm y<r$, then $y_0+y$ and $-y_0+y=-(y_0-y)$ are in
 $C$, so $y=\frac12(y_0+y)+\frac12(-y_0+y)\in C$. So $rB_Y\subseteq C$.
 
 \emph{Step 2: removing the closure.} Let $\delta=r/2$ and $\norm y<\delta$.
@@ -288,6 +336,24 @@ The identity $(X,\norm\cdot_b)\to(X,\norm\cdot_a)$ is a bounded bijection;
 its inverse is bounded.
 \end{proof}
 
+\begin{lemma}[The induced map]
+\label{completeness-consequences:lem:induced}
+Let $X$, $Y$ be normed spaces and $T\in\Lin(X,Y)$. Then $\Ker T$ is closed,
+and $\tilde T(x+\Ker T)=Tx$ defines an injective $\tilde T\in\Lin(X/\Ker
+T,Y)$ with the same range as $T$ and $\norm{\tilde T}\le\norm T$.
+\end{lemma}
+
+\begin{proof}
+$\Ker T$ is closed (\cref{operators:prop:kernel-range}), so $X/\Ker T$ is a
+normed space (\cref{normed-spaces:thm:quotient}). If $x+\Ker T=x'+\Ker T$,
+then $x-x'\in\Ker T$ and $Tx=Tx'$: $\tilde T$ is well defined, and it is
+linear because $T$ is. $\tilde T(x+\Ker T)=0$ means $x\in\Ker T$, that is,
+$x+\Ker T=0$; so $\tilde T$ is injective, and its range is that of $T$.
+Finally, $\norm{\tilde T(x+\Ker T)}=\norm{T(x-m)}\le\norm T\norm{x-m}$ for
+every $m\in\Ker T$; taking the infimum over $m$ gives $\norm{\tilde T(x+\Ker
+T)}\le\norm T\norm{x+\Ker T}$.
+\end{proof}
+
 \begin{corollary}[Quotients]
 \label{completeness-consequences:cor:quotient}
 Let $T\in\Lin(X,Y)$ be onto, $X$, $Y$ Banach spaces. Then the map
@@ -295,11 +361,9 @@ $\tilde T(x+\Ker T)=Tx$ is an isomorphism of $X/\Ker T$ onto $Y$.
 \end{corollary}
 
 \begin{proof}
-$\Ker T$ is closed (\cref{operators:prop:kernel-range}), so $X/\Ker T$ is a
-Banach space (\cref{normed-spaces:thm:quotient}). $\tilde T$ is well defined,
-linear and bijective, and $\norm{\tilde T(x+\Ker T)}=\norm{T(x-m)}\le\norm T
-\norm{x-m}$ for all $m\in\Ker T$, so $\norm{\tilde T}\le\norm T$. Apply the
-bounded inverse theorem.
+By \cref{completeness-consequences:lem:induced}, $\tilde T$ is a bounded
+bijection of $X/\Ker T$ onto $Y$, and $X/\Ker T$ is a Banach space
+(\cref{normed-spaces:thm:quotient}). Apply the bounded inverse theorem.
 \end{proof}
 
 \begin{pitfall}
@@ -376,8 +440,7 @@ kernels of bounded operators.
 \begin{proposition}[Finite dimension and finite codimension]
 \label{completeness-consequences:prop:finite}
 Let $X$ be a normed space. Every finite-dimensional subspace $M$ is
-complemented; if $X$ is a Banach space, so is every closed subspace $M$ with
-$\dim X/M<\infty$.
+complemented, and so is every closed subspace $M$ with $\dim X/M<\infty$.
 \end{proposition}
 
 \begin{proof}
@@ -388,7 +451,8 @@ Hahn--Banach and put $Px=\sum_i\phi_i(x)e_i$: a bounded projection onto $M$
 (as $Pe_j=e_j$), so $X=M\oplus\Ker P$.
 
 Now let $\dim X/M=n$. Choose vectors $x_1,\dots,x_n$ whose classes form a
-basis of $X/M$, and let $N$ be their span. Then $\pi|_N\colon N\to X/M$ is a linear
+basis of $X/M$, and let $N$ be their span.
+Then $\pi|_N\colon N\to X/M$ is a linear
 bijection, with $\pi$ the quotient map, so $X=M\oplus N$, and $N$ is closed,
 being finite-dimensional (\cref{normed-spaces:thm:finite-dim}). The
 projection onto $N$ along $M$ is $(\pi|_N)^{-1}\circ\pi$, bounded as a
@@ -396,8 +460,9 @@ composition of bounded maps.
 \end{proof}
 
 Not every closed subspace is complemented. $c_0$ is not complemented in
-$\ell^\infty$ (a theorem of Phillips), and by a theorem of Lindenstrauss and
-Tzafriri, a Banach space in which every closed subspace is complemented is
+$\ell^\infty$ (R.~S. Phillips, \emph{Trans.\ Amer.\ Math.\ Soc.}~48, 1940),
+and by a theorem of Lindenstrauss and Tzafriri (\emph{Israel J.\ Math.}~9,
+1971), a Banach space in which every closed subspace is complemented is
 isomorphic to a Hilbert space. In Hilbert spaces the orthogonal complement
 is always a complement (\cref{ch:inner-products}).
 
@@ -419,13 +484,15 @@ below.
 
 \begin{proof}
 Let $\tilde T\colon X/\Ker T\to Y$ be the injective map induced by $T$; it
-is bounded, with the same range as $T$, and $\norm{x+\Ker T}=\dist(x,\Ker T)$.
-The inequality says that $\tilde T$ is bounded below.
+is bounded, with the same range as $T$
+(\cref{completeness-consequences:lem:induced}), and $\norm{x+\Ker
+T}=\dist(x,\Ker T)$. The inequality says that $\tilde T$ is bounded below.
 
 If $\Ran T$ is closed, it is a Banach space and $\tilde T\colon X/\Ker T\to
 \Ran T$ is a bounded bijection between Banach spaces, so its inverse is
 bounded (\cref{completeness-consequences:cor:inverse}), which is the
-inequality with $c=\norm{\tilde T^{-1}}$. Conversely, if $\tilde T$ is
+inequality with any $c>0$ such that $c\ge\norm{\tilde T^{-1}}$ (if $T=0$,
+$X/\Ker T=\{0\}$ and any $c>0$ works). Conversely, if $\tilde T$ is
 bounded below, its range is closed by \cref{operators:prop:kernel-range},
 since $X/\Ker T$ is a Banach space.
 \end{proof}
@@ -551,15 +618,6 @@ sequences supported in a fixed set $A\subseteq\N$. Give a projection on
 $\R^2$ with $\norm\cdot_2$ whose norm is larger than $1$.
 \end{exercise}
 
-\begin{exercise}[Injectivity of the Fourier transform]
-\label{completeness-consequences:exr:fourier-injective}
-Let $f\in L^1(\mathbb T)$ with $\hat f(n)=0$ for every $n\in\Z$. Show that
-$\int_{-\pi}^\pi fg=0$ for every $g\in\Cont(\mathbb T)$, and deduce that $f=0$
-almost everywhere.
-\hint{approximate the conjugate sign of $f$ in $L^1$ by continuous
-functions, then retract them onto the closed unit disc.}
-\end{exercise}
-
 \begin{exercise}[Divergence is generic]
 \label{completeness-consequences:exr:residual}
 Show that $\{f\in\Cont(\mathbb T):\sup_N\abs{S_Nf(0)}=\infty\}$ is a dense
@@ -579,7 +637,8 @@ mapping theorem.}
 \begin{exercise}[Completeness is topological for normed spaces]
 \label{completeness-consequences:exr:homeomorphic}
 Completeness is not a topological property of metric spaces: $(-1,1)$ and $\R$
-are homeomorphic (\emph{Topology}, Chapter~7). This exercise shows that it is one
+are homeomorphic (\emph{Topology}, Chapter~7).
+This exercise shows that it is one
 for normed spaces.
 \begin{enumerate}[label=(\alph*)]
   \item Let $M$ be a complete metric space, $E$ a metric space and

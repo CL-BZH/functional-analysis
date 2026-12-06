@@ -88,7 +88,9 @@ inner product space.
   \item $L^2(\mu)$ with $\inner fg=\int f\overline g\,d\mu$, complete by the
         Riesz--Fischer theorem (\emph{Measure Theory}, Chapter~12).
   \item $\Cont[a,b]$ with $\inner fg=\int_a^bf\overline g$: an inner product
-        space that is not complete; its completion is $L^2[a,b]$.
+        space that is not complete; its completion is $L^2[a,b]$, which is
+        complete and in which $\Cont[a,b]$ is dense (\emph{Measure Theory},
+        Chapter~12).
   \item Matrices $\K^{m\times n}$ with $\inner AB=\operatorname{tr}(B^*A)=
         \sum_{i,j}a_{ij}\overline{b_{ij}}$, the \emph{Frobenius} inner product;
         $B^*$ is the conjugate transpose.
@@ -110,8 +112,9 @@ $\norm{x\pm y}^2=\norm x^2\pm2\operatorname{Re}\inner xy+\norm y^2$:
 and over $\R$, $\inner xy=\frac14(\norm{x+y}^2-\norm{x-y}^2)$. Polarisation
 shows that the norm determines the inner product, so a linear isometry
 between inner product spaces preserves inner products. The parallelogram
-law characterises the norms that come from inner products
-(\cref{inner-products:exr:jvn}); it fails in $\ell^p$ for $p\ne2$
+law characterises the norms that come from inner products (P.~Jordan and
+J.~von Neumann, \emph{Ann.\ of Math.}~36, 1935; for real scalars, see
+\cref{inner-products:exr:jvn}); it fails in $\ell^p$ for $p\ne2$
 (\cref{inner-products:exr:lp}) and in $\Cont[0,1]$ with the supremum norm.
 
 % =====================================================================
@@ -158,7 +161,9 @@ Gram--Schmidt applied to $1,t,t^2,\dots$ in $L^2[-1,1]$ gives
   u_2=\sqrt{\tfrac58}\,(3t^2-1),\ \dots,
 \]
 multiples of the Legendre polynomials $P_n(t)=\frac1{2^nn!}\frac{d^n}{dt^n}
-(t^2-1)^n$, with $u_n=\sqrt{n+\frac12}\,P_n$. For instance
+(t^2-1)^n$ (Rodrigues' formula), with $u_n=\sqrt{n+\frac12}\,P_n$; we only
+check this for $n\le2$, where $P_0=1$, $P_1=t$, $P_2=\frac12(3t^2-1)$. For
+instance
 $v_2=t^2-\inner{t^2}{u_0}u_0=t^2-\frac13$, as $t^2\perp u_1$ by symmetry, and
 $\int_{-1}^1(t^2-\frac13)^2=\frac8{45}$.
 \end{example}
@@ -295,8 +300,8 @@ For a projection $P\ne0$ on a Hilbert space, the following are equivalent:
 \begin{proof}
 (i)$\Rightarrow$(ii),(iii). Write $x=Px+(x-Px)$, with $x-Px\in\Ker P$
 orthogonal to $Px\in\Ran P$. Pythagoras gives $\norm x^2=\norm{Px}^2+
-\norm{x-Px}^2$, so $\norm P\le1$, hence $\norm P=1$ as $P\ne0$
-(\cref{completeness-consequences:exr:projections}). Similarly
+\norm{x-Px}^2$, so $\norm P\le1$; and $\norm P\ge1$, since $Px=x$ for $x$ in
+$\Ran P\ne\{0\}$. Similarly
 $\inner{Px}y=\inner{Px}{Py}=\inner x{Py}$, the cross terms between $\Ran P$
 and $\Ker P$ vanishing. In particular $P$ is bounded, $M=\Ran P=\Ker(I-P)$ is
 closed, and by the uniqueness in \cref{inner-products:thm:projection},
@@ -370,6 +375,18 @@ problems. Let $A^*$ be the conjugate transpose, so that $\inner{Ax}y=
 \inner x{A^*y}$; then $(\Ran A)^\perp=\Ker A^*$, since $y\perp Ax$ for all $x$
 iff $A^*y=0$.
 
+\begin{lemma}[Restriction to the orthogonal complement of the kernel]
+\label{inner-products:lem:restriction}
+The restriction of $A$ to $(\Ker A)^\perp$ is a linear bijection onto
+$\Ran A$.
+\end{lemma}
+
+\begin{proof}
+It is injective since $(\Ker A)^\perp\cap\Ker A=\{0\}$. It is onto since
+$A=AP_{(\Ker A)^\perp}$: $x-P_{(\Ker A)^\perp}x$ lies in $\Ker A$
+(\cref{inner-products:thm:projection}), as $\Ker A$ is closed.
+\end{proof}
+
 \begin{definition}[Pseudoinverse]
 \label{inner-products:def:pseudoinverse}
 The \emph{Moore--Penrose pseudoinverse} of $A$ is the map
@@ -377,10 +394,8 @@ $A^+\colon\K^m\to\K^n$ sending $y$ to the unique $x\in(\Ker A)^\perp$ with
 $Ax=P_{\Ran A}y$.
 \end{definition}
 
-The restriction of $A$ to $(\Ker A)^\perp$ is a bijection onto $\Ran A$
-(injective since $(\Ker A)^\perp\cap\Ker A=\{0\}$, onto since
-$A=AP_{(\Ker A)^\perp}$), so $A^+=(A|_{(\Ker A)^\perp})^{-1}P_{\Ran A}$ is well
-defined and linear.
+By \cref{inner-products:lem:restriction}, $A^+=(A|_{(\Ker
+A)^\perp})^{-1}P_{\Ran A}$ is well defined and linear.
 
 \begin{proposition}[Minimum-norm least squares]
 \label{inner-products:prop:pseudoinverse}
@@ -445,8 +460,15 @@ Let $H$ be a Hilbert space.
 \end{corollary}
 
 \begin{proof}
-(i) The formula is an inner product on $\dual H$ inducing the dual norm, and
-$\dual H$ is complete (\cref{operators:thm:LXY}). A functional on $\dual H$ is,
+(i) By \cref{inner-products:thm:riesz}, every element of $\dual H$ is
+$\phi_x=\inner\cdot x$ for a unique $x$, with $\phi_x+\phi_{x'}=\phi_{x+x'}$
+and $\lambda\phi_x=\phi_{\overline\lambda x}$. So the formula is well defined,
+linear in the first variable
+($\inner{\phi_{\overline\lambda x}}{\phi_y}=\inner y{\overline\lambda x}=\lambda
+\inner yx$, and similarly for sums), conjugate symmetric, and
+$\inner{\phi_x}{\phi_x}=\norm x^2=\norm{\phi_x}^2$: it is an inner product
+inducing the dual norm. And $\dual H$ is complete
+(\cref{operators:thm:LXY}). A functional on $\dual H$ is,
 by Riesz--Fréchet in $\dual H$, of the form $\phi_y\mapsto\inner{\phi_y}
 {\phi_x}=\inner xy=\phi_y(x)$ for some $x$, that is, evaluation at $x$.
 
@@ -496,7 +518,8 @@ If $a$ is symmetric ($a(v,u)=\overline{a(u,v)}$), it is an inner product
 equivalent to the original one, and Lax--Milgram is Riesz--Fréchet in this
 new inner product. In the real symmetric case, $u$ is also the unique
 minimiser of the energy $\frac12a(v,v)-\inner fv$
-(\cref{inner-products:exr:energy}). In \cref{ch:integral-equations,ch:distributions}
+(\cref{inner-products:exr:energy}). In
+\cref{ch:integral-equations,ch:distributions}
 the form $a$ comes from a differential operator, and $u$ is a weak solution
 of a boundary value problem.
 

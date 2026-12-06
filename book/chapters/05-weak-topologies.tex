@@ -56,8 +56,10 @@ $0\le p(x)\le M\norm x$, and $C=\{x:p(x)<1\}$.
 
 \begin{proof}
 Let $\ball0r\subseteq C$. For $x\ne0$, $x/t\in C$ when $t>\norm x/r$, so
-$p(x)\le\norm x/r$; take $M=1/r$. Clearly $p(sx)=sp(x)$ for $s>0$, and
-$p(0)=0$. If $x/t\in C$ and $s>t$, then $x/s=\frac ts\cdot\frac xt+(1-\frac
+$p(x)\le\norm x/r$; take $M=1/r$. For $s>0$, $sx/t\in C$ iff $x/(t/s)\in C$,
+so the set defining $p(sx)$ is $s$ times the one defining $p(x)$, and
+$p(sx)=sp(x)$; and $p(0)=0$, as $0\in C$. If $x/t\in C$
+and $s>t$, then $x/s=\frac ts\cdot\frac xt+(1-\frac
 ts)0\in C$, by convexity. Hence, for $\eps>0$, $x/(p(x)+\eps)$ and
 $y/(p(y)+\eps)$ are in $C$, and so is their convex combination
 \[
@@ -210,7 +212,8 @@ If $x_n\rightharpoonup x$, then $(x_n)$ is bounded and $\norm x\le
 \begin{proof}
 For each $\phi$, $(\phi(x_n))$ converges, hence is bounded, so $(x_n)$ is
 bounded by \cref{completeness-consequences:cor:weakly-bounded}. Choose
-$\phi$ with $\norm\phi=1$ and $\phi(x)=\norm x$ (\cref{hahn-banach:cor:norming});
+$\phi$ with $\norm\phi=1$ and $\phi(x)=\norm x$
+(\cref{hahn-banach:cor:norming});
 then $\norm x=\lim\abs{\phi(x_n)}\le\liminf\norm{x_n}$.
 \end{proof}
 
@@ -225,17 +228,23 @@ than norm convergence, and the norm is not weakly continuous. In $\ell^1$,
 $(e_n)$ does not converge weakly: $y=(1,1,\dots)\in\ell^\infty$ gives
 $\phi_y(e_n)=1$, while a weak limit would have to be $0$ (test against
 $y=e_k$). In fact, in $\ell^1$ every weakly convergent sequence converges in
-norm (Schur's theorem), although the weak and norm topologies differ.
+norm (Schur's theorem: I.~Schur, \emph{J.\ reine angew.\ Math.}~151,
+1921), although the weak and norm topologies differ.
 \end{example}
 
 \begin{example}[Oscillation]
 \label{weak-topologies:ex:oscillation}
-In $L^2[0,2\pi]$, $f_n(t)=\sin(nt)\rightharpoonup0$: for $g\in L^2$, the
-numbers $\int g(t)\sin(nt)\,dt$ are Fourier coefficients of $g$ and tend to
-$0$ by the Riemann--Lebesgue lemma (\cref{completeness-consequences:sec:fourier}),
+In $L^2[0,2\pi]$, $f_n(t)=\sin(nt)\rightharpoonup0$. Indeed, every
+functional on $L^2$ is $f\mapsto\int fg$ with $g\in L^2$
+(\cref{hahn-banach:thm:Lp-dual}), and $g\in L^1$ by the Cauchy--Schwarz
+inequality, as the interval is bounded. Viewing $g$ as a function on
+$\mathbb T$,
+$\int g(t)\sin(nt)\,dt=\pi i\bigl(\hat g(n)-\hat g(-n)\bigr)\to0$ by the
+Riemann--Lebesgue lemma (\cref{completeness-consequences:lem:riemann-lebesgue}),
 while $\norm{f_n}_2=\sqrt\pi$. A weak limit retains averages and loses
 oscillations: $f_n^2=\frac12-\frac12\cos(2nt)\rightharpoonup\frac12\ne0^2$,
-so weak convergence does not commute with nonlinear operations.
+(by the same argument applied to $\cos(2nt)=\frac12(e^{2int}+e^{-2int})$), so
+weak convergence does not commute with nonlinear operations.
 \end{example}
 
 \begin{figure}[ht]
@@ -282,7 +291,9 @@ neighbourhood of $x_0$ disjoint from $K$. So the complement of $K$ is weakly
 open.
 
 If $x_n\rightharpoonup x$, let $K$ be the norm closure of the convex hull of
-$\{x_n\}$. It is closed and convex, hence weakly closed, and contains all
+$\{x_n\}$, the set of convex combinations $\sum_{k\le m}t_kx_k$ ($t_k\ge0$,
+$\sum_kt_k=1$), which is convex. So $K$ is closed and convex
+(\cref{normed-spaces:prop:metric}~(v)), hence weakly closed, and contains all
 $x_n$, hence their weak limit $x$. So $x$ is a norm limit of convex
 combinations of the $x_n$.
 \end{proof}
@@ -318,13 +329,17 @@ contains their weak limit $x$; so $f(x)\le c$, a contradiction.
 \begin{definition}[Weak$^*$ topology]
 \label{weak-topologies:def:weak-star}
 The \emph{weak$^*$ topology} on $\dual X$ is the initial topology of the
-evaluations $\phi\mapsto\phi(x)$, $x\in X$. A net $\phi_i$ converges weak$^*$
-to $\phi$, written $\phi_i\overset{*}{\rightharpoonup}\phi$, iff
-$\phi_i(x)\to\phi(x)$ for every $x\in X$.
+evaluations $\phi\mapsto\phi(x)$, $x\in X$. Convergence of a net in this
+topology is written $\phi_i\overset{*}{\rightharpoonup}\phi$.
 \end{definition}
 
-The weak$^*$ topology is the topology of pointwise convergence on $X$. It is
-Hausdorff, and it is coarser than the weak topology of the Banach space
+By the description of initial topologies (\emph{Topology}, Chapter~16),
+$\phi_i\overset{*}{\rightharpoonup}\phi$ iff $\phi_i(x)\to\phi(x)$ for every
+$x\in X$: the weak$^*$ topology is the topology of pointwise convergence on
+$X$. It is Hausdorff: if $\phi\ne\psi$, pick $x$ with $\phi(x)\ne\psi(x)$;
+the preimages under evaluation at $x$ of disjoint discs about $\phi(x)$ and
+$\psi(x)$ are disjoint weak$^*$ open sets containing $\phi$ and $\psi$. It is
+coarser than the weak topology of the Banach space
 $\dual X$, which uses all of $X^{**}$ and not only $J(X)$; the two coincide
 when $X$ is reflexive.
 
@@ -332,7 +347,10 @@ when $X$ is reflexive.
 \label{weak-topologies:ex:dirac}
 In $\dual{\Cont[0,1]}$, $\delta_{1/n}\overset{*}{\rightharpoonup}\delta_0$,
 because $f(1/n)\to f(0)$ for every continuous $f$. But
-$\norm{\delta_{1/n}-\delta_0}=2$ for all $n$. More generally, for
+$\norm{\delta_{1/n}-\delta_0}=2$ for all $n$: it is at most $2$, and the
+continuous $f$ equal to $-1$ at $0$, to $1$ on $[1/n,1]$ and linear in
+between has $\norm f_\infty=1$ and
+$(\delta_{1/n}-\delta_0)(f)=2$. More generally, for
 probability measures $\mu_n$, $\mu$ on a compact metric space $K$,
 $\mu_n\overset{*}{\rightharpoonup}\mu$ in $\dual{\Cont(K)}$ means
 $\int f\,d\mu_n\to\int f\,d\mu$ for every continuous $f$: this is the
@@ -424,9 +442,11 @@ restrictions $\phi|_Y$ of $\phi\in\dual X$: $x_{n_k}\rightharpoonup x$ in $X$.
 
 Conversely, a Banach space whose closed unit ball is weakly compact is
 reflexive (Kakutani's theorem, proved with Goldstine's theorem that the
-image of the unit ball of $X$ is weak$^*$ dense in that of $X^{**}$), and by
-the Eberlein--Šmulian theorem property (iii) also characterises reflexive
-spaces. We shall not need these converses.
+image of the unit ball of $X$ is weak$^*$ dense in that of $X^{**}$; see
+Bowers \& Kalton, Theorems~5.40 and~5.41), and by the Eberlein--Šmulian
+theorem (W.~F. Eberlein, \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA}~33, 1947;
+V.~Šmulian, \emph{Mat.\ Sb.}~7, 1940) property (iii) also characterises
+reflexive spaces. We shall not need these converses.
 
 \begin{theorem}[Existence of minimisers]
 \label{weak-topologies:thm:minimiser}
@@ -448,9 +468,11 @@ So $m=f(x)$ is finite and attained.
 \begin{pitfall}
 Reflexivity cannot be dropped. In $c_0$, the closed convex set
 $K=\{x:\sum_k2^{-k}x_k=1\}$ has no point of minimal norm
-(\cref{weak-topologies:exr:no-nearest}); and in $\Cont[0,1]$ similar
-examples are easy to build. The theorem applies to $\ell^p$ and $L^p$ for
-$1<p<\infty$, and to every Hilbert space (\cref{ch:inner-products}), which
+(\cref{weak-topologies:exr:no-nearest}). The theorem applies to $\ell^p$ and
+$L^p$ for $1<p<\infty$ (reflexive by \cref{hahn-banach:ex:reflexive}, and
+for $L^p$ by the same argument with \cref{hahn-banach:thm:Lp-dual} in place
+of \cref{hahn-banach:thm:lp-dual}), and to every
+Hilbert space (\cref{ch:inner-products}), which
 is why these are the spaces of variational calculus and of regularised
 learning (\cref{ch:optimisation}).
 \end{pitfall}
@@ -487,8 +509,11 @@ evaluations at points of $X$ (Bowers \& Kalton, Proposition~5.34; the full
 proof is their Theorem~5.53). In finite
 dimension it is Minkowski's theorem, and the closure is not needed
 (\cref{weak-topologies:exr:minkowski}). Combined with Banach--Alaoglu, it
-shows that the closed unit ball of a dual space has many extreme points;
-since that of $c_0$ has none, $c_0$ is not isometric to a dual space.
+shows that the closed unit ball of a dual space has extreme points. That of
+$c_0$ has none (\cref{weak-topologies:exr:extreme}), and an isometric
+isomorphism maps closed unit ball onto closed unit ball and extreme points to
+extreme points (it is linear and bijective); so $c_0$ is not isometric to a
+dual space.
 
 \begin{mlthread}[Measures, averaging and infinite width]
 Weak$^*$ convergence of probability measures is convergence in
@@ -626,8 +651,11 @@ closed convex set has exactly one point of minimal norm.
 Let $T\in\Lin(X,Y)$, $X$, $Y$ normed spaces. Show that the weak$^*$ closure of
 $\Ran T'$ is $(\Ker T)^\perp$ (compare the norm-closure statement in
 \cref{hahn-banach:prop:ker-ran}).
-\hint{if $\phi\in\dual X$ lies outside the weak$^*$ closure $C$ of $\Ran T'$, a basic
-weak$^*$ neighbourhood $\{\psi:\abs{(\psi-\phi)(x_i)}<\eps,\ i\le n\}$ misses $C$;
-use the map $\psi\mapsto(\psi(x_1),\dots,\psi(x_n))\in\K^n$ to find $x$ with $\psi(x)=0$
+\hint{if $\phi\in\dual X$ lies outside the
+weak$^*$ closure $C$ of $\Ran T'$, a basic
+weak$^*$ neighbourhood
+$\{\psi:\abs{(\psi-\phi)(x_i)}<\eps,\ i\le n\}$ misses $C$;
+use the map $\psi\mapsto(\psi(x_1),\dots,\psi(x_n))\in\K^n$
+to find $x$ with $\psi(x)=0$
 for $\psi\in C$ and $\phi(x)\ne0$.}
 \end{exercise}

@@ -35,15 +35,17 @@ bound by (a); and polynomials are among the $f$. Conversely, if the bound
 holds and $Q_n(p)\to\int p$ for polynomials, then $Q_n(f)$ converges for all
 $f$ by Exercise~\ref*{book-completeness-consequences:exr:dense-convergence},
 since polynomials are dense (\emph{Topology}, Chapter~22). The limit is a
-continuous functional (Theorem~\ref*{book-completeness-consequences:thm:banach-steinhaus})
+continuous functional
+(Theorem~\ref*{book-completeness-consequences:thm:banach-steinhaus})
 agreeing with the continuous functional $f\mapsto\int_a^bf$ on the dense set
 of polynomials, so the two are equal.
 
 (c) If $w_{n,j}\ge0$, then $\sum_j\abs{w_{n,j}}=Q_n(1)\to b-a$, so the
 sums are bounded and (b) applies. This covers the composite trapezoidal and
-Simpson rules and Gaussian quadrature; Newton--Cotes rules with many
+Simpson rules and Gaussian quadrature. Newton--Cotes rules with many
 equally spaced nodes have weights of both signs with $\sum_j\abs{w_{n,j}}\to
-\infty$, and fail to converge for some continuous $f$.
+\infty$ (a classical result of Pólya, \emph{Math.\ Z.}~37, 1933), and so, by
+(b), fail to converge for some continuous $f$.
 
 % ---------------------------------------------------------------------
 \solution{completeness-consequences:exr:weakly-continuous}
@@ -67,29 +69,9 @@ $\norm{P_A}=1$ if $A\ne\varnothing$.
 On $\R^2$, $P(x,y)=(x+y,0)$ satisfies $P^2=P$, and $P(\frac1{\sqrt2},
 \frac1{\sqrt2})=(\sqrt2,0)$, so $\norm P\ge\sqrt2>1$. It projects onto the
 first axis along the line $y=-x$, which is not perpendicular to it; in
-Chapter~\ref*{book-ch:inner-products} we show that a non-zero projection on a Hilbert
+Chapter~\ref*{book-ch:inner-products} we
+show that a non-zero projection on a Hilbert
 space has norm $1$ exactly when it is orthogonal.
-
-% ---------------------------------------------------------------------
-\solution{completeness-consequences:exr:fourier-injective}
-For a trigonometric polynomial $p=\sum_{\abs n\le N}c_ne^{int}$,
-$\frac1{2\pi}\int fp=\sum_nc_n\hat f(-n)=0$. For $g\in\Cont(\mathbb T)$ choose
-trigonometric polynomials $p_k\to g$ uniformly (\emph{Topology},
-Chapter~22); then $\abs{\int f(g-p_k)}\le2\pi\norm f_1\norm{g-p_k}_\infty\to0$,
-so $\int fg=0$.
-
-Let $s=\overline f/\abs f$ where $f\ne0$ and $s=0$ elsewhere, a bounded
-measurable function with $fs=\abs f$. Choose continuous periodic $h_k$ with
-$\norm{h_k-s}_1\to0$ (\emph{Measure Theory}, Chapter~12); passing to a
-subsequence, $h_k\to s$ almost everywhere. The map $r(z)=z$ for
-$\abs z\le1$, $r(z)=z/\abs z$ for $\abs z>1$, is continuous on $\C$, so
-$g_k=r\circ h_k$ is continuous and periodic, $\abs{g_k}\le1$, and $g_k\to
-r\circ s=s$ almost everywhere. By dominated convergence (with dominating
-function $\abs f$),
-\[
-  \int_{-\pi}^\pi\abs f=\int fs=\lim_k\int fg_k=0 .
-\]
-So $f=0$ almost everywhere.
 
 % ---------------------------------------------------------------------
 \solution{completeness-consequences:exr:residual}
@@ -151,13 +133,16 @@ sets in the complete space $X$ is dense, in particular non-empty. But
 $x+e=e'$ with $e,e'\in E$ gives $x=e'-e\in E$, a contradiction.
 
 (c) Let $Y$ be a normed space and $\phi\colon M\to Y$ a homeomorphism from a
-complete metric space. Let $\hat Y$ be the completion of $Y$ (\emph{Topology},
-Chapter~9); the vector operations and the norm extend to it by uniform
-continuity, so $\hat Y$ is a Banach space containing $Y$ as a dense linear
-subspace. The map $h=\iota\circ\phi$, with $\iota\colon Y\to\hat Y$ the inclusion,
-is a homeomorphism of $M$ onto $Y$, so $Y$ is a $G_\delta$ in $\hat Y$ by (a), and
+complete metric space. Let $\hat Y=\cl{J(Y)}\subseteq Y^{**}$ be the
+completion of $Y$ (Theorem~\ref*{book-hahn-banach:thm:embedding}), a Banach
+space containing an isometric copy $J(Y)$ of $Y$ as a dense linear subspace;
+identify $Y$ with $J(Y)$. The map $h=\iota\circ\phi$,
+with $\iota\colon Y\to\hat Y$ the inclusion,
+is a homeomorphism of $M$ onto $Y$, so $Y$
+is a $G_\delta$ in $\hat Y$ by (a), and
 $Y=\hat Y$ by (b). So $Y$ is complete.
 
-The linear structure is essential: $(-1,1)$ is a $G_\delta$ in $\R$ (it is open),
+The linear structure is essential: $(-1,1)$
+is a $G_\delta$ in $\R$ (it is open),
 but it is not a dense linear subspace.
 
