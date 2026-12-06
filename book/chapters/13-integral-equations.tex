@@ -154,6 +154,35 @@ the Brownian bridge kernel of \cref{rkhs:exr:bridge}. So $u(s)=\int_0^1G(s,t)f(t
 \,dt$ solves $-u''=f$, $u(0)=u(1)=0$ (\cref{integral-equations:exr:green}).
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=L, width=7.2cm, height=5.4cm, axis lines=left, xmin=0,
+  xmax=1.02, ymin=0, ymax=0.3, xtick={0,0.25,0.5,0.75,1}, ytick={0,0.1,0.2},
+  xlabel={$s$}, title={$G(s,t)=\min(s,t)-st$}, legend style={draw=none,
+  font=\small, at={(0.5,-0.3)}, anchor=north}, legend columns=3,
+  legend cell align=left]
+  \addplot[thick, bookaccent!45] coordinates {(0,0) (0.25,0.1875) (1,0)};
+  \addplot[thick, bookaccent!75] coordinates {(0,0) (0.5,0.25) (1,0)};
+  \addplot[thick, bookaccent] coordinates {(0,0) (0.8,0.16) (1,0)};
+  \legend{{$t=0.25$},{$t=0.5$},{$t=0.8$}}
+\end{axis}
+\begin{axis}[at={(L.east)}, anchor=west, xshift=1cm, width=7.2cm,
+  height=5.4cm, axis lines=left, xmin=0, xmax=1.02, ymin=0, ymax=0.3,
+  xtick={0,0.5,1}, ytick={0,0.1,0.2}, samples=100, domain=0:1,
+  xlabel={$s$}, title={$u=\int_0^1G(\cdot,t)\,dt$ for $f=1$}]
+  \addplot[thick, bookexample] {x*(1-x)/2};
+\end{axis}
+\end{tikzpicture}
+\caption{The Green's function of $-u''$ with $u(0)=u(1)=0$
+(\cref{integral-equations:ex:green}), plotted from the formulas. Left:
+$s\mapsto G(s,t)$ is the solution for a unit point load at $t$: linear on
+each side of $t$, with a kink of slope jump $-1$ there, and peak value
+$t(1-t)$. Right: superposing these responses with the constant load $f=1$
+gives $u(s)=\int_0^1G(s,t)\,dt=\frac{s(1-s)}2$, which satisfies $-u''=1$.}
+\label{integral-equations:fig:green}
+\end{figure}
+
 % =====================================================================
 \section{The Sturm--Liouville theorem}
 \label{integral-equations:sec:sturm-liouville}

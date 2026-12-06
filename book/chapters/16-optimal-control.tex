@@ -123,6 +123,28 @@ force $u(s)=6(T-2s)/T^3$, with energy $12/T^3$
 (\cref{optimal-control:exr:double-integrator}): halving the time multiplies the
 energy by $8$.
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=6cm, axis lines=left, xmin=0, xmax=1.02,
+  ymin=-6.5, ymax=6.5, xtick={0,0.5,1}, ytick={-6,-3,0,3,6},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  samples=100, domain=0:1, xlabel={$s$}, legend style={draw=none,
+  font=\small, at={(1.02,0.5)}, anchor=west}, legend cell align=left]
+  \addplot[thick, bookpitfall] {6*(1-2*x)};
+  \addplot[thick, bookexample] {6*x-6*x^2};
+  \addplot[thick, bookaccent] {3*x^2-2*x^3};
+  \legend{{force $u$},{velocity $x_2$},{position $x_1$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The minimum-energy control of the double integrator from rest at
+$0$ to rest at $1$ in time $T=1$, plotted from the formulas
+$u(s)=6(1-2s)$, $x_2(s)=6s-6s^2$, $x_1(s)=3s^2-2s^3$ (integrate $u$ twice).
+The force pushes for the first half and brakes for the second; the velocity
+peaks at $\frac32$ halfway, and the energy is $\int_0^136(1-2s)^2\,ds=12$.}
+\label{optimal-control:fig:double-integrator}
+\end{figure}
+
 % =====================================================================
 \section{Optimal control and the adjoint method}
 \label{optimal-control:sec:pontryagin}

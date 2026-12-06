@@ -278,6 +278,34 @@ $f=S^*\alpha$ with $\alpha=(K+\lambda I)^{-1}y$, and $f(x)=\inner f{k_x}=
 \sum_i\alpha_ik(x_i,x)$.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\input{figures/ch09-krr}
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=6cm, axis lines=left, xmin=0, xmax=1.02,
+  ymin=-1.5, ymax=1.5, xtick={0,0.25,0.5,0.75,1}, ytick={-1,0,1},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  xlabel={$x$}, legend style={draw=none, font=\small, at={(1.02,0.5)},
+  anchor=west}, legend cell align=left]
+  \addplot[thin, gray, dashed] coordinates {\krrtruth};
+  \addplot[thick, bookexample!60] coordinates {\krrfitA};
+  \addplot[thick, bookaccent] coordinates {\krrfitB};
+  \addplot[thick, bookpitfall] coordinates {\krrfitC};
+  \addplot[only marks, mark=*, mark size=1.5pt] coordinates {\krrdata};
+  \legend{{$\sin2\pi x$},{$\lambda=10^{-4}$},{$\lambda=0.1$},{$\lambda=3$},
+    {data}}
+\end{axis}
+\end{tikzpicture}
+\caption{Kernel ridge regression (\cref{rkhs:thm:krr}) with the Gaussian
+kernel, $\sigma=0.1$, on $15$ noisy samples of $\sin2\pi x$ (dashed),
+computed by \texttt{tools/kernel\_ridge.py}. A tiny $\lambda$ nearly
+interpolates the noise; a moderate one recovers the shape; a large one
+shrinks the predictor towards $0$, the price of a small norm
+$\norm f_H$. Each predictor is a combination of the $15$ bumps
+$k_{x_i}$, as the representer theorem says.}
+\label{rkhs:fig:krr}
+\end{figure}
+
 The identity $(S^*S+\lambda I)^{-1}S^*=S^*(SS^*+\lambda I)^{-1}$ trades an
 operator on the possibly infinite-dimensional $H$ for an $n\times n$ matrix:
 it is the kernel trick in operator form. With the linear kernel on $\R^d$, it

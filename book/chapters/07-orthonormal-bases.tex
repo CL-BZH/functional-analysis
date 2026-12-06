@@ -284,6 +284,42 @@ The Fourier series of $f$ converges to $f$ in $L^2$, but not uniformly: its
 sum is $0$ at $\pm\pi$, while $f(\pi^-)=\pi$.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\input{figures/ch07-sawtooth}
+\begin{tikzpicture}
+\begin{axis}[name=L, width=7.4cm, height=5.8cm, axis lines=left,
+  xmin=-3.3, xmax=3.3, ymin=-4, ymax=4, xtick={-3.14159,0,3.14159},
+  xticklabels={$-\pi$,$0$,$\pi$}, ytick={-3.14159,0,3.14159},
+  yticklabels={$-\pi$,$0$,$\pi$}, extra y ticks={0}, extra y tick labels={},
+  extra y tick style={grid=major}, xlabel={$t$}, title={partial sums $S_N$},
+  legend style={draw=none, font=\small, at={(0.97,0.03)}, anchor=south east},
+  legend cell align=left]
+  \addplot[thick, gray, dashed, domain=-3.14159:3.14159, samples=2] {x};
+  \addplot[thick, bookaccent!50] coordinates {\sawtoothSten};
+  \addplot[thick, bookaccent] coordinates {\sawtoothS};
+  \legend{{$t$},{$N=10$},{$N=20$}}
+\end{axis}
+\begin{axis}[at={(L.east)}, anchor=west, xshift=1cm, width=7.4cm,
+  height=5.8cm, axis lines=left, xmin=-3.3, xmax=3.3, ymin=-4, ymax=4,
+  xtick={-3.14159,0,3.14159}, xticklabels={$-\pi$,$0$,$\pi$},
+  ytick={-3.14159,0,3.14159}, yticklabels={$-\pi$,$0$,$\pi$},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  xlabel={$t$}, title={Fejér mean $\sigma_{20}$}]
+  \addplot[thick, gray, dashed, domain=-3.14159:3.14159, samples=2] {x};
+  \addplot[thick, bookexample] coordinates {\sawtoothF};
+\end{axis}
+\end{tikzpicture}
+\caption{The Fourier series of $f(t)=t$ on $(-\pi,\pi)$
+(\cref{orthonormal-bases:ex:basel}), computed by
+\texttt{tools/fourier\_sawtooth.py}. Left: the partial sums $S_{10}f$ and
+$S_{20}f$ wiggle around $f$ and overshoot it near $\pm\pi$ (up to about
+$3.55>\pi$ for $N=20$: the Gibbs phenomenon), while their value at $\pm\pi$ is
+$0$. Right: the Fejér mean $\sigma_{20}f$ of \cref{orthonormal-bases:thm:fejer}
+does not overshoot, being an average of $f$ against a positive kernel.}
+\label{orthonormal-bases:fig:sawtooth}
+\end{figure}
+
 \begin{remark}
 \Cref{completeness-consequences:thm:du-bois-reymond} and
 \cref{orthonormal-bases:thm:trig} are not in conflict: $L^2$ convergence says
@@ -324,6 +360,32 @@ nearly constant. This is the simplest \emph{wavelet} basis; smoother
 wavelets (Daubechies) underlie image compression standards such as
 JPEG~2000.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=5.4cm, axis lines=left, xmin=0, xmax=1.02,
+  ymin=-2.2, ymax=2.2, xtick={0,0.25,0.5,0.75,1}, ytick={-2,-1,0,1,2},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  xlabel={$t$}, legend style={draw=none, font=\small, at={(1.02,0.5)},
+  anchor=west}, legend cell align=left]
+  \addplot[thick, bookaccent!45, const plot] coordinates {(0,1) (0.5,-1)
+    (1,-1)};
+  \addplot[thick, bookaccent, const plot] coordinates {(0,1.4142)
+    (0.25,-1.4142) (0.5,0) (1,0)};
+  \addplot[thick, bookexample, const plot] coordinates {(0,0) (0.5,2)
+    (0.625,-2) (0.75,0) (1,0)};
+  \legend{{$h_{0,0}$},{$h_{1,0}$},{$h_{2,2}$}}
+\end{axis}
+\end{tikzpicture}
+\caption{Three Haar functions of \cref{orthonormal-bases:ex:haar}, drawn
+exactly: $h_{j,k}$ equals $2^{j/2}$ on the left half of
+$[k2^{-j},(k+1)2^{-j})$, $-2^{j/2}$ on its right half, and $0$ elsewhere.
+Each has norm $1$, and two of them are orthogonal: their supports are
+disjoint, or one is constant on the support of the other, where the other
+has integral $0$.}
+\label{orthonormal-bases:fig:haar}
+\end{figure}
 
 \begin{mlthread}[Fourier features and compression]
 Orthonormal expansions convert functions into coefficient sequences in which

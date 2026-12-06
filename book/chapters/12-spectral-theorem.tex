@@ -347,6 +347,44 @@ representation in mean square. For Brownian motion on $[0,1]$, with
 $k(s,t)=\min(s,t)$, $e_n(t)=\sqrt2\sin((n-\frac12)\pi t)$ and
 $\lambda_n=((n-\frac12)\pi)^{-2}$ (\cref{spectral-theorem:exr:brownian}).
 
+\begin{figure}[ht]
+\centering
+\input{figures/ch12-brownian}
+\begin{tikzpicture}
+\begin{axis}[name=L, width=7.2cm, height=5.6cm, axis lines=left, xmin=0,
+  xmax=1.02, ymin=-1.6, ymax=1.6, xtick={0,0.5,1}, ytick={-1,0,1},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  samples=200, domain=0:1, xlabel={$t$}, title={$e_n$},
+  legend style={draw=none, font=\small, at={(0.5,-0.3)}, anchor=north},
+  legend columns=3, legend cell align=left]
+  \addplot[thick, bookaccent] {sqrt(2)*sin(deg(0.5*pi*x))};
+  \addplot[thick, bookexample] {sqrt(2)*sin(deg(1.5*pi*x))};
+  \addplot[thick, bookpitfall] {sqrt(2)*sin(deg(2.5*pi*x))};
+  \legend{{$n=1$},{$n=2$},{$n=3$}}
+\end{axis}
+\begin{axis}[at={(L.east)}, anchor=west, xshift=1cm, width=7.2cm,
+  height=5.6cm, axis lines=left, xmin=0, xmax=1.02, ymin=-0.6, ymax=3.2,
+  xtick={0,0.5,1}, ytick={0,1,2,3}, extra y ticks={0},
+  extra y tick labels={}, extra y tick style={grid=major}, xlabel={$t$},
+  title={$\sum_{n\le N}\sqrt{\lambda_n}\xi_ne_n(t)$},
+  legend style={draw=none, font=\small, at={(0.03,0.97)}, anchor=north west},
+  legend cell align=left]
+  \addplot[thick, bookaccent!40] coordinates {\klfive};
+  \addplot[thick, bookaccent!70] coordinates {\kltwenty};
+  \addplot[thin, bookaccent] coordinates {\kltwohundred};
+  \legend{{$N=5$},{$N=20$},{$N=200$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The Karhunen--Loève expansion of Brownian motion on $[0,1]$. Left:
+the first three eigenfunctions $e_n(t)=\sqrt2\sin((n-\frac12)\pi t)$ of
+$T_k$ for $k(s,t)=\min(s,t)$, plotted from the formula. Right: truncations
+of one sample path, with the same independent standard Gaussian coefficients
+$\xi_n$ for $N=5,20,200$, computed by \texttt{tools/karhunen\_loeve.py}.
+The variances $\lambda_n$ decay like $n^{-2}$, so the first terms give the
+shape and the later ones add ever finer roughness.}
+\label{spectral-theorem:fig:brownian}
+\end{figure}
+
 \begin{mlthread}[Spectral methods in learning]
 Principal component analysis and its kernel version are the spectral
 theorem applied to an empirical covariance operator, and the Eckart--Young

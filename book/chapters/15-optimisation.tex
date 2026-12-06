@@ -209,6 +209,36 @@ identity} $F-x'F_\eta=\text{const}$ (differentiate it and use the equation).
 \end{enumerate}
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=5.6cm, axis lines=left, y dir=reverse,
+  xmin=0, xmax=3.4, ymin=0, ymax=2.3, xtick={0,1,2,3.14159},
+  xticklabels={$0$,$1$,$2$,$\pi$}, ytick={0,1,2}, xlabel={$t$},
+  ylabel={$x$ (down)}, legend style={draw=none, font=\small,
+  at={(0.97,0.97)}, anchor=north east}, legend cell align=left]
+  \addplot[thick, bookaccent, domain=0:3.14159, samples=200]
+    ({x-sin(deg(x))},{1-cos(deg(x))});
+  \addplot[thick, bookexample, dashed] coordinates {(0,0) (3.14159,2)};
+  \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(0,0)
+    (3.14159,2)};
+  \legend{{cycloid},{straight line}}
+\end{axis}
+\end{tikzpicture}
+\caption{The brachistochrone of \cref{optimisation:ex:classical}~(b) from
+$(0,0)$ to $(\pi,2)$, plotted from its parametrisation
+$t=\theta-\sin\theta$, $x=1-\cos\theta$, $0\le\theta\le\pi$ (with $x$
+measured downwards), which satisfies $x(1+x'^2)=2$
+(\cref{optimisation:exr:brachistochrone}). It starts vertically, gaining
+speed early, and arrives horizontally. The
+bead takes time $\pi/\sqrt g$ along it, since
+$\frac{ds}{\sqrt{2gx}}=\frac{\sqrt{2(1-\cos\theta)}}{\sqrt{2g(1-\cos\theta)}}
+\,d\theta=\frac{d\theta}{\sqrt g}$, against
+$\sqrt{(\pi^2+4)/g}\approx3.72/\sqrt g$ along the straight line, of length
+$\ell=\sqrt{\pi^2+4}$, travelled with constant acceleration $2g/\ell$.}
+\label{optimisation:fig:brachistochrone}
+\end{figure}
+
 \paragraph{Free end points.} If $x(b)$ is not prescribed, admissible variations
 need only satisfy $h(a)=0$. A minimiser still satisfies the Euler--Lagrange
 equation (it is in particular a minimiser with its own value at $b$ fixed), and
@@ -295,6 +325,32 @@ $f(x_k)-f^*\ge f(x_k)-f(x_{k+1})\ge\frac1{2L}\norm{g_k}^2$. Hence
   \norm{g_k}^2\le\Bigl(1-\frac\mu L\Bigr)\norm{x_k-x^*}^2 . \qedhere
 \]
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=6cm, axis lines=left, ymode=log, xmin=0,
+  xmax=21, ymin=1e-5, ymax=100, xtick={1,5,10,15,20},
+  ytick={1e-4,1e-2,1,100}, xlabel={$k$}, legend style={draw=none,
+  font=\small, at={(1.02,0.5)}, anchor=west}, legend cell align=left]
+  \addplot[only marks, mark=*, mark size=1.3pt, bookaccent, domain=1:20,
+    samples=20] {8*0.5625^x};
+  \addplot[thick, bookexample, domain=1:20, samples=100] {36.5/x};
+  \addplot[thick, bookpitfall, dashed, domain=1:20, samples=100]
+    {0.5*4*18.25*0.75^x};
+  \legend{{$f(x_k)-f^*$},{$\frac{L\norm{x_0-x^*}^2}{2k}$},
+    {$\frac L2(1-\frac\mu L)^k\norm{x_0-x^*}^2$}}
+\end{axis}
+\end{tikzpicture}
+\caption{\Cref{optimisation:thm:gradient-descent} on
+$f(x)=\frac12(x_1^2+4x_2^2)$ in $\R^2$, with $L=4$, $\mu=1$, $x^*=0$ and
+$x_0=(4,\frac32)$, plotted from exact formulas: the iterates are
+$x_k=(4\cdot0.75^k,0)$ for $k\ge1$, so $f(x_k)=8\cdot0.5625^k$ (dots). The
+general bound $\frac{36.5}k$ is far from sharp here; the strongly convex
+bound, combined with $f(x)-f^*\le\frac L2\norm{x-x^*}^2$, decays
+geometrically, like the iterates, though with a slower ratio.}
+\label{optimisation:fig:gradient-descent}
+\end{figure}
 
 Nothing in these estimates depends on the dimension: they hold in $\R^n$ with
 constants independent of $n$, and in function spaces. For a constrained problem

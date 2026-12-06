@@ -205,6 +205,28 @@ by parts once), while $n\sin(nx)$ does not converge pointwise except at the mult
 $0$ in $\mathcal D'$ too (integrate by parts twice).
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=6cm, axis lines=left, xmin=-3, xmax=3,
+  ymin=0, ymax=2.2, xtick={-2,-1,0,1,2}, ytick={0,1,2}, samples=300,
+  domain=-3:3, xlabel={$x$}, legend style={draw=none, font=\small,
+  at={(0.97,0.97)}, anchor=north east}, legend cell align=left]
+  \addplot[thick, bookaccent!40] {exp(-x^2/2)/sqrt(2*pi)};
+  \addplot[thick, bookaccent!70] {exp(-x^2/(2*0.25))/sqrt(2*pi*0.25)};
+  \addplot[thick, bookaccent] {exp(-x^2/(2*0.04))/sqrt(2*pi*0.04)};
+  \legend{{$\eps=1$},{$\eps=\frac12$},{$\eps=\frac15$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The Gaussian densities $\rho_\eps(x)=\frac1{\eps\sqrt{2\pi}}
+e^{-x^2/2\eps^2}$ of \cref{distributions:ex:mollifier}, plotted from the
+formula. Each has integral $1$; as $\eps\to0$ the mass concentrates at $0$ and
+the peak $\frac1{\eps\sqrt{2\pi}}$ grows, so $\int\rho_\eps\varphi\to\varphi(0)$
+for every test function $\varphi$, although $\rho_\eps(x)$ has no limit
+function at $0$.}
+\label{distributions:fig:mollifier}
+\end{figure}
+
 A \emph{fundamental solution} of a linear differential operator
 $P=\sum_{\abs\alpha\le m}c_\alpha\partial^\alpha$ with constant coefficients is a
 distribution $E$ with $PE=\delta$. For $f\in\mathcal D(\R^d)$, $u=E*f$ (the convolution

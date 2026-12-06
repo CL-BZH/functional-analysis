@@ -137,6 +137,42 @@ Summing over $k=1,\dots,N$ gives the bound, and the harmonic series
 diverges.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\input{figures/ch04-lebesgue}
+\begin{tikzpicture}
+\begin{axis}[name=L, width=7.2cm, height=5.6cm, axis lines=left,
+  xmin=-3.3, xmax=3.3, ymin=-5, ymax=18, xtick={-3.14159,0,3.14159},
+  xticklabels={$-\pi$,$0$,$\pi$}, ytick={-4,0,4,8,12,16},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  samples=400, domain=-3.14159:3.14159, xlabel={$t$}, title={$D_N$},
+  legend style={draw=none, font=\small}, legend cell align=left]
+  \addplot[thick, bookaccent!50] {sin(deg(4.5*x))/sin(deg(x/2))};
+  \addplot[thick, bookaccent] {sin(deg(8.5*x))/sin(deg(x/2))};
+  \legend{{$N=4$},{$N=8$}}
+\end{axis}
+\begin{axis}[at={(L.east)}, anchor=west, xshift=1.2cm, width=7.2cm,
+  height=5.6cm, axis lines=left, xmin=0, xmax=31, ymin=0, ymax=2.8,
+  xtick={1,10,20,30}, ytick={0,1,2}, xlabel={$N$}, title={$L_N=\norm{D_N}_1$},
+  legend style={draw=none, font=\small, at={(0.97,0.03)}, anchor=south east},
+  legend cell align=left]
+  \addplot[only marks, mark=*, mark size=1.2pt, bookaccent]
+    coordinates {\lebesguedata};
+  \addplot[only marks, mark=o, mark size=1.2pt, bookexample]
+    coordinates {\lebesguebound};
+  \legend{{$L_N$},{$\frac4{\pi^2}\sum_{k\le N}\frac1k$}}
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the Dirichlet kernel $D_N(t)=\frac{\sin((N+\frac12)t)}
+{\sin(t/2)}$ for $N=4$ and $8$, plotted from the formula; its peak $2N+1$
+grows, and its oscillations do not cancel in absolute value. Right: the
+Lebesgue constants $L_N$, computed numerically by
+\texttt{tools/lebesgue\_constants.py}, and the lower bound of
+\cref{completeness-consequences:lem:lebesgue}. Both grow like $\ln N$, which
+is slow but unbounded.}
+\label{completeness-consequences:fig:dirichlet}
+\end{figure}
+
 \begin{theorem}[A continuous function with divergent Fourier series]
 \label{completeness-consequences:thm:du-bois-reymond}
 There is $f\in\Cont(\mathbb T)$ such that $\sup_N\abs{S_Nf(0)}=\infty$; in
