@@ -44,11 +44,18 @@ $\sigma$-finite case from \emph{Measure Theory}.
 spaces in Section~2.2 and proved in Chapter~3, is quoted to show that no Banach space
 has a trivial dual. That $\ell_1$ is not the dual of $\ell_\infty$ is only indicated, after
 Definition~2.6, by the failure for $p=\infty$ of the density argument of Lemma~2.2; the
-book proves it with Banach limits (Exercise~\bookref{hahn-banach:exr:banach-limit}).
+book has it as an exercise with Banach limits
+(Exercise~\bookref{hahn-banach:exr:banach-limit}).
 
 \paragraph{The Cantor function.} Their Example~2.21 builds the Cantor function and the
 Cantor measure, a singular measure, as an element of $\Cont[0,1]^*$ that is not given by
-an integrable density. The book does not use it.
+an integrable density. The book does not use
+it. Recall their definition: $G(0)=0$, and
+for $x\in(0,1]$ with non-terminating ternary expansion $x=\sum_j\delta_j3^{-j}$,
+$G(x)=\sum_j(\delta_j/2)2^{-j}$ if no $\delta_j$
+is $1$, and otherwise $G(x)=\sum_{j<N}
+(\delta_j/2)2^{-j}+2^{-N}$, where $N$ is the first index with $\delta_N=1$; and
+$C=\{x:\delta_j(x)\ne1\text{ for all }j\}$.
 
 % =====================================================================
 \section{Points to watch}
@@ -111,7 +118,8 @@ Surjectivity. Let $\phi\in L_1(\mu)^*$, first with real scalars. For measurable 
 $\nu(A)=\phi(\ind_A)$. If $A=\bigcup_kA_k$ disjointly, $\norm{\ind_A-\sum_{k\le n}\ind_{A_k}}_1=
 \mu(\bigcup_{k>n}A_k)\to0$ ($\mu$ is finite), so $\nu(A)=\sum_k\nu(A_k)$: $\nu$ is a finite
 signed measure, and $\nu\ll\mu$ since $\ind_A=0$ in $L_1$ when $\mu(A)=0$. By the
-Radon--Nikodym theorem there is $g\in L_1(\mu)$ with $\phi(\ind_A)=\int_Ag\,d\mu$. Moreover
+Radon--Nikodym theorem (\emph{Measure Theory}, Chapter~11) there
+is $g\in L_1(\mu)$ with $\phi(\ind_A)=\int_Ag\,d\mu$. Moreover
 $\abs{\int_Ag}\le\norm\phi\mu(A)$ for all $A$, so taking $A=\{g>\norm\phi+\eps\}$ and
 $A=\{g<-\norm\phi-\eps\}$ shows that these sets are null: $\norm g_\infty\le\norm\phi$. By
 linearity $\phi(f)=\int fg$ for simple $f$, and simple functions are dense in $L_1$, while
@@ -267,9 +275,17 @@ the set $C$ of Example~2.21. (b) $\frac14\in K$. (c) $K$ is uncountable. (d) $m(
 (e) $\mu_G(K)=1$.
 \end{bkexercise}
 \solutionhead
-At step $n$ the removed open intervals are those whose points have $n$-th ternary digit
-$1$ in every expansion; precisely, $x\in[0,1]$ survives the first $n$ steps iff it has a
-ternary expansion whose first $n$ digits lie in $\{0,2\}$. Hence $K$ is the set of $x$
+The open intervals $(\frac{3k+1}{3^n},\frac{3k+2}{3^n})$
+removed at step $n$ consist
+exactly of the points whose $n$-th ternary
+digit is $1$ in every expansion. A number with
+two expansions has a common prefix and then
+tails $a000\ldots$ and $(a-1)222\ldots$,
+$a\in\{1,2\}$, so one of its expansions avoids
+the digit $1$ wherever the other has it
+after the prefix. Hence $x\in[0,1]$ survives
+the first $n$ steps iff it has a ternary
+expansion whose first $n$ digits lie in $\{0,2\}$. Hence $K$ is the set of $x$
 having \emph{some} ternary expansion with all digits in $\{0,2\}$.
 
 (a) A number has at most two expansions, and two only if one terminates. If $x\in K$
@@ -309,10 +325,19 @@ $E_{n,k}$ and equal to $\frac k{2^n}$ on the gap after it), $G_n\to G$ uniformly
 continuous.
 \end{bkexercise}
 \solutionhead
-From the digit description, $G$ is non-decreasing (if $x<y$, compare expansions at the
-first differing digit; the binary values compare the same way, and replacing digits
-after a first $1$ by $0$ preserves the order, possibly turning a strict inequality into an
-equality). Points of $E_{n,k}$ have their first $n$ digits (in the $\{0,2\}$ sense) equal to
+$G$ is non-decreasing. Let $0<x<y$ (the
+case $x=0$ is clear, as $G\ge0$), compare
+their non-terminating expansions at the first index $m$ where they differ, so
+$\delta_m(x)<\delta_m(y)$, and let
+$P=\sum_{j<m}(\delta_j/2)2^{-j}$ over the common
+prefix. If the prefix contains a $1$, then
+$G(x)=G(y)$. Otherwise, the digits of $x$
+from $m$ on contribute at most $2^{-m}$
+if $\delta_m(x)=0$ (even if a $1$ appears
+later), and exactly $2^{-m}$ if $\delta_m(x)=1$;
+while those of $y$ contribute at least
+$2^{-m}$, as $\delta_m(y)\in\{1,2\}$. So $G(x)\le P+2^{-m}\le G(y)$. Points
+of $E_{n,k}$ have their first $n$ digits (in the $\{0,2\}$ sense) equal to
 the digits $d_1\dots d_n$ encoding $k-1$ in binary via $d_j/2$; hence
 $G(a_{n,k})=\frac{k-1}{2^n}$ (the expansion of $a_{n,k}$ continues with $0$'s, or $G$ is computed
 from the non-terminating form, with the same value), $G(b_{n,k})=\frac k{2^n}$ (it continues

@@ -200,15 +200,24 @@ $\lim$: the limit exists, as the solution of Exercise~3.13 shows.)
 \end{bkexercise}
 \solutionhead
 Write $s_n(\xi)=\sup_k\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$ and $q(\xi)=\limsup_ns_n(\xi)$.
+Each $s_n$ is sublinear ($s_n(\xi+\eta)\le s_n(\xi)+s_n(\eta)$,
+$s_n(t\xi)=ts_n(\xi)$ for
+$t\ge0$), and both properties pass to the $\limsup$: $q$ is sublinear, with
+$\abs{q(\xi)}\le\norm\xi_\infty$.
 
 If $L$ is a Banach limit, it is positive with $L(\mathbf1)=1$, so $L(\eta)\le\sup_k\eta_k$
 (apply positivity to $\sup\eta\cdot\mathbf1-\eta$). By shift invariance,
 $L(\xi)=L(\frac1n\sum_{i=1}^nT^i\xi)$, and the $k$-th term of $\frac1n\sum_{i=1}^nT^i\xi$ is
 $\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$. So $L(\xi)\le s_n(\xi)$ for every $n$, and $L\le q$.
 
-Conversely let $L\le q$. If $\xi_j\le M+\eps$ for $j>J$, then for $k\ge J$ the averages are at most
-$M+\eps$, and for $k<J$ at most
-$\frac Jn\norm\xi_\infty+\frac{n-J}n(M+\eps)\le\frac{2J}n\norm\xi_\infty+M+\eps$ (as $\abs M\le\norm\xi_\infty$, for $\eps$ small); so
+Conversely let $L\le q$. Let $M=\limsup_j\xi_j$,
+$\eps>0$, and $J$ with $\xi_j\le M+\eps$ for
+$j>J$. For $n>J$, a window starting at $k\ge J$
+has average at most $M+\eps$; one starting
+at $k<J$ has at most $J$ terms beyond the control, so its average is at most
+$\frac Jn\norm\xi_\infty+\frac{n-J}n(M+\eps)\le
+M+\eps+\frac Jn(2\norm\xi_\infty+\eps)$, as
+$\abs M\le\norm\xi_\infty$. So $q(\xi)\le M+\eps$ for every $\eps>0$:
 $q(\xi)\le\limsup_j\xi_j$. Hence $L(\xi)\le\limsup\xi_j$ and, applied to $-\xi$,
 $L(\xi)\ge\liminf\xi_j$: $L$ is positive and equals the limit on convergent sequences.
 Finally, the averages of $\xi-T\xi$ are $\frac1n(\xi_{k+1}-\xi_{k+n+1})$, at most

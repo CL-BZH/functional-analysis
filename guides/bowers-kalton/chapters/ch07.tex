@@ -95,7 +95,9 @@ $(T+S)^*=T^*+S^*$, $(\alpha T)^*=\bar\alpha T^*$, $(ST)^*=T^*S^*$.
 \end{bkexercise}
 \solutionhead
 For all $x$, $y$: $((T+S)x,y)=(x,T^*y+S^*y)$, $(\alpha Tx,y)=(x,\bar\alpha T^*y)$ and
-$(STx,y)=(Tx,S^*y)=(x,T^*S^*y)$. The adjoint is unique (Example~7.8).
+$(STx,y)=(Tx,S^*y)=(x,T^*S^*y)$. The adjoint
+is unique (their Lemma~7.17, by the principle
+of Example~7.8; the book's Theorem~\bookref{hilbert-operators:thm:adjoint}).
 
 \begin{bkexercise}{7.3}{Products of hermitian operators}
 For hermitian $T$, $S$, $TS$ is hermitian iff $TS=ST$.
@@ -192,6 +194,9 @@ for real $\alpha$. In a complex space the same computation with the real inner p
 $\operatorname{Re}(\cdot,\cdot)$ shows that $T$ is real-linear.
 
 \begin{bkexercise}{7.11}{Operator adjoint and Hilbert adjoint}
+With $v_\phi\in H$ the Riesz--Fréchet vector of
+$\phi\in H^*$ ($\phi(x)=(x,v_\phi)$), $T_O^*$ the
+operator (Banach space) adjoint of $T$ and $T_A^*$ its Hilbert space adjoint,
 $v_{T_O^*\phi}=T_A^*v_\phi$.
 \end{bkexercise}
 \solutionhead
@@ -276,9 +281,19 @@ since $g(0)=g(2\pi)$, and contribute $(g'(0)-g'(2\pi))f(\theta)=-f(\theta)$ the 
 $u\in C^2$, $2\pi$-periodic with its derivatives, and $-u''+u=f$. If $Tf=\mu f$ with $\mu\ne0$, then
 $f=Tf/\mu$ is continuous, hence $C^2$, and $f''=(1-\frac1\mu)f$ with $f$, $f'$ periodic. Such an
 $f$ is $0$ unless $1-\frac1\mu=-k^2$ with $k\in\{0,1,2,\dots\}$, and then
-$f\in\operatorname{span}\{e^{ik\theta},e^{-ik\theta}\}$. Also $\ker T=\{0\}$: if $Tf=0$, then for every
+$f\in\operatorname{span}\{e^{ik\theta},e^{-ik\theta}\}$.
+(Here $f=Tf/\mu$ is continuous because $T$
+maps $L_2$ into continuous functions: by
+Cauchy--Schwarz, $\abs{Tf(\theta)-Tf(\theta')}$ is
+at most the $L_2$ norm of the difference of the
+kernels at $\theta$ and $\theta'$ times $\norm
+f_2$, which tends to $0$ as $\theta'\to\theta$ by uniform
+continuity of $g$.) Also $\ker T=\{0\}$: if $Tf=0$, then for every
 $2\pi$-periodic $h\in C^2$, $h=T(-h''+h)$ (the difference $v$ solves $v''=v$ periodically, so
-$v=0$), so $(f,h)=(f,T(-h''+h))=(Tf,-h''+h)=0$; such $h$ are dense in $L_2$, so $f=0$.
+$v=0$), so $(f,h)=(f,T(-h''+h))=(Tf,-h''+h)=0$;
+such $h$, which include the trigonometric
+polynomials, are dense in $L_2$
+(Theorem~\bookref{orthonormal-bases:thm:trig}), so $f=0$.
 
 \emph{Conclusion.} By the spectral theorem (Theorem~7.30), $L_2$ is the closed span of $\ker T$
 and the eigenvectors for non-zero eigenvalues, that is, of the $e_n$. They are orthonormal for
@@ -373,7 +388,13 @@ parallelogram law gives $\norm{x-y}^2=2\norm x^2+2\norm y^2-\norm{x+y}^2<4-(2-\d
 Uniformly convex spaces are reflexive, in steps (a)--(d).
 \end{bkexercise}
 \solutionhead
-We take real scalars (for complex ones apply the argument to real parts).
+We take real scalars. A complex space is
+uniformly convex iff its underlying real space
+is (same norm), and it is reflexive iff that real
+space is, since $\phi\mapsto\operatorname{Re}
+\phi$ is an isometric real-linear bijection of
+$X^*$ onto the real dual; so the complex case
+follows.
 
 (a) $j(X)$ is a closed proper subspace of $X^{**}$ (Exercise~3.5). Riesz's lemma (Lemma~6.34)
 gives $x^{**}$ with $\norm{x^{**}}=1$ and $d(x^{**},X)>1-\eps$.

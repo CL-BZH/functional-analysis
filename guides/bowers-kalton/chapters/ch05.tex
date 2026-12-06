@@ -146,7 +146,8 @@ If $X$ is compact Hausdorff and $a\ne b$, some $f\in C(X)$ has $f(a)=0$, $f(b)=1
 \end{bkexercise}
 \solutionhead
 Singletons are compact, hence closed (Exercise~5.2(c)). $X$ is normal (Exercise~5.6), so
-Urysohn's lemma gives $f\colon X\to[0,1]$ continuous with $f=0$ on $\{a\}$ and $f=1$ on $\{b\}$.
+Urysohn's lemma (\emph{Topology}, Chapter~21) gives $f\colon X\to[0,1]$
+continuous with $f=0$ on $\{a\}$ and $f=1$ on $\{b\}$.
 
 \begin{bkexercise}{5.8}{Uniqueness of limits}
 In a Hausdorff space a sequence has at most one limit.
@@ -387,10 +388,15 @@ For $K$ compact Hausdorff (real scalars), $\mathcal P(K)$ is convex and weak$^*$
 $M(K)$, and is extremal in $B_{M(K)}$.
 \end{bkexercise}
 \solutionhead
-\emph{Convex and closed.} By the uniqueness in the Riesz representation theorem (their
-Theorem~A.35), a regular
-measure $\mu$ is positive iff $\int f\,d\mu\ge0$ for all $f\ge0$ in $C(K)$, and then
-$\norm\mu=\mu(K)=\int\mathbf1\,d\mu$. So
+\emph{Convex and closed.} A regular measure
+$\mu$ is positive iff $\int f\,d\mu\ge0$ for
+all $f\ge0$ in $C(K)$. Indeed, if this holds,
+the functional $f\mapsto\int f\,d\mu$ is
+positive, so the Riesz representation theorem
+(their Theorem~A.35, in its positive form)
+represents it by a positive regular measure
+$\nu$; by the uniqueness in that theorem,
+$\mu=\nu$. For positive $\mu$, $\norm\mu=\mu(K)=\int\mathbf1\,d\mu$. So
 \[
   \mathcal P(K)=\{\mu:\textstyle\int\mathbf1\,d\mu=1\}\cap\bigcap_{f\ge0}\{\mu:\int f\,d\mu\ge0\},
 \]
@@ -441,8 +447,14 @@ $x^*(x)=\norm x$.
 \end{bkexercise}
 \solutionhead
 Let $x\ne0$ (the case $x=0$, $X\ne\{0\}$, follows by applying the result to any non-zero
-vector), and real scalars (for complex ones, apply the result to the real space and complexify as in
-Exercise~5.20). We use the proof of Banach--Alaoglu (Tychonoff's theorem) rather than its
+vector), and real scalars. For complex ones,
+apply the result to the underlying real
+space, getting a real $u$ with $\norm u=1$
+and $u(x)=\norm x$, and complexify as in
+Exercise~5.20: $x^*(y)=u(y)-iu(iy)$ has $\norm{x^*}=1$
+and $\operatorname{Re}x^*(x)=\norm x\ge
+\abs{x^*(x)}$, so $x^*(x)=\norm x$. We use the proof of
+Banach--Alaoglu (Tychonoff's theorem) rather than its
 statement: showing that the relevant closed subsets of $B_{X^*}$ are non-empty would already
 need Hahn--Banach. Let $P=\prod_{y\in X}[-\norm y,\norm y]$, compact by Tychonoff. For a
 finite-dimensional subspace $F\ni x$, let $A_F$ be the set of $g\in P$ with $g(x)=\norm x$ and
@@ -485,12 +497,22 @@ weak$^*$ compact; so $A$ is compact (Exercise~5.2(a)).
 Show that $B_{C[0,1]}$ is not weakly compact.
 \end{bkexercise}
 \solutionhead
-Let $\Lambda f=\int_0^{1/2}f-\int_{1/2}^1f$. For $\norm f_\infty\le1$, $\Lambda f\le1$, with equality
-iff $\int_0^{1/2}(1-f)+\int_{1/2}^1(1+f)=0$, i.e.\ $f=1$ on $[0,\frac12]$ and $f=-1$ on $[\frac12,1]$,
-impossible for continuous $f$. So $\Lambda(B)\subseteq(-1,1)$ ($B$ is symmetric). The functions
-$f_n$ equal to $1$ on $[0,\frac12-\frac1n]$, $-1$ on $[\frac12+\frac1n,1]$ and affine in between
-have $\Lambda f_n\ge1-\frac2n$; by convexity and symmetry of $B$, $\Lambda(B)=(-1,1)$, which is not
-compact. $\Lambda$ is weakly continuous, so $B$ is not weakly compact, and $C[0,1]$ is not reflexive
+Let $\Lambda f=\int_0^{1/2}f-\int_{1/2}^1f$. For
+real $f$ with $\norm f_\infty\le1$, $\Lambda f\le1$,
+with equality iff $\int_0^{1/2}(1-f)+\int_{1/2}^1(1+f)=0$,
+i.e.\ $f=1$ on $[0,\frac12]$ and $f=-1$
+on $[\frac12,1]$, impossible for continuous
+$f$. For $f\in B$ with complex values, choose
+$\abs c=1$ with $c\Lambda f=\abs{\Lambda f}$; then
+$\abs{\Lambda f}=\operatorname{Re}\Lambda(cf)=
+\Lambda(\operatorname{Re}(cf))<1$. So $\abs{\Lambda f}<1$
+on $B$. For $n\ge2$, the functions $f_n$
+equal to $1$ on $[0,\frac12-\frac1n]$, $-1$ on
+$[\frac12+\frac1n,1]$ and affine in between are in
+$B$ with $\Lambda f_n=1-\frac1n$. So $1$ is in the
+closure of $\Lambda(B)$ but not in $\Lambda(B)$,
+which is therefore not compact. $\Lambda$ is weakly continuous,
+so $B$ is not weakly compact, and $C[0,1]$ is not reflexive
 (Theorem~\bookref{weak-topologies:thm:reflexive-compact}).
 
 \begin{bkexercise}{5.35}{$(X^*,w^*)$ is meagre in itself}

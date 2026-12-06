@@ -56,7 +56,8 @@ series; the book proves them in Theorem~\bookref{orthonormal-bases:thm:fejer}, i
 Hilbert bases.
 
 \paragraph{The Hilbert transform.} Example~4.40 and Exercise~4.13 introduce the Hilbert
-transform, which the book does not treat. See the remark under Exercise~4.13.
+transform, which the book does not treat.
+See the pitfall on Exercise~4.13 below.
 
 % =====================================================================
 \section{Points to watch}
@@ -155,7 +156,10 @@ For $T\in\mathcal L(X,Y)$ between Banach spaces and a closed subspace $M$ of $X$
 $T(M)$ is of the first category in $Y$ or $T(M)=Y$.
 \end{bkexercise}
 \solutionhead
-$M$ is a Banach space and $S=T|_M\in\mathcal L(M,Y)$. Suppose $S(M)$ is not of the first
+Here $B_M$ and $B_Y$ denote open unit balls,
+as in the book (B\&K's $B_X$ is the closed
+unit ball). $M$ is a Banach space and
+$S=T|_M\in\mathcal L(M,Y)$. Suppose $S(M)$ is not of the first
 category. Since $S(M)=\bigcup_n\cl{S(nB_M)}\cap S(M)$ and a countable union of nowhere dense
 sets is first category, some $\cl{S(nB_M)}=n\cl{S(B_M)}$ has non-empty interior. Step~1 of the
 proof of Theorem~\bookref{completeness-consequences:thm:open} then shows, word for word, that
@@ -258,16 +262,33 @@ For $0\le a<b$, $\abs{\int_a^b\frac{\sin u}u\,du}\le3$: the part over $[a,b]\cap
 most $1$, and for $1\le c<b$ integration by parts gives
 $\int_c^b\frac{\sin u}u\,du=\bigl[-\frac{\cos u}u\bigr]_c^b-\int_c^b\frac{\cos u}{u^2}\,du$, of
 modulus at most $\frac1b+\frac1c+\frac1c-\frac1b\le2$. So $\abs{\hat k_{\eps,R}}\le6$, and by the
-Dirichlet integral $\int_0^\infty\frac{\sin u}u\,du=\frac\pi2$, $\hat k_{\eps,R}(\xi)\to
+Dirichlet integral $\int_0^\infty\frac{\sin u}u\,du=\frac\pi2$
+(\emph{Complex Analysis},
+Chapter~5), $\hat k_{\eps,R}(\xi)\to
 m_\eps(\xi)=-2i\operatorname{sgn}(\xi)\int_{\eps\abs\xi}^\infty\frac{\sin u}u\,du$ as
 $R\to\infty$, and $m_\eps(\xi)\to-i\pi\operatorname{sgn}\xi$ as $\eps\to0$, all bounded by $6$.
 
-\emph{$p=2$.} Let $f\in L_2$. Since $k_{\eps,R}\in L_1$, $\widehat{k_{\eps,R}*f}=
-\hat k_{\eps,R}\hat f$ (Fubini for $f\in L_1\cap L_2$, then by density), so by Plancherel
+\emph{$p=2$.} Let $f\in L_2$. Since
+$k_{\eps,R}\in L_1$, $\norm{k_{\eps,R}*f}_2\le\norm
+{k_{\eps,R}}_1\norm f_2$ (Young's inequality,
+from Minkowski's integral inequality), so
+$f\mapsto k_{\eps,R}*f$ is bounded on
+$L_2$. For $f\in L_1\cap L_2$, Fubini gives
+$\widehat{k_{\eps,R}*f}=\hat k_{\eps,R}\hat f$
+for the integral transforms, and these agree
+with the $L_2$ transform on $L_1\cap L_2$
+(approximate $f$ in both norms by truncating and
+mollifying, which gives Schwartz functions);
+both sides being continuous in $f\in L_2$,
+$\widehat{k_{\eps,R}*f}=\hat k_{\eps,R}\hat f$
+for all $f\in L_2$, and by Plancherel
 (Theorem~\bookref{distributions:thm:plancherel}) $\norm{k_{\eps,R}*f}_2\le6\norm f_2$. As
 $R\to\infty$, $\hat k_{\eps,R}\hat f\to m_\eps\hat f$ in $L_2$ by dominated convergence, so
 $k_{\eps,R}*f$ converges in $L_2$; it also converges pointwise to $H_\eps f$, because
-$\abs{(k_\eps-k_{\eps,R})*f}\le\norm{k_\eps-k_{\eps,R}}_2\norm f_2\to0$. Hence
+$\abs{(k_\eps-k_{\eps,R})*f}\le\norm{k_\eps-k_{\eps,R}}_2\norm f_2\to0$.
+An $L_2$-convergent
+sequence has an almost everywhere convergent
+subsequence, so the two limits agree, and
 $\widehat{H_\eps f}=m_\eps\hat f$. Letting $\eps\to0$, dominated convergence again shows that
 $H_\eps f$ converges in $L_2$ to the function $Hf$ with $\widehat{Hf}=-i\pi\operatorname{sgn}
 (\xi)\hat f$. So the principal value $Hf=\lim_{\eps\to0}H_\eps f$ exists in $L_2$, and
