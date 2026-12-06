@@ -21,11 +21,13 @@ defined as $\mu\ne n^2$. Then $f+\mu u$ has coefficients
 $\inner f{e_n}\frac{n^2}{n^2-\mu}$, so $T(f+\mu u)$ has coefficients
 $\frac{\inner f{e_n}}{n^2-\mu}$, that is $T(f+\mu u)=u$. Hence $u$ is continuous
 (it is in the range of $T$), then $f+\mu u$ is continuous and
-$u=T(f+\mu u)\in\Cont^2$ with $-u''=f+\mu u$ and Dirichlet conditions. Uniqueness:
+$u=T(f+\mu u)\in\Cont^2$ with $-u''=f+\mu u$
+and Dirichlet conditions. Uniqueness:
 a solution of the homogeneous problem would be an eigenfunction with eigenvalue
 $\mu$, and $\mu$ is not an eigenvalue.
 
-For $\mu=2$ and $f=1$: $\frac2\pi\int_0^\pi\sin(nx)\,dx=\frac{2(1-(-1)^n)}{\pi n}$,
+For $\mu=2$ and $f=1$:
+$\frac2\pi\int_0^\pi\sin(nx)\,dx=\frac{2(1-(-1)^n)}{\pi n}$,
 which is $\frac4{\pi n}$ for odd $n$ and $0$ for even $n$. So
 \[
   u(x)=\sum_{n\text{ odd}}\frac{4}{\pi n(n^2-2)}\sin(nx)
@@ -35,31 +37,13 @@ which is $\frac4{\pi n}$ for odd $n$ and $0$ for even $n$. So
 $A=\frac12$ and $u(\pi)=0$ determines $B$, as $\sin(\sqrt2\pi)\ne0$.)
 
 % ---------------------------------------------------------------------
-\solution{integral-equations:exr:picard}
-From the singular value decomposition, $w_n=Kv_n/\sigma_n\in\Ran K$ and
-$\Ran K\subseteq\cspan\{w_n\}$, so $\cspan\{w_n\}=\cl{\Ran K}=(\Ker K^*)^\perp$
-(Proposition~\ref*{book-hilbert-operators:prop:ker-ran}). Similarly
-$v_n=K^*w_n/\sigma_n\in\Ran K^*$, so $\cspan\{v_n\}\subseteq(\Ker K)^\perp$.
-
-If $g=Kf$, then $g\in\Ran K\subseteq(\Ker K^*)^\perp$ and
-$\inner g{w_n}=\inner f{K^*w_n}=\sigma_n\inner f{v_n}$, so by Bessel
-\[
-  \sum_n\frac{\abs{\inner g{w_n}}^2}{\sigma_n^2}=\sum_n\abs{\inner f{v_n}}^2
-  \le\norm f^2 .
-\]
-Conversely, if this series converges, the series
-$f_0=\sum_n\sigma_n^{-1}\inner g{w_n}v_n$ converges (Proposition~\ref*{book-orthonormal-bases:prop:series}), and
-$Kf_0=\sum_n\inner g{w_n}w_n$, the projection of $g$ onto $\cspan\{w_n\}$, which
-is $g$ when $g\perp\Ker K^*$. All solutions are $f_0+z$ with $z\in\Ker K$, and
-$f_0\in(\Ker K)^\perp$, so $\norm{f_0+z}^2=\norm{f_0}^2+\norm z^2$: $f_0$ has
-minimal norm.
-
-% ---------------------------------------------------------------------
 \solution{integral-equations:exr:neumann}
 If $-u''=\lambda u$ with $u'(0)=u'(\pi)=0$, then integrating by parts,
 $\lambda\int\abs u^2=\int\abs{u'}^2\ge0$. For $\lambda=0$, $u$ is affine with
-$u'=0$: the constants. For $\lambda=\omega^2>0$, $u=A\cos\omega x+B\sin\omega x$;
-$u'(0)=B\omega=0$ and $u'(\pi)=-A\omega\sin(\omega\pi)=0$ force $\omega=n\in\N$. So
+$u'=0$: the constants. For $\lambda=\omega^2>0$,
+$u=A\cos\omega x+B\sin\omega x$;
+$u'(0)=B\omega=0$ and $u'(\pi)=-A\omega\sin(\omega\pi)=0$
+force $\omega=n\in\N$. So
 the eigenvalues are $n^2$, $n\ge0$, with eigenfunctions $\cos(nx)$ (normalised:
 $\frac1{\sqrt\pi}$ and $\sqrt{2/\pi}\cos(nx)$).
 
@@ -67,23 +51,13 @@ A Green's function would give an inverse of $-u''$ with these conditions,
 but this operator is not injective (constants are in its kernel), and
 $-u''=f$ is only solvable when $\int_0^\pi f=0$ (integrate the equation). The
 operator $-u''+u$ with the same conditions has eigenvalues $n^2+1\ge1$; it is
-injective, and the construction of Theorem~\ref*{book-integral-equations:thm:green},
+injective, and the construction of
+Theorem~\ref*{book-integral-equations:thm:green},
 with $\varphi$ and $\psi$ now satisfying the Neumann condition at $a$ and at
-$b$ respectively, gives its Green's function.
-
-% ---------------------------------------------------------------------
-\solution{integral-equations:exr:weak}
-If $u\in\Cont^2$, $Lu=f$ and $u(a)=u(b)=0$, then for $v\in H^1_0$, integrating by
-parts (valid for $pu'\in\Cont^1$ and $v$ absolutely continuous, \emph{Measure
-Theory}, Chapter~10),
-$\int(-(pu')')\overline v=\int pu'\overline{v'}-[pu'\overline v]_a^b=\int pu'
-\overline{v'}$, since $v(a)=v(b)=0$. Adding $\int qu\overline v$ gives
-$a(u,v)=\int f\overline v$.
-
-Conversely, if $u\in\Cont^2\cap H^1_0$ is a weak solution, the same integration
-by parts gives $\int(Lu-f)\overline v=0$ for all $v\in H^1_0$. The function
-$g=Lu-f$ is continuous, and $H^1_0$ contains every continuous function that is
-smooth and vanishes near $a$ and $b$; these are dense in $L^2[a,b]$, so $g=0$.
+$b$ respectively, gives its Green's function. Here $W\ne0$: otherwise $\varphi$
+and $\psi$ would be proportional, and $\varphi$ would satisfy both Neumann
+conditions, an eigenfunction of $-u''+u$ for the eigenvalue $0$, which is not
+an eigenvalue.
 
 % ---------------------------------------------------------------------
 \solution{integral-equations:exr:energy-norm}
@@ -92,16 +66,20 @@ $(\min p)\norm{u'}_2^2\le a(u,u)\le(\max p+(b-a)^2\max q)\norm{u'}_2^2$, so
 $a(u,u)^{1/2}$ is a norm (it is the norm of the inner product $a$, which is
 positive definite) equivalent to $\norm{u'}_2$; $H^1_0$ is complete for it.
 
-For $s\in(a,b)$, $G_s=G(s,\cdot)$ is continuous, vanishes at $a$ and $b$, and is
+For $s=a$ or $s=b$, $G_s=0$ and $u(s)=0$, so there is nothing to prove. For
+$s\in(a,b)$, $G_s=G(s,\cdot)$ is continuous, vanishes at $a$ and $b$, and is
 $\Cont^2$ on $[a,s]$ and on $[s,b]$ with $LG_s=0$ there; so $G_s\in H^1_0$.
 Integrating by parts on each piece, for $u\in H^1_0$ (with $G$ real),
 \[
   \int_a^bpu'G_s'=\bigl[pG_s'u\bigr]_a^{s^-}+\bigl[pG_s'u\bigr]_{s^+}^b
   -\int_a^b(pG_s')'u
-  =p(s)\bigl(G_s'(s^-)-G_s'(s^+)\bigr)u(s)-\int_a^bqG_su .
+  =p(s)\bigl(G_s'(s^-)-G_s'(s^+)\bigr)u(s)-\int_a^bqG_su ,
 \]
-Here $G_s(t)=\varphi(t)\psi(s)/W$ for $t<s$ and $\varphi(s)\psi(t)/W$ for $t>s$, so
-$p(s)(G_s'(s^-)-G_s'(s^+))=p(s)(\varphi'(s)\psi(s)-\varphi(s)\psi'(s))/W=1$. Hence
+the boundary terms at $a$ and $b$ vanishing as $u(a)=u(b)=0$.
+Here $G_s(t)=\varphi(t)\psi(s)/W$ for $t<s$
+and $\varphi(s)\psi(t)/W$ for $t>s$, so
+$p(s)(G_s'(s^-)-G_s'(s^+))=p(s)(\varphi'(s)\psi(s)-\varphi(s)\psi'(s))/W=1$.
+Hence
 $a(u,G_s)=u(s)$: $G$ is the reproducing kernel of $(H^1_0,a)$.
 
 % ---------------------------------------------------------------------
@@ -116,6 +94,7 @@ Write the equation as $u-Ku=h$ on $\Cont[0,1]$, with
 $h(s)=u_0+u_1s+\int_0^s(s-t)f(t)\,dt$ and $(Ku)(s)=\int_0^sk(s,t)u(t)\,dt$,
 $k(s,t)=(s-t)q(t)$. With $M=\norm q_\infty$, $\abs{k}\le M$ on $t\le s$, and by
 induction as in Exercise~\ref*{book-operators:exr:volterra},
-$\abs{(K^nu)(s)}\le\frac{M^ns^n}{n!}\norm u_\infty$. So $\sum_n\norm{K^n}\le e^M$,
+$\abs{(K^nu)(s)}\le\frac{M^ns^n}{n!}\norm u_\infty$.
+So $\sum_n\norm{K^n}\le e^M$,
 and by the Neumann series $I-K$ is invertible: the integral equation, hence the
 initial value problem, has exactly one solution.

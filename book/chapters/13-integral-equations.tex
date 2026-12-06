@@ -61,11 +61,16 @@ eigenfunctions for $\lambda_m$.
 Write $g=g_0+\sum_n\inner g{e_n}e_n$ with
 $g_0\in\Ker K$, and look for $f$ in the
 same form. On $\Ker K$ the equation reads $f_0=g_0$; on $e_n$ it reads
-$(1-\mu\lambda_n)\inner f{e_n}=\inner g{e_n}$. The coefficients
+$(1-\mu\lambda_n)\inner f{e_n}=\inner g{e_n}$. So any solution has these
+coefficients, which gives uniqueness, and conversely they define a solution
+provided the series converges. The coefficients
 $\frac{1}{1-\mu\lambda_n}=1+\frac{\mu\lambda_n}{1-\mu\lambda_n}$
-are bounded, since
-$\lambda_n\to0$, so the series converges in $L^2$. The exceptional case is read
-off in the same way.
+are bounded, since $1-\mu\lambda_n\ne0$ for all $n$ and $1-\mu\lambda_n\to1$
+($\lambda_n\to0$), so the series converges in $L^2$ by Bessel's inequality.
+If $\mu\lambda_m=1$, the equations for the $n$ with $\lambda_n=\lambda_m$
+read $0=\inner g{e_n}$, which is the solvability condition, and leave
+$\inner f{e_n}$ free for these $n$: two solutions differ by a combination of
+the corresponding $e_n$, an eigenfunction for $\lambda_m$.
 \end{proof}
 
 This is the Fredholm alternative of \cref{compact-operators:sec:integral} made
@@ -82,7 +87,27 @@ $\sum_n\abs{\inner g{w_n}}^2/\sigma_n^2<\infty$; the solution of minimal norm is
 then $\sum_n\sigma_n^{-1}\inner g{w_n}v_n$.
 \end{proposition}
 
-The proof is \cref{integral-equations:exr:picard}. Since $\sigma_n\to0$, the
+\begin{proof}
+\emph{Step 1: the spans.} From the singular value decomposition,
+$w_n=Kv_n/\sigma_n\in\Ran K$ and $\Ran K\subseteq\cspan\{w_n\}$, so
+$\cspan\{w_n\}=\cl{\Ran K}=(\Ker K^*)^\perp$
+(\cref{hilbert-operators:prop:ker-ran}). Similarly $v_n=K^*w_n/\sigma_n\in
+\Ran K^*$, so $\cspan\{v_n\}\subseteq(\Ker K)^\perp$.
+
+\emph{Step 2: necessity.} If $g=Kf$, then $g\in\Ran K\subseteq(\Ker K^*)^
+\perp$ and $\inner g{w_n}=\inner f{K^*w_n}=\sigma_n\inner f{v_n}$, so by Bessel
+$\sum_n\abs{\inner g{w_n}}^2/\sigma_n^2=\sum_n\abs{\inner f{v_n}}^2\le\norm
+f^2$.
+
+\emph{Step 3: sufficiency and minimal norm.} If this series converges, the
+series $f_0=\sum_n\sigma_n^{-1}\inner g{w_n}v_n$ converges
+(\cref{orthonormal-bases:prop:series}), and $Kf_0=\sum_n\inner g{w_n}w_n$, the
+projection of $g$ onto $\cspan\{w_n\}$, which is $g$ when $g\perp\Ker K^*$.
+All solutions are $f_0+z$ with $z\in\Ker K$, and $f_0\in(\Ker K)^\perp$, so
+$\norm{f_0+z}^2=\norm{f_0}^2+\norm z^2$: $f_0$ has minimal norm.
+\end{proof}
+
+Since $\sigma_n\to0$, the
 condition demands that the coefficients of $g$ decay faster than the singular
 values. A perturbation of $g$ by $\eps w_n$ changes the solution by
 $\eps\sigma_n^{-1}v_n$: this is the ill-posedness of first-kind equations, which
@@ -104,9 +129,11 @@ $\Cont^2$ vanishing at $a$ and $b$,
   \int_a^b(Lu)\overline v=\int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr)
   =\int_a^bu\,\overline{Lv} ,
 \]
-so $L$ is symmetric, and $\inner{Lu}u\ge(\min q)\norm u_2^2$. Replacing $q$ by
-$q+c$ we may and do assume $q>0$ in this section; then $Lu=0$ with $u(a)=u(b)=0$
-forces $u=0$.
+so $L$ is symmetric, and $\inner{Lu}u\ge(\min q)\norm u_2^2$. \emph{In this
+section we assume $q>0$}; then $Lu=0$ with $u(a)=u(b)=0$ forces $u=0$, since
+$0=\inner{Lu}u\ge(\min q)\norm u_2^2$. (For eigenvalue problems this is no
+restriction: $L$ and $L+c$ have the same eigenfunctions, with eigenvalues
+shifted by $c$.)
 
 The linear equation $Lu=0$ is equivalent to the first-order system
 $u'=w/p$, $w'=qu$ for $(u,w)=(u,pu')$, with continuous coefficients; by the
@@ -117,7 +144,8 @@ $\psi'(b)=-1$.
 
 \begin{theorem}[Green's function]
 \label{integral-equations:thm:green}
-The number $W=p(\varphi'\psi-\varphi\psi')$ is a non-zero constant. Let
+Assume $q>0$. The number $W=p(\varphi'\psi-\varphi\psi')$ is a non-zero
+constant. Let
 \[
   G(s,t)=\frac1W\varphi(\min(s,t))\,\psi(\max(s,t)) .
 \]
@@ -143,7 +171,10 @@ using $(p\varphi')'=q\varphi$ and $(p\psi')'=q\psi$,
   +p(\psi'\varphi-\varphi'\psi)f=Wqu-Wf .
 \]
 So $Lu=f$, and $u(a)=u(b)=0$ since $\varphi(a)=\psi(b)=0$. Uniqueness: the
-difference of two solutions solves $Lu=0$ with zero boundary values.
+difference of two solutions solves $Lu=0$ with zero boundary values, so it is
+$0$. Finally, $\varphi$ and $\psi$ are real (real coefficients and initial
+values), so $G$ is real; it is continuous, as $\varphi$, $\psi$, $\min$ and
+$\max$ are; and it is symmetric by its definition.
 \end{proof}
 
 \begin{example}[The simplest Green's function]
@@ -191,6 +222,25 @@ gives $u(s)=\int_0^1G(s,t)\,dt=\frac{s(1-s)}2$, which satisfies $-u''=1$.}
 \label{integral-equations:sec:sturm-liouville}
 % =====================================================================
 
+\begin{lemma}[A dense set of test functions]
+\label{integral-equations:lem:dense}
+The functions $h\in\Cont^2[a,b]$ with $h(a)=h(b)=0$ are dense in $L^2[a,b]$.
+\end{lemma}
+
+\begin{proof}
+Continuous functions are dense in $L^2[a,b]$ (\emph{Measure Theory},
+Chapter~12). For continuous $g$ and $0<\delta<\frac{b-a}2$, let $\chi_\delta$
+be the piecewise linear function equal to $0$ at $a$ and $b$ and to $1$ on
+$[a+\delta,b-\delta]$; then $\norm{g-g\chi_\delta}_2^2\le2\delta\norm
+g_\infty^2$. So it suffices to approximate a continuous $g$ with
+$g(a)=g(b)=0$. Given $\eps>0$, the Weierstrass theorem (\emph{Topology},
+Chapter~22) gives a polynomial $P$ with $\norm{g-P}_\infty<\eps$; in
+particular $\abs{P(a)},\abs{P(b)}<\eps$. Let $\ell$ be the affine function
+with $\ell(a)=P(a)$, $\ell(b)=P(b)$, so $\norm\ell_\infty<\eps$. Then
+$h=P-\ell\in\Cont^2$ vanishes at $a$ and $b$, and $\norm{g-h}_\infty<2\eps$,
+so $\norm{g-h}_2<2\eps(b-a)^{1/2}$.
+\end{proof}
+
 \begin{theorem}[Sturm--Liouville]
 \label{integral-equations:thm:sturm-liouville}
 Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$ real. The
@@ -218,16 +268,19 @@ continuity of $T$, $\inner{Tf}f\ge0$ for all $f\in L^2$. If $Tf=0$, then for
 every $h\in\Cont^2$ vanishing at $a$ and $b$, $Lh$ is continuous and
 $T(Lh)=h$ by uniqueness in \cref{integral-equations:thm:green}, so
 $0=\inner{Tf}{Lh}=\inner f{TLh}=\inner fh$. Such $h$ are dense in $L^2[a,b]$
-(they include the smooth functions vanishing near $a$ and $b$), so $f=0$.
+(\cref{integral-equations:lem:dense}), so $f=0$.
 
 \emph{Eigenfunctions.} By the spectral theorem, $L^2$ has an orthonormal basis
 of eigenvectors of $T$, all with non-zero eigenvalues $\mu_n>0$ since $\Ker T=
-\{0\}$ and $T\ge0$. If $Te=\mu e$, then
-$e=Te/\mu$ is continuous (the image of $T$
-consists of continuous functions), hence $e=T(e/\mu)\in\Cont^2$ with
+\{0\}$ and $T\ge0$. The image of $T$ consists of continuous functions: by
+Cauchy--Schwarz, $\abs{(Tf)(s)-(Tf)(s')}\le\sup_t\abs{G(s,t)-G(s',t)}
+(b-a)^{1/2}\norm f_2$, and $G$ is uniformly continuous. If $Te=\mu e$, then
+$e=Te/\mu$ is continuous, hence $e=T(e/\mu)\in\Cont^2$ with
 $Le=e/\mu$ and $e(a)=e(b)=0$. Conversely if $Le=\lambda e$ with Dirichlet
 conditions, $e=T(Le)=\lambda Te$. So the eigenvalues of $L$ are the
-$\lambda_n=1/\mu_n>0$, which tend to $\infty$ since $\mu_n\to0$.
+$\lambda_n=1/\mu_n>0$. There are infinitely many of them: the eigenspaces are
+one-dimensional (see below) and together span the infinite-dimensional
+$L^2[a,b]$. So $\mu_n\to0$ and $\lambda_n\to\infty$.
 
 \emph{Simplicity.} Two eigenfunctions $u$, $v$ for the same $\lambda$ satisfy
 $u(a)=v(a)=0$; the function $v'(a)u-u'(a)v$ solves the same second-order
@@ -240,12 +293,16 @@ increasing.
 \begin{example}[Fourier sine series]
 \label{integral-equations:ex:sine}
 For $Lu=-u''$ on $[0,\pi]$ the eigenvalues are $n^2$ with eigenfunctions
-$\sqrt{2/\pi}\sin(nx)$, $n\ge1$. The theorem shows again that they form an
+$\sqrt{2/\pi}\sin(nx)$, $n\ge1$: an eigenvalue $\lambda$ satisfies $\lambda
+\int\abs u^2=\int\abs{u'}^2>0$ (integrate by parts), so $\lambda=\omega^2$
+with $\omega>0$; then $u(0)=0$ gives $u=c\sin(\omega x)$, and $u(\pi)=0$ gives
+$\omega=n\in\N$. The theorem shows again that they form an
 orthonormal basis of $L^2[0,\pi]$, now without Fejér's theorem. Other boundary
 conditions give other bases: the Neumann conditions $u'(0)=u'(\pi)=0$ give the
 cosines (\cref{integral-equations:exr:neumann}); Legendre polynomials are the
 eigenfunctions of the singular Sturm--Liouville operator
-$-((1-x^2)u')'$ on $[-1,1]$.
+$-((1-x^2)u')'$ on $[-1,1]$ (a classical fact, which this theorem does not
+cover).
 \end{example}
 
 The same proof works for the general separated boundary conditions
@@ -254,8 +311,10 @@ $\beta_1u(b)+\beta_2u'(b)=0$, once one shows that
 $L+c$ is positive for large $c$ (Bowers \& Kalton, Theorem~7.41, treat the
 Dirichlet case; Jacob \& Evans,
 Chapter~18). Solving $Lu-\mu u=f$ by expansion, $u=\sum_n\frac{\inner f{e_n}}
-{\lambda_n-\mu}e_n$ for $\mu$ not an eigenvalue, is the method of separation of
-variables for the heat and wave equations.
+{\lambda_n-\mu}e_n$ for $\mu$ not an eigenvalue (the coefficients follow from
+$\inner{Lu}{e_n}=\inner u{Le_n}=\lambda_n\inner u{e_n}$; see
+\cref{integral-equations:exr:expansion} for the regularity), is the method of
+separation of variables for the heat and wave equations.
 
 % =====================================================================
 \section{Weak solutions}
@@ -268,10 +327,25 @@ equation. The weak formulation needs nothing but Hilbert space theory. Let
   H^1_0(a,b)=\{u\colon[a,b]\to\K\text{ absolutely continuous}:u'\in L^2,\
   u(a)=u(b)=0\},
 \]
-with $\inner uv_{H^1_0}=\int_a^bu'\overline{v'}$. As in \cref{rkhs:ex:rkhs} and
-\cref{rkhs:ex:bridge}, $u\mapsto u'$ is an isometry of $H^1_0(a,b)$ onto the
-closed subspace $\{g\in L^2:\int_a^bg=0\}$ of $L^2[a,b]$, so $H^1_0(a,b)$ is a
-Hilbert space (an RKHS, in fact).
+with $\inner uv_{H^1_0}=\int_a^bu'\overline{v'}$.
+
+\begin{lemma}[$H^1_0$ is a Hilbert space]
+\label{integral-equations:lem:h10}
+$u\mapsto u'$ is a linear isometry of $H^1_0(a,b)$ onto the closed subspace
+$L_0=\{g\in L^2[a,b]:\int_a^bg=0\}$; so $H^1_0(a,b)$ is a Hilbert space.
+\end{lemma}
+
+\begin{proof}
+An absolutely continuous $u$ with $u(a)=0$ satisfies $u(t)=\int_a^tu'$
+(\emph{Measure Theory}, Chapter~10), so $u(b)=0$ means $u'\in L_0$, and
+$u'=0$ forces $u=0$: the form is an inner product and the map is an isometry.
+It is onto, because for $g\in L_0$ the function $t\mapsto\int_a^tg$ is in
+$H^1_0$ with derivative $g$ almost everywhere (\emph{Measure Theory},
+Chapter~10). $L_0=\{\ind\}^\perp$ is closed, hence complete, and so is
+$H^1_0$.
+\end{proof}
+
+As in \cref{rkhs:ex:bridge}, $H^1_0(a,b)$ is in fact an RKHS.
 
 \begin{lemma}[Poincaré inequality]
 \label{integral-equations:lem:poincare}
@@ -290,8 +364,15 @@ gives the \emph{weak formulation}: find $u\in H^1_0(a,b)$ with
   a(u,v)=\int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr)=\int_a^bf\overline v
   \qquad\text{for all }v\in H^1_0(a,b).
 \]
-A classical solution is a weak solution; a weak solution which is $\Cont^2$
-is classical (\cref{integral-equations:exr:weak}).
+A classical solution is a weak solution; and if $f$ is continuous, a weak
+solution which is $\Cont^2$ is classical. Indeed, for $u\in\Cont^2$ and $v\in
+H^1_0$, integration by parts (valid for $pu'\in\Cont^1$ and $v$ absolutely
+continuous, \emph{Measure Theory}, Chapter~10) gives $\int(-(pu')')\overline
+v=\int pu'\overline{v'}-[pu'\overline v]_a^b=\int pu'\overline{v'}$, so
+$a(u,v)=\int(Lu)\overline v$. If $Lu=f$, this is the weak formulation.
+Conversely, if $u\in\Cont^2\cap H^1_0$ is a weak solution, $g=Lu-f$ is
+continuous and $\int g\overline v=0$ for all $v\in H^1_0$, in particular for
+the dense set of \cref{integral-equations:lem:dense}; so $g=0$.
 
 \begin{theorem}[Existence of weak solutions]
 \label{integral-equations:thm:weak}
@@ -386,25 +467,11 @@ unique solution $u\in\Cont^2[0,\pi]$, given
 in $L^2$ by a sine series. For $\mu=2$ and $f=1$, write its first terms.
 \end{exercise}
 
-\begin{exercise}[Picard's criterion]
-\label{integral-equations:exr:picard}
-Prove \cref{integral-equations:prop:picard}.
-\end{exercise}
-
 \begin{exercise}[Neumann conditions]
 \label{integral-equations:exr:neumann}
 Find the eigenvalues and eigenfunctions of $-u''=\lambda u$ with
 $u'(0)=u'(\pi)=0$. Why can the Green's function of $-u''$ with these conditions
 not exist, and how does shifting to $-u''+u$ fix this?
-\end{exercise}
-
-\begin{exercise}[Weak and classical solutions]
-\label{integral-equations:exr:weak}
-Show that a classical solution of $Lu=f$, $u(a)=u(b)=0$, is a weak solution,
-and that a weak solution $u\in\Cont^2[a,b]$ with $f$ continuous is a classical
-solution. \hint{for the second, show that
-$g=Lu-f$ satisfies $\int g\overline v=0$
-for all $v\in H^1_0$.}
 \end{exercise}
 
 \begin{exercise}[The energy norm]

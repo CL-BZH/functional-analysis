@@ -39,16 +39,20 @@ You will learn:
 \label{optimisation:sec:conditions}
 % =====================================================================
 
-Let $X$ be a real normed space, $U\subseteq X$ open and $f\colon U\to\R$. A point
-$x_0$ is a \emph{local minimum} if $f(x)\ge f(x_0)$ for $x$ in a neighbourhood of
+Let $X$ be a real normed space, $U\subseteq X$
+open and $f\colon U\to\R$. A point
+$x_0$ is a \emph{local minimum} if
+$f(x)\ge f(x_0)$ for $x$ in a neighbourhood of
 $x_0$.
 
 \begin{theorem}[First- and second-order conditions]
 \label{optimisation:thm:conditions}
 Let $x_0\in U$ be a local minimum of $f$.
 \begin{enumerate}[label=(\roman*)]
-  \item If $f$ is Gateaux differentiable at $x_0$, then $f'(x_0)=0$.
-  \item If $f$ is $\Cont^2$ near $x_0$, then also $f''(x_0)(h,h)\ge0$ for all $h$.
+  \item If $f$ is Gateaux differentiable at $x_0$, then $f'(x_0)=0$, where
+        $f'(x_0)$ denotes the Gateaux derivative $h\mapsto\partial_hf(x_0)$.
+  \item If $f$ is $\Cont^2$ near $x_0$,
+  then also $f''(x_0)(h,h)\ge0$ for all $h$.
 \end{enumerate}
 Conversely, if $f$ is $\Cont^2$ near $x_0$, $f'(x_0)=0$, and there is $c>0$ with
 $f''(x_0)(h,h)\ge c\norm h^2$ for all $h$, then $x_0$ is a strict local minimum.
@@ -58,7 +62,8 @@ $f''(x_0)(h,h)\ge c\norm h^2$ for all $h$, then $x_0$ is a strict local minimum.
 (i) For each $h$, $t\mapsto f(x_0+th)$ has a local minimum at $t=0$, so its
 derivative $f'(x_0)h$ there is $0$. (ii) By Taylor's formula
 (\cref{differentiation:prop:taylor}), $0\le f(x_0+th)-f(x_0)=
-\frac{t^2}2f''(x_0)(h,h)+o(t^2)$; divide by $t^2$ and let $t\to0$. For the converse,
+\frac{t^2}2f''(x_0)(h,h)+o(t^2)$; divide by
+$t^2$ and let $t\to0$. For the converse,
 Taylor gives $f(x_0+h)-f(x_0)\ge\frac c2\norm h^2-o(\norm h^2)>0$ for small
 $h\ne0$.
 \end{proof}
@@ -75,8 +80,10 @@ dimension it does not, and the weaker condition does not imply a local minimum
 
 \begin{proposition}[Convexity and the derivative]
 \label{optimisation:prop:convex}
-Let $K\subseteq X$ be convex and open, and $f\colon K\to\R$ Gateaux differentiable.
-Then $f$ is convex iff $f(y)\ge f(x)+f'(x)(y-x)$ for all $x,y\in K$. In that case
+Let $K\subseteq X$ be convex and open, and
+$f\colon K\to\R$ Gateaux differentiable.
+Then $f$ is convex iff $f(y)\ge f(x)+f'(x)(y-x)$
+for all $x,y\in K$. In that case
 every point with $f'(x_0)=0$ is a global minimum, and if $f$ is strictly convex
 there is at most one minimum.
 \end{proposition}
@@ -96,9 +103,11 @@ derivative need not vanish at the minimum; the condition becomes a
 
 \begin{proposition}[Minimisation over a convex set]
 \label{optimisation:prop:variational-inequality}
-Let $C\subseteq U$ be convex, $f\colon U\to\R$ Gateaux differentiable and convex on
+Let $C\subseteq U$ be convex, $f\colon U\to\R$
+Gateaux differentiable and convex on
 $C$. A point $x_0\in C$ minimises $f$ on $C$ iff $f'(x_0)(y-x_0)\ge0$ for all
-$y\in C$. If $X$ is a Hilbert space, this says $\inner{\nabla f(x_0)}{y-x_0}\ge0$,
+$y\in C$. If $X$ is a Hilbert space, this
+says $\inner{\nabla f(x_0)}{y-x_0}\ge0$,
 that is, $x_0=P_C(x_0-\eta\nabla f(x_0))$ for any (every) $\eta>0$ when $C$ is
 closed.
 \end{proposition}
@@ -131,7 +140,8 @@ continuous (evaluations are continuous) and coercive ($J(f)\ge\lambda\norm f^2$
 when $\ell\ge0$), so it has a minimiser (Hilbert spaces are reflexive), which
 is unique because $\lambda\norm f^2$ is strictly convex. With the squared or
 logistic loss $J$ is differentiable and $2\lambda$-strongly convex. The
-representer theorem (\cref{rkhs:thm:representer}) then locates the minimiser in a
+representer theorem (\cref{rkhs:thm:representer})
+then locates the minimiser in a
 finite-dimensional subspace.
 \end{example}
 
@@ -141,32 +151,45 @@ finite-dimensional subspace.
 % =====================================================================
 
 Let $F\colon[a,b]\times\R\times\R\to\R$, $(t,\xi,\eta)\mapsto F(t,\xi,\eta)$, be
-$\Cont^2$, and consider on $\Cont^1[a,b]$ (norm $\norm x_\infty+\norm{x'}_\infty$)
+continuous with continuous partial derivatives $F_\xi$, $F_\eta$ (for instance
+$\Cont^2$), and consider on $\Cont^1[a,b]$
+(norm $\norm x_\infty+\norm{x'}_\infty$)
 \[
   I(x)=\int_a^bF\bigl(t,x(t),x'(t)\bigr)\,dt
 \]
-over $S=\{x\in\Cont^1[a,b]:x(a)=\alpha,\ x(b)=\beta\}$. Admissible variations are
-$h\in\Cont^1_0=\{h\in\Cont^1[a,b]:h(a)=h(b)=0\}$, since $x+h\in S$ for $x\in S$. As in
+over $S=\{x\in\Cont^1[a,b]:x(a)=\alpha,\ x(b)=\beta\}$.
+Admissible variations are
+$h\in\Cont^1_0=\{h\in\Cont^1[a,b]:h(a)=h(b)=0\}$,
+since $x+h\in S$ for $x\in S$. As in
 \cref{differentiation:ex:derivatives}~(e),
 \[
-  I'(x)h=\int_a^b\bigl(F_\xi(t,x,x')h+F_\eta(t,x,x')h'\bigr)\,dt ,
+  I'(x)h=\int_a^b\bigl(F_\xi(t,x,x')h+F_\eta(t,x,x')h'\bigr)\,dt .
 \]
-where $F_\xi$, $F_\eta$ are partial derivatives.
+Indeed, by the mean value theorem applied to $\theta\mapsto F(t,x+\theta
+h,x'+\theta h')$, the remainder at $t$ is
+$\bigl(F_\xi(t,\cdot)-F_\xi(t,x,x')\bigr)h+\bigl(F_\eta(t,\cdot)-F_\eta(t,x,x')
+\bigr)h'$, with $\cdot$ an intermediate point; $F_\xi$ and $F_\eta$ are
+uniformly continuous on a compact neighbourhood of the graph of $(x,x')$, so
+the brackets are uniformly small when $\norm h_\infty+\norm{h'}_\infty$ is,
+and the remainder of $I$ is $o(\norm h_\infty+\norm{h'}_\infty)$.
 
 \begin{lemma}[Du Bois-Reymond]
 \label{optimisation:lem:dubois}
-If $g\in\Cont[a,b]$ and $\int_a^bgh'=0$ for all $h\in\Cont^1_0$, then $g$ is constant.
+If $g\in\Cont[a,b]$ and $\int_a^bgh'=0$ for
+all $h\in\Cont^1_0$, then $g$ is constant.
 \end{lemma}
 
 \begin{proof}
-Let $c=\frac1{b-a}\int_a^bg$ and $h(t)=\int_a^t(g-c)$, which is in $\Cont^1_0$. Then
+Let $c=\frac1{b-a}\int_a^bg$ and
+$h(t)=\int_a^t(g-c)$, which is in $\Cont^1_0$. Then
 $0=\int g h'=\int g(g-c)=\int(g-c)^2$ (as $\int c(g-c)=0$), so $g=c$.
 \end{proof}
 
 \begin{theorem}[Euler--Lagrange]
 \label{optimisation:thm:euler-lagrange}
 If $x\in S$ minimises $I$ on $S$ (or is merely a critical point:
-$I'(x)h=0$ for $h\in\Cont^1_0$), then $t\mapsto F_\eta(t,x(t),x'(t))$ is $\Cont^1$ and
+$I'(x)h=0$ for $h\in\Cont^1_0$), then
+$t\mapsto F_\eta(t,x(t),x'(t))$ is $\Cont^1$ and
 \[
   \frac d{dt}F_\eta\bigl(t,x(t),x'(t)\bigr)=F_\xi\bigl(t,x(t),x'(t)\bigr),
   \qquad t\in[a,b].
@@ -176,25 +199,37 @@ equation minimises $I$ on $S$.
 \end{theorem}
 
 \begin{proof}
-Let $G(t)=\int_a^tF_\xi(s,x,x')\,ds$. Integrating by parts, $\int F_\xi h=-\int Gh'$
-for $h\in\Cont^1_0$, so $\int(F_\eta-G)h'=0$. By the lemma, $F_\eta-G$ is constant,
-so $F_\eta=G+c$ is $\Cont^1$ with derivative $F_\xi$. Conversely, if $F$ is convex in
-$(\xi,\eta)$, then $I$ is convex on the affine set $S$, and for $x\in S$ satisfying the
-equation, integration by parts gives $I'(x)h=\int(F_\xi-\frac d{dt}F_\eta)h=0$ for
+If $x$ minimises $I$ on $S$, then for $h\in\Cont^1_0$, $\theta\mapsto
+I(x+\theta h)$ has a minimum at $\theta=0$, so $I'(x)h=0$. Let
+$G(t)=\int_a^tF_\xi(s,x,x')\,ds$. Integrating by parts, $\int F_\xi h=-\int Gh'$
+for $h\in\Cont^1_0$, so $\int(F_\eta-G)h'=0$.
+By the lemma, $F_\eta-G$ is constant,
+so $F_\eta=G+c$ is $\Cont^1$ with derivative
+$F_\xi$. Conversely, if $F$ is convex in
+$(\xi,\eta)$, then $I$ is convex on the affine
+set $S$, and for $x\in S$ satisfying the
+equation, integration by parts gives
+$I'(x)h=\int(F_\xi-\frac d{dt}F_\eta)h=0$ for
 all $h\in\Cont^1_0$; by \cref{optimisation:prop:convex} (applied to
 $h\mapsto I(x+h)$ on $\Cont^1_0$), $x$ is a minimum.
 \end{proof}
 
-When $x$ is $\Cont^2$ the equation reads
+When $F$ and $x$ are $\Cont^2$ the equation reads
 $F_{\eta t}+F_{\eta\xi}x'+F_{\eta\eta}x''=F_\xi$, a second-order differential
-equation. If $F$ does not depend on $t$, solutions satisfy the \emph{Beltrami
-identity} $F-x'F_\eta=\text{const}$ (differentiate it and use the equation).
+equation. If $F$ does not depend on $t$, $\Cont^2$ solutions satisfy the
+\emph{Beltrami identity} $F-x'F_\eta=\text{const}$: by the chain rule and the
+equation,
+\[
+  \frac d{dt}\bigl(F-x'F_\eta\bigr)=F_\xi x'+F_\eta x''-x''F_\eta-x'\frac
+  d{dt}F_\eta=x'\Bigl(F_\xi-\frac d{dt}F_\eta\Bigr)=0 .
+\]
 
 \begin{example}[Classical problems]
 \label{optimisation:ex:classical}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item \emph{Shortest path.} $F=\sqrt{1+\eta^2}$ gives $F_\eta=x'/\sqrt{1+x'^2}$
+  \item \emph{Shortest path.} $F=\sqrt{1+\eta^2}$
+  gives $F_\eta=x'/\sqrt{1+x'^2}$
         constant, so $x'$ is constant: the straight line, a minimum since $F$
         is convex (\cref{optimisation:exr:shortest}).
   \item \emph{Brachistochrone.} A bead sliding without friction from
@@ -204,7 +239,8 @@ identity} $F-x'F_\eta=\text{const}$ (differentiate it and use the equation).
         integrand is singular at $x=0$, so the theorem applies on intervals
         away from the start.)
   \item \emph{Dirichlet energy.} $F=\frac12(p\eta^2+q\xi^2)-f\xi$ gives the
-        Sturm--Liouville equation $-(px')'+qx=f$ of \cref{ch:integral-equations}:
+        Sturm--Liouville equation
+        $-(px')'+qx=f$ of \cref{ch:integral-equations}:
         boundary value problems are Euler--Lagrange equations of energies.
 \end{enumerate}
 \end{example}
@@ -251,25 +287,33 @@ functional $J$, one uses a multiplier.
 
 \begin{theorem}[Lagrange multiplier]
 \label{optimisation:thm:lagrange}
-Let $X$ be a Banach space, $f,g\colon U\to\R$ of class $\Cont^1$, and $x_0$ a local
+Let $X$ be a Banach space, $f,g\colon U\to\R$
+of class $\Cont^1$, and $x_0$ a local
 minimum of $f$ on $\{x\in U:g(x)=g(x_0)\}$ with $g'(x_0)\ne0$. Then there is
 $\lambda\in\R$ with $f'(x_0)=\lambda g'(x_0)$.
 \end{theorem}
 
 \begin{proof}
 Choose $v$ with $g'(x_0)v=1$, and let $h\in\Ker g'(x_0)$. The map
-$\Phi(s,t)=g(x_0+sh+tv)-g(x_0)$ on a neighbourhood of $0$ in $\R^2$ is $\Cont^1$ with
-$\partial_t\Phi(0,0)=1$, so by the implicit function theorem there is a $\Cont^1$
+$\Phi(s,t)=g(x_0+sh+tv)-g(x_0)$ on a
+neighbourhood of $0$ in $\R^2$ is $\Cont^1$ with
+$\partial_t\Phi(0,0)=1$, so by the implicit function theorem
+(\cref{differentiation:cor:implicit}, with $X=Y=Z=\R$) there is a $\Cont^1$
 function $t(s)$ near $0$ with $t(0)=0$ and $\Phi(s,t(s))=0$, and
-$t'(0)=-\partial_s\Phi(0,0)=-g'(x_0)h=0$. The curve $\gamma(s)=x_0+sh+t(s)v$ lies in
+$t'(0)=-\partial_s\Phi(0,0)=-g'(x_0)h=0$.
+The curve $\gamma(s)=x_0+sh+t(s)v$ lies in
 the constraint set and $\gamma'(0)=h$; so $s\mapsto f(\gamma(s))$ has a local
 minimum at $0$, and $f'(x_0)h=0$. Thus $f'(x_0)$ vanishes on $\Ker g'(x_0)$, and
-with $\lambda=f'(x_0)v$, $f'(x_0)-\lambda g'(x_0)$ vanishes on $\Ker g'(x_0)$ and on
-$v$, which together span $X$.
+with $\lambda=f'(x_0)v$, $f'(x_0)-\lambda g'(x_0)$
+vanishes on $\Ker g'(x_0)$ and on
+$v$, which together span $X$: every $x$ is $\bigl(x-(g'(x_0)x)v\bigr)+
+(g'(x_0)x)v$, with the first term in $\Ker g'(x_0)$.
 \end{proof}
 
-For integral functionals, $I'(x)=\lambda J'(x)$ means that $x$ satisfies the
-Euler--Lagrange equation of $F-\lambda G$. Minimising the energy $\int x'^2$
+For integral functionals $I(x)=\int F(t,x,x')$ and $J(x)=\int G(t,x,x')$ on
+$S$ (with variations in $\Cont^1_0$), $I'(x)=\lambda J'(x)$
+means that $x$ satisfies the Euler--Lagrange equation of
+$F-\lambda G$. Minimising the energy $\int x'^2$
 subject to $\int x^2=1$ with Dirichlet conditions gives the eigenvalue equation
 $-x''=\lambda x$, and the minimum is the first eigenvalue
 (\cref{optimisation:exr:wirtinger}): the eigenvalues of
@@ -290,8 +334,10 @@ $f(y)\le f(x)+\inner{\nabla f(x)}{y-x}+\frac L2\norm{y-x}^2$ for all $x$, $y$.
 \end{lemma}
 
 \begin{proof}
-With $g(t)=f(x+t(y-x))$, $g'(t)=\inner{\nabla f(x+t(y-x))}{y-x}$ is continuous, and
-$f(y)-f(x)-\inner{\nabla f(x)}{y-x}=\int_0^1\inner{\nabla f(x+t(y-x))-\nabla f(x)}
+With $g(t)=f(x+t(y-x))$,
+$g'(t)=\inner{\nabla f(x+t(y-x))}{y-x}$ is continuous, and
+$f(y)-f(x)-\inner{\nabla f(x)}{y-x}=\int_0^1\inner{\nabla
+f(x+t(y-x))-\nabla f(x)}
 {y-x}\,dt\le\int_0^1Lt\norm{y-x}^2\,dt$.
 \end{proof}
 
@@ -317,7 +363,8 @@ by expanding $\norm{x_{k+1}-x^*}^2=\norm{x_k-x^*-g_k/L}^2$. Summing from $0$ to
 $k-1$, the right side telescopes, and as $f(x_j)$ decreases,
 $k(f(x_k)-f^*)\le\sum_{j=1}^k(f(x_j)-f^*)\le\frac L2\norm{x_0-x^*}^2$.
 
-With strong convexity, $f^*\ge f(x_k)+\inner{g_k}{x^*-x_k}+\frac\mu2\norm{x_k-x^*}^2$
+With strong convexity,
+$f^*\ge f(x_k)+\inner{g_k}{x^*-x_k}+\frac\mu2\norm{x_k-x^*}^2$
 gives $\inner{g_k}{x_k-x^*}\ge f(x_k)-f^*+\frac\mu2\norm{x_k-x^*}^2$, and
 $f(x_k)-f^*\ge f(x_k)-f(x_{k+1})\ge\frac1{2L}\norm{g_k}^2$. Hence
 \[
@@ -354,15 +401,17 @@ geometrically, like the iterates, though with a slower ratio.}
 
 Nothing in these estimates depends on the dimension: they hold in $\R^n$ with
 constants independent of $n$, and in function spaces. For a constrained problem
-on a closed convex set $C$, \emph{projected gradient descent}
-$x_{k+1}=P_C(x_k-\frac1L\nabla f(x_k))$ has the same rates: in the strongly convex case because $P_C$ is
-$1$-Lipschitz and fixes the minimiser (\cref{optimisation:exr:projected}), and
-for the $\frac1k$ rate through the variational inequality of the projection
-(\cref{optimisation:prop:variational-inequality}). Without strong convexity,
-infinite-dimensional phenomena appear: even when a minimiser exists, the
-iterates of gradient descent on a convex function may converge only weakly to
-one, and their averages (by Mazur's theorem) are then
-the natural objects to consider.
+on a closed convex set $C$ with $f$ strongly convex, \emph{projected gradient
+descent} $x_{k+1}=P_C(x_k-\frac1L\nabla f(x_k))$ iterates $T=P_C\circ G$ with
+$G(x)=x-\frac1L\nabla f(x)$; $T$ fixes the minimiser and is a contraction
+(\cref{optimisation:exr:projected}), so the iterates converge to it
+geometrically. Without strong convexity, infinite-dimensional phenomena
+appear: even when a minimiser exists, the iterates of gradient descent on a
+convex function converge weakly to one, but in general not in norm (see
+Bauschke and Combettes, \emph{Convex Analysis and Monotone Operator Theory in
+Hilbert Spaces}; O.~Güler, \emph{SIAM J.\ Control Optim.}~29, 1991, gives a
+counterexample for the closely related proximal point method), and their
+averages (by Mazur's theorem) are then the natural objects to consider.
 
 \begin{mlthread}[Learning as optimisation in function space]
 Training a model is minimising an empirical risk, and the steps of this
@@ -425,15 +474,18 @@ duality and the Kuhn--Tucker conditions, Theorems~6.21--6.27).
 
 \begin{exercise}[Positive is not enough]
 \label{optimisation:exr:second-order}
-On $\ell^2$ (real), let $f(x)=\sum_k\bigl(\frac{x_k^2}{k^2}-x_k^4\bigr)$. Show that
-$f$ is $\Cont^2$, $f'(0)=0$ and $f''(0)(h,h)>0$ for $h\ne0$, but that $0$ is not a
+On $\ell^2$ (real), let
+$f(x)=\sum_k\bigl(\frac{x_k^2}{k^2}-x_k^4\bigr)$. Show that
+$f$ is $\Cont^2$, $f'(0)=0$ and $f''(0)(h,h)>0$
+for $h\ne0$, but that $0$ is not a
 local minimum.
 \end{exercise}
 
 \begin{exercise}[Shortest path]
 \label{optimisation:exr:shortest}
 Show that $F(\eta)=\sqrt{1+\eta^2}$ is convex, and that the straight line is the
-unique minimiser of the length $\int_a^b\sqrt{1+x'^2}$ among $\Cont^1$ graphs with
+unique minimiser of the length
+$\int_a^b\sqrt{1+x'^2}$ among $\Cont^1$ graphs with
 fixed end points.
 \end{exercise}
 
@@ -446,15 +498,18 @@ $x=r(1-\cos\theta)$ satisfies it.
 
 \begin{exercise}[A free end point]
 \label{optimisation:exr:free}
-Minimise $\int_0^1(x'^2+x^2)\,dt$ over $x\in\Cont^1[0,1]$ with $x(0)=1$ and $x(1)$
+Minimise $\int_0^1(x'^2+x^2)\,dt$ over
+$x\in\Cont^1[0,1]$ with $x(0)=1$ and $x(1)$
 free. Find the minimiser and the minimum value.
 \end{exercise}
 
 \begin{exercise}[Wirtinger's inequality]
 \label{optimisation:exr:wirtinger}
 Show that if a minimiser of $\int_0^\pi x'^2$ subject to $\int_0^\pi x^2=1$,
-$x(0)=x(\pi)=0$, exists in $\Cont^2$, it is $\pm\sqrt{2/\pi}\sin t$, with value $1$.
-Prove directly, with the sine series, that $\int_0^\pi x^2\le\int_0^\pi x'^2$ for
+$x(0)=x(\pi)=0$, exists in $\Cont^2$, it is
+$\pm\sqrt{2/\pi}\sin t$, with value $1$.
+Prove directly, with the sine series, that
+$\int_0^\pi x^2\le\int_0^\pi x'^2$ for
 every $x\in\Cont^1[0,\pi]$ with $x(0)=x(\pi)=0$.
 \end{exercise}
 
@@ -469,7 +524,8 @@ that minimising sequences are Cauchy.
 \begin{exercise}[Quadratic objectives]
 \label{optimisation:exr:quadratic}
 Let $A$ be bounded self-adjoint on a real Hilbert space with $\mu I\le A\le LI$,
-$\mu>0$, and $f(x)=\frac12\inner{Ax}x-\inner bx$. Show that $f$ is $\mu$-strongly
+$\mu>0$, and $f(x)=\frac12\inner{Ax}x-\inner bx$.
+Show that $f$ is $\mu$-strongly
 convex and $L$-smooth, that $x^*=A^{-1}b$, and that gradient descent with step
 $\frac1L$ satisfies $x_{k+1}-x^*=(I-A/L)(x_k-x^*)$, so that
 $\norm{x_k-x^*}\le(1-\frac\mu L)^k\norm{x_0-x^*}$.
@@ -478,7 +534,8 @@ $\norm{x_k-x^*}\le(1-\frac\mu L)^k\norm{x_0-x^*}$.
 \begin{exercise}[Projected gradient]
 \label{optimisation:exr:projected}
 Let $C$ be closed and convex, and $f$ convex and $L$-smooth with a minimiser
-$x^*$ on $C$. Show that $T(x)=P_C(x-\frac1L\nabla f(x))$ satisfies $T(x^*)=x^*$, and
+$x^*$ on $C$. Show that $T(x)=P_C(x-\frac1L\nabla f(x))$
+satisfies $T(x^*)=x^*$, and
 that $T$ is a contraction when $f$ is $\mu$-strongly convex.
 \hint{let $G(x)=x-\frac1L\nabla f(x)$ and $\delta=\inner{\nabla f(x)-\nabla
 f(y)}{x-y}$; show $\norm{G(x)-G(y)}^2\le(1-\frac\mu L)\norm{x-y}^2$, using
