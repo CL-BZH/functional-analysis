@@ -2,102 +2,97 @@
 \solchapter{ch:distributions}{A First Look at Distributions}
 
 % ---------------------------------------------------------------------
-\solution{distributions:exr:bump}
-$\eta$ is a product of $\Cont^\infty$ functions, positive on $(a,b)$ and zero outside,
-so $\eta\in\mathcal D(\R)$ with support $[a,b]$ and $\int\eta>0$. Then $\theta$ is
-$\Cont^\infty$ (its derivative is $\eta/\int\eta$), non-decreasing, $0$ for $x\le a$ and
-$1$ for $x\ge b$. For $a<b<c<d$, let $\theta_1$ be built on $[a,b]$ and $\theta_2$ on
-$[c,d]$; then $\theta_1(1-\theta_2)$ is $\Cont^\infty$, with values in $[0,1]$, equal to $1$
-on $[b,c]$ and to $0$ outside $(a,d)$.
-
-% ---------------------------------------------------------------------
 \solution{distributions:exr:sequential}
-Suppose the estimate fails for some compact $K$. Then for each $n$ (taking $C=N=n$)
-there is $\psi_n$ supported in $K$ with $\abs{\pair T{\psi_n}}>n\sum_{\abs\alpha\le n}
-\sup\abs{\partial^\alpha\psi_n}$. Let $\varphi_n=\psi_n/\pair T{\psi_n}$; then $\pair T{\varphi_n}=1$
-and $\sum_{\abs\alpha\le n}\sup\abs{\partial^\alpha\varphi_n}<\frac1n$. For each fixed $\alpha$
-and $n\ge\abs\alpha$, $\sup\abs{\partial^\alpha\varphi_n}<\frac1n$, so $\varphi_n\to0$ in
-$\mathcal D(\Omega)$ (all supports lie in $K$), while $\pair T{\varphi_n}=1\not\to0$.
+Suppose the estimate fails for some compact
+$K$. Then for each $n$ (taking $C=N=n$)
+there is $\psi_n$ supported in $K$ with
+$\abs{\pair T{\psi_n}}>n\sum_{\abs\alpha\le n}
+\sup\abs{\partial^\alpha\psi_n}$. Let
+$\varphi_n=\psi_n/\pair T{\psi_n}$; then $\pair T{\varphi_n}=1$
+and $\sum_{\abs\alpha\le n}\sup\abs{\partial^\alpha\varphi_n}<\frac1n$.
+For each fixed $\alpha$
+and $n\ge\abs\alpha$, $\sup\abs{\partial^\alpha\varphi_n}<\frac1n$,
+so $\varphi_n\to0$ in
+$\mathcal D(\Omega)$ (all supports lie in
+$K$), while $\pair T{\varphi_n}=1\not\to0$.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:pv}
 Substituting $x\mapsto-x$ on $(-\infty,-\eps)$,
 $\int_{\abs x>\eps}\frac{\varphi(x)}x\,dx=\int_\eps^\infty\frac{\varphi(x)-\varphi(-x)}x\,dx$. By the
-mean value theorem $\abs{\varphi(x)-\varphi(-x)}\le2x\sup\abs{\varphi'}$, so the integrand is
+fundamental theorem of calculus, $\abs{\varphi(x)-\varphi(-x)}=\abs{\int_{-x}^x
+\varphi'}\le2x\sup\abs{\varphi'}$, so the integrand is
 bounded and the limit $\eps\to0$ exists. If $\supp\varphi\subseteq[-R,R]$,
-$\abs{\pair{\operatorname{pv}\frac1x}\varphi}\le2R\sup\abs{\varphi'}$: a distribution of order
-at most $1$. Next $\pair{x\operatorname{pv}\frac1x}\varphi=\pair{\operatorname{pv}\frac1x}
-{x\varphi}=\int\varphi$, so $x\operatorname{pv}\frac1x=1$. Finally, $\log\abs x$ is locally
+$\abs{\pair{\operatorname{pv}\frac1x}\varphi}\le2R\sup\abs{\varphi'}$:
+a distribution of order
+at most $1$. Next
+$\pair{x\operatorname{pv}\frac1x}\varphi=\pair{\operatorname{pv}\frac1x}
+{x\varphi}=\int\varphi$, so $x\operatorname{pv}\frac1x=1$.
+Finally, $\log\abs x$ is locally
 integrable, and integrating by parts on $(\eps,\infty)$ and $(-\infty,-\eps)$,
 \[
-  -\int_{\abs x>\eps}\log\abs x\,\varphi'(x)\,dx=\log\eps\,\bigl(\varphi(\eps)-\varphi(-\eps)\bigr)
+  -\int_{\abs x>\eps}\log\abs
+  x\,\varphi'(x)\,dx=\log\eps\,\bigl(\varphi(\eps)-\varphi(-\eps)\bigr)
   +\int_{\abs x>\eps}\frac{\varphi(x)}x\,dx .
 \]
-The first term is $O(\eps\log\eps)\to0$; letting $\eps\to0$, $\pair{(\log\abs x)'}\varphi=
+The first term is $O(\eps\log\eps)\to0$; letting
+$\eps\to0$, $\pair{(\log\abs x)'}\varphi=
 -\int\log\abs x\,\varphi'=\pair{\operatorname{pv}\frac1x}\varphi$.
-
-% ---------------------------------------------------------------------
-\solution{distributions:exr:abs}
-Integrating by parts on each half-line (boundary terms vanish at $0$ and at
-infinity),
-\[
-  \pair{\abs x'}\varphi=-\int_0^\infty x\varphi'+\int_{-\infty}^0x\varphi'
-  =\int_0^\infty\varphi-\int_{-\infty}^0\varphi=\pair{2H-1}\varphi .
-\]
-Then $\abs x''=(2H-1)'=2H'=2\delta$. As $r=\frac12(\abs x+x)$, $r'=\frac12(2H-1+1)=H$ and
-$r''=\delta$.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:a-delta}
 $\pair{a\delta'}\varphi=\pair{\delta'}{a\varphi}=-(a\varphi)'(0)=-a(0)\varphi'(0)-a'(0)\varphi(0)
-=\pair{a(0)\delta'-a'(0)\delta}\varphi$. For $a(x)=x$, $a(0)=0$ and $a'(0)=1$, so
+=\pair{a(0)\delta'-a'(0)\delta}\varphi$.
+For $a(x)=x$, $a(0)=0$ and $a'(0)=1$, so
 $x\delta'=-\delta$.
 
 % ---------------------------------------------------------------------
-\solution{distributions:exr:mollifier}
-Substituting $x=\eps y$,
-$\pair{\rho_\eps}\varphi=\int\eps^{-d}\rho(x/\eps)\varphi(x)\,dx=\int\rho(y)\varphi(\eps y)\,dy$. The
-integrand tends to $\rho(y)\varphi(0)$ and is dominated by $\rho(y)\sup\abs\varphi$, so by
-dominated convergence $\pair{\rho_\eps}\varphi\to\varphi(0)\int\rho=\varphi(0)$. Next,
-integrating by parts,
-\[
-  \int\sin(nx)\varphi(x)\,dx=\frac1n\int\cos(nx)\varphi'(x)\,dx,\qquad
-  \int n\sin(nx)\varphi(x)\,dx=-\frac1n\int\sin(nx)\varphi''(x)\,dx,
-\]
-both bounded by $\frac1n$ times an integral of $\abs{\varphi'}$ or $\abs{\varphi''}$, so both
-tend to $0$.
-
-% ---------------------------------------------------------------------
 \solution{distributions:exr:fundamental}
-$u(x)=\frac12\int_{-\infty}^x(x-y)f(y)\,dy+\frac12\int_x^\infty(y-x)f(y)\,dy$. Differentiating
+$u(x)=\frac12\int_{-\infty}^x(x-y)f(y)\,dy+\frac12\int_x^\infty(y-x)f(y)\,dy$.
+Differentiating
 under the integrals (the integrands vanish at $y=x$),
-$u'(x)=\frac12\int_{-\infty}^xf-\frac12\int_x^\infty f$, and then $u''(x)=\frac12f(x)+\frac12f(x)=f(x)$.
+$u'(x)=\frac12\int_{-\infty}^xf-\frac12\int_x^\infty f$,
+and then $u''(x)=\frac12f(x)+\frac12f(x)=f(x)$.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:tempered}
 \emph{Polynomials.} If $\abs{P(x)}\le C(1+\abs x)^k$, then
-$\abs{\int P\varphi}\le C\int\frac{dx}{1+x^2}\cdot\sup_x(1+x^2)(1+\abs x)^k\abs{\varphi(x)}$, which is
+$\abs{\int P\varphi}\le C\int\frac{dx}{1+x^2}\cdot\sup_x(1+x^2)(1+\abs
+x)^k\abs{\varphi(x)}$, which is
 bounded by a finite combination of the $p_{j,0}(\varphi)$, $j\le k+2$.
 
-\emph{$L^p$ functions.} By Hölder, $\abs{\int f\varphi}\le\norm f_p\norm\varphi_q$, and
-$\norm\varphi_q\le\norm{(1+x^2)^{-1}}_q\sup(1+x^2)\abs\varphi$ (for $q=\infty$, just $\sup\abs\varphi$).
+\emph{$L^p$ functions.} By Hölder,
+$\abs{\int f\varphi}\le\norm f_p\norm\varphi_q$, and
+$\norm\varphi_q\le\norm{(1+x^2)^{-1}}_q\sup(1+x^2)\abs\varphi$
+(for $q=\infty$, just $\sup\abs\varphi$).
 
-\emph{$e^x$.} It is locally integrable, hence a distribution. Let $\theta\ge0$ be a
-test function supported in $[0,1]$ with $\int\theta>0$, and $\varphi_n(x)=\theta(x-n)e^{-x/2}$.
-Then $\pair{e^x}{\varphi_n}=\int\theta(x-n)e^{x/2}\,dx\ge e^{n/2}\int\theta$, while each
+\emph{$e^x$.} It is locally integrable,
+hence a distribution. Let $\theta\ge0$ be a
+test function supported in $[0,1]$ with $\int\theta>0$,
+and $\varphi_n(x)=\theta(x-n)e^{-x/2}$.
+Then $\pair{e^x}{\varphi_n}=\int\theta(x-n)e^{x/2}\,dx\ge e^{n/2}\int\theta$,
+while each
 $p_{k,m}(\varphi_n)\le C_{k,m}(n+1)^ke^{-n/2}$ (on $[n,n+1]$, the derivatives of
-$\theta(x-n)e^{-x/2}$ are bounded by a constant times $e^{-x/2}$). If $e^x$ extended to a
-tempered $T$, then $\abs{\pair T{\varphi_n}}\le C(n+1)^Ne^{-n/2}\to0$, a contradiction.
+$\theta(x-n)e^{-x/2}$ are bounded by a constant
+times $e^{-x/2}$). If $e^x$ extended to a
+tempered $T$, then
+$\abs{\pair T{\varphi_n}}\le C(n+1)^Ne^{-n/2}\to0$, a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:yukawa}
 \[
-  \int_\R e^{-\abs x}e^{-ix\xi}\,dx=\int_0^\infty e^{-x(1+i\xi)}\,dx+\int_0^\infty e^{-x(1-i\xi)}\,dx
+  \int_\R e^{-\abs x}e^{-ix\xi}\,dx=\int_0^\infty
+  e^{-x(1+i\xi)}\,dx+\int_0^\infty e^{-x(1-i\xi)}\,dx
   =\frac1{1+i\xi}+\frac1{1-i\xi}=\frac2{1+\xi^2}.
 \]
-So $u=\frac12e^{-\abs x}$ has $\hat u=\frac1{1+\xi^2}$, and $\widehat{-u''+u}=(\xi^2+1)\hat u=1=
-\hat\delta$; as the Fourier transform is injective on $\mathcal S'$, $-u''+u=\delta$.
-Directly: $u$ is continuous, $\Cont^1$ off $0$, with $u'=-\frac12\operatorname{sgn}(x)e^{-\abs x}$
-(no Dirac mass, since $u$ has no jump). $u'$ jumps by $u'(0^+)-u'(0^-)=-\frac12-\frac12=-1$ at
-$0$, and off $0$ its derivative is $\frac12e^{-\abs x}=u$. By the jump rule $u''=u-\delta$,
+So $u=\frac12e^{-\abs x}$ has $\hat u=\frac1{1+\xi^2}$,
+and $\widehat{-u''+u}=(\xi^2+1)\hat u=1=
+\hat\delta$; as the Fourier transform is
+injective on $\mathcal S'$, $-u''+u=\delta$.
+Directly: $u$ is continuous, $\Cont^1$ off $0$,
+with $u'=-\frac12\operatorname{sgn}(x)e^{-\abs x}$
+(no Dirac mass, since $u$ has no jump). $u'$
+jumps by $u'(0^+)-u'(0^-)=-\frac12-\frac12=-1$ at
+$0$, and off $0$ its derivative is
+$\frac12e^{-\abs x}=u$. By the jump rule $u''=u-\delta$,
 that is $-u''+u=\delta$.

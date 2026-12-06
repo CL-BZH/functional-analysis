@@ -45,34 +45,44 @@ A \emph{linear control system} is
   x'(t)=Ax(t)+Bu(t),\qquad x(0)=x_0,
 \]
 with $A\in\R^{n\times n}$, $B\in\R^{n\times m}$, state $x(t)\in\R^n$ and control
-$u(t)\in\R^m$. For $u\in L^2([0,T],\R^m)$ (or continuous $u$), the solution is
-given by the \emph{variation of constants formula}
+$u(t)\in\R^m$. For continuous $u$, the unique $\Cont^1$ solution is given by
+the \emph{variation of constants formula}
 \[
-  x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu(s)\,ds ,
+  x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu(s)\,ds=e^{tA}y(t),\qquad
+  y(t)=x_0+\int_0^te^{-sA}Bu(s)\,ds ,
 \]
-where $e^{tA}$ is the exponential of \cref{operators:def:exp}. Differentiating,
-\[
-  x'=Ae^{tA}x_0+Bu(t)+\int_0^tAe^{(t-s)A}Bu(s)\,ds=Ax+Bu
-\]
-for continuous $u$; for $L^2$ controls the equation holds almost everywhere.
+where $e^{tA}$ is the exponential of \cref{operators:def:exp}, and
+$e^{(t-s)A}=e^{tA}e^{-sA}$
+(\cref{operators:prop:exp}). Indeed $y'=e^{-tA}Bu$, so
+by the product rule and \cref{operators:prop:exp}~(ii), $x'=Ae^{tA}y+e^{tA}y'=
+Ax+Bu$. Conversely, if $x$ is a solution, then $(e^{-tA}x)'=e^{-tA}(x'-Ax)=
+e^{-tA}Bu$, and integrating gives the formula: the solution is unique. For
+$u\in L^2([0,T],\R^m)$ we \emph{define} the solution by the formula; then $y$
+is absolutely continuous with $y'=e^{-tA}Bu$ almost everywhere (\emph{Measure
+Theory}, Chapter~10), and the equation holds almost everywhere.
 
 \begin{definition}[Controllability]
 \label{optimal-control:def:controllable}
-The system is \emph{controllable} on $[0,T]$ if for all $x_0,x_f\in\R^n$ there is a
+The system is \emph{controllable} on $[0,T]$
+if for all $x_0,x_f\in\R^n$ there is a
 control $u\in L^2([0,T],\R^m)$ with $x(T)=x_f$.
 \end{definition}
 
-Since $x(T)=e^{TA}x_0+L_Tu$ with the bounded operator
+Since $x(T)=e^{TA}x_0+L_Tu$ with the linear operator
 \[
   L_T\colon L^2([0,T],\R^m)\to\R^n,\qquad L_Tu=\int_0^Te^{(T-s)A}Bu(s)\,ds,
 \]
-the system is controllable iff $L_T$ is onto. Its adjoint is
+the system is controllable iff $L_T$ is onto. $L_T$ is bounded: with
+$C=\max_{s\le T}\norm{e^{(T-s)A}B}$, $\norm{L_Tu}\le C\int_0^T\norm{u}\le
+C\sqrt T\norm u_2$ by Cauchy--Schwarz. Its adjoint is
 $(L_T^*z)(s)=B^\top e^{(T-s)A^\top}z$, since
 $\inner{L_Tu}z=\int_0^T\inner{u(s)}{B^\top e^{(T-s)A^\top}z}\,ds$, and
 \[
-  W_T=L_TL_T^*=\int_0^Te^{sA}BB^\top e^{sA^\top}\,ds\in\R^{n\times n}
+  W_T=L_TL_T^*=\int_0^Te^{(T-s)A}BB^\top e^{(T-s)A^\top}\,ds
+  =\int_0^Te^{sA}BB^\top e^{sA^\top}\,ds\in\R^{n\times n}
 \]
-is the \emph{controllability Gramian}, a positive semidefinite matrix.
+(substituting $s\mapsto T-s$) is the \emph{controllability Gramian}, a
+positive semidefinite $n\times n$ matrix: $z^\top W_Tz=\norm{L_T^*z}_2^2$.
 
 \begin{theorem}[Kalman's criterion]
 \label{optimal-control:thm:kalman}
@@ -90,12 +100,18 @@ In particular controllability does not depend on $T$.
 ($(\Ran L_T)^\perp=\Ker L_T^*$, and subspaces of $\R^n$ are closed), iff
 $W_T=L_TL_T^*$ is injective, because $z^\top W_Tz=\norm{L_T^*z}^2$.
 
-(ii)$\Leftrightarrow$(iii). $L_T^*z=0$ means $z^\top e^{tA}B=0$ for $t\in[0,T]$.
-Differentiating $k$ times at $t=0$ gives $z^\top A^kB=0$ for all $k$; conversely, if
-$z^\top A^kB=0$ for all $k$, the power series of $e^{tA}$ gives $z^\top e^{tA}B=0$.
+(ii)$\Leftrightarrow$(iii). $L_T^*z=0$ in $L^2$ means $z^\top e^{(T-s)A}B=0$
+for almost every $s$, hence for every $s$, the function being continuous;
+that is, $z^\top e^{tA}B=0$ for $t\in[0,T]$.
+Differentiating $k$ times at $t=0$ gives
+$z^\top A^kB=0$ for all $k$; conversely, if
+$z^\top A^kB=0$ for all $k$, the power
+series of $e^{tA}$ gives $z^\top e^{tA}B=0$.
 By the Cayley--Hamilton theorem, $A^k$ for $k\ge n$ is a linear combination of
-$I,A,\dots,A^{n-1}$, so $z^\top A^kB=0$ for all $k$ iff it holds for $k<n$, that is iff
-$z$ is orthogonal to the columns of $[B\ AB\ \cdots\ A^{n-1}B]$. So $L_T^*$ is injective
+$I,A,\dots,A^{n-1}$, so $z^\top A^kB=0$ for
+all $k$ iff it holds for $k<n$, that is iff
+$z$ is orthogonal to the columns of
+$[B\ AB\ \cdots\ A^{n-1}B]$. So $L_T^*$ is injective
 iff these columns span $\R^n$.
 \end{proof}
 
@@ -110,18 +126,34 @@ and its energy is $y^\top W_T^{-1}y$ with $y=x_f-e^{TA}x_0$.
 \end{proposition}
 
 \begin{proof}
-We need $L_Tu=y$ with $\norm u$ minimal: by
-\cref{inner-products:prop:pseudoinverse} (whose proof works for any bounded
-operator with closed range between Hilbert spaces), the solution is the one in
-$(\Ker L_T)^\perp=\Ran L_T^*$, that is $u=L_T^*z$ with $L_TL_T^*z=y$, so
-$z=W_T^{-1}y$. Its energy is $\norm{L_T^*z}^2=z^\top W_Tz=y^\top W_T^{-1}y$.
+We need $L_Tu=y$ with $\norm u_2$ minimal. Let $u_0=L_T^*W_T^{-1}y$, the control
+of the statement; $L_Tu_0=W_TW_T^{-1}y=y$. If also $L_Tu=y$, then
+$\inner{u-u_0}{u_0}=\inner{L_T(u-u_0)}{W_T^{-1}y}=0$, so by Pythagoras
+$\norm u^2=\norm{u_0}^2+\norm{u-u_0}^2$: $u_0$ is the unique control of minimal
+energy. Its energy is $\norm{L_T^*z}^2=z^\top W_Tz=y^\top W_T^{-1}y$ with
+$z=W_T^{-1}y$.
 \end{proof}
 
-For the double integrator $x_1'=x_2$, $x_2'=u$ (a mass pushed by a force), the
-cheapest way to move from rest at $0$ to rest at $1$ in time $T$ uses the linear
-force $u(s)=6(T-2s)/T^3$, with energy $12/T^3$
-(\cref{optimal-control:exr:double-integrator}): halving the time multiplies the
-energy by $8$.
+\begin{example}[The double integrator]
+\label{optimal-control:ex:double-integrator}
+For $x_1'=x_2$, $x_2'=u$ (a mass pushed by a force),
+$A=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$, $B=(0,1)^\top$,
+$AB=(1,0)^\top$, so $[B\ AB]$ has rank $2$. As $A^2=0$, $e^{sA}=I+sA$ and
+$e^{sA}B=(s,1)^\top$, so
+\[
+  W_T=\int_0^T\begin{pmatrix}s^2&s\\s&1\end{pmatrix}ds
+  =\begin{pmatrix}T^3/3&T^2/2\\T^2/2&T\end{pmatrix},\qquad
+  W_T^{-1}=\frac{12}{T^4}\begin{pmatrix}T&-T^2/2\\-T^2/2&T^3/3\end{pmatrix}.
+\]
+To move from rest at $0$ to rest at $1$, $y=(1,0)^\top$, $W_T^{-1}y=(12/T^3,
+-6/T^2)^\top$ and $B^\top e^{(T-s)A^\top}=(T-s,1)$, so the cheapest control is
+the linear force
+\[
+  u(s)=\frac{12(T-s)}{T^3}-\frac6{T^2}=\frac{6(T-2s)}{T^3},
+\]
+with energy $y^\top W_T^{-1}y=12/T^3$: halving the time multiplies the energy
+by $8$.
+\end{example}
 
 \begin{figure}[ht]
 \centering
@@ -151,18 +183,22 @@ peaks at $\frac32$ halfway, and the energy is $\int_0^136(1-2s)^2\,ds=12$.}
 % =====================================================================
 
 Consider a nonlinear system $x'=f(x,u)$, $x(0)=x_0$, with $f\colon\R^n\times\R^m
-\to\R^n$ of class $\Cont^1$ with bounded derivative in $x$, so that for every
-continuous control $u$ there is a unique solution $x=x_u$ on $[0,T]$ (Picard--Lindelöf).
+\to\R^n$ of class $\Cont^1$ with $M=\sup_{\R^n\times\R^m}\norm{f_x}<\infty$. For
+every continuous control $u$, $(t,x)\mapsto f(x,u(t))$ is continuous and
+$M$-Lipschitz in $x$ (mean value inequality), so there is a unique solution
+$x=x_u$ on $[0,T]$ (Picard--Lindelöf, \emph{Topology}, Chapter~10).
 The cost is
 \[
   I(u)=\int_0^TF\bigl(x_u(t),u(t),t\bigr)\,dt
 \]
-with $F$ of class $\Cont^1$, and we minimise $I$ over $u\in\Cont([0,T],\R^m)$. The
+with $F$ of class $\Cont^1$, and we minimise
+$I$ over $u\in\Cont([0,T],\R^m)$. The
 \emph{Hamiltonian} is $H(x,u,p,t)=F(x,u,t)+p^\top f(x,u)$.
 
 \begin{lemma}[The control-to-state map]
 \label{optimal-control:lem:state}
-The map $u\mapsto x_u$ from $\Cont([0,T],\R^m)$ to $\Cont([0,T],\R^n)$ is $\Cont^1$, and
+The map $u\mapsto x_u$ from $\Cont([0,T],\R^m)$
+to $\Cont([0,T],\R^n)$ is $\Cont^1$, and
 its derivative at $u$ in the direction $v$ is the solution $\delta x$ of the
 linearised equation
 \[
@@ -170,18 +206,33 @@ linearised equation
 \]
 \end{lemma}
 
-\begin{proof}[Sketch]
-$x_u$ is the unique solution of $\Phi(x,u)=0$, where
+\begin{proof}
+\emph{Step 1: an equation for the state.} A continuous $x$ solves the system
+with control $u$ iff $\Psi(x,u)=0$, where
 \[
-  \Phi(x,u)(t)=x(t)-x_0-\int_0^tf\bigl(x(s),u(s)\bigr)\,ds .
+  \Psi(x,u)(t)=x(t)-x_0-\int_0^tf\bigl(x(s),u(s)\bigr)\,ds .
 \]
-This is a $\Cont^1$ map on the
-product $\Cont([0,T],\R^n)\times\Cont([0,T],\R^m)$ (as in
-\cref{differentiation:ex:derivatives}~(e)). Its partial derivative
-$\partial_x\Phi=I-V$, with $(Vh)(t)=\int_0^tf_x(x,u)h$, is invertible because $V$ is a
-Volterra operator with $\norm{V^k}\le(MT)^k/k!$ (as in \cref{operators:exr:volterra}).
-The implicit function theorem (\cref{differentiation:cor:implicit}) gives the
-statement, and differentiating $\Phi(x_u,u)=0$ gives the linearised equation.
+The map $(x,u)\mapsto f(x,u)$ from $\Cont([0,T],\R^n)\times\Cont([0,T],\R^m)$ to
+$\Cont([0,T],\R^n)$ is $\Cont^1$, with derivative $(h,v)\mapsto f_x(x,u)h+
+f_u(x,u)v$: as in \cref{differentiation:ex:derivatives}~(e), $f_x$ and $f_u$
+are uniformly continuous on a compact neighbourhood of the range of $(x,u)$.
+So $\Psi$ is $\Cont^1$, integration being bounded and linear.
+
+\emph{Step 2: the partial derivative in $x$.} $\partial_x\Psi(x,u)=I-V$ with
+$(Vh)(t)=\int_0^tf_x(x(s),u(s))h(s)\,ds$. By induction, $\abs{(V^kh)(t)}\le
+\frac{(Mt)^k}{k!}\norm h_\infty$, as for the Volterra operator
+(\cref{operators:ex:volterra}); so $\sum_k\norm{V^k}\le e^{MT}$, and $I-V$ is
+invertible by the Neumann series (\cref{operators:thm:neumann}).
+
+\emph{Step 3: the implicit function theorem.} By
+\cref{differentiation:cor:implicit} at $(x_u,u)$, there are neighbourhoods
+$\mathcal V\ni u$, $\mathcal W\ni x_u$ and
+a $\Cont^1$ map $\varphi\colon\mathcal
+V\to\mathcal W$ with $\Psi(\varphi(u'),u')=0$ for $u'\in\mathcal V$. Then
+$\varphi(u')$ solves the system with control $u'$, so $\varphi(u')=x_{u'}$ by
+uniqueness: $u\mapsto x_u$ is $\Cont^1$ near every point. Differentiating
+$\Psi(x_u,u)=0$ in the direction $v$ gives $\delta x-V\delta x-\int_0^\cdot
+f_u(x_u,u)v=0$, the integral form of the linearised equation.
 \end{proof}
 
 \begin{theorem}[Adjoint method and Pontryagin's conditions]
@@ -191,104 +242,168 @@ equation}, backwards in time,
 \[
   p'(t)=-\partial_xH=-f_x(x,u)^\top p-F_x(x,u,t)^\top,\qquad p(T)=0 .
 \]
-Then $I'(u)v=\int_0^T\partial_uH(x,u,p,t)\,v\,dt$; the $L^2$ gradient of $I$ at $u$ is
-$\partial_uH(x(t),u(t),p(t),t)^\top$. Consequently, if $u_0$ is an optimal control,
-with state $x_0$ and costate $p_0$, then
+Then $I'(u)v=\int_0^T\partial_uH(x,u,p,t)\,v\,dt$:
+for the $L^2$ inner product on
+continuous controls, the gradient of $I$ at $u$ is the function
+$t\mapsto\partial_uH(x(t),u(t),p(t),t)^\top$. Consequently, if $u^*$ is an
+optimal control, with state $x^*$ and costate $p^*$, then
 \[
-  x_0'=\partial_pH,\qquad p_0'=-\partial_xH,\qquad\partial_uH(x_0,u_0,p_0,t)=0
-  \quad\text{on }[0,T].
+  x^{*\prime}=\partial_pH,\qquad p^{*\prime}=-\partial_xH,\qquad
+  \partial_uH(x^*,u^*,p^*,t)=0\quad\text{on }[0,T].
 \]
 \end{theorem}
 
 \begin{proof}
-By the chain rule and the lemma, $I'(u)v=\int_0^T(F_x\,\delta x+F_u\,v)\,dt$. Using
+The adjoint equation is linear with continuous coefficients, so it has a
+unique solution $p$ on $[0,T]$ (Picard--Lindelöf, backwards from $T$). The cost
+is $I(u)=J(x_u,u)$ with $J(x,u)=\int_0^TF(x,u,t)\,dt$, which is $\Cont^1$ as in
+\cref{differentiation:ex:derivatives}~(e), with $J'(x,u)(h,v)=\int(F_xh+F_uv)$.
+By the chain rule and the lemma,
+$I'(u)v=\int_0^T(F_x\,\delta x+F_u\,v)\,dt$. Using
 the adjoint equation, the linearised equation and $\delta x(0)=0$, $p(T)=0$,
 \[
   \int_0^TF_x\,\delta x=\int_0^T\bigl(-p'-f_x^\top p\bigr)^\top\delta x
   =\int_0^Tp^\top\bigl(\delta x'-f_x\,\delta x\bigr)=\int_0^Tp^\top f_u\,v ,
 \]
 after integrating $-p'^\top\delta x$ by parts (the boundary terms vanish). So
-$I'(u)v=\int(F_u+p^\top f_u)v=\int\partial_uH\,v$. At an optimal $u_0$, $I'(u_0)=0$, so
-$\int\partial_uH\,v=0$ for every continuous $v$, and the continuous function
-$\partial_uH$ vanishes. The equation $x'=\partial_pH=f$ is the state equation.
+$I'(u)v=\int(F_u+p^\top f_u)v=\int\partial_uH\,v$. At an optimal $u^*$,
+$I'(u^*)=0$ (\cref{optimisation:thm:conditions}), so $\int\partial_uH\,v=0$
+for every continuous $v$; taking $v=(\partial_uH)^\top$, which is continuous,
+gives $\int\norm{\partial_uH}^2=0$, so $\partial_uH$ vanishes. The equation
+$x'=\partial_pH=f$ is the state equation.
 \end{proof}
 
 The theorem is the continuous-time form of backpropagation: the state is
 computed forwards, the costate backwards, and the gradient with respect to the
 control at time $t$ is read off from both, at the cost of two differential
 equations whatever the dimension of the control. With constraints on the
-control values, $u(t)\in\mathcal U$, the condition $\partial_uH=0$ is replaced by
-the \emph{Pontryagin minimum principle}: $u_0(t)$ minimises $v\mapsto
-H(x_0(t),v,p_0(t),t)$ over $\mathcal U$ for each $t$; its proof requires needle
+control values, $u(t)\in\mathcal U$, the
+condition $\partial_uH=0$ is replaced by
+the \emph{Pontryagin minimum principle}: $u^*(t)$ minimises $v\mapsto
+H(x^*(t),v,p^*(t),t)$ over $\mathcal U$ for each $t$; its proof requires needle
 variations rather than derivatives (MA305 notes, Section~4.2). A terminal
-cost $\Phi(x(T))$ changes the final condition to $p(T)=\nabla\Phi(x(T))$, and a
+cost $g(x(T))$ changes the final condition to $p(T)=\nabla g(x(T))$, and a
 prescribed final state leaves $p(T)$ free (MA305 notes, Section~4.4).
-
-\paragraph{The linear--quadratic regulator.} For $x'=Ax+Bu$ and
-\[
-  I(u)=\frac12\int_0^T\bigl(x^\top Qx+u^\top Ru\bigr)\,dt,\qquad Q\ge0,\ R>0
-  \text{ symmetric},
-\]
-$I$ is a continuous, strictly convex quadratic function of $u\in L^2$ (as $x$ is
-affine in $u$) with $I(u)\ge\frac12\lambda_{\min}(R)\norm u_2^2$, so it has a unique
-minimiser (\cref{weak-topologies:thm:minimiser}; uniqueness by strict convexity). The conditions of the theorem read
-$\partial_uH=Ru+B^\top p=0$, $p'=-A^\top p-Qx$, $p(T)=0$: the optimal control is
-$u=-R^{-1}B^\top p$. Looking for $p(t)=P(t)x(t)$ with a symmetric matrix function
-$P$, one finds that it suffices that $P$ solve the \emph{Riccati equation}
-\[
-  P'=-PA-A^\top P+PBR^{-1}B^\top P-Q,\qquad P(T)=0
-\]
-(\cref{optimal-control:exr:riccati}). This nonlinear equation is solved
-backwards from $t=T$; for $Q\ge0$ and $R>0$ its solution exists on all of $[0,T]$
-(it cannot blow up, since $\frac12\xi^\top P(t)\xi$ turns out to be the optimal cost
-from $\xi$ at time $t$, which lies between $0$ and the cost of the zero control),
-and MA305 notes, Theorem~4.3.2, shows that it yields the optimal state and
-costate. The optimal control is then the
-\emph{feedback law} $u(t)=-R^{-1}B^\top P(t)x(t)$: it depends only on the current
-state, and its gain can be computed offline.
 
 % =====================================================================
 \section{Dynamic programming}
 \label{optimal-control:sec:dynamic-programming}
 % =====================================================================
 
-The \emph{value function} $V(\xi,\tau)$ is the optimal cost from the state $\xi$ at
-time $\tau$: the infimum of $\int_\tau^TF(x,u,t)\,dt$ over controls on $[\tau,T]$, with
+The \emph{value function} $V(\xi,\tau)$ is
+the optimal cost from the state $\xi$ at
+time $\tau$: the infimum of $\int_\tau^TF(x,u,t)\,dt$
+over controls on $[\tau,T]$, with
 $x(\tau)=\xi$. Bellman's \emph{principle of optimality} says that the tail of an
 optimal control is optimal for the tail problem (MA305 notes, Theorem~5.1.1);
 it suggests the following equation for $V$.
 
 \begin{theorem}[Hamilton--Jacobi--Bellman, verification]
 \label{optimal-control:thm:hjb}
-Let $W\colon\R^n\times[0,T]\to\R$ be continuous, $\Cont^1$ on $\R^n\times(0,T)$, with
+Let $W\colon\R^n\times[0,T]\to\R$ be continuous,
+$\Cont^1$ on $\R^n\times(0,T)$, with
 $W(\xi,T)=0$ and
 \[
-  \partial_tW(\xi,t)+\min_{v\in\R^m}\bigl(\nabla_\xi W(\xi,t)^\top f(\xi,v)+F(\xi,v,t)\bigr)=0 .
+  \partial_tW(\xi,t)+\min_{v\in\R^m}\bigl(\nabla_\xi
+  W(\xi,t)^\top f(\xi,v)+F(\xi,v,t)\bigr)=0 ,
 \]
-Then $\int_\tau^TF(x,u,t)\,dt\ge W(x(\tau),\tau)$ for every continuous control $u$ on
-$[\tau,T]$, with equality if $u(t)$ attains the minimum at $(x(t),t)$ for every $t$.
+the minimum over $v$ being attained for every $(\xi,t)$.
+Then $\int_\tau^TF(x,u,t)\,dt\ge W(x(\tau),\tau)$
+for every continuous control $u$ on
+$[\tau,T]$, with equality if $u(t)$ attains
+the minimum at $(x(t),t)$ for every $t$.
 So $W\le V$; where a continuous control attaining the minimum along its own
 trajectory exists, $W=V$ and that control is optimal.
 \end{theorem}
 
 \begin{proof}
-Along any trajectory, $\frac d{dt}W(x(t),t)=\partial_tW+\nabla W^\top f(x,u)\ge-F(x,u,t)$
+Along any trajectory,
+$\frac d{dt}W(x(t),t)=\partial_tW+\nabla W^\top f(x,u)\ge-F(x,u,t)$
 by the equation, with equality when $u(t)$ attains the minimum. Integrating
 from $\tau$ to $T$ (and letting the end points tend to $\tau$ and $T$ to use the
 continuity of $W$), $0-W(x(\tau),\tau)\ge-\int_\tau^TF$.
 \end{proof}
 
-For the linear--quadratic regulator, $W(\xi,t)=\frac12\xi^\top P(t)\xi$ satisfies the
-equation exactly when $P$ solves the Riccati equation, and the minimising $v$ is
-the feedback law (\cref{optimal-control:exr:hjb}). Along an optimal trajectory, the
-costate is the gradient of the value function: $p_0(t)=\nabla_\xi V(x_0(t),t)$ (for
-the regulator, $p=Px$), which explains why the adjoint equation computes
-sensitivities of the optimal cost.
+\paragraph{The linear--quadratic regulator.} For $x'=Ax+Bu$ and
+\[
+  I(u)=\frac12\int_0^T\bigl(x^\top Qx+u^\top Ru\bigr)\,dt,\qquad Q\ge0,\ R>0
+  \text{ symmetric},
+\]
+$I$ is a strictly convex function of the continuous control $u$ (as $x$ is
+affine in $u$, the integrand is convex, and $u^\top Ru$ is strictly convex).
+The conditions of \cref{optimal-control:thm:pontryagin} read
+$\partial_uH=Ru+B^\top p=0$, $p'=-A^\top p-Qx$, $p(T)=0$: the optimal control is
+$u=-R^{-1}B^\top p$. Looking for $p(t)=P(t)x(t)$ leads to the \emph{Riccati
+equation}
+\[
+  P'=-PA-A^\top P+PBR^{-1}B^\top P-Q,\qquad P(T)=0
+\]
+(\cref{optimal-control:exr:riccati}), solved backwards from $t=T$.
+
+\begin{proposition}[The linear--quadratic regulator]
+\label{optimal-control:prop:lqr}
+The Riccati equation has a unique solution $P$ on $[0,T]$, and it is
+symmetric. The \emph{feedback law} $u(t)=-R^{-1}B^\top P(t)x(t)$, with $x$ the
+solution of $x'=(A-BR^{-1}B^\top P)x$, $x(0)=x_0$, is the unique optimal
+continuous control, and the optimal cost from $\xi$ at time $\tau$ is
+$\frac12\xi^\top P(\tau)\xi$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the Hamilton--Jacobi--Bellman equation.} Let $P$ be a symmetric
+solution of the Riccati equation on an interval $[t_1,T]$, and $W(\xi,t)=
+\frac12\xi^\top P(t)\xi$. Then $\partial_tW=\frac12\xi^\top P'\xi$ and
+$\nabla_\xi W=P\xi$. The function $v\mapsto\xi^\top P(A\xi+Bv)+\frac12
+\xi^\top Q\xi+\frac12v^\top Rv$ is strictly
+convex, with gradient $B^\top P\xi+Rv$,
+so its minimum is attained at $v=-R^{-1}B^\top P\xi$, with value
+$\xi^\top PA\xi-\frac12\xi^\top PBR^{-1}B^\top P\xi+\frac12\xi^\top Q\xi$.
+Writing $\xi^\top PA\xi=\frac12\xi^\top(PA+A^\top P)\xi$, the left side of the
+equation of \cref{optimal-control:thm:hjb} is $\frac12\xi^\top(P'+PA+A^\top P-
+PBR^{-1}B^\top P+Q)\xi=0$, and $W(\xi,T)=0$. By that theorem on $[t_1,T]$,
+with the feedback control (the linear equation for its state has a unique
+solution), $\frac12\xi^\top P(\tau)\xi$ is the optimal cost from $\xi$ at
+$\tau\in[t_1,T]$. It is at least $0$, and at most the cost $c(\xi,\tau)$ of the
+zero control. With $C=\max\{c(\xi,\tau):\abs\xi=1,\ \tau\in[0,T]\}$, a
+continuous function on a compact set, $0\le P(\tau)\le2C\,I$, so the
+Frobenius norm of $P(\tau)$ is at most $K_0=2C\sqrt n$.
+
+\emph{Step 2: existence.} Let $K=K_0+1$, $\pi$ the radial retraction of
+$\R^{n\times n}$ (Frobenius norm) onto the closed ball of radius $K$, which is
+Lipschitz and commutes with transposition, and $\mathcal R(P)$ the right side
+of the Riccati equation. As $\mathcal R$ is Lipschitz on bounded sets,
+$\mathcal R\circ\pi$ is Lipschitz, and by Picard--Lindelöf (backwards from
+$T$) the equation $P'=\mathcal R(\pi(P))$, $P(T)=0$, has a unique solution on
+$[0,T]$; it is symmetric, since its transpose is also a solution ($Q$ and $R$
+being symmetric). Let $t_1$ be the least $t$ such that $\norm{P}\le K$ on
+$[t,T]$. On $[t_1,T]$, $P$ solves the Riccati equation, so $\norm P\le K_0<K$
+there by Step~1; if $t_1>0$, continuity would give $\norm P<K$ a little to
+the left of $t_1$, a contradiction. So $t_1=0$ and $P$ solves the Riccati
+equation on $[0,T]$.
+
+\emph{Step 3: uniqueness and optimality.} Any solution of the Riccati equation
+on $[0,T]$ is bounded, so it solves the truncated equation for $K$ large, whose
+solution is unique; enlarging $K$ does not change the solution of Step~2. By
+Step~1 with $t_1=0$, the feedback control is optimal, with cost
+$\frac12x_0^\top P(0)x_0$. It is the only optimal control: if $u_1\ne u_2$ were
+both optimal, $I(\frac12(u_1+u_2))<\frac12(I(u_1)+I(u_2))$ by strict
+convexity.
+\end{proof}
+
+Along an optimal trajectory of the regulator, the costate is the gradient of
+the value function: $p=Px=\nabla_\xi V(x,t)$ with $V(\xi,t)=\frac12\xi^\top
+P(t)\xi$. This holds more generally where the value function is $\Cont^2$
+(see Fleming and Rishel, \emph{Deterministic and Stochastic Optimal
+Control}), and it explains why the adjoint equation computes sensitivities of
+the optimal cost.
 
 In discrete time, with a discount factor $\gamma<1$ and an infinite horizon, the
-value function of a Markov decision process satisfies the \emph{Bellman equation}
-$V(s)=\max_a\bigl(r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\bigr)$, whose right-hand side
-is a $\gamma$-contraction for the supremum norm; Banach's theorem gives existence,
+value function of a Markov decision process
+satisfies the \emph{Bellman equation}
+$V(s)=\max_a\bigl(r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\bigr)$,
+whose right-hand side
+is a $\gamma$-contraction for the supremum
+norm; Banach's theorem gives existence,
 uniqueness and the convergence of value iteration (\emph{Topology}, Chapter~10).
 Over a finite horizon, the same backward recursion computes the value exactly
 (\cref{optimal-control:exr:discrete}).
@@ -312,7 +427,8 @@ policy is known in closed form through the Riccati equation.
 % =====================================================================
 \begin{sources}
 \textbf{MA305 notes.} Chapter~3: control systems, existence of solutions
-(Theorems~3.2.1, 3.2.2), the matrix exponential (3.3, Theorems~3.3.2--3.3.5), the
+(Theorems~3.2.1, 3.2.2), the matrix
+exponential (3.3, Theorems~3.3.2--3.3.5), the
 variation of constants formula (Theorems~3.4.1, 3.4.2), controllability and the
 Kalman criterion through the Cayley--Hamilton theorem (3.5, Theorems~3.5.2,
 3.5.3); Chapter~4: the simplest optimal control problem and its proof by
@@ -323,36 +439,35 @@ constraint (Theorem~4.4.1); Chapter~5: the optimality principle
 (Theorem~5.2.1). Our proof of the Pontryagin conditions uses the implicit
 function theorem instead of explicit estimates.
 
-\textbf{Sasane}, \textbf{Bowers \& Kalton} and \textbf{Jacob \& Evans} do not treat
+\textbf{Sasane}, \textbf{Bowers \& Kalton}
+and \textbf{Jacob \& Evans} do not treat
 control theory; Sasane's Section~2.4 has the exponential of an operator.
 \end{sources}
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu$; the system is controllable iff the
-        Gramian $W_T=L_TL_T^*$ is invertible iff $\operatorname{rank}[B\ AB\cdots
+  \item $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu$;
+  the system is controllable iff the
+        Gramian $W_T=L_TL_T^*$ is invertible
+        iff $\operatorname{rank}[B\ AB\cdots
         A^{n-1}B]=n$.
   \item The minimum-energy control is the minimum-norm solution
         $u=L_T^*W_T^{-1}y$.
-  \item The gradient of a cost with respect to the control is $\partial_uH$, with a
+  \item The gradient of a cost with respect
+  to the control is $\partial_uH$, with a
         costate solving the adjoint equation backwards; optimal controls satisfy
         $\partial_uH=0$.
   \item The linear--quadratic regulator has the feedback solution
         $u=-R^{-1}B^\top Px$, with $P$ solving a Riccati equation.
-  \item The value function solves the Hamilton--Jacobi--Bellman equation; its
-        gradient is the costate; in discrete time, the Bellman equation is a
-        contraction.
+  \item A solution of the Hamilton--Jacobi--Bellman equation bounds the cost
+        from below, and is the value function when its minimiser gives a
+        control; for the regulator, the gradient of the value function is the
+        costate. In discrete time, the Bellman equation is a contraction.
 \end{itemize}
 \end{chaptersummary}
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
-
-\begin{exercise}[The double integrator]
-\label{optimal-control:exr:double-integrator}
-For $x_1'=x_2$, $x_2'=u$, check the Kalman criterion, compute $W_T$, and find the
-minimum-energy control from $(0,0)$ to $(1,0)$ in time $T$ and its energy.
-\end{exercise}
 
 \begin{exercise}[An uncontrollable system]
 \label{optimal-control:exr:uncontrollable}
@@ -363,7 +478,8 @@ $B=(1,1)^\top$?
 
 \begin{exercise}[A scalar regulator]
 \label{optimal-control:exr:scalar}
-Minimise $\int_0^1(x^2+u^2)\,dt$ subject to $x'=u$, $x(0)=1$. Write the Pontryagin
+Minimise $\int_0^1(x^2+u^2)\,dt$ subject
+to $x'=u$, $x(0)=1$. Write the Pontryagin
 conditions, solve them, and compare with
 \cref{optimisation:exr:free}.
 \end{exercise}
@@ -371,28 +487,25 @@ conditions, solve them, and compare with
 \begin{exercise}[The Riccati equation]
 \label{optimal-control:exr:riccati}
 Show that if $P$ solves the Riccati equation and $x'=(A-BR^{-1}B^\top P)x$, then
-$p=Px$ satisfies $p'=-A^\top p-Qx$ and $p(T)=0$, so that $u=-R^{-1}B^\top p$ satisfies
+$p=Px$ satisfies $p'=-A^\top p-Qx$ and
+$p(T)=0$, so that $u=-R^{-1}B^\top p$ satisfies
 the conditions of the linear--quadratic regulator. For $n=m=1$, $A=0$,
 $B=Q=R=1$, solve the Riccati equation and write the feedback law.
 \end{exercise}
 
-\begin{exercise}[The value of the regulator]
-\label{optimal-control:exr:hjb}
-Show that $W(\xi,t)=\frac12\xi^\top P(t)\xi$ satisfies the Hamilton--Jacobi--Bellman
-equation of the linear--quadratic regulator if $P$ solves the Riccati equation,
-and that the minimum is attained at $v=-R^{-1}B^\top P\xi$.
-\end{exercise}
-
 \begin{exercise}[Gradient of a cost]
 \label{optimal-control:exr:gradient}
-For the system $x'=-x+u$, $x(0)=0$, and $I(u)=\frac12\int_0^1(x(t)-1)^2\,dt$, write
+For the system $x'=-x+u$, $x(0)=0$, and
+$I(u)=\frac12\int_0^1(x(t)-1)^2\,dt$, write
 the adjoint equation and the $L^2$ gradient of $I$ at $u=0$.
 \end{exercise}
 
 \begin{exercise}[Discrete dynamic programming]
 \label{optimal-control:exr:discrete}
-For $x_{k+1}=x_k+u_k$ ($k=0,\dots,N-1$) and the cost $\sum_{k<N}(x_k^2+u_k^2)+x_N^2$, show
+For $x_{k+1}=x_k+u_k$ ($k=0,\dots,N-1$) and
+the cost $\sum_{k<N}(x_k^2+u_k^2)+x_N^2$, show
 that the optimal cost from $x$ at step $k$ is $p_kx^2$ with $p_N=1$ and
-$p_k=1+\frac{p_{k+1}}{1+p_{k+1}}$, find the optimal feedback, and show that $p_k$
+$p_k=1+\frac{p_{k+1}}{1+p_{k+1}}$, find
+the optimal feedback, and show that $p_k$
 converges, as $N-k\to\infty$, to the golden ratio.
 \end{exercise}
