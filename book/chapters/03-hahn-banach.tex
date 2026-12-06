@@ -58,11 +58,14 @@ $\dual{(\ell^1)}\cong\ell^\infty$ and $\dual{(\ell^2)}\cong\ell^2$.
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: each $\phi_y$ is bounded.}
 By Hölder's inequality (\cref{normed-spaces:thm:holder}) the series
 converges absolutely and $\abs{\phi_y(x)}\le\norm x_p\norm y_q$, so $\phi_y$
 is a bounded linear functional with $\norm{\phi_y}\le\norm y_q$. The map
 $y\mapsto\phi_y$ is linear.
 
+
+\emph{Step 2: every functional gives some $y\in\ell^q$.}
 Now let $\phi\in\dual{(\ell^p)}$ and put $y_k=\phi(e_k)$. We show that
 $y\in\ell^q$ with $\norm y_q\le\norm\phi$. If $p=1$, then
 $\abs{y_k}\le\norm\phi\norm{e_k}_1=\norm\phi$, so $\norm y_\infty\le
@@ -76,6 +79,8 @@ $x_k=0$ for $k>n$. Then $x_ky_k=\abs{y_k}^q$ and $\abs{x_k}^p=
 If $S_n>0$, dividing by $S_n^{1/p}$ gives $S_n^{1/q}\le\norm\phi$, and this
 also holds if $S_n=0$. Letting $n\to\infty$, $\norm y_q\le\norm\phi$.
 
+
+\emph{Step 3: $\phi=\phi_y$.}
 Finally, $\phi$ and $\phi_y$ are continuous and agree on every $e_k$, hence
 on $c_{00}$, which is dense in $\ell^p$ because $p<\infty$
 (\cref{normed-spaces:exr:c00-dense}). So $\phi=\phi_y$, which proves that
@@ -169,15 +174,21 @@ functional $F$ on $E$ with $F=f$ on $M$ and $F\le p$ on $E$.
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: the partially ordered set of extensions.}
 Let $\mathcal P$ be the set of pairs $(N,g)$, where $N$ is a subspace
 containing $M$ and $g$ is a linear functional on $N$ extending $f$ with
 $g\le p$ on $N$. Order $\mathcal P$ by $(N,g)\preceq(N',g')$ if $N\subseteq
 N'$ and $g'$ extends $g$. $\mathcal P$ is non-empty, since it contains
-$(M,f)$. If $\{(N_i,g_i)\}$ is a chain, then $N=\bigcup_iN_i$ is a subspace
+$(M,f)$.
+
+\emph{Step 2: chains have upper bounds.}
+If $\{(N_i,g_i)\}$ is a chain, then $N=\bigcup_iN_i$ is a subspace
 (two elements of $N$ lie in a common $N_i$, the chain being totally
 ordered), and $g(x)=g_i(x)$ for $x\in N_i$ is well defined, linear and
 $\le p$; so $(N,g)$ is an upper bound of the chain. By Zorn's lemma
 (\emph{Topology}, Appendix~A), $\mathcal P$ has a maximal element $(N,F)$.
+
+\emph{Step 3: a maximal extension is defined everywhere.}
 If $N\ne E$, \cref{hahn-banach:lem:one-step} gives a strictly larger element
 of $\mathcal P$, contradicting maximality. So $N=E$.
 \end{proof}

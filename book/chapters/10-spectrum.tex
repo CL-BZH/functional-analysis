@@ -157,19 +157,25 @@ $r(a)=\lim_n\norm{a^n}^{1/n}=\inf_n\norm{a^n}^{1/n}$.
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: $r(a)\le\inf_n\norm{a^n}^{1/n}$.}
 Let $\lambda\in\sigma(a)$. Then $\lambda^n\in\sigma(a^n)$: indeed
 $\lambda^n-a^n=(\lambda-a)b=b(\lambda-a)$, where $b=\sum_{k<n}\lambda^{n-1-k}a^k$,
 and if $\lambda^n-a^n$ were invertible, so would be $\lambda-a$, with inverse
 $b(\lambda^n-a^n)^{-1}$ (a left inverse too, as all these elements commute).
 So $\abs\lambda^n\le\norm{a^n}$, and $r(a)\le\inf_n\norm{a^n}^{1/n}$.
 
+
+\emph{Step 2: a holomorphic function of $1/\mu$.}
 Conversely let $\abs\mu>r(a)$ and $\phi\in\dual{\mathcal A}$. The function
 $g(z)=\phi(R(1/z))$ for $0<\abs z<1/r(a)$, extended by $g(0)=0$, is
 holomorphic on the disc $\abs z<1/r(a)$ (at $0$, by the series below), and
 for $\abs z<1/\norm a$ it equals $\sum_n\phi(a^n)z^{n+1}$. A function
 holomorphic on a disc is the sum of its Taylor series on the whole disc,
 so this series converges for $\abs z<1/r(a)$, in particular at $z=1/\mu$;
-its terms are bounded: $\sup_n\abs{\phi(a^n/\mu^{n+1})}<\infty$. This holds
+its terms are bounded: $\sup_n\abs{\phi(a^n/\mu^{n+1})}<\infty$.
+
+\emph{Step 3: uniform boundedness.}
+This holds
 for every $\phi$, so by \cref{completeness-consequences:cor:weakly-bounded}
 there is $C$ with $\norm{a^n}\le C\abs\mu^{n+1}$, and $\limsup_n\norm{a^n}^{1/n}\le
 \abs\mu$. So $\limsup\norm{a^n}^{1/n}\le r(a)\le\inf\norm{a^n}^{1/n}\le
@@ -338,21 +344,35 @@ invertible iff $\chi(a)\ne0$ for every character $\chi$.
 \end{theorem}
 
 \begin{proof}
-We have just seen $\supseteq$. Let $\lambda\in\sigma(a)$; then $I=(\lambda-a)
+We have just seen $\supseteq$.
+
+\emph{Step 1: a maximal ideal containing $\lambda-a$.} Let $\lambda\in\sigma(a)$; then $I=(\lambda-a)
 \mathcal A$ is an ideal not containing $1$. By Zorn's lemma (applied to the
 proper ideals containing $I$, ordered by inclusion; a union of a chain of
 ideals not containing $1$ does not contain $1$) it is contained in a maximal
-proper ideal $\mathcal M$. The closure of a proper ideal is a proper ideal,
+proper ideal $\mathcal M$.
+
+\emph{Step 2: the maximal ideal is closed.}
+The closure of a proper ideal is a proper ideal,
 since the ideal does not meet the open set $G$ of invertible elements (an
 ideal containing an invertible element contains $1$). So $\mathcal M$ is
-closed, by maximality, and $\mathcal A/\mathcal M$ is a Banach space
+closed, by maximality.
+
+\emph{Step 3: the quotient is a Banach algebra.}
+The quotient $\mathcal A/\mathcal M$ is a Banach space
 (\cref{normed-spaces:thm:quotient}) and a commutative unital algebra, with
 $\norm{\bar a\bar b}\le\norm{\bar a}\norm{\bar b}$ (take infima over
 representatives) and $\norm{\bar1}=1$ (if $\norm{1-m}<1$ for some $m\in
-\mathcal M$, then $m$ would be invertible). Every non-zero $\bar b$ is
+\mathcal M$, then $m$ would be invertible).
+
+\emph{Step 4: the quotient is a field.}
+Every non-zero $\bar b$ is
 invertible: $\mathcal M+b\mathcal A$ is an ideal strictly containing
 $\mathcal M$, hence equal to $\mathcal A$ by maximality, so $1=m+bc$ for some
-$m\in\mathcal M$, $c\in\mathcal A$, that is $\bar b\bar c=\bar1$. By Gelfand--Mazur, $\mathcal A/\mathcal M=\C\bar1$, and the
+$m\in\mathcal M$, $c\in\mathcal A$, that is $\bar b\bar c=\bar1$.
+
+\emph{Step 5: the character.}
+By Gelfand--Mazur, $\mathcal A/\mathcal M=\C\bar1$, and the
 quotient map gives a character $\chi$ with $\chi(\lambda-a)=0$, since
 $\lambda-a\in\mathcal M$.
 \end{proof}
