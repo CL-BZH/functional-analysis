@@ -32,7 +32,9 @@ by Fubini
   (VV^*g)(s)=\int_0^s\int_t^1g(u)\,du\,dt=\int_0^1g(u)\Bigl(\int_0^{\min(s,u)}dt
   \Bigr)du=\int_0^1\min(s,u)g(u)\,du .
 \]
-The non-zero eigenvalues of $VV^*$ and $V^*V$ coincide with multiplicities ($x
+$V$ is compact, being a Hilbert--Schmidt integral operator with kernel
+$\ind_{t\le s}$ (Theorem~\ref*{book-spectral-theorem:thm:integral}). The
+non-zero eigenvalues of $VV^*$ and $V^*V$ coincide with multiplicities ($x
 \mapsto V^*x$ maps $\Ker(\lambda-VV^*)$
 injectively into $\Ker(\lambda-V^*V)$ for
 $\lambda\ne0$, and conversely with $V$). So the singular values of $V$ are the
@@ -40,58 +42,6 @@ square roots of the eigenvalues of
 Exercise~\ref*{book-spectral-theorem:exr:brownian}:
 $\sigma_n=\frac1{(n-\frac12)\pi}=\frac2{(2n-1)\pi}$, and $\norm V=\sigma_1=
 \frac2\pi$ on $L^2[0,1]$ (compare $\norm V=1$ on $\Cont[0,1]$).
-
-% ---------------------------------------------------------------------
-\solution{spectral-theorem:exr:hs}
-By Parseval in $H'$ and then in $H$, with all terms non-negative so that the
-sums can be exchanged,
-\[
-  \sum_i\norm{Te_i}^2=\sum_i\sum_j\abs{\inner{Te_i}{f_j}}^2
-  =\sum_j\sum_i\abs{\inner{e_i}{T^*f_j}}^2=\sum_j\norm{T^*f_j}^2 .
-\]
-The right side does not depend on $(e_i)$, so neither does the left. For
-compact $T$, choose $(e_i)$ containing the $v_n$ of the singular value
-decomposition and otherwise in $\Ker T$;
-then $\sum_i\norm{Te_i}^2=\sum_n\sigma_n^2$.
-Finally $\norm T=\sigma_1\le(\sum_n\sigma_n^2)^{1/2}$
-for compact $T$; for a general
-$T$, $\norm{Tx}\le\sum_i\abs{\inner x{e_i}}\norm{Te_i}\le\norm x\norm T_{HS}$ by
-Cauchy--Schwarz.
-
-% ---------------------------------------------------------------------
-\solution{spectral-theorem:exr:ky-fan}
-Complete the eigenvectors $u_n$ (for $\lambda_n>0$) by an orthonormal basis of
-$\Ker K$, with eigenvalue $0$. For a unit vector $v$,
-$\inner{Kv}v=\sum_n\lambda_n\abs{\inner v{u_n}}^2$ by the spectral theorem. So
-$\sum_{j\le q}\inner{Kv_j}{v_j}=\sum_n\lambda_nc_n$ with
-$c_n=\sum_{j\le q}\abs{\inner{v_j}{u_n}}^2$. By Bessel for the orthonormal
-$v_j$, $c_n\le\norm{u_n}^2=1$; and $\sum_nc_n\le\sum_j\norm{v_j}^2=q$. For
-decreasing $\lambda_n\ge0$ and such weights,
-\[
-  \sum_n\lambda_nc_n-\sum_{n\le q}\lambda_n=\sum_{n>q}\lambda_nc_n-\sum_{n\le q}
-  \lambda_n(1-c_n)\le\lambda_q\Bigl(\sum_{n>q}c_n-\sum_{n\le q}(1-c_n)\Bigr)
-  =\lambda_q\Bigl(\sum_nc_n-q\Bigr)\le0 .
-\]
-For $v_j=u_j$, $\inner{Ku_j}{u_j}=\lambda_j$ and equality holds.
-
-% ---------------------------------------------------------------------
-\solution{spectral-theorem:exr:mercer-rkhs}
-By Mercer's theorem,
-\[
-  k(s,t)=\sum_n\lambda_ne_n(s)e_n(t)=\inner{\Phi(s)}{\Phi(t)}_{\ell^2},
-\]
-and $\Phi(s)\in\ell^2$ since $\sum_n\lambda_ne_n(s)^2=k(s,s)$. By
-Exercise~\ref*{book-rkhs:exr:feature-rkhs}, $H_k$ consists of the functions
-$f_w(s)=\inner w{\Phi(s)}=\sum_nw_n\sqrt{\lambda_n}e_n(s)$, $w\in\ell^2$, with
-$\norm{f_w}=\norm{P_Nw}$, $N=\cspan\Phi(E)$. Here $N=\ell^2$: if $w\perp\Phi(s)$
-for all $s$, the series $\sum_nw_n\sqrt{\lambda_n}e_n$ (uniformly convergent by
-Cauchy--Schwarz, as in the proof of Mercer's theorem) vanishes identically,
-and taking $L^2$ inner products with $e_m$ gives $w_m\sqrt{\lambda_m}=0$, so
-$w=0$. Writing $a_n=\sqrt{\lambda_n}w_n$,
-$H_k$ is the set of $\sum_na_ne_n$ with
-$\sum_na_n^2/\lambda_n=\norm w^2<\infty$, with the stated inner product, and
-$\sqrt{\lambda_n}e_n=f_{e_n}$ is the image of the standard basis of $\ell^2$
-under the isometry $w\mapsto f_w$, hence an orthonormal basis.
 
 % ---------------------------------------------------------------------
 \solution{spectral-theorem:exr:filters}
@@ -110,9 +60,10 @@ $\sigma_n^2/(\sigma_n^2+\alpha)$, close to
 $1$ when $\sigma_n^2\gg\alpha$ and to $0$
 when $\sigma_n^2\ll\alpha$, versus the sharp cut-off $\ind_{n\le N}$. In kernel
 ridge regression (Theorem~\ref*{book-rkhs:thm:krr}) with $T=S$ the sampling
-operator, $SS^*=K$ has eigenvalues $\lambda_n=\sigma_n^2$ with eigenvectors
-$w_n$, and the fitted values are $Sf=K(K+\lambda I)^{-1}y=\sum_n
-\frac{\lambda_n}{\lambda_n+\lambda}\inner y{w_n}w_n$:
+operator, $SS^*=K$ has non-zero eigenvalues $\kappa_n=\sigma_n^2$ with
+eigenvectors $w_n$, and $K=0$ on $\{w_n\}^\perp$; the fitted values are
+$Sf=K(K+\lambda I)^{-1}y=\sum_n\frac{\kappa_n}{\kappa_n+\lambda}\inner
+y{w_n}w_n$:
 the regularisation parameter
 plays the role of $\alpha$.
 

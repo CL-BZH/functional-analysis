@@ -2,24 +2,6 @@
 \solchapter{ch:rkhs}{Reproducing Kernel Hilbert Spaces}
 
 % ---------------------------------------------------------------------
-\solution{rkhs:exr:feature-rkhs}
-$W$ is linear, and $f_w=0$ iff $w\perp\Phi(x)$ for all $x$, iff $w\in N^\perp$.
-So $W$ restricted to $N$ is injective, and $f_w=f_{P_Nw}$ for all $w$; hence
-$W$ maps $N$ bijectively onto $G=W(F)$. Give $G$ the inner product
-$\inner{f_v}{f_w}_G=\inner{P_Nv}{P_Nw}_F$, which makes $W|_N$ an isometry and
-$G$ a Hilbert space of functions. For $w\in F$ and $x\in E$, since
-$\Phi(x)\in N$,
-\[
-  f_w(x)=\inner w{\Phi(x)}_F=\inner{P_Nw}{\Phi(x)}_F
-  =\inner{f_w}{f_{\Phi(x)}}_G ,
-\]
-and $f_{\Phi(x)}(y)=\inner{\Phi(x)}{\Phi(y)}=k(x,y)$, that is $f_{\Phi(x)}=k_x$.
-So $G$ is an RKHS with kernel $k$, and $G=H_k$ with the same norm by the
-uniqueness in the Moore--Aronszajn theorem. Finally $f_v=f_w$ iff
-$P_Nv=P_Nw$, and then $\norm v^2=\norm{P_Nv}^2+\norm{v-P_Nv}^2\ge\norm{P_Nw}^2$,
-with equality for $v=P_Nw$.
-
-% ---------------------------------------------------------------------
 \solution{rkhs:exr:not-rkhs}
 Let $f_n$ be the continuous tent function equal to $1$ at $\frac12$, to $0$
 outside $(\frac12-\frac1n,\frac12+\frac1n)$, and linear in between. Then
@@ -85,13 +67,18 @@ gives $\mathbb E[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)]=\mathbb E
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:mmd}
-Let $m_P=\mathbb E_PX$, $M_P=\mathbb E_PXX^\top$, and similarly for $Q$. If
-$k(x,y)=\inner{\Phi(x)}{\Phi(y)}$ with a feature map into $\R^N$ and the
-moments exist, the closed form of
-Proposition~\ref*{book-rkhs:prop:mmd} becomes, by independence,
-$\operatorname{MMD}^2=\norm{\mathbb E\Phi(X)}^2+\norm{\mathbb E\Phi(Y)}^2-2
-\inner{\mathbb E\Phi(X)}{\mathbb E\Phi(Y)}=\norm{\mathbb E\Phi(X)-\mathbb E
-\Phi(Y)}^2$.
+Let $m_P=\mathbb E_PX$, $M_P=\mathbb E_PXX^\top$, and similarly for $Q$. Both
+kernels have the form $k(x,y)=\inner{\Phi(x)}{\Phi(y)}$ with a feature map
+$\Phi$ into some $\R^N$ whose entries are polynomials of degree at most $2$,
+hence $P$- and $Q$-integrable. As $k$ is unbounded,
+Proposition~\ref*{book-rkhs:prop:mmd} does not apply as stated; we use the
+definition directly. By the description of $H_k$ through a feature map
+(Proposition~\ref*{book-rkhs:prop:feature-rkhs}), the functions with $\norm
+f_H\le1$ are the $f_w=\inner w{\Phi(\cdot)}$ with $\norm w\le1$. For these,
+$\mathbb E_Pf_w-\mathbb E_Qf_w=\inner w{\mathbb E\Phi(X)-\mathbb E\Phi(Y)}$,
+whose supremum over $\norm w\le1$ is $\norm{\mathbb E\Phi(X)-\mathbb
+E\Phi(Y)}$. So $\operatorname{MMD}(P,Q)=\norm{\mathbb E\Phi(X)-\mathbb
+E\Phi(Y)}$, with $X\sim P$, $Y\sim Q$.
 \begin{itemize}
   \item Linear kernel, $\Phi(x)=x$: $\operatorname{MMD}(P,Q)=\norm{m_P-m_Q}$.
         Two distributions with the same mean, such as $N(0,1)$ and

@@ -6,7 +6,7 @@ Writes book/figures/ch12-brownian.tex with \\klfive, \\kltwenty and
     e_n(t) = sqrt(2) sin((n - 1/2) pi t),  lambda_n = ((n - 1/2) pi)^(-2),
 of the Karhunen-Loeve expansion of Brownian motion on [0, 1], for
 N = 5, 20, 200, with the same independent standard Gaussian xi_n (numpy's
-default generator, seed 3), at 401 points of [0, 1].
+default generator, seed 14), at 401 points of [0, 1].
 """
 from pathlib import Path
 
@@ -17,7 +17,7 @@ OUT = (Path(__file__).resolve().parent.parent / "book" / "figures"
 
 
 def main():
-    rng = np.random.default_rng(3)
+    rng = np.random.default_rng(14)
     xi = rng.standard_normal(200)
     t = np.linspace(0, 1, 401)
     n = np.arange(1, 201)

@@ -29,7 +29,7 @@ You will learn:
   \item the spectrum and resolvent, and why the spectrum is non-empty and
         compact;
   \item the spectral radius formula and the Gelfand--Mazur theorem;
-  \item point, approximate point and residual spectra, with the spectra of
+  \item point, approximate point and compression spectra, with the spectra of
         shifts, multiplication and Volterra operators;
   \item the spectra of self-adjoint, normal and unitary operators;
   \item characters of commutative Banach algebras and Wiener's theorem.
@@ -67,22 +67,67 @@ bilinear multiplication such that $\norm{ab}\le\norm a\norm b$. It is
   \item $\Cont(K)$ for a compact space $K$, $\ell^\infty$ and $L^\infty(\mu)$,
         with pointwise multiplication and the supremum norm: commutative.
   \item The \emph{Wiener algebra} $\ell^1(\Z)$ with convolution
-        $(a*b)_n=\sum_ka_kb_{n-k}$ and unit $e_0$: commutative, and
-        $\norm{a*b}_1\le\norm a_1\norm b_1$ by exchanging summations. Through
-        $a\mapsto f_a(t)=\sum_na_ne^{int}$, it is the algebra $A(\mathbb T)$
-        of functions with absolutely convergent Fourier series, with
-        pointwise multiplication, since the coefficients of a product are
-        the convolution of the coefficients.
-  \item $L^1(\R)$ with convolution: a commutative Banach algebra without
-        unit.
+        $(a*b)_n=\sum_ka_kb_{n-k}$ and unit $e_0$
+        (\cref{spectrum:lem:wiener}).
 \end{enumerate}
 \end{example}
 
-The Neumann series and its consequences
-(\cref{operators:thm:neumann,operators:cor:open}) only used the norm and
-$\norm{ab}\le\norm a\norm b$, so in every unital Banach algebra: if $\norm a<1$,
-then $1-a$ is invertible with inverse $\sum_na^n$; the set $G$ of invertible
-elements is open; and $a\mapsto a^{-1}$ is continuous on $G$.
+\begin{lemma}[The Wiener algebra]
+\label{spectrum:lem:wiener}
+For $a,b\in\ell^1(\Z)$ the series $(a*b)_n=\sum_ka_kb_{n-k}$ converge
+absolutely, and $\ell^1(\Z)$ with $*$ is a commutative unital Banach algebra
+with unit $e_0$. The map $a\mapsto f_a$, $f_a(t)=\sum_na_ne^{int}$, is an
+injective algebra homomorphism into $\Cont(\mathbb T)$ with pointwise
+multiplication: $f_{a*b}=f_af_b$. Its range is the algebra $A(\mathbb T)$ of
+functions with absolutely convergent Fourier series.
+\end{lemma}
+
+\begin{proof}
+Exchanging the order of summation of non-negative terms (Tonelli's theorem
+for sums), $\sum_n\sum_k\abs{a_k}\abs{b_{n-k}}=\sum_k\abs{a_k}\sum_n
+\abs{b_{n-k}}=\norm a_1\norm b_1$. So each $(a*b)_n$ converges absolutely and
+$\norm{a*b}_1\le\norm a_1\norm b_1$. The substitution $k\mapsto n-k$ gives
+$a*b=b*a$, and $e_0*b=b$. Bilinearity is clear, and associativity follows by
+writing both sides as the absolutely convergent double sum
+$\sum_{j+k+l=n}a_jb_kc_l$. The series $f_a$ converges uniformly, so
+$f_a\in\Cont(\mathbb T)$ and $\widehat{f_a}(n)=a_n$ by integrating term by
+term; in particular $a\mapsto f_a$ is injective. Finally, the double series
+$f_a(t)f_b(t)=\sum_{k,m}a_kb_me^{i(k+m)t}$ converges absolutely, so it may be
+summed along the diagonals $k+m=n$, which gives $f_{a*b}(t)$.
+\end{proof}
+
+\begin{lemma}[Neumann series in a Banach algebra]
+\label{spectrum:lem:neumann}
+Let $\mathcal A$ be a unital Banach algebra and $G$ its set of invertible
+elements.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\norm a<1$, then $1-a\in G$, $(1-a)^{-1}=\sum_na^n$, and
+        $\norm{(1-a)^{-1}}\le1/(1-\norm a)$.
+  \item If $a\in G$ and $\norm{b-a}<1/\norm{a^{-1}}$, then $b\in G$; so $G$
+        is open.
+  \item $a\mapsto a^{-1}$ is continuous on $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $\sum_n\norm{a^n}\le\sum_n\norm a^n=1/(1-\norm a)$, so $s=\sum_na^n$
+converges ($\mathcal A$ is complete), with $\norm s\le1/(1-\norm a)$. The
+partial sums $s_N$ satisfy $(1-a)s_N=s_N(1-a)=1-a^{N+1}\to1$.
+
+(ii) $b=a(1-c)$ with $c=a^{-1}(a-b)$, $\norm c\le\norm{a^{-1}}\norm{a-b}<1$;
+by (i), $b$ is a product of invertible elements, with $b^{-1}=(1-c)^{-1}
+a^{-1}$.
+
+(iii) With the notation of (ii), we have $b^{-1}-a^{-1}=b^{-1}(a-b)a^{-1}$.
+By (i), $\norm{b^{-1}}\le\norm{a^{-1}}/(1-\norm{a^{-1}}\norm{a-b})$. So
+\[
+  \norm{b^{-1}-a^{-1}}\le\frac{\norm{a^{-1}}^2\norm{a-b}}
+  {1-\norm{a^{-1}}\norm{a-b}}\to0\qquad(b\to a).
+\]
+\end{proof}
+
+These are the arguments of \cref{operators:thm:neumann,operators:cor:open},
+which only use completeness and $\norm{ab}\le\norm a\norm b$.
 
 % =====================================================================
 \section{Spectrum and spectral radius}
@@ -138,7 +183,9 @@ $\norm a$, hence compact. Suppose $\sigma(a)=\varnothing$. For
 $\phi\in\dual{\mathcal A}$, $f(\lambda)=\phi(R(\lambda))$ is then entire, and
 $\abs{f(\lambda)}\le\norm\phi/(\abs\lambda-\norm a)\to0$
 as $\abs\lambda\to\infty$; so
-$f$ is bounded, hence constant by Liouville's theorem, hence $0$. As this
+$f$ is bounded (it is continuous on the compact disc $\abs\lambda\le
+2\norm a$), hence constant by Liouville's theorem (\emph{Complex Analysis},
+Chapter~6), hence $0$. As this
 holds for every $\phi$, $R(0)=-a^{-1}=0$ by Hahn--Banach, which is absurd
 since $1=aa^{-1}\ne0$.
 \end{proof}
@@ -171,10 +218,12 @@ So $\abs\lambda^n\le\norm{a^n}$, and $r(a)\le\inf_n\norm{a^n}^{1/n}$.
 
 \emph{Step 2: a holomorphic function of $1/\mu$.}
 Conversely let $\abs\mu>r(a)$ and $\phi\in\dual{\mathcal A}$. The function
-$g(z)=\phi(R(1/z))$ for $0<\abs z<1/r(a)$, extended by $g(0)=0$, is
+$g(z)=\phi(R(1/z))$ for $0<\abs z<1/r(a)$ (with $1/r(a)=\infty$ if
+$r(a)=0$), extended by $g(0)=0$, is
 holomorphic on the disc $\abs z<1/r(a)$ (at $0$, by the series below), and
 for $\abs z<1/\norm a$ it equals $\sum_n\phi(a^n)z^{n+1}$. A function
-holomorphic on a disc is the sum of its Taylor series on the whole disc,
+holomorphic on a disc is the sum of its Taylor series on the whole disc
+(\emph{Complex Analysis}, Chapter~6),
 so this series converges for $\abs z<1/r(a)$, in particular at $z=1/\mu$;
 its terms are bounded: $\sup_n\abs{\phi(a^n/\mu^{n+1})}<\infty$.
 
@@ -191,16 +240,40 @@ The spectral radius can be much smaller than the norm. For the nilpotent
 matrix $N=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$,
 $\norm N=1$ but $r(N)=0$. An element with $r(a)=0$ is \emph{quasinilpotent}.
 The Volterra operator on $\Cont[0,1]$ is quasinilpotent, since
-$\norm{V^n}\le\frac1{n!}$ (\cref{operators:ex:volterra}): $\sigma(V)=\{0\}$,
+$\norm{V^n}\le\frac1{n!}$ (\cref{operators:ex:volterra}) and $(n!)^{1/n}\ge
+n/e\to\infty$ (as $n^n/n!\le\sum_kn^k/k!=e^n$): $\sigma(V)=\{0\}$,
 which explains why $(I-\lambda V)f=g$ was solvable for every $\lambda$ in
 \cref{operators:ex:volterra}.
 
-\begin{proposition}[Polynomials]
+\begin{proposition}[Polynomials and inverses]
 \label{spectrum:prop:polynomial}
-For a polynomial $p$, $\sigma(p(a))=p(\sigma(a))$.
+Let $a$ be an element of a complex unital Banach algebra $\mathcal
+A\ne\{0\}$.
+\begin{enumerate}[label=(\roman*)]
+  \item For a polynomial $p$, $\sigma(p(a))=p(\sigma(a))$.
+  \item If $a$ is invertible, $\sigma(a^{-1})=\{\lambda^{-1}:\lambda\in
+        \sigma(a)\}$.
+\end{enumerate}
 \end{proposition}
 
-The proof factorises $p(z)-\mu$ (\cref{spectrum:exr:polynomial}).
+\begin{proof}
+\emph{Step 1: commuting products.} If $c_1,\dots,c_k$ commute, their product
+$P$ is invertible iff each $c_j$ is. If each is, so is $P$. Conversely, write
+$P=c_1b$ with $b=c_2\cdots c_k$, which commutes with $c_1$; then
+$c_1(bP^{-1})=1$ and $(P^{-1}b)c_1=P^{-1}P=1$, so $c_1$ has a left and a right
+inverse, hence is invertible; the same holds for each $c_j$.
+
+\emph{Step 2: (i).} If $p$ is constant, $p(a)=c1$ and both sides equal
+$\{c\}$ (the spectrum of $a$ is non-empty). Otherwise, for $\mu\in\C$,
+factor $p(z)-\mu=c\prod_j(z-z_j)$ with $c\ne0$. Then $\mu-p(a)=-c\prod_j
+(a-z_j)$, a product of commuting elements. By Step~1, $\mu\in\sigma(p(a))$ iff
+some $z_j\in\sigma(a)$. Since the $z_j$ are exactly the solutions of
+$p(z)=\mu$, this means $\mu=p(z)$ for some $z\in\sigma(a)$.
+
+\emph{Step 3: (ii).} $0\notin\sigma(a)$ and $0\notin\sigma(a^{-1})$. For
+$\lambda\ne0$, $\lambda^{-1}-a^{-1}=-\lambda^{-1}a^{-1}(\lambda-a)$, a product
+of commuting elements, which by Step~1 is invertible iff $\lambda-a$ is.
+\end{proof}
 
 % =====================================================================
 \section{The spectrum of an operator}
@@ -222,8 +295,32 @@ By \cref{operators:prop:kernel-range} and the bounded inverse theorem,
 $\lambda\in\sigma(T)$ iff $\lambda\in\sigma_{ap}(T)$
 or $\lambda-T$ does not have
 dense range. The point spectrum is contained in the approximate point
-spectrum, and the boundary of $\sigma(T)$ is contained in $\sigma_{ap}(T)$
-(\cref{spectrum:exr:resolvent}).
+spectrum: if $Tx=\lambda x$ with $\norm x=1$, take $x_n=x$.
+
+\begin{proposition}[The boundary of the spectrum]
+\label{spectrum:prop:boundary}
+In a complex unital Banach algebra, $\norm{R(\lambda)}\ge1/\dist(\lambda,
+\sigma(a))$ for $\lambda\in\rho(a)$. For $T\in\Lin(X)$, every boundary point
+of $\sigma(T)$ is in $\sigma_{ap}(T)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the resolvent bound.} Let $\lambda\in\rho(a)$ and
+$\abs{\mu-\lambda}<1/\norm{R(\lambda)}$. Then $\mu-a=(\lambda-a)\bigl(1-
+(\lambda-\mu)R(\lambda)\bigr)$, and the second factor is invertible by
+\cref{spectrum:lem:neumann}; so $\mu\in\rho(a)$. Hence the open disc of
+radius $1/\norm{R(\lambda)}$ about $\lambda$ misses $\sigma(a)$, that is
+$\dist(\lambda,\sigma(a))\ge1/\norm{R(\lambda)}$.
+
+\emph{Step 2: approximate eigenvectors.} Let $\lambda$ be a boundary point
+of $\sigma(T)$; it lies in $\sigma(T)$, which is closed, and there are
+$\lambda_n\in\rho(T)$ with $\lambda_n\to\lambda$. By Step~1,
+$\norm{R(\lambda_n)}\ge1/\abs{\lambda_n-\lambda}\to\infty$. Choose unit
+vectors $y_n$ with $\norm{R(\lambda_n)y_n}\ge\frac12\norm{R(\lambda_n)}$ and
+let $x_n=R(\lambda_n)y_n/\norm{R(\lambda_n)y_n}$, a unit vector. Then
+$\norm{(\lambda_n-T)x_n}=1/\norm{R(\lambda_n)y_n}\to0$, and
+$\norm{(\lambda-T)x_n}\le\norm{(\lambda_n-T)x_n}+\abs{\lambda-\lambda_n}\to0$.
+\end{proof}
 
 \begin{example}[Spectra of operators]
 \label{spectrum:ex:operators}
@@ -233,14 +330,24 @@ spectrum, and the boundary of $\sigma(T)$ is contained in $\sigma_{ap}(T)$
         $\sigma(D)$ is the closure of $\{\lambda_k\}$: $\lambda-D$ is the
         diagonal operator with entries $\lambda-\lambda_k$, invertible iff
         $\inf_k\abs{\lambda-\lambda_k}>0$
-        (\cref{operators:exr:diagonal-invertible}). For $\lambda_k=\frac1k$,
-        $0\in\sigma(D)$ is not an eigenvalue.
+        (\cref{operators:exr:diagonal-invertible}), that is, iff $\lambda$ is
+        not in the closure of $\{\lambda_k\}$. For $\lambda_k=\frac1k$,
+        $0\in\sigma(D)$ is not an eigenvalue, since $Dx=0$ means $x_k/k=0$
+        for all $k$.
   \item \emph{Multiplication operators.} On $\Cont[0,1]$,
         $M_\varphi f=\varphi f$ has $\sigma(M_\varphi)=\varphi([0,1])$
         (\cref{spectrum:exr:multiplication}).
   \item \emph{Shifts.} On $\ell^2$, $\sigma(L)=\sigma(R)=\{\abs\lambda\le1\}$;
         every $\abs\lambda<1$ is an eigenvalue of $L$, while $R$ has no
-        eigenvalues (\cref{spectrum:exr:shifts}).
+        eigenvalues. For $\abs\lambda<1$, $x=(1,\lambda,\lambda^2,\dots)\in
+        \ell^2$ and $Lx=\lambda x$. Since $\norm L=1$, $\sigma(L)$ lies in the
+        closed unit disc (\cref{spectrum:thm:spectrum}); it contains the open
+        disc and is closed, so it is the closed disc. As $R=L^*$,
+        $\sigma(R)=\overline{\sigma(L)}$ is the closed disc too (by the
+        remark on adjoints after \cref{spectrum:fig:operators}). If
+        $Rx=\lambda x$, the first coordinate gives $\lambda x_1=0$ and the
+        others $x_k=\lambda x_{k+1}$. If $\lambda=0$, then $x=0$; if
+        $\lambda\ne0$, then $x_1=0$ and inductively $x_{k+1}=x_k/\lambda=0$.
   \item \emph{Volterra.} $\sigma(V)=\{0\}$, and $0$ is not an eigenvalue:
         $Vf=0$ means $\int_0^sf=0$ for all $s$, so $f=0$.
 \end{enumerate}
@@ -282,8 +389,15 @@ eigenvalue.}
 \label{spectrum:fig:operators}
 \end{figure}
 
-Passing to adjoints, $(\lambda-T)'=\lambda-T'$ and invertibility is preserved,
-so $\sigma(T')=\sigma(T)$ for the Banach adjoint; on a Hilbert space,
+Passing to adjoints, $(\lambda-T)'=\lambda-T'$, and $\sigma(T')=\sigma(T)$ for
+the Banach adjoint. Indeed, if $S=\lambda-T$ is invertible, so is $S'$, with
+inverse $(S^{-1})'$ (\cref{hahn-banach:prop:adjoint}). Conversely, let $S'$
+be invertible. Then so is $S''$, and $S''J_X=J_XS$ with $J_X$ isometric, so
+$\norm{Sx}=\norm{S''J_Xx}\ge\norm{(S'')^{-1}}^{-1}\norm x$: $S$ is bounded
+below. Its range is dense: otherwise \cref{hahn-banach:cor:density} gives
+$\psi\ne0$ vanishing on it, and then $S'\psi=\psi\circ S=0$, contradicting
+the injectivity of $S'$. So $S$ is invertible
+(\cref{operators:prop:kernel-range}). on a Hilbert space,
 $(\lambda-T)^*=\overline\lambda-T^*$ gives $\sigma(T^*)=\overline{\sigma(T)}$.
 
 \begin{theorem}[Spectra of Hilbert space operators]
@@ -318,12 +432,13 @@ Cauchy--Schwarz, and $\lambda\notin\sigma(T)$ by (i). Next, $T-m\ge0$, and by
 \cref{hilbert-operators:prop:positive-cs} applied to $A=T-m$ and unit vectors
 $x_n$ with $\inner{Ax_n}{x_n}\to0$,
 $\norm{Ax_n}^2=\inner{Ax_n}{Ax_n}\le\inner{Ax_n}{x_n}^{1/2}\inner{A^2x_n}{Ax_n}
-^{1/2}\to0$; so $m\in\sigma_{ap}(T)$. Similarly $M\in\sigma(T)$ using $M-T\ge0$.
+^{1/2}\to0$, the second factor being at most $\norm A^{3/2}$; so
+$m\in\sigma_{ap}(T)$. Similarly $M\in\sigma(T)$ using $M-T\ge0$.
 The last statement follows since $T\ge0$ iff $m\ge0$.
 
 (iii) $\norm U=\norm{U^{-1}}=1$, so $\sigma(U)$ and $\sigma(U^{-1})=
 \{\lambda^{-1}:\lambda\in\sigma(U)\}$ lie in the closed unit disc
-(\cref{spectrum:exr:polynomial}).
+(\cref{spectrum:prop:polynomial}~(ii)).
 \end{proof}
 
 % =====================================================================
@@ -388,7 +503,10 @@ $\lambda-a\in\mathcal M$.
 \begin{example}[Characters]
 \label{spectrum:ex:characters}
 The characters of $\Cont(K)$, $K$ compact metric, are the evaluations
-$f\mapsto f(x)$, $x\in K$ (\cref{spectrum:exr:CK}), so $\sigma(f)=f(K)$. The
+$f\mapsto f(x)$, $x\in K$ (\cref{spectrum:exr:CK}). Directly, $\sigma(f)=
+f(K)$: if $\lambda\notin f(K)$, then $1/(\lambda-f)$ is continuous and inverts
+$\lambda-f$; if $\lambda=f(x)$, every multiple $(\lambda-f)g$ vanishes at $x$,
+so $\lambda-f$ is not invertible. The
 characters of the Wiener algebra $\ell^1(\Z)$ are the maps
 \[
   \chi_t(a)=\sum_na_ne^{int}=f_a(t),\qquad t\in\R .
@@ -433,7 +551,8 @@ $r(W)^t$ up to subexponential factors, so gradients explode if $r(W)>1$ and
 vanish if $r(W)<1$. Echo state networks fix a random recurrent matrix and
 rescale it to spectral radius just below $1$ for this reason. The gap
 between $\norm W$ and $r(W)$ matters too: a non-normal $W$ with $r(W)<1$ can
-amplify transiently before decaying, as $N$ above shows in the extreme case.
+amplify transiently before decaying, as $cN$ with $c>1$ shows in the extreme
+case: $r(cN)=0$, but $\norm{cN}=c$.
 In graph neural networks, repeated application of a normalised adjacency
 matrix of spectral radius $1$ drives node features towards its top
 eigenvector, the ``over-smoothing'' phenomenon.
@@ -496,31 +615,11 @@ converges to $(I-A)^{-1}b$ from every $x_0$. Show that if $X=\C^n$ and
 $r(A)\ge1$, there are $x_0$ and $b$ for which $(x_k)$ does not converge.
 \end{exercise}
 
-\begin{exercise}[Distance to the spectrum]
-\label{spectrum:exr:resolvent}
-Show that $\norm{R(\lambda)}\ge1/\dist(\lambda,\sigma(a))$ for $\lambda\in
-\rho(a)$. Deduce that for an operator $T$, every boundary point of $\sigma(T)$
-is an approximate eigenvalue.
-\end{exercise}
-
-\begin{exercise}[Spectral mapping for polynomials]
-\label{spectrum:exr:polynomial}
-Prove \cref{spectrum:prop:polynomial}, and show that if $a$ is invertible,
-$\sigma(a^{-1})=\{\lambda^{-1}:\lambda\in\sigma(a)\}$.
-\end{exercise}
-
 \begin{exercise}[Multiplication operators]
 \label{spectrum:exr:multiplication}
 For $\varphi\in\Cont[0,1]$ and $M_\varphi f=\varphi f$ on $\Cont[0,1]$, show
 that $\sigma(M_\varphi)=\varphi([0,1])$, and that $\lambda$ is an eigenvalue iff
 $\varphi=\lambda$ on some non-trivial interval.
-\end{exercise}
-
-\begin{exercise}[Shifts]
-\label{spectrum:exr:shifts}
-On $\ell^2$, show that every $\lambda$ with $\abs\lambda<1$ is an eigenvalue of
-$L$, that $R$ has no eigenvalue, and that $\sigma(L)=\sigma(R)$ is the closed
-unit disc.
 \end{exercise}
 
 \begin{exercise}[$AB$ and $BA$]

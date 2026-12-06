@@ -104,7 +104,9 @@ In other words, the unitary map
 $x\mapsto(\inner x{e_i})$ onto $\ell^2$ given by an
 orthonormal basis of eigenvectors transforms $K$ into a diagonal operator.
 The theorem fails without compactness: the multiplication operator
-$f\mapsto tf(t)$ on $L^2[0,1]$ is self-adjoint and has no eigenvalues at all.
+$f\mapsto tf(t)$ on $L^2[0,1]$ is self-adjoint and has no eigenvalues at all:
+$(t-\lambda)f(t)=0$ almost everywhere forces $f=0$ almost everywhere, as
+$\{t=\lambda\}$ is a null set.
 Its spectral theory requires spectral measures (Jacob \& Evans, Chapter~11).
 
 \begin{corollary}[Functional calculus]
@@ -125,9 +127,12 @@ with $f(\lambda)=\sqrt\lambda$.
 In the eigenbasis, $f(K)$ is a diagonal operator whose entries are values of
 $f$ on $\sigma(K)$, which contains every
 $\lambda_n$, and $0$ if $\Ker K\ne\{0\}$;
-so it is bounded by $\sup_{\sigma(K)}\abs f$.
-The formula is multiplicative in $f$,
-which gives the statements on polynomials and resolvents. For uniqueness of
+so it is bounded by $\sup_{\sigma(K)}\abs f$. The map $f\mapsto f(K)$ is
+linear and multiplicative, $(fg)(K)=f(K)g(K)$, since diagonal operators
+multiply entrywise; the constant $1$ gives $P_0x+\sum_n\inner x{u_n}u_n=x$,
+and $f(\lambda)=\lambda$ gives $K$ by the theorem. Hence $p(K)$ is the usual
+polynomial for every polynomial $p$, and for $f(\lambda)=(\mu-\lambda)^{-1}$,
+$(\mu-K)f(K)=f(K)(\mu-K)=1(K)=I$. For uniqueness of
 the square root, let $B\ge0$ with $B^2=K$. Then $BK=B^3=KB$, so $B$ maps each
 eigenspace $E_\lambda=\Ker(\lambda-K)$, $\lambda\ne0$, into itself, and also
 $\Ker K$. On the finite-dimensional $E_\lambda$, $B$ is a positive
@@ -172,7 +177,10 @@ singular value decomposition, and $\norm A_{2\to2}=\sigma_1(A)$, as announced
 in \cref{operators:ex:matrices}. The pseudoinverse of
 \cref{inner-products:def:pseudoinverse}
 is $A^+y=\sum_n\sigma_n^{-1}\inner y{w_n}
-v_n$.
+v_n$: this $x$ lies in $\spn\{v_n\}=(\Ker A)^\perp$ (by the decomposition
+$Ax=\sum_n\sigma_n\inner x{v_n}w_n$, $\Ker A=\{v_n\}^\perp$), and
+$Ax=\sum_n\inner y{w_n}w_n=P_{\Ran A}y$, as $(w_n)$ is an orthonormal basis of
+$\Ran A$.
 
 \begin{theorem}[Eckart--Young--Schmidt]
 \label{spectral-theorem:thm:eckart-young}
@@ -189,13 +197,36 @@ $x\mapsto Fx$ restricted to the $(n+1)$-dimensional space
 $V=\spn\{v_1,\dots,v_{n+1}\}$ has a non-trivial kernel; choose a unit vector
 $x\in V$ with $Fx=0$. Then
 $\norm{(T-F)x}^2=\norm{Tx}^2=\sum_{k\le n+1}\sigma_k^2
-\abs{\inner x{v_k}}^2\ge\sigma_{n+1}^2$.
+\abs{\inner x{v_k}}^2\ge\sigma_{n+1}^2\sum_{k\le n+1}\abs{\inner x{v_k}}^2=
+\sigma_{n+1}^2$.
 \end{proof}
 
 % =====================================================================
 \section{Hilbert--Schmidt operators}
 \label{spectral-theorem:sec:hs}
 % =====================================================================
+
+\begin{lemma}[The Hilbert--Schmidt sum]
+\label{spectral-theorem:lem:hs}
+Let $T\in\Lin(H,H')$, and $(e_i)$, $(f_j)$ orthonormal bases of $H$ and $H'$.
+Then $\sum_i\norm{Te_i}^2=\sum_j\norm{T^*f_j}^2$ (in $[0,\infty]$); so the
+left side does not depend on the basis $(e_i)$. If it is finite, it bounds
+$\norm T^2$, and for compact $T$ it equals $\sum_n\sigma_n^2$.
+\end{lemma}
+
+\begin{proof}
+By Parseval in $H'$ and then in $H$, with all terms non-negative so that the
+sums can be exchanged,
+\[
+  \sum_i\norm{Te_i}^2=\sum_i\sum_j\abs{\inner{Te_i}{f_j}}^2
+  =\sum_j\sum_i\abs{\inner{e_i}{T^*f_j}}^2=\sum_j\norm{T^*f_j}^2 .
+\]
+The right side does not depend on $(e_i)$. For $x\in H$, $\norm{Tx}^2=\sum_j
+\abs{\inner x{T^*f_j}}^2\le\norm x^2\sum_j\norm{T^*f_j}^2$ by Cauchy--Schwarz.
+For compact $T$, choose $(e_i)$ consisting of the $v_n$ of the singular value
+decomposition and an orthonormal basis of $\{v_n\}^\perp=\Ker T$; then
+$\sum_i\norm{Te_i}^2=\sum_n\sigma_n^2$.
+\end{proof}
 
 \begin{definition}[Hilbert--Schmidt operator]
 \label{spectral-theorem:def:hs}
@@ -204,9 +235,11 @@ if $\norm T_{HS}^2=\sum_i\norm{Te_i}^2<
 \infty$ for an orthonormal basis $(e_i)$ of $H$.
 \end{definition}
 
-The sum does not depend on the basis, and equals $\sum_n\sigma_n^2$; moreover
-$\norm T\le\norm T_{HS}$ (\cref{spectral-theorem:exr:hs}). Hilbert--Schmidt
-operators are compact (\cref{compact-operators:exr:hs}). On $\K^{m\times n}$,
+By \cref{spectral-theorem:lem:hs}, $\norm T_{HS}$ does not depend on the
+basis, equals $(\sum_n\sigma_n^2)^{1/2}$ for compact $T$, and $\norm T\le\norm
+T_{HS}$. Hilbert--Schmidt
+operators are compact
+(\cref{compact-operators:prop:integral-hs}). On $\K^{m\times n}$,
 $\norm\cdot_{HS}$ is the Frobenius norm.
 
 \begin{theorem}[Integral operators on $L^2$]
@@ -216,26 +249,45 @@ $k\in L^2(\mu\times\mu)$. Then $(T_kf)(s)=\int k(s,t)f(t)\,d\mu(t)$ defines a
 Hilbert--Schmidt operator on $L^2(\mu)$ with
 $\norm{T_k}_{HS}=\norm k_{L^2(\mu\times
 \mu)}$, and $T_k^*=T_{k^*}$ with $k^*(s,t)=\overline{k(t,s)}$. In particular
-$T_k$ is compact, and self-adjoint when $k^*=k$.
+$T_k$ is compact, and self-adjoint iff $k^*=k$ almost everywhere.
 \end{theorem}
 
 \begin{proof}
-By Fubini--Tonelli, $k_s=k(s,\cdot)\in L^2(\mu)$ for almost every $s$, and
-$\int\norm{k_s}_2^2\,d\mu(s)=\norm k_2^2$. For such $s$, $(T_kf)(s)=
-\inner{k_s}{\overline f}$ is defined, and $\abs{(T_kf)(s)}\le\norm{k_s}\norm f$,
-so $\norm{T_kf}_2\le\norm k_2\norm f_2$. Let $(e_j)$ be an orthonormal basis of
+\emph{Step 1: $T_k$ is bounded.} By Fubini--Tonelli, $k_s=k(s,\cdot)\in
+L^2(\mu)$ for almost every $s$, and $\int\norm{k_s}_2^2\,d\mu(s)=\norm k_2^2$.
+For such $s$, $(T_kf)(s)=\inner{k_s}{\overline f}$ is defined, and
+$\abs{(T_kf)(s)}\le\norm{k_s}\norm f$. On a set $A$ of finite measure,
+$\int_A\int\abs{k(s,t)f(t)}\,d\mu(t)\,d\mu(s)\le\mu(A)^{1/2}\norm k_2\norm
+f_2$, so $T_kf$ is measurable on $A$ by Fubini's theorem, hence measurable
+($\mu$ is $\sigma$-finite). So $\norm{T_kf}_2\le\norm k_2\norm f_2$.
+
+\emph{Step 2: the Hilbert--Schmidt norm.} Let $(e_j)$ be an orthonormal basis of
 $L^2(\mu)$; so is $(\overline{e_j})$. By Parseval,
 $\sum_j\abs{(T_ke_j)(s)}^2=\sum_j\abs{\inner{k_s}{\overline{e_j}}}^2=\norm{k_s}^2$,
 and integrating in $s$ (monotone convergence),
-$\sum_j\norm{T_ke_j}^2=\norm k_2^2$. The adjoint is computed with Fubini as in
-\cref{hilbert-operators:ex:adjoints}~(d), which is justified since
-$\int\!\!\int\abs{k(s,t)f(t)g(s)}<\infty$ by Cauchy--Schwarz in
-$L^2(\mu\times\mu)$.
+$\sum_j\norm{T_ke_j}^2=\norm k_2^2$.
+
+\emph{Step 3: the adjoint.} For $f,g\in L^2(\mu)$,
+$\int\!\!\int\abs{k(s,t)f(t)g(s)}\le\norm k_2\norm f_2\norm g_2$ by
+Cauchy--Schwarz in $L^2(\mu\times\mu)$, so by Fubini's theorem
+\[
+  \inner{T_kf}g=\int\!\!\int k(s,t)f(t)\overline{g(s)}\,d\mu(t)\,d\mu(s)
+  =\int f(t)\,\overline{\int\overline{k(s,t)}g(s)\,d\mu(s)}\,d\mu(t)
+  =\inner f{T_{k^*}g}.
+\]
+So $T_k^*=T_{k^*}$. As $k\mapsto T_k$ is linear and, by Step~2, isometric from
+$L^2(\mu\times\mu)$ to the Hilbert--Schmidt norm, $T_k=T_{k^*}$ iff
+$k=k^*$ almost everywhere. Compactness follows from
+\cref{compact-operators:prop:integral-hs}.
 \end{proof}
 
-Conversely, every Hilbert--Schmidt operator on the space $L^2(\mu)$ is of
-this form, with kernel $\sum_n\sigma_nw_n(s)\overline{v_n(t)}$, a series
-converging in $L^2(\mu\times\mu)$. Thus for
+Conversely, every Hilbert--Schmidt operator $T$ on the space $L^2(\mu)$ is
+of this form, with kernel $k=\sum_n\sigma_nw_n(s)\overline{v_n(t)}$. Indeed,
+the functions $w_n(s)\overline{v_n(t)}$ are orthonormal in $L^2(\mu\times\mu)$
+(by Fubini), and $\sum_n\sigma_n^2=\norm T_{HS}^2<\infty$, so the series
+converges in $L^2(\mu\times\mu)$; its partial sums $k_N$ give $T_{k_N}f=
+\sum_{n\le N}\sigma_n\inner f{v_n}w_n$, and letting $N\to\infty$ (using
+$\norm{T_k-T_{k_N}}\le\norm{k-k_N}_2$) gives $T_k=T$. Thus for
 integral operators the spectral theorem applies as
 soon as the kernel is square integrable and symmetric.
 
@@ -247,14 +299,33 @@ soon as the kernel is square integrable and symmetric.
 Let $E$ be a compact metric space and $\mu$ a finite Borel measure on $E$ whose
 support is $E$ (every non-empty open set has positive measure), for example
 Lebesgue measure on $[a,b]$. Let $k$ be a continuous, real, positive definite
-kernel on $E$ (\cref{rkhs:def:kernel}). The integral operator $T_k$ on
-$L^2(\mu)$ (real) is compact and self-adjoint, and it is positive:
-$\inner{T_kf}f=\int\!\!\int k(s,t)f(s)f(t)\,d\mu\,d\mu\ge0$,
-since for continuous
-$f$ this double integral is a limit of Riemann-type sums
-$\sum_{i,j}k(x_i,x_j)f(x_i)f(x_j)\mu(A_i)\mu(A_j)\ge0$ over finer and finer
-partitions $(A_i)$ of $E$ with $x_i\in A_i$, and continuous functions are dense
-in $L^2(\mu)$.
+kernel on $E$ (\cref{rkhs:def:kernel}). Continuous functions are dense in
+$L^2(\mu)$ (\emph{Measure Theory}, Chapter~12), and $\Cont(E)$ is separable
+(\emph{Topology}, Chapter~22), so $L^2(\mu)$ is separable, and the integral
+operator $T_k$ on $L^2(\mu)$ (real) is compact and self-adjoint
+(\cref{spectral-theorem:thm:integral}).
+
+\begin{lemma}[Positivity]
+\label{spectral-theorem:lem:mercer-positive}
+$\inner{T_kf}f\ge0$ for every $f\in L^2(\mu)$.
+\end{lemma}
+
+\begin{proof}
+Both sides of $\inner{T_kf}f=\int\!\!\int k(s,t)f(s)f(t)\,d\mu\,d\mu$ are
+continuous in $f\in L^2(\mu)$, so by density we may take $f$ continuous. Then
+$g(s,t)=k(s,t)f(s)f(t)$ is uniformly continuous on the compact $E\times E$:
+given $\eps>0$, there is $\delta>0$ with $\abs{g(s,t)-g(s',t')}<\eps$ when
+$d(s,s'),d(t,t')<\delta$. Cover the compact $E$ by finitely many balls of
+radius $\delta/2$, and let $A_1,\dots,A_r$ be the disjoint Borel sets
+obtained by removing from each ball the previous ones (discarding empty ones),
+with points $x_i\in A_i$. Then
+\[
+  \Bigl|\int\!\!\int g\,d\mu\,d\mu-\sum_{i,j}g(x_i,x_j)\mu(A_i)\mu(A_j)
+  \Bigr|\le\eps\,\mu(E)^2,
+\]
+and the sum is $\sum_{i,j}k(x_i,x_j)c_ic_j\ge0$ with $c_i=f(x_i)\mu(A_i)$.
+So $\inner{T_kf}f\ge-\eps\mu(E)^2$ for every $\eps>0$.
+\end{proof}
 
 \begin{theorem}[Mercer]
 \label{spectral-theorem:thm:mercer}
@@ -271,13 +342,19 @@ $\sum_n\lambda_n=\int_Ek(s,s)\,d\mu(s)<\infty$.
 \begin{proof}
 \emph{Continuity.} $T_kf$ is continuous for every $f\in L^2$, by uniform
 continuity of $k$ and Cauchy--Schwarz:
-$\abs{(T_kf)(s)-(T_kf)(s')}\le\sup_t\abs{k(s,t)-k(s',t)}\mu(E)^{1/2}\norm f_2$.
+\[
+  \abs{(T_kf)(s)-(T_kf)(s')}\le\sup_t\abs{k(s,t)-k(s',t)}\,
+  \mu(E)^{1/2}\norm f_2 .
+\]
 So $e_n=T_ke_n/\lambda_n$ has a continuous representative.
 
 \emph{Diagonal bound.} Let
 $k_N(s,t)=k(s,t)-\sum_{n\le N}\lambda_ne_n(s)e_n(t)$, a
 continuous symmetric kernel, whose integral operator $T_k-\sum_{n\le N}
-\lambda_n\inner\cdot{e_n}e_n$ is positive by the spectral theorem. Then
+\lambda_n\inner\cdot{e_n}e_n=\sum_{n>N}\lambda_n\inner\cdot{e_n}e_n$ is
+positive by the spectral theorem and \cref{spectral-theorem:lem:mercer-positive}
+(the $\lambda_n$ are non-negative, being
+eigenvalues of a positive operator). Then
 $k_N(s,s)\ge0$ for all $s$: if $k_N(s_0,s_0)<0$, then $k_N<0$ on a neighbourhood
 $U\times U$ of $(s_0,s_0)$, and $f=\ind_U$
 ($\mu(U)>0$) gives $\inner{T_{k_N}f}f<0$.
@@ -299,8 +376,10 @@ estimate). So $g_s=k(s,\cdot)$ almost everywhere, hence everywhere, both
 being continuous and $\mu$ having full support. In particular
 $\sum_n\lambda_ne_n(s)^2=k(s,s)$ for every $s$. The partial sums of this
 series are continuous, increase with $N$ and converge to the continuous
-function $k(s,s)$ on the compact $E$, so by Dini's theorem the convergence is
-uniform. The estimate above then shows that the full series converges
+function $k(s,s)$ on the compact $E$, so by Dini's theorem (\emph{Real
+Analysis}, Chapter~9; the proof there works on any compact metric space) the
+convergence is uniform. The estimate above
+then shows that the full series converges
 uniformly on $E\times E$. Integrating the diagonal series term by term gives
 $\sum_n\lambda_n=\int k(s,s)\,d\mu$.
 \end{proof}
@@ -319,7 +398,23 @@ the series converging uniformly. The functions $\sqrt{\lambda_n}e_n$ form an
 orthonormal basis of $H_k$.
 \end{corollary}
 
-The proof is \cref{spectral-theorem:exr:mercer-rkhs}. The RKHS norm penalises
+\begin{proof}
+By Mercer's theorem, $k(s,t)=\sum_n\lambda_ne_n(s)e_n(t)=\inner{\Phi(s)}
+{\Phi(t)}_{\ell^2}$, and $\Phi(s)\in\ell^2$ since $\sum_n\lambda_ne_n(s)^2=
+k(s,s)$. By \cref{rkhs:prop:feature-rkhs}, $H_k$ consists of the functions
+$f_w(s)=\inner w{\Phi(s)}=\sum_nw_n\sqrt{\lambda_n}e_n(s)$, $w\in\ell^2$,
+with $\norm{f_w}=\norm{P_Nw}$, $N=\cspan\Phi(E)$. Here $N=\ell^2$: if
+$w\perp\Phi(s)$ for all $s$, the series $\sum_nw_n\sqrt{\lambda_n}e_n$
+(uniformly convergent by Cauchy--Schwarz, as in the proof of Mercer's
+theorem) vanishes identically, and taking $L^2$ inner products with $e_m$
+gives $w_m\sqrt{\lambda_m}=0$, so $w=0$. Writing $a_n=\sqrt{\lambda_n}w_n$,
+$H_k$ is the set of $\sum_na_ne_n$ with $\sum_na_n^2/\lambda_n=\norm w^2<
+\infty$, with the stated inner product, and $\sqrt{\lambda_n}e_n=f_{e_n}$ is
+the image of the standard basis of $\ell^2$ under the isometry $w\mapsto f_w$,
+hence an orthonormal basis.
+\end{proof}
+
+The RKHS norm penalises
 the coefficients on eigenfunctions with small eigenvalues: functions in $H_k$
 are those whose expansion decays faster than the spectrum of the kernel. For
 smooth kernels such as the Gaussian kernel the eigenvalues decay very fast,
@@ -336,10 +431,19 @@ $C=\frac1m\sum_ix_ix_i^\top$ is positive. By the spectral theorem
 $C=\sum_n\lambda_nu_nu_n^\top$, and for orthonormal $v_1,\dots,v_q$ the captured
 variance $\sum_{j\le q}v_j^\top Cv_j=\frac1m\sum_i\norm{P_Vx_i}^2$, with
 $V=\spn\{v_j\}$, is at most $\lambda_1+\dots+\lambda_q$, with equality for
-$v_j=u_j$ (\cref{spectral-theorem:exr:ky-fan}). So the first $q$ principal
-directions span the $q$-dimensional subspace closest to the data in mean
-square; equivalently, the truncated SVD of the data matrix is its best rank-$q$
-approximation.
+$v_j=u_j$ (Ky Fan's maximum principle). Indeed, completing the $u_n$ to an
+orthonormal basis, $\sum_{j\le q}v_j^\top Cv_j=\sum_n\lambda_nc_n$ with
+$c_n=\sum_{j\le q}(v_j^\top u_n)^2=\norm{P_Vu_n}^2\in[0,1]$ and $\sum_nc_n=q$
+(Parseval). As the $\lambda_n\ge0$ decrease,
+\[
+  \sum_n\lambda_nc_n-\sum_{n\le q}\lambda_n=\sum_{n>q}\lambda_nc_n-\sum_{n\le q}
+  \lambda_n(1-c_n)\le\lambda_q\Bigl(\sum_nc_n-q\Bigr)=0 .
+\]
+By Pythagoras, $\frac1m\sum_i\norm{x_i-P_Vx_i}^2=\frac1m\sum_i\norm{x_i}^2-
+\frac1m\sum_i\norm{P_Vx_i}^2$. So the first $q$ principal directions span the
+$q$-dimensional subspace closest to the data in mean square; equivalently, the
+truncated SVD of the data matrix is its best rank-$q$ approximation in the
+Frobenius norm.
 
 \paragraph{Kernel PCA.} Replace $x_i$ by its feature $k_{x_i}$ in an RKHS $H$,
 assuming the features centred. The covariance operator
@@ -357,8 +461,11 @@ be a centred random process on a
 compact metric space $E$, measurable in $(t,\omega)$, with continuous
 covariance $k(s,t)=\mathbb E[X_sX_t]$, which is a positive definite kernel. With
 $\lambda_n$, $e_n$ as in Mercer's theorem (for a measure $\mu$ as above), the
-random variables $\xi_n=\lambda_n^{-1/2}\int_EX_te_n(t)\,d\mu(t)$ satisfy
-$\mathbb E[\xi_n\xi_m]=\delta_{nm}$ (by Fubini and the eigenvalue equation), and
+random variables $\xi_n=\lambda_n^{-1/2}\int_EX_te_n(t)\,d\mu(t)$ are well
+defined almost surely, since $\mathbb E\int_E\abs{X_te_n(t)}\,d\mu(t)\le
+\int_Ek(t,t)^{1/2}\abs{e_n(t)}\,d\mu(t)<\infty$, and satisfy $\mathbb
+E[\xi_n\xi_m]=\delta_{nm}$ (by Fubini, justified by the same bound, and the
+eigenvalue equation); and
 \[
   \mathbb E\Bigl[\Bigl(X_t-\sum_{n\le
   N}\sqrt{\lambda_n}\,\xi_ne_n(t)\Bigr)^2\Bigr]
@@ -366,11 +473,15 @@ $\mathbb E[\xi_n\xi_m]=\delta_{nm}$ (by Fubini and the eigenvalue equation), and
 \]
 uniformly in $t$, by Mercer's theorem (expand the square, using
 $\mathbb E[X_t\xi_n]=\sqrt{\lambda_n}e_n(t)$). So
-$X_t=\sum_n\sqrt{\lambda_n}\xi_ne_n(t)$: a random function is a series of fixed
+$X_t=\sum_n\sqrt{\lambda_n}\xi_ne_n(t)$, the series converging in
+$L^2(\Omega)$ uniformly in $t$: a random function is a series of fixed
 functions with uncorrelated random coefficients, of decreasing variances
-$\lambda_n$. For a Gaussian process the $\xi_n$ are independent standard
-Gaussians, and truncating the series gives the most efficient finite
-representation in mean square. For Brownian motion on $[0,1]$, with
+$\lambda_n$ (the Karhunen--Loève expansion).
+For a Gaussian process the $\xi_n$ are jointly
+Gaussian (as $L^2$ limits of linear combinations of the $X_t$) and
+uncorrelated, hence independent standard Gaussians; truncating the series is
+the infinite-dimensional analogue of keeping the first
+principal components. For Brownian motion on $[0,1]$, with
 $k(s,t)=\min(s,t)$, $e_n(t)=\sqrt2\sin((n-\frac12)\pi t)$ and
 $\lambda_n=((n-\frac12)\pi)^{-2}$ (\cref{spectral-theorem:exr:brownian}).
 
@@ -390,13 +501,13 @@ $\lambda_n=((n-\frac12)\pi)^{-2}$ (\cref{spectral-theorem:exr:brownian}).
   \legend{{$n=1$},{$n=2$},{$n=3$}}
 \end{axis}
 \begin{axis}[at={(L.east)}, anchor=west, xshift=1cm, width=7.2cm,
-  height=5.6cm, axis lines=left, xmin=0, xmax=1.02, ymin=-0.6, ymax=3.2,
-  xtick={0,0.5,1}, ytick={0,1,2,3}, extra y ticks={0},
+  height=5.6cm, axis lines=left, xmin=0, xmax=1.02, ymin=-1.3, ymax=1.9,
+  xtick={0,0.5,1}, ytick={-1,0,1}, extra y ticks={0},
   extra y tick labels={}, extra y tick style={grid=major}, xlabel={$t$},
   title={$\sum_{n\le N}\sqrt{\lambda_n}\xi_ne_n(t)$},
   legend style={draw=none, font=\small, at={(0.03,0.97)}, anchor=north west},
   legend cell align=left]
-  \addplot[thick, bookaccent!40] coordinates {\klfive};
+  \addplot[thick, dashed, bookexample] coordinates {\klfive};
   \addplot[thick, bookaccent!70] coordinates {\kltwenty};
   \addplot[thin, bookaccent] coordinates {\kltwohundred};
   \legend{{$N=5$},{$N=20$},{$N=200$}}
@@ -406,7 +517,8 @@ $\lambda_n=((n-\frac12)\pi)^{-2}$ (\cref{spectral-theorem:exr:brownian}).
 the first three eigenfunctions $e_n(t)=\sqrt2\sin((n-\frac12)\pi t)$ of
 $T_k$ for $k(s,t)=\min(s,t)$, plotted from the formula. Right: truncations
 of one sample path, with the same independent standard Gaussian coefficients
-$\xi_n$ for $N=5,20,200$, computed by \texttt{tools/karhunen\_loeve.py}.
+$\xi_n$ for $N=5$ (dashed), $20$ and $200$, computed by
+\texttt{tools/karhunen\_loeve.py}.
 The variances $\lambda_n$ decay like $n^{-2}$, so the first terms give the
 shape and the later ones add ever finer roughness.}
 \label{spectral-theorem:fig:brownian}
@@ -488,32 +600,6 @@ $\sum_{n\ge1}\frac8{(2n-1)^2\pi^2}=1$.
 Show that $VV^*$ on $L^2[0,1]$ is the integral operator with kernel
 $\min(s,t)$, and deduce the singular values of $V$ and its norm on
 $L^2[0,1]$.
-\end{exercise}
-
-\begin{exercise}[Hilbert--Schmidt norm]
-\label{spectral-theorem:exr:hs}
-Show that $\sum_i\norm{Te_i}^2=\sum_j\norm{T^*f_j}^2$ for orthonormal bases
-$(e_i)$ of $H$ and $(f_j)$ of $H'$, so
-that $\norm T_{HS}$ does not depend on the
-basis, that it equals $(\sum_n\sigma_n^2)^{1/2}$ for compact $T$, and that
-$\norm T\le\norm T_{HS}$.
-\end{exercise}
-
-\begin{exercise}[Ky Fan's maximum principle]
-\label{spectral-theorem:exr:ky-fan}
-Let $K$ be compact and positive with eigenvalues $\lambda_1\ge\lambda_2\ge\dots$
-(listed with multiplicity, followed by zeros). Show that for orthonormal
-$v_1,\dots,v_q$, $\sum_{j\le q}\inner{Kv_j}{v_j}\le\sum_{n\le q}\lambda_n$, with
-equality when $v_j=u_j$.
-\hint{write $\inner{Kv_j}{v_j}=\sum_n\lambda_n\abs{\inner{v_j}{u_n}}^2$, and use
-that the weights $c_n=\sum_j\abs{\inner{v_j}{u_n}}^2$ lie in $[0,1]$ and sum to
-at most $q$.}
-\end{exercise}
-
-\begin{exercise}[The RKHS of a Mercer kernel]
-\label{spectral-theorem:exr:mercer-rkhs}
-Prove \cref{spectral-theorem:cor:mercer-rkhs}, using
-\cref{rkhs:exr:feature-rkhs}.
 \end{exercise}
 
 \begin{exercise}[Filter factors]

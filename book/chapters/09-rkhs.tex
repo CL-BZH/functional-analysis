@@ -219,10 +219,35 @@ both $f$ and $g$ are the pointwise limit of $f_n$. So $f=g$, $H\subseteq H_k$
 isometrically, and by symmetry $H=H_k$.
 \end{proof}
 
-The RKHS can also be described from any feature map: if
-$k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$, then $H_k$ consists of the functions
-$f_w(x)=\inner w{\Phi(x)}_F$, $w\in F$, with
-$\norm{f}_{H_k}=\min\{\norm w_F:f=f_w\}$ (\cref{rkhs:exr:feature-rkhs}). For
+The RKHS can also be described from any feature map.
+
+\begin{proposition}[The RKHS of a feature map]
+\label{rkhs:prop:feature-rkhs}
+Let $k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ with $F$ a Hilbert space, and
+$N=\cspan\Phi(E)$. Then $W\colon w\mapsto f_w$, $f_w(x)=\inner w{\Phi(x)}_F$,
+maps $F$ onto $H_k$, with kernel $N^\perp$, and $\norm{f_w}_{H_k}=
+\norm{P_Nw}_F=\min\{\norm v_F:f_v=f_w\}$.
+\end{proposition}
+
+\begin{proof}
+$W$ is linear, and $f_w=0$ iff $w\perp\Phi(x)$ for all $x$, iff $w\in N^\perp$.
+So $W$ restricted to $N$ is injective, and $f_w=f_{P_Nw}$ for all $w$; hence
+$W$ maps $N$ bijectively onto $G=W(F)$. Give $G$ the inner product
+$\inner{f_v}{f_w}_G=\inner{P_Nv}{P_Nw}_F$, which makes $W|_N$ an isometry onto
+$G$; so $G$ is a Hilbert space of functions. For $w\in F$ and $x\in E$,
+since $\Phi(x)\in N$,
+\[
+  f_w(x)=\inner w{\Phi(x)}_F=\inner{P_Nw}{\Phi(x)}_F
+  =\inner{f_w}{f_{\Phi(x)}}_G ,
+\]
+and $f_{\Phi(x)}(y)=\inner{\Phi(x)}{\Phi(y)}=k(x,y)$, that is $f_{\Phi(x)}=k_x$.
+So $G$ is an RKHS with kernel $k$, and $G=H_k$ with the same norm by the
+uniqueness in \cref{rkhs:thm:moore-aronszajn}. Finally $f_v=f_w$ iff
+$P_Nv=P_Nw$, and then $\norm v^2=\norm{P_Nv}^2+\norm{v-P_Nv}^2\ge\norm{P_Nw}^2$,
+with equality for $v=P_Nw$.
+\end{proof}
+
+For
 the linear kernel on $\R^d$, $H_k$ is the space of linear functions
 $x\mapsto w^\top x$ with norm $\norm w$; for the Gaussian kernel, $H_k$ is an
 infinite-dimensional space of real-analytic functions.
@@ -527,14 +552,6 @@ dual.
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
-
-\begin{exercise}[RKHS from a feature map]
-\label{rkhs:exr:feature-rkhs}
-Let $k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$. Show that $W\colon w\mapsto f_w$,
-$f_w(x)=\inner w{\Phi(x)}$, maps $F$ onto $H_k$, with kernel
-$N^\perp$ where $N=\cspan\Phi(E)$, and that $\norm{f_w}_{H_k}=
-\norm{P_Nw}_F=\min\{\norm v:f_v=f_w\}$.
-\end{exercise}
 
 \begin{exercise}[Evaluation in $L^2$]
 \label{rkhs:exr:not-rkhs}
