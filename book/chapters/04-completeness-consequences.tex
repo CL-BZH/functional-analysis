@@ -213,6 +213,25 @@ with $a_n\to0$ as $\abs n\to\infty$; as for $\ell^\infty$ and $c_0$
 (\cref{normed-spaces:lem:lp}), the first is a Banach space and the second a
 closed subspace.
 
+\begin{lemma}[Continuous periodic functions are dense]
+\label{completeness-consequences:lem:periodic-dense}
+For $1\le p<\infty$, every $f\in L^p(-\pi,\pi)$ is a limit in $L^p(-\pi,\pi)$
+of restrictions of functions in $\Cont(\mathbb T)$.
+\end{lemma}
+
+\begin{proof}
+Let $\eps>0$. Extend $f$ by $0$ to $\R$. Continuous functions with bounded
+support are dense in $L^p(\R)$ (\emph{Measure Theory}, Chapter~12,
+Proposition \emph{Dense subspaces}), so there is such a $g$ with
+$\bigl(\int_{-\pi}^\pi\abs{f-g}^p\bigr)^{1/p}<\frac\eps2$. Let
+$M=\norm g_\infty$ and, for $0<\delta<\pi$, let $\chi_\delta$ be the
+piecewise linear function equal to $0$ at $\pm\pi$ and to $1$ on
+$[-\pi+\delta,\pi-\delta]$. Then $g\chi_\delta$ vanishes at $\pm\pi$, so it
+extends to a function $h\in\Cont(\mathbb T)$, and
+$\bigl(\int_{-\pi}^\pi\abs{g-h}^p\bigr)^{1/p}\le M(2\delta)^{1/p}<\frac\eps2$
+for $\delta$ small enough.
+\end{proof}
+
 \begin{lemma}[Riemann--Lebesgue lemma]
 \label{completeness-consequences:lem:riemann-lebesgue}
 $\mathcal F\colon f\mapsto\hat f$ is a bounded operator from $L^1(\mathbb T)$
@@ -226,7 +245,8 @@ polynomials $\sum_{\abs n\le N}c_ne^{int}$ into $c_0(\Z)$, as their
 coefficients vanish for $\abs n>N$. These are dense in $\Cont(\mathbb T)$ for
 the supremum norm (\emph{Topology}, Chapter~22), hence in $L^1(\mathbb T)$,
 since continuous periodic functions are dense in $L^1(\mathbb T)$
-(\emph{Measure Theory}, Chapter~12) and $\norm\cdot_1\le\norm\cdot_\infty$.
+(\cref{completeness-consequences:lem:periodic-dense})
+and $\norm\cdot_1\le\norm\cdot_\infty$.
 A continuous map sends the closure of a set into the closure of its image,
 so $\mathcal F$ maps $L^1(\mathbb T)$ into the closure of $c_0(\Z)$, which is
 $c_0(\Z)$.
@@ -247,8 +267,9 @@ $\abs{\int f(g-p_k)}\le2\pi\norm f_1\norm{g-p_k}_\infty\to0$, so $\int fg=0$.
 
 \emph{Step 2: $\int\abs f=0$.} Let $s=\overline f/\abs f$ where $f\ne0$ and
 $s=0$ elsewhere, a bounded measurable function with $fs=\abs f$. Choose
-continuous periodic $h_k$ with $\norm{h_k-s}_1\to0$ (\emph{Measure Theory},
-Chapter~12); passing to a subsequence, $h_k\to s$ almost everywhere. The map
+continuous periodic $h_k$ with $\norm{h_k-s}_1\to0$
+(\cref{completeness-consequences:lem:periodic-dense}); passing
+to a subsequence, $h_k\to s$ almost everywhere. The map
 $r(z)=z$ for $\abs z\le1$, $r(z)=z/\abs z$ for $\abs z>1$, is continuous on
 $\C$, so $g_k=r\circ h_k$ is continuous and periodic, $\abs{g_k}\le1$, and
 $g_k\to r\circ s=s$ almost everywhere. By dominated convergence (with
