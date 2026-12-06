@@ -37,9 +37,12 @@ Appendix~A).}
 \label{orthonormal-bases:sec:bessel}
 % =====================================================================
 
-A family $(e_i)_{i\in I}$ in an inner product space is \emph{orthonormal} if
-$\inner{e_i}{e_j}=\delta_{ij}$. Orthonormal vectors are linearly independent,
-and $\norm{e_i-e_j}=\sqrt2$ for $i\ne j$. For $x\in H$, the numbers
+Throughout, $H$ is an inner product space, and a Hilbert space when this is
+said. A family $(e_i)_{i\in I}$ in $H$ is \emph{orthonormal} if
+$\inner{e_i}{e_j}=\delta_{ij}$. Orthonormal vectors are linearly independent:
+if $\sum_{i\in F}c_ie_i=0$ with $F$ finite, the inner product with $e_j$ gives
+$c_j=0$. And $\norm{e_i-e_j}^2=1+1-2\operatorname{Re}\inner{e_i}{e_j}=2$ for
+$i\ne j$. For $x\in H$, the numbers
 $\inner x{e_i}$ are the \emph{coefficients} of $x$.
 
 \begin{theorem}[Bessel's inequality]
@@ -78,7 +81,8 @@ $\inner{\sum_kc_ke_k}{e_j}=c_j$.
 \begin{proof}
 For $m<n$, $\norm{\sum_{k=m+1}^nc_ke_k}^2=\sum_{k=m+1}^n\abs{c_k}^2$ by
 Pythagoras, so the partial sums are Cauchy iff $\sum\abs{c_k}^2$ converges;
-$H$ is complete. The norm identity holds for the partial sums and passes to
+$H$ is complete. Let $x$ be the sum. The norm
+identity holds for the partial sums and passes to
 the limit, and so does $\inner{\sum_{k\le n}c_ke_k}{e_j}=c_j$ ($n\ge j$). If
 $\sigma$ is a permutation of $\N$, the series $\sum_kc_{\sigma(k)}e_{\sigma(k)}$
 also converges, to some $y$, and $x-y$ has all coefficients
@@ -129,9 +133,34 @@ $\inner xy=\lim_n\inner{\sum_{k\le n}\inner x{e_k}e_k}y=\sum_k\inner x{e_k}
 all coefficients vanish, $\norm x=0$.
 \end{proof}
 
-The same holds for an uncountable orthonormal family, with sums over $I$
-understood as sums of the countably many non-zero terms (Bessel). An
-orthonormal basis need not be a Hamel basis: in $\ell^2$, the vectors $e_k$
+\begin{corollary}[Arbitrary orthonormal families]
+\label{orthonormal-bases:cor:uncountable}
+Let $(e_i)_{i\in I}$ be an orthonormal family in a Hilbert space $H$, and for
+$x\in H$ let $I_x=\{i:\inner x{e_i}\ne0\}$, a countable set (Bessel). The
+following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $(e_i)$ is an orthonormal basis;
+  \item if $\inner x{e_i}=0$ for all $i$, then $x=0$;
+  \item for every $x$, $x=\sum_{i\in I_x}\inner x{e_i}e_i$, the series
+        converging, to the same sum, for every enumeration of $I_x$;
+  \item $\norm x^2=\sum_{i\in I}\abs{\inner x{e_i}}^2$ for every $x$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $x\in H$, enumerate $I_x$. By Bessel and
+\cref{orthonormal-bases:prop:series}, the series $s_x=\sum_{i\in I_x}\inner
+x{e_i}e_i$ converges, to a sum independent of the enumeration, with
+$\norm{s_x}^2=\sum_{i\in I}\abs{\inner x{e_i}}^2$ and $\inner{s_x}{e_j}=\inner
+x{e_j}$ for $j\in I_x$; for $j\notin I_x$ both sides are $0$, since $e_j$ is
+orthogonal to every partial sum. So $x-s_x$ has all coefficients zero.
+(i)$\Leftrightarrow$(ii) by \cref{inner-products:cor:density}, since
+$\{e_i\}^\perp=(\spn\{e_i\})^\perp$. (ii)$\Rightarrow$(iii): $x-s_x=0$.
+(iii)$\Rightarrow$(iv): $\norm x^2=\norm{s_x}^2$. (iv)$\Rightarrow$(ii): if all
+coefficients vanish, $\norm x=0$.
+\end{proof}
+
+An orthonormal basis need not be a Hamel basis: in $\ell^2$, the vectors $e_k$
 form an orthonormal basis, but $(1,\frac12,\frac13,\dots)$ is not a finite
 linear combination of them.
 
@@ -148,9 +177,9 @@ orthonormal basis is separable.
 of $H$ by inclusion. They exist ($\{x/\norm
 x\}$), and the union of a chain is orthonormal (two of its elements lie in a
 common member of the chain). By Zorn's lemma there is a maximal orthonormal
-set, which is a basis by (i)$\Leftrightarrow$(ii) of
-\cref{orthonormal-bases:thm:onb} (the proof of that equivalence does not
-use countability).
+set $E$. It satisfies (ii) of \cref{orthonormal-bases:cor:uncountable}: if
+$x\ne0$ were orthogonal to every element of $E$, then $E\cup\{x/\norm x\}$
+would be a larger orthonormal set. So $E$ is a basis.
 
 \emph{Separable spaces.} If $(x_n)$ is dense, discard each $x_n$ that is a
 linear combination of the
@@ -160,9 +189,11 @@ they form a countable basis. Any orthonormal basis $(e_i)$ of a separable
 space is countable, since the open balls $\ball{e_i}{1/\sqrt2}$ are
 disjoint and each contains a point of a countable dense set.
 
-\emph{Conversely,} finite rational (or $\Q+i\Q$)
-combinations of a countable orthonormal basis
-are dense.
+\emph{Conversely,} let $(e_k)$ be a countable orthonormal basis. Its span is
+dense. A finite combination $\sum_{k\le n}c_ke_k$ is within $\sum_{k\le
+n}\abs{c_k-q_k}$ of $\sum_{k\le n}q_ke_k$, which is small for suitable
+rational (or $\Q+i\Q$) $q_k$. So the countable set of finite rational
+combinations is dense.
 \end{proof}
 
 \begin{theorem}[Separable Hilbert spaces]
@@ -179,6 +210,15 @@ $U$ is linear, and isometric by Parseval; it preserves inner products by
 (v) of \cref{orthonormal-bases:thm:onb}. It is onto: for $c\in\ell^2$, the
 series $\sum_kc_ke_k$ converges to some $x$ with $Ux=c$
 (\cref{orthonormal-bases:prop:series}).
+
+An infinite-dimensional separable Hilbert space has a countable orthonormal
+basis (\cref{orthonormal-bases:thm:existence}), which is infinite, since
+otherwise $H$ would be the closed span of finitely many vectors, which is
+their span; so the first part applies. An $n$-dimensional inner product space
+has an orthonormal basis $e_1,\dots,e_n$ (Gram--Schmidt applied to a basis),
+and the same argument, with $I=\{1,\dots,n\}$ in
+\cref{orthonormal-bases:thm:onb}, shows that $Ux=(\inner
+x{e_k})_{k\le n}$ is an isometry of $H$ onto $\K^n$ preserving inner products.
 \end{proof}
 
 A linear bijection between Hilbert spaces preserving inner products is a
@@ -209,9 +249,15 @@ themselves.
 \label{orthonormal-bases:def:fejer}
 For $f\in L^1(\mathbb T)$, the \emph{Fejér means} are
 $\sigma_Nf=\frac1{N+1}(S_0f+\dots+S_Nf)$, and the \emph{Fejér kernel} is
-$F_N=\frac1{N+1}(D_0+\dots+D_N)$, so that
-$\sigma_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(t)F_N(x-t)\,dt$.
+$F_N=\frac1{N+1}(D_0+\dots+D_N)$.
 \end{definition}
+
+Averaging the formula $S_nf(x)=\frac1{2\pi}\int_{-\pi}^\pi
+f(t)D_n(x-t)\,dt$ of \cref{completeness-consequences:sec:fourier} over $n\le N$
+gives
+\[
+  \sigma_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(t)F_N(x-t)\,dt .
+\]
 
 \begin{lemma}[The Fejér kernel]
 \label{orthonormal-bases:lem:fejer-kernel}
@@ -219,7 +265,8 @@ For $t\notin2\pi\Z$,
 \[
   F_N(t)=\frac1{N+1}\biggl(\frac{\sin\frac{(N+1)t}2}{\sin\frac t2}\biggr)^2 .
 \]
-Hence $F_N\ge0$, $\frac1{2\pi}\int_{-\pi}^\pi F_N=1$, and for $0<\delta<\pi$,
+and $F_N(0)=\frac1{N+1}\sum_{n\le N}(2n+1)=N+1$. Hence $F_N\ge0$,
+$\frac1{2\pi}\int_{-\pi}^\pi F_N=1$, and for $0<\delta<\pi$,
 $\sup_{\delta\le\abs t\le\pi}F_N(t)\le\frac1{(N+1)\sin^2(\delta/2)}\to0$.
 \end{lemma}
 
@@ -356,8 +403,28 @@ quadrature.
 Let $h=\ind_{[0,1/2)}-\ind_{[1/2,1)}$ and, for $j\ge0$ and $0\le k<2^j$,
 $h_{j,k}(t)=2^{j/2}h(2^jt-k)$, supported on the dyadic interval
 $[k2^{-j},(k+1)2^{-j})$. Together with the constant $\ind$, the $h_{j,k}$
-form an orthonormal basis of $L^2[0,1]$
-(\cref{orthonormal-bases:exr:haar}). Unlike the trigonometric system, the
+form an orthonormal basis of $L^2[0,1]$.
+
+\emph{Orthonormality.} $\abs{h_{j,k}}^2=2^j$ on an interval of length
+$2^{-j}$, so $\norm{h_{j,k}}=1$, and $\int h_{j,k}=0$, so $h_{j,k}\perp\ind$.
+Two functions of the same level $j$ have disjoint supports. If $j<j'$, the
+support of $h_{j',k'}$ is a dyadic interval of length $2^{-j'}\le2^{-j-1}$, so
+it lies inside one half of the support of $h_{j,k}$, where $h_{j,k}$ is
+constant, or outside that support; in both cases $\inner{h_{j',k'}}{h_{j,k}}$
+is a constant times $\int h_{j',k'}=0$.
+
+\emph{Span.} Let $V_J$ be the space of functions constant on each interval
+$[k2^{-J},(k+1)2^{-J})$, of dimension $2^J$. The functions $\ind$ and
+$h_{j,k}$ with $j<J$ lie in $V_J$, and there are $1+\sum_{j<J}2^j=2^J$ of
+them; being orthonormal, they are linearly independent, so they span $V_J$.
+
+\emph{Basis.} Continuous functions are dense in $L^2[0,1]$ (\emph{Measure
+Theory}, Chapter~12). A continuous $g$ is uniformly continuous, so the step
+function equal to $g(k2^{-J})$ on $[k2^{-J},(k+1)2^{-J})$ is uniformly within
+$\eps$ of $g$ for large $J$, hence within $\eps$ in $L^2$. So $\bigcup_JV_J$,
+which is the span of the family, is dense: the family is an orthonormal basis.
+
+Unlike the trigonometric system, the
 Haar functions are localised in space: a coefficient $\inner f{h_{j,k}}$
 only depends on $f$ near the interval of $h_{j,k}$, and is small where $f$ is
 nearly constant. This is the simplest \emph{wavelet} basis; smoother
@@ -474,16 +541,6 @@ $\sum_n\abs{\hat f(n)}<\infty$, and that $S_Nf\to f$ uniformly.
 For $f(t)=t$ on $(-\pi,\pi)$, compute the $L^2(\mathbb T)$ distance from $f$
 to the trigonometric polynomials of degree at most $N$, and show that it is
 asymptotic to $\sqrt{2/N}$.
-\end{exercise}
-
-\begin{exercise}[The Haar basis]
-\label{orthonormal-bases:exr:haar}
-Show that the functions of \cref{orthonormal-bases:ex:haar} are
-orthonormal, that $\ind$ and those of level
-$j<J$ span the space of step functions constant
-on the dyadic intervals of length $2^{-J}$ (so their span is the union of these
-spaces), and that they form an
-orthonormal basis of $L^2[0,1]$.
 \end{exercise}
 
 \begin{exercise}[Perturbing a basis]

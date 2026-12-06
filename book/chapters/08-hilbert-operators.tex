@@ -38,7 +38,7 @@ You will learn:
 \label{hilbert-operators:sec:adjoint}
 % =====================================================================
 
-In this chapter $H$ and $K$ are Hilbert spaces.
+In this chapter $H$, $K$ and $L$ are Hilbert spaces.
 
 \begin{theorem}[The adjoint]
 \label{hilbert-operators:thm:adjoint}
@@ -57,8 +57,13 @@ bounded, and for $S,T\in\Lin(H,K)$, $R\in\Lin(K,L)$, $\lambda\in\K$:
 \begin{proof}
 For fixed $y$, $x\mapsto\inner{Tx}y$ is a bounded linear functional on $H$,
 so by Riesz--Fréchet there is a unique $T^*y\in H$ with $\inner{Tx}y=
-\inner x{T^*y}$. Uniqueness gives the linearity of $T^*$ and the algebraic
-rules; for instance $\inner x{(RT)^*z}=\inner{RTx}z=\inner{Tx}{R^*z}=
+\inner x{T^*y}$. Uniqueness gives the linearity of $T^*$: for all $x$,
+\[
+  \inner x{T^*y+\lambda T^*z}=\inner{Tx}y+\overline\lambda\inner{Tx}z
+  =\inner{Tx}{y+\lambda z},
+\]
+so $T^*(y+\lambda z)=T^*y+\lambda T^*z$. It gives the algebraic rules in the
+same way; for instance $\inner x{(RT)^*z}=\inner{RTx}z=\inner{Tx}{R^*z}=
 \inner x{T^*R^*z}$. Next, $\norm{T^*y}^2=\inner{TT^*y}y\le\norm T
 \norm{T^*y}\norm y$, so $\norm{T^*}\le\norm T$; then $T^{**}=T$ (from
 $\inner{T^*y}x=\overline{\inner x{T^*y}}=\inner y{Tx}$) gives the reverse
@@ -68,7 +73,8 @@ $\norm{Tx}^2=\inner{T^*Tx}x\le\norm{T^*T}\norm x^2$.
 
 The identity $\norm{T^*T}=\norm T^2$ makes $\Lin(H)$ a
 \emph{C$^*$-algebra}; it has no analogue for general Banach spaces. The
-Banach space adjoint $T'\colon\dual K\to\dual H$ of \cref{hahn-banach:def:adjoint}
+Banach space adjoint $T'\colon\dual K\to\dual H$
+of \cref{hahn-banach:def:adjoint}
 and $T^*$ are related by the Riesz--Fréchet maps $\Phi_H\colon y\mapsto
 \inner\cdot y$: $\Phi_HT^*=T'\Phi_K$, since $(T'\inner\cdot y)(x)=\inner{Tx}y=
 \inner x{T^*y}$. Because the $\Phi$'s are conjugate-linear, $T\mapsto T^*$ is
@@ -95,8 +101,10 @@ the converse uses $T^{**}=T$.
 \begin{enumerate}[label=(\alph*)]
   \item A matrix $A\in\K^{m\times n}$ has adjoint the conjugate transpose
         $A^*$.
-  \item On $\ell^2$, the right and left shifts satisfy $R^*=L$ and $L^*=R$,
-        and the diagonal operator with entries $\lambda_k$ has adjoint the
+  \item On $\ell^2$, the right and left shifts satisfy $R^*=L$, since
+        $\inner{Rx}y=\sum_{k\ge2}x_{k-1}\overline{y_k}=\sum_{k\ge1}x_k
+        \overline{y_{k+1}}=\inner x{Ly}$, and $L^*=R^{**}=R$;
+        the diagonal operator with entries $\lambda_k$ has adjoint the
         diagonal operator with entries $\overline{\lambda_k}$.
   \item On $L^2(\mu)$, the multiplication operator $M_\varphi f=\varphi f$ by
         $\varphi\in L^\infty(\mu)$ is bounded with $\norm{M_\varphi}\le
@@ -104,9 +112,20 @@ the converse uses $T^{**}=T$.
         \cref{hilbert-operators:exr:multiplication}), and
         $M_\varphi^*=M_{\overline\varphi}$, since $\int\varphi f\overline g=
         \int f\overline{\overline\varphi g}$.
-  \item An integral operator $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$ on $L^2[a,b]$
-        with continuous kernel $k$ has adjoint the integral operator with
-        kernel $\overline{k(t,s)}$ (\cref{hilbert-operators:exr:integral}).
+  \item Let $k$ be bounded and measurable on $[a,b]^2$ (for instance
+        continuous). The integral operator $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$
+        is bounded on $L^2[a,b]$: by Cauchy--Schwarz, $\abs{(Kf)(s)}^2\le
+        \int_a^b\abs{k(s,t)}^2\,dt\,\norm f_2^2$, and integrating in $s$,
+        $\norm K\le(\int\!\!\int\abs k^2)^{1/2}$. Its adjoint is the integral
+        operator with kernel $\overline{k(t,s)}$. Indeed, for $f,g\in L^2$,
+        the function $k(s,t)f(t)\overline{g(s)}$ is integrable on the square
+        (it is bounded by $\norm k_\infty\abs{f(t)}\abs{g(s)}$, and
+        $f,g\in L^1$), so by Fubini's theorem
+        \[
+          \inner{Kf}g=\int_a^b\!\!\int_a^bk(s,t)f(t)\overline{g(s)}\,dt\,ds
+          =\int_a^bf(t)\,\overline{\int_a^b\overline{k(s,t)}g(s)\,ds}\;dt ,
+        \]
+        and $(K^*g)(t)=\int_a^b\overline{k(s,t)}g(s)\,ds$.
 \end{enumerate}
 \end{example}
 
@@ -122,9 +141,12 @@ An operator $T\in\Lin(H)$ is
 \emph{normal} if $TT^*=T^*T$;
 \emph{unitary} if $T^*T=TT^*=I$;
 \emph{positive}, written $T\ge0$, if $\inner{Tx}x\ge0$ for all $x$.
-An operator $V\in\Lin(H,K)$ is an \emph{isometry} if $V^*V=I$, that is,
-$\inner{Vx}{Vy}=\inner xy$ for all $x$, $y$.
+An operator $V\in\Lin(H,K)$ is an \emph{isometry} if $V^*V=I$.
 \end{definition}
+
+Since $\inner{V^*Vx}y=\inner{Vx}{Vy}$, $V^*V=I$ holds iff $\inner{Vx}{Vy}=
+\inner xy$ for all $x$, $y$, and by polarisation
+(\cref{inner-products:sec:inner}) iff $\norm{Vx}=\norm x$ for all $x$.
 
 Self-adjoint and unitary operators are normal. Diagonal operators on $\ell^2$
 are normal; they are self-adjoint iff all $\lambda_k$ are real, unitary iff
@@ -181,10 +203,13 @@ $\inner{Ty}x=\overline{\inner{Tx}y}$,
   4\operatorname{Re}\inner{Tx}y&=\inner{T(x+y)}{x+y}-\inner{T(x-y)}{x-y}\\
   &\le m\bigl(\norm{x+y}^2+\norm{x-y}^2\bigr)=2m\bigl(\norm x^2+\norm y^2\bigr).
 \end{align*}
-For $\norm x=1$ and $Tx\ne0$, take $y=Tx/\norm{Tx}$: then $4\norm{Tx}\le4m$.
+(we used $\abs{\inner{Tz}z}\le m\norm z^2$, which holds for every $z$ by
+scaling). For $\norm x=1$ and $Tx\ne0$, take $y=Tx/\norm{Tx}$: then
+$\operatorname{Re}\inner{Tx}y=\norm{Tx}$ and $4\norm{Tx}\le4m$.
 So $\norm T\le m$. If $Tx=\lambda x$ with $x\ne0$, then $\lambda\norm x^2=
 \inner{Tx}x$ is real. If also $Ty=\mu y$ with $\mu\ne\lambda$, then
-$\lambda\inner xy=\inner{Tx}y=\inner x{Ty}=\mu\inner xy$, so $\inner xy=0$.
+$\lambda\inner xy=\inner{Tx}y=\inner x{Ty}=\overline\mu\inner xy=\mu\inner
+xy$, as $\mu$ is real; so $\inner xy=0$.
 \end{proof}
 
 \begin{proposition}[Unitary operators]
@@ -207,8 +232,10 @@ and onto.
 
 \begin{example}[Unitary operators]
 \label{hilbert-operators:ex:unitary}
-The bilateral shift $(x_n)_{n\in\Z}\mapsto(x_{n-1})_{n\in\Z}$ on $\ell^2(\Z)$;
-translation $f\mapsto f(\cdot-a)$ on $L^2(\R)$ or $L^2(\mathbb T)$; the
+The bilateral shift $(x_n)_{n\in\Z}\mapsto(x_{n-1})_{n\in\Z}$ on $\ell^2(\Z)$
+and translation $f\mapsto f(\cdot-a)$ on $L^2(\R)$ or $L^2(\mathbb T)$, which
+preserve norms and are onto, with inverses the shift and the translation in
+the opposite direction; the
 Fourier map $f\mapsto\hat f$ of $L^2(\mathbb T)$ onto $\ell^2(\Z)$
 (\cref{orthonormal-bases:thm:trig}), which conjugates translation by $a$ into
 multiplication by $e^{-ina}$ (\cref{hilbert-operators:exr:translation}); and
@@ -221,7 +248,10 @@ $e^{iA}$ for self-adjoint $A$ (\cref{hilbert-operators:sec:quantum}).
 % =====================================================================
 
 For self-adjoint $S$, $T$ we write $S\le T$ if $T-S\ge0$. This is a partial
-order; $0\le T\le I$ means $0\le\inner{Tx}x\le\norm x^2$.
+order: reflexivity and transitivity are clear, and if $S\le T\le S$, then
+$\inner{(T-S)x}x=0$ for all $x$, so $T-S=0$ by
+\cref{hilbert-operators:thm:sa-norm};
+$0\le T\le I$ means $0\le\inner{Tx}x\le\norm x^2$.
 
 \begin{proposition}[Cauchy--Schwarz for positive operators]
 \label{hilbert-operators:prop:positive-cs}
@@ -251,21 +281,35 @@ $B^2=A$), which commutes with every operator commuting with $A$.
 Scaling, we may assume $\norm A\le1$. Then $C=I-A$ satisfies $0\le C\le I$,
 so $\norm C\le1$ by \cref{hilbert-operators:prop:positive-cs}.
 
-\emph{Step 2: the coefficients of the binomial series.}
-The binomial
-series $\sqrt{1-s}=1-\sum_{n\ge1}a_ns^n$ has coefficients $a_n=
-\frac{(2n-2)!}{2^{2n-1}n!(n-1)!}>0$, and $\sum_{n\ge1}a_n=1$. Indeed, for
+\emph{Step 2: the binomial series.}
+Let $a_n=\frac{(2n-2)!}{2^{2n-1}n!(n-1)!}>0$, so that $a_1=\frac12$ and
+$a_{n+1}=\frac{2n-1}{2(n+1)}a_n$. By the ratio test, $g(s)=1-\sum_{n\ge1}a_n
+s^n$ converges for $\abs s<1$, and the recursion is exactly the condition that
+the coefficients of $2(1-s)g'(s)+g(s)$ vanish: $1-2a_1=0$, and
+$2na_n-a_n-2(n+1)a_{n+1}=0$ for $n\ge1$. So $2(1-s)g'=-g$ on $(-1,1)$, and
+$h(s)=g(s)^2/(1-s)$ has $h'=g\bigl(2(1-s)g'+g\bigr)/(1-s)^2=0$ and $h(0)=1$.
+Hence $g(s)^2=1-s$; as $g(0)=1$ and $g$ does not vanish on $[0,1)$, $g(s)=
+\sqrt{1-s}$ there. Next, $\sum_{n\ge1}a_n=1$. Indeed, for
 $0\le s<1$, $\sum_{n\le N}a_ns^n\le1-\sqrt{1-s}\le1$; letting $s\to1$, the
 partial sums $\sum_{n\le N}a_n$ are at most $1$, so the series converges to
 some $L\le1$; and $1-\sqrt{1-s}=\sum_na_ns^n\le L$ gives $L\ge1$ as $s\to1$.
 
 \emph{Step 3: the square root.}
-Hence
-$B=I-\sum_{n\ge1}a_nC^n$ converges absolutely in $\Lin(H)$. The Cauchy
-product argument of \cref{operators:exr:exp} (valid because the series
-converge absolutely and all terms are powers of $C$, which commute), together
-with the identity $(1-\sum a_ns^n)^2=1-s$ of power series, gives
-$B^2=I-C=A$. $B$ is self-adjoint, and for $\norm x=1$,
+Hence $B=I-\sum_{n\ge1}a_nC^n$ converges absolutely in $\Lin(H)$. Write
+$B=\sum_{n\ge0}x_n$ with $x_0=I$, $x_n=-a_nC^n$, and $c_0=1$, $c_n=-a_n$, so
+that $\norm{x_n}\le\abs{c_n}$ and $\sum_n\abs{c_n}=2$. As the $x_n$ commute,
+$\bigl(\sum_{j\le N}x_j\bigr)^2-\sum_{n\le N}\sum_{j+k=n}x_jx_k$ is the sum
+of the $x_jx_k$ with $j,k\le N<j+k$, of norm at most
+\[
+  \Bigl(\sum_{j\le N}\abs{c_j}\Bigr)^2-\sum_{j+k\le N}\abs{c_j}\abs{c_k}
+  \le\Bigl(\sum_{j\le N}\abs{c_j}\Bigr)^2
+   -\Bigl(\sum_{j\le N/2}\abs{c_j}\Bigr)^2\to0 .
+\]
+So $B^2=\sum_n\bigl(\sum_{j+k=n}c_jc_k\bigr)C^n$. The inner sums are the
+coefficients of $g(s)^2=1-s$ (the Cauchy product of the absolutely convergent
+series of $g$ with itself, for $\abs s<1$), that is, $1$, $-1$, then $0$.
+So $B^2=I-C=A$. Each partial sum is self-adjoint, as $C$ is, and so is $B$,
+by continuity of $T\mapsto T^*$. For $\norm x=1$,
 \[
   \inner{Bx}x=1-\sum_{n\ge1}a_n\inner{C^nx}x\ge1-\sum_{n\ge1}a_n=0,
 \]
@@ -276,7 +320,11 @@ If $TA=AT$, then $TC=CT$, so $T$
 commutes with every partial sum, hence with $B$.
 \end{proof}
 
-The positive square root is unique; we prove this for compact operators in
+We write $A^{1/2}$ for the operator $B$ constructed in the proof (with the
+scaling of Step~1 undone: $A^{1/2}=\norm A^{1/2}(A/\norm A)^{1/2}$ if
+$A\ne0$). It is in fact the only positive square root of $A$ (Reed and
+Simon, \emph{Methods of Modern Mathematical Physics~I}, Theorem~VI.9); we
+prove this for compact operators in
 \cref{ch:spectral-theorem}, where it is also computed from the spectral
 decomposition. We write $\abs T=(T^*T)^{1/2}$; then $\norm{\abs Tx}=\norm{Tx}$,
 since $\norm{\abs Tx}^2=\inner{T^*Tx}x$.
@@ -285,6 +333,39 @@ By \cref{inner-products:prop:orthogonal-projections}, the orthogonal
 projections are the operators with $P=P^2=P^*$. They are positive
 ($\inner{Px}x=\norm{Px}^2$), and for two of them, $P\le Q$ iff
 $\Ran P\subseteq\Ran Q$ (\cref{hilbert-operators:exr:projections}).
+
+\begin{proposition}[Tikhonov regularisation]
+\label{hilbert-operators:prop:tikhonov}
+Let $T\in\Lin(H,K)$, $y\in K$ and $\alpha>0$. Then $T^*T+\alpha I$ is
+invertible with $\norm{(T^*T+\alpha I)^{-1}}\le\frac1\alpha$,
+$x_\alpha=(T^*T+\alpha I)^{-1}T^*y$ is the unique minimiser of
+$\norm{Tx-y}^2+\alpha\norm x^2$, and $\norm{x_\alpha}\le\frac1{2\sqrt\alpha}
+\norm y$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: invertibility.} Let $S=T^*T+\alpha I$, self-adjoint with
+$\inner{Sx}x=\norm{Tx}^2+\alpha\norm x^2\ge\alpha\norm x^2$. By
+Cauchy--Schwarz $\norm{Sx}\ge\alpha\norm x$, so $S$ is bounded below:
+injective with closed range (\cref{operators:prop:kernel-range}). Its range is
+dense since $(\Ran S)^\perp=\Ker S^*=\Ker S=\{0\}$
+(\cref{hilbert-operators:prop:ker-ran}). So $S$ is invertible, with
+$\norm{S^{-1}}\le\frac1\alpha$.
+
+\emph{Step 2: the minimiser.} Let $J(x)=\norm{Tx-y}^2+\alpha\norm x^2$.
+Expanding, and using $Sx_\alpha=T^*y$,
+\[
+  J(x_\alpha+h)-J(x_\alpha)=2\operatorname{Re}\inner{Sx_\alpha-T^*y}h
+  +\norm{Th}^2+\alpha\norm h^2=\norm{Th}^2+\alpha\norm h^2,
+\]
+which is positive for $h\ne0$. So $x_\alpha$ is the unique minimiser.
+
+\emph{Step 3: the bound.} Taking the inner product of $Sx_\alpha=T^*y$ with
+$x_\alpha$ gives $\norm{Tx_\alpha}^2+\alpha\norm{x_\alpha}^2=\inner
+y{Tx_\alpha}\le\norm y\norm{Tx_\alpha}$. Hence $\alpha\norm{x_\alpha}^2\le
+u\norm y-u^2$ with $u=\norm{Tx_\alpha}$, and the right side is at most
+$\frac14\norm y^2$. So $\norm{x_\alpha}\le\frac{\norm y}{2\sqrt\alpha}$.
+\end{proof}
 
 % =====================================================================
 \section{A glimpse of quantum mechanics}
@@ -321,8 +402,10 @@ $\inner{[A,B]\psi}\psi=\inner{B_0\psi}{A_0\psi}-\inner{A_0\psi}{B_0\psi}=
 Square both sides.
 \end{proof}
 
-Position $Q$ and momentum $P$ satisfy $[Q,P]=i\hbar I$, which gives
-Heisenberg's inequality $\Delta Q\,\Delta P\ge\hbar/2$. But no bounded
+Position $Q$ and momentum $P$ satisfy $[Q,P]=i\hbar I$, where $\hbar$ is the
+reduced Planck constant. Formally, with $\Delta A=\operatorname{Var}_\psi
+(A)^{1/2}$, the theorem then gives Heisenberg's inequality $\Delta Q\,\Delta
+P\ge\hbar/2$; but it does not apply as stated, since no bounded
 operators can satisfy $[Q,P]=cI$ with $c\ne0$
 (\cref{hilbert-operators:exr:commutator}): position and momentum on
 $L^2(\R)$, $(Q\psi)(x)=x\psi(x)$ and $P\psi=-i\hbar\psi'$, are
@@ -331,10 +414,13 @@ theory is beyond this book (Sasane, Section~4.7; Jacob \& Evans, Chapter~9).
 
 Time evolution is governed by the energy observable, the Hamiltonian $H_0$,
 through the Schrödinger equation $i\hbar\psi'(t)=H_0\psi(t)$. When $H_0$ is
-bounded, the solution is $\psi(t)=U(t)\psi(0)$ with $U(t)=e^{-itH_0/\hbar}$,
-defined by the exponential series (\cref{operators:def:exp}). Since
-$(e^{-itH_0})^*=e^{itH_0^*}=e^{itH_0}$ and these commute, $U(t)$ is unitary:
-probabilities $\norm{\psi(t)}^2=1$ are conserved.
+bounded, a solution is $\psi(t)=U(t)\psi(0)$ with $U(t)=e^{-itH_0/\hbar}$,
+defined by the exponential series (\cref{operators:def:exp}), by
+\cref{operators:prop:exp}~(ii). Taking adjoints term by term in the series
+(the adjoint is continuous and conjugate-linear), $U(t)^*=e^{itH_0^*/\hbar}=
+e^{itH_0/\hbar}$; this commutes with $U(t)$, so by
+\cref{operators:prop:exp}~(i), $U(t)^*U(t)=U(t)U(t)^*=e^0=I$: $U(t)$ is
+unitary, and probabilities $\norm{\psi(t)}^2=1$ are conserved.
 
 \begin{mlthread}[Symmetric and orthogonal operators in learning]
 Self-adjoint positive operators are everywhere in machine learning. The
@@ -346,7 +432,7 @@ The infinite-dimensional versions, covariance operators of random functions
 and integral operators of kernels, are the subject of
 \cref{ch:rkhs,ch:spectral-theorem}. Tikhonov regularisation replaces
 $(A^*A)^{-1}A^*$ by $(A^*A+\alpha I)^{-1}A^*$, whose norm is at most
-$1/(2\sqrt\alpha)$ (\cref{hilbert-operators:exr:tikhonov}). Unitary and
+$1/(2\sqrt\alpha)$ (\cref{hilbert-operators:prop:tikhonov}). Unitary and
 orthogonal operators preserve norms; recurrent networks with orthogonal or
 unitary recurrence matrices avoid the exponential growth or decay of signals
 and gradients through many time steps, and orthogonal layers make
@@ -358,7 +444,8 @@ normalising flows easy to invert, since $U^{-1}=U^*$.
 \textbf{Sasane.} His Section~4.6: adjoints (Theorem~4.11, matrices in
 Example~4.14, shifts in Example~4.15, properties in Theorems~4.12, 4.13 and
 Corollary~4.2), orthogonal projections (Theorem~4.14, Exercise~4.35),
-self-adjoint operators: real spectrum and orthogonal eigenvectors (Theorems~4.15,
+self-adjoint operators: real spectrum and
+orthogonal eigenvectors (Theorems~4.15,
 4.16; the norm formula is his Lemma~5.1), unitary
 operators (Exercise~4.46) and the Cayley transform (Exercise~4.47); his
 Section~4.7 on quantum mechanics treats position and momentum, the
@@ -394,11 +481,9 @@ operators.
 
 \begin{exercise}[Adjoints of integral operators]
 \label{hilbert-operators:exr:integral}
-Let $k$ be continuous on $[a,b]^2$. Show that $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$
-defines a bounded operator on $L^2[a,b]$ with $\norm K\le
-(\int\!\!\int\abs k^2)^{1/2}$, and that $K^*$ is the integral operator with
-kernel $\overline{k(t,s)}$. When is $K$ self-adjoint? Compute $V^*$ for the
-Volterra operator.
+Let $k$ be continuous on $[a,b]^2$ and $K$ the integral operator of
+\cref{hilbert-operators:ex:adjoints}~(d). When is $K$ self-adjoint? Compute
+$V^*$ for the Volterra operator.
 \end{exercise}
 
 \begin{exercise}[Multiplication operators]
@@ -420,15 +505,6 @@ Let $T\colon H\to H$ be linear (not assumed bounded) with $\inner{Tx}y=
 Let $A$, $B$ be bounded operators on a normed space with $AB-BA=I$. Show by
 induction that $AB^n-B^nA=nB^{n-1}$, deduce $n\norm{B^{n-1}}\le2\norm A
 \norm B\norm{B^{n-1}}$, and conclude that this is impossible.
-\end{exercise}
-
-\begin{exercise}[Tikhonov regularisation]
-\label{hilbert-operators:exr:tikhonov}
-Let $T\in\Lin(H,K)$, $y\in K$ and $\alpha>0$. Show that $T^*T+\alpha I$ is
-invertible with $\norm{(T^*T+\alpha I)^{-1}}\le\frac1\alpha$, that
-$x_\alpha=(T^*T+\alpha I)^{-1}T^*y$ is the unique minimiser of
-$\norm{Tx-y}^2+\alpha\norm x^2$, and that $\norm{x_\alpha}\le\frac1{2\sqrt\alpha}
-\norm y$.
 \end{exercise}
 
 \begin{exercise}[Translation and Fourier coefficients]

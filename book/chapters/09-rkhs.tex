@@ -102,8 +102,10 @@ diagonal $u_l$; each $D_lBD_l$ is positive semidefinite
 \label{rkhs:ex:kernels}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item The \emph{linear kernel} $x^\top y$ and the \emph{polynomial kernels}
-        $(c+x^\top y)^m$, $c\ge0$, $m\in\N$, on $\R^d$, by (i) and (iii).
+  \item The \emph{linear kernel} $x^\top y$, by \cref{rkhs:prop:feature}
+        with the feature map $x\mapsto x$; the constant kernel $c\ge0$, since
+        $\sum_{i,j}c_ic_jc=c(\sum_ic_i)^2\ge0$; and so, by (i) and (iii), the
+        \emph{polynomial kernels} $(c+x^\top y)^m$, $m\in\N$, on $\R^d$.
   \item The \emph{Gaussian kernel} $k(x,y)=\exp(-\norm{x-y}^2/2\sigma^2)$ on
         $\R^d$: write it as $f(x)\exp(x^\top y/\sigma^2)f(y)$ with
         $f(x)=\exp(-\norm x^2/2\sigma^2)$, and apply (v) and (iv).
@@ -111,7 +113,11 @@ diagonal $u_l$; each $D_lBD_l$ is positive semidefinite
         {\ind_{[0,t]}}_{L^2}$, so \cref{rkhs:prop:feature} applies. It is the
         covariance of Brownian motion.
   \item The \emph{Laplacian kernel} $\exp(-\norm{x-y}/\sigma)$ and the
-        Matérn kernels, by Bochner's theorem (\cref{rkhs:thm:bochner}).
+        Matérn kernels, by Bochner's theorem (\cref{rkhs:thm:bochner}): in
+        dimension one, $e^{-\abs z/\sigma}=\int_\R e^{i\omega z}
+        \frac{\sigma\,d\omega}{\pi(1+\sigma^2\omega^2)}$; for the spectral
+        measures in general, see Rasmussen and Williams, \emph{Gaussian
+        Processes for Machine Learning}, Section~4.2.1.
 \end{enumerate}
 \end{example}
 
@@ -158,8 +164,10 @@ $x$ means $f(x)=0$ for all $x$.
         $f(0)=0$ and $f'\in L^2[0,1]$, with $\inner fg=\int_0^1f'g'$. The map
         $f\mapsto f'$ is an isometry of $H$ onto $L^2[0,1]$ (its inverse is
         $g\mapsto\int_0^tg$, \emph{Measure Theory}, Chapter~10), so $H$ is a
-        Hilbert space. For $t\in[0,1]$, $f(t)=\int_0^1f'\ind_{[0,t]}=\inner f{k_t}$
-        where $k_t'=\ind_{[0,t]}$, $k_t(0)=0$, that is $k_t(s)=\min(s,t)$. So $H$
+        Hilbert space. For $t\in[0,1]$,
+        $f(t)=\int_0^1f'\ind_{[0,t]}=\inner f{k_t}$
+        where $k_t'=\ind_{[0,t]}$, $k_t(0)=0$,
+        that is $k_t(s)=\min(s,t)$. So $H$
         is the RKHS of the Brownian motion kernel; it is a first Sobolev
         space.
   \item If $(e_j)$ is an orthonormal basis of an RKHS, then
@@ -193,7 +201,7 @@ $\abs{f(x)}\le\inner ff^{1/2}k(x,x)^{1/2}$; if $\inner ff=0$, then $f=0$. So
 $H_0$ is an inner product space.
 
 \emph{Completion.} Let $F$ be the completion of $H_0$, a Hilbert space
-containing $H_0$ as a dense subspace (\cref{inner-products:exr:completion}).
+containing $H_0$ as a dense subspace (\cref{inner-products:prop:completion}).
 For $u\in F$ let $(Ju)(x)=\inner u{k_x}_F$. The map $J$ from $F$ to functions
 on $E$ is linear, it is the identity on $H_0$ (reproducing property), and it is
 injective: if $\inner u{k_x}=0$ for all $x$, then $u$ is orthogonal to the
@@ -219,6 +227,26 @@ the linear kernel on $\R^d$, $H_k$ is the space of linear functions
 $x\mapsto w^\top x$ with norm $\norm w$; for the Gaussian kernel, $H_k$ is an
 infinite-dimensional space of real-analytic functions.
 
+\begin{example}[The Brownian bridge kernel]
+\label{rkhs:ex:bridge}
+Let $H$ be the space of absolutely continuous $f$ on $[0,1]$ with
+$f(0)=f(1)=0$ and $f'\in L^2$, with $\inner fg=\int_0^1f'g'$. Then $H$ is an
+RKHS with kernel $k(s,t)=\min(s,t)-st$. Indeed, an absolutely continuous $f$
+with $f(0)=0$ satisfies $f(t)=\int_0^tf'$ (\emph{Measure Theory},
+Chapter~10), so $f(1)=0$ means $\int_0^1f'=0$. Hence $f\mapsto f'$ is an
+isometry of $H$ onto $L_0=\{g\in L^2[0,1]:\int_0^1g=0\}$ (onto, because for
+$g\in L_0$ the function $t\mapsto\int_0^tg$ is in $H$). $L_0=\{\ind\}^\perp$
+is a closed subspace of $L^2$, so $H$ is a Hilbert space. For $f\in H$ and
+$t\in[0,1]$, using $f'\perp\ind$,
+\[
+  f(t)=\int_0^1f'\ind_{[0,t]}=\int_0^1f'\bigl(\ind_{[0,t]}-t\bigr)
+  =\inner f{k_t},
+\]
+where $k_t$ is the element of $H$ with $k_t'=\ind_{[0,t]}-t$, which lies in
+$L_0$. Integrating from $0$, $k_t(s)=\min(s,t)-ts$; it vanishes at $0$ and
+$1$. So evaluations are continuous and the kernel is $\min(s,t)-st$.
+\end{example}
+
 % =====================================================================
 \section{The representer theorem}
 \label{rkhs:sec:representer}
@@ -231,8 +259,10 @@ values $f(x_i)$ and its norm.
 \begin{theorem}[Representer theorem]
 \label{rkhs:thm:representer}
 Let $H$ be an RKHS with kernel $k$, $x_1,\dots,x_n\in E$,
-$L\colon\R^n\to\R\cup\{+\infty\}$ any function, and $\Omega\colon[0,\infty)\to\R$
-strictly increasing. If $J$ below is not identically $+\infty$, every minimiser of
+$L\colon\R^n\to\R\cup\{+\infty\}$ any
+function, and $\Omega\colon[0,\infty)\to\R$
+strictly increasing. If $J$ below is not
+identically $+\infty$, every minimiser of
 \[
   J(f)=L\bigl(f(x_1),\dots,f(x_n)\bigr)+\Omega(\norm f_H)
 \]
@@ -243,7 +273,8 @@ it has the form $f=\sum_i\alpha_ik_{x_i}$.
 \begin{proof}
 Write $f=P_Mf+g$ with $g\perp M$. Then $f(x_i)=\inner f{k_{x_i}}=
 \inner{P_Mf}{k_{x_i}}=(P_Mf)(x_i)$, so the first term of $J$ is the same for $f$
-and $P_Mf$, while $\norm f^2=\norm{P_Mf}^2+\norm g^2$. If $g\ne0$,
+and $P_Mf$, while $\norm f^2=\norm{P_Mf}^2+\norm g^2$. Let $f$ be a minimiser;
+$J(f)$ is finite, as $J$ is not identically $+\infty$. If $g\ne0$,
 $\Omega(\norm{P_Mf})<\Omega(\norm f)$ and $J(P_Mf)<J(f)$; so a minimiser has
 $g=0$.
 \end{proof}
@@ -271,9 +302,10 @@ Let $S\colon H\to\R^n$ be the \emph{sampling operator} $Sf=(f(x_i))_i$,
 bounded since evaluations are. Its adjoint is $S^*c=\sum_ic_ik_{x_i}$, because
 $\inner{Sf}c=\sum_ic_if(x_i)=\inner f{\sum_ic_ik_{x_i}}_H$; hence $SS^*=K$. The
 problem is to minimise $\norm{Sf-y}^2+\lambda\norm f^2$, whose unique solution
-is $f=(S^*S+\lambda I)^{-1}S^*y$ by \cref{hilbert-operators:exr:tikhonov}.
+is $f=(S^*S+\lambda I)^{-1}S^*y$ by \cref{hilbert-operators:prop:tikhonov}.
 From $(S^*S+\lambda I)S^*=S^*(SS^*+\lambda I)$, and since $K+\lambda I$ is
-invertible ($K\ge0$), we get $(S^*S+\lambda I)^{-1}S^*=S^*(K+\lambda I)^{-1}$. So
+invertible ($K\ge0$), we get
+$(S^*S+\lambda I)^{-1}S^*=S^*(K+\lambda I)^{-1}$. So
 $f=S^*\alpha$ with $\alpha=(K+\lambda I)^{-1}y$, and $f(x)=\inner f{k_x}=
 \sum_i\alpha_ik(x_i,x)$.
 \end{proof}
@@ -327,10 +359,14 @@ becomes a convex quadratic program in $(\alpha,b)$. Its Lagrangian dual
 $\alpha_i=\beta_iy_i$ with $0\le\beta_i\le\frac1{2n\lambda}$, and that
 $\beta_i=0$ for every point classified with margin $y_i(f(x_i)+b)>1$: only
 the \emph{support vectors}, the points on or inside the margin, enter the
-classifier $x\mapsto\operatorname{sign}(f(x)+b)$. Existence of a minimiser in
-$H$ follows from \cref{weak-topologies:thm:minimiser} (the objective is convex,
-continuous and coercive in $f$), or directly from the finite-dimensional
-reduction.
+classifier $x\mapsto\operatorname{sign}(f(x)+b)$. For fixed $b$, a minimiser
+in $H$ exists by \cref{weak-topologies:thm:minimiser}: the objective is convex,
+continuous and coercive in $f$. If both labels occur, a minimiser in $(f,b)$
+exists by the same theorem on the Hilbert space $H\times\R$: with
+$C=\max_i\sqrt{k(x_i,x_i)}$, a point whose label has the sign opposite to
+that of $b$ contributes at least $(1+\abs b-C\norm f)/n$, so the objective is
+at least $(1+\abs b-C\norm f)/n+\lambda\norm f^2$, which tends to $\infty$ as
+$\norm f+\abs b\to\infty$.
 
 % =====================================================================
 \section{Embedding probability distributions}
@@ -339,7 +375,8 @@ reduction.
 
 Let $E$ be a measurable space, $k$ a bounded measurable positive definite
 kernel whose RKHS $H$ consists of measurable functions, and $P$ a probability
-measure on $E$. For $f\in H$, $\abs{f(x)}\le\norm f\sqrt{k(x,x)}\le\norm fC$ with
+measure on $E$. For $f\in H$,
+$\abs{f(x)}\le\norm f\sqrt{k(x,x)}\le\norm fC$ with
 $C=\sup_x\sqrt{k(x,x)}$,
 so $f\mapsto\mathbb E_Pf=\int f\,dP$ is a bounded linear functional on $H$. By
 Riesz--Fréchet there is a unique $\mu_P\in H$, the \emph{kernel mean
@@ -410,7 +447,7 @@ Suzuki, Section~1.5. Up to normalisation, $\Lambda$ is the distribution of a
 random frequency $\omega$, and $\varphi(z)/\varphi(0)$ is its characteristic
 function. For the Gaussian kernel, $\Lambda$ is the Gaussian $N(0,\sigma^{-2}I)$
 (\cref{rkhs:exr:rff}); for the Laplacian kernel in dimension one, it is a
-Cauchy distribution.
+Cauchy distribution (\cref{rkhs:ex:kernels}~(d)).
 
 Since $\varphi$ is real and even, with $\varphi(0)=1$,
 $\varphi(x-y)=\mathbb E_\omega\cos(\omega^\top(x-y))$, and with $b$ uniform
@@ -419,7 +456,8 @@ on $[0,2\pi]$ and independent of $\omega$,
   \varphi(x-y)=\mathbb E\bigl[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)\bigr].
 \]
 \emph{Random Fourier features} draw $(\omega_j,b_j)$, $j=1,\dots,D$, and use
-the explicit feature map $z(x)=\sqrt{2/D}\,(\cos(\omega_j^\top x+b_j))_{j\le D}$,
+the explicit feature map
+$z(x)=\sqrt{2/D}\,(\cos(\omega_j^\top x+b_j))_{j\le D}$,
 for which $z(x)^\top z(y)$ is an unbiased Monte Carlo estimate of $k(x,y)$,
 with error of order $D^{-1/2}$. A linear method on these $D$ features
 approximates the kernel method at a cost linear, rather than cubic, in the
@@ -490,13 +528,6 @@ dual.
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
-\begin{exercise}[The Brownian bridge kernel]
-\label{rkhs:exr:bridge}
-Let $H$ be the space of absolutely continuous $f$ on $[0,1]$ with
-$f(0)=f(1)=0$ and $f'\in L^2$, with $\inner fg=\int_0^1f'g'$. Show that $H$ is
-an RKHS with kernel $k(s,t)=\min(s,t)-st$.
-\end{exercise}
-
 \begin{exercise}[RKHS from a feature map]
 \label{rkhs:exr:feature-rkhs}
 Let $k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$. Show that $W\colon w\mapsto f_w$,
@@ -543,7 +574,8 @@ $\gamma>0$.
 \begin{exercise}[Random features for the Gaussian kernel]
 \label{rkhs:exr:rff}
 Let $\omega\sim N(0,\sigma^{-2}I_d)$ and $b$ uniform on $[0,2\pi]$,
-independent. Show that $\mathbb E\cos(\omega^\top z)=e^{-\norm z^2/2\sigma^2}$ and
+independent. Show that
+$\mathbb E\cos(\omega^\top z)=e^{-\norm z^2/2\sigma^2}$ and
 that $\mathbb E[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)]=
 e^{-\norm{x-y}^2/2\sigma^2}$.
 \end{exercise}

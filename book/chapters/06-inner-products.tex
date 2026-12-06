@@ -117,6 +117,29 @@ J.~von Neumann, \emph{Ann.\ of Math.}~36, 1935; for real scalars, see
 \cref{inner-products:exr:jvn}); it fails in $\ell^p$ for $p\ne2$
 (\cref{inner-products:exr:lp}) and in $\Cont[0,1]$ with the supremum norm.
 
+\begin{proposition}[Completion of an inner product space]
+\label{inner-products:prop:completion}
+The completion $\widehat H$ of an inner product space $H$
+(\cref{hahn-banach:thm:embedding}) is a Hilbert space whose inner product
+extends that of $H$.
+\end{proposition}
+
+\begin{proof}
+Identify $H$ with its dense image in $\widehat H$. For $x,y\in\widehat H$
+choose $x_n\to x$, $y_n\to y$ in $H$. Then
+\[
+  \abs{\inner{x_n}{y_n}-\inner{x_m}{y_m}}\le\norm{x_n-x_m}\norm{y_n}
+  +\norm{x_m}\norm{y_n-y_m},
+\]
+and the sequences are bounded, so $(\inner{x_n}{y_n})$ is Cauchy; the same
+estimate shows that its limit, which we call $\inner xy$, does not depend on
+the approximating sequences, and that it agrees with the original inner
+product on $H$. Linearity in the first argument and conjugate symmetry pass
+to the limit, and $\inner xx=\lim\norm{x_n}^2=\norm x^2$, which is positive
+for $x\ne0$. So the complete norm of $\widehat H$ is induced by an inner
+product.
+\end{proof}
+
 % =====================================================================
 \section{Orthogonality}
 \label{inner-products:sec:orthogonality}
@@ -639,9 +662,3 @@ form and $f\in H$. Show that the solution $u$ of the Lax--Milgram theorem is
 the unique minimiser of $E(v)=\frac12a(v,v)-\inner fv$.
 \end{exercise}
 
-\begin{exercise}[Completion of an inner product space]
-\label{inner-products:exr:completion}
-Show that the completion of an inner product space
-(\cref{hahn-banach:thm:embedding}) is a Hilbert space whose inner product
-extends the original one.
-\end{exercise}

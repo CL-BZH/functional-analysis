@@ -3,21 +3,8 @@
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:integral}
-For $f\in L^2[a,b]$ and $s\in[a,b]$, Cauchy--Schwarz gives
-$\abs{(Kf)(s)}^2\le\int_a^b\abs{k(s,t)}^2\,dt\,\norm f_2^2$. $Kf$ is
-continuous: $\abs{(Kf)(s)-(Kf)(s')}\le\sup_t\abs{k(s,t)-k(s',t)}\norm f_1$,
-and $k$ is uniformly continuous. Integrating in $s$,
-$\norm{Kf}_2^2\le\int\!\!\int\abs k^2\cdot\norm f_2^2$.
-
-For $f,g\in L^2$, the function $(s,t)\mapsto k(s,t)f(t)\overline{g(s)}$ is
-integrable on the square (it is bounded by $\norm k_\infty\abs{f(t)}
-\abs{g(s)}$, and $f,g\in L^1$), so by Fubini
-\[
-  \inner{Kf}g=\int_a^b\!\!\int_a^bk(s,t)f(t)\overline{g(s)}\,dt\,ds
-  =\int_a^bf(t)\,\overline{\int_a^b\overline{k(s,t)}g(s)\,ds}\;dt .
-\]
-So $(K^*g)(t)=\int_a^b\overline{k(s,t)}g(s)\,ds$: renaming the variables,
-$K^*$ has kernel $k^*(s,t)=\overline{k(t,s)}$.
+By Example~\ref*{book-hilbert-operators:ex:adjoints}~(d), $K^*$ has kernel
+$k^*(s,t)=\overline{k(t,s)}$.
 
 $K$ is self-adjoint iff $k(s,t)=\overline{k(t,s)}$ for all $s$, $t$. The
 condition is sufficient by the formula. Conversely, if $K=K^*$, the
@@ -28,8 +15,8 @@ Stone--Weierstrass (\emph{Topology}, Chapter~22), so $\int\!\!\int h\varphi=0$
 for every continuous $\varphi$, in particular for $\varphi=\overline h$; hence
 $h=0$.
 
-The Fubini computation only uses that the kernel is bounded and measurable,
-so it applies to the Volterra operator, with kernel $\ind_{t\le s}$:
+The example allows bounded measurable kernels, so it applies to the Volterra
+operator, with kernel $\ind_{t\le s}$:
 $(V^*g)(t)=\int_t^bg(s)\,ds$.
 
 % ---------------------------------------------------------------------
@@ -78,33 +65,13 @@ $B^m=0$ (note $B^0=I\ne0$, the space being non-zero); then
 $mB^{m-1}=AB^m-B^mA=0$, contradicting $B^{m-1}\ne0$.
 
 % ---------------------------------------------------------------------
-\solution{hilbert-operators:exr:tikhonov}
-Let $S=T^*T+\alpha I$, self-adjoint with $\inner{Sx}x=\norm{Tx}^2+\alpha\norm x^2
-\ge\alpha\norm x^2$. By Cauchy--Schwarz $\norm{Sx}\ge\alpha\norm x$, so $S$ is
-bounded below: injective with closed range. Its range is dense since
-$(\Ran S)^\perp=\Ker S^*=\Ker S=\{0\}$. So $S$ is invertible, with
-$\norm{S^{-1}}\le\frac1\alpha$.
-
-Let $J(x)=\norm{Tx-y}^2+\alpha\norm x^2$. Expanding,
-\[
-  J(x_\alpha+h)-J(x_\alpha)=2\operatorname{Re}\inner{Sx_\alpha-T^*y}h
-  +\norm{Th}^2+\alpha\norm h^2=\norm{Th}^2+\alpha\norm h^2,
-\]
-which is positive for $h\ne0$. So $x_\alpha$ is the unique minimiser.
-
-Finally, $Sx_\alpha=T^*y$ gives, after taking the inner product with
-$x_\alpha$, $\norm{Tx_\alpha}^2+\alpha\norm{x_\alpha}^2=\inner y{Tx_\alpha}\le
-\norm y\norm{Tx_\alpha}$. Hence $\alpha\norm{x_\alpha}^2\le u\norm y-u^2$ with
-$u=\norm{Tx_\alpha}$, and the right side is at most $\frac14\norm y^2$. So
-$\norm{x_\alpha}\le\frac{\norm y}{2\sqrt\alpha}$.
-
-% ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:translation}
 By periodicity and translation invariance of Lebesgue measure,
 \[
   \int_{-\pi}^\pi\abs{f(t-a)}^2\,dt=\int_{-\pi}^\pi\abs{f(t)}^2\,dt,
 \]
-so $\tau_a$ is an isometry, and it is onto with inverse $\tau_{-a}$; hence it is unitary.
+so $\tau_a$ is an isometry, and it is onto
+with inverse $\tau_{-a}$; hence it is unitary.
 Substituting $u=t-a$,
 \[
   \widehat{\tau_af}(n)=\frac1{2\pi}\int_{-\pi}^\pi f(u)e^{-in(u+a)}\,du
@@ -121,7 +88,8 @@ Since $\inner{Px}x=\norm{Px}^2$, $P\le Q$ is equivalent to $\norm{Px}\le
 \norm{Qx}$ for all $x$. If this holds and $x\in\Ran P$, then $\norm x=
 \norm{Px}\le\norm{Qx}\le\norm x$, so $\norm{x-Qx}^2=\norm x^2-\norm{Qx}^2=0$ and
 $x\in\Ran Q$. If $\Ran P\subseteq\Ran Q$, then $QPx=Px$ for all $x$. If $QP=P$,
-taking adjoints gives $PQ=P$. If $PQ=P$, then $\norm{Px}=\norm{PQx}\le\norm{Qx}$.
+taking adjoints gives $PQ=P$. If $PQ=P$,
+then $\norm{Px}=\norm{PQx}\le\norm{Qx}$.
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:pauli}
