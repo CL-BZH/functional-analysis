@@ -1,0 +1,121 @@
+% Essentials of Chapter 16: Optimal Control
+\esschapter{ch:optimal-control}{Optimal Control}{A linear system is
+controllable exactly when Kalman's rank condition holds, and the cheapest
+control is a least squares solution given by the Gramian. For nonlinear
+systems, the adjoint (costate) equation gives the gradient of the cost and
+Pontryagin's conditions; Hamilton--Jacobi--Bellman verifies optimality, and
+the linear--quadratic regulator is solved by a Riccati equation.}
+
+\esssection{Linear systems and controllability}
+
+\begin{essdef}[3]{Linear control system; controllability}{optimal-control:def:controllable}
+A linear control system is $x'=Ax+Bu$, $x(0)=x_0$, with $A\in\R^{n\times
+n}$, $B\in\R^{n\times m}$; its solution is given by the variation of
+constants formula $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu(s)\,ds$. It is
+controllable on $[0,T]$ if for
+all $x_0,x_f\in\R^n$ some $u\in L^2([0,T],\R^m)$ gives $x(T)=x_f$. The
+controllability Gramian is $W_T=\int_0^Te^{(T-s)A}BB^\top e^{(T-s)
+A^\top}ds$.
+\end{essdef}
+
+\begin{essthm}[3]{Kalman's criterion}{optimal-control:thm:kalman}
+For the linear system $x'=Ax+Bu$ and every $T>0$, the following are
+equivalent: it is controllable
+on $[0,T]$; the Gramian $W_T=\int_0^Te^{(T-s)A}BB^\top e^{(T-s)A^\top}ds$
+is invertible; the $n\times nm$ matrix $[B\ AB\ \cdots\
+A^{n-1}B]$ has rank $n$. So controllability does not depend on $T$.
+\end{essthm}
+
+\begin{essthm}[3]{Minimum-energy control}{optimal-control:prop:min-energy}
+If $x'=Ax+Bu$ is controllable, the control steering $x_0$ to $x_f$ in time
+$T$ with the smallest energy $\int_0^T\norm u^2$ is $u(s)=B^\top
+e^{(T-s)A^\top}W_T^{-1}y$, with $y=x_f-e^{TA}x_0$, and its energy is
+$y^\top W_T^{-1}y$. (It is the minimum-norm solution of $L_Tu=y$, where
+$L_Tu=\int_0^Te^{(T-s)A}Bu(s)\,ds$ and $W_T=L_TL_T^*$.)
+\end{essthm}
+
+\begin{essex}[3]{The double integrator}{optimal-control:ex:double-integrator}
+For $x_1'=x_2$, $x_2'=u$, $[B\ AB]$ has rank $2$ and $W_T=\bigl(
+\begin{smallmatrix}T^3/3&T^2/2\\T^2/2&T\end{smallmatrix}\bigr)$. Moving
+from rest at $0$ to rest at $1$ costs least with the linear force
+$u(s)=6(T-2s)/T^3$, of energy $12/T^3$: halving the time multiplies the
+energy by $8$.
+\end{essex}
+
+\esssection{Nonlinear optimal control}
+
+\begin{essthm}[2]{The control-to-state map}{optimal-control:lem:state}
+For $x'=f(x,u)$, $x(0)=x_0$, with $f$ of class $\Cont^1$ and
+$\sup\norm{f_x}<\infty$, $u\mapsto x_u$ is $\Cont^1$ from $\Cont([0,T],
+\R^m)$ to $\Cont([0,T],\R^n)$, and its derivative in the direction $v$ solves
+the linearised equation $\delta x'=f_x(x_u,u)\delta x+f_u(x_u,u)v$,
+$\delta x(0)=0$.
+\end{essthm}
+
+\begin{essthm}[3]{Adjoint method and Pontryagin's conditions}{optimal-control:thm:pontryagin}
+Consider $x'=f(x,u)$, $x(0)=x_0$, with $f$ of class $\Cont^1$ and
+$\sup\norm{f_x}<\infty$, continuous controls $u$ with states $x_u$, and
+$I(u)=\int_0^TF(x_u,u,t)\,dt$ with $F$ of class $\Cont^1$. Let
+$H(x,u,p,t)=F(x,u,t)+p^\top f(x,u)$ the Hamiltonian. For a control $u$ with
+state $x$, let $p$ solve the adjoint equation $p'=-\partial_xH$, $p(T)=0$,
+backwards in time. Then $I'(u)v=\int_0^T\partial_uH\,v\,dt$: the $L^2$
+gradient of $I$ is $\partial_uH(x,u,p,t)^\top$. If $u^*$ is optimal, with
+state $x^*$ and costate $p^*$: $x^{*\prime}=\partial_pH$, $p^{*\prime}=
+-\partial_xH$, and $\partial_uH(x^*,u^*,p^*,t)=0$ on $[0,T]$.
+\end{essthm}
+
+\begin{essthm}[2]{Hamilton--Jacobi--Bellman, verification}{optimal-control:thm:hjb}
+For the system $x'=f(x,u)$ and cost $\int F(x,u,t)\,dt$ as above, let $W$
+be continuous on $\R^n\times[0,T]$, $\Cont^1$ on $\R^n\times(0,T)$,
+with $W(\xi,T)=0$ and $\partial_tW+\min_v(\nabla_\xi W^\top f(\xi,v)+
+F(\xi,v,t))=0$, the minimum attained everywhere. Then $\int_\tau^TF(x,u,t)
+\,dt\ge W(x(\tau),\tau)$ for every continuous control on $[\tau,T]$, with
+equality if $u(t)$ attains the minimum at $(x(t),t)$; such a control is
+optimal.
+\end{essthm}
+
+\begin{essthm}[3]{The linear--quadratic regulator}{optimal-control:prop:lqr}
+For $x'=Ax+Bu$ and $I(u)=\frac12\int_0^T(x^\top Qx+u^\top Ru)\,dt$ with
+$Q\ge0$, $R>0$ symmetric, Pontryagin gives $u=-R^{-1}B^\top p$; with
+$p=Px$, $P$ solves the Riccati equation $P'=-PA-A^\top P+PBR^{-1}B^\top
+P-Q$, $P(T)=0$. It has a unique solution, symmetric; the feedback
+$u=-R^{-1}B^\top P(t)x(t)$ is the unique optimal continuous control, and
+the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
+\end{essthm}
+
+\begin{essmethod}[3]{solve an optimal control problem}
+\begin{steps}
+  \item Write the Hamiltonian $H=F+p^\top f$.
+  \item Write the state equation forwards, the adjoint equation $p'=
+        -\partial_xH$, $p(T)=0$, backwards, and $\partial_uH=0$.
+  \item Eliminate $u$ and solve the two-point boundary value problem; for
+        linear--quadratic problems, use the Riccati equation.
+  \item Numerically, use $\partial_uH$ as the gradient of the cost.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Not every linear system is controllable: $A=\operatorname{diag}
+        (1,2)$, $B=(1,0)^\top$ is not controllable: from $0$ only
+        the first axis is reachable (\exr{optimal-control:exr:uncontrollable}).
+  \item The adjoint equation runs backwards in time, from $p(T)=0$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{optimal-control:exr:scalar}: minimise $\int_0^1(x^2+u^2)$
+        with $x'=u$, $x(0)=1$ (\stars{3}).
+  \item \exr{optimal-control:exr:uncontrollable}: $A=\operatorname{diag}(1,2)$,
+        $B=(1,0)^\top$ is not controllable, with $B=(1,1)^\top$ it is
+        (\stars{2}).
+  \item \exr{optimal-control:exr:gradient}: the adjoint equation and the
+        $L^2$ gradient at $u=0$ for $x'=-x+u$, $x(0)=0$, $I(u)=\frac12\int_0^1
+        (x-1)^2$ (\stars{2}).
+  \item \exr{optimal-control:exr:riccati}: $p=Px$ for the Riccati solution.
+  \item \exr{optimal-control:exr:discrete}: for $x_{k+1}=x_k+u_k$, the
+        optimal cost is $p_kx^2$ with $p_k=1+\frac{p_{k+1}}{1+p_{k+1}}$, tending
+        to the golden ratio.
+\end{tight}
+\end{essexercises}

@@ -1,0 +1,174 @@
+% Essentials of Chapter 1: Normed Spaces
+\esschapter{ch:normed-spaces}{Normed and Banach Spaces}{A norm turns a
+vector space into a metric space with continuous operations and convex
+balls. The spaces $\ell^p$, $c_0$, $\Bnd(S)$ and $\Cont(K)$ are complete;
+completeness is tested on absolutely convergent series. Finite-dimensional
+spaces are complete with compact balls; in infinite dimension the closed
+unit ball is never compact.}
+
+Throughout, $\K$ is $\R$ or $\C$.
+
+\esssection{Norms}
+
+\begin{essdef}[3]{Norm, seminorm, normed space}{normed-spaces:def:norm}
+A norm on a vector space $X$ over $\K$ is a map $\norm\cdot\colon
+X\to[0,\infty)$ such that, for all $x,y\in X$ and $\lambda\in\K$, $\norm
+x=0$ only if $x=0$, $\norm{\lambda x}=\abs\lambda\norm x$, and $\norm{x+y}
+\le\norm x+\norm y$. A normed space is a vector space with a norm. A map
+with the last two properties only is a seminorm.
+\end{essdef}
+
+\begin{essthm}[3]{The metric of a norm}{normed-spaces:prop:metric}
+In a normed space $X$, $d(x,y)=\norm{x-y}$ is a metric, translation
+invariant and homogeneous; $\abs{\norm x-\norm y}\le\norm{x-y}$, so the
+norm is $1$-Lipschitz; addition and scalar multiplication are continuous;
+open and closed balls are convex, with $\ball xr=x+r\,\ball01$; closures of
+convex sets are convex, and closures of symmetric sets ($-A=A$) are
+symmetric.
+\end{essthm}
+
+\begin{essex}[3]{First examples}{normed-spaces:ex:first}
+\begin{tight}
+  \item On $\K^n$: $\norm x_p=(\sum_k\abs{x_k}^p)^{1/p}$ for $1\le p<\infty$
+        and $\norm x_\infty=\max_k\abs{x_k}$.
+  \item $\Bnd(S)$, the bounded functions on a set $S$, and $\Cont(K)$, the
+        continuous functions on a compact space $K$, with $\norm
+        f_\infty=\sup_s\abs{f(s)}$.
+  \item $\Cont^1[a,b]$ with $\norm f_{1,\infty}=\norm f_\infty+\norm
+        {f'}_\infty$; $\Cont[a,b]$ with $\norm f_1=\int_a^b\abs f$.
+\end{tight}
+\end{essex}
+
+\begin{essthm}[3]{Young, Hölder and Minkowski}{normed-spaces:thm:holder}
+For $1<p<\infty$, $\frac1p+\frac1q=1$ and $a,b\ge0$, $ab\le\frac{a^p}p+
+\frac{b^q}q$ (Young, \bk{normed-spaces:lem:young}). For $1\le p\le\infty$
+with conjugate exponent $q$ and sequences $x$, $y$:
+$\sum_k\abs{x_ky_k}\le\norm x_p\norm y_q$ whenever the right side is finite
+(Hölder), and $\norm{x+y}_p\le\norm x_p+\norm y_p$ (Minkowski,
+\bk{normed-spaces:thm:minkowski}).
+\end{essthm}
+
+\begin{essdef}[3]{Sequence spaces}{normed-spaces:def:lp}
+For $1\le p\le\infty$, $\ell^p$ is the space of sequences of scalars with
+$\norm x_p<\infty$, normed by $\norm\cdot_p$ (\bk{normed-spaces:lem:lp}).
+$c_0$ (sequences tending to $0$), $c$ (convergent sequences) and $c_{00}$
+(finitely many non-zero terms) carry $\norm\cdot_\infty$, with
+$c_{00}\subset c_0\subset c\subset\ell^\infty$.
+\end{essdef}
+
+\begin{essthm}[2]{Inclusions; comparing norms on $\K^n$}{normed-spaces:prop:inclusions}
+If $1\le p<q\le\infty$, then $\ell^p\subset\ell^q$, strictly, with $\norm
+x_q\le\norm x_p$. On $\K^n$ the inequalities reverse up to constants:
+$\norm x_1\le n^{1/2}\norm x_2$ and $\norm x_2\le n^{1/2}\norm x_\infty$,
+with equality for $x=(1,\dots,1)$ (\bk{normed-spaces:ex:compare}).
+\end{essthm}
+
+\esssection{Banach spaces}
+
+\begin{essdef}[3]{Banach space}{normed-spaces:def:banach}
+A Banach space is a normed space that is complete for the metric of its
+norm.
+\end{essdef}
+
+\begin{essthm}[3]{Complete spaces and subspaces}{normed-spaces:thm:lp-complete}
+For $1\le p\le\infty$, $\ell^p$ is a Banach space. A subspace of a Banach
+space is a Banach space if and only if it is closed; the closure of a
+subspace is a subspace (\bk{normed-spaces:prop:closed-subspace}); so
+$c_0$ and $c$, closed in $\ell^\infty$, are Banach spaces. Further Banach
+spaces: $\Bnd(S)$, $\Cont(K)$ for compact $K$, $\K^n$ with any norm, and
+$L^p(\mu)$
+(\bk{normed-spaces:ex:banach}).
+\end{essthm}
+
+\begin{essex}[3]{Normed spaces that are not complete}{normed-spaces:ex:incomplete}
+$c_{00}$ is not closed in $\ell^\infty$: $(1,\frac12,\dots,\frac1n,0,\dots)$
+tends to $(\frac1k)_k\notin c_{00}$. $\Cont[0,1]$ with $\norm\cdot_1$ is not
+complete: the functions equal to $0$ on $[0,\frac12]$, $1$ on
+$[\frac12+\frac1n,1]$ and linear in between form a Cauchy sequence whose
+limit would have to jump at $\frac12$; its completion is $L^1[0,1]$.
+\end{essex}
+
+\begin{essthm}[3]{The series criterion}{normed-spaces:thm:series}
+A normed space $X$ is complete if and only if every absolutely convergent
+series ($\sum_k\norm{x_k}<\infty$) converges in $X$. Then $\norm{\sum_k
+x_k}\le\sum_k\norm{x_k}$. Example: $\sum_k\frac{\sin(k^2t)}{k^2}$ converges
+in $\Cont[0,1]$ (\bk{normed-spaces:ex:series}).
+\end{essthm}
+
+\begin{essproof}[3]{Series converge $\Rightarrow$ complete}{normed-spaces:thm:series}
+Given a Cauchy sequence $(y_n)$, choose $n_1<n_2<\cdots$ with
+$\norm{y_m-y_n}<2^{-j}$ for $m,n\ge n_j$. The series with terms
+$x_1=y_{n_1}$ and $x_{j+1}=y_{n_{j+1}}-y_{n_j}$ is absolutely convergent;
+its partial sums are $y_{n_j}$, so this subsequence converges, and a Cauchy
+sequence with a convergent subsequence converges. (Conversely, partial sums
+of an absolutely convergent series are Cauchy.)
+\end{essproof}
+
+\begin{essthm}[3]{Quotient spaces}{normed-spaces:thm:quotient}
+Let $M$ be a subspace of a normed space $X$ and $\pi\colon X\to X/M$ the
+quotient map. $\norm{x+M}=\dist(x,M)$ is a seminorm on $X/M$, and a norm if
+and only if $M$ is closed. $\norm{\pi(x)}\le\norm x$, and $\pi$ maps the
+open unit ball of $X$ onto that of $X/M$. If $X$ is Banach and $M$ closed,
+$X/M$ is Banach. Example: in $\ell^\infty/c_0$, $\norm{x+c_0}=\limsup_k
+\abs{x_k}$ (\exr{normed-spaces:exr:quotient}).
+\end{essthm}
+
+\esssection{Finite dimension and separability}
+
+\begin{essthm}[3]{Finite dimension}{normed-spaces:thm:finite-dim}
+Let $X$ be a normed space. If $X$ is finite-dimensional, all norms on $X$
+are equivalent and $X$ is complete. Every finite-dimensional subspace of
+$X$ is closed. (Riesz) The closed unit ball of $X$ is compact if and only
+if $X$ is finite-dimensional. In $\ell^p$, the unit vectors satisfy
+$\norm{e_n-e_m}_p=2^{1/p}$ ($1$ for $p=\infty$): no subsequence converges
+(\bk{normed-spaces:ex:ball}).
+\end{essthm}
+
+\begin{essdef}[3]{Separable space}{normed-spaces:def:separable}
+A normed space is separable if it has a countable dense subset. $\ell^p$
+($1\le p<\infty$) and $c_0$ are separable, and $c_{00}$ is dense in them;
+$\ell^\infty$ is not separable (\bk{normed-spaces:prop:separable},
+\bk{normed-spaces:cor:c00-dense}).
+\end{essdef}
+
+\begin{essmethod}[3]{prove that a normed space is complete}
+\begin{steps}
+  \item Show it is a closed subspace of a known Banach space ($\ell^p$,
+        $\Bnd(S)$, $\Cont(K)$, $L^p$).
+  \item Otherwise take a Cauchy sequence, find a candidate limit
+        coordinatewise or pointwise, prove convergence in norm, then show
+        the limit lies in the space.
+  \item Or show that every absolutely convergent series converges.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Exponents below one: for $0<p<1$, $\norm x_p$ is not a norm; with
+        $p=\frac12$, $\norm{(1,0)}_p=\norm{(0,1)}_p=1$ but
+        $\norm{(1,1)}_p=4>2$, and the ``unit ball'' is not convex.
+  \item A norm on a space does not make it complete: $c_{00}$, and
+        $\Cont[0,1]$ with $\norm\cdot_1$, are not.
+  \item In infinite dimension, closed and bounded is not compact: the unit
+        vectors of $\ell^p$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{normed-spaces:exr:c00-dense}: $c_{00}$ is dense in $\ell^p$
+        for $p<\infty$, and its closure in $\ell^\infty$ is $c_0$
+        (\stars{3}).
+  \item \exr{normed-spaces:exr:c1}: $\Cont^1[0,1]$ is a Banach space for
+        $\norm f_\infty+\norm{f'}_\infty$, not for $\norm f_\infty$
+        (\stars{3}).
+  \item \exr{normed-spaces:exr:p-limit}: $\norm x_p\to\norm x_\infty$ as
+        $p\to\infty$ for $x\in\ell^{p_0}$ with $p_0<\infty$ (\stars{2}).
+  \item \exr{normed-spaces:exr:quotient}: $\norm{x+c_0}=\limsup_k
+        \abs{x_k}$ in $\ell^\infty/c_0$ (\stars{2}).
+  \item \exr{normed-spaces:exr:c-closed}: $c$ and $c_0$ are isomorphic,
+        with constants $\frac12$ and $2$.
+  \item \exr{normed-spaces:exr:abs-fourier}: absolutely convergent Fourier
+        series define continuous functions.
+\end{tight}
+\end{essexercises}

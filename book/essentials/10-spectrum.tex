@@ -1,0 +1,174 @@
+% Essentials of Chapter 10: Banach Algebras and the Spectrum
+\esschapter{ch:spectrum}{Spectrum and Banach Algebras}{The spectrum of
+an element of a complex Banach algebra is a non-empty compact set, whose
+radius is $\lim\norm{a^n}^{1/n}$. For operators, the spectrum splits into
+eigenvalues, approximate eigenvalues and failures of dense range; normal
+operators have $r(T)=\norm T$ and self-adjoint ones a real spectrum.}
+
+Throughout, $\mathcal A$ is a complex unital Banach algebra and $X$ a
+complex Banach space.
+
+\esssection{Banach algebras}
+
+\begin{essdef}[3]{Banach algebra}{spectrum:def:algebra}
+A Banach algebra is a Banach space $\mathcal A$ with an associative
+bilinear multiplication such that $\norm{ab}\le\norm a\norm b$. It is
+unital if it has an identity $1$ with $\norm1=1$, and commutative if
+$ab=ba$. $a$ is invertible if $ab=ba=1$ for some $b=a^{-1}$.
+\end{essdef}
+
+\begin{essex}[3]{Banach algebras}{spectrum:ex:algebras}
+$\Lin(X)$ with composition (not commutative if $\dim X\ge2$), in particular
+$\C^{n\times n}$; $\Cont(K)$, $\ell^\infty$, $L^\infty(\mu)$ with pointwise
+multiplication; the Wiener algebra $\ell^1(\Z)$ with convolution, which
+$a\mapsto\sum_na_ne^{int}$ maps injectively onto the algebra of functions
+with absolutely convergent Fourier series, products going to products
+(\bk{spectrum:lem:wiener}).
+\end{essex}
+
+\begin{essthm}[3]{Neumann series in a Banach algebra}{spectrum:lem:neumann}
+If $\norm a<1$, then $1-a$ is invertible, $(1-a)^{-1}=\sum_na^n$, and
+$\norm{(1-a)^{-1}}\le1/(1-\norm a)$. If $a$ is invertible and $\norm{b-a}<
+1/\norm{a^{-1}}$, then $b$ is invertible: the invertible elements form an
+open set, on which $a\mapsto a^{-1}$ is continuous.
+\end{essthm}
+
+\esssection{The spectrum}
+
+\begin{essdef}[3]{Spectrum, resolvent, spectral radius}{spectrum:def:spectrum}
+For $a\in\mathcal A$, $\sigma(a)=\{\lambda\in\C:\lambda1-a\text{ is not
+invertible}\}$; its complement $\rho(a)$ is the resolvent set, $R(\lambda)=
+(\lambda1-a)^{-1}$ the resolvent, and $r(a)=\sup\{\abs\lambda:\lambda\in
+\sigma(a)\}$ the spectral radius. $R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)
+R(\mu)$, $\lambda\mapsto\phi(R(\lambda))$ is holomorphic for every
+$\phi\in\dual{\mathcal A}$, and $R(\lambda)=\sum_na^n/\lambda^{n+1}$ for
+$\abs\lambda>\norm a$ (\bk{spectrum:lem:resolvent}).
+\end{essdef}
+
+\begin{essthm}[3]{The spectrum is non-empty and compact}{spectrum:thm:spectrum}
+If $\mathcal A\ne\{0\}$, $\sigma(a)$ is a non-empty compact subset of
+$\{\abs\lambda\le\norm a\}$. Consequently (Gelfand--Mazur) a complex unital
+Banach algebra in which every non-zero element is invertible is $\C1$
+(\bk{spectrum:cor:gelfand-mazur}).
+\end{essthm}
+
+\begin{essproof}[3]{Liouville}{spectrum:thm:spectrum}
+Closed and bounded follows from the Neumann series. If $\sigma(a)$ were
+empty, $\phi(R(\lambda))$ would be entire and tend to $0$ at infinity, hence
+$0$ by Liouville, for every $\phi$; by Hahn--Banach $R(\lambda)=0$, which is
+impossible for an inverse.
+\end{essproof}
+
+\begin{essthm}[2]{Spectral radius formula}{spectrum:thm:radius}
+$r(a)=\lim_n\norm{a^n}^{1/n}=\inf_n\norm{a^n}^{1/n}$. In particular
+$r(a)\le\norm a$, possibly strictly: $N=\bigl(\begin{smallmatrix}0&1\\0&0
+\end{smallmatrix}\bigr)$ has $\norm N=1$, $r(N)=0$; the Volterra operator on
+$\Cont[0,1]$ has $\norm{V^n}\le\frac1{n!}$, so $r(V)=0$ (it is
+quasinilpotent).
+\end{essthm}
+
+\begin{essthm}[2]{Polynomials and inverses}{spectrum:prop:polynomial}
+For a polynomial $p$, $\sigma(p(a))=p(\sigma(a))$. If $a$ is invertible,
+$\sigma(a^{-1})=\{\lambda^{-1}:\lambda\in\sigma(a)\}$.
+\end{essthm}
+
+\esssection{Spectra of operators}
+
+\begin{essdef}[2]{Point, approximate point and compression spectra}{}
+For $T\in\Lin(X)$: the point spectrum $\sigma_p(T)$ consists of the
+eigenvalues ($\lambda-T$ not injective); the approximate point spectrum
+$\sigma_{ap}(T)$ of the $\lambda$ with unit vectors $x_n$,
+$\norm{(\lambda-T)x_n}\to0$ ($\lambda-T$ not bounded below); the compression
+spectrum of the $\lambda$ for which $\lambda-T$ does not have dense range.
+\end{essdef}
+
+\begin{essthm}[2]{How the spectrum splits}{spectrum:prop:boundary}
+For $T\in\Lin(X)$, $\lambda\in\sigma(T)$ if and only if
+$\lambda\in\sigma_{ap}(T)$ or
+$\lambda-T$ does not have dense range; $\sigma_p\subseteq\sigma_{ap}$, and
+every boundary point of $\sigma(T)$ is in $\sigma_{ap}(T)$.
+\end{essthm}
+
+\begin{essex}[3]{Spectra of operators}{spectrum:ex:operators}
+\begin{tight}
+  \item On $\ell^2$, the diagonal operator $D$ with bounded entries
+        $(\lambda_k)$ has spectrum the closure of $\{\lambda_k\}$; for
+        $\lambda_k=\frac1k$, $0\in\sigma(D)$ is not an
+        eigenvalue.
+  \item On $\Cont[0,1]$, multiplication by $\varphi\in\Cont[0,1]$ has spectrum
+        $\varphi([0,1])$.
+  \item On $\ell^2$, the left and right shifts have $\sigma(L)=\sigma(R)$ the
+        closed unit disc; every
+        $\abs\lambda<1$ is an eigenvalue of $L$ (eigenvector
+        $(1,\lambda,\lambda^2,\dots)$), while $R$ has no eigenvalues.
+  \item The Volterra operator has $\sigma(V)=\{0\}$, and $0$ is not an
+        eigenvalue.
+\end{tight}
+\end{essex}
+
+\begin{essthm}[3]{Spectra of Hilbert space operators}{spectrum:thm:hilbert}
+Let $H$ be a complex Hilbert space and $T\in\Lin(H)$. If $T$ is normal,
+$r(T)=\norm T$ and $\sigma(T)=\sigma_{ap}(T)$. If $T$ is self-adjoint,
+$\sigma(T)\subseteq[m,M]$ with $m=\inf_{\norm x=1}\inner{Tx}x$, $M=
+\sup_{\norm x=1}\inner{Tx}x$, and $m,M\in\sigma(T)$; so $T\ge0$ if and only
+if $\sigma(T)\subseteq[0,\infty)$. If $T$ is unitary, $\sigma(T)$ lies in
+the unit circle.
+\end{essthm}
+
+\esssection{Commutative algebras}
+
+\begin{essthm}[2]{Spectrum through characters}{spectrum:thm:characters}
+A character of a commutative $\mathcal A$ is a non-zero linear
+$\chi\colon\mathcal A\to\C$ with $\chi(ab)=\chi(a)\chi(b)$
+(\bk{spectrum:def:character}). Then $\sigma(a)=\{\chi(a):\chi\text{ a
+character}\}$: $a$ is invertible if and only if no character vanishes on
+it. The characters of $\Cont(K)$, $K$ compact metric, are the evaluations,
+and $\sigma(f)=f(K)$ (\bk{spectrum:ex:characters}).
+\end{essthm}
+
+\begin{essthm}[2]{Wiener}{spectrum:thm:wiener}
+If $f(t)=\sum_na_ne^{int}$ with $\sum_n\abs{a_n}<\infty$ and $f(t)\ne0$ for
+all $t$, then $1/f(t)=\sum_nb_ne^{int}$ with $\sum_n\abs{b_n}<\infty$.
+\end{essthm}
+
+\begin{essmethod}[3]{compute the spectrum of an operator}
+\begin{steps}
+  \item Bound it: $\sigma(T)\subseteq\{\abs\lambda\le r(T)\}$, with
+        $r(T)\le\norm{T^n}^{1/n}$; for self-adjoint $T$, $[m,M]$.
+  \item Find eigenvalues by solving $Tx=\lambda x$, approximate eigenvalues
+        with unit vectors $x_n$, $\norm{(\lambda-T)x_n}\to0$.
+  \item For other $\lambda$, invert $\lambda-T$ explicitly (diagonal,
+        multiplication operators) or use closedness of the spectrum.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The spectrum is not the set of eigenvalues: the right shift has
+        none, yet $\sigma(R)$ is the closed disc; $\sigma(V)=\{0\}$ with
+        $0$ not an eigenvalue.
+  \item $r(T)$ can be strictly smaller than $\norm T$ for non-normal
+        operators: $r(N)=0<1=\norm N$ for the nilpotent $2\times2$ matrix
+        $N$.
+  \item $\sigma(ab)$ and $\sigma(ba)$ can differ, but only at $0$: on
+        $\ell^2$, $LR=I$ has spectrum $\{1\}$, while $RL$ is the projection
+        onto $\{x_1=0\}$, with spectrum $\{0,1\}$
+        (\exr{spectrum:exr:jacobson}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{spectrum:exr:iteration}: if $r(A)<1$, the iteration
+        $x_{k+1}=Ax_k+b$ converges to $(I-A)^{-1}b$ (\stars{3}).
+  \item \exr{spectrum:exr:multiplication}: the spectrum of a
+        multiplication operator on $\Cont[0,1]$ (\stars{2}).
+  \item \exr{spectrum:exr:jacobson}: $\sigma(ab)\cup\{0\}=\sigma(ba)\cup
+        \{0\}$ (\stars{2}).
+  \item \exr{spectrum:exr:positive}: for $A$ positive on a complex
+        Hilbert space, $\norm A\in\sigma(A)$, and $\norm{(A+\alpha I)^{-1}}=
+        1/(m+\alpha)$ for $\alpha>0$, with $m=\min\sigma(A)$.
+  \item \exr{spectrum:exr:CK}: the characters of $\Cont(K)$ are the point
+        evaluations.
+\end{tight}
+\end{essexercises}

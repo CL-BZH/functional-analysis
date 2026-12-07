@@ -19,7 +19,7 @@ Spaces* (LSE, MA305), and the chapters on kernels (9 and 12) follow
 Suzuki, *Kernel Methods for Machine Learning with Math and Python*, and
 Schölkopf & Smola, *Learning with Kernels*.
 
-The repository holds the same two kinds of documents as the other books
+The repository holds the same three kinds of documents as the other books
 of the series.
 
 - **The book** (`book/`) explains each topic once. Each chapter ends with a
@@ -32,6 +32,11 @@ of the series.
   exercises. Sasane solves all of his own exercises, so that guide points to
   his solutions; Bowers & Kalton give hints only, so that guide solves
   their exercises in full.
+- **The Essentials** (`book/essentials.tex`), a revision volume: for each
+  chapter of the book, the definitions, statements, methods, proofs worth
+  knowing, classic examples, pitfalls and typical exercises, ranked by
+  stars (0 to 3), without the full proofs. Every box can be read on its
+  own; its corner gives the number and page of the result in the book.
 
 **Prerequisites.** The book builds on two others of the series and cites
 their results instead of proving them again:
@@ -53,6 +58,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Functional_Analysis.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Functional_Analysis_Solutions.pdf)
+- [the Essentials](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Functional_Analysis_Essentials.pdf) (revision volume)
 - [reading guide to Sasane](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Guide_Sasane.pdf)
 - [reading guide to Bowers & Kalton](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Guide_Bowers_Kalton.pdf)
 
@@ -164,6 +170,8 @@ book/
   chapters/           one file per chapter
   solutions.tex       the solutions volume
   solutions/          one file of solutions per chapter
+  essentials.tex      the Essentials volume (reads numbers from main.aux)
+  essentials/         one file of Essentials per chapter
 guides/               the reading guides (see guides/README.md)
 tex/                  packages and macros shared by all documents
 tools/
@@ -172,7 +180,8 @@ tools/
 STYLE.md              conventions
 ```
 
-Build with `make` in `book/` (and `make solutions` for the solutions), and
+Build with `make` in `book/` (and `make solutions` for the solutions,
+`make essentials` for the Essentials), and
 with `make` in each folder of `guides/`.
 
 ## Conventions

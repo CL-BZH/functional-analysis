@@ -1,0 +1,184 @@
+% Essentials of Chapter 6: Inner Product and Hilbert Spaces
+\esschapter{ch:inner-products}{Inner Products and Orthogonal Projections}{An
+inner
+product gives Cauchy--Schwarz, the parallelogram law and orthogonality. In
+a Hilbert space every closed convex set has a unique nearest point, every
+closed subspace has an orthogonal complement, and every continuous
+functional is an inner product with a fixed vector (Riesz--Fréchet), which
+gives Lax--Milgram.}
+
+Throughout, $H$ is an inner product space over $\K$, with norm $\norm x=
+\inner xx^{1/2}$.
+
+\esssection{Inner products}
+
+\begin{essdef}[3]{Inner product, Hilbert space}{inner-products:def:inner}
+An inner product on a vector space $H$ over $\K$ is a map $(x,y)\mapsto
+\inner xy$ from $H\times H$ to $\K$, linear in the first argument, with
+$\inner yx=\overline{\inner xy}$ and $\inner xx>0$ for $x\ne0$. An inner
+product space is normed by $\norm x=\inner xx^{1/2}$; a Hilbert space is a
+complete inner product space (\bk{inner-products:def:hilbert}).
+\end{essdef}
+
+\begin{essthm}[3]{Cauchy--Schwarz inequality}{inner-products:thm:cs}
+$\abs{\inner xy}\le\norm x\norm y$, with equality if and only if $x$ and
+$y$ are linearly dependent; so $\norm\cdot$ is a norm. The inner product is
+continuous, and expanding $\norm{x\pm y}^2$ gives the parallelogram law
+$\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$ and polarisation
+($\inner xy=\frac14(\norm{x+y}^2-\norm{x-y}^2)$ over $\R$). The
+parallelogram law fails in $\ell^p$ for $p\ne2$ and in $\Cont[0,1]$ with the
+supremum norm (\exr{inner-products:exr:lp}).
+\end{essthm}
+
+\begin{essex}[3]{Inner product spaces}{inner-products:ex:spaces}
+\begin{tight}
+  \item $\K^n$ and $\ell^2$ with $\inner xy=\sum_kx_k\overline{y_k}$;
+        $L^2(\mu)$ with $\int f\overline g\,d\mu$ (complete: Riesz--Fischer).
+  \item $\Cont[a,b]$ with $\int_a^bf\overline g$: not complete; its
+        completion is $L^2[a,b]$.
+  \item Matrices with the Frobenius product $\operatorname{tr}(B^*A)$;
+        $\Cont^1[0,1]$ with $\int_0^1(f\overline g+f'\overline{g'})$, whose
+        completion is the Sobolev space $H^1(0,1)$.
+\end{tight}
+The completion of an inner product space is a Hilbert space
+(\bk{inner-products:prop:completion}).
+\end{essex}
+
+\begin{essthm}[3]{Gram--Schmidt}{inner-products:prop:gram-schmidt}
+For linearly independent $x_1,x_2,\dots$, set $u_1=x_1/\norm{x_1}$,
+$v_n=x_n-\sum_{k<n}\inner{x_n}{u_k}u_k$, $u_n=v_n/\norm{v_n}$. The $u_n$ are
+orthonormal and $\spn\{u_1,\dots,u_n\}=\spn\{x_1,\dots,x_n\}$. On
+$1,t,t^2,\dots$ in $L^2[-1,1]$ this gives multiples of the Legendre
+polynomials: $\frac1{\sqrt2}$, $\sqrt{\frac32}t$,
+$\sqrt{\frac58}(3t^2-1)$, \dots{} (\bk{inner-products:ex:legendre}).
+\end{essthm}
+
+\esssection{Projections}
+
+\begin{essthm}[3]{Closest point}{inner-products:thm:closest}
+Let $K$ be a non-empty closed convex subset of a Hilbert space $H$ and
+$x\in H$. There is a unique $p\in K$ with $\norm{x-p}=\dist(x,K)$, and it
+is characterised among the points of $K$ by $\operatorname{Re}
+\inner{x-p}{k-p}\le0$ for all $k\in K$. The map $P_K$ is $1$-Lipschitz
+(\exr{inner-products:exr:convex-projections}).
+\end{essthm}
+
+\begin{essproof}[3]{Parallelogram law and completeness}{inner-products:thm:closest}
+Take $k_n\in K$ with $\norm{x-k_n}\to d=\dist(x,K)$. The parallelogram law
+for $x-k_n$, $x-k_m$, with $\frac12(k_n+k_m)\in K$, gives $\norm{k_n-k_m}^2
+\le2\norm{x-k_n}^2+2\norm{x-k_m}^2-4d^2\to0$. So $(k_n)$ is Cauchy and
+converges to some $p\in K$ with $\norm{x-p}=d$; the same inequality gives
+uniqueness.
+\end{essproof}
+
+\begin{essthm}[3]{Projection theorem}{inner-products:thm:projection}
+Let $M$ be a closed subspace of a Hilbert space $H$. Every $x\in H$ is
+uniquely $x=p+q$ with $p\in M$ and $q\in M^\perp$; $p=P_Mx$ is the point of
+$M$ nearest to $x$. $P_M$ is linear, $P_M^2=P_M$, $\Ran P_M=M$, $\Ker
+P_M=M^\perp$, $\inner{P_Mx}y=\inner x{P_My}$, and $\norm{P_M}=1$ if
+$M\ne\{0\}$. So $H=M\oplus M^\perp$ and $M^{\perp\perp}=M$.
+\end{essthm}
+
+\begin{essthm}[3]{Density and complements}{inner-products:cor:density}
+For any subspace $M$ of a Hilbert space, $M^{\perp\perp}=\cl M$, and $M$ is
+dense if and only if $M^\perp=\{0\}$. Every closed subspace of a Hilbert
+space is complemented. A projection $P\ne0$ is orthogonal if and only if
+$\inner{Px}y=\inner x{Py}$ for all $x,y$, if and only if $\norm P=1$
+(\bk{inner-products:prop:orthogonal-projections}).
+\end{essthm}
+
+\begin{essex}[3]{Linear regression}{inner-products:ex:regression}
+The least squares line $s=a+bt$ for data $(t_i,s_i)$ minimises
+$\norm{s-a\mathbf 1-bt}^2$ in $\R^m$: $a\mathbf 1+bt$ is the projection of
+$s$ onto $\spn\{\mathbf 1,t\}$, given by the normal equations $am+b\sum t_i
+=\sum s_i$, $a\sum t_i+b\sum t_i^2=\sum t_is_i$. In $L^2[0,1]$, the best
+affine approximation of $t^2$ is $t-\frac16$.
+\end{essex}
+
+\begin{essdef}[2]{Moore--Penrose pseudoinverse}{inner-products:def:pseudoinverse}
+For $A\in\K^{m\times n}$, $A$ restricted to $(\Ker A)^\perp$ is a
+bijection onto $\Ran A$ (\bk{inner-products:lem:restriction}). The
+pseudoinverse $A^+\colon\K^m\to\K^n$ sends $y$ to the unique $x\in(\Ker
+A)^\perp$ with $Ax=P_{\Ran A}y$.
+\end{essdef}
+
+\begin{essthm}[2]{Minimum-norm least squares}{inner-products:prop:pseudoinverse}
+For $y\in\K^m$, the $x$ minimising $\norm{Ax-y}$ are those with $Ax=
+P_{\Ran A}y$, equivalently the solutions of $A^*Ax=A^*y$; among them $A^+y$
+is the unique one of minimal norm. If $A$ is invertible, $A^+=A^{-1}$; if
+$A$ is injective, $A^+=(A^*A)^{-1}A^*$.
+\end{essthm}
+
+\esssection{Duality}
+
+\begin{essthm}[3]{Riesz--Fréchet}{inner-products:thm:riesz}
+Let $H$ be a Hilbert space. For every $\phi\in\dual H$ there is a unique
+$y\in H$ with $\phi(x)=\inner xy$ for all $x$, and $\norm\phi=\norm y$; the
+map $y\mapsto\inner\cdot y$ is a conjugate-linear isometric bijection of
+$H$ onto $\dual H$.
+\end{essthm}
+
+\begin{essthm}[3]{Consequences}{inner-products:cor:reflexive}
+Let $H$ be a Hilbert space. $\dual H$ is a Hilbert space and $H$ is
+reflexive. $x_n\rightharpoonup x$ if and only if $\inner{x_n}y\to\inner xy$
+for every $y$, and every bounded sequence has a weakly convergent
+subsequence. Every continuous functional on a subspace has a unique
+norm-preserving extension to $H$.
+\end{essthm}
+
+\begin{essthm}[3]{Lax--Milgram}{inner-products:thm:lax-milgram}
+Let $H$ be a Hilbert space and $a\colon H\times H\to\K$ sesquilinear
+(linear in the first argument, conjugate-linear in the second), bounded
+and coercive: $\abs{a(u,v)}\le C\norm u\norm v$ and $\operatorname{Re}
+a(u,u)\ge c\norm u^2$ with $C,c>0$. For every $f\in H$ there is a unique
+$u\in H$ with $a(u,v)=\inner fv$ for all $v$, and $\norm u\le\frac1c\norm
+f$. In the real symmetric case, $u$ is the unique minimiser of
+$\frac12a(v,v)-\inner fv$ (\exr{inner-products:exr:energy}).
+\end{essthm}
+
+\begin{essproof}[3]{Riesz--Fréchet, then bounded below}{inner-products:thm:lax-milgram}
+By Riesz--Fréchet, $a(u,v)=\inner{Au}v$ for a bounded linear $A$.
+Coercivity gives $\norm{Au}\ge c\norm u$, so $A$ is injective with closed
+range; if $w\perp\Ran A$, $0=\operatorname{Re}\inner{Aw}w\ge c\norm w^2$, so
+the range is dense, hence $H$. Take $u=A^{-1}f$.
+\end{essproof}
+
+\begin{essmethod}[3]{solve a least squares or approximation problem}
+\begin{steps}
+  \item Identify the Hilbert space and the closed subspace (or convex set)
+        of admissible approximations.
+  \item Write the orthogonality condition: the error $x-p$ is orthogonal to
+        the subspace (normal equations), or $\operatorname{Re}
+        \inner{x-p}{k-p}\le0$ for a convex set.
+  \item Solve, using an orthonormal basis of the subspace if one is at hand
+        (Gram--Schmidt).
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Not every norm comes from an inner product: the parallelogram law
+        fails in $\ell^p$, $p\ne2$, and in $(\Cont[0,1],\norm\cdot_\infty)$.
+  \item Completeness matters: $\Cont[a,b]$ with $\int f\overline g$ is not a
+        Hilbert space.
+  \item The Riesz--Fréchet map is conjugate-linear, not linear, when
+        $\K=\C$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{inner-products:exr:lp}: the $\ell^p$ norm satisfies the
+        parallelogram law only for $p=2$ (\stars{3}).
+  \item \exr{inner-products:exr:least-squares}: the best affine
+        approximation of $t^2$ in $L^2[0,1]$ (\stars{3}).
+  \item \exr{inner-products:exr:legendre}: the best quadratic approximation
+        of $\abs t$ in $L^2[-1,1]$ (\stars{2}).
+  \item \exr{inner-products:exr:convex-projections}: projections onto
+        closed convex sets are $1$-Lipschitz (\stars{2}).
+  \item \exr{inner-products:exr:energy}: the Lax--Milgram solution
+        minimises the energy (\stars{2}).
+  \item \exr{inner-products:exr:jvn}: a real norm satisfying the
+        parallelogram law comes from an inner product.
+\end{tight}
+\end{essexercises}

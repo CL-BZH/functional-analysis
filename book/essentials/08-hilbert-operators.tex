@@ -1,0 +1,151 @@
+% Essentials of Chapter 8: Operators on Hilbert Spaces
+\esschapter{ch:hilbert-operators}{Operators on Hilbert Spaces}{Every
+bounded operator between Hilbert spaces has an adjoint with
+$\norm{T^*T}=\norm T^2$; kernels and ranges are orthogonal complements of
+each other. Self-adjoint, normal, unitary and positive operators are read
+off their quadratic forms; Tikhonov regularisation solves ill-posed least
+squares problems stably.}
+
+Throughout, $H$, $K$, $L$ are Hilbert spaces over $\K$.
+
+\esssection{The adjoint}
+
+\begin{essthm}[3]{The adjoint}{hilbert-operators:thm:adjoint}
+For $T\in\Lin(H,K)$ there is a unique map $T^*\colon K\to H$ with
+$\inner{Tx}y=\inner x{T^*y}$ for all $x\in H$, $y\in K$. It is linear and
+bounded, $(S+T)^*=S^*+T^*$, $(\lambda T)^*=\overline\lambda T^*$,
+$(RT)^*=T^*R^*$, $T^{**}=T$, $\norm{T^*}=\norm T$ and $\norm{T^*T}=\norm
+T^2$.
+\end{essthm}
+
+\begin{essthm}[3]{Kernels and ranges}{hilbert-operators:prop:ker-ran}
+For $T\in\Lin(H,K)$: $\Ker T^*=(\Ran T)^\perp$, $\cl{\Ran T}=(\Ker
+T^*)^\perp$, $\Ker T=(\Ran T^*)^\perp$ and $\cl{\Ran T^*}=(\Ker T)^\perp$.
+$T$ is invertible if and only if $T^*$ is, and then $(T^*)^{-1}=
+(T^{-1})^*$.
+\end{essthm}
+
+\begin{essex}[3]{Adjoints}{hilbert-operators:ex:adjoints}
+\begin{tight}
+  \item A matrix has adjoint its conjugate transpose.
+  \item On $\ell^2$, $R^*=L$ and $L^*=R$; a diagonal operator with entries
+        $\lambda_k$ has adjoint the diagonal operator with entries
+        $\overline{\lambda_k}$.
+  \item On $L^2(\mu)$, multiplication by $\varphi\in L^\infty$ has norm at
+        most $\norm\varphi_\infty$ and adjoint multiplication by
+        $\overline\varphi$.
+  \item For bounded measurable $k$ on $[a,b]^2$, $(Kf)(s)=\int_a^b
+        k(s,t)f(t)\,dt$ on $L^2[a,b]$ has $\norm K\le(\iint\abs k^2)^{1/2}$
+        and adjoint the integral operator with kernel $\overline{k(t,s)}$.
+\end{tight}
+\end{essex}
+
+\esssection{Classes of operators}
+
+\begin{essdef}[3]{Self-adjoint, normal, unitary, positive}{hilbert-operators:def:classes}
+$T\in\Lin(H)$ is self-adjoint (Hermitian) if $T^*=T$; normal if
+$TT^*=T^*T$; unitary if $T^*T=TT^*=I$; positive, $T\ge0$, if $\inner
+{Tx}x\ge0$ for all $x$. $V\in\Lin(H,K)$ is an isometry if $V^*V=I$.
+\end{essdef}
+
+\begin{essthm}[3]{Quadratic forms}{hilbert-operators:prop:quadratic}
+Let $T\in\Lin(H)$, $H$ a complex Hilbert space. By polarisation, if
+$\inner{Tx}x=0$ for all $x$, then $T=0$. $T$ is self-adjoint if and only if
+$\inner{Tx}x\in\R$ for all $x$; so positive operators are self-adjoint. $T$
+is normal if and only if $\norm{Tx}=\norm{T^*x}$ for all $x$, and then
+$\Ker T=\Ker T^*$.
+\end{essthm}
+
+\begin{essthm}[3]{Norm of a self-adjoint operator}{hilbert-operators:thm:sa-norm}
+If $T\in\Lin(H)$ is self-adjoint, $\norm T=\sup_{\norm x=1}\abs{\inner
+{Tx}x}$. Its eigenvalues are real, and eigenvectors for distinct
+eigenvalues are orthogonal.
+\end{essthm}
+
+\begin{essthm}[2]{Unitary operators}{hilbert-operators:prop:unitary}
+For $U\in\Lin(H,K)$, the following are equivalent: $U$ is unitary
+($U^*U=I_H$, $UU^*=I_K$); $U$ is an isometry onto $K$; $U$ maps some
+(every) orthonormal basis of $H$ onto one of $K$. Examples: the bilateral
+shift on $\ell^2(\Z)$, translations on $L^2(\R)$ and $L^2(\mathbb T)$
+(\bk{hilbert-operators:ex:unitary}).
+\end{essthm}
+
+\begin{essthm}[3]{Cauchy--Schwarz for positive operators}{hilbert-operators:prop:positive-cs}
+If $A\ge0$ (and $A$ is self-adjoint when $\K=\R$), then $\abs{\inner
+{Ax}y}^2\le\inner{Ax}x\inner{Ay}y$. Consequently $\norm A=\sup_{\norm x=1}
+\inner{Ax}x$, and $Ax=0$ if and only if $\inner{Ax}x=0$.
+\end{essthm}
+
+\begin{essthm}[2]{Square roots}{hilbert-operators:thm:sqrt}
+Every positive operator $A$ has a positive square root $B$ ($B\ge0$,
+$B^2=A$), which commutes with every operator commuting with $A$.
+\end{essthm}
+
+\esssection{Applications}
+
+\begin{essthm}[3]{Tikhonov regularisation}{hilbert-operators:prop:tikhonov}
+Let $T\in\Lin(H,K)$, $y\in K$ and $\alpha>0$. Then $T^*T+\alpha I$ is
+invertible with $\norm{(T^*T+\alpha I)^{-1}}\le\frac1\alpha$, and
+$x_\alpha=(T^*T+\alpha I)^{-1}T^*y$ is the unique minimiser of
+$\norm{Tx-y}^2+\alpha\norm x^2$, with $\norm{x_\alpha}\le\frac1{2\sqrt
+\alpha}\norm y$.
+\end{essthm}
+
+\begin{essproof}[2]{Bounded below and dense range}{hilbert-operators:prop:tikhonov}
+$S=T^*T+\alpha I$ is self-adjoint with $\inner{Sx}x=\norm{Tx}^2+\alpha
+\norm x^2\ge\alpha\norm x^2$, so $\norm{Sx}\ge\alpha\norm x$: $S$ is
+injective with closed range, and its range is dense since $(\Ran
+S)^\perp=\Ker S=\{0\}$. So $S$ is invertible with $\norm{S^{-1}}\le
+\frac1\alpha$.
+\end{essproof}
+
+\begin{essthm}[1]{Uncertainty principle}{hilbert-operators:thm:uncertainty}
+On a complex Hilbert space, let $A$, $B$ be bounded self-adjoint, $\psi$ a
+unit vector, and $\operatorname{Var}_\psi(A)=\norm{(A-\inner{A\psi}\psi)
+\psi}^2$. Then
+$\operatorname{Var}_\psi(A)\operatorname{Var}_\psi(B)\ge\frac14\abs{\inner
+{[A,B]\psi}\psi}^2$, where $[A,B]=AB-BA$.
+\end{essthm}
+
+\begin{essmethod}[3]{compute an adjoint}
+\begin{steps}
+  \item Write $\inner{Tx}y$ explicitly (a sum, an integral).
+  \item Move everything acting on $x$ off it: reindex sums, use Fubini,
+        conjugate scalars or kernels.
+  \item Read $T^*y$ from the form $\inner x{T^*y}$; check
+        $\norm{T^*}=\norm T$ as a test.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Over $\R$, a quadratic form does not determine the operator:
+        rotation by a right angle in $\R^2$ has $\inner{Tx}x=0$ for all
+        $x$; so ``positive'' must include ``self-adjoint'' in real spaces.
+  \item An isometry need not be unitary: the right shift $R$ on $\ell^2$
+        has $R^*R=I$ but $RR^*\ne I$.
+  \item There are no bounded $A$, $B$ with $AB-BA=I$
+        (\exr{hilbert-operators:exr:commutator}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{hilbert-operators:exr:integral}: when an integral operator is
+        self-adjoint; the adjoint of the Volterra operator (\stars{3}).
+  \item \exr{hilbert-operators:exr:hellinger}: a symmetric linear map
+        $H\to H$ is bounded (Hellinger--Toeplitz) (\stars{2}).
+  \item \exr{hilbert-operators:exr:multiplication}: for $\sigma$-finite $\mu$,
+        the
+        norm of multiplication by $\varphi$ on $L^2(\mu)$ is
+        $\norm\varphi_\infty$ (\stars{2}).
+  \item \exr{hilbert-operators:exr:commutator}: no bounded operators
+        satisfy $AB-BA=I$.
+  \item \exr{hilbert-operators:exr:projections}: for orthogonal projections,
+        $P\le Q$ $\iff$ $\Ran P\subseteq\Ran Q$ $\iff$ $QP=P$ $\iff$
+        $PQ=P$.
+  \item \exr{hilbert-operators:exr:pauli}: the Pauli matrices are
+        self-adjoint and unitary, and attain equality in the uncertainty
+        principle.
+\end{tight}
+\end{essexercises}

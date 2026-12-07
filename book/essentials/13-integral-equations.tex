@@ -1,0 +1,142 @@
+% Essentials of Chapter 13: Integral Equations and Boundary Value Problems
+\esschapter{ch:integral-equations}{Integral and Differential Equations}{Integral
+equations with symmetric kernels are solved by
+eigenfunction expansions; equations of the first kind are solvable only
+under Picard's criterion. The Green's function turns a boundary value
+problem into a compact self-adjoint integral operator, which gives the
+Sturm--Liouville theorem; the weak formulation gives existence by
+Lax--Milgram.}
+
+\esssection{Integral equations}
+
+\begin{essthm}[3]{Equations of the second kind}{integral-equations:prop:second-kind}
+Let $k\in L^2([a,b]^2)$ with $k(s,t)=\overline{k(t,s)}$, so that $K=T_k$
+is compact and self-adjoint on $L^2[a,b]$, with non-zero eigenvalues
+$\lambda_n$ and orthonormal eigenfunctions $e_n$. If $\mu\lambda_n\ne1$ for
+all $n$, then for every $g\in L^2$ the equation $f-\mu Kf=g$ has the unique
+solution $f=g+\sum_n\frac{\mu\lambda_n}{1-\mu\lambda_n}\inner g{e_n}e_n$.
+If $\mu\lambda_m=1$, it is solvable if and only if $\inner g{e_n}=0$ for all
+$n$ with $\lambda_n=\lambda_m$, and solutions differ by eigenfunctions for
+$\lambda_m$.
+\end{essthm}
+
+\begin{essthm}[3]{Picard's criterion}{integral-equations:prop:picard}
+Let $K\colon H\to H'$ be compact between Hilbert spaces, with singular value
+decomposition $(\sigma_n,v_n,w_n)$. The equation of the first kind $Kf=g$
+is solvable if and only if $g\perp\Ker K^*$ and $\sum_n\abs{\inner
+g{w_n}}^2/\sigma_n^2<\infty$; the solution of minimal norm is then
+$\sum_n\sigma_n^{-1}\inner g{w_n}v_n$. Since $\sigma_n\to0$, small errors in
+$g$ are amplified without bound.
+\end{essthm}
+
+\esssection{Boundary value problems}
+
+\begin{essthm}[2]{Green's function}{integral-equations:thm:green}
+Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$ real
+and $q>0$. Let $\varphi$, $\psi$ solve $L\varphi=L\psi=0$ with
+$\varphi(a)=0$, $\varphi'(a)=1$, $\psi(b)=0$, $\psi'(b)=-1$. Then $W=
+p(\varphi'\psi-\varphi\psi')$ is a non-zero constant, $G(s,t)=\frac1W
+\varphi(\min(s,t))\psi(\max(s,t))$ is continuous and symmetric, and for
+$f\in\Cont[a,b]$, $u(s)=\int_a^bG(s,t)f(t)\,dt$ is the unique $u\in
+\Cont^2[a,b]$ with $Lu=f$ and $u(a)=u(b)=0$.
+\end{essthm}
+
+\begin{essex}[2]{The simplest Green's function}{integral-equations:ex:green}
+For $Lu=-u''$ on $[0,1]$ with $u(0)=u(1)=0$ (here $q=0$, but $-u''=0$ with
+these conditions still forces $u=0$, which is all the proof uses):
+$\varphi(s)=s$, $\psi(s)=1-s$, $W=1$, and $G(s,t)=\min(s,t)-st$, the
+Brownian bridge kernel. So $u(s)=\int_0^1(\min(s,t)-st)f(t)\,dt$ solves
+$-u''=f$, $u(0)=u(1)=0$.
+\end{essex}
+
+\begin{essthm}[2]{Sturm--Liouville}{integral-equations:thm:sturm-liouville}
+Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$ real.
+The problem $Lu=\lambda u$, $u(a)=u(b)=0$, $u\in\Cont^2[a,b]$, has real
+eigenvalues $\lambda_1<\lambda_2<\cdots\to\infty$, each eigenspace is
+one-dimensional, and the normalised eigenfunctions form an orthonormal
+basis of $L^2[a,b]$.
+\end{essthm}
+
+\begin{essproof}[2]{Invert $L$ by its Green's function}{integral-equations:thm:sturm-liouville}
+Shift $q$ so that $q>0$. The integral operator $T$ with kernel $G$ is
+compact, self-adjoint, positive, and injective (the functions in $\Cont^2$
+vanishing at $a$ and $b$ are dense, \bk{integral-equations:lem:dense}). By
+the spectral theorem $L^2$ has an orthonormal basis of eigenfunctions of
+$T$, with eigenvalues $\mu_n>0$ tending to $0$; they are eigenfunctions of
+$L$ with eigenvalues $1/\mu_n\to\infty$.
+\end{essproof}
+
+\begin{essex}[3]{Fourier sine series}{integral-equations:ex:sine}
+For $Lu=-u''$ on $[0,\pi]$ with Dirichlet conditions, the eigenvalues are
+$n^2$ with eigenfunctions $\sqrt{2/\pi}\sin(nx)$, $n\ge1$: the sines form an
+orthonormal basis of $L^2[0,\pi]$. Neumann conditions $u'(0)=u'(\pi)=0$ give
+the cosines (\exr{integral-equations:exr:neumann}). For $\mu$ not an
+eigenvalue, $Lu-\mu u=f$ is solved by $u=\sum_n\frac{\inner f{e_n}}
+{\lambda_n-\mu}e_n$: separation of variables.
+\end{essex}
+
+\esssection{Weak solutions}
+
+\begin{essdef}[3]{The space $H^1_0$ and weak solutions}{}
+$H^1_0(a,b)$ is the space of absolutely continuous $u$ on $[a,b]$ with
+$u'\in L^2$ and $u(a)=u(b)=0$, with $\inner uv=\int_a^bu'\overline{v'}$. For
+$Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$ real, and
+$f\in L^2[a,b]$, a weak solution of $Lu=f$, $u(a)=u(b)=0$, is $u\in H^1_0(a,b)$
+with
+$\int_a^b(pu'\overline{v'}+qu\overline v)=\int_a^bf\overline v$ for all
+$v\in H^1_0(a,b)$.
+\end{essdef}
+
+\begin{essthm}[2]{$H^1_0$ is a Hilbert space; Poincaré inequality}{integral-equations:lem:poincare}
+$H^1_0(a,b)$ is a Hilbert space: $u\mapsto u'$ is an isometry onto the
+closed subspace $\{g\in L^2:\int_a^bg=0\}$ (\bk{integral-equations:lem:h10}).
+For $u\in H^1_0(a,b)$, $\norm u_\infty\le(b-a)^{1/2}\norm{u'}_2$ and
+$\norm u_2\le(b-a)\norm{u'}_2$: $\abs{u(s)}=\abs{\int_a^su'}\le
+(s-a)^{1/2}\norm{u'}_2$ by Cauchy--Schwarz.
+\end{essthm}
+
+\begin{essthm}[3]{Existence of weak solutions}{integral-equations:thm:weak}
+Let $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real with $q\ge0$.
+For every $f\in L^2[a,b]$ there is a
+unique weak solution $u\in H^1_0(a,b)$, and $\norm{u'}_2\le\frac{b-a}
+{\min p}\norm f_2$. (Lax--Milgram, with coercivity from $p>0$ and
+boundedness of $v\mapsto\int f\overline v$ from Poincaré.)
+\end{essthm}
+
+\begin{essmethod}[3]{solve a boundary value problem}
+\begin{steps}
+  \item Explicitly: find $\varphi$, $\psi$, the Wronskian $W$ and the
+        Green's function; $u=\int Gf$.
+  \item By expansion: find the eigenfunctions of $L$ with the boundary
+        conditions, expand $f$, divide by $\lambda_n-\mu$.
+  \item Abstractly: write the weak formulation, check boundedness and
+        coercivity (Poincaré), apply Lax--Milgram.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Equations of the first kind $Kf=g$ with compact $K$ are ill-posed:
+        solvable only when $\sum\abs{\inner g{w_n}}^2/\sigma_n^2<\infty$.
+  \item A Green's function needs $Lu=0$ with the boundary conditions to
+        force $u=0$: for $-u''$ with Neumann conditions the constants are
+        solutions and no Green's function exists; $-u''+u$ fixes this
+        (\exr{integral-equations:exr:neumann}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{integral-equations:exr:green}: $\int_0^1(\min(s,t)-st)f(t)\,dt$
+        solves $-u''=f$, $u(0)=u(1)=0$ (\stars{3}).
+  \item \exr{integral-equations:exr:expansion}: solve $-u''-\mu u=f$ on
+        $[0,\pi]$ by a sine series (\stars{3}).
+  \item \exr{integral-equations:exr:neumann}: Neumann eigenfunctions and why
+        $-u''$ has no Green's function there (\stars{2}).
+  \item \exr{integral-equations:exr:energy-norm}: the energy norm is
+        equivalent to the $H^1_0$ norm.
+  \item \exr{integral-equations:exr:ivp}: $u''=qu+f$, $u(0)=u_0$,
+        $u'(0)=u_1$ is equivalent to a Volterra integral equation, which has
+        a unique solution.
+\end{tight}
+\end{essexercises}

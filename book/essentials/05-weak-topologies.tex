@@ -1,0 +1,169 @@
+% Essentials of Chapter 5: Weak Topologies and Convexity
+\esschapter{ch:weak-topologies}{Weak Topologies and Convexity}{Convex
+sets can be separated by continuous functionals. The weak topology is the
+coarsest one keeping functionals continuous: closed convex sets are weakly
+closed, and in reflexive spaces bounded sequences have weakly convergent
+subsequences, which gives minimisers of convex functions. Dual unit balls
+are weak$^*$ compact.}
+
+Throughout, $X$ is a normed space over $\K$.
+
+\esssection{Separation of convex sets}
+
+\begin{essthm}[2]{Minkowski functional}{weak-topologies:lem:minkowski}
+Let $X$ be a real normed space and $C\subseteq X$ open and convex with
+$0\in C$, and $p(x)=\inf\{t>0:
+x/t\in C\}$. Then $p$ is sublinear, $0\le p(x)\le M\norm x$ for some $M$,
+and $C=\{x:p(x)<1\}$.
+\end{essthm}
+
+\begin{essthm}[3]{Separation theorems}{weak-topologies:thm:separation}
+Let $A$, $B$ be disjoint non-empty convex subsets of a real normed space
+$X$. If $A$ is open, some $\phi\in\dual X$ and $\gamma\in\R$ have
+$\phi(a)<\gamma\le\phi(b)$ for all $a\in A$, $b\in B$. If $A$ is compact and
+$B$ closed, some $\phi$ and $\gamma_1<\gamma_2$ have $\phi(a)\le\gamma_1<
+\gamma_2\le\phi(b)$: a point outside a closed convex set is strictly
+separated from it. Hence a closed convex set is the intersection of the
+closed half-spaces $\{\operatorname{Re}\phi\le\gamma\}$ containing it
+(\bk{weak-topologies:cor:half-spaces}).
+\end{essthm}
+
+\esssection{The weak topology}
+
+\begin{essdef}[3]{Weak topology, weak convergence}{weak-topologies:def:weak}
+The weak topology on $X$ is the coarsest topology making every
+$\phi\in\dual X$ continuous. A sequence (or net) $x_n$ converges weakly to
+$x$, $x_n\rightharpoonup x$, if $\phi(x_n)\to\phi(x)$ for every
+$\phi\in\dual X$.
+\end{essdef}
+
+\begin{essthm}[2]{Weak versus norm topology}{weak-topologies:prop:weak-vs-norm}
+If $X$ is infinite-dimensional, every weak neighbourhood of $0$ contains a
+non-zero subspace, so it is unbounded, and the weak topology is strictly
+coarser than the norm topology. In finite dimension the two coincide.
+\end{essthm}
+
+\begin{essthm}[3]{Weakly convergent sequences}{weak-topologies:prop:weak-sequences}
+If $x_n\rightharpoonup x$, then $(x_n)$ is bounded and $\norm x\le
+\liminf_n\norm{x_n}$.
+\end{essthm}
+
+\begin{essex}[3]{Weak but not norm convergence}{weak-topologies:ex:basis}
+\begin{tight}
+  \item In $\ell^p$, $1<p<\infty$, and in $c_0$, $e_n\rightharpoonup0$
+        while $\norm{e_n}=1$; in $\ell^1$, $(e_n)$ does not converge weakly
+        (test against $(1,1,\dots)\in\ell^\infty$).
+  \item In $L^2[0,2\pi]$, $\sin(nt)\rightharpoonup0$ (Riemann--Lebesgue)
+        with $\norm{\sin(nt)}_2=\sqrt\pi$; but $\sin^2(nt)\rightharpoonup
+        \frac12\ne0^2$: weak limits keep averages and lose oscillations,
+        and do not commute with nonlinear operations
+        (\bk{weak-topologies:ex:oscillation}).
+\end{tight}
+\end{essex}
+
+\begin{essthm}[3]{Mazur}{weak-topologies:thm:mazur}
+A convex subset of a normed space is closed if and only if it is weakly
+closed. Consequently, if $x_n\rightharpoonup x$, some convex combinations
+of the $x_n$ converge to $x$ in norm.
+\end{essthm}
+
+\begin{essthm}[3]{Convex functions are weakly lower semicontinuous}{weak-topologies:cor:wlsc}
+Let $K$ be a closed convex subset of a normed space and $f\colon K\to\R$
+convex and continuous. Then $f$ is weakly lower semicontinuous: its
+sublevel sets are closed and convex, hence weakly closed. In particular the
+norm is.
+\end{essthm}
+
+\esssection{Weak$^*$ topology and compactness}
+
+\begin{essdef}[2]{Weak$^*$ topology}{weak-topologies:def:weak-star}
+The weak$^*$ topology on $\dual X$ is the coarsest topology making the
+evaluations $\phi\mapsto\phi(x)$, $x\in X$, continuous; $\phi_i
+\overset{*}{\rightharpoonup}\phi$ means $\phi_i(x)\to\phi(x)$ for every
+$x$.
+\end{essdef}
+
+\begin{essex}[2]{Point masses}{weak-topologies:ex:dirac}
+In $\dual{\Cont[0,1]}$, $\delta_{1/n}\overset{*}{\rightharpoonup}\delta_0$
+since $f(1/n)\to f(0)$, but $\norm{\delta_{1/n}-\delta_0}=2$. For
+probability measures on a compact metric space, weak$^*$ convergence is
+convergence in distribution.
+\end{essex}
+
+\begin{essthm}[2]{Banach--Alaoglu}{weak-topologies:thm:alaoglu}
+The closed unit ball of the dual of a normed space is weak$^*$ compact. If
+$X$ is separable, every bounded sequence in $\dual X$ has a weak$^*$
+convergent subsequence (\bk{weak-topologies:prop:alaoglu-seq}).
+\end{essthm}
+
+\begin{essthm}[3]{Weak compactness in reflexive spaces}{weak-topologies:thm:reflexive-compact}
+Let $X$ be a reflexive Banach space. Its closed unit ball is weakly
+compact; its closed subspaces are reflexive; every bounded sequence in $X$
+has a weakly convergent subsequence.
+\end{essthm}
+
+\begin{essthm}[3]{Existence of minimisers}{weak-topologies:thm:minimiser}
+Let $X$ be a reflexive Banach space, $K\subseteq X$ non-empty, closed and
+convex, and $f\colon K\to\R$ convex and continuous. If $K$ is bounded, or
+if $f$ is coercive ($f(x)\to\infty$ as $\norm x\to\infty$ in $K$), then $f$
+attains its minimum on $K$.
+\end{essthm}
+
+\begin{essproof}[3]{The direct method}{weak-topologies:thm:minimiser}
+Take $x_n\in K$ with $f(x_n)\to\inf_Kf$. The sequence is bounded ($K$
+bounded, or $f$ coercive), so a subsequence converges weakly to some $x$;
+$x\in K$ by Mazur, and $f(x)\le\liminf f(x_{n_k})=\inf_Kf$ by weak lower
+semicontinuity.
+\end{essproof}
+
+\begin{essdef}[2]{Extreme point; Krein--Milman}{weak-topologies:def:extreme}
+A point $x$ of a convex set $K$ is extreme if $x=ty+(1-t)z$ with $y,z\in K$
+and $0<t<1$ implies $y=z=x$. (Krein--Milman) A non-empty weak$^*$ compact
+convex subset of $\dual X$ (or compact convex subset of $X$) has extreme
+points and is the weak$^*$ closure (the closure) of the convex hull of
+them (\bk{weak-topologies:thm:krein-milman}).
+\end{essdef}
+
+\begin{essmethod}[3]{prove that a minimum exists}
+\begin{steps}
+  \item Check the space is reflexive ($\ell^p$, $L^p$ with $1<p<\infty$,
+        Hilbert spaces).
+  \item Check the constraint set is non-empty, closed and convex, and the
+        function convex and continuous.
+  \item Get boundedness of a minimising sequence from a bounded set or
+        coercivity, then extract a weakly convergent subsequence.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Reflexivity cannot be dropped: in $c_0$, the closed convex set
+        $\{x:\sum_k2^{-k}x_k=1\}$ has no point of minimal norm
+        (\exr{weak-topologies:exr:no-nearest}).
+  \item The norm is not weakly continuous, only weakly lower
+        semicontinuous: in $\ell^p$, $1<p<\infty$, $e_n\rightharpoonup0$ with
+        $\norm{e_n}=1$.
+  \item Weak$^*$ convergence is not norm convergence: $\delta_{1/n}$ and
+        $\delta_0$ stay at distance $2$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{weak-topologies:exr:radon-riesz}: in $\ell^2$, weak
+        convergence with convergence of norms gives norm convergence; not
+        in $c_0$ (\stars{3}).
+  \item \exr{weak-topologies:exr:sphere}: in infinite dimension, the weak
+        closure of the unit sphere is the closed unit ball (\stars{2}).
+  \item \exr{weak-topologies:exr:no-nearest}: a closed convex set of $c_0$
+        without a point of minimal norm (\stars{2}).
+  \item \exr{weak-topologies:exr:extreme}: extreme points of the unit balls
+        of $\ell^1$, $\ell^\infty$, $c_0$ and $\ell^2$.
+  \item \exr{weak-topologies:exr:strict}: $\norm\cdot_2$ is strictly convex,
+        $\norm\cdot_1$ and $\norm\cdot_\infty$ on $\R^2$ are not; in a
+        reflexive strictly convex space every non-empty closed convex set
+        has exactly one point of minimal norm.
+  \item \exr{weak-topologies:exr:probability}: the probability
+        measures on a compact metric space form a weak$^*$ compact set.
+\end{tight}
+\end{essexercises}
