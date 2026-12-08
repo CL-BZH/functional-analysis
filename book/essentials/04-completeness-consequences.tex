@@ -44,8 +44,10 @@ boundedness principle.
 \end{essthm}
 
 \begin{essthm}[2]{The Fourier transform on $L^1(\mathbb T)$}{completeness-consequences:lem:riemann-lebesgue}
-With $L^1(\mathbb T)$ normed by $\frac1{2\pi}\int_{-\pi}^\pi\abs f$ and
-$c_0(\Z)$ the two-sided sequences tending to $0$ (supremum norm):
+Let $L^1(\mathbb T)$ be the integrable $2\pi$-periodic functions, normed
+by $\frac1{2\pi}\int_{-\pi}^\pi\abs f$, $\hat
+f(n)=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt$ for $n\in\Z$, and
+$c_0(\Z)$ the two-sided sequences tending to $0$ (supremum norm).
 (Riemann--Lebesgue) $f\mapsto\hat f$ is a bounded operator from
 $L^1(\mathbb T)$ to $c_0(\Z)$ of norm at most $1$: $\hat f(n)\to0$. It is
 injective (\bk{completeness-consequences:lem:fourier-injective}) and not
@@ -62,6 +64,8 @@ images of open sets are open.
 \end{essthm}
 
 \begin{essproof}[2]{Baire, then successive approximation}{completeness-consequences:thm:open}
+Let $X$, $Y$ be Banach spaces with open unit balls $B_X$, $B_Y$, and
+$T\in\Lin(X,Y)$ onto.
 \emph{Step 1.} $Y=\bigcup_n\cl{T(nB_X)}$, so by Baire some
 $\cl{T(nB_X)}$ has interior; by convexity and symmetry, $\cl{T(B_X)}$
 contains a ball $rB_Y$.
@@ -72,8 +76,9 @@ So $T(B_X)$ contains a ball about $0$.
 \end{essproof}
 
 \begin{essthm}[3]{Bounded inverse theorem}{completeness-consequences:cor:inverse}
-A bijective $T\in\Lin(X,Y)$ between Banach spaces has a bounded inverse.
-Hence two complete norms with $\norm x_a\le C\norm x_b$ are equivalent
+A bijective $T\in\Lin(X,Y)$ between Banach spaces $X$, $Y$ has a bounded
+inverse. Hence two complete norms on a vector space with $\norm x_a\le
+C\norm x_b$ for all $x$ are equivalent
 (\bk{completeness-consequences:cor:norms}); and if $T\in\Lin(X,Y)$ is
 onto between Banach spaces, $x+\Ker T\mapsto Tx$ is an isomorphism of
 $X/\Ker T$ onto $Y$ (\bk{completeness-consequences:cor:quotient}).
@@ -86,8 +91,10 @@ $x_n\to x$ and $Tx_n\to y$ imply $y=Tx$, then $T$ is bounded.
 \end{essthm}
 
 \begin{essproof}[2]{From the bounded inverse theorem}{completeness-consequences:thm:closed-graph}
-With $\norm x+\norm y$, $X\times Y$ is Banach and the graph, closed, is
-Banach. The projection $(x,Tx)\mapsto x$ is a bounded bijection onto $X$,
+Let $X$, $Y$ be Banach spaces and $T\colon X\to Y$ linear with closed
+graph. With $\norm x+\norm y$, $X\times Y$ is Banach and the graph,
+closed, is Banach. The projection $(x,Tx)\mapsto x$ is a bounded bijection
+of the graph onto $X$,
 so its inverse $x\mapsto(x,Tx)$ is bounded, and so is $T$.
 \end{essproof}
 
@@ -102,7 +109,8 @@ the unbounded operators of partial differential equations.
 \esssection{Complements and closed ranges}
 
 \begin{essdef}[2]{Complemented subspace, projection}{completeness-consequences:def:complemented}
-A closed subspace $M$ of $X$ is complemented if some closed subspace $N$
+A closed subspace $M$ of a normed space $X$ is complemented if some closed
+subspace $N$
 has $X=M\oplus N$ ($M+N=X$, $M\cap N=\{0\}$). A projection is a linear
 $P\colon X\to X$ with $P^2=P$.
 \end{essdef}
@@ -123,7 +131,9 @@ injective $T$ has closed range if and only if it is bounded below.
 
 \begin{essex}[3]{An ill-posed problem}{completeness-consequences:ex:ill-posed}
 $D(x_k)=(x_k/k)$ on $\ell^2$ is injective with dense range but not bounded
-below ($\norm{De_k}=\frac1k$), so its range is not closed and $D^{-1}$ is
+below ($\norm{De_k}=\frac1k$ for the unit vectors $e_k$), so its range is
+not closed (\bk{completeness-consequences:thm:closed-range}) and $D^{-1}$,
+defined on the range, is
 unbounded: solving $Dx=y$ is ill-posed, an error $\eps$ in coordinate $k$
 of $y$ changes $x$ by $k\eps$.
 \end{essex}
@@ -147,9 +157,10 @@ of $y$ changes $x$ by $k\eps$.
         $(\Cont[0,1],\norm\cdot_\infty)$ to $(\Cont[0,1],\norm\cdot_1)$ is a
         bounded bijection with unbounded inverse.
   \item Pointwise bounded is not uniformly bounded on incomplete spaces:
-        $nx_n$ on $c_{00}$.
+        the functionals $x\mapsto nx_n$ on $c_{00}$ with
+        $\norm\cdot_\infty$.
   \item A closed graph on an incomplete domain does not give boundedness:
-        differentiation.
+        differentiation on $\Cont^1[0,1]$ with the supremum norm.
 \end{tight}
 \end{esspitfall}
 
@@ -158,18 +169,23 @@ of $y$ changes $x$ by $k\eps$.
   \item \exr{completeness-consequences:exr:norms}: $\norm\cdot_1$ and
         $\norm\cdot_\infty$ on $\Cont[0,1]$ are not equivalent, so
         $(\Cont[0,1],\norm\cdot_1)$ is not complete (\stars{3}).
-  \item \exr{completeness-consequences:exr:dense-convergence}: uniformly
-        bounded operators into a Banach space converging on a dense set
-        converge everywhere
+  \item \exr{completeness-consequences:exr:dense-convergence}: for a
+        normed space $X$, a Banach space $Y$ and $T_n\in\Lin(X,Y)$ with
+        $\sup_n\norm{T_n}<\infty$, if $(T_nx)$ converges for every $x$ in
+        a dense subset of $X$, it converges for every $x\in X$
         (\stars{3}).
   \item \exr{completeness-consequences:exr:quadrature}: quadrature rules
-        converge for all continuous $f$ if and only if they do for
-        polynomials and $\sup_n\sum_j\abs{w_{n,j}}<\infty$ (\stars{2}).
+        $Q_n(f)=\sum_jw_{n,j}f(t_{n,j})$, with nodes $t_{n,j}\in[a,b]$ and
+        real weights, converge to $\int_a^bf$ for all $f\in\Cont[a,b]$ if
+        and only if they do for polynomials and
+        $\sup_n\sum_j\abs{w_{n,j}}<\infty$ (\stars{2}).
   \item \exr{completeness-consequences:exr:projections}: a non-zero
-        bounded projection has norm at least $1$, and can exceed $1$.
-  \item \exr{completeness-consequences:exr:residual}: the
-        $f\in\Cont(\mathbb T)$ with $\sup_N\abs{S_Nf(0)}=\infty$ form a
-        dense $G_\delta$.
+        bounded projection on a normed space has norm at least $1$, and
+        can exceed $1$.
+  \item \exr{completeness-consequences:exr:residual}: the continuous
+        $2\pi$-periodic $f$ whose Fourier partial sums $S_Nf$ have
+        $\sup_N\abs{S_Nf(0)}=\infty$ form a dense $G_\delta$ in
+        $\Cont(\mathbb T)$.
   \item \exr{completeness-consequences:exr:homeomorphic}: a normed space
         homeomorphic to a complete metric space is complete.
 \end{tight}

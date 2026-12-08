@@ -21,8 +21,10 @@ complete inner product space (\bk{inner-products:def:hilbert}).
 \end{essdef}
 
 \begin{essthm}[3]{Cauchy--Schwarz inequality}{inner-products:thm:cs}
-$\abs{\inner xy}\le\norm x\norm y$, with equality if and only if $x$ and
-$y$ are linearly dependent; so $\norm\cdot$ is a norm. The inner product is
+For $x$, $y$ in an inner product space $H$ over $\K$, with $\norm
+x=\inner xx^{1/2}$, $\abs{\inner xy}\le\norm x\norm y$, with equality if
+and only if $x$ and $y$ are linearly dependent; so $\norm\cdot$ is a norm.
+The inner product is
 continuous, and expanding $\norm{x\pm y}^2$ gives the parallelogram law
 $\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$ and polarisation
 ($\inner xy=\frac14(\norm{x+y}^2-\norm{x-y}^2)$ over $\R$). The
@@ -33,10 +35,12 @@ supremum norm (\exr{inner-products:exr:lp}).
 \begin{essex}[3]{Inner product spaces}{inner-products:ex:spaces}
 \begin{tight}
   \item $\K^n$ and $\ell^2$ with $\inner xy=\sum_kx_k\overline{y_k}$;
-        $L^2(\mu)$ with $\int f\overline g\,d\mu$ (complete: Riesz--Fischer).
+        $L^2(\mu)$, for a measure $\mu$, with $\int f\overline g\,d\mu$
+        (complete: Riesz--Fischer).
   \item $\Cont[a,b]$ with $\int_a^bf\overline g$: not complete; its
         completion is $L^2[a,b]$.
-  \item Matrices with the Frobenius product $\operatorname{tr}(B^*A)$;
+  \item Matrices $\K^{m\times n}$ with the Frobenius product
+        $\inner AB=\operatorname{tr}(B^*A)$, $B^*$ the conjugate transpose;
         $\Cont^1[0,1]$ with $\int_0^1(f\overline g+f'\overline{g'})$, whose
         completion is the Sobolev space $H^1(0,1)$.
 \end{tight}
@@ -45,7 +49,8 @@ The completion of an inner product space is a Hilbert space
 \end{essex}
 
 \begin{essthm}[3]{Gram--Schmidt}{inner-products:prop:gram-schmidt}
-For linearly independent $x_1,x_2,\dots$, set $u_1=x_1/\norm{x_1}$,
+For a finite or infinite sequence of linearly independent vectors
+$x_1,x_2,\dots$ of an inner product space, set $u_1=x_1/\norm{x_1}$,
 $v_n=x_n-\sum_{k<n}\inner{x_n}{u_k}u_k$, $u_n=v_n/\norm{v_n}$. The $u_n$ are
 orthonormal and $\spn\{u_1,\dots,u_n\}=\spn\{x_1,\dots,x_n\}$. On
 $1,t,t^2,\dots$ in $L^2[-1,1]$ this gives multiples of the Legendre
@@ -59,11 +64,14 @@ $\sqrt{\frac58}(3t^2-1)$, \dots{} (\bk{inner-products:ex:legendre}).
 Let $K$ be a non-empty closed convex subset of a Hilbert space $H$ and
 $x\in H$. There is a unique $p\in K$ with $\norm{x-p}=\dist(x,K)$, and it
 is characterised among the points of $K$ by $\operatorname{Re}
-\inner{x-p}{k-p}\le0$ for all $k\in K$. The map $P_K$ is $1$-Lipschitz
+\inner{x-p}{k-p}\le0$ for all $k\in K$. The map $P_K\colon x\mapsto p$ is
+$1$-Lipschitz
 (\exr{inner-products:exr:convex-projections}).
 \end{essthm}
 
 \begin{essproof}[3]{Parallelogram law and completeness}{inner-products:thm:closest}
+Let $K$ be a non-empty closed convex subset of a Hilbert space $H$ and
+$x\in H$.
 Take $k_n\in K$ with $\norm{x-k_n}\to d=\dist(x,K)$. The parallelogram law
 for $x-k_n$, $x-k_m$, with $\frac12(k_n+k_m)\in K$, gives $\norm{k_n-k_m}^2
 \le2\norm{x-k_n}^2+2\norm{x-k_m}^2-4d^2\to0$. So $(k_n)$ is Cauchy and
@@ -72,40 +80,50 @@ uniqueness.
 \end{essproof}
 
 \begin{essthm}[3]{Projection theorem}{inner-products:thm:projection}
-Let $M$ be a closed subspace of a Hilbert space $H$. Every $x\in H$ is
-uniquely $x=p+q$ with $p\in M$ and $q\in M^\perp$; $p=P_Mx$ is the point of
+Let $M$ be a closed subspace of a Hilbert space $H$ and $M^\perp=\{y\in
+H:\inner ym=0\text{ for all }m\in M\}$. Every $x\in H$ is uniquely $x=p+q$
+with $p\in M$ and $q\in M^\perp$; $p=P_Mx$ is the point of
 $M$ nearest to $x$. $P_M$ is linear, $P_M^2=P_M$, $\Ran P_M=M$, $\Ker
 P_M=M^\perp$, $\inner{P_Mx}y=\inner x{P_My}$, and $\norm{P_M}=1$ if
 $M\ne\{0\}$. So $H=M\oplus M^\perp$ and $M^{\perp\perp}=M$.
 \end{essthm}
 
 \begin{essthm}[3]{Density and complements}{inner-products:cor:density}
-For any subspace $M$ of a Hilbert space, $M^{\perp\perp}=\cl M$, and $M$ is
-dense if and only if $M^\perp=\{0\}$. Every closed subspace of a Hilbert
-space is complemented. A projection $P\ne0$ is orthogonal if and only if
-$\inner{Px}y=\inner x{Py}$ for all $x,y$, if and only if $\norm P=1$
+For any subspace $M$ of a Hilbert space $H$, with $M^\perp$ the set of
+vectors orthogonal to $M$, $M^{\perp\perp}=\cl M$, and $M$ is dense if and
+only if $M^\perp=\{0\}$. Every closed subspace of a Hilbert space is
+complemented. A projection $P\ne0$ on $H$ (linear, $P^2=P$) is orthogonal
+($P=P_M$ for a closed subspace $M$, \bk{inner-products:thm:projection}) if
+and only if $\inner{Px}y=\inner x{Py}$ for all $x,y$, if and only if
+$\norm P=1$
 (\bk{inner-products:prop:orthogonal-projections}).
 \end{essthm}
 
 \begin{essex}[3]{Linear regression}{inner-products:ex:regression}
-The least squares line $s=a+bt$ for data $(t_i,s_i)$ minimises
-$\norm{s-a\mathbf 1-bt}^2$ in $\R^m$: $a\mathbf 1+bt$ is the projection of
-$s$ onto $\spn\{\mathbf 1,t\}$, given by the normal equations $am+b\sum t_i
+The least squares line $s=a+bt$ for data $(t_i,s_i)$, $i=1,\dots,m$,
+minimises $\norm{s-a\mathbf 1-bt}^2$ in $\R^m$, where $\mathbf
+1=(1,\dots,1)$: $a\mathbf 1+bt$ is the orthogonal projection of $s$ onto
+$\spn\{\mathbf 1,t\}$, given by the normal equations $am+b\sum t_i
 =\sum s_i$, $a\sum t_i+b\sum t_i^2=\sum t_is_i$. In $L^2[0,1]$, the best
 affine approximation of $t^2$ is $t-\frac16$.
 \end{essex}
 
 \begin{essdef}[2]{Moore--Penrose pseudoinverse}{inner-products:def:pseudoinverse}
-For $A\in\K^{m\times n}$, $A$ restricted to $(\Ker A)^\perp$ is a
-bijection onto $\Ran A$ (\bk{inner-products:lem:restriction}). The
-pseudoinverse $A^+\colon\K^m\to\K^n$ sends $y$ to the unique $x\in(\Ker
-A)^\perp$ with $Ax=P_{\Ran A}y$.
+For $A\in\K^{m\times n}$, with the Euclidean inner products on $\K^n$ and
+$\K^m$, $A$ restricted to $(\Ker A)^\perp$ is a bijection onto $\Ran A$
+(\bk{inner-products:lem:restriction}). The pseudoinverse
+$A^+\colon\K^m\to\K^n$ sends $y$ to the unique $x\in(\Ker A)^\perp$ with
+$Ax=P_{\Ran A}y$, where $P_{\Ran A}$ is the orthogonal projection onto
+$\Ran A$.
 \end{essdef}
 
 \begin{essthm}[2]{Minimum-norm least squares}{inner-products:prop:pseudoinverse}
-For $y\in\K^m$, the $x$ minimising $\norm{Ax-y}$ are those with $Ax=
-P_{\Ran A}y$, equivalently the solutions of $A^*Ax=A^*y$; among them $A^+y$
-is the unique one of minimal norm. If $A$ is invertible, $A^+=A^{-1}$; if
+Let $A\in\K^{m\times n}$, with conjugate transpose $A^*$, pseudoinverse
+$A^+$ (\bk{inner-products:def:pseudoinverse}) and Euclidean norms. For
+$y\in\K^m$, the $x\in\K^n$ minimising $\norm{Ax-y}$ are those with $Ax=
+P_{\Ran A}y$, the orthogonal projection of $y$ onto $\Ran A$, equivalently
+the solutions of $A^*Ax=A^*y$; among them $A^+y$ is the unique one of
+minimal norm. If $A$ is invertible, $A^+=A^{-1}$; if
 $A$ is injective, $A^+=(A^*A)^{-1}A^*$.
 \end{essthm}
 
@@ -121,9 +139,9 @@ $H$ onto $\dual H$.
 \begin{essthm}[3]{Consequences}{inner-products:cor:reflexive}
 Let $H$ be a Hilbert space. $\dual H$ is a Hilbert space and $H$ is
 reflexive. $x_n\rightharpoonup x$ if and only if $\inner{x_n}y\to\inner xy$
-for every $y$, and every bounded sequence has a weakly convergent
-subsequence. Every continuous functional on a subspace has a unique
-norm-preserving extension to $H$.
+for every $y\in H$, and every bounded sequence has a weakly convergent
+subsequence. Every continuous linear functional on a subspace of $H$ has a
+unique norm-preserving extension to $H$.
 \end{essthm}
 
 \begin{essthm}[3]{Lax--Milgram}{inner-products:thm:lax-milgram}
@@ -132,12 +150,14 @@ Let $H$ be a Hilbert space and $a\colon H\times H\to\K$ sesquilinear
 and coercive: $\abs{a(u,v)}\le C\norm u\norm v$ and $\operatorname{Re}
 a(u,u)\ge c\norm u^2$ with $C,c>0$. For every $f\in H$ there is a unique
 $u\in H$ with $a(u,v)=\inner fv$ for all $v$, and $\norm u\le\frac1c\norm
-f$. In the real symmetric case, $u$ is the unique minimiser of
-$\frac12a(v,v)-\inner fv$ (\exr{inner-products:exr:energy}).
+f$. If $H$ is real and $a$ symmetric, $u$ is the unique minimiser of
+$\frac12a(v,v)-\inner fv$ over $v\in H$ (\exr{inner-products:exr:energy}).
 \end{essthm}
 
 \begin{essproof}[3]{Riesz--Fréchet, then bounded below}{inner-products:thm:lax-milgram}
-By Riesz--Fréchet, $a(u,v)=\inner{Au}v$ for a bounded linear $A$.
+Let $a$ be a bounded coercive sesquilinear form on a Hilbert space $H$,
+with coercivity constant $c$, and $f\in H$.
+By Riesz--Fréchet, $a(u,v)=\inner{Au}v$ for a bounded linear $A$ on $H$.
 Coercivity gives $\norm{Au}\ge c\norm u$, so $A$ is injective with closed
 range; if $w\perp\Ran A$, $0=\operatorname{Re}\inner{Aw}w\ge c\norm w^2$, so
 the range is dense, hence $H$. Take $u=A^{-1}f$.
@@ -175,9 +195,11 @@ the range is dense, hence $H$. Take $u=A^{-1}f$.
   \item \exr{inner-products:exr:legendre}: the best quadratic approximation
         of $\abs t$ in $L^2[-1,1]$ (\stars{2}).
   \item \exr{inner-products:exr:convex-projections}: projections onto
-        closed convex sets are $1$-Lipschitz (\stars{2}).
-  \item \exr{inner-products:exr:energy}: the Lax--Milgram solution
-        minimises the energy (\stars{2}).
+        non-empty closed convex subsets of a Hilbert space are
+        $1$-Lipschitz (\stars{2}).
+  \item \exr{inner-products:exr:energy}: in a real Hilbert space, for a
+        symmetric form $a$, the Lax--Milgram solution minimises the energy
+        $\frac12a(v,v)-\inner fv$ (\stars{2}).
   \item \exr{inner-products:exr:jvn}: a real norm satisfying the
         parallelogram law comes from an inner product.
 \end{tight}

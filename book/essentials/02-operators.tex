@@ -10,17 +10,18 @@ Throughout, $X$, $Y$, $Z$ are normed spaces over $\K$.
 \esssection{Bounded operators and their norm}
 
 \begin{essdef}[3]{Bounded operator}{operators:def:bounded}
-A linear map $T\colon X\to Y$ is bounded if there is $M\ge0$ with
-$\norm{Tx}\le M\norm x$ for all $x\in X$. $\Lin(X,Y)$ is the space of
+Let $X$, $Y$ be normed spaces over $\K$. A linear map $T\colon X\to Y$ is
+bounded if there is $M\ge0$ with $\norm{Tx}\le M\norm x$ for all $x\in X$.
+$\Lin(X,Y)$ is the space of
 bounded operators, $\Lin(X)=\Lin(X,X)$, and $\dual X=\Lin(X,\K)$ is the
 dual of $X$.
 \end{essdef}
 
 \begin{essthm}[3]{Continuity of linear maps}{operators:thm:continuity}
-For a linear map $T\colon X\to Y$, the following are equivalent: $T$ is
-continuous at $0$; $T$ is continuous; $T$ is bounded; $T$ is Lipschitz. If
-$X$ is finite-dimensional, every linear map $X\to Y$ is bounded
-(\bk{operators:prop:finite-dim}).
+For a linear map $T\colon X\to Y$ between normed spaces $X$, $Y$, the
+following are equivalent: $T$ is continuous at $0$; $T$ is continuous; $T$
+is bounded; $T$ is Lipschitz. If $X$ is finite-dimensional, every linear
+map $X\to Y$ is bounded (\bk{operators:prop:finite-dim}).
 \end{essthm}
 
 \begin{essex}[3]{Unbounded operators}{operators:ex:unbounded}
@@ -32,13 +33,15 @@ $\norm\cdot_\infty$, $x\mapsto\sum_kx_k$ is unbounded.
 \end{essex}
 
 \begin{essthm}[3]{The operator norm}{operators:prop:norm-formulas}
-For $T\in\Lin(X,Y)$ and $X\ne\{0\}$, the numbers $\inf\{M\ge0:\norm{Tx}
+For normed spaces $X\ne\{0\}$ and $Y$ and $T\in\Lin(X,Y)$, the numbers
+$\inf\{M\ge0:\norm{Tx}
 \le M\norm x\ \forall x\}$, $\sup_{\norm x\le1}\norm{Tx}$, $\sup_{\norm
 x=1}\norm{Tx}$ and $\sup_{x\ne0}\norm{Tx}/\norm x$ are equal; this is
 $\norm T$, and $\norm{Tx}\le\norm T\norm x$ for all $x$.
 \end{essthm}
 
 \begin{essthm}[3]{The space of operators}{operators:thm:LXY}
+Let $X$, $Y$, $Z$ be normed spaces.
 $T\mapsto\norm T$ is a norm on $\Lin(X,Y)$. If $Y$ is a Banach space, so is
 $\Lin(X,Y)$; in particular the dual $\dual X$ of every normed space is a
 Banach space. For $T\in\Lin(X,Y)$ and $S\in\Lin(Y,Z)$, $\norm{ST}\le\norm
@@ -53,11 +56,10 @@ $Q=\operatorname{diag}(0,1)$).
         norm the largest column sum $\max_j\sum_i\abs{a_{ij}}$; for
         $\norm\cdot_\infty$, the largest row sum; for $\norm\cdot_2$, the
         largest singular value.
-  \item For a bounded sequence $(\lambda_k)$, the diagonal operator
-        $(x_k)\mapsto(\lambda_kx_k)$ on $\ell^p$ has norm
-        $\sup_k\abs{\lambda_k}$, which need not be attained when
-        $p<\infty$
-        (\bk{operators:ex:diagonal}).
+  \item For a bounded sequence $(\lambda_k)$ of scalars and $1\le
+        p\le\infty$, the diagonal operator $(x_k)\mapsto(\lambda_kx_k)$ on
+        $\ell^p$ has norm $\sup_k\abs{\lambda_k}$, which need not be
+        attained when $p<\infty$ (\bk{operators:ex:diagonal}).
   \item For continuous $k$ on $[a,b]^2$, $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$
         on $\Cont[a,b]$ has $\norm K\le\max_s\int_a^b\abs{k(s,t)}\,dt$
         (with equality, \exr{operators:exr:integral-norm}); the Volterra
@@ -67,7 +69,8 @@ $Q=\operatorname{diag}(0,1)$).
 \end{essex}
 
 \begin{essex}[3]{Shifts}{operators:ex:shifts}
-On $\ell^p$, the right shift $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ is an
+On $\ell^p$, $1\le p\le\infty$, the right shift
+$R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ is an
 isometry and the left shift $L(x_1,x_2,\dots)=(x_2,x_3,\dots)$ has norm
 $1$. $LR=I$ but $RL\ne I$: $R$ has a left inverse and is not onto, $L$ a
 right inverse and is not injective, which cannot happen for square
@@ -75,9 +78,11 @@ matrices.
 \end{essex}
 
 \begin{essex}[2]{Strong but not norm convergence}{operators:ex:strong}
-$T_n\to T$ strongly if $T_nx\to Tx$ for every $x$; norm convergence implies
-it. On $\ell^2$, the projections $P_n$ onto the first $n$ coordinates tend
-to $I$ strongly, but $\norm{I-P_n}=1$. Likewise $L^nx\to0$ for every $x$
+For normed spaces $X$, $Y$ and $T_n,T\in\Lin(X,Y)$, $T_n\to T$ strongly if
+$T_nx\to Tx$ for every $x\in X$; norm convergence implies it. On $\ell^2$,
+the projections $P_n$ onto the first $n$ coordinates tend to $I$ strongly,
+but $\norm{I-P_n}=1$. Likewise the left shift
+$L(x_1,x_2,\dots)=(x_2,x_3,\dots)$ on $\ell^2$ has $L^nx\to0$ for every $x$
 while $\norm{L^n}=1$.
 \end{essex}
 
@@ -91,6 +96,7 @@ $\norm A<1$).
 \end{essthm}
 
 \begin{essproof}[3]{Telescoping}{operators:thm:neumann}
+Let $X$ be a Banach space and $A\in\Lin(X)$ with $\sum_n\norm{A^n}<\infty$.
 $\Lin(X)$ is Banach and $\sum A^n$ is absolutely convergent, so it
 converges to some $S$. With $S_N=\sum_{n\le N}A^n$, $(I-A)S_N=S_N(I-A)=
 I-A^{N+1}$; let $N\to\infty$ ($A^{N+1}\to0$ and multiplication is
@@ -99,7 +105,8 @@ continuous): $(I-A)S=S(I-A)=I$.
 
 \begin{essthm}[3]{Invertible operators form an open set}{operators:cor:open}
 Let $X$, $Y$ be Banach spaces and $T\in\Lin(X,Y)$ invertible. If
-$\norm{S-T}<\norm{T^{-1}}^{-1}$, then $S$ is invertible, with
+$S\in\Lin(X,Y)$ and $\norm{S-T}<\norm{T^{-1}}^{-1}$, then $S$ is
+invertible, with
 $\norm{S^{-1}-T^{-1}}\le\frac{\norm{T^{-1}}^2\norm{S-T}}{1-\norm{T^{-1}}
 \norm{S-T}}$. So $T\mapsto T^{-1}$ is continuous on the open set of
 invertible operators.
@@ -108,34 +115,40 @@ invertible operators.
 \begin{essex}[3]{A Volterra integral equation}{operators:ex:volterra}
 For $g\in\Cont[0,1]$ and any $\lambda\in\K$, $f(s)-\lambda\int_0^sf=g(s)$
 has a unique solution in $\Cont[0,1]$, with $\norm f_\infty\le
-e^{\abs\lambda}\norm g_\infty$: although $\norm{\lambda V}=\abs\lambda$ may
-exceed $1$, $\norm{V^n}\le\frac1{n!}$, so the Neumann series converges. For
-$g=1$, $f(s)=e^{\lambda s}$.
+e^{\abs\lambda}\norm g_\infty$: for the Volterra operator
+$(Vf)(s)=\int_0^sf$ on $\Cont[0,1]$, the equation is $(I-\lambda V)f=g$,
+and although $\norm{\lambda V}=\abs\lambda$ may exceed $1$,
+$\norm{V^n}\le\frac1{n!}$, so the Neumann series converges. For $g=1$,
+$f(s)=e^{\lambda s}$.
 \end{essex}
 
 \begin{essdef}[2]{Exponential of an operator}{operators:def:exp}
 For $A\in\Lin(X)$, $X$ a Banach space, $e^A=\sum_{n\ge0}\frac{A^n}{n!}$. If
-$AB=BA$, $e^{A+B}=e^Ae^B$, so $e^A$ is invertible with inverse $e^{-A}$;
-$t\mapsto e^{tA}$ is differentiable with derivative $Ae^{tA}$, and
-$e^{tA}x_0$ solves $x'=Ax$, $x(0)=x_0$ (\bk{operators:prop:exp}).
+$B\in\Lin(X)$ and $AB=BA$, $e^{A+B}=e^Ae^B$, so $e^A$ is invertible with
+inverse $e^{-A}$; $t\mapsto e^{tA}$ is differentiable from $\R$ to
+$\Lin(X)$ with derivative $Ae^{tA}$, and for $x_0\in X$, $t\mapsto
+e^{tA}x_0$ solves $x'=Ax$, $x(0)=x_0$ (\bk{operators:prop:exp}).
 \end{essdef}
 
 \esssection{Isomorphisms, kernels, ranges}
 
 \begin{essdef}[3]{Isomorphism, isometry, bounded below}{operators:def:isomorphism}
+Let $X$, $Y$ be normed spaces.
 An isomorphism of normed spaces is an invertible $T\in\Lin(X,Y)$;
 equivalently, a linear bijection with $c\norm x\le\norm{Tx}\le C\norm x$
-for some $0<c\le C$. An isometry is a linear map with $\norm{Tx}=\norm x$.
+for some $0<c\le C$ and all $x$. An isometry is a linear map $T\colon X\to
+Y$ with $\norm{Tx}=\norm x$ for all $x$.
 $T\in\Lin(X,Y)$ is bounded below if $\norm{Tx}\ge c\norm x$ for some $c>0$
 and all $x$ (\bk{operators:def:below}).
 \end{essdef}
 
 \begin{essthm}[3]{Kernel and range}{operators:prop:kernel-range}
-Let $T\in\Lin(X,Y)$. $\Ker T$ is a closed subspace. If $T$ is bounded
-below, it is injective; if moreover $X$ is a Banach space, $\Ran T$ is
-closed and $T$ is an isomorphism of $X$ onto $\Ran T$. A linear functional
-is continuous if and only if its kernel is closed
-(\bk{operators:prop:functional-kernel}).
+Let $X$, $Y$ be normed spaces and $T\in\Lin(X,Y)$. $\Ker T$ is a closed
+subspace of $X$. If $T$ is bounded below ($\norm{Tx}\ge c\norm x$ for some
+$c>0$ and all $x$), it is injective; if moreover $X$ is a Banach space,
+$\Ran T$ is closed in $Y$ and $T$ is an isomorphism of $X$ onto $\Ran T$.
+A linear functional $\phi\colon X\to\K$ is continuous if and only if its
+kernel is closed (\bk{operators:prop:functional-kernel}).
 \end{essthm}
 
 \begin{essmethod}[3]{compute the norm of an operator}
@@ -155,11 +168,12 @@ is continuous if and only if its kernel is closed
         with the supremum norm, $\sum_kx_k$ on $c_{00}$.
   \item Strong convergence does not imply norm convergence: $P_n\to I$ on
         $\ell^2$ with $\norm{I-P_n}=1$.
-  \item In infinite dimension, a one-sided inverse is not an inverse:
-        $LR=I$, $RL\ne I$.
+  \item In infinite dimension, a one-sided inverse is not an inverse: the
+        left and right shifts on $\ell^p$ have $LR=I$, $RL\ne I$.
   \item The norm of an operator need not be attained: on $\ell^p$,
-        $p<\infty$, the diagonal operator with $\lambda_k=1-\frac1k$ has
-        norm $1$ but $\norm{Dx}_p<\norm x_p$ for every $x\ne0$.
+        $p<\infty$, the diagonal operator $D(x_k)=(\lambda_kx_k)$ with
+        $\lambda_k=1-\frac1k$ has norm $1$ but $\norm{Dx}_p<\norm x_p$ for
+        every $x\ne0$.
 \end{tight}
 \end{esspitfall}
 
@@ -167,15 +181,18 @@ is continuous if and only if its kernel is closed
 \begin{tight}
   \item \exr{operators:exr:matrix-norms}: norms of matrices for
         $\norm\cdot_1$ and $\norm\cdot_\infty$ (\stars{3}).
-  \item \exr{operators:exr:volterra}: $\norm{V^n}=\frac1{n!}$ on
-        $\Cont[0,1]$ (\stars{2}).
+  \item \exr{operators:exr:volterra}: the Volterra operator
+        $(Vf)(s)=\int_0^sf$ has $\norm{V^n}=\frac1{n!}$ on $\Cont[0,1]$
+        (\stars{2}).
   \item \exr{operators:exr:fredholm}: for continuous $k$ on $[0,1]^2$
         with $\abs k\le\frac12$, $f(s)-\int_0^1k(s,t)f(t)\,dt=g(s)$ has a
-        unique solution $f\in\Cont[0,1]$ for every $g\in\Cont[0,1]$ with $\norm
-        f_\infty\le2\norm g_\infty$, reached by
-        iteration (\stars{3}).
-  \item \exr{operators:exr:diagonal-invertible}: a diagonal operator is
-        invertible if and only if $\inf_k\abs{\lambda_k}>0$ (\stars{2}).
+        unique solution $f\in\Cont[0,1]$ for every $g\in\Cont[0,1]$, with
+        $\norm f_\infty\le2\norm g_\infty$, reached by iteration
+        (\stars{3}).
+  \item \exr{operators:exr:diagonal-invertible}: the diagonal operator
+        $(x_k)\mapsto(\lambda_kx_k)$ on $\ell^p$, with $(\lambda_k)$
+        bounded, is invertible if and only if $\inf_k\abs{\lambda_k}>0$
+        (\stars{2}).
   \item \exr{operators:exr:unbounded-functional}: every
         infinite-dimensional normed space has a discontinuous linear
         functional.

@@ -12,42 +12,50 @@ $f\colon U\to\R$.
 \esssection{Conditions for a minimum}
 
 \begin{essthm}[3]{First- and second-order conditions}{optimisation:thm:conditions}
+Let $X$ be a real normed space, $U\subseteq X$ open and $f\colon U\to\R$.
 If $x_0\in U$ is a local minimum of $f$ and $f$ is Gateaux differentiable
 at $x_0$, then $f'(x_0)=0$; if $f$ is $\Cont^2$ near $x_0$, also
-$f''(x_0)(h,h)\ge0$ for all $h$. Conversely, if $f$ is $\Cont^2$ near
+$f''(x_0)(h,h)\ge0$ for all $h\in X$. Conversely, if $f$ is $\Cont^2$ near
 $x_0$, $f'(x_0)=0$ and $f''(x_0)(h,h)\ge c\norm h^2$ for some $c>0$, then
 $x_0$ is a strict local minimum. $f''(x_0)(h,h)>0$ for all $h\ne0$ is not
 enough in infinite dimension (\exr{optimisation:exr:second-order}).
 \end{essthm}
 
 \begin{essthm}[3]{Convexity and the derivative}{optimisation:prop:convex}
-Let $K\subseteq X$ be convex and open and $f\colon K\to\R$ Gateaux
-differentiable. $f$ is convex if and only if $f(y)\ge f(x)+f'(x)(y-x)$ for
+Let $K$ be a convex open subset of a real normed space $X$ and $f\colon
+K\to\R$ Gateaux differentiable, with Gateaux derivative $f'(x)$. $f$ is
+convex if and only if $f(y)\ge f(x)+f'(x)(y-x)$ for
 all $x,y\in K$. Then every point with $f'(x_0)=0$ is a global minimum, and a
 strictly convex $f$ has at most one minimum.
 \end{essthm}
 
 \begin{essthm}[3]{Minimisation over a convex set}{optimisation:prop:variational-inequality}
-Let $C\subseteq U$ be convex and $f$ Gateaux differentiable and convex on
-$C$. $x_0\in C$ minimises $f$ on $C$ if and only if $f'(x_0)(y-x_0)\ge0$
-for all $y\in C$. In a Hilbert space, with $C$ closed, this says
-$x_0=P_C(x_0-\eta\nabla f(x_0))$ for every $\eta>0$.
+Let $X$ be a real normed space, $U\subseteq X$ open, $C\subseteq U$ convex
+and $f\colon U\to\R$ Gateaux differentiable and convex on $C$. $x_0\in C$
+minimises $f$ on $C$ if and only if $f'(x_0)(y-x_0)\ge0$ for all $y\in C$.
+If $X$ is a Hilbert space and $C$ is closed, this says
+$x_0=P_C(x_0-\eta\nabla f(x_0))$ for every $\eta>0$, where $P_C$ is the
+projection onto $C$ (\bk{inner-products:thm:closest}).
 \end{essthm}
 
 \begin{essex}[3]{Regularised risk}{optimisation:ex:risk}
-In an RKHS $H$, $J(f)=\sum_i\ell(y_i,f(x_i))+\lambda\norm f_H^2$, with a
-convex non-negative loss $\ell(y,\cdot)$ continuous on $\R$ (squared,
-logistic, hinge), is convex, continuous and coercive: it has a unique
-minimiser, which by the representer theorem lies in
-$\spn\{k_{x_1},\dots,k_{x_n}\}$.
+Let $H$ be an RKHS of real functions on a set $E$, with kernel $k$ and
+$k_x=k(x,\cdot)$, data $(x_i,y_i)\in E\times\R$ ($i\le n$) and
+$\lambda>0$. Then $J(f)=\sum_i\ell(y_i,f(x_i))+\lambda\norm f_H^2$ on $H$,
+with a convex non-negative loss $\ell(y,\cdot)$ continuous on $\R$
+(squared, logistic, hinge), is convex, continuous and coercive: it has a
+unique minimiser, which by the representer theorem
+(\bk{rkhs:thm:representer}) lies in $\spn\{k_{x_1},\dots,k_{x_n}\}$.
 \end{essex}
 
 \esssection{Calculus of variations}
 
 \begin{essthm}[3]{Euler--Lagrange}{optimisation:thm:euler-lagrange}
-Let $F(t,\xi,\eta)$ be continuous on $[a,b]\times\R\times\R$ with
-continuous $F_\xi$, $F_\eta$, and $I(x)=\int_a^bF(t,x,x')\,dt$ on
-$S=\{x\in\Cont^1[a,b]:x(a)=\alpha,x(b)=\beta\}$. If $x\in S$ minimises $I$
+Let $F(t,\xi,\eta)$ be real and continuous on $[a,b]\times\R\times\R$ with
+continuous partial derivatives $F_\xi$, $F_\eta$, and
+$I(x)=\int_a^bF(t,x(t),x'(t))\,dt$ on
+$S=\{x\in\Cont^1[a,b]:x(a)=\alpha,x(b)=\beta\}$, for given
+$\alpha,\beta\in\R$. If $x\in S$ minimises $I$
 on $S$ (or merely $I'(x)h=0$ for all $h\in\Cont^1$ vanishing at $a$ and $b$),
 then $t\mapsto F_\eta(t,x,x')$ is $\Cont^1$ and $\frac d{dt}F_\eta(t,x,x')=
 F_\xi(t,x,x')$. If $F(t,\cdot,\cdot)$ is convex for each $t$, every $x\in S$
@@ -55,9 +63,12 @@ satisfying this equation minimises $I$ on $S$.
 \end{essthm}
 
 \begin{essproof}[2]{Du Bois-Reymond}{optimisation:thm:euler-lagrange}
+In the setting of \bk{optimisation:thm:euler-lagrange}, with $F_\xi$,
+$F_\eta$ evaluated at $(t,x(t),x'(t))$ and integrals over $[a,b]$:
 $I'(x)h=\int(F_\xi h+F_\eta h')=0$; writing $\int F_\xi h=-\int G h'$ with
-$G=\int_a^tF_\xi$, this is $\int(F_\eta-G)h'=0$ for all $h$ vanishing at
-the ends. If $\int gh'=0$ for all such $h$, $g$ is constant (take
+$G=\int_a^tF_\xi$, this is $\int(F_\eta-G)h'=0$ for all $h\in\Cont^1[a,b]$
+vanishing at the ends. If $g\in\Cont[a,b]$ and $\int gh'=0$ for all such
+$h$, $g$ is constant (take
 $h=\int_a^t(g-c)$, \bk{optimisation:lem:dubois}); so $F_\eta=G+c$ is
 $\Cont^1$ with derivative $F_\xi$.
 \end{essproof}
@@ -66,41 +77,52 @@ $\Cont^1$ with derivative $F_\xi$.
 \begin{tight}
   \item Shortest path: $F=\sqrt{1+\eta^2}$ gives $x'$ constant, the
         straight line, a minimum since $F$ is convex.
-  \item Brachistochrone: $\sqrt{(1+x'^2)/(2gx)}$ gives $x(1+x'^2)=c$,
-        whose solutions are cycloids.
-  \item Dirichlet energy: $F=\frac12(p\eta^2+q\xi^2)-f\xi$ gives
-        $-(px')'+qx=f$: boundary value problems are Euler--Lagrange
-        equations of energies.
+  \item Brachistochrone: the integrand $\sqrt{(1+x'^2)/(2gx)}$, with $g$
+        the acceleration of gravity and $x$ measured downwards, gives
+        $x(1+x'^2)=c$, whose solutions are cycloids.
+  \item Dirichlet energy: $F=\frac12(p\eta^2+q\xi^2)-f\xi$, with functions
+        $p$, $q$, $f$ of $t$, gives $-(px')'+qx=f$: boundary value
+        problems are Euler--Lagrange equations of energies.
 \end{tight}
+These are functionals $I(x)=\int_a^bF(t,x(t),x'(t))\,dt$ over
+$x\in\Cont^1[a,b]$ with fixed end values, as in
+\bk{optimisation:thm:euler-lagrange}.
 \end{essex}
 
 \begin{essthm}[3]{Lagrange multiplier}{optimisation:thm:lagrange}
-Let $X$ be a Banach space, $f,g\colon U\to\R$ of class $\Cont^1$, and $x_0$
-a local minimum of $f$ on $\{x\in U:g(x)=g(x_0)\}$ with $g'(x_0)\ne0$. Then
+Let $X$ be a real Banach space, $U\subseteq X$ open, $f,g\colon U\to\R$ of
+class $\Cont^1$, and $x_0\in U$ a local minimum of $f$ on $\{x\in
+U:g(x)=g(x_0)\}$ with $g'(x_0)\ne0$. Then
 $f'(x_0)=\lambda g'(x_0)$ for some $\lambda\in\R$.
 \end{essthm}
 
 \esssection{Gradient descent}
 
 \begin{essdef}[3]{Strongly convex, $L$-smooth}{}
-A differentiable $f$ on a real Hilbert space is $\mu$-strongly convex
-($\mu>0$) if $f(y)\ge f(x)+\inner{\nabla f(x)}{y-x}+\frac\mu2\norm{y-x}^2$,
-and $L$-smooth if $\nabla f$ is $L$-Lipschitz. A convex $L$-smooth $f$
-satisfies the descent lemma (\bk{optimisation:lem:descent}) $f(y)\le
-f(x)+\inner{\nabla f(x)}{y-x}+
-\frac L2\norm{y-x}^2$.
+A differentiable $f\colon H\to\R$ on a real Hilbert space $H$ is
+$\mu$-strongly convex ($\mu>0$) if $f(y)\ge f(x)+\inner{\nabla
+f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x,y\in H$, and $L$-smooth
+($L>0$) if $\nabla f$ is $L$-Lipschitz. A convex $L$-smooth $f$ satisfies
+the descent lemma (\bk{optimisation:lem:descent}) $f(y)\le
+f(x)+\inner{\nabla f(x)}{y-x}+ \frac L2\norm{y-x}^2$ for all $x,y\in H$.
 \end{essdef}
 
 \begin{essthm}[3]{Gradient descent}{optimisation:thm:gradient-descent}
-Let $f$ be convex and $L$-smooth on a real Hilbert space, with a minimiser
-$x^*$ and minimum $f^*$, and $x_{k+1}=x_k-\frac1L\nabla f(x_k)$. Then
+Let $H$ be a real Hilbert space and $f\colon H\to\R$ differentiable,
+convex and $L$-smooth ($\nabla f$ is $L$-Lipschitz), with a minimiser
+$x^*$ and minimum $f^*$. Let $x_0\in H$ and $x_{k+1}=x_k-\frac1L\nabla
+f(x_k)$. Then
 $f(x_k)-f^*\le\frac{L\norm{x_0-x^*}^2}{2k}$ for $k\ge1$. If $f$ is also
-$\mu$-strongly convex, $\norm{x_k-x^*}\le(1-\frac\mu L)^{k/2}\norm
-{x_0-x^*}$.
+$\mu$-strongly convex ($f(y)\ge f(x)+\inner{\nabla
+f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x$, $y$), $\norm{x_k-x^*}\le
+(1-\frac\mu L)^{k/2}\norm{x_0-x^*}$.
 \end{essthm}
 
 \begin{essproof}[2]{Descent lemma plus convexity}{optimisation:thm:gradient-descent}
-With $g_k=\nabla f(x_k)$, the descent lemma gives $f(x_{k+1})\le f(x_k)-
+In the setting of \bk{optimisation:thm:gradient-descent} ($f$ convex and
+$L$-smooth on a real Hilbert space, minimiser $x^*$, minimum $f^*$,
+$x_{k+1}=x_k-\frac1L\nabla f(x_k)$), with
+$g_k=\nabla f(x_k)$, the descent lemma gives $f(x_{k+1})\le f(x_k)-
 \frac1{2L}\norm{g_k}^2$, and convexity $f(x_k)\le f^*+\inner{g_k}{x_k-x^*}$.
 Adding and completing the square, $f(x_{k+1})-f^*\le\frac L2(\norm{x_k-x^*}
 ^2-\norm{x_{k+1}-x^*}^2)$; sum over $k$ (telescoping) and use that
@@ -109,8 +131,9 @@ $f(x_k)$ decreases.
 
 \begin{essmethod}[3]{solve a variational problem}
 \begin{steps}
-  \item Compute $I'(x)h$ for admissible variations $h$ (vanishing where
-        $x$ is fixed).
+  \item For $I(x)=\int_a^bF(t,x,x')\,dt$ on $\Cont^1[a,b]$, compute
+        $I'(x)h$ for admissible variations $h$ (vanishing where $x$ is
+        fixed).
   \item Integrate by parts to get the Euler--Lagrange equation (and
         natural boundary conditions where $x$ is free).
   \item Solve it, then prove minimality: convexity of $F$, or a
@@ -120,28 +143,33 @@ $f(x_k)$ decreases.
 
 \begin{esspitfall}
 \begin{tight}
-  \item In infinite dimension $f''(0)(h,h)>0$ for all $h\ne0$ does not give
-        a minimum: $\sum_k(x_k^2/k^2-x_k^4)$ on $\ell^2$; one needs
-        $f''(0)(h,h)\ge c\norm h^2$.
-  \item The Euler--Lagrange equation characterises critical points, not
-        minima, unless $F$ is convex.
+  \item In infinite dimension $f'(0)=0$ and $f''(0)(h,h)>0$ for all
+        $h\ne0$ do not give a minimum:
+        $f(x)=\sum_k(x_k^2/k^2-x_k^4)$ on real $\ell^2$; one needs
+        $f''(0)(h,h)\ge c\norm h^2$ with $c>0$.
+  \item The Euler--Lagrange equation of $\int_a^bF(t,x,x')\,dt$
+        characterises critical points, not minima, unless
+        $F(t,\cdot,\cdot)$ is convex.
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{optimisation:exr:second-order}: positive second derivative
-        without a minimum (\stars{2}).
-  \item \exr{optimisation:exr:free}: minimise $\int_0^1(x'^2+x^2)$
-        with $x(0)=1$ and $x(1)$ free (\stars{3}).
+  \item \exr{optimisation:exr:second-order}: on real $\ell^2$,
+        $\sum_k(x_k^2/k^2-x_k^4)$ has a positive second derivative at $0$
+        without a local minimum there (\stars{2}).
+  \item \exr{optimisation:exr:free}: minimise $\int_0^1(x'^2+x^2)$ over
+        $x\in\Cont^1[0,1]$ with $x(0)=1$ and $x(1)$ free (\stars{3}).
   \item \exr{optimisation:exr:brachistochrone}: the brachistochrone is a
         cycloid (\stars{2}).
-  \item \exr{optimisation:exr:quadratic}: gradient descent on a quadratic
-        with $\mu I\le A\le LI$ converges like $(1-\frac\mu L)^k$
-        (\stars{2}).
-  \item \exr{optimisation:exr:projected}: $T(x)=P_C(x-\frac1L\nabla f(x))$
-        fixes the minimiser on $C$, and is a contraction if $f$ is
-        $\mu$-strongly convex.
+  \item \exr{optimisation:exr:quadratic}: on a real Hilbert space,
+        gradient descent with step $\frac1L$ on $\frac12\inner{Ax}x-\inner
+        bx$, with $A$ bounded self-adjoint and $\mu I\le A\le LI$,
+        $\mu>0$, converges like $(1-\frac\mu L)^k$ (\stars{2}).
+  \item \exr{optimisation:exr:projected}: for $C$ closed and convex in a
+        real Hilbert space and $f$ convex and $L$-smooth with a minimiser
+        on $C$, $T(x)=P_C(x-\frac1L\nabla f(x))$ fixes that minimiser, and
+        is a contraction if $f$ is $\mu$-strongly convex.
   \item \exr{optimisation:exr:wirtinger}: $\int_0^\pi x^2\le\int_0^\pi
         x'^2$ for $x\in\Cont^1[0,\pi]$ with $x(0)=x(\pi)=0$.
 \end{tight}

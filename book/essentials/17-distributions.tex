@@ -12,116 +12,147 @@ Throughout, $\Omega\subseteq\R^d$ is open.
 \esssection{Test functions and distributions}
 
 \begin{essdef}[3]{Test functions}{distributions:def:test}
+For an open set $\Omega\subseteq\R^d$,
 $\mathcal D(\Omega)=\Cont^\infty_c(\Omega)$ is the space of infinitely
 differentiable $\varphi\colon\Omega\to\C$ with compact support in $\Omega$.
 $\varphi_n\to\varphi$ in $\mathcal D(\Omega)$ if all supports lie in a
 fixed compact $K\subseteq\Omega$ and $\partial^\alpha\varphi_n\to
-\partial^\alpha\varphi$ uniformly for every $\alpha$. Test functions exist:
+\partial^\alpha\varphi$ uniformly for every multi-index $\alpha$. Test
+functions exist:
 with $g(t)=e^{-1/t}$ for $t>0$ and $0$ otherwise, $g(1-\abs x^2)$ is in
 $\mathcal D(\R^d)$ (\bk{distributions:lem:bump}).
 \end{essdef}
 
 \begin{essdef}[3]{Distribution, order}{distributions:def:distribution}
-A distribution on $\Omega$ is a linear map $T\colon\mathcal D(\Omega)\to
-\C$, $\varphi\mapsto\pair T\varphi$, such that for every compact
-$K\subseteq\Omega$ there are $C\ge0$ and $N$ with $\abs{\pair T\varphi}\le
-C\sum_{\abs\alpha\le N}\sup\abs{\partial^\alpha\varphi}$ for all $\varphi$
+Let $\Omega\subseteq\R^d$ be open and $\mathcal D(\Omega)$ the space of
+test functions on $\Omega$. A distribution on $\Omega$ is a linear map
+$T\colon\mathcal D(\Omega)\to \C$, $\varphi\mapsto\pair T\varphi$, such
+that for every compact $K\subseteq\Omega$ there are $C\ge0$ and $N\in\N$
+with $\abs{\pair T\varphi}\le C\sum_{\abs\alpha\le
+N}\sup\abs{\partial^\alpha\varphi}$ for all $\varphi\in\mathcal D(\Omega)$
 supported in $K$. They form $\mathcal D'(\Omega)$. If one $N$ works for all
 $K$, the least such $N$ is the order of $T$.
 \end{essdef}
 
 \begin{essex}[3]{Distributions}{distributions:ex:examples}
+On an open set $\Omega\subseteq\R^d$, with test functions
+$\varphi\in\mathcal D(\Omega)$:
 \begin{tight}
-  \item $f\in L^1_{\mathrm{loc}}(\Omega)$ gives $\pair f\varphi=\int f
-        \varphi$, of order $0$; $f$ is determined almost everywhere by it
+  \item $f\in L^1_{\mathrm{loc}}(\Omega)$ (integrable on compact subsets)
+        gives $\pair f\varphi=\int_\Omega f \varphi$, of order $0$; $f$ is
+        determined almost everywhere by it
         (\bk{distributions:prop:identify}).
-  \item $\pair{\delta_a}\varphi=\varphi(a)$, and every locally finite Borel
-        measure; order $0$.
-  \item $\varphi\mapsto-\varphi'(0)$, of order $1$ ($\delta'$).
-  \item $\operatorname{pv}\frac1x$: $\lim_{\eps\to0}\int_{\abs x>\eps}
-        \frac{\varphi(x)}x\,dx$, though $1/x$ is not locally integrable.
+  \item $\pair{\delta_a}\varphi=\varphi(a)$ for $a\in\Omega$, and
+        $\varphi\mapsto\int\varphi\,d\mu$ for every locally finite Borel
+        measure $\mu$; order $0$. We write $\delta=\delta_0$.
+  \item On $\R$, $\varphi\mapsto-\varphi'(0)$, of order $1$ ($\delta'$).
+  \item On $\R$, $\operatorname{pv}\frac1x$: $\lim_{\eps\to0}\int_{\abs
+        x>\eps} \frac{\varphi(x)}x\,dx$, of order at most $1$, though
+        $1/x$ is not locally integrable.
 \end{tight}
 \end{essex}
 
 \esssection{Calculus with distributions}
 
 \begin{essdef}[3]{Distributional derivative}{distributions:def:derivative}
-For $T\in\mathcal D'(\Omega)$ and a multi-index $\alpha$, $\pair
+For a distribution $T\in\mathcal D'(\Omega)$ on an open set
+$\Omega\subseteq\R^d$ and a multi-index $\alpha$, $\pair
 {\partial^\alpha T}\varphi=(-1)^{\abs\alpha}\pair T{\partial^\alpha
-\varphi}$. On an open interval, $T'=0$ only for constant functions
-(\bk{distributions:prop:constant}).
+\varphi}$ for $\varphi\in\mathcal D(\Omega)$. On an open interval
+$I\subseteq\R$, $T\in\mathcal D'(I)$ has $T'=0$ only if $T$ is a constant
+function (\bk{distributions:prop:constant}).
 \end{essdef}
 
 \begin{essex}[3]{Derivatives}{distributions:ex:derivatives}
+In $\mathcal D'(\R)$, with $\pair\delta\varphi=\varphi(0)$:
 \begin{tight}
-  \item $H=\ind_{[0,\infty)}$ has $H'=\delta$;
+  \item The Heaviside function $H=\ind_{[0,\infty)}$ has $H'=\delta$;
         $\pair{\delta^{(k)}}\varphi=(-1)^k\varphi^{(k)}(0)$.
   \item $\abs x'=\operatorname{sgn}x=2H-1$ and $\abs x''=2\delta$; the
         ReLU $r=\frac12(\abs x+x)$ has $r'=H$, $r''=\delta$.
-  \item Jump rule: if $f$ is $\Cont^1$ on each side of $a$ up to $a$,
+  \item Jump rule: if $f$ is defined on $\R\setminus\{a\}$ and extends to
+        a $\Cont^1$ function on $(-\infty,a]$ and on $[a,\infty)$, with
+        values $f(a^-)$, $f(a^+)$ at $a$, then
         $f'=\{f'\}+(f(a^+)-f(a^-))\delta_a$, with $\{f'\}$ the classical
         derivative off $a$.
 \end{tight}
 \end{essex}
 
 \begin{essdef}[2]{Multiplication by smooth functions}{distributions:def:multiplication}
-For $a\in\Cont^\infty(\Omega)$, $\pair{aT}\varphi=\pair T{a\varphi}$. Then
-for locally integrable $f$, $a$ times the distribution $f$ is the function
-$af$; and
+For an open set $\Omega\subseteq\R^d$, $a\in\Cont^\infty(\Omega)$ and
+$T\in\mathcal D'(\Omega)$, $\pair{aT}\varphi=\pair T{a\varphi}$ for
+$\varphi\in\mathcal D(\Omega)$. Then $aT$ is a distribution; for locally
+integrable $f$, $a$ times the distribution $f$ is the function $af$; and
 $\partial_j(aT)=(\partial_ja)T+a\,\partial_jT$
-(\bk{distributions:prop:product}). Example: $a\delta'=a(0)\delta'-a'(0)
-\delta$, so $x\delta'=-\delta$ (\exr{distributions:exr:a-delta}).
+(\bk{distributions:prop:product}). Example: for $a\in\Cont^\infty(\R)$,
+$a\delta'=a(0)\delta'-a'(0) \delta$, so $x\delta'=-\delta$
+(\exr{distributions:exr:a-delta}).
 \end{essdef}
 
 \begin{essex}[3]{Convergence; approximations of the identity}{distributions:ex:mollifier}
-$T_n\to T$ in $\mathcal D'$ if $\pair{T_n}\varphi\to\pair T\varphi$ for
-every $\varphi$ (weak$^*$ convergence); then $\partial^\alpha T_n\to
-\partial^\alpha T$. If $\rho\ge0$, $\int\rho=1$ and $\rho_\eps(x)=
-\eps^{-d}\rho(x/\eps)$, then $\rho_\eps\to\delta$. $\sin(nx)\to0$ and even
-$n\sin(nx)\to0$ in $\mathcal D'(\R)$.
+For an open set $\Omega\subseteq\R^d$, $T_n\to T$ in $\mathcal D'(\Omega)$
+if $\pair{T_n}\varphi\to\pair T\varphi$ for every $\varphi\in\mathcal
+D(\Omega)$ (weak$^*$ convergence); then $\partial^\alpha T_n\to
+\partial^\alpha T$ for every multi-index $\alpha$. If $\rho\ge0$ is
+integrable on $\R^d$ with $\int\rho=1$ and $\rho_\eps(x)=
+\eps^{-d}\rho(x/\eps)$, then $\rho_\eps\to\delta$ in $\mathcal D'(\R^d)$
+as $\eps\to0$. $\sin(nx)\to0$ and even $n\sin(nx)\to0$ in $\mathcal
+D'(\R)$.
 \end{essex}
 
 \begin{essdef}[3]{Weak solution; Sobolev space $H^1$}{distributions:def:weak}
-For $P=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$ with smooth
-$a_\alpha$, $u\in L^1_{\mathrm{loc}}$ is a weak solution of $Pu=f$ if
-$Pu=f$ in $\mathcal D'(\Omega)$. $H^1(a,b)$ is the space of $u\in L^2$ with
-distributional derivative in $L^2$, with $\inner uv=\int(u\overline v+u'
-\overline{v'})$: a Hilbert space whose elements are the absolutely
-continuous functions with $L^2$ derivative, in which $\Cont^1[a,b]$ is
-dense (\bk{distributions:thm:h1}).
+Let $\Omega\subseteq\R^d$ be open, $P=\sum_{\abs\alpha\le
+m}a_\alpha\partial^\alpha$ with $a_\alpha\in\Cont^\infty(\Omega)$, and
+$f\in L^1_{\mathrm{loc}}(\Omega)$ or $f\in\mathcal D'(\Omega)$. A function
+$u\in L^1_{\mathrm{loc}}(\Omega)$ is a weak solution of $Pu=f$ if $Pu=f$
+in $\mathcal D'(\Omega)$. For a bounded interval $(a,b)$, $H^1(a,b)$ is
+the space of $u\in L^2(a,b)$ with distributional derivative in $L^2(a,b)$,
+with $\inner uv=\int_a^b(u\overline v+u' \overline{v'})$: a Hilbert space
+whose elements are the (classes of) absolutely continuous functions on
+$[a,b]$ with $L^2$ derivative, in which $\Cont^1[a,b]$ is dense
+(\bk{distributions:thm:h1}).
 \end{essdef}
 
 \esssection{Tempered distributions and the Fourier transform}
 
 \begin{essdef}[2]{Schwartz space, tempered distributions}{distributions:def:schwartz}
-$\mathcal S(\R)$ is the space of $\Cont^\infty$ functions with
-$p_{k,m}(\varphi)=\sup_x\abs{x^k\varphi^{(m)}(x)}<\infty$ for all $k,m$. A
-tempered distribution is a linear $T\colon\mathcal S(\R)\to\C$ with
-$\abs{\pair T\varphi}\le C\sum_{k,m\le N}p_{k,m}(\varphi)$ for some $C$,
-$N$; they form
-$\mathcal S'(\R)$. Polynomials and $L^p$ functions are tempered, $e^x$ is
-not (\exr{distributions:exr:tempered}).
+$\mathcal S(\R)$ is the space of $\Cont^\infty$ functions
+$\varphi\colon\R\to\C$ with
+$p_{k,m}(\varphi)=\sup_x\abs{x^k\varphi^{(m)}(x)}<\infty$ for all
+$k,m\in\N$. A tempered distribution is a linear $T\colon\mathcal
+S(\R)\to\C$ with $\abs{\pair T\varphi}\le C\sum_{k,m\le
+N}p_{k,m}(\varphi)$ for some $C$, $N$ and all $\varphi$; they form
+$\mathcal S'(\R)$. Polynomials and functions in $L^p(\R)$, $1\le
+p\le\infty$, are tempered, $e^x$ is not (\exr{distributions:exr:tempered}).
 \end{essdef}
 
 \begin{essthm}[3]{Fourier inversion and Plancherel}{distributions:thm:plancherel}
-With $\hat f(\xi)=\int_\R f(x)e^{-ix\xi}\,dx$, the Fourier transform is a
-linear bijection of $\mathcal S(\R)$ onto itself, with
-inverse $\check\psi(x)=\frac1{2\pi}\int\psi(\xi)e^{ix\xi}\,d\xi$, and
-$\int\abs{\hat\varphi}^2=2\pi\int\abs\varphi^2$; $(2\pi)^{-1/2}\hat\varphi$
-extends to a unitary operator of $L^2(\R)$. For $T\in\mathcal S'(\R)$,
-$\pair{\hat T}\varphi=\pair T{\hat\varphi}$ (\bk{distributions:def:fourier}).
+Let $\mathcal S(\R)$ be the Schwartz space and $\mathcal S'(\R)$ the
+tempered distributions (\bk{distributions:def:schwartz}). With $\hat
+f(\xi)=\int_\R f(x)e^{-ix\xi}\,dx$, the Fourier transform is a linear
+bijection of $\mathcal S(\R)$ onto itself, with inverse
+$\check\psi(x)=\frac1{2\pi}\int\psi(\xi)e^{ix\xi}\,d\xi$, and
+$\int\abs{\hat\varphi}^2=2\pi\int\abs\varphi^2$;
+$\varphi\mapsto(2\pi)^{-1/2}\hat\varphi$ extends to a unitary operator of
+$L^2(\R)$. For $T\in\mathcal S'(\R)$, $\pair{\hat T}\varphi=\pair
+T{\hat\varphi}$ for $\varphi\in\mathcal S(\R)$
+(\bk{distributions:def:fourier}).
 \end{essthm}
 
 \begin{essex}[3]{Fourier transforms of distributions}{distributions:ex:fourier}
-$\hat\delta=1$ and $\hat1=2\pi\delta$; $\widehat{\delta_a}=e^{-ia\xi}$ and
-$\widehat{e^{iax}}=2\pi\delta_a$. $-u''+u=\delta$ becomes $(1+\xi^2)\hat
+For tempered distributions on $\R$, with $\pair{\hat T}\varphi=\pair
+T{\hat\varphi}$ and $\hat\varphi(\xi)=\int\varphi(x)e^{-ix\xi}\,dx$:
+$\hat\delta=1$ and $\hat1=2\pi\delta$; for $a\in\R$,
+$\widehat{\delta_a}=e^{-ia\xi}$ and $\widehat{e^{iax}}=2\pi\delta_a$.
+$-u''+u=\delta$ becomes $(1+\xi^2)\hat
 u=1$, so $u=\frac12e^{-\abs x}$, the tempered fundamental solution of
 $1-\frac{d^2}{dx^2}$ (others, like $u+ce^x$, are not tempered).
 \end{essex}
 
 \begin{essmethod}[3]{compute with distributions}
 \begin{steps}
-  \item Write the action on a test function $\varphi$.
+  \item For a distribution on an open $\Omega\subseteq\R^d$, write the
+        action on a test function $\varphi\in\mathcal D(\Omega)$.
   \item Move derivatives onto $\varphi$ with a sign
         $(-1)^{\abs\alpha}$, integrate by parts piece by piece, and collect
         boundary terms as Dirac masses (jump rule).
@@ -133,10 +164,11 @@ $1-\frac{d^2}{dx^2}$ (others, like $u+ce^x$, are not tempered).
 \begin{esspitfall}
 \begin{tight}
   \item A function that is not locally integrable may still define a
-        distribution, but not by $\int f\varphi$: $\operatorname{pv}\frac1x$.
+        distribution, but not by $\int f\varphi$: $\operatorname{pv}\frac1x$
+        on $\R$.
   \item Pointwise behaviour says little: $n\sin(nx)$ diverges at most
-        points yet tends to $0$ in $\mathcal D'$.
-  \item Not every distribution is tempered: $e^x$ is not; so
+        points yet tends to $0$ in $\mathcal D'(\R)$.
+  \item Not every distribution on $\R$ is tempered: $e^x$ is not; so
         $\frac12e^{-\abs x}+ce^x$, $c\ne0$, are fundamental solutions of
         $1-\frac{d^2}{dx^2}$ that are not tempered.
 \end{tight}
@@ -146,16 +178,17 @@ $1-\frac{d^2}{dx^2}$ (others, like $u+ce^x$, are not tempered).
 \begin{tight}
   \item \exr{distributions:exr:pv}: $\operatorname{pv}\frac1x$ is a
         distribution of order at most $1$ (\stars{3}).
-  \item \exr{distributions:exr:a-delta}: $a\delta'=a(0)\delta'-a'(0)\delta$
-        (\stars{3}).
-  \item \exr{distributions:exr:fundamental}: $\frac12\int\abs{x-y}f(y)\,dy$
-        solves $u''=f$ (\stars{2}).
+  \item \exr{distributions:exr:a-delta}: for $a\in\Cont^\infty(\R)$,
+        $a\delta'=a(0)\delta'-a'(0)\delta$ (\stars{3}).
+  \item \exr{distributions:exr:fundamental}: for $f\in\mathcal D(\R)$,
+        $u(x)=\frac12\int_\R\abs{x-y}f(y)\,dy$ solves $u''=f$ (\stars{2}).
   \item \exr{distributions:exr:yukawa}: the Fourier transform of
         $e^{-\abs x}$ (\stars{2}).
-  \item \exr{distributions:exr:tempered}: polynomials and $L^p$ functions
-        are tempered, $e^x$ is not.
-  \item \exr{distributions:exr:sequential}: a linear map on $\mathcal D(\Omega)$
-        that is sequentially continuous satisfies the estimate of the
-        definition.
+  \item \exr{distributions:exr:tempered}: polynomials and functions in
+        $L^p(\R)$ are tempered, $e^x$ is not.
+  \item \exr{distributions:exr:sequential}: for an open
+        $\Omega\subseteq\R^d$, a linear map on $\mathcal D(\Omega)$ that
+        is sequentially continuous satisfies the estimate defining
+        distributions (\bk{distributions:def:distribution}).
 \end{tight}
 \end{essexercises}

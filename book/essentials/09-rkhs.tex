@@ -10,6 +10,7 @@ Throughout, $E$ is a set and functions are real-valued.
 \esssection{Kernels}
 
 \begin{essdef}[3]{Positive definite kernel}{rkhs:def:kernel}
+Let $E$ be a set. A function
 $k\colon E\times E\to\R$ is a positive definite kernel if it is symmetric
 and $\sum_{i,j=1}^nc_ic_jk(x_i,x_j)\ge0$ for all $n$, $x_i\in E$ and
 $c_i\in\R$: every Gram matrix $(k(x_i,x_j))_{i,j}$ is positive
@@ -17,29 +18,33 @@ semidefinite.
 \end{essdef}
 
 \begin{essthm}[3]{Feature maps give kernels; building kernels}{rkhs:prop:feature}
-If $F$ is a real Hilbert space and $\Phi\colon E\to F$ any map,
-$k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ is a positive definite kernel.
-Non-negative combinations, pointwise limits, products (Schur),
-$f(x)k(x,y)f(y)$, and power series with non-negative coefficients of
-a kernel, converging on its range (for instance $\exp(k)$), are kernels
+If $E$ is a set, $F$ a real Hilbert space and $\Phi\colon E\to F$ any map,
+$k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ is a positive definite kernel on $E$.
+For positive definite kernels on $E$, non-negative combinations, pointwise
+limits, products (Schur), $f(x)k(x,y)f(y)$ for any $f\colon E\to\R$, and
+power series with non-negative coefficients of a kernel, converging on its
+range (for instance $\exp(k)$), are positive definite kernels
 (\bk{rkhs:prop:closure}).
 \end{essthm}
 
 \begin{essex}[3]{Standard kernels}{rkhs:ex:kernels}
 On $\R^d$: the linear kernel $x^\top y$, constants $c\ge0$, the polynomial
-kernels $(c+x^\top y)^m$, the Gaussian kernel $\exp(-\norm{x-y}^2/
+kernels $(c+x^\top y)^m$, $m\in\N$, the Gaussian kernel
+$\exp(-\norm{x-y}^2/
 2\sigma^2)$ (write it as $f(x)\exp(x^\top y/\sigma^2)f(y)$ with
 $f(x)=\exp(-\norm x^2/2\sigma^2)$). Also $\min(s,t)$ on
 $[0,\infty)$, which is $\inner{\ind_{[0,s]}}{\ind_{[0,t]}}_{L^2}$, the
 covariance of Brownian motion; the Laplacian kernel $\exp(-\norm{x-y}/
-\sigma)$, by Bochner's theorem.
+\sigma)$ on $\R^d$, by Bochner's theorem (\bk{rkhs:thm:bochner}). Here
+$\sigma>0$.
 \end{essex}
 
 \esssection{Reproducing kernel Hilbert spaces}
 
 \begin{essdef}[3]{RKHS, reproducing kernel}{rkhs:def:rkhs}
-A reproducing kernel Hilbert space on $E$ is a Hilbert space $H$ of
-functions $E\to\R$ in which every evaluation $f\mapsto f(x)$ is continuous.
+A reproducing kernel Hilbert space (RKHS) on a set $E$ is a Hilbert space
+$H$ of functions $E\to\R$ in which every evaluation $f\mapsto f(x)$, $x\in
+E$, is continuous.
 By Riesz--Fréchet there is a unique $k_x\in H$ with $f(x)=\inner f{k_x}$
 for all $f\in H$ (the reproducing property); $k(x,y)=\inner{k_x}{k_y}$ is
 the reproducing kernel.
@@ -47,54 +52,66 @@ the reproducing kernel.
 
 \begin{essex}[3]{RKHS and non-RKHS}{rkhs:ex:rkhs}
 $\R^n$ as functions on $\{1,\dots,n\}$ has kernel $\delta_{ij}$ (and $A^{-1}$
-for the inner product $x^\top Ay$, $A$ positive definite). The norm of
-evaluation at $x$ is $\sqrt{k(x,x)}$. $L^2[0,1]$ is not an RKHS: evaluation
+for the inner product $x^\top Ay$, $A$ positive definite). In an RKHS with
+kernel $k$, the norm of evaluation at $x$ is $\sqrt{k(x,x)}$. $L^2[0,1]$
+is not an RKHS: evaluation
 is not continuous for the $L^2$ norm. The absolutely continuous $f$ on
-$[0,1]$ with $f(0)=0$, $f'\in L^2$ and $\inner fg=\int f'g'$ form the RKHS
+$[0,1]$ with $f(0)=0$, $f'\in L^2$ and $\inner fg=\int_0^1f'g'$ form the
+RKHS
 of $\min(s,t)$; with $f(0)=f(1)=0$ as well, the kernel is $\min(s,t)-st$,
 the Brownian bridge (\bk{rkhs:ex:bridge}). If $(e_j)$ is an orthonormal
 basis of an RKHS, $k(x,y)=\sum_je_j(x)e_j(y)$.
 \end{essex}
 
 \begin{essthm}[3]{Moore--Aronszajn}{rkhs:thm:moore-aronszajn}
-Every positive definite kernel $k$ on $E$ is the reproducing kernel of a
-unique RKHS $H_k$. The functions $\sum_ia_ik_{x_i}$ form a dense subspace,
-with $\inner{\sum_ia_ik_{x_i}}{\sum_jb_jk_{y_j}}=\sum_{i,j}a_ib_jk(x_i,y_j)$.
-For $k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$, $w\mapsto\inner w{\Phi(\cdot)}_F$
-maps $F$ onto $H_k$, and the norm of the image is the smallest norm of a
-$w$ giving it (\bk{rkhs:prop:feature-rkhs}).
+Every positive definite kernel $k$ on a set $E$ is the reproducing kernel
+of a unique RKHS $H_k$ of real functions on $E$. The finite sums
+$\sum_ia_ik_{x_i}$ ($a_i\in\R$, $x_i\in E$, $k_x=k(x,\cdot)$) form a dense
+subspace, with
+$\inner{\sum_ia_ik_{x_i}}{\sum_jb_jk_{y_j}}=\sum_{i,j}a_ib_jk(x_i,y_j)$.
+For $k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ with $F$ a real Hilbert space and
+$\Phi\colon E\to F$, $w\mapsto\inner w{\Phi(\cdot)}_F$ maps $F$ onto
+$H_k$, and the norm of the image is the smallest norm of a $w$ giving it
+(\bk{rkhs:prop:feature-rkhs}).
 \end{essthm}
 
 \esssection{Learning with kernels}
 
 \begin{essthm}[3]{Representer theorem}{rkhs:thm:representer}
-Let $H$ be an RKHS with kernel $k$, $x_1,\dots,x_n\in E$,
-$L\colon\R^n\to\R\cup\{+\infty\}$ any function and $\Omega\colon[0,\infty)
-\to\R$ strictly increasing. If $J(f)=L(f(x_1),\dots,f(x_n))+\Omega(\norm
-f_H)$ is not identically $+\infty$, every minimiser of $J$ has the form
-$f=\sum_i\alpha_ik_{x_i}$.
+Let $H$ be an RKHS of real functions on a set $E$, with kernel $k$ and
+$k_x=k(x,\cdot)$, $x_1,\dots,x_n\in E$, $L\colon\R^n\to\R\cup\{+\infty\}$
+any function and $\Omega\colon[0,\infty) \to\R$ strictly increasing. If
+$J(f)=L(f(x_1),\dots,f(x_n))+\Omega(\norm f_H)$ is not identically
+$+\infty$ on $H$, every minimiser of $J$ over $H$ has the form
+$f=\sum_i\alpha_ik_{x_i}$ with $\alpha_i\in\R$.
 \end{essthm}
 
 \begin{essproof}[3]{Project onto the span of the $k_{x_i}$}{rkhs:thm:representer}
-Write $f=P_Mf+g$ with $M=\spn\{k_{x_i}\}$ and $g\perp M$. Then
+In the setting of \bk{rkhs:thm:representer}, write $f\in H$ as $f=P_Mf+g$
+with $M=\spn\{k_{x_1},\dots,k_{x_n}\}$, $P_M$ the orthogonal projection
+onto $M$ and $g\perp M$. Then
 $f(x_i)=\inner f{k_{x_i}}=(P_Mf)(x_i)$, so the data term does not see $g$,
-while $\norm f^2=\norm{P_Mf}^2+\norm g^2$: a minimiser has $g=0$.
+while $\norm f^2=\norm{P_Mf}^2+\norm g^2$ and $\Omega$ is strictly
+increasing: a minimiser has $g=0$.
 \end{essproof}
 
 \begin{essthm}[3]{Kernel ridge regression}{rkhs:thm:krr}
-Let $H$ be an RKHS with kernel $k$, data $(x_i,y_i)\in E\times\R$ ($i\le
-n$), $y=(y_i)$ and $K=(k(x_i,x_j))$ the Gram matrix. For $\lambda>0$,
-$\min_{f\in H}\sum_i(y_i-f(x_i))^2+\lambda\norm f_H^2$ has
-a unique solution $f=\sum_i\alpha_ik_{x_i}$ with $\alpha=(K+\lambda I)^{-1}
-y$. Its prediction at $x$ is $\kappa(x)^\top(K+\lambda I)^{-1}y$, with
+Let $H$ be an RKHS of real functions on a set $E$, with kernel $k$ and
+$k_x=k(x,\cdot)$, data $(x_i,y_i)\in E\times\R$ ($i\le n$), $y=(y_i)$ and
+$K=(k(x_i,x_j))$ the Gram matrix. For $\lambda>0$, $\min_{f\in
+H}\sum_i(y_i-f(x_i))^2+\lambda\norm f_H^2$ has a unique solution
+$f=\sum_i\alpha_ik_{x_i}$ with $\alpha=(K+\lambda I)^{-1} y$. Its
+prediction at $x\in E$ is $\kappa(x)^\top(K+\lambda I)^{-1}y$, with
 $\kappa(x)=(k(x_i,x))_i$; it is also the posterior mean of Gaussian process
 regression with covariance $k$ and noise variance $\lambda$.
 \end{essthm}
 
 \begin{essex}[2]{Support vector machines}{}
-For labels $y_i\in\{-1,1\}$, the soft-margin SVM minimises $\frac1n\sum_i
-\max(0,1-y_i(f(x_i)+b))+\lambda\norm f_H^2$ over $f\in H$, $b\in\R$ (hinge
-loss). For fixed $b$ the representer theorem gives $f=\sum_i\alpha_ik_{x_i}$,
+Let $H$ be an RKHS on a set $E$ with kernel $k$, and $\lambda>0$. For data
+$x_i\in E$ ($i\le n$) with labels $y_i\in\{-1,1\}$, the soft-margin SVM
+minimises $\frac1n\sum_i \max(0,1-y_i(f(x_i)+b))+\lambda\norm f_H^2$ over
+$f\in H$, $b\in\R$ (hinge loss). For fixed $b$ the representer theorem
+(\bk{rkhs:thm:representer}) gives $f=\sum_i\alpha_ik_{x_i}$,
 and the problem becomes a convex quadratic program in $(\alpha,b)$; by its
 dual only the support vectors, the
 points on or inside the margin, enter the classifier
@@ -102,10 +119,10 @@ $\operatorname{sign}(f(x)+b)$.
 \end{essex}
 
 \begin{essdef}[2]{Kernel mean embedding, MMD}{rkhs:def:mmd}
-Let $E$ be a measurable space, $k$ a bounded measurable kernel whose RKHS
-$H$ consists of measurable functions, and $P$, $Q$ probabilities on $E$. The
-kernel
-mean embedding $\mu_P\in H$ has $\mathbb E_Pf=\inner f{\mu_P}$ and
+Let $E$ be a measurable space, $k$ a bounded measurable positive definite
+kernel whose RKHS $H$ consists of measurable functions, and $P$, $Q$
+probability measures on $E$. The kernel mean embedding of $P$ is the
+unique $\mu_P\in H$ with $\mathbb E_Pf=\inner f{\mu_P}$ for all $f\in H$;
 $\mu_P(x)=\mathbb E_{X\sim P}k(X,x)$. $\operatorname{MMD}(P,Q)=\sup\{\mathbb
 E_Pf-\mathbb E_Qf:\norm f_H\le1\}=\norm{\mu_P-\mu_Q}_H$, and
 $\operatorname{MMD}^2=\mathbb Ek(X,X')+\mathbb Ek(Y,Y')-2\mathbb Ek(X,Y)$
@@ -114,8 +131,9 @@ with $X,X'\sim P$, $Y,Y'\sim Q$ independent (\bk{rkhs:prop:mmd}).
 
 \begin{essthm}[2]{Bochner}{rkhs:thm:bochner}
 A continuous even $\varphi\colon\R^d\to\R$ defines a positive definite
-kernel $\varphi(x-y)$ if and only if $\varphi(z)=\int e^{i\omega^\top z}\,
-d\Lambda(\omega)$ for a finite positive Borel measure $\Lambda$. Sampling
+kernel $\varphi(x-y)$ on $\R^d$ if and only if $\varphi(z)=\int_{\R^d}
+e^{i\omega^\top z}\, d\Lambda(\omega)$ for a finite positive Borel measure
+$\Lambda$ on $\R^d$. Sampling
 $\omega$ from $\Lambda$ gives random Fourier features
 (\exr{rkhs:exr:rff}).
 \end{essthm}
@@ -123,20 +141,21 @@ $\omega$ from $\Lambda$ gives random Fourier features
 \begin{essmethod}[3]{prove that a function is a kernel}
 \begin{steps}
   \item Exhibit a feature map: $k(x,y)=\inner{\Phi(x)}{\Phi(y)}$ in some
-        Hilbert space.
+        real Hilbert space.
   \item Or build it from known kernels by sums, products, limits, power
         series with non-negative coefficients, $f(x)k(x,y)f(y)$.
-  \item For translation-invariant kernels, check that the Fourier transform
-        is a positive measure (Bochner).
+  \item For translation-invariant kernels on $\R^d$, check that the
+        Fourier transform is a positive measure (Bochner).
 \end{steps}
 \end{essmethod}
 
 \begin{esspitfall}
 \begin{tight}
-  \item $L^2$ is not an RKHS: its elements are classes of functions, and
-        evaluation is not continuous.
+  \item $L^2[0,1]$ is not an RKHS: its elements are classes of functions,
+        and on continuous functions evaluation is not continuous for the
+        $L^2$ norm.
   \item The MMD of a poor kernel may not separate distributions: for the
-        linear kernel it only sees the means
+        linear kernel on $\R^d$ it only sees the means
         (\exr{rkhs:exr:mmd}).
 \end{tight}
 \end{esspitfall}
@@ -145,16 +164,18 @@ $\omega$ from $\Lambda$ gives random Fourier features
 \begin{tight}
   \item \exr{rkhs:exr:ridge}: kernel ridge regression with the linear
         kernel is ridge regression (\stars{3}).
-  \item \exr{rkhs:exr:not-rkhs}: evaluation is not continuous for the
-        $L^2$ norm (\stars{2}).
-  \item \exr{rkhs:exr:uniform}: for a continuous kernel on a compact space,
-        $\norm f_\infty\le\sup\sqrt{k(x,x)}\norm f_{H_k}$ (\stars{2}).
+  \item \exr{rkhs:exr:not-rkhs}: on $\Cont[0,1]$, evaluation at a point is
+        not continuous for the $L^2$ norm (\stars{2}).
+  \item \exr{rkhs:exr:uniform}: for a continuous positive definite kernel
+        $k$ on a compact metric space, with RKHS $H_k$, $\norm
+        f_\infty\le\sup_x\sqrt{k(x,x)}\norm f_{H_k}$ (\stars{2}).
   \item \exr{rkhs:exr:rff}: random Fourier features for the Gaussian kernel
         (\stars{2}).
-  \item \exr{rkhs:exr:mmd}: for the linear kernel MMD detects
-        only differences of means; for $(1+x^\top y)^2$, of means and second
-        moments.
-  \item \exr{rkhs:exr:schur}: Schur's product theorem by Gram
-        matrices, and positive definiteness of $\exp(-\gamma\norm{x-y}^2)$.
+  \item \exr{rkhs:exr:mmd}: for distributions on $\R^d$ with finite second
+        moments, MMD with the linear kernel detects only differences of
+        means; with $(1+x^\top y)^2$, of means and second moments.
+  \item \exr{rkhs:exr:schur}: Schur's product theorem by Gram matrices,
+        and positive definiteness of $\exp(-\gamma\norm{x-y}^2)$ on $\R^d$
+        for $\gamma>0$.
 \end{tight}
 \end{essexercises}

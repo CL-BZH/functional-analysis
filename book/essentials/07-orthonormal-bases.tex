@@ -20,20 +20,22 @@ many coefficients of $x$ are non-zero.
 \end{essthm}
 
 \begin{essthm}[3]{Orthogonal series}{orthonormal-bases:prop:series}
-For an orthonormal sequence $(e_k)$ in $H$ and scalars $(c_k)$,
+For an orthonormal sequence $(e_k)$ in a Hilbert space $H$ and scalars
+$(c_k)$,
 $\sum_kc_ke_k$ converges if and only if $\sum_k\abs{c_k}^2<\infty$; then
 $\norm{\sum_kc_ke_k}^2=\sum_k\abs{c_k}^2$, the sum does not depend on the
 order, and $\inner{\sum_kc_ke_k}{e_j}=c_j$.
 \end{essthm}
 
 \begin{essdef}[3]{Orthonormal basis}{orthonormal-bases:def:onb}
-An orthonormal family $(e_i)_{i\in I}$ in $H$ is an orthonormal basis
-(complete orthonormal set, Hilbert basis) if its closed linear span is
-$H$.
+An orthonormal family $(e_i)_{i\in I}$ in a Hilbert space $H$ is an
+orthonormal basis (complete orthonormal set, Hilbert basis) if its closed
+linear span is $H$.
 \end{essdef}
 
 \begin{essthm}[3]{Characterisations of orthonormal bases}{orthonormal-bases:thm:onb}
-For an orthonormal sequence $(e_k)$ in $H$, the following are equivalent:
+For a finite or infinite orthonormal sequence $(e_k)$ in a Hilbert space
+$H$, the following are equivalent:
 \begin{tight}
   \item $(e_k)$ is an orthonormal basis;
   \item if $\inner x{e_k}=0$ for all $k$, then $x=0$;
@@ -59,45 +61,63 @@ inner product space to $\K^n$ (\bk{orthonormal-bases:thm:l2}).
 \esssection{Fourier series}
 
 \begin{essdef}[2]{Fejér means and kernel}{orthonormal-bases:def:fejer}
-For $f\in L^1(\mathbb T)$ with partial Fourier sums $S_Nf$ and the
-Dirichlet kernels $D_n(t)=\sum_{\abs k\le n}e^{ikt}$,
-$\sigma_Nf=\frac1{N+1}(S_0f+\dots+S_Nf)$, and $F_N=\frac1{N+1}(D_0+\dots+
-D_N)$. Then $F_N(t)=\frac1{N+1}\bigl(\sin\frac{(N+1)t}2/\sin\frac t2
-\bigr)^2\ge0$, $\frac1{2\pi}\int F_N=1$, and $F_N\to0$ uniformly on $\delta
-\le\abs t\le\pi$ (\bk{orthonormal-bases:lem:fejer-kernel}).
+Let $f\in L^1(\mathbb T)$ (integrable and $2\pi$-periodic), with Fourier
+coefficients $\hat f(n)=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt$ and
+partial Fourier sums $S_Nf(x)=\sum_{\abs n\le N}\hat f(n)e^{inx}$, and let
+$D_n(t)=\sum_{\abs k\le n}e^{ikt}$ be the Dirichlet kernels. The Fejér
+means are $\sigma_Nf=\frac1{N+1}(S_0f+\dots+S_Nf)$, and the Fejér kernel
+is $F_N=\frac1{N+1}(D_0+\dots+D_N)$. Then, for $t\notin2\pi\Z$,
+$F_N(t)=\frac1{N+1}\bigl(\sin\frac{(N+1)t}2/\sin\frac t2\bigr)^2$; so
+$F_N\ge0$, $\frac1{2\pi}\int_{-\pi}^\pi F_N=1$, and for $0<\delta<\pi$,
+$F_N\to0$ uniformly on $\delta\le\abs t\le\pi$
+(\bk{orthonormal-bases:lem:fejer-kernel}).
 \end{essdef}
 
 \begin{essthm}[3]{Fejér}{orthonormal-bases:thm:fejer}
-For $f\in\Cont(\mathbb T)$, $\sigma_Nf\to f$ uniformly. In particular
-trigonometric polynomials are dense in $\Cont(\mathbb T)$.
+Let $\Cont(\mathbb T)$ be the continuous $2\pi$-periodic functions with
+the supremum norm, and $\sigma_Nf=\frac1{N+1}(S_0f+\dots+S_Nf)$ the Fejér
+means of the partial Fourier sums of $f$
+(\bk{orthonormal-bases:def:fejer}). For $f\in\Cont(\mathbb T)$,
+$\sigma_Nf\to f$ uniformly. In particular trigonometric polynomials are
+dense in $\Cont(\mathbb T)$.
 \end{essthm}
 
 \begin{essproof}[2]{A positive kernel}{orthonormal-bases:thm:fejer}
-$\sigma_Nf(x)-f(x)=\frac1{2\pi}\int(f(x-t)-f(x))F_N(t)\,dt$. Split at
-$\abs t=\delta$: near $0$ use uniform continuity of $f$ and $\int F_N=2\pi$;
-away from $0$ use $\sup F_N\to0$. Both bounds are uniform in $x$.
+For $f$ continuous and $2\pi$-periodic, with Fejér means $\sigma_Nf$ and
+Fejér kernel $F_N$ (\bk{orthonormal-bases:def:fejer}),
+$\sigma_Nf(x)-f(x)=\frac1{2\pi}\int_{-\pi}^\pi(f(x-t)-f(x))F_N(t)\,dt$.
+Split at $\abs t=\delta$: near $0$ use uniform continuity of $f$, $F_N\ge0$
+and $\int_{-\pi}^\pi F_N=2\pi$; away from $0$ use $\sup_{\delta\le\abs
+t\le\pi}F_N\to0$. Both bounds are uniform in $x$.
 \end{essproof}
 
 \begin{essthm}[3]{Completeness of the trigonometric system}{orthonormal-bases:thm:trig}
 On $L^2(\mathbb T)$, the $2\pi$-periodic square integrable functions with
 $\inner fg=\frac1{2\pi}\int_{-\pi}^\pi f\overline g$, $(e^{int})_{n\in\Z}$ is an
-orthonormal basis, and $\inner f{e^{int}}=\hat f(n)$. For every
-$f\in L^2(\mathbb T)$, $S_Nf\to f$ in $L^2$ and $\frac1{2\pi}\int_{-\pi}^\pi
+orthonormal basis, and $\inner f{e^{int}}=\hat f(n)$, the Fourier
+coefficients. For every $f\in L^2(\mathbb T)$, the partial sums
+$S_Nf=\sum_{\abs n\le N}\hat f(n)e^{int}$ tend to $f$ in $L^2$ and
+$\frac1{2\pi}\int_{-\pi}^\pi
 \abs f^2=\sum_n\abs{\hat f(n)}^2$; $f\mapsto\hat f$ is a unitary isomorphism
 of $L^2(\mathbb T)$ onto $\ell^2(\Z)$. ($L^2$ convergence says nothing about
 convergence at a given point.)
 \end{essthm}
 
 \begin{essex}[3]{The Basel problem}{orthonormal-bases:ex:basel}
-For $f(t)=t$ on $(-\pi,\pi)$, $\hat f(n)=\frac{i(-1)^n}n$ for $n\ne0$ and
-$\hat f(0)=0$. Parseval gives $\frac{\pi^2}3=\sum_{n\ne0}\frac1{n^2}$, so
+For $f(t)=t$ on $(-\pi,\pi)$, the Fourier coefficients $\hat
+f(n)=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt$ are
+$\frac{i(-1)^n}n$ for $n\ne0$ and $\hat f(0)=0$. Parseval in
+$L^2(\mathbb T)$ (\bk{orthonormal-bases:thm:trig}) gives
+$\frac1{2\pi}\int_{-\pi}^\pi t^2\,dt=\frac{\pi^2}3
+=\sum_{n\ne0}\frac1{n^2}$, so
 $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$. The series converges in $L^2$, not
 uniformly: its sum is $0$ at $\pm\pi$.
 \end{essex}
 
 \begin{essex}[2]{Legendre polynomials and the Haar basis}{orthonormal-bases:ex:haar}
-The normalised Legendre polynomials $\sqrt{n+\frac12}P_n$ form an
-orthonormal basis of $L^2[-1,1]$, since polynomials are dense
+The normalised Legendre polynomials $\sqrt{n+\frac12}P_n$, where
+$P_n(t)=\frac1{2^nn!}\frac{d^n}{dt^n}(t^2-1)^n$, form an orthonormal basis
+of $L^2[-1,1]$, since polynomials are dense
 (\bk{orthonormal-bases:ex:legendre}). With $h=\ind_{[0,1/2)}-
 \ind_{[1/2,1)}$ and $h_{j,k}(t)=2^{j/2}h(2^jt-k)$ ($j\ge0$, $0\le k<2^j$),
 the constant $\ind$ and the $h_{j,k}$ form an orthonormal basis of
@@ -117,28 +137,34 @@ $L^2[0,1]$.
 \begin{esspitfall}
 \begin{tight}
   \item $L^2$ convergence of a Fourier series is not pointwise or uniform
-        convergence: the series of $t$ sums to $0$ at $\pm\pi$, and some
-        continuous functions have Fourier series diverging at a point.
+        convergence: the series of $f(t)=t$ on $(-\pi,\pi)$ sums to $0$ at
+        $\pm\pi$, and some continuous periodic functions have Fourier
+        series diverging at a point.
   \item An orthonormal basis need not be a Hamel basis: in $\ell^2$,
         $(1,\frac12,\frac13,\dots)$ is not a finite combination of the
-        $e_k$.
-  \item Orthonormal sequences converge weakly to $0$ and have no
-        norm-convergent subsequence (\exr{orthonormal-bases:exr:weak}).
+        unit vectors $e_k$.
+  \item Orthonormal sequences in a Hilbert space converge weakly to $0$
+        and have no norm-convergent subsequence
+        (\exr{orthonormal-bases:exr:weak}).
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{orthonormal-bases:exr:zeta4}: Fourier coefficients of $t^2$
-        and $\sum\frac1{n^4}=\frac{\pi^4}{90}$ (\stars{3}).
-  \item \exr{orthonormal-bases:exr:smooth}: for $f\in\Cont^1(\mathbb T)$,
-        $\widehat{f'}(n)=in\hat f(n)$ and $S_Nf\to f$ uniformly (\stars{2}).
-  \item \exr{orthonormal-bases:exr:weak}: orthonormal sequences tend
-        weakly to $0$ (\stars{2}).
+  \item \exr{orthonormal-bases:exr:zeta4}: Fourier coefficients of
+        $f(t)=t^2$ on $(-\pi,\pi)$ and
+        $\sum_{n\ge1}\frac1{n^4}=\frac{\pi^4}{90}$ (\stars{3}).
+  \item \exr{orthonormal-bases:exr:smooth}: for a continuously
+        differentiable $2\pi$-periodic $f$, $\widehat{f'}(n)=in\hat f(n)$
+        and the partial Fourier sums $S_Nf\to f$ uniformly (\stars{2}).
+  \item \exr{orthonormal-bases:exr:weak}: orthonormal sequences in a
+        Hilbert space tend weakly to $0$ (\stars{2}).
   \item \exr{orthonormal-bases:exr:perturb}: if $(e_k)$ is an orthonormal
         basis of a Hilbert space and $(f_k)$ is orthonormal with
         $\sum_k\norm{e_k-f_k}^2<1$, then $(f_k)$ is a basis.
-  \item \exr{orthonormal-bases:exr:nonseparable}: $\ell^2(I)$ for
-        uncountable $I$ is a non-separable Hilbert space.
+  \item \exr{orthonormal-bases:exr:nonseparable}: for an uncountable set
+        $I$, the space $\ell^2(I)$ of $x\colon I\to\K$ with
+        $\sum_{i\in I}\abs{x(i)}^2<\infty$ is a non-separable Hilbert
+        space.
 \end{tight}
 \end{essexercises}
