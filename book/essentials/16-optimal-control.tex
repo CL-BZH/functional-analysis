@@ -9,14 +9,12 @@ the linear--quadratic regulator is solved by a Riccati equation.}
 \esssection{Linear systems and controllability}
 
 \begin{essdef}[3]{Linear control system; controllability}{optimal-control:def:controllable}
-A linear control system is $x'=Ax+Bu$, $x(0)=x_0$, with $A\in\R^{n\times
-n}$, $B\in\R^{n\times m}$, state $x(t)\in\R^n$ and control $u(t)\in\R^m$;
-its solution is given by the variation of
-constants formula $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu(s)\,ds$. It is
-controllable on $[0,T]$ if for
-all $x_0,x_f\in\R^n$ some $u\in L^2([0,T],\R^m)$ gives $x(T)=x_f$. The
-controllability Gramian is $W_T=\int_0^Te^{(T-s)A}BB^\top e^{(T-s)
-A^\top}ds$.
+A linear control system is $x'=Ax+Bu$, $x(0)=x_0$, with $A\in\R^{n\times n}$,
+$B\in\R^{n\times m}$, state $x(t)\in\R^n$ and control $u(t)\in\R^m$; its
+solution is given by the variation of constants formula
+$x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu(s)\,ds$. It is controllable on $[0,T]$ if
+for all $x_0,x_f\in\R^n$ some $u\in L^2([0,T],\R^m)$ gives $x(T)=x_f$. The
+controllability Gramian is $W_T=\int_0^Te^{(T-s)A}BB^\top e^{(T-s) A^\top}ds$.
 \end{essdef}
 
 \begin{essthm}[3]{Kalman's criterion}{optimal-control:thm:kalman}
@@ -44,10 +42,9 @@ with $A=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$,
 $B=(0,1)^\top$, the matrix $[B\ AB]$ has rank $2$ and the controllability
 Gramian is $W_T=\bigl(
 \begin{smallmatrix}T^3/3&T^2/2\\T^2/2&T\end{smallmatrix}\bigr)$. Moving
-from rest at $0$ to rest at $1$ in time $T$ costs least with the linear
-force
-$u(s)=6(T-2s)/T^3$, of energy $12/T^3$: halving the time multiplies the
-energy by $8$.
+from rest at $0$ to rest at $1$ in time $T$ costs least with the linear force
+$u(s)=6(T-2s)/T^3$, of energy $12/T^3$: halving the time multiplies the energy
+by $8$.
 \end{essex}
 
 \esssection{Nonlinear optimal control}
@@ -62,16 +59,15 @@ x'=f_x(x_u,u)\delta x+f_u(x_u,u)v$, $\delta x(0)=0$.
 \end{essthm}
 
 \begin{essthm}[3]{Adjoint method and Pontryagin's conditions}{optimal-control:thm:pontryagin}
-Consider $x'=f(x,u)$, $x(0)=x_0$, with $f\colon\R^n\times\R^m\to\R^n$ of
-class $\Cont^1$ and $\sup\norm{f_x}<\infty$, continuous controls
-$u\colon[0,T]\to\R^m$ with states $x_u$, and
-$I(u)=\int_0^TF(x_u,u,t)\,dt$ with $F$ real of class $\Cont^1$, to be
-minimised over continuous controls. Let
-$H(x,u,p,t)=F(x,u,t)+p^\top f(x,u)$ the Hamiltonian. For a control $u$ with
-state $x$, let $p$ solve the adjoint equation $p'=-\partial_xH$, $p(T)=0$,
-backwards in time. Then $I'(u)v=\int_0^T\partial_uH\,v\,dt$: the $L^2$
-gradient of $I$ is $\partial_uH(x,u,p,t)^\top$. If $u^*$ is optimal, with
-state $x^*$ and costate $p^*$: $x^{*\prime}=\partial_pH$, $p^{*\prime}=
+Consider $x'=f(x,u)$, $x(0)=x_0$, with $f\colon\R^n\times\R^m\to\R^n$ of class
+$\Cont^1$ and $\sup\norm{f_x}<\infty$, continuous controls
+$u\colon[0,T]\to\R^m$ with states $x_u$, and $I(u)=\int_0^TF(x_u,u,t)\,dt$
+with $F$ real of class $\Cont^1$, to be minimised over continuous controls.
+Let $H(x,u,p,t)=F(x,u,t)+p^\top f(x,u)$ the Hamiltonian. For a control $u$
+with state $x$, let $p$ solve the adjoint equation $p'=-\partial_xH$,
+$p(T)=0$, backwards in time. Then $I'(u)v=\int_0^T\partial_uH\,v\,dt$: the
+$L^2$ gradient of $I$ is $\partial_uH(x,u,p,t)^\top$. If $u^*$ is optimal,
+with state $x^*$ and costate $p^*$: $x^{*\prime}=\partial_pH$, $p^{*\prime}=
 -\partial_xH$, and $\partial_uH(x^*,u^*,p^*,t)=0$ on $[0,T]$.
 \end{essthm}
 
@@ -114,9 +110,8 @@ the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
 \begin{esspitfall}
 \begin{tight}
   \item Not every linear system $x'=Ax+Bu$ is controllable: with
-        $A=\operatorname{diag} (1,2)$, $B=(1,0)^\top$, from $0$ only the
-        first axis is reachable
-        (\exr{optimal-control:exr:uncontrollable}).
+        $A=\operatorname{diag} (1,2)$, $B=(1,0)^\top$, from $0$ only the first
+        axis is reachable (\exr{optimal-control:exr:uncontrollable}).
   \item The adjoint equation $p'=-\partial_xH$ runs backwards in time,
         from $p(T)=0$.
 \end{tight}

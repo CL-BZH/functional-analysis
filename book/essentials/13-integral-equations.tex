@@ -1,32 +1,29 @@
 % Essentials of Chapter 13: Integral Equations and Boundary Value Problems
-\esschapter{ch:integral-equations}{Integral and Differential Equations}{Integral
-equations with symmetric kernels are solved by
-eigenfunction expansions; equations of the first kind are solvable only
-under Picard's criterion. The Green's function turns a boundary value
-problem into a compact self-adjoint integral operator, which gives the
-Sturm--Liouville theorem; the weak formulation gives existence by
-Lax--Milgram.}
+\esschapter{ch:integral-equations}{Integral and Differential
+Equations}{Integral equations with symmetric kernels are solved by
+eigenfunction expansions; equations of the first kind are solvable only under
+Picard's criterion. The Green's function turns a boundary value problem into a
+compact self-adjoint integral operator, which gives the Sturm--Liouville
+theorem; the weak formulation gives existence by Lax--Milgram.}
 
 \esssection{Integral equations}
 
 \begin{essthm}[3]{Equations of the second kind}{integral-equations:prop:second-kind}
-Let $k\in L^2([a,b]^2)$ with $k(s,t)=\overline{k(t,s)}$, so that $K=T_k$
-is compact and self-adjoint on $L^2[a,b]$, with non-zero eigenvalues
-$\lambda_n$ and orthonormal eigenfunctions $e_n$. If $\mu\in\C$ and
-$\mu\lambda_n\ne1$ for all $n$, then for every $g\in L^2[a,b]$ the
-equation $f-\mu Kf=g$ has the unique
-solution $f=g+\sum_n\frac{\mu\lambda_n}{1-\mu\lambda_n}\inner g{e_n}e_n$.
-If $\mu\lambda_m=1$, it is solvable if and only if $\inner g{e_n}=0$ for all
-$n$ with $\lambda_n=\lambda_m$, and solutions differ by eigenfunctions for
-$\lambda_m$.
+Let $k\in L^2([a,b]^2)$ with $k(s,t)=\overline{k(t,s)}$, so that $K=T_k$ is
+compact and self-adjoint on $L^2[a,b]$, with non-zero eigenvalues $\lambda_n$
+and orthonormal eigenfunctions $e_n$. If $\mu\in\C$ and $\mu\lambda_n\ne1$ for
+all $n$, then for every $g\in L^2[a,b]$ the equation $f-\mu Kf=g$ has the
+unique solution $f=g+\sum_n\frac{\mu\lambda_n}{1-\mu\lambda_n}\inner
+g{e_n}e_n$. If $\mu\lambda_m=1$, it is solvable if and only if $\inner
+g{e_n}=0$ for all $n$ with $\lambda_n=\lambda_m$, and solutions differ by
+eigenfunctions for $\lambda_m$.
 \end{essthm}
 
 \begin{essthm}[3]{Picard's criterion}{integral-equations:prop:picard}
-Let $K\colon H\to H'$ be compact between Hilbert spaces, with singular
-value decomposition $Kx=\sum_n\sigma_n\inner x{v_n}w_n$
-(\bk{spectral-theorem:thm:svd}), and $g\in H'$. The equation of the first
-kind $Kf=g$ is solvable if and only if $g\perp\Ker K^*$ and
-$\sum_n\abs{\inner
+Let $K\colon H\to H'$ be compact between Hilbert spaces, with singular value
+decomposition $Kx=\sum_n\sigma_n\inner x{v_n}w_n$
+(\bk{spectral-theorem:thm:svd}), and $g\in H'$. The equation of the first kind
+$Kf=g$ is solvable if and only if $g\perp\Ker K^*$ and $\sum_n\abs{\inner
 g{w_n}}^2/\sigma_n^2<\infty$; the solution of minimal norm is then
 $\sum_n\sigma_n^{-1}\inner g{w_n}v_n$. Since $\sigma_n\to0$, small errors in
 $g$ are amplified without bound.
@@ -35,14 +32,14 @@ $g$ are amplified without bound.
 \esssection{Boundary value problems}
 
 \begin{essthm}[2]{Green's function}{integral-equations:thm:green}
-Let $Lu=-(pu')'+qu$ for $u\in\Cont^2[a,b]$, with $p\in\Cont^1[a,b]$,
-$p>0$, $q\in\Cont[a,b]$ real and $q>0$. Let $\varphi$, $\psi$ solve
-$L\varphi=L\psi=0$ on $[a,b]$ with
-$\varphi(a)=0$, $\varphi'(a)=1$, $\psi(b)=0$, $\psi'(b)=-1$. Then $W=
-p(\varphi'\psi-\varphi\psi')$ is a non-zero constant, $G(s,t)=\frac1W
-\varphi(\min(s,t))\psi(\max(s,t))$ is continuous and symmetric, and for
-$f\in\Cont[a,b]$, $u(s)=\int_a^bG(s,t)f(t)\,dt$ is the unique $u\in
-\Cont^2[a,b]$ with $Lu=f$ and $u(a)=u(b)=0$.
+Let $Lu=-(pu')'+qu$ for $u\in\Cont^2[a,b]$, with $p\in\Cont^1[a,b]$, $p>0$,
+$q\in\Cont[a,b]$ real and $q>0$. Let $\varphi$, $\psi$ solve
+$L\varphi=L\psi=0$ on $[a,b]$ with $\varphi(a)=0$, $\varphi'(a)=1$,
+$\psi(b)=0$, $\psi'(b)=-1$. Then $W= p(\varphi'\psi-\varphi\psi')$ is a
+non-zero constant, $G(s,t)=\frac1W \varphi(\min(s,t))\psi(\max(s,t))$ is
+continuous and symmetric, and for $f\in\Cont[a,b]$,
+$u(s)=\int_a^bG(s,t)f(t)\,dt$ is the unique $u\in \Cont^2[a,b]$ with $Lu=f$
+and $u(a)=u(b)=0$.
 \end{essthm}
 
 \begin{essex}[2]{The simplest Green's function}{integral-equations:ex:green}
@@ -66,16 +63,14 @@ basis of $L^2[a,b]$.
 
 \begin{essproof}[2]{Invert $L$ by its Green's function}{integral-equations:thm:sturm-liouville}
 Let $Lu=-(pu')'+qu$ on $[a,b]$ with $p\in\Cont^1[a,b]$, $p>0$,
-$q\in\Cont[a,b]$ real, and Dirichlet conditions $u(a)=u(b)=0$. Shift $q$
-by a constant so that $q>0$, and let $G$ be the Green's function of $L$
-(\bk{integral-equations:thm:green}). The integral operator $T$ with kernel
-$G$ on $L^2[a,b]$ is compact, self-adjoint, positive, and injective (the
-functions in $\Cont^2[a,b]$
-vanishing at $a$ and $b$ are dense, \bk{integral-equations:lem:dense}). By
-the spectral theorem $L^2[a,b]$ has an orthonormal basis of eigenfunctions
-of
-$T$, with eigenvalues $\mu_n>0$ tending to $0$; they are eigenfunctions of
-$L$ with eigenvalues $1/\mu_n\to\infty$.
+$q\in\Cont[a,b]$ real, and Dirichlet conditions $u(a)=u(b)=0$. Shift $q$ by a
+constant so that $q>0$, and let $G$ be the Green's function of $L$
+(\bk{integral-equations:thm:green}). The integral operator $T$ with kernel $G$
+on $L^2[a,b]$ is compact, self-adjoint, positive, and injective (the functions
+in $\Cont^2[a,b]$ vanishing at $a$ and $b$ are dense,
+\bk{integral-equations:lem:dense}). By the spectral theorem $L^2[a,b]$ has an
+orthonormal basis of eigenfunctions of $T$, with eigenvalues $\mu_n>0$ tending
+to $0$; they are eigenfunctions of $L$ with eigenvalues $1/\mu_n\to\infty$.
 \end{essproof}
 
 \begin{essex}[3]{Fourier sine series}{integral-equations:ex:sine}
@@ -93,35 +88,32 @@ boundary conditions is solved by $u=\sum_n\frac{\inner f{e_n}}
 \esssection{Weak solutions}
 
 \begin{essdef}[3]{The space $H^1_0$ and weak solutions}{}
-$H^1_0(a,b)$ is the space of absolutely continuous $u\colon[a,b]\to\K$
-with $u'\in L^2[a,b]$ and $u(a)=u(b)=0$, with $\inner
-uv=\int_a^bu'\overline{v'}$. For $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$,
-$p>0$, $q\in\Cont[a,b]$ real, and $f\in L^2[a,b]$, a weak solution of
-$Lu=f$, $u(a)=u(b)=0$, is $u\in H^1_0(a,b)$ with
-$\int_a^b(pu'\overline{v'}+qu\overline v)=\int_a^bf\overline v$ for all
-$v\in H^1_0(a,b)$.
+$H^1_0(a,b)$ is the space of absolutely continuous $u\colon[a,b]\to\K$ with
+$u'\in L^2[a,b]$ and $u(a)=u(b)=0$, with $\inner uv=\int_a^bu'\overline{v'}$.
+For $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$ real, and
+$f\in L^2[a,b]$, a weak solution of $Lu=f$, $u(a)=u(b)=0$, is $u\in
+H^1_0(a,b)$ with $\int_a^b(pu'\overline{v'}+qu\overline v)=\int_a^bf\overline
+v$ for all $v\in H^1_0(a,b)$.
 \end{essdef}
 
 \begin{essthm}[2]{$H^1_0$ is a Hilbert space; Poincaré inequality}{integral-equations:lem:poincare}
-Let $H^1_0(a,b)$ be the space of absolutely continuous
-$u\colon[a,b]\to\K$ with $u'\in L^2[a,b]$ and $u(a)=u(b)=0$, with $\inner
-uv=\int_a^bu'\overline{v'}$. It is a Hilbert space: $u\mapsto u'$ is a
-linear isometry onto the closed subspace $\{g\in L^2[a,b]:\int_a^bg=0\}$
-(\bk{integral-equations:lem:h10}).
-For $u\in H^1_0(a,b)$, $\norm u_\infty\le(b-a)^{1/2}\norm{u'}_2$ and
-$\norm u_2\le(b-a)\norm{u'}_2$: $\abs{u(s)}=\abs{\int_a^su'}\le
-(s-a)^{1/2}\norm{u'}_2$ by Cauchy--Schwarz.
+Let $H^1_0(a,b)$ be the space of absolutely continuous $u\colon[a,b]\to\K$
+with $u'\in L^2[a,b]$ and $u(a)=u(b)=0$, with $\inner
+uv=\int_a^bu'\overline{v'}$. It is a Hilbert space: $u\mapsto u'$ is a linear
+isometry onto the closed subspace $\{g\in L^2[a,b]:\int_a^bg=0\}$
+(\bk{integral-equations:lem:h10}). For $u\in H^1_0(a,b)$, $\norm
+u_\infty\le(b-a)^{1/2}\norm{u'}_2$ and $\norm u_2\le(b-a)\norm{u'}_2$:
+$\abs{u(s)}=\abs{\int_a^su'}\le (s-a)^{1/2}\norm{u'}_2$ by Cauchy--Schwarz.
 \end{essthm}
 
 \begin{essthm}[3]{Existence of weak solutions}{integral-equations:thm:weak}
-Let $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real with $q\ge0$.
-For every $f\in L^2[a,b]$ there is a unique weak solution of
-$-(pu')'+qu=f$, $u(a)=u(b)=0$: a unique absolutely continuous $u$ with
-$u'\in L^2[a,b]$, $u(a)=u(b)=0$ and
-$\int_a^b(pu'\overline{v'}+qu\overline v)=\int_a^bf\overline v$ for all
-such $v$ (the space $H^1_0(a,b)$); and $\norm{u'}_2\le\frac{b-a} {\min
-p}\norm f_2$. (Lax--Milgram, with coercivity from $p>0$ and boundedness of
-$v\mapsto\int f\overline v$ from Poincaré.)
+Let $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real with $q\ge0$. For
+every $f\in L^2[a,b]$ there is a unique weak solution of $-(pu')'+qu=f$,
+$u(a)=u(b)=0$: a unique absolutely continuous $u$ with $u'\in L^2[a,b]$,
+$u(a)=u(b)=0$ and $\int_a^b(pu'\overline{v'}+qu\overline v)=\int_a^bf\overline
+v$ for all such $v$ (the space $H^1_0(a,b)$); and $\norm{u'}_2\le\frac{b-a}
+{\min p}\norm f_2$. (Lax--Milgram, with coercivity from $p>0$ and boundedness
+of $v\mapsto\int f\overline v$ from Poincaré.)
 \end{essthm}
 
 \begin{essmethod}[3]{solve a boundary value problem}

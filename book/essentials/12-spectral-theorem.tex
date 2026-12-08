@@ -7,8 +7,6 @@ best low-rank approximations. Integral operators with square-integrable
 kernels are Hilbert--Schmidt, and Mercer's theorem expands continuous
 positive definite kernels.}
 
-Throughout, $H$, $H'$ are Hilbert spaces over $\K$.
-
 \esssection{Self-adjoint compact operators}
 
 \begin{essthm}[2]{An extreme eigenvalue}{spectral-theorem:lem:extreme}
@@ -17,13 +15,12 @@ $\norm K$ or $-\norm K$ is an eigenvalue of $K$.
 \end{essthm}
 
 \begin{essthm}[3]{Spectral theorem}{spectral-theorem:thm:spectral}
-Let $K$ be a compact self-adjoint operator on a Hilbert space $H$. There
-are a finite or
-infinite orthonormal sequence $(u_n)$ and non-zero real $\lambda_n$, with
-$\abs{\lambda_1}\ge\abs{\lambda_2}\ge\cdots$ and $\lambda_n\to0$ if there
+Let $K$ be a compact self-adjoint operator on a Hilbert space $H$. There are a
+finite or infinite orthonormal sequence $(u_n)$ and non-zero real $\lambda_n$,
+with $\abs{\lambda_1}\ge\abs{\lambda_2}\ge\cdots$ and $\lambda_n\to0$ if there
 are infinitely many, such that $Ku_n=\lambda_nu_n$ and $Kx=\sum_n
-\lambda_n\inner x{u_n}u_n$ for all $x$. $H=\Ker K\oplus\cspan\{u_n\}$; with
-an orthonormal basis of $\Ker K$ the $u_n$ form an orthonormal basis of
+\lambda_n\inner x{u_n}u_n$ for all $x$. $H=\Ker K\oplus\cspan\{u_n\}$; with an
+orthonormal basis of $\Ker K$ the $u_n$ form an orthonormal basis of
 eigenvectors, and $\norm K=\abs{\lambda_1}$.
 \end{essthm}
 
@@ -43,10 +40,9 @@ $\lambda_n$ and eigenvectors $u_n$ as in the spectral theorem
 (\bk{spectral-theorem:thm:spectral}), $P_0$ the orthogonal projection onto
 $\Ker K$, and $f$ a bounded scalar function on $\sigma(K)$. Then
 $f(K)x=f(0)P_0x+\sum_nf(\lambda_n)\inner x{u_n}u_n$ is bounded with
-$\norm{f(K)}\le\sup_{\sigma(K)}\abs f$; it is the usual $f(K)$ for
-polynomials and $(\mu-K)^{-1}$ for $f(\lambda)=(\mu-\lambda)^{-1}$, $\mu\notin
-\sigma(K)$. A
-positive compact operator $K$ has a unique positive square root
+$\norm{f(K)}\le\sup_{\sigma(K)}\abs f$; it is the usual $f(K)$ for polynomials
+and $(\mu-K)^{-1}$ for $f(\lambda)=(\mu-\lambda)^{-1}$, $\mu\notin \sigma(K)$.
+A positive compact operator $K$ has a unique positive square root
 $K^{1/2}=f(K)$ with $f(\lambda)=\sqrt\lambda$.
 \end{essthm}
 
@@ -54,12 +50,11 @@ $K^{1/2}=f(K)$ with $f(\lambda)=\sqrt\lambda$.
 
 \begin{essthm}[3]{Singular value decomposition}{spectral-theorem:thm:svd}
 Let $H$, $H'$ be Hilbert spaces and $T\in\Lin(H,H')$ compact. There are
-orthonormal sequences $(v_n)$ in $H$
-and $(w_n)$ in $H'$ and $\sigma_1\ge\sigma_2\ge\dots>0$, tending to $0$ if
-infinitely many, with $Tx=\sum_n\sigma_n\inner x{v_n}w_n$, $Tv_n=\sigma_n
-w_n$ and $T^*w_n=\sigma_nv_n$. The singular values $\sigma_n$ are the square
-roots of the non-zero eigenvalues of $T^*T$, with multiplicity, and $\norm
-T=\sigma_1$.
+orthonormal sequences $(v_n)$ in $H$ and $(w_n)$ in $H'$ and
+$\sigma_1\ge\sigma_2\ge\dots>0$, tending to $0$ if infinitely many, with
+$Tx=\sum_n\sigma_n\inner x{v_n}w_n$, $Tv_n=\sigma_n w_n$ and
+$T^*w_n=\sigma_nv_n$. The singular values $\sigma_n$ are the square roots of
+the non-zero eigenvalues of $T^*T$, with multiplicity, and $\norm T=\sigma_1$.
 \end{essthm}
 
 \begin{essthm}[2]{Eckart--Young--Schmidt}{spectral-theorem:thm:eckart-young}
@@ -73,18 +68,15 @@ most $n$. The truncated SVD is the best rank-$n$ approximation.
 
 \begin{essex}[3]{Principal components and kernel PCA}{}
 For centred data $x_1,\dots,x_m\in\R^d$, the covariance $C=\frac1m\sum_i
-x_ix_i^\top=\sum_n\lambda_nu_nu_n^\top$ with orthonormal eigenvectors
-$u_n$ and eigenvalues $\lambda_1\ge\lambda_2\ge\cdots$ (spectral theorem).
-The first $q$
-eigenvectors capture the most variance, $\lambda_1+\dots+\lambda_q$, and span
-the $q$-dimensional subspace closest to the data in mean square. Kernel
-PCA, for points $x_i$ of a set $E$, replaces $x_i$ by
-$k_{x_i}=k(x_i,\cdot)$ in an RKHS $H$ on $E$ with kernel $k$, assuming the
-features centred: the covariance operator
-$Cf=\frac1m\sum_if(x_i)k_{x_i}$ on $H$ is positive
-of finite rank, and an eigenfunction for $\lambda>0$ is $f=\sum_j\alpha_j
-k_{x_j}$ with $K\alpha=m\lambda\alpha$, $K=(k(x_i,x_j))$ the Gram matrix;
-then
+x_ix_i^\top=\sum_n\lambda_nu_nu_n^\top$ with orthonormal eigenvectors $u_n$
+and eigenvalues $\lambda_1\ge\lambda_2\ge\cdots$ (spectral theorem). The first
+$q$ eigenvectors capture the most variance, $\lambda_1+\dots+\lambda_q$, and
+span the $q$-dimensional subspace closest to the data in mean square. Kernel
+PCA, for points $x_i$ of a set $E$, replaces $x_i$ by $k_{x_i}=k(x_i,\cdot)$
+in an RKHS $H$ on $E$ with kernel $k$, assuming the features centred: the
+covariance operator $Cf=\frac1m\sum_if(x_i)k_{x_i}$ on $H$ is positive of
+finite rank, and an eigenfunction for $\lambda>0$ is $f=\sum_j\alpha_j
+k_{x_j}$ with $K\alpha=m\lambda\alpha$, $K=(k(x_i,x_j))$ the Gram matrix; then
 $\norm f_H=1$ means $\norm\alpha^2=1/(m\lambda)$
 (\exr{spectral-theorem:exr:kpca}).
 \end{essex}
@@ -92,36 +84,33 @@ $\norm f_H=1$ means $\norm\alpha^2=1/(m\lambda)$
 \esssection{Hilbert--Schmidt and integral operators}
 
 \begin{essdef}[3]{Hilbert--Schmidt operator}{spectral-theorem:def:hs}
-Let $H$, $H'$ be Hilbert spaces. An operator
-$T\in\Lin(H,H')$ is Hilbert--Schmidt if $\norm T_{HS}^2=\sum_i\norm{Te_i}^2
-<\infty$ for an orthonormal basis $(e_i)$ of $H$. The sum equals
-$\sum_j\norm{T^*f_j}^2$ for any orthonormal basis $(f_j)$ of $H'$, so it
-does not depend on the basis; it bounds $\norm T^2$, and for compact $T$
-equals $\sum_n\sigma_n^2$, the sum of the squares of the singular values
-(\bk{spectral-theorem:lem:hs}).
+Let $H$, $H'$ be Hilbert spaces. An operator $T\in\Lin(H,H')$ is
+Hilbert--Schmidt if $\norm T_{HS}^2=\sum_i\norm{Te_i}^2 <\infty$ for an
+orthonormal basis $(e_i)$ of $H$. The sum equals $\sum_j\norm{T^*f_j}^2$ for
+any orthonormal basis $(f_j)$ of $H'$, so it does not depend on the basis; it
+bounds $\norm T^2$, and for compact $T$ equals $\sum_n\sigma_n^2$, the sum of
+the squares of the singular values (\bk{spectral-theorem:lem:hs}).
 \end{essdef}
 
 \begin{essthm}[3]{Integral operators on $L^2$}{spectral-theorem:thm:integral}
-Let $\mu$ be a $\sigma$-finite measure with $L^2(\mu)$ separable, and
-$k\in L^2(\mu \times\mu)$. The operator $(T_kf)(s)=\int
-k(s,t)f(t)\,d\mu(t)$ is Hilbert--Schmidt on
-$L^2(\mu)$ with $\norm{T_k}_{HS}=\norm k_{L^2}$, and $T_k^*=T_{k^*}$ with
-$k^*(s,t)=\overline{k(t,s)}$. So $T_k$ is compact, and self-adjoint if and
-only if $k^*=k$ almost everywhere.
+Let $\mu$ be a $\sigma$-finite measure with $L^2(\mu)$ separable, and $k\in
+L^2(\mu \times\mu)$. The operator $(T_kf)(s)=\int k(s,t)f(t)\,d\mu(t)$ is
+Hilbert--Schmidt on $L^2(\mu)$ with $\norm{T_k}_{HS}=\norm k_{L^2}$, and
+$T_k^*=T_{k^*}$ with $k^*(s,t)=\overline{k(t,s)}$. So $T_k$ is compact, and
+self-adjoint if and only if $k^*=k$ almost everywhere.
 \end{essthm}
 
 \begin{essthm}[3]{Mercer}{spectral-theorem:thm:mercer}
-Let $E$ be a compact metric space, $\mu$ a finite Borel measure with
-support $E$, $k$ a continuous real positive definite kernel on $E$, and
-$(T_kf)(s)=\int_Ek(s,t)f(t)\,d\mu(t)$ the integral operator with kernel
-$k$ on real $L^2(\mu)$, compact and self-adjoint. Then $T_k\ge0$
-(\bk{spectral-theorem:lem:mercer-positive}); the orthonormal
-eigenfunctions $e_n$ for its non-zero eigenvalues
-$\lambda_1\ge\lambda_2\ge\dots>0$ can be taken continuous, and
-$k(s,t)=\sum_n\lambda_ne_n(s)e_n(t)$, absolutely and
-uniformly on $E\times E$; $\sum_n\lambda_n=\int_Ek(s,s)\,d\mu(s)$. The RKHS
-of $k$ is $\{\sum_na_ne_n:\sum_na_n^2/\lambda_n<\infty\}$, with orthonormal
-basis $\sqrt{\lambda_n}e_n$ (\bk{spectral-theorem:cor:mercer-rkhs}).
+Let $E$ be a compact metric space, $\mu$ a finite Borel measure with support
+$E$, $k$ a continuous real positive definite kernel on $E$, and
+$(T_kf)(s)=\int_Ek(s,t)f(t)\,d\mu(t)$ the integral operator with kernel $k$ on
+real $L^2(\mu)$, compact and self-adjoint. Then $T_k\ge0$
+(\bk{spectral-theorem:lem:mercer-positive}); the orthonormal eigenfunctions
+$e_n$ for its non-zero eigenvalues $\lambda_1\ge\lambda_2\ge\dots>0$ can be
+taken continuous, and $k(s,t)=\sum_n\lambda_ne_n(s)e_n(t)$, absolutely and
+uniformly on $E\times E$; $\sum_n\lambda_n=\int_Ek(s,s)\,d\mu(s)$. The RKHS of
+$k$ is $\{\sum_na_ne_n:\sum_na_n^2/\lambda_n<\infty\}$, with orthonormal basis
+$\sqrt{\lambda_n}e_n$ (\bk{spectral-theorem:cor:mercer-rkhs}).
 \end{essthm}
 
 \begin{essmethod}[3]{diagonalise an integral operator}

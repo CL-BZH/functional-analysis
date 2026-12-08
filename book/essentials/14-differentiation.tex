@@ -6,19 +6,14 @@ space the derivative is represented by a gradient. The mean value
 inequality, Taylor's formula and the inverse and implicit function theorems
 hold in Banach spaces.}
 
-Throughout, $X$, $Y$, $Z$ are real normed spaces, $U\subseteq X$ is open
-and $f\colon U\to Y$.
-
 \esssection{Derivatives}
 
 \begin{essdef}[3]{Fréchet derivative}{differentiation:def:frechet}
-Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to
-Y$. The map
-$f$ is (Fréchet) differentiable at $x\in U$ if some $A\in\Lin(X,Y)$ has
-$f(x+h)=f(x)+Ah+r(h)$ with $\norm{r(h)}/\norm h\to0$ as $h\to0$. Then
-$A=f'(x)$ is unique (\bk{differentiation:lem:unique}). $f$ is $\Cont^1$ if
-it is differentiable on $U$ and $x\mapsto f'(x)\in\Lin(X,Y)$ is
-continuous.
+Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to Y$.
+The map $f$ is (Fréchet) differentiable at $x\in U$ if some $A\in\Lin(X,Y)$
+has $f(x+h)=f(x)+Ah+r(h)$ with $\norm{r(h)}/\norm h\to0$ as $h\to0$. Then
+$A=f'(x)$ is unique (\bk{differentiation:lem:unique}). $f$ is $\Cont^1$ if it
+is differentiable on $U$ and $x\mapsto f'(x)\in\Lin(X,Y)$ is continuous.
 \end{essdef}
 
 \begin{essex}[3]{Derivatives}{differentiation:ex:derivatives}
@@ -34,9 +29,8 @@ continuous.
   \item On $\Cont[a,b]$, $x\mapsto x^2$ has derivative $h\mapsto2xh$, and
         for $F\in\Cont^1(\R)$, $I(x)=\int_a^bF(x(t))\,dt$ has
         $I'(x)h=\int_a^bF'(x(t))h(t)\,dt$.
-  \item Inversion $T\mapsto T^{-1}$ on the open set of invertible operators
-        of $\Lin(X)$, $X$ a Banach space, has
-        derivative $H\mapsto-T^{-1}HT^{-1}$
+  \item Inversion $T\mapsto T^{-1}$ on the open set of invertible operators of
+        $\Lin(X)$, $X$ a Banach space, has derivative $H\mapsto-T^{-1}HT^{-1}$
         (\exr{differentiation:exr:inverse}).
 \end{tight}
 Here $\Cont[a,b]$ is the space of real continuous functions with the
@@ -45,27 +39,24 @@ supremum norm.
 
 \begin{essdef}[2]{Directional and Gateaux derivatives}{differentiation:def:gateaux}
 Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open, $f\colon U\to Y$,
-$x\in U$ and $h\in X$.
-$\partial_hf(x)=\lim_{t\to0}\frac{f(x+th)-f(x)}t$, when it exists, is the
-directional derivative; $f$ is Gateaux differentiable at $x$ if all
-$\partial_hf(x)$ exist and $h\mapsto\partial_hf(x)$ is bounded linear.
-Gateaux is weaker than Fréchet: on $\R^2$, $x^4y/(x^8+y^2)$ (with value
-$0$ at the origin) has all directional derivatives $0$ at the origin and
-is not continuous there (\exr{differentiation:exr:gateaux}).
+$x\in U$ and $h\in X$. $\partial_hf(x)=\lim_{t\to0}\frac{f(x+th)-f(x)}t$, when
+it exists, is the directional derivative; $f$ is Gateaux differentiable at $x$
+if all $\partial_hf(x)$ exist and $h\mapsto\partial_hf(x)$ is bounded linear.
+Gateaux is weaker than Fréchet: on $\R^2$, $x^4y/(x^8+y^2)$ (with value $0$ at
+the origin) has all directional derivatives $0$ at the origin and is not
+continuous there (\exr{differentiation:exr:gateaux}).
 \end{essdef}
 
 \begin{essthm}[3]{Chain rule}{differentiation:thm:chain}
-Let $X$, $Y$, $Z$ be real normed spaces, $U\subseteq X$ open and $f\colon
-U\to Y$. A map differentiable at $x$ is continuous at $x$. If $f$ is
-differentiable at $x\in U$, $V\subseteq Y$ is open with $f(U)\subseteq V$,
-and $g\colon V\to Z$ is differentiable at $f(x)$, then $g\circ f$ is
-differentiable at $x$ and $(g\circ f)'(x)=g'(f(x))f'(x)$. For
-differentiable $f_l\colon X_{l-1}\to X_l$ ($l=1,\dots,L$) between real
-Hilbert spaces, a differentiable $\ell\colon X_L\to \R$, $x_0=x$ and
-$x_l=f_l(x_{l-1})$, the gradient of $\ell\circ f_L\circ
-\dots\circ f_1$ at $x$ is
-$f_1'(x_0)^*\cdots f_L'(x_{L-1})^*\nabla\ell(x_L)$, computed from right to
-left: backpropagation.
+Let $X$, $Y$, $Z$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to
+Y$. A map differentiable at $x$ is continuous at $x$. If $f$ is differentiable
+at $x\in U$, $V\subseteq Y$ is open with $f(U)\subseteq V$, and $g\colon V\to
+Z$ is differentiable at $f(x)$, then $g\circ f$ is differentiable at $x$ and
+$(g\circ f)'(x)=g'(f(x))f'(x)$. For differentiable $f_l\colon X_{l-1}\to X_l$
+($l=1,\dots,L$) between real Hilbert spaces, a differentiable $\ell\colon
+X_L\to \R$, $x_0=x$ and $x_l=f_l(x_{l-1})$, the gradient of $\ell\circ
+f_L\circ \dots\circ f_1$ at $x$ is $f_1'(x_0)^*\cdots
+f_L'(x_{L-1})^*\nabla\ell(x_L)$, computed from right to left: backpropagation.
 \end{essthm}
 
 \begin{essthm}[3]{Gradient}{}
@@ -80,23 +71,23 @@ $M\in\Lin(H)$ positive and invertible, it becomes $M^{-1}\nabla f(x)$.
 \esssection{Mean value inequality and higher derivatives}
 
 \begin{essthm}[3]{Mean value inequality}{differentiation:thm:mean-value}
-Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to
-Y$. If $f$ is differentiable on $U$ and the segment
-$[x,y]=\{x+t(y-x):t\in[0,1]\}$ lies in $U$, then
-$\norm{f(y)-f(x)}\le\sup_{z\in[x,y]}\norm{f'(z)}\norm{y-x}$, and more
-generally $\norm{f(y)-f(x)-A(y-x)}\le\sup_{z\in[x,y]}\norm{f'(z)-A}\norm
-{y-x}$ for every $A\in\Lin(X,Y)$. If $U$ is connected and $f'=0$, $f$ is
-constant (\bk{differentiation:cor:constant}). There is no mean value
-equality for vector-valued maps: $t\mapsto(\cos t,\sin t)$ from $\R$ to
-$\R^2$ takes the same value at $0$ and $2\pi$ with non-zero derivative.
+Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to Y$.
+If $f$ is differentiable on $U$ and the segment $[x,y]=\{x+t(y-x):t\in[0,1]\}$
+lies in $U$, then $\norm{f(y)-f(x)}\le\sup_{z\in[x,y]}\norm{f'(z)}\norm{y-x}$,
+and more generally
+$\norm{f(y)-f(x)-A(y-x)}\le\sup_{z\in[x,y]}\norm{f'(z)-A}\norm {y-x}$ for
+every $A\in\Lin(X,Y)$. If $U$ is connected and $f'=0$, $f$ is constant
+(\bk{differentiation:cor:constant}). There is no mean value equality for
+vector-valued maps: $t\mapsto(\cos t,\sin t)$ from $\R$ to $\R^2$ takes the
+same value at $0$ and $2\pi$ with non-zero derivative.
 \end{essthm}
 
 \begin{essthm}[2]{Second derivatives and Taylor}{differentiation:prop:taylor}
-Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to
-Y$ differentiable. The second derivative $f''(x)$, the derivative at $x$
-of $f'\colon U\to\Lin(X,Y)$, is read as a bounded bilinear map
-$f''(x)(h,k)=(f''(x)h)k$ from $X\times X$ to $Y$; $f$ is $\Cont^2$ if
-$f''$ exists and is continuous on $U$. If $f$ is $\Cont^2$ on $U$,
+Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to Y$
+differentiable. The second derivative $f''(x)$, the derivative at $x$ of
+$f'\colon U\to\Lin(X,Y)$, is read as a bounded bilinear map
+$f''(x)(h,k)=(f''(x)h)k$ from $X\times X$ to $Y$; $f$ is $\Cont^2$ if $f''$
+exists and is continuous on $U$. If $f$ is $\Cont^2$ on $U$,
 $f''(x)(h,k)=f''(x)(k,h)$ for all $x\in U$ and $h,k\in X$
 (\bk{differentiation:prop:symmetric}). If $f\colon U\to\R$ is $\Cont^2$ and
 the segment $[x,x+h]\subseteq U$,
@@ -114,15 +105,13 @@ $g\colon W\to V$ is $\Cont^1$ with $g'(y)=f'(g(y))^{-1}$.
 \end{essthm}
 
 \begin{essproof}[3]{A contraction}{differentiation:thm:inverse}
-Let $f\colon U\to Y$ be $\Cont^1$ on an open subset $U$ of a Banach space
-$X$, with values in a Banach space $Y$, and $f'(x_0)$ invertible at
-$x_0\in U$.
+Let $f\colon U\to Y$ be $\Cont^1$ on an open subset $U$ of a Banach space $X$,
+with values in a Banach space $Y$, and $f'(x_0)$ invertible at $x_0\in U$.
 Reduce to $X=Y$, $x_0=0$, $f(0)=0$, $f'(0)=I$, and choose $r>0$ with
 $\norm{f'(x)-I}\le\frac12$ on $\cball0r$. For $\norm y<\frac r2$,
 $\Phi_y(x)=x-f(x)+y$ is a $\frac12$-contraction of $\cball0r$ into itself
 (mean value inequality), so $f(x)=y$ has a unique solution there (Banach's
-fixed point theorem). Then show the inverse is Lipschitz, then
-differentiable.
+fixed point theorem). Then show the inverse is Lipschitz, then differentiable.
 \end{essproof}
 
 \begin{essthm}[3]{Implicit function theorem}{differentiation:cor:implicit}
@@ -144,8 +133,8 @@ F(x,\varphi(x))$.
         the norm of the space (uniform continuity of $F'$ on a compact
         range, a bilinear bound $C\norm h^2$).
   \item For a gradient of a real-valued $f$ on a real Hilbert space, write
-        $Ah=\inner gh$; for
-        composites, apply the chain rule from the outside in.
+        $Ah=\inner gh$; for composites, apply the chain rule from the outside
+        in.
 \end{steps}
 \end{essmethod}
 

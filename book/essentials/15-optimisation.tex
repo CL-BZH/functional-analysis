@@ -6,9 +6,6 @@ constraints bring Lagrange multipliers; and gradient descent on a smooth
 convex function converges at rate $1/k$, linearly if it is strongly
 convex.}
 
-Throughout, $X$ is a real normed space, $U\subseteq X$ open and
-$f\colon U\to\R$.
-
 \esssection{Conditions for a minimum}
 
 \begin{essthm}[3]{First- and second-order conditions}{optimisation:thm:conditions}
@@ -55,22 +52,21 @@ Let $F(t,\xi,\eta)$ be real and continuous on $[a,b]\times\R\times\R$ with
 continuous partial derivatives $F_\xi$, $F_\eta$, and
 $I(x)=\int_a^bF(t,x(t),x'(t))\,dt$ on
 $S=\{x\in\Cont^1[a,b]:x(a)=\alpha,x(b)=\beta\}$, for given
-$\alpha,\beta\in\R$. If $x\in S$ minimises $I$
-on $S$ (or merely $I'(x)h=0$ for all $h\in\Cont^1$ vanishing at $a$ and $b$),
-then $t\mapsto F_\eta(t,x,x')$ is $\Cont^1$ and $\frac d{dt}F_\eta(t,x,x')=
-F_\xi(t,x,x')$. If $F(t,\cdot,\cdot)$ is convex for each $t$, every $x\in S$
-satisfying this equation minimises $I$ on $S$.
+$\alpha,\beta\in\R$. If $x\in S$ minimises $I$ on $S$ (or merely $I'(x)h=0$
+for all $h\in\Cont^1$ vanishing at $a$ and $b$), then $t\mapsto
+F_\eta(t,x,x')$ is $\Cont^1$ and $\frac d{dt}F_\eta(t,x,x')= F_\xi(t,x,x')$.
+If $F(t,\cdot,\cdot)$ is convex for each $t$, every $x\in S$ satisfying this
+equation minimises $I$ on $S$.
 \end{essthm}
 
 \begin{essproof}[2]{Du Bois-Reymond}{optimisation:thm:euler-lagrange}
-In the setting of \bk{optimisation:thm:euler-lagrange}, with $F_\xi$,
-$F_\eta$ evaluated at $(t,x(t),x'(t))$ and integrals over $[a,b]$:
-$I'(x)h=\int(F_\xi h+F_\eta h')=0$; writing $\int F_\xi h=-\int G h'$ with
-$G=\int_a^tF_\xi$, this is $\int(F_\eta-G)h'=0$ for all $h\in\Cont^1[a,b]$
-vanishing at the ends. If $g\in\Cont[a,b]$ and $\int gh'=0$ for all such
-$h$, $g$ is constant (take
-$h=\int_a^t(g-c)$, \bk{optimisation:lem:dubois}); so $F_\eta=G+c$ is
-$\Cont^1$ with derivative $F_\xi$.
+In the setting of \bk{optimisation:thm:euler-lagrange}, with $F_\xi$, $F_\eta$
+evaluated at $(t,x(t),x'(t))$ and integrals over $[a,b]$: $I'(x)h=\int(F_\xi
+h+F_\eta h')=0$; writing $\int F_\xi h=-\int G h'$ with $G=\int_a^tF_\xi$,
+this is $\int(F_\eta-G)h'=0$ for all $h\in\Cont^1[a,b]$ vanishing at the ends.
+If $g\in\Cont[a,b]$ and $\int gh'=0$ for all such $h$, $g$ is constant (take
+$h=\int_a^t(g-c)$, \bk{optimisation:lem:dubois}); so $F_\eta=G+c$ is $\Cont^1$
+with derivative $F_\xi$.
 \end{essproof}
 
 \begin{essex}[3]{Classical problems}{optimisation:ex:classical}
@@ -92,8 +88,8 @@ $x\in\Cont^1[a,b]$ with fixed end values, as in
 \begin{essthm}[3]{Lagrange multiplier}{optimisation:thm:lagrange}
 Let $X$ be a real Banach space, $U\subseteq X$ open, $f,g\colon U\to\R$ of
 class $\Cont^1$, and $x_0\in U$ a local minimum of $f$ on $\{x\in
-U:g(x)=g(x_0)\}$ with $g'(x_0)\ne0$. Then
-$f'(x_0)=\lambda g'(x_0)$ for some $\lambda\in\R$.
+U:g(x)=g(x_0)\}$ with $g'(x_0)\ne0$. Then $f'(x_0)=\lambda g'(x_0)$ for some
+$\lambda\in\R$.
 \end{essthm}
 
 \esssection{Gradient descent}
@@ -108,10 +104,9 @@ f(x)+\inner{\nabla f(x)}{y-x}+ \frac L2\norm{y-x}^2$ for all $x,y\in H$.
 \end{essdef}
 
 \begin{essthm}[3]{Gradient descent}{optimisation:thm:gradient-descent}
-Let $H$ be a real Hilbert space and $f\colon H\to\R$ differentiable,
-convex and $L$-smooth ($\nabla f$ is $L$-Lipschitz), with a minimiser
-$x^*$ and minimum $f^*$. Let $x_0\in H$ and $x_{k+1}=x_k-\frac1L\nabla
-f(x_k)$. Then
+Let $H$ be a real Hilbert space and $f\colon H\to\R$ differentiable, convex
+and $L$-smooth ($\nabla f$ is $L$-Lipschitz), with a minimiser $x^*$ and
+minimum $f^*$. Let $x_0\in H$ and $x_{k+1}=x_k-\frac1L\nabla f(x_k)$. Then
 $f(x_k)-f^*\le\frac{L\norm{x_0-x^*}^2}{2k}$ for $k\ge1$. If $f$ is also
 $\mu$-strongly convex ($f(y)\ge f(x)+\inner{\nabla
 f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x$, $y$), $\norm{x_k-x^*}\le
@@ -121,12 +116,11 @@ f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x$, $y$), $\norm{x_k-x^*}\le
 \begin{essproof}[2]{Descent lemma plus convexity}{optimisation:thm:gradient-descent}
 In the setting of \bk{optimisation:thm:gradient-descent} ($f$ convex and
 $L$-smooth on a real Hilbert space, minimiser $x^*$, minimum $f^*$,
-$x_{k+1}=x_k-\frac1L\nabla f(x_k)$), with
-$g_k=\nabla f(x_k)$, the descent lemma gives $f(x_{k+1})\le f(x_k)-
-\frac1{2L}\norm{g_k}^2$, and convexity $f(x_k)\le f^*+\inner{g_k}{x_k-x^*}$.
-Adding and completing the square, $f(x_{k+1})-f^*\le\frac L2(\norm{x_k-x^*}
-^2-\norm{x_{k+1}-x^*}^2)$; sum over $k$ (telescoping) and use that
-$f(x_k)$ decreases.
+$x_{k+1}=x_k-\frac1L\nabla f(x_k)$), with $g_k=\nabla f(x_k)$, the descent
+lemma gives $f(x_{k+1})\le f(x_k)- \frac1{2L}\norm{g_k}^2$, and convexity
+$f(x_k)\le f^*+\inner{g_k}{x_k-x^*}$. Adding and completing the square,
+$f(x_{k+1})-f^*\le\frac L2(\norm{x_k-x^*} ^2-\norm{x_{k+1}-x^*}^2)$; sum over
+$k$ (telescoping) and use that $f(x_k)$ decreases.
 \end{essproof}
 
 \begin{essmethod}[3]{solve a variational problem}
@@ -143,10 +137,9 @@ $f(x_k)$ decreases.
 
 \begin{esspitfall}
 \begin{tight}
-  \item In infinite dimension $f'(0)=0$ and $f''(0)(h,h)>0$ for all
-        $h\ne0$ do not give a minimum:
-        $f(x)=\sum_k(x_k^2/k^2-x_k^4)$ on real $\ell^2$; one needs
-        $f''(0)(h,h)\ge c\norm h^2$ with $c>0$.
+  \item In infinite dimension $f'(0)=0$ and $f''(0)(h,h)>0$ for all $h\ne0$ do
+        not give a minimum: $f(x)=\sum_k(x_k^2/k^2-x_k^4)$ on real $\ell^2$;
+        one needs $f''(0)(h,h)\ge c\norm h^2$ with $c>0$.
   \item The Euler--Lagrange equation of $\int_a^bF(t,x,x')\,dt$
         characterises critical points, not minima, unless
         $F(t,\cdot,\cdot)$ is convex.

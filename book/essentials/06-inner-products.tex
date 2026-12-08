@@ -1,14 +1,10 @@
 % Essentials of Chapter 6: Inner Product and Hilbert Spaces
 \esschapter{ch:inner-products}{Inner Products and Orthogonal Projections}{An
-inner
-product gives Cauchy--Schwarz, the parallelogram law and orthogonality. In
-a Hilbert space every closed convex set has a unique nearest point, every
-closed subspace has an orthogonal complement, and every continuous
-functional is an inner product with a fixed vector (Riesz--Fréchet), which
-gives Lax--Milgram.}
-
-Throughout, $H$ is an inner product space over $\K$, with norm $\norm x=
-\inner xx^{1/2}$.
+inner product gives Cauchy--Schwarz, the parallelogram law and orthogonality.
+In a Hilbert space every closed convex set has a unique nearest point, every
+closed subspace has an orthogonal complement, and every continuous functional
+is an inner product with a fixed vector (Riesz--Fréchet), which gives
+Lax--Milgram.}
 
 \esssection{Inner products}
 
@@ -21,15 +17,14 @@ complete inner product space (\bk{inner-products:def:hilbert}).
 \end{essdef}
 
 \begin{essthm}[3]{Cauchy--Schwarz inequality}{inner-products:thm:cs}
-For $x$, $y$ in an inner product space $H$ over $\K$, with $\norm
-x=\inner xx^{1/2}$, $\abs{\inner xy}\le\norm x\norm y$, with equality if
-and only if $x$ and $y$ are linearly dependent; so $\norm\cdot$ is a norm.
-The inner product is
-continuous, and expanding $\norm{x\pm y}^2$ gives the parallelogram law
-$\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$ and polarisation
-($\inner xy=\frac14(\norm{x+y}^2-\norm{x-y}^2)$ over $\R$). The
-parallelogram law fails in $\ell^p$ for $p\ne2$ and in $\Cont[0,1]$ with the
-supremum norm (\exr{inner-products:exr:lp}).
+For $x$, $y$ in an inner product space $H$ over $\K$, with $\norm x=\inner
+xx^{1/2}$, $\abs{\inner xy}\le\norm x\norm y$, with equality if and only if
+$x$ and $y$ are linearly dependent; so $\norm\cdot$ is a norm. The inner
+product is continuous, and expanding $\norm{x\pm y}^2$ gives the parallelogram
+law $\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$ and polarisation
+($\inner xy=\frac14(\norm{x+y}^2-\norm{x-y}^2)$ over $\R$). The parallelogram
+law fails in $\ell^p$ for $p\ne2$ and in $\Cont[0,1]$ with the supremum norm
+(\exr{inner-products:exr:lp}).
 \end{essthm}
 
 \begin{essex}[3]{Inner product spaces}{inner-products:ex:spaces}
@@ -54,25 +49,23 @@ $x_1,x_2,\dots$ of an inner product space, set $u_1=x_1/\norm{x_1}$,
 $v_n=x_n-\sum_{k<n}\inner{x_n}{u_k}u_k$, $u_n=v_n/\norm{v_n}$. The $u_n$ are
 orthonormal and $\spn\{u_1,\dots,u_n\}=\spn\{x_1,\dots,x_n\}$. On
 $1,t,t^2,\dots$ in $L^2[-1,1]$ this gives multiples of the Legendre
-polynomials: $\frac1{\sqrt2}$, $\sqrt{\frac32}t$,
-$\sqrt{\frac58}(3t^2-1)$, \dots{} (\bk{inner-products:ex:legendre}).
+polynomials: $\frac1{\sqrt2}$, $\sqrt{\frac32}t$, $\sqrt{\frac58}(3t^2-1)$,
+\dots{} (\bk{inner-products:ex:legendre}).
 \end{essthm}
 
 \esssection{Projections}
 
 \begin{essthm}[3]{Closest point}{inner-products:thm:closest}
-Let $K$ be a non-empty closed convex subset of a Hilbert space $H$ and
-$x\in H$. There is a unique $p\in K$ with $\norm{x-p}=\dist(x,K)$, and it
-is characterised among the points of $K$ by $\operatorname{Re}
+Let $K$ be a non-empty closed convex subset of a Hilbert space $H$ and $x\in
+H$. There is a unique $p\in K$ with $\norm{x-p}=\dist(x,K)$, and it is
+characterised among the points of $K$ by $\operatorname{Re}
 \inner{x-p}{k-p}\le0$ for all $k\in K$. The map $P_K\colon x\mapsto p$ is
-$1$-Lipschitz
-(\exr{inner-products:exr:convex-projections}).
+$1$-Lipschitz (\exr{inner-products:exr:convex-projections}).
 \end{essthm}
 
 \begin{essproof}[3]{Parallelogram law and completeness}{inner-products:thm:closest}
-Let $K$ be a non-empty closed convex subset of a Hilbert space $H$ and
-$x\in H$.
-Take $k_n\in K$ with $\norm{x-k_n}\to d=\dist(x,K)$. The parallelogram law
+Let $K$ be a non-empty closed convex subset of a Hilbert space $H$ and $x\in
+H$. Take $k_n\in K$ with $\norm{x-k_n}\to d=\dist(x,K)$. The parallelogram law
 for $x-k_n$, $x-k_m$, with $\frac12(k_n+k_m)\in K$, gives $\norm{k_n-k_m}^2
 \le2\norm{x-k_n}^2+2\norm{x-k_m}^2-4d^2\to0$. So $(k_n)$ is Cauchy and
 converges to some $p\in K$ with $\norm{x-p}=d$; the same inequality gives
@@ -89,13 +82,12 @@ $M\ne\{0\}$. So $H=M\oplus M^\perp$ and $M^{\perp\perp}=M$.
 \end{essthm}
 
 \begin{essthm}[3]{Density and complements}{inner-products:cor:density}
-For any subspace $M$ of a Hilbert space $H$, with $M^\perp$ the set of
-vectors orthogonal to $M$, $M^{\perp\perp}=\cl M$, and $M$ is dense if and
-only if $M^\perp=\{0\}$. Every closed subspace of a Hilbert space is
-complemented. A projection $P\ne0$ on $H$ (linear, $P^2=P$) is orthogonal
-($P=P_M$ for a closed subspace $M$, \bk{inner-products:thm:projection}) if
-and only if $\inner{Px}y=\inner x{Py}$ for all $x,y$, if and only if
-$\norm P=1$
+For any subspace $M$ of a Hilbert space $H$, with $M^\perp$ the set of vectors
+orthogonal to $M$, $M^{\perp\perp}=\cl M$, and $M$ is dense if and only if
+$M^\perp=\{0\}$. Every closed subspace of a Hilbert space is complemented. A
+projection $P\ne0$ on $H$ (linear, $P^2=P$) is orthogonal ($P=P_M$ for a
+closed subspace $M$, \bk{inner-products:thm:projection}) if and only if
+$\inner{Px}y=\inner x{Py}$ for all $x,y$, if and only if $\norm P=1$
 (\bk{inner-products:prop:orthogonal-projections}).
 \end{essthm}
 
@@ -155,12 +147,12 @@ $\frac12a(v,v)-\inner fv$ over $v\in H$ (\exr{inner-products:exr:energy}).
 \end{essthm}
 
 \begin{essproof}[3]{Riesz--Fréchet, then bounded below}{inner-products:thm:lax-milgram}
-Let $a$ be a bounded coercive sesquilinear form on a Hilbert space $H$,
-with coercivity constant $c$, and $f\in H$.
-By Riesz--Fréchet, $a(u,v)=\inner{Au}v$ for a bounded linear $A$ on $H$.
-Coercivity gives $\norm{Au}\ge c\norm u$, so $A$ is injective with closed
-range; if $w\perp\Ran A$, $0=\operatorname{Re}\inner{Aw}w\ge c\norm w^2$, so
-the range is dense, hence $H$. Take $u=A^{-1}f$.
+Let $a$ be a bounded coercive sesquilinear form on a Hilbert space $H$, with
+coercivity constant $c$, and $f\in H$. By Riesz--Fréchet, $a(u,v)=\inner{Au}v$
+for a bounded linear $A$ on $H$. Coercivity gives $\norm{Au}\ge c\norm u$, so
+$A$ is injective with closed range; if $w\perp\Ran A$,
+$0=\operatorname{Re}\inner{Aw}w\ge c\norm w^2$, so the range is dense, hence
+$H$. Take $u=A^{-1}f$.
 \end{essproof}
 
 \begin{essmethod}[3]{solve a least squares or approximation problem}
