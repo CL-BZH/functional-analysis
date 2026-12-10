@@ -38,10 +38,11 @@ $K=0$ on $M^\perp$: $M^\perp=\Ker K$.
 Let $K$ be compact self-adjoint on a Hilbert space $H$, with eigenvalues
 $\lambda_n$ and eigenvectors $u_n$ as in the spectral theorem
 (\bk{spectral-theorem:thm:spectral}), $P_0$ the orthogonal projection onto
-$\Ker K$, and $f$ a bounded scalar function on $\sigma(K)$. Then
+$\Ker K$, $\Lambda=\{\lambda_n\}\cup\{0\}$ (for complex infinite-dimensional
+$H$, $\Lambda=\sigma(K)$), and $f$ a bounded scalar function on $\Lambda$. Then
 $f(K)x=f(0)P_0x+\sum_nf(\lambda_n)\inner x{u_n}u_n$ is bounded with
-$\norm{f(K)}\le\sup_{\sigma(K)}\abs f$; it is the usual $f(K)$ for polynomials
-and $(\mu-K)^{-1}$ for $f(\lambda)=(\mu-\lambda)^{-1}$, $\mu\notin \sigma(K)$.
+$\norm{f(K)}\le\sup_\Lambda\abs f$; it is the usual $f(K)$ for polynomials
+and $(\mu-K)^{-1}$ for $f(\lambda)=(\mu-\lambda)^{-1}$, $\mu\notin\Lambda$.
 A positive compact operator $K$ has a unique positive square root
 $K^{1/2}=f(K)$ with $f(\lambda)=\sqrt\lambda$.
 \end{essthm}
@@ -66,7 +67,7 @@ and $\norm{T-F}\ge \sigma_{n+1}$ for every $F\in\Lin(H,H')$ of rank at
 most $n$. The truncated SVD is the best rank-$n$ approximation.
 \end{essthm}
 
-\begin{essex}[3]{Principal components and kernel PCA}{}
+\begin{essex}[3]{Principal components and kernel PCA}{spectral-theorem:par:pca}
 For centred data $x_1,\dots,x_m\in\R^d$, the covariance $C=\frac1m\sum_i
 x_ix_i^\top=\sum_n\lambda_nu_nu_n^\top$ with orthonormal eigenvectors $u_n$
 and eigenvalues $\lambda_1\ge\lambda_2\ge\cdots$ (spectral theorem). The first
@@ -77,8 +78,12 @@ in an RKHS $H$ on $E$ with kernel $k$, assuming the features centred: the
 covariance operator $Cf=\frac1m\sum_if(x_i)k_{x_i}$ on $H$ is positive of
 finite rank, and an eigenfunction for $\lambda>0$ is $f=\sum_j\alpha_j
 k_{x_j}$ with $K\alpha=m\lambda\alpha$, $K=(k(x_i,x_j))$ the Gram matrix; then
-$\norm f_H=1$ means $\norm\alpha^2=1/(m\lambda)$
-(\exr{spectral-theorem:exr:kpca}).
+$\norm f_H=1$ means $\norm\alpha^2=1/(m\lambda)$. For a centred random
+process $(X_t)_{t\in E}$ with continuous covariance $k$, the Mercer
+eigenpairs $(\lambda_n,e_n)$ of $k$ give the Karhunen--Loève expansion
+$X_t=\sum_n\sqrt{\lambda_n}\xi_ne_n(t)$ in $L^2(\Omega)$, uniformly in $t$,
+with uncorrelated $\xi_n$ of variance $1$; for Brownian motion on $[0,1]$,
+$e_n(t)=\sqrt2\sin((n-\frac12)\pi t)$, $\lambda_n=((n-\frac12)\pi)^{-2}$.
 \end{essex}
 
 \esssection{Hilbert--Schmidt and integral operators}
@@ -133,7 +138,11 @@ $\sqrt{\lambda_n}e_n$ (\bk{spectral-theorem:cor:mercer-rkhs}).
         and spectrum $[0,1]$ (\exr{spectral-theorem:exr:no-eigen}).
   \item Singular values of a compact operator $T$ between Hilbert spaces
         are not eigenvalues of $T$: they are the square roots of the
-        non-zero eigenvalues of $T^*T$.
+        non-zero eigenvalues of $T^*T$. The Volterra operator
+        $(Vf)(s)=\int_0^sf$ has no eigenvalue on
+        $\Cont[0,1]$ (\bk{spectrum:ex:operators}), while on $L^2[0,1]$ its
+        singular values are $\frac2{(2n-1)\pi}$
+        (\exr{spectral-theorem:exr:volterra}).
 \end{tight}
 \end{esspitfall}
 
@@ -154,7 +163,9 @@ $\sqrt{\lambda_n}e_n$ (\bk{spectral-theorem:cor:mercer-rkhs}).
   \item \exr{spectral-theorem:exr:no-eigen}: $(Mf)(t)=tf(t)$ on
         $L^2[0,1]$ is self-adjoint and positive, without eigenvalues, with
         spectrum $[0,1]$.
-  \item \exr{spectral-theorem:exr:kpca}: kernel PCA as an eigenvalue
-        problem for the Gram matrix.
+  \item \exr{spectral-theorem:exr:kpca}: if the Gram matrix $K$ is
+        invertible, every eigenfunction of the kernel covariance operator
+        for $\lambda>0$ is $\sum_j\alpha_jk_{x_j}$ with $K\alpha=m\lambda
+        \alpha$.
 \end{tight}
 \end{essexercises}

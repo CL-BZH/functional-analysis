@@ -72,8 +72,17 @@ compact (\cref{normed-spaces:thm:finite-dim}).
 \label{compact-operators:ex:compact}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item A diagonal operator on $\ell^p$ ($1\le p<\infty$) is compact iff its
-        entries tend to $0$ (\cref{compact-operators:exr:diagonal}).
+  \item A diagonal operator $D$ on $\ell^p$ ($1\le p<\infty$), with bounded
+        entries $\lambda_k$, is compact iff $\lambda_k\to0$. If
+        $\lambda_k\to0$, the diagonal operator $D_n$ with entries
+        $\lambda_1,\dots,\lambda_n,0,0,\dots$ has finite rank and
+        $\norm{D-D_n}=\sup_{k>n}\abs{\lambda_k}\to0$
+        (\cref{operators:ex:diagonal}), so $D$ is compact
+        (\cref{compact-operators:thm:properties}~(i)). If
+        $\abs{\lambda_{k_j}}\ge\eps$ along a subsequence, the images
+        $De_{k_j}=\lambda_{k_j}e_{k_j}$ of the unit vectors $e_{k_j}$ have
+        $\norm{De_{k_i}-De_{k_j}}_p\ge\eps$ for $i\ne j$, so no subsequence
+        converges.
   \item An integral operator $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$ with continuous
         kernel is compact on $\Cont[a,b]$
         (\cref{compact-operators:prop:integral-hs}). So is the
@@ -85,8 +94,10 @@ compact (\cref{normed-spaces:thm:finite-dim}).
         operators on
         $L^2[a,b]$ with square-integrable kernels are of this kind
         (\cref{ch:spectral-theorem}).
-  \item The shifts on $\ell^p$ and multiplication by a non-zero function on
-        $\Cont[0,1]$ are not compact (\cref{compact-operators:exr:not-compact}).
+  \item The shifts on $\ell^p$ are not compact: they map the unit vectors
+        $e_k$ to unit vectors $e_{k\pm1}$ at mutual distance $2^{1/p}$, with
+        no convergent subsequence. Neither is multiplication by a non-zero
+        function on $\Cont[0,1]$ (\cref{compact-operators:exr:not-compact}).
 \end{enumerate}
 \end{example}
 
@@ -163,7 +174,8 @@ so $\norm{T-T_n}\to0$, and $T$ is compact by
 
 In a Hilbert space, an orthonormal sequence $(e_n)$ converges weakly to $0$:
 every functional is $\inner\cdot y$ (Riesz--Fréchet), and $\inner{e_n}y\to0$
-by Bessel's inequality. By (iii), a compact operator maps it to a null
+by Bessel's inequality. By \cref{compact-operators:thm:properties}~(iii), a
+compact operator maps it to a null
 sequence: $\norm{Te_n}\to0$. In particular a compact operator on an
 infinite-dimensional Hilbert space (which contains an orthonormal sequence,
 by Gram--Schmidt) is never bounded below,
@@ -298,8 +310,9 @@ normed space $E$ of finite dimension $m$ has a dual of dimension $m$ (the
 coordinate functionals of a basis form a basis of $\dual E$; they are
 continuous by \cref{operators:prop:finite-dim}). If $E$ is
 infinite-dimensional, so is $\dual E$: for each $k$, $k$ linearly
-independent vectors have functionals $\phi_i$ with $\phi_i(x_j)=\delta_{ij}$
-(\cref{completeness-consequences:prop:finite}), which are independent. Apply
+independent vectors $x_j$ have functionals $\phi_i$ with
+$\phi_i(x_j)=\delta_{ij}$ (\cref{completeness-consequences:prop:finite}),
+which are independent. Apply
 this to $E=X/\Ran S$.
 
 \emph{Step 2: $n\ge m$.} Suppose $n<m$ (so $n$ is finite and $m>n$). Let
@@ -330,6 +343,25 @@ I-K'$ on $\dual X$ gives $\dim\Ker S'\ge\operatorname{codim}\Ran S'$, that is
 $m\ge n$ by Steps~1 and~3. With Step~2, $n=m$.
 \end{proof}
 
+\begin{corollary}[The Fredholm alternative in a Hilbert space]
+\label{compact-operators:cor:hilbert-alternative}
+Let $K$ be compact on a Hilbert space $H$. Then
+$\Ran(I-K)=\Ker(I-K^*)^\perp$ and $\dim\Ker(I-K)=\dim\Ker(I-K^*)$.
+\end{corollary}
+
+\begin{proof}
+By \cref{compact-operators:thm:riesz}, $\Ran(I-K)$ is closed, so by
+\cref{hilbert-operators:prop:ker-ran},
+$\Ran(I-K)=(\Ker(I-K)^*)^\perp=\Ker(I-K^*)^\perp$. Let $\Phi\colon y\mapsto
+\inner\cdot y$ be the conjugate-linear isometry of $H$ onto $\dual H$
+(Riesz--Fréchet); then $\Phi K^*=K'\Phi$
+(\cref{hilbert-operators:sec:adjoint}), so $\Phi(I-K^*)=(I-K')\Phi$ and
+$\Phi$ maps $\Ker(I-K^*)$ bijectively onto $\Ker(I-K')$. A conjugate-linear
+bijection maps linearly independent sets to linearly independent sets, so
+$\dim\Ker(I-K^*)=\dim\Ker(I-K')=\dim\Ker(I-K)$ by
+\cref{compact-operators:thm:index}.
+\end{proof}
+
 \begin{theorem}[Spectrum of a compact operator]
 \label{compact-operators:thm:spectrum}
 Let $K$ be a compact operator on a complex Banach space $X$. Every non-zero
@@ -346,7 +378,8 @@ finite-dimensional. Suppose there were infinitely many distinct eigenvalues
 $\lambda_n$ with $\abs{\lambda_n}\ge\eps$, with eigenvectors $u_n$. These are
 linearly independent (if $\sum_{i\le n}c_iu_i=0$ with $n$ minimal and
 $c_n\ne0$, applying $\lambda_n-K$ gives $\sum_{i<n}c_i(\lambda_n-\lambda_i)
-u_i=0$, contradicting minimality), so
+u_i=0$, a non-trivial relation, since otherwise all $c_i$, $i<n$, vanish and
+$c_nu_n=0$; this contradicts minimality), so
 $M_n=\spn\{u_1,\dots,u_n\}$ increases strictly, and
 $(\lambda_n-K)M_n\subseteq M_{n-1}$. By Riesz's lemma choose unit vectors
 $x_n\in M_n$ with $\dist(x_n,M_{n-1})\ge\frac12$. For $n>m$,
@@ -357,6 +390,14 @@ contradicting
 compactness. Finally, if $0\notin\sigma(K)$, then $I=K^{-1}K$ is compact, so $X$
 is finite-dimensional.
 \end{proof}
+
+For a compact operator on a real Banach space, the statements about
+eigenvalues still hold: every eigenspace $\Ker(\lambda-K)$, $\lambda\ne0$, is
+finite-dimensional, and for each $\eps>0$ only finitely many eigenvalues have
+$\abs\lambda\ge\eps$. The proof above uses for this only
+\cref{compact-operators:thm:riesz}~(i), the linear independence of
+eigenvectors, Riesz's lemma and compactness, none of which involves complex
+scalars.
 
 % =====================================================================
 \section{Fredholm integral equations}
@@ -379,7 +420,7 @@ $\mu$ are the inverses of the non-zero eigenvalues of $K$, a sequence tending
 to infinity in absolute value (or a finite set). On $L^2[a,b]$ the adjoint
 equation is the integral equation with kernel $\overline{\mu k(t,s)}$, and the
 solvability condition is orthogonality to its solutions
-(\cref{compact-operators:exr:hilbert-alternative}).
+(\cref{compact-operators:cor:hilbert-alternative}).
 
 \begin{example}[A degenerate kernel]
 \label{compact-operators:ex:degenerate}
@@ -387,7 +428,9 @@ Let $k(s,t)=st$ on $[0,1]^2$. A solution of $f(s)-\mu s\int_0^1tf(t)\,dt=g(s)$
 has the form $f=g+\mu cs$ with $c=\int_0^1tf(t)\,dt$; multiplying by $s$ and
 integrating, $c=\int_0^1tg+\frac\mu3c$. If
 $\mu\ne3$, $c=\frac{3}{3-\mu}\int_0^1tg$
-and the solution is unique. If $\mu=3$, the equation is solvable iff
+and the solution is unique; conversely, with this $c$, $f=g+\mu cs$ has
+$\int_0^1tf=\int_0^1tg+\frac\mu3c=c$, so it is a solution. If $\mu=3$, the
+equation is solvable iff
 $\int_0^1tg(t)\,dt=0$, that is iff $g$ is orthogonal to the solution $s$ of the
 homogeneous (here self-adjoint) equation; the solutions then form the line
 $g+\K s$. The only non-zero eigenvalue of
@@ -396,7 +439,12 @@ $K$ is $\frac13$, with eigenfunction $s$.
 
 \paragraph{Fredholm operators.} An operator $T\in\Lin(X,Y)$ between Banach
 spaces is \emph{Fredholm} if $\Ker T$ is finite-dimensional and $\Ran T$ has
-finite codimension (it is then automatically closed); its \emph{index} is
+finite codimension. Then $\Ran T$ is closed: if $F$ is a finite-dimensional
+subspace with $Y=\Ran T\oplus F$, the map $([x],f)\mapsto Tx+f$ from the
+Banach space $X/\Ker T\times F$ (\cref{normed-spaces:thm:quotient}; norm
+$\norm{[x]}+\norm f$) onto $Y$ is a bounded bijection, hence an
+isomorphism (\cref{completeness-consequences:cor:inverse}), and it maps the
+closed subspace $X/\Ker T\times\{0\}$ onto $\Ran T$. Its \emph{index} is
 $\operatorname{ind}T=\dim\Ker T-\operatorname{codim}\Ran T$.
 \Cref{compact-operators:thm:index} says that $I-K$ is Fredholm of index $0$.
 More generally, the index is invariant under compact perturbations and
@@ -471,8 +519,10 @@ theory).
 
 \begin{exercise}[Compact diagonal operators]
 \label{compact-operators:exr:diagonal}
-Show that the diagonal operator with bounded entries $(\lambda_k)$ on
-$\ell^p$, $1\le p<\infty$, is compact iff $\lambda_k\to0$.
+Let $D$ be the diagonal operator on $\ell^2$ with entries $2^{-k}$, and $D_n$
+its truncations (entries $2^{-1},\dots,2^{-n},0,0,\dots$). Show that
+$\norm{D-D_n}=2^{-n-1}$, that $D$ is injective with dense range, and that
+its range is not closed.
 \end{exercise}
 
 \begin{exercise}[Non-compact operators]
@@ -496,9 +546,10 @@ $Tx_n\to Tx$. Show that $T$ is compact.
 
 \begin{exercise}[The Fredholm alternative in Hilbert spaces]
 \label{compact-operators:exr:hilbert-alternative}
-Let $K$ be compact on a Hilbert space $H$. Show that
-$\Ran(I-K)=\Ker(I-K^*)^\perp$ and $\dim\Ker(I-K)=\dim\Ker(I-K^*)$, using the
-Riesz--Fréchet identification of $\dual H$ with $H$.
+Let $K$ be compact on a Hilbert space $H$ and $\lambda\ne0$. Show that
+$\lambda$ is an eigenvalue of $K$ if and only if $\overline\lambda$ is an
+eigenvalue of $K^*$, with eigenspaces of the same dimension, and that
+$(\lambda-K)x=y$ is solvable iff $y\perp\Ker(\overline\lambda-K^*)$.
 \end{exercise}
 
 \begin{exercise}[Another degenerate kernel]

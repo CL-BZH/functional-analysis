@@ -80,9 +80,10 @@ the sines form an orthonormal basis of $L^2[0,\pi]$. Neumann conditions
 $u'(0)=u'(\pi)=0$ give the cosines (\exr{integral-equations:exr:neumann}).
 For a Sturm--Liouville operator $L$ with eigenvalues $\lambda_n$ and
 orthonormal eigenfunctions $e_n$ (\bk{integral-equations:thm:sturm-liouville}),
-$\mu$ not an eigenvalue and $f\in L^2[a,b]$, $Lu-\mu u=f$ with the
-boundary conditions is solved by $u=\sum_n\frac{\inner f{e_n}}
-{\lambda_n-\mu}e_n$: separation of variables.
+$\mu$ not an eigenvalue and $f\in\Cont[a,b]$, $Lu-\mu u=f$ with the
+boundary conditions has the solution $u=\sum_n\frac{\inner f{e_n}}
+{\lambda_n-\mu}e_n\in\Cont^2[a,b]$ (the series converging in $L^2$):
+separation of variables.
 \end{essex}
 
 \esssection{Weak solutions}
@@ -134,7 +135,9 @@ of $v\mapsto\int f\overline v$ from Poincaré.)
   \item Equations of the first kind $Kf=g$ with $K$ compact between
         Hilbert spaces, with singular values $\sigma_n$ and left singular
         vectors $w_n$, are ill-posed: solvable only when $g\perp\Ker K^*$
-        and $\sum_n\abs{\inner g{w_n}}^2/\sigma_n^2<\infty$.
+        and $\sum_n\abs{\inner g{w_n}}^2/\sigma_n^2<\infty$; a perturbation
+        of $g$ by $\eps w_n$ changes the solution by $\eps\sigma_n^{-1}v_n$,
+        unbounded as $n\to\infty$ ($v_n$ the right singular vectors).
   \item A Green's function needs $Lu=0$ with the boundary conditions to
         force $u=0$: for $-u''$ with Neumann conditions the constants are
         solutions and no Green's function exists; $-u''+u$ fixes this
@@ -155,7 +158,9 @@ of $v\mapsto\int f\overline v$ from Poincaré.)
         $-u''$ has no Green's function there (\stars{2}).
   \item \exr{integral-equations:exr:energy-norm}: for $q\ge0$, the energy
         norm $(\int_a^b(p\abs{u'}^2+q\abs u^2))^{1/2}$ is equivalent to
-        the $H^1_0(a,b)$ norm $\norm{u'}_2$.
+        the $H^1_0(a,b)$ norm $\norm{u'}_2$, and for continuous $q>0$ the
+        Green's function of $L$ is the reproducing kernel of $H^1_0(a,b)$
+        with this inner product.
   \item \exr{integral-equations:exr:ivp}: for $q,f\in\Cont[0,1]$,
         $u''=qu+f$, $u(0)=u_0$, $u'(0)=u_1$ is equivalent to a Volterra
         integral equation, which has a unique solution.

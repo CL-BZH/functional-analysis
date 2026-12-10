@@ -3,15 +3,17 @@
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:diagonal}
-If $\lambda_k\to0$, let $D_n$ be the diagonal operator with entries
-$\lambda_1,\dots,\lambda_n,0,0,\dots$, of finite rank. Then $D-D_n$ is diagonal
-with entries $0,\dots,0,\lambda_{n+1},\dots$, so $\norm{D-D_n}=\sup_{k>n}
-\abs{\lambda_k}\to0$ (Example~\ref*{book-operators:ex:diagonal}), and $D$ is
-compact by Theorem~\ref*{book-compact-operators:thm:properties}~(i).
-Conversely, if $\abs{\lambda_{k_j}}\ge\eps$ along a subsequence, the bounded
-sequence $(e_{k_j})$ has images with
-$\norm{De_{k_i}-De_{k_j}}_p=(\abs{\lambda_{k_i}}^p+\abs{\lambda_{k_j}}^p)^{1/p}\ge
-\eps$ for $i\ne j$, so no subsequence of the images converges.
+$D-D_n$ is diagonal with entries $0,\dots,0,2^{-n-1},2^{-n-2},\dots$, so
+$\norm{D-D_n}=\sup_{k>n}2^{-k}=2^{-n-1}$
+(Example~\ref*{book-operators:ex:diagonal}). If $Dx=0$, then $2^{-k}x_k=0$
+for all $k$, so $x=0$. The range contains $D(2^ke_k)=e_k$ for every $k$,
+hence $c_{00}$, which is dense in $\ell^2$
+(Corollary~\ref*{book-normed-spaces:cor:c00-dense}). If $\Ran D$ were closed,
+it would be a Banach space and $D\colon\ell^2\to\Ran D$ a bounded bijection,
+with bounded inverse
+(Corollary~\ref*{book-completeness-consequences:cor:inverse});
+but $\norm{De_k}=2^{-k}\to0$ with $\norm{e_k}=1$, so $D$ is not bounded
+below: a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:not-compact}
@@ -45,18 +47,14 @@ compact.
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:hilbert-alternative}
-With $\Phi\colon y\mapsto\inner\cdot y$
-the conjugate-linear isometry of $H$ onto
-$\dual H$, $\Phi K^*=K'\Phi$ (Section~\ref*{book-hilbert-operators:sec:adjoint}). $K'$ is compact by Schauder's
-theorem, so $K^*=\Phi^{-1}K'\Phi$ is compact ($\Phi$ is isometric). By
-Theorem~\ref*{book-compact-operators:thm:riesz}, $\Ran(I-K)$ is closed, so by
-Proposition~\ref*{book-hilbert-operators:prop:ker-ran},
-$\Ran(I-K)=(\Ker(I-K)^*)^\perp=\Ker(I-K^*)^\perp$. Finally
-$\Phi(I-K^*)=(I-K')\Phi$, so $\Phi$ maps $\Ker(I-K^*)$ bijectively onto
-$\Ker(I-K')$; a conjugate-linear bijection maps linearly independent sets to
-linearly independent sets, so the dimensions agree, and
-$\dim\Ker(I-K)=\dim\Ker(I-K')$ by
-Theorem~\ref*{book-compact-operators:thm:index}.
+$\lambda-K=\lambda(I-L)$ with $L=\lambda^{-1}K$ compact, and
+$L^*=\overline\lambda^{-1}K^*$, so
+$\overline\lambda-K^*=\overline\lambda(I-L^*)$.
+Hence $\Ker(\lambda-K)=\Ker(I-L)$, $\Ran(\lambda-K)=\Ran(I-L)$ and
+$\Ker(\overline\lambda-K^*)=\Ker(I-L^*)$. By
+Corollary~\ref*{book-compact-operators:cor:hilbert-alternative} applied to $L$,
+$\dim\Ker(\lambda-K)=\dim\Ker(\overline\lambda-K^*)$, so one is non-zero iff
+the other is, and $\Ran(\lambda-K)=\Ker(\overline\lambda-K^*)^\perp$.
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:degenerate}

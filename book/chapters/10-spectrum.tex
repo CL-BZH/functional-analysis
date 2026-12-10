@@ -79,7 +79,8 @@ absolutely, and $\ell^1(\Z)$ with $*$ is a commutative unital Banach algebra
 with unit $e_0$. The map $a\mapsto f_a$, $f_a(t)=\sum_na_ne^{int}$, is an
 injective algebra homomorphism into $\Cont(\mathbb T)$ with pointwise
 multiplication: $f_{a*b}=f_af_b$. Its range is the algebra $A(\mathbb T)$ of
-functions with absolutely convergent Fourier series.
+continuous functions with absolutely convergent Fourier series, that is,
+with $(\hat f(n))_n\in\ell^1(\Z)$.
 \end{lemma}
 
 \begin{proof}
@@ -93,7 +94,14 @@ $\sum_{j+k+l=n}a_jb_kc_l$. The series $f_a$ converges uniformly, so
 $f_a\in\Cont(\mathbb T)$ and $\widehat{f_a}(n)=a_n$ by integrating term by
 term; in particular $a\mapsto f_a$ is injective. Finally, the double series
 $f_a(t)f_b(t)=\sum_{k,m}a_kb_me^{i(k+m)t}$ converges absolutely, so it may be
-summed along the diagonals $k+m=n$, which gives $f_{a*b}(t)$.
+summed along the diagonals $k+m=n$, which gives $f_{a*b}(t)$. For the
+range: $\widehat{f_a}=a\in\ell^1(\Z)$. Conversely, if $f\in\Cont(\mathbb T)$
+has $a=(\hat f(n))_n\in\ell^1(\Z)$, then $f$ and $f_a$ have the same Fourier
+coefficients, so $f=f_a$ in $L^2(\mathbb T)$
+(\cref{orthonormal-bases:thm:trig});
+two continuous functions equal almost everywhere are equal (their
+difference, if non-zero at a point, is non-zero on an interval), so
+$f=f_a$.
 \end{proof}
 
 \begin{lemma}[Neumann series in a Banach algebra]
@@ -140,7 +148,9 @@ Let $\mathcal A$ be a complex unital Banach algebra and $a\in\mathcal A$. The
 \emph{spectrum} of $a$ is $\sigma(a)=\{\lambda\in\C:\lambda1-a\text{ is not
 invertible}\}$, its complement $\rho(a)$ is the \emph{resolvent set}, and
 $R(\lambda)=(\lambda1-a)^{-1}$, $\lambda\in\rho(a)$, is the \emph{resolvent}.
-The \emph{spectral radius} is $r(a)=\sup\{\abs\lambda:\lambda\in\sigma(a)\}$.
+The \emph{spectral radius} is $r(a)=\sup\{\abs\lambda:\lambda\in\sigma(a)\}$,
+a real number since $\sigma(a)$ is non-empty and bounded
+(\cref{spectrum:thm:spectrum}).
 \end{definition}
 
 We write $\lambda-a$ for $\lambda1-a$. For $T\in\Lin(X)$ with $X$ a Banach
@@ -183,8 +193,9 @@ $\norm a$, hence compact. Suppose $\sigma(a)=\varnothing$. For
 $\phi\in\dual{\mathcal A}$, $f(\lambda)=\phi(R(\lambda))$ is then entire, and
 $\abs{f(\lambda)}\le\norm\phi/(\abs\lambda-\norm a)\to0$
 as $\abs\lambda\to\infty$; so
-$f$ is bounded (it is continuous on the compact disc $\abs\lambda\le
-2\norm a$), hence constant by Liouville's theorem (\emph{Complex Analysis},
+$f$ is bounded (it is continuous on the compact disc
+$\abs\lambda\le\norm a+1$, and $\abs f\le\norm\phi$ outside it), hence constant
+by Liouville's theorem (\emph{Complex Analysis},
 Chapter~6), hence $0$. As this
 holds for every $\phi$, $R(0)=-a^{-1}=0$ by Hahn--Banach, which is absurd
 since $1=aa^{-1}\ne0$.
@@ -322,6 +333,19 @@ $\norm{(\lambda_n-T)x_n}=1/\norm{R(\lambda_n)y_n}\to0$, and
 $\norm{(\lambda-T)x_n}\le\norm{(\lambda_n-T)x_n}+\abs{\lambda-\lambda_n}\to0$.
 \end{proof}
 
+Passing to adjoints, $(\lambda-T)'=\lambda-T'$, and $\sigma(T')=\sigma(T)$ for
+the Banach adjoint. Indeed, if $S=\lambda-T$ is invertible, so is $S'$, with
+inverse $(S^{-1})'$ (\cref{hahn-banach:prop:adjoint}). Conversely, let $S'$
+be invertible. Then so is $S''$, and $S''J_X=J_XS$ with $J_X$ isometric, so
+$\norm{Sx}=\norm{S''J_Xx}\ge\norm{(S'')^{-1}}^{-1}\norm x$: $S$ is bounded
+below. Its range is dense: otherwise \cref{hahn-banach:cor:density} gives
+$\psi\ne0$ vanishing on it, and then $S'\psi=\psi\circ S=0$, contradicting
+the injectivity of $S'$. So $S$ is invertible
+(\cref{operators:prop:kernel-range}). On a Hilbert space,
+$(\lambda-T)^*=\overline\lambda-T^*$, and $S$ is invertible if and only if
+$S^*$ is (\cref{hilbert-operators:prop:ker-ran}); this gives
+$\sigma(T^*)=\overline{\sigma(T)}$.
+
 \begin{example}[Spectra of operators]
 \label{spectrum:ex:operators}
 \leavevmode
@@ -329,14 +353,23 @@ $\norm{(\lambda-T)x_n}\le\norm{(\lambda_n-T)x_n}+\abs{\lambda-\lambda_n}\to0$.
   \item \emph{Diagonal operators.} On $\ell^2$, with bounded $(\lambda_k)$,
         $\sigma(D)$ is the closure of $\{\lambda_k\}$: $\lambda-D$ is the
         diagonal operator with entries $\lambda-\lambda_k$, invertible iff
-        $\inf_k\abs{\lambda-\lambda_k}>0$
-        (\cref{operators:exr:diagonal-invertible}), that is, iff $\lambda$ is
+        $m=\inf_k\abs{\lambda-\lambda_k}>0$: if $m>0$, the diagonal operator
+        with entries $\frac1{\lambda-\lambda_k}$, of norm at most
+        $\frac1m$, is its inverse; if $m=0$,
+        $\norm{(\lambda-D)e_k}=\abs{\lambda-\lambda_k}$ is not bounded below
+        on unit vectors, while an invertible $S$ has
+        $\norm x\le\norm{S^{-1}}\norm{Sx}$; so $\lambda-D$ is not
+        invertible. This holds iff $\lambda$ is
         not in the closure of $\{\lambda_k\}$. For $\lambda_k=\frac1k$,
         $0\in\sigma(D)$ is not an eigenvalue, since $Dx=0$ means $x_k/k=0$
         for all $k$.
   \item \emph{Multiplication operators.} On $\Cont[0,1]$,
-        $M_\varphi f=\varphi f$ has $\sigma(M_\varphi)=\varphi([0,1])$
-        (\cref{spectrum:exr:multiplication}).
+        $M_\varphi f=\varphi f$, $\varphi$ continuous, has
+        $\sigma(M_\varphi)=\varphi([0,1])$: if $\lambda\notin\varphi([0,1])$,
+        $\frac1{\lambda-\varphi}$ is continuous and $M_{1/(\lambda-\varphi)}$
+        inverts $\lambda-M_\varphi$; if $\lambda=\varphi(x)$, every
+        $(\lambda-\varphi)g$ vanishes at $x$, so $\lambda-M_\varphi$ is not
+        onto (\cref{spectrum:exr:multiplication} finds the eigenvalues).
   \item \emph{Shifts.} On $\ell^2$, $\sigma(L)=\sigma(R)=\{\abs\lambda\le1\}$;
         every $\abs\lambda<1$ is an eigenvalue of $L$, while $R$ has no
         eigenvalues. For $\abs\lambda<1$, $x=(1,\lambda,\lambda^2,\dots)\in
@@ -389,16 +422,7 @@ eigenvalue.}
 \label{spectrum:fig:operators}
 \end{figure}
 
-Passing to adjoints, $(\lambda-T)'=\lambda-T'$, and $\sigma(T')=\sigma(T)$ for
-the Banach adjoint. Indeed, if $S=\lambda-T$ is invertible, so is $S'$, with
-inverse $(S^{-1})'$ (\cref{hahn-banach:prop:adjoint}). Conversely, let $S'$
-be invertible. Then so is $S''$, and $S''J_X=J_XS$ with $J_X$ isometric, so
-$\norm{Sx}=\norm{S''J_Xx}\ge\norm{(S'')^{-1}}^{-1}\norm x$: $S$ is bounded
-below. Its range is dense: otherwise \cref{hahn-banach:cor:density} gives
-$\psi\ne0$ vanishing on it, and then $S'\psi=\psi\circ S=0$, contradicting
-the injectivity of $S'$. So $S$ is invertible
-(\cref{operators:prop:kernel-range}). on a Hilbert space,
-$(\lambda-T)^*=\overline\lambda-T^*$ gives $\sigma(T^*)=\overline{\sigma(T)}$.
+
 
 \begin{theorem}[Spectra of Hilbert space operators]
 \label{spectrum:thm:hilbert}
@@ -503,7 +527,8 @@ $\lambda-a\in\mathcal M$.
 \begin{example}[Characters]
 \label{spectrum:ex:characters}
 The characters of $\Cont(K)$, $K$ compact metric, are the evaluations
-$f\mapsto f(x)$, $x\in K$ (\cref{spectrum:exr:CK}). Directly, $\sigma(f)=
+$f\mapsto f(x)$, $x\in K$ (\cref{spectrum:exr:CK}; not used in what
+follows). Directly, $\sigma(f)=
 f(K)$: if $\lambda\notin f(K)$, then $1/(\lambda-f)$ is continuous and inverts
 $\lambda-f$; if $\lambda=f(x)$, every multiple $(\lambda-f)g$ vanishes at $x$,
 so $\lambda-f$ is not invertible. The

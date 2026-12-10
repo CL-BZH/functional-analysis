@@ -47,9 +47,10 @@ eigenvalue of $K$.
 \end{lemma}
 
 \begin{proof}
-By \cref{hilbert-operators:thm:sa-norm}, whose proof also works over $\R$,
-there are unit vectors $x_n$ with $\inner{Kx_n}{x_n}\to\lambda$, where
-$\lambda=\pm\norm K$. Then
+By \cref{hilbert-operators:thm:sa-norm} there are unit vectors $x_n$ with
+$\abs{\inner{Kx_n}{x_n}}\to\norm K$; the numbers $\inner{Kx_n}{x_n}$ are real
+($K$ is self-adjoint) and bounded, so along a subsequence they converge to some
+$\lambda$, and $\abs\lambda=\norm K$, that is $\lambda=\pm\norm K$. Then
 \[
   \norm{Kx_n-\lambda x_n}^2=\norm{Kx_n}^2-2\lambda\inner{Kx_n}{x_n}+\lambda^2
   \le2\lambda^2-2\lambda\inner{Kx_n}{x_n}\to0 .
@@ -76,8 +77,8 @@ $K$, and $\norm K=\abs{\lambda_1}$.
 \emph{Step 1: the eigenvectors for non-zero eigenvalues.}
 Eigenvalues of $K$ are real and eigenvectors for distinct eigenvalues are
 orthogonal (\cref{hilbert-operators:thm:sa-norm}). By
-\cref{compact-operators:thm:spectrum} (its proof works over $\R$ for the
-eigenvalues), the non-zero eigenvalues form a finite set or a sequence
+\cref{compact-operators:thm:spectrum} and the remark after it for real
+scalars, the non-zero eigenvalues form a finite set or a sequence
 tending to $0$, each with a finite-dimensional eigenspace. Choose an
 orthonormal basis of each eigenspace and list all these vectors as $(u_n)$, by
 decreasing $\abs{\lambda_n}$.
@@ -96,8 +97,9 @@ $\Ker K\subseteq M^\perp$ because $u_n=Ku_n/\lambda_n\in\Ran K\subseteq
 \emph{Step 3: the expansion and the norm.}
 So $H=M\oplus\Ker K$. For $x\in H$, $x=
 \sum_n\inner x{u_n}u_n+z$ with $z\in\Ker K$, and applying the continuous $K$
-gives the expansion. Its norm is $\sup_n\abs{\lambda_n}$ by the diagonal
-form (\cref{operators:ex:diagonal}).
+gives the expansion. By Bessel's inequality,
+$\norm{Kx}^2=\sum_n\lambda_n^2\abs{\inner x{u_n}}^2\le\lambda_1^2\norm x^2$,
+with equality at $x=u_1$; so $\norm K=\abs{\lambda_1}$.
 \end{proof}
 
 In other words, the unitary map
@@ -112,28 +114,40 @@ Its spectral theory requires spectral measures (Jacob \& Evans, Chapter~11).
 \begin{corollary}[Functional calculus]
 \label{spectral-theorem:cor:calculus}
 With the notation of the theorem, let $P_0$ be the orthogonal projection onto
-$\Ker K$ and $f$ a bounded function on $\sigma(K)$. Then
+$\Ker K$, $\Lambda=\{\lambda_n\}\cup\{0\}$, and $f$ a bounded scalar function
+on $\Lambda$. Then
 \[
   f(K)x=f(0)P_0x+\sum_nf(\lambda_n)\inner x{u_n}u_n
 \]
-defines a bounded operator with $\norm{f(K)}\le\sup_{\sigma(K)}\abs f$,
+defines a bounded operator with $\norm{f(K)}\le\sup_\Lambda\abs f$,
 agreeing with the usual $f(K)$ for polynomials and with
-$(\mu-K)^{-1}$ for $f(\lambda)=(\mu-\lambda)^{-1}$, $\mu\notin\sigma(K)$. A
+$(\mu-K)^{-1}$ for $f(\lambda)=(\mu-\lambda)^{-1}$, $\mu\in\K\setminus\Lambda$.
+(For complex infinite-dimensional $H$, $\Lambda=\sigma(K)$.) A
 positive compact operator has a unique positive square root, $K^{1/2}=f(K)$
 with $f(\lambda)=\sqrt\lambda$.
 \end{corollary}
 
 \begin{proof}
 In the eigenbasis, $f(K)$ is a diagonal operator whose entries are values of
-$f$ on $\sigma(K)$, which contains every
-$\lambda_n$, and $0$ if $\Ker K\ne\{0\}$;
-so it is bounded by $\sup_{\sigma(K)}\abs f$. The map $f\mapsto f(K)$ is
+$f$ on $\Lambda$, so it is bounded by $\sup_\Lambda\abs f$. The map $f\mapsto
+f(K)$ is
 linear and multiplicative, $(fg)(K)=f(K)g(K)$, since diagonal operators
 multiply entrywise; the constant $1$ gives $P_0x+\sum_n\inner x{u_n}u_n=x$,
 and $f(\lambda)=\lambda$ gives $K$ by the theorem. Hence $p(K)$ is the usual
 polynomial for every polynomial $p$, and for $f(\lambda)=(\mu-\lambda)^{-1}$,
-$(\mu-K)f(K)=f(K)(\mu-K)=1(K)=I$. For uniqueness of
-the square root, let $B\ge0$ with $B^2=K$. Then $BK=B^3=KB$, so $B$ maps each
+$(\mu-K)f(K)=f(K)(\mu-K)=1(K)=I$.
+
+\emph{Square root: existence.} If $K\ge0$, then
+$\lambda_n=\inner{Ku_n}{u_n}\ge0$, and $\lambda_n\ne0$, so $\lambda_n>0$ and
+$f(\lambda)=\sqrt\lambda$ is defined and bounded on $\Lambda$. By
+multiplicativity $f(K)^2=(f^2)(K)=K$, since $f^2(\lambda)=\lambda$ on
+$\Lambda$. And $f(K)$ is positive: $\inner{f(K)x}y=\sum_n\sqrt{\lambda_n}
+\inner x{u_n}\overline{\inner y{u_n}}=\inner x{f(K)y}$, so it is
+self-adjoint, and $\inner{f(K)x}x=\sum_n\sqrt{\lambda_n}\abs{\inner
+x{u_n}}^2\ge0$.
+
+\emph{Square root: uniqueness.} Let $B\ge0$ with $B^2=K$. Then $BK=B^3=KB$, so
+$B$ maps each
 eigenspace $E_\lambda=\Ker(\lambda-K)$, $\lambda\ne0$, into itself, and also
 $\Ker K$. On the finite-dimensional $E_\lambda$, $B$ is a positive
 self-adjoint matrix with $B^2=\lambda I$; it is diagonalisable in an
@@ -194,8 +208,11 @@ operator $F$ of rank at most $n$.
 \end{theorem}
 
 \begin{proof}
-$T-T_n=\sum_{k>n}\sigma_k\inner\cdot{v_k}w_k$ has norm $\sigma_{n+1}$, by the
-theorem applied to it. If $F$ has rank at most $n$, the map
+$(T-T_n)x=\sum_{k>n}\sigma_k\inner x{v_k}w_k$, and as the $w_k$ are
+orthonormal and the $\sigma_k$ decrease, Bessel's inequality gives
+$\norm{(T-T_n)x}^2=\sum_{k>n}\sigma_k^2\abs{\inner x{v_k}}^2\le\sigma_{n+1}^2
+\norm x^2$, with equality at $x=v_{n+1}$; so $\norm{T-T_n}=\sigma_{n+1}$ (and
+$T-T_n=0$ if there is no $\sigma_{n+1}$). If $F$ has rank at most $n$, the map
 $x\mapsto Fx$ restricted to the $(n+1)$-dimensional space
 $V=\spn\{v_1,\dots,v_{n+1}\}$ has a non-trivial kernel; choose a unit vector
 $x\in V$ with $Fx=0$. Then
@@ -375,12 +392,27 @@ So $\sum_{n\le N}\lambda_ne_n(s)^2\le k(s,s)\le C$ for all $s$ and $N$.
   \le C^{1/2}\Bigl(\sum_{n=M}^N\lambda_ne_n(s)^2\Bigr)^{1/2} .
 \]
 So for fixed $s$ the series converges absolutely, uniformly in $t$, to a
-continuous function $g_s(t)$. For $f\in L^2$, $\int g_s(t)f(t)\,d\mu(t)=
-\sum_n\lambda_ne_n(s)\inner f{e_n}=(T_kf)(s)=\int k(s,t)f(t)\,d\mu(t)$,
-using the
-expansion of $T_kf$ and the continuity of both sides in $s$ (the eigenfunction
-series of $T_kf=\sum_n\lambda_n\inner f{e_n}e_n$ converges uniformly by the same
-estimate). So $g_s=k(s,\cdot)$ almost everywhere, hence everywhere, both
+continuous function $g_s(t)$.
+
+Next, let $f\in L^2$. The $\lambda_n$ decrease, so, by Cauchy--Schwarz, the
+diagonal bound and Bessel's inequality, for $M<N$ and every $s$,
+\begin{align*}
+  \sum_{n=M}^N\lambda_n\abs{\inner f{e_n}}\abs{e_n(s)}&\le
+  \Bigl(\sum_{n=M}^N\lambda_n\abs{\inner f{e_n}}^2\Bigr)^{1/2}
+  \Bigl(\sum_{n=M}^N\lambda_ne_n(s)^2\Bigr)^{1/2}\\
+  &\le\Bigl(\lambda_M\sum_{n\ge M}\abs{\inner f{e_n}}^2\Bigr)^{1/2}C^{1/2},
+\end{align*}
+which tends to $0$ as $M\to\infty$, uniformly in $s$. So
+$h=\sum_n\lambda_n\inner f{e_n}e_n$ converges uniformly, and $h$ is
+continuous. The same series converges to $T_kf$ in $L^2$ (spectral theorem),
+and uniform convergence implies $L^2$ convergence ($\mu$ is finite), so
+$h=T_kf$ almost everywhere; both are continuous and $\mu$ has full support,
+so $h=T_kf$ everywhere: $(T_kf)(s)=\sum_n\lambda_n\inner f{e_n}e_n(s)$ for
+every $s$. Integrating the uniformly convergent series of $g_s$ term by term
+against $f\in L^2\subseteq L^1(\mu)$,
+$\int g_s(t)f(t)\,d\mu(t)=\sum_n\lambda_ne_n(s)\inner f{e_n}=(T_kf)(s)
+=\int k(s,t)f(t)\,d\mu(t)$. So $g_s=k(s,\cdot)$ almost everywhere, hence
+everywhere, both
 being continuous and $\mu$ having full support. In particular
 $\sum_n\lambda_ne_n(s)^2=k(s,s)$ for every $s$. The partial sums of this
 series are continuous, increase with $N$ and converge to the continuous
@@ -433,7 +465,9 @@ and $H_k$ consists of very smooth functions.
 \label{spectral-theorem:sec:pca}
 % =====================================================================
 
-\paragraph{PCA.} For centred data
+\paragraph{PCA.}
+\label{spectral-theorem:par:pca}
+For centred data
 $x_1,\dots,x_m\in\R^d$, the empirical covariance
 $C=\frac1m\sum_ix_ix_i^\top$ is positive. By the spectral theorem
 $C=\sum_n\lambda_nu_nu_n^\top$, and for orthonormal $v_1,\dots,v_q$ the captured
@@ -457,10 +491,11 @@ Frobenius norm.
 assuming the features centred. The covariance operator
 $Cf=\frac1m\sum_if(x_i)k_{x_i}$ is positive and of finite rank, with range in
 $\spn\{k_{x_i}\}$. An eigenfunction with eigenvalue $\lambda>0$ has the form
-$f=\sum_j\alpha_jk_{x_j}$, and $Cf=\lambda f$
-holds when $K\alpha=m\lambda\alpha$,
-with $K$ the Gram matrix; normalising, $\norm f_H^2=\alpha^\top K\alpha=1$ means
-$\norm\alpha^2=1/(m\lambda)$ (\cref{spectral-theorem:exr:kpca}). The $q$-th
+$f=\sum_j\alpha_jk_{x_j}$. Since $f(x_i)=\sum_j\alpha_jk(x_j,x_i)=(K\alpha)_i$,
+with $K$ the Gram matrix, $Cf=\frac1m\sum_i(K\alpha)_ik_{x_i}$, which is
+$\lambda f$ when $K\alpha=m\lambda\alpha$ (\cref{spectral-theorem:exr:kpca}
+gives the converse). Normalising, $\norm f_H^2=\alpha^\top K\alpha
+=m\lambda\norm\alpha^2=1$ means $\norm\alpha^2=1/(m\lambda)$. The $q$-th
 nonlinear principal component of a new point $x$ is
 $f(x)=\sum_j\alpha_jk(x_j,x)$. Everything is computed from the Gram matrix.
 
@@ -487,11 +522,18 @@ functions with uncorrelated random coefficients, of decreasing variances
 $\lambda_n$ (the Karhunen--Loève expansion).
 For a Gaussian process the $\xi_n$ are jointly
 Gaussian (as $L^2$ limits of linear combinations of the $X_t$) and
-uncorrelated, hence independent standard Gaussians; truncating the series is
+uncorrelated, hence independent standard Gaussians (quoted: Suzuki,
+Section~6.4, after Proposition~68); truncating the series is
 the infinite-dimensional analogue of keeping the first
 principal components. For Brownian motion on $[0,1]$, with
 $k(s,t)=\min(s,t)$, $e_n(t)=\sqrt2\sin((n-\frac12)\pi t)$ and
-$\lambda_n=((n-\frac12)\pi)^{-2}$ (\cref{spectral-theorem:exr:brownian}).
+$\lambda_n=((n-\frac12)\pi)^{-2}$. Indeed, with $\omega=(n-\frac12)\pi$, so
+that $\cos\omega=0$, integration by parts gives
+$\int_0^st\sin\omega t\,dt=-\frac{s\cos\omega s}\omega+\frac{\sin\omega s}
+{\omega^2}$ and $s\int_s^1\sin\omega t\,dt=\frac{s\cos\omega s}\omega$, so
+$\int_0^1\min(s,t)\sin\omega t\,dt=\omega^{-2}\sin\omega s$; and
+$\int_0^12\sin^2\omega t\,dt=1-\frac{\sin2\omega}{2\omega}=1$. That there are
+no other eigenvalues is \cref{spectral-theorem:exr:brownian}.
 
 \begin{figure}[ht]
 \centering
@@ -623,9 +665,9 @@ interpret for kernel ridge regression.
 
 \begin{exercise}[Kernel PCA]
 \label{spectral-theorem:exr:kpca}
-In the setting of kernel PCA, show that $f=\sum_j\alpha_jk_{x_j}$ satisfies
-$Cf=\lambda f$ whenever $K\alpha=m\lambda\alpha$, and that then
-$\norm f_H^2=m\lambda\norm\alpha^2$.
+In the setting of kernel PCA, suppose the Gram matrix $K$ is invertible.
+Show that every eigenfunction $f$ of $C$ with eigenvalue $\lambda>0$ is
+$f=\sum_j\alpha_jk_{x_j}$ with $K\alpha=m\lambda\alpha$.
 \end{exercise}
 
 \begin{exercise}[A self-adjoint operator without eigenvalues]

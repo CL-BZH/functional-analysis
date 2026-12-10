@@ -28,7 +28,8 @@ You will learn:
         orthonormal basis of eigenfunctions;
   \item weak solutions, the Poincaré inequality and the Lax--Milgram theorem
         in $H^1_0$;
-  \item initial value problems as Volterra equations.
+  \item initial value problems as Volterra equations
+        (\cref{integral-equations:exr:ivp}).
 \end{itemize}
 \prerequisites{\cref{ch:inner-products,ch:compact-operators,ch:spectral-theorem};
 existence and uniqueness for linear ordinary differential equations
@@ -138,7 +139,14 @@ shifted by $c$.)
 The linear equation $Lu=0$ is equivalent to the first-order system
 $u'=w/p$, $w'=qu$ for $(u,w)=(u,pu')$, with continuous coefficients; by the
 Picard--Lindelöf theorem (\emph{Topology}, Chapter~10) it has a unique solution
-on $[a,b]$ for any initial values. Let $\varphi$ be the solution with
+on $[a,b]$ for any initial values. In detail: the right side $F(t,(u,w))=
+(w/p(t),q(t)u)$ is Lipschitz in $(u,w)$ for the max norm of $\R^2$, with
+constant $\max(1/\min p,\max\abs q)$; data given at $b$ instead of $a$ are
+handled by the time reversal $t\mapsto a+b-t$, which turns the system into
+one of the same kind; a solution $(u,w)$ gives $u'=w/p\in\Cont^1$, so
+$u\in\Cont^2$ and $Lu=-w'+qu=0$; and the same holds with $q-\lambda$ in place
+of $q$, for real $\lambda$, and for complex-valued solutions, by applying the
+theorem to the real and imaginary parts. Let $\varphi$ be the solution with
 $\varphi(a)=0$, $\varphi'(a)=1$, and $\psi$ the solution with $\psi(b)=0$,
 $\psi'(b)=-1$.
 
@@ -284,7 +292,8 @@ $L^2[a,b]$. So $\mu_n\to0$ and $\lambda_n\to\infty$.
 
 \emph{Simplicity.} Two eigenfunctions $u$, $v$ for the same $\lambda$ satisfy
 $u(a)=v(a)=0$; the function $v'(a)u-u'(a)v$ solves the same second-order
-equation with zero initial values at $a$, hence vanishes, so $u$ and $v$ are
+equation (with $q-\lambda$ in place of $q$) with zero initial values at $a$,
+hence vanishes by uniqueness, so $u$ and $v$ are
 linearly dependent (not both of $u'(a)$, $v'(a)$ vanish, unless $u$ or $v$ is
 $0$). Since eigenvalues are simple, the $\lambda_n$ can be listed strictly
 increasing.
@@ -310,11 +319,21 @@ $\alpha_1u(a)+\alpha_2u'(a)=0$,
 $\beta_1u(b)+\beta_2u'(b)=0$, once one shows that
 $L+c$ is positive for large $c$ (Bowers \& Kalton, Theorem~7.41, treat the
 Dirichlet case; Jacob \& Evans,
-Chapter~18). Solving $Lu-\mu u=f$ by expansion, $u=\sum_n\frac{\inner f{e_n}}
-{\lambda_n-\mu}e_n$ for $\mu$ not an eigenvalue (the coefficients follow from
-$\inner{Lu}{e_n}=\inner u{Le_n}=\lambda_n\inner u{e_n}$; see
-\cref{integral-equations:exr:expansion} for the regularity), is the method of
-separation of variables for the heat and wave equations.
+Chapter~18). Solving $Lu-\mu u=f$, for $f$ continuous and $\mu$ not an
+eigenvalue, by the expansion $u=\sum_n\frac{\inner f{e_n}}{\lambda_n-\mu}e_n$
+is the method of separation of variables for the heat and wave equations.
+The coefficients are forced by $\inner{Lu}{e_n}=\inner u{Le_n}=\lambda_n
+\inner u{e_n}$. Conversely, this series converges in $L^2$, and with $T$ the
+Green's operator, self-adjoint with $Te_n=\lambda_n^{-1}e_n$,
+$\inner{T(f+\mu u)}{e_n}=\lambda_n^{-1}\bigl(\inner f{e_n}+\frac{\mu
+\inner f{e_n}}{\lambda_n-\mu}\bigr)=\inner u{e_n}$ for every $n$, so
+$T(f+\mu u)=u$. As $G$ is uniformly continuous, $T$ maps $L^2$ into continuous
+functions ($\abs{(Tg)(s)-(Tg)(s')}\le\sup_t\abs{G(s,t)-G(s',t)}\,
+(b-a)^{1/2}\norm g_2$ by Cauchy--Schwarz), so $u$, then $f+\mu u$, are
+continuous, and
+$u=T(f+\mu u)\in\Cont^2$ solves $Lu=f+\mu u$ with the boundary conditions
+(\cref{integral-equations:thm:green});
+\cref{integral-equations:exr:expansion} works this out for $-u''$.
 
 % =====================================================================
 \section{Weak solutions}
