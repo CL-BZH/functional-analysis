@@ -75,7 +75,8 @@ with derivative $F_\xi$.
         straight line, a minimum since $F$ is convex.
   \item Brachistochrone: the integrand $\sqrt{(1+x'^2)/(2gx)}$, with $g$
         the acceleration of gravity and $x$ measured downwards, gives
-        $x(1+x'^2)=c$, whose solutions are cycloids.
+        $x(1+x'^2)=c$ (Beltrami), satisfied by the cycloids
+        $t=r(\theta-\sin\theta)$, $x=r(1-\cos\theta)$, $c=2r$.
   \item Dirichlet energy: $F=\frac12(p\eta^2+q\xi^2)-f\xi$, with functions
         $p$, $q$, $f$ of $t$, gives $-(px')'+qx=f$: boundary value
         problems are Euler--Lagrange equations of energies.
@@ -113,6 +114,16 @@ f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x$, $y$), $\norm{x_k-x^*}\le
 (1-\frac\mu L)^{k/2}\norm{x_0-x^*}$.
 \end{essthm}
 
+\begin{essthm}[2]{Projected gradient descent}{optimisation:prop:projected}
+Let $H$ be a real Hilbert space, $C\subseteq H$ non-empty, closed and convex,
+and $f\colon H\to\R$ convex and $L$-smooth. Then $\inner{\nabla f(x)-\nabla
+f(y)}{x-y}\ge\frac1L\norm{\nabla f(x)-\nabla f(y)}^2$ (co-coercivity). A
+minimiser $x^*$ of $f$ on $C$ is a fixed point of
+$T(x)=P_C(x-\frac1L\nabla f(x))$, and if $f$ is $\mu$-strongly convex, $T$ is
+a contraction with constant $(1-\frac\mu L)^{1/2}$: the iterates
+$x_{k+1}=T(x_k)$ converge geometrically to $x^*$.
+\end{essthm}
+
 \begin{essproof}[2]{Descent lemma plus convexity}{optimisation:thm:gradient-descent}
 In the setting of \bk{optimisation:thm:gradient-descent} ($f$ convex and
 $L$-smooth on a real Hilbert space, minimiser $x^*$, minimum $f^*$,
@@ -128,8 +139,11 @@ $k$ (telescoping) and use that $f(x_k)$ decreases.
   \item For $I(x)=\int_a^bF(t,x,x')\,dt$ on $\Cont^1[a,b]$, compute
         $I'(x)h$ for admissible variations $h$ (vanishing where $x$ is
         fixed).
-  \item Integrate by parts to get the Euler--Lagrange equation (and
-        natural boundary conditions where $x$ is free).
+  \item Integrate by parts to get the Euler--Lagrange equation
+        $\frac d{dt}F_\eta=F_\xi$, and the natural boundary condition
+        $F_\eta=0$ at an end point where $x$ is free. If $F$ does not
+        depend on $t$, $\Cont^2$ solutions satisfy the Beltrami identity
+        $F-x'F_\eta=\text{const}$.
   \item Solve it, then prove minimality: convexity of $F$, or a
         second-order or direct argument.
 \end{steps}
@@ -142,7 +156,9 @@ $k$ (telescoping) and use that $f(x_k)$ decreases.
         one needs $f''(0)(h,h)\ge c\norm h^2$ with $c>0$.
   \item The Euler--Lagrange equation of $\int_a^bF(t,x,x')\,dt$
         characterises critical points, not minima, unless
-        $F(t,\cdot,\cdot)$ is convex.
+        $F(t,\cdot,\cdot)$ is convex: for $\int_0^{2\pi}(x'^2-x^2)$ with
+        $x(0)=x(2\pi)=0$, $x=0$ solves it, but $x=\sin\frac t2$ gives
+        $\frac\pi4-\pi<0$.
 \end{tight}
 \end{esspitfall}
 
@@ -151,18 +167,21 @@ $k$ (telescoping) and use that $f(x_k)$ decreases.
   \item \exr{optimisation:exr:second-order}: on real $\ell^2$,
         $\sum_k(x_k^2/k^2-x_k^4)$ has a positive second derivative at $0$
         without a local minimum there (\stars{2}).
-  \item \exr{optimisation:exr:free}: minimise $\int_0^1(x'^2+x^2)$ over
-        $x\in\Cont^1[0,1]$ with $x(0)=1$ and $x(1)$ free (\stars{3}).
-  \item \exr{optimisation:exr:brachistochrone}: the brachistochrone is a
-        cycloid (\stars{2}).
+  \item \exr{optimisation:exr:free}: $\int_0^1(x'^2+x^2)$ over
+        $x\in\Cont^1[0,1]$ with $x(0)=1$ and $x(1)$ free is minimised by
+        $x=\cosh(1-t)/\cosh1$, with the natural boundary condition
+        $x'(1)=0$; the minimum is $\tanh1$ (\stars{3}).
+  \item \exr{optimisation:exr:brachistochrone}: Beltrami gives
+        $x(1+x'^2)=c$ for the brachistochrone, satisfied by the cycloid
+        (\stars{2}).
   \item \exr{optimisation:exr:quadratic}: on a real Hilbert space,
         gradient descent with step $\frac1L$ on $\frac12\inner{Ax}x-\inner
         bx$, with $A$ bounded self-adjoint and $\mu I\le A\le LI$,
         $\mu>0$, converges like $(1-\frac\mu L)^k$ (\stars{2}).
-  \item \exr{optimisation:exr:projected}: for $C$ closed and convex in a
-        real Hilbert space and $f$ convex and $L$-smooth with a minimiser
-        on $C$, $T(x)=P_C(x-\frac1L\nabla f(x))$ fixes that minimiser, and
-        is a contraction if $f$ is $\mu$-strongly convex.
+  \item \exr{optimisation:exr:projected}: without strong convexity, the
+        projected gradient map $T$ of \bk{optimisation:prop:projected} is
+        non-expansive, and the distance of the iterates to a minimiser does
+        not increase.
   \item \exr{optimisation:exr:wirtinger}: $\int_0^\pi x^2\le\int_0^\pi
         x'^2$ for $x\in\Cont^1[0,\pi]$ with $x(0)=x(\pi)=0$.
 \end{tight}

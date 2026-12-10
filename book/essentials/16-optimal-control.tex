@@ -50,7 +50,8 @@ by $8$.
 \esssection{Nonlinear optimal control}
 
 \begin{essthm}[2]{The control-to-state map}{optimal-control:lem:state}
-For $x'=f(x,u)$, $x(0)=x_0$, with $f\colon\R^n\times\R^m\to\R^n$ of class
+For $T>0$ and $x'=f(x,u)$, $x(0)=x_0$, with $f\colon\R^n\times\R^m\to\R^n$ of
+class
 $\Cont^1$ and $\sup\norm{f_x}<\infty$, every continuous control $u$ has a
 unique solution $x_u$ on $[0,T]$. The map $u\mapsto x_u$ is $\Cont^1$ from
 $\Cont([0,T], \R^m)$ to $\Cont([0,T],\R^n)$, and its derivative at $u$ in
@@ -88,8 +89,10 @@ $t$; such a control is optimal.
 For $x'=Ax+Bu$, $x(0)=x_0$, with $A\in\R^{n\times n}$, $B\in\R^{n\times
 m}$, and $I(u)=\frac12\int_0^T(x^\top Qx+u^\top Ru)\,dt$ over continuous
 controls, with $Q\in\R^{n\times n}$, $R\in\R^{m\times m}$ symmetric,
-$Q\ge0$, $R>0$, Pontryagin gives $u=-R^{-1}B^\top p$; with
-$p=Px$, $P$ solves the Riccati equation $P'=-PA-A^\top P+PBR^{-1}B^\top
+$Q\ge0$, $R>0$, Pontryagin (\bk{optimal-control:thm:pontryagin}) gives
+$u=-R^{-1}B^\top p$, with the costate $p$ solving $p'=-A^\top p-Qx$,
+$p(T)=0$; with $p=Px$, $P$ solves the Riccati equation $P'=-PA-A^\top
+P+PBR^{-1}B^\top
 P-Q$, $P(T)=0$. It has a unique solution, symmetric; the feedback
 $u=-R^{-1}B^\top P(t)x(t)$ is the unique optimal continuous control, and
 the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
@@ -112,15 +115,18 @@ the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
   \item Not every linear system $x'=Ax+Bu$ is controllable: with
         $A=\operatorname{diag} (1,2)$, $B=(1,0)^\top$, from $0$ only the first
         axis is reachable (\exr{optimal-control:exr:uncontrollable}).
-  \item The adjoint equation $p'=-\partial_xH$ runs backwards in time,
-        from $p(T)=0$.
+  \item The adjoint equation $p'=-\partial_xH$ is solved backwards in time,
+        from the final condition $p(T)=0$; imposing $p(0)=0$ instead gives
+        the wrong costate (in \exr{optimal-control:exr:scalar}, $p=-2x'$
+        with $p(1)=0$, not $p(0)=0$).
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{optimal-control:exr:scalar}: minimise $\int_0^1(x^2+u^2)$
-        with $x'=u$, $x(0)=1$ (\stars{3}).
+  \item \exr{optimal-control:exr:scalar}: $\int_0^1(x^2+u^2)$ with $x'=u$,
+        $x(0)=1$ is minimised by $x=\cosh(1-t)/\cosh1$, with cost $\tanh1$,
+        as in the free end point problem (\stars{3}).
   \item \exr{optimal-control:exr:uncontrollable}: $x'=Ax+Bu$ with
         $A=\operatorname{diag}(1,2)$, $B=(1,0)^\top$ is not controllable,
         with $B=(1,1)^\top$ it is (\stars{2}).

@@ -34,7 +34,8 @@ fixed point theorem (\emph{Topology}, Chapter~10).}
 \end{chapterintro}
 
 In this chapter $X$, $Y$, $Z$ are normed spaces over $\R$ (complex spaces can
-be regarded as real ones), $U\subseteq X$ is open, and $f\colon U\to Y$.
+be regarded as real ones), $U\subseteq X$ is open, and $f\colon U\to Y$. A
+product $X\times Y$ carries the norm $\norm{(x,y)}=\norm x+\norm y$.
 
 % =====================================================================
 \section{The derivative}
@@ -99,7 +100,13 @@ $f'(x)1=\lim_{t\to0}(f(x+t)-f(x))/t$.
         h_\infty$ is, so the remainder is $o(\norm h_\infty)$.
   \item Inversion $\operatorname{inv}(T)=T^{-1}$ on the open set of invertible
         operators of $\Lin(X)$, $X$ a Banach space, has derivative
-        $H\mapsto-T^{-1}HT^{-1}$ (\cref{differentiation:exr:inverse}).
+        $H\mapsto-T^{-1}HT^{-1}$. Indeed, for $\norm H<\norm{T^{-1}}^{-1}$,
+        $T+H=T(I+T^{-1}H)$ and, by the Neumann series
+        (\cref{operators:thm:neumann}), $(T+H)^{-1}=\sum_{n\ge0}
+        (-T^{-1}H)^nT^{-1}$; so $(T+H)^{-1}-T^{-1}+T^{-1}HT^{-1}=
+        \sum_{n\ge2}(-T^{-1}H)^nT^{-1}$ has norm at most
+        $\frac{\norm{T^{-1}}^3\norm H^2}{1-\norm{T^{-1}}\norm H}$, which is
+        $o(\norm H)$.
 \end{enumerate}
 \end{example}
 
@@ -114,8 +121,13 @@ and $h\mapsto\partial_hf(x)$ is a bounded linear map.
 A Fréchet differentiable map is Gateaux differentiable with
 $\partial_hf(x)=f'(x)h$ (take $th$ in place of $h$). The converse fails: the
 function $f(x,y)=x^4y/(x^8+y^2)$, $f(0,0)=0$, on $\R^2$ is Gateaux
-differentiable at $0$ with derivative $0$, but is not even continuous at $0$
-(\cref{differentiation:exr:gateaux}). Gateaux derivatives are often the easiest
+differentiable at $0$ with derivative $0$, but is not even continuous at $0$.
+Indeed, for a direction $(h,k)$ and $t\ne0$,
+$\frac{f(th,tk)}t=\frac{t^2h^4k}{t^6h^8+k^2}$, which tends to $0$ as $t\to0$
+if $k\ne0$ and is $0$ if $k=0$; but $f(t,t^4)=\frac{t^8}{2t^8}=\frac12$ for
+$t\ne0$. Directional derivatives may also exist without being linear in the
+direction (\cref{differentiation:exr:gateaux}). Gateaux derivatives are often
+the easiest
 to compute, and the mean value inequality below shows that a Gateaux
 derivative which is continuous in $x$ is a Fréchet derivative
 (\cref{differentiation:exr:gateaux-frechet}).
@@ -144,16 +156,32 @@ $\norm{s(k)}\le\eps\norm k$ once $\norm k$ is small, hence
 $\norm{s(k)}\le\eps(\norm A+1)\norm h$ for small $h$. So $s(k)=o(\norm h)$.
 \end{proof}
 
-\paragraph{Gradients.} If $H$ is a real Hilbert space and $f\colon U\to\R$ is
+\paragraph{Gradients.}
+\label{differentiation:sec:gradients}
+If $H$ is a real Hilbert space and $f\colon U\to\R$ is
 differentiable at $x$, the derivative $f'(x)\in\dual H$ is represented by a
 unique vector $\nabla f(x)\in H$, the \emph{gradient}:
 $f'(x)h=\inner{\nabla f(x)}h$ (Riesz--Fréchet). Among unit vectors $h$, the
 directional derivative $\inner{\nabla f(x)}h$ is largest for
 $h=\nabla f(x)/\norm{\nabla f(x)}$: the gradient points in the direction of
-steepest ascent. The gradient depends on the inner product: for
-$\inner xy_M=\inner{Mx}y$ with $M$ positive and invertible, the gradient becomes
-$M^{-1}\nabla f(x)$. In $L^2[a,b]$, the functional $I$ of
-\cref{differentiation:ex:derivatives}~(e) has gradient $\nabla I(x)=F'\circ x$,
+steepest ascent. The gradient depends on the inner product. Let $M\in\Lin(H)$ be
+positive
+(hence self-adjoint) and invertible, and $\inner xy_M=\inner{Mx}y$. By
+\cref{hilbert-operators:prop:positive-cs} with $y=M^{-1}x$,
+$\norm x^4=\inner{Mx}{M^{-1}x}^2\le\inner{Mx}x\inner x{M^{-1}x}\le
+\inner{Mx}x\norm{M^{-1}}\norm x^2$, so $\norm x^2\le\norm{M^{-1}}\inner{Mx}x$;
+and
+$\inner{Mx}x\le\norm M\norm x^2$; so $\inner\cdot\cdot_M$ is an inner product
+whose norm is equivalent to $\norm\cdot$, and $H$ is a Hilbert space for it.
+Since $f'(x)h=\inner{\nabla f(x)}h=\inner{M^{-1}\nabla f(x)}h_M$, the
+gradient for $\inner\cdot\cdot_M$ is $M^{-1}\nabla f(x)$.
+
+When $f$ is defined on a dense subspace $X_0$ of a Hilbert space $H$ (for
+instance $\Cont[a,b]\subseteq L^2[a,b]$), with its own norm, we still call
+$g\in H$ the \emph{$H$-gradient} of $f$ at $x$ if $f'(x)h=\inner gh$ for all
+$h\in X_0$; it is unique, since $X_0$ is dense. In this sense the
+functional $I$ of \cref{differentiation:ex:derivatives}~(e) has
+$L^2$-gradient $F'\circ x$,
 a function, when $F'$ is Lipschitz with constant $\Lambda$. Indeed,
 $F(y+h)-F(y)-F'(y)h=\int_0^1\bigl(F'(y+sh)-F'(y)\bigr)h\,ds$ is at most
 $\Lambda h^2/2$ in absolute value. With $y=0$, this shows that $F\circ x$ is
@@ -185,7 +213,11 @@ dimension. When a layer also depends on parameters, $f_l(x_{l-1};\theta_l)$,
 the gradient with respect to $\theta_l$ is $\partial_\theta f_l(x_{l-1};
 \theta_l)^*g_l$, computed along the way: this is backpropagation. For a linear
 layer $x\mapsto Wx$ with $W$ a matrix, $\partial_W(Wx)^*g=gx^\top$, with the
-Frobenius inner product on matrices (\cref{differentiation:exr:backprop}).
+Frobenius inner product $\inner PQ_F=\operatorname{tr}(P^\top Q)$ on
+matrices: $W\mapsto Wx$ is linear, with derivative $H\mapsto Hx$, and
+$\inner g{Hx}=g^\top Hx=\operatorname{tr}(H^\top gx^\top)
+=\inner{gx^\top}H_F$ for every matrix $H$
+(\cref{differentiation:exr:backprop} applies this to a network).
 
 % =====================================================================
 \section{The mean value inequality and higher derivatives}
@@ -209,8 +241,9 @@ for every $A\in\Lin(X,Y)$.
 \end{theorem}
 
 \begin{proof}
-By Hahn--Banach choose $\phi\in\dual Y$ with $\norm\phi=1$ and
-$\phi(f(y)-f(x))=\norm{f(y)-f(x)}$. The real function
+If $f(y)=f(x)$ there is nothing to prove. Otherwise, by Hahn--Banach choose
+$\phi\in\dual Y$ with $\norm\phi=1$ and $\phi(f(y)-f(x))=\norm{f(y)-f(x)}$. The
+real function
 $g(t)=\phi(f(x+t(y-x)))$ is differentiable on $[0,1]$ by the chain rule, with
 $g'(t)=\phi(f'(x+t(y-x))(y-x))$. By the real mean value theorem,
 $\norm{f(y)-f(x)}=g(1)-g(0)=g'(\tau)\le\norm{f'(z)}\norm{y-x}$ for some
@@ -264,7 +297,8 @@ As $\phi$ is arbitrary, Hahn--Banach (\cref{hahn-banach:cor:norming}) gives
 the claim.
 \end{proof}
 
-For real $f$ on a real Hilbert space $H$, $f''(x)$ is represented by a
+For a real $\Cont^2$ function $f$ on an open subset of a real Hilbert space
+$H$, $f''(x)$ is represented by a
 self-adjoint operator, the \emph{Hessian} $\nabla^2f(x)$: for each $h$, the
 functional $f''(x)(h,\cdot)$ is $\inner{\nabla^2f(x)h}\cdot$ for a unique
 vector $\nabla^2f(x)h$ (Riesz--Fréchet). The map $h\mapsto\nabla^2f(x)h$ is
@@ -455,13 +489,14 @@ differentiation in normed spaces in these volumes.
 \begin{exercise}[An integral functional]
 \label{differentiation:exr:integral}
 Let $I(x)=\int_0^1\bigl(x(t)^2+\sin x(t)\bigr)\,dt$ on $\Cont[0,1]$. Compute
-$I'(x)$, and the gradient of $I$ in the inner product of $L^2[0,1]$.
+$I'(x)$, and the $L^2[0,1]$-gradient of $I$
+(\cref{differentiation:sec:gradients}).
 \end{exercise}
 
 \begin{exercise}[Gateaux but not Fréchet]
 \label{differentiation:exr:gateaux}
-Show that $f(x,y)=x^4y/(x^8+y^2)$, $f(0,0)=0$, has all directional derivatives
-equal to $0$ at the origin, but is not continuous there.
+Show that $f(x,y)=x^3/(x^2+y^2)$, $f(0,0)=0$, has a directional derivative at
+the origin in every direction, but is not Gateaux differentiable there.
 \end{exercise}
 
 \begin{exercise}[Continuous Gateaux derivatives]
@@ -482,10 +517,9 @@ Fréchet differentiable at every $x\ne0$, with gradient $x/\norm x$.
 
 \begin{exercise}[Derivative of the inverse]
 \label{differentiation:exr:inverse}
-Show that $T\mapsto T^{-1}$ is differentiable on the open set of invertible
-operators of $\Lin(X)$, $X$ a Banach space, with derivative
-$H\mapsto-T^{-1}HT^{-1}$. For invertible matrices, deduce the derivative of
-$A\mapsto x^\top A^{-1}y$.
+For invertible matrices $A$ and fixed vectors $x,y$, compute the derivative
+of $A\mapsto x^\top A^{-1}y$ (\cref{differentiation:ex:derivatives}~(f)),
+and its gradient for the Frobenius inner product.
 \end{exercise}
 
 \begin{exercise}[Backpropagation by hand]

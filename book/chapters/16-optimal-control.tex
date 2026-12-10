@@ -107,7 +107,8 @@ Differentiating $k$ times at $t=0$ gives
 $z^\top A^kB=0$ for all $k$; conversely, if
 $z^\top A^kB=0$ for all $k$, the power
 series of $e^{tA}$ gives $z^\top e^{tA}B=0$.
-By the Cayley--Hamilton theorem, $A^k$ for $k\ge n$ is a linear combination of
+By the Cayley--Hamilton theorem (\emph{Linear and Multilinear Algebra},
+Theorem~7.5), $A^k$ for $k\ge n$ is a linear combination of
 $I,A,\dots,A^{n-1}$, so $z^\top A^kB=0$ for
 all $k$ iff it holds for $k<n$, that is iff
 $z$ is orthogonal to the columns of
@@ -214,9 +215,19 @@ with control $u$ iff $\Psi(x,u)=0$, where
 \]
 The map $(x,u)\mapsto f(x,u)$ from $\Cont([0,T],\R^n)\times\Cont([0,T],\R^m)$ to
 $\Cont([0,T],\R^n)$ is $\Cont^1$, with derivative $(h,v)\mapsto f_x(x,u)h+
-f_u(x,u)v$: as in \cref{differentiation:ex:derivatives}~(e), $f_x$ and $f_u$
-are uniformly continuous on a compact neighbourhood of the range of $(x,u)$.
-So $\Psi$ is $\Cont^1$, integration being bounded and linear.
+f_u(x,u)v$. Indeed, let $N$ be the set of points at distance at most $1$ from
+the compact range of $(x,u)$, a compact set on which the derivative $f'$ of
+$f$ in $(\xi,\nu)$ is uniformly continuous, with modulus $\omega(r)=\sup\{
+\norm{f'(z)-f'(z')}:z,z'\in N,\ \norm{z-z'}\le r\}\to0$ as $r\to0$. For
+$r=\norm h_\infty+\norm v_\infty\le1$ and each $t$, the mean value
+inequality (\cref{differentiation:thm:mean-value}, general form with
+$A=f'(x(t),u(t))$) on the segment from $(x(t),u(t))$ to
+$(x(t)+h(t),u(t)+v(t))$, which lies in $N$, gives
+$\abs{f(x+h,u+v)-f(x,u)-f_xh-f_uv}(t)\le\omega(r)\,r$: the remainder is
+$o(r)$ uniformly in $t$. And if $\norm{\tilde x-x}_\infty+\norm{\tilde
+u-u}_\infty=r\le1$, the derivatives at $(\tilde x,\tilde u)$ and $(x,u)$
+differ in operator norm by at most $\omega(r)$, so the derivative is
+continuous. So $\Psi$ is $\Cont^1$, integration being bounded and linear.
 
 \emph{Step 2: the partial derivative in $x$.} $\partial_x\Psi(x,u)=I-V$ with
 $(Vh)(t)=\int_0^tf_x(x(s),u(s))h(s)\,ds$. By induction, $\abs{(V^kh)(t)}\le
@@ -244,7 +255,8 @@ equation}, backwards in time,
 \]
 Then $I'(u)v=\int_0^T\partial_uH(x,u,p,t)\,v\,dt$:
 for the $L^2$ inner product on
-continuous controls, the gradient of $I$ at $u$ is the function
+continuous controls, the $L^2$-gradient of $I$ at $u$ (in the sense of
+\cref{differentiation:sec:gradients}) is the function
 $t\mapsto\partial_uH(x(t),u(t),p(t),t)^\top$. Consequently, if $u^*$ is an
 optimal control, with state $x^*$ and costate $p^*$, then
 \[
@@ -256,8 +268,11 @@ optimal control, with state $x^*$ and costate $p^*$, then
 \begin{proof}
 The adjoint equation is linear with continuous coefficients, so it has a
 unique solution $p$ on $[0,T]$ (Picard--Lindelöf, backwards from $T$). The cost
-is $I(u)=J(x_u,u)$ with $J(x,u)=\int_0^TF(x,u,t)\,dt$, which is $\Cont^1$ as in
-\cref{differentiation:ex:derivatives}~(e), with $J'(x,u)(h,v)=\int(F_xh+F_uv)$.
+is $I(u)=J(x_u,u)$ with $J(x,u)=\int_0^TF(x,u,t)\,dt$, which is $\Cont^1$ by
+the argument of Step~1 of the proof of \cref{optimal-control:lem:state}
+(with $F$ in place of $f$, its derivative in $(\xi,\nu)$ being uniformly
+continuous on $N\times[0,T]$, and integration over $[0,T]$ added), with
+$J'(x,u)(h,v)=\int(F_xh+F_uv)$.
 By the chain rule and the lemma,
 $I'(u)v=\int_0^T(F_x\,\delta x+F_u\,v)\,dt$. Using
 the adjoint equation, the linearised equation and $\delta x(0)=0$, $p(T)=0$,
@@ -323,6 +338,9 @@ by the equation, with equality when $u(t)$ attains the minimum. Integrating
 from $\tau$ to $T$ (and letting the end points tend to $\tau$ and $T$ to use the
 continuity of $W$), $0-W(x(\tau),\tau)\ge-\int_\tau^TF$.
 \end{proof}
+
+The statement and its proof hold verbatim with $[0,T]$ replaced by
+$[t_0,T]$ for any $0\le t_0<T$, and $W$ defined on $\R^n\times[t_0,T]$.
 
 \paragraph{The linear--quadratic regulator.} For $x'=Ax+Bu$ and
 \[
@@ -397,8 +415,10 @@ convexity.
 Along an optimal trajectory of the regulator, the costate is the gradient of
 the value function: $p=Px=\nabla_\xi V(x,t)$ with $V(\xi,t)=\frac12\xi^\top
 P(t)\xi$. This holds more generally where the value function is $\Cont^2$
-(see Fleming and Rishel, \emph{Deterministic and Stochastic Optimal
-Control}), and it explains why the adjoint equation computes sensitivities of
+(a result we quote without proof: Fleming and Rishel, \emph{Deterministic
+and Stochastic Optimal Control}, on the relation between the maximum
+principle and dynamic programming), and it explains why the adjoint equation
+computes sensitivities of
 the optimal cost.
 
 In discrete time, with a discount factor $\gamma<1$ and an infinite horizon, the

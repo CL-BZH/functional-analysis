@@ -3,14 +3,26 @@
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:second-order}
-$q(x)=\sum_kx_k^2/k^2=\inner{Dx}x$ with $D$ the bounded diagonal operator with
-entries $k^{-2}$, and $r(x)=\sum_kx_k^4$
-is the restriction to the diagonal of the
-bounded $4$-linear form $\sum_kx_ky_kz_kw_k$ (bounded by Cauchy--Schwarz and
-$\norm\cdot_4\le\norm\cdot_2$); both are
-$\Cont^\infty$, so $f=q-r$ is $\Cont^2$.
-Explicitly, $q'(x)h=2\inner{Dx}h$, $q''(x)(h,w)=2\inner{Dh}w$,
-$r'(x)h=4\sum_kx_k^3h_k$ and $r''(x)(h,w)=12\sum_kx_k^2h_kw_k$; so $f'(0)=0$ and
+\emph{The quadratic part.} $q(x)=\sum_kx_k^2/k^2=\inner{Dx}x$ with $D$ the
+bounded self-adjoint diagonal operator with entries $k^{-2}$, so
+$q'(x)h=2\inner{Dx}h$ (Example~\ref*{book-differentiation:ex:derivatives}~(c));
+$x\mapsto q'(x)$ is linear and bounded, so $q''(x)(h,w)=2\inner{Dh}w$ for all
+$x$, and $q$ is $\Cont^2$.
+
+\emph{The quartic part.} Let $r(x)=\sum_kx_k^4$. We use
+$\norm x_\infty\le\norm x_2=\norm x$ throughout. Expanding,
+$r(x+h)-r(x)-4\sum_kx_k^3h_k=\sum_k(6x_k^2h_k^2+4x_kh_k^3+h_k^4)$, of absolute
+value at most $6\norm x^2\norm h^2+4\norm x\norm h^3+\norm h^4=o(\norm h)$; and
+$\abs{\sum_kx_k^3h_k}\le\norm x_\infty^2\sum_k\abs{x_k}\abs{h_k}\le\norm
+x^3\norm h$. So $r'(x)h=4\sum_kx_k^3h_k$, a bounded functional. Next, for
+every $w$ with $\norm w=1$,
+$r'(x+h)w-r'(x)w-12\sum_kx_k^2h_kw_k=4\sum_k(3x_kh_k^2+h_k^3)w_k$,
+at most $4(3\norm x\norm h^2+\norm h^3)$ in absolute value, which is
+$o(\norm h)$; so $r''(x)(h,w)=12\sum_kx_k^2h_kw_k$. Finally
+$\abs{\sum_k(x_k^2-y_k^2)h_kw_k}\le\norm{x-y}\norm{x+y}\norm h\norm w$, so
+$x\mapsto r''(x)$ is continuous, and $r$ is $\Cont^2$.
+
+So $f=q-r$ is $\Cont^2$, $f'(0)=0$ and
 $f''(0)(h,h)=2\sum_kh_k^2/k^2>0$ for $h\ne0$. But
 $f(te_k)=\frac{t^2}{k^2}-t^4<0$ for $t>\frac1k$;
 the points $\frac2ke_k$ tend to $0$
@@ -109,51 +121,38 @@ are both minimisers, the inequality gives $\norm{x^*-y^*}=0$.
 $\nabla f(x)=Ax-b$, and
 $f(y)-f(x)-\inner{Ax-b}{y-x}=\frac12\inner{A(y-x)}{y-x}\ge
 \frac\mu2\norm{y-x}^2$: strong convexity.
-$\norm{\nabla f(x)-\nabla f(y)}\le\norm A
-\norm{x-y}\le L\norm{x-y}$. $\sigma(A)\subseteq[\mu,L]$
-(Theorem~\ref*{book-spectrum:thm:hilbert}), so $A$ is invertible and
-$\nabla f(x^*)=0$ for $x^*=A^{-1}b$. Then
-$x_{k+1}-x^*=x_k-x^*-\frac1L(Ax_k-Ax^*)=(I-\frac AL)(x_k-x^*)$.
-The operator $I-A/L$ is
-self-adjoint with spectrum in $[0,1-\frac\mu L]$, so its norm is at most
-$1-\frac\mu L$, and $\norm{x_k-x^*}\le(1-\frac\mu L)^k\norm{x_0-x^*}$.
+Since $0\le\inner{Ax}x\le L\norm x^2$, $\norm A=\sup_{\norm x=1}\inner{Ax}x
+\le L$ (Theorem~\ref*{book-hilbert-operators:thm:sa-norm}), so
+$\norm{\nabla f(x)-\nabla f(y)}\le\norm A\norm{x-y}\le L\norm{x-y}$. The
+space is real, so we argue without spectra. From
+$\mu\norm x^2\le\inner{Ax}x\le\norm{Ax}\norm x$, $A$ is bounded below, hence
+injective with closed range
+(Proposition~\ref*{book-operators:prop:kernel-range}), and
+$(\Ran A)^\perp=\Ker A^*=\Ker A=\{0\}$
+(Proposition~\ref*{book-hilbert-operators:prop:ker-ran}), so $A$ is onto and
+invertible; then $\nabla f(x^*)=0$ for $x^*=A^{-1}b$, and
+$x_{k+1}-x^*=x_k-x^*-\frac1L(Ax_k-Ax^*)=(I-\frac AL)(x_k-x^*)$. The operator
+$B=I-A/L$ is self-adjoint with
+$0\le\inner{Bx}x=\norm x^2-\frac1L\inner{Ax}x\le(1-\frac\mu L)\norm x^2$, so
+$\norm B\le1-\frac\mu L$ by
+Theorem~\ref*{book-hilbert-operators:thm:sa-norm}, and
+$\norm{x_k-x^*}\le(1-\frac\mu L)^k\norm{x_0-x^*}$.
 (This is better than
 the general rate $(1-\frac\mu L)^{k/2}$.)
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:projected}
-By Proposition~\ref*{book-optimisation:prop:variational-inequality} with
-$\eta=\frac1L$, $x^*=P_C(x^*-\frac1L\nabla f(x^*))=T(x^*)$.
-
-\emph{Monotonicity.} Adding the inequalities of strong convexity at $x$ and at
-$y$ gives
+Let $G(x)=x-\frac1L\nabla f(x)$, and for $x,y\in H$ let
+$\delta=\inner{\nabla f(x)-\nabla f(y)}{x-y}$. By the co-coercivity of
+Proposition~\ref*{book-optimisation:prop:projected}~(i),
+$\frac1{L^2}\norm{\nabla f(x)-\nabla f(y)}^2\le\frac1L\delta$, so
 \[
-  \inner{\nabla f(x)-\nabla f(y)}{x-y}\ge\mu\norm{x-y}^2 .
+  \norm{G(x)-G(y)}^2=\norm{x-y}^2-\frac2L\delta
+  +\frac1{L^2}\norm{\nabla f(x)-\nabla f(y)}^2\le\norm{x-y}^2-\frac1L\delta
+  \le\norm{x-y}^2,
 \]
-
-\emph{Co-coercivity.} Fix $x$ and let
-$\varphi(y)=f(y)-\inner{\nabla f(x)}y$, convex and
-$L$-smooth, minimal at $y=x$ (its gradient
-vanishes there). By the descent lemma,
-$\varphi(x)\le\varphi(y-\frac1L\nabla\varphi(y))\le\varphi(y)-\frac1{2L}\norm{\nabla\varphi(y)}^2$,
-that is
-\[
-  f(y)-f(x)-\inner{\nabla
-  f(x)}{y-x}\ge\frac1{2L}\norm{\nabla f(y)-\nabla f(x)}^2 .
-\]
-Adding this to the same inequality with $x$ and $y$ exchanged,
-$\inner{\nabla f(x)-\nabla
-f(y)}{x-y}\ge\frac1L\norm{\nabla f(x)-\nabla f(y)}^2$.
-
-\emph{Contraction.} With $G(x)=x-\frac1L\nabla f(x)$ and
-$\delta=\inner{\nabla f(x)-\nabla f(y)}{x-y}$,
-\begin{align*}
-  \norm{G(x)-G(y)}^2&=\norm{x-y}^2-\frac2L\delta
-  +\frac1{L^2}\norm{\nabla f(x)-\nabla f(y)}^2\\
-  &\le\norm{x-y}^2-\frac1L\delta\le\Bigl(1-\frac\mu L\Bigr)\norm{x-y}^2 .
-\end{align*}
-As $P_C$ is $1$-Lipschitz
+as $\delta\ge0$ by (i). As $P_C$ is $1$-Lipschitz
 (Corollary~\ref*{book-inner-products:cor:metric-projection}),
-$T=P_C\circ G$ is a contraction with constant
-$(1-\frac\mu L)^{1/2}$, and the projected
-gradient iterates converge linearly to $x^*$.
+$\norm{T(x)-T(y)}\le\norm{x-y}$. With $T(x^*)=x^*$ (Proposition
+\ref*{book-optimisation:prop:projected}~(ii)),
+$\norm{x_{k+1}-x^*}=\norm{T(x_k)-T(x^*)}\le\norm{x_k-x^*}$.

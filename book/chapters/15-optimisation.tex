@@ -70,8 +70,12 @@ $h\ne0$.
 
 In finite dimension, $f''(x_0)(h,h)>0$ for $h\ne0$ implies the uniform bound
 $f''(x_0)(h,h)\ge c\norm h^2$, by compactness of the unit sphere. In infinite
-dimension it does not, and the weaker condition does not imply a local minimum
-(\cref{optimisation:exr:second-order}).
+dimension it does not, and the weaker condition does not imply a local minimum.
+On real $\ell^2$, $f(x)=\sum_k\bigl(\frac{x_k^2}{k^2}-x_k^4\bigr)$ has
+$f'(0)=0$ and $f''(0)(h,h)=2\sum_kh_k^2/k^2>0$ for $h\ne0$, but
+$f(\frac2ke_k)=\frac4{k^4}-\frac{16}{k^4}=-\frac{12}{k^4}<0=f(0)$ at points
+tending to $0$ (\cref{optimisation:exr:second-order} checks that $f$ is
+$\Cont^2$ and computes its derivatives).
 
 % =====================================================================
 \section{Convex functionals}
@@ -139,7 +143,12 @@ loss $\ell(y,\cdot)$ continuous on $\R$ (squared, logistic, hinge) is convex,
 continuous (evaluations are continuous) and coercive ($J(f)\ge\lambda\norm f^2$
 when $\ell\ge0$), so it has a minimiser (Hilbert spaces are reflexive), which
 is unique because $\lambda\norm f^2$ is strictly convex. With the squared or
-logistic loss $J$ is differentiable and $2\lambda$-strongly convex. The
+logistic loss $J$ is differentiable and $2\lambda$-strongly convex: the data
+term $D(f)=\sum_i\ell(y_i,f(x_i))$ is then differentiable and convex, so
+$D(g)\ge D(f)+\inner{\nabla D(f)}{g-f}$ (\cref{optimisation:prop:convex}),
+and $\lambda\norm g^2=\lambda\norm f^2+\inner{2\lambda f}{g-f}+\lambda\norm
+{g-f}^2$; adding, $J(g)\ge J(f)+\inner{\nabla J(f)}{g-f}+\frac{2\lambda}2
+\norm{g-f}^2$. The
 representer theorem (\cref{rkhs:thm:representer})
 then locates the minimiser in a
 finite-dimensional subspace.
@@ -166,7 +175,8 @@ since $x+h\in S$ for $x\in S$. As in
   I'(x)h=\int_a^b\bigl(F_\xi(t,x,x')h+F_\eta(t,x,x')h'\bigr)\,dt .
 \]
 Indeed, by the mean value theorem applied to $\theta\mapsto F(t,x+\theta
-h,x'+\theta h')$, the remainder at $t$ is
+h,x'+\theta h')$ (differentiable, since $F(t,\cdot,\cdot)$ has continuous
+partial derivatives), the remainder at $t$ is
 $\bigl(F_\xi(t,\cdot)-F_\xi(t,x,x')\bigr)h+\bigl(F_\eta(t,\cdot)-F_\eta(t,x,x')
 \bigr)h'$, with $\cdot$ an intermediate point; $F_\xi$ and $F_\eta$ are
 uniformly continuous on a compact neighbourhood of the graph of $(x,x')$, so
@@ -224,6 +234,13 @@ equation,
   d{dt}F_\eta=x'\Bigl(F_\xi-\frac d{dt}F_\eta\Bigr)=0 .
 \]
 
+Without convexity, a solution of the Euler--Lagrange equation need not be a
+minimum. For $F=\eta^2-\xi^2$ on $[0,2\pi]$ with $x(0)=x(2\pi)=0$, the
+equation is $2x''=-2x$, solved by $x=0$, with $I(0)=0$; but $x=\sin\frac t2$
+is admissible and
+$I(x)=\int_0^{2\pi}\bigl(\frac14\cos^2\frac t2-\sin^2\frac t2\bigr)\,dt
+=\frac\pi4-\pi<0$.
+
 \begin{example}[Classical problems]
 \label{optimisation:ex:classical}
 \leavevmode
@@ -234,8 +251,10 @@ equation,
         is convex (\cref{optimisation:exr:shortest}).
   \item \emph{Brachistochrone.} A bead sliding without friction from
         $(0,0)$ to $(b,\beta)$, $\beta>0$ measured downwards, takes time
-        $\int_0^b\sqrt{(1+x'^2)/(2gx)}\,dt$. Beltrami gives $x(1+x'^2)=c$, whose
-        solutions are cycloids (\cref{optimisation:exr:brachistochrone}). (The
+        $\int_0^b\sqrt{(1+x'^2)/(2gx)}\,dt$. Beltrami gives $x(1+x'^2)=c$, which
+        is satisfied by the cycloids $t=r(\theta-\sin\theta)$,
+        $x=r(1-\cos\theta)$, with $c=2r$
+        (\cref{optimisation:exr:brachistochrone}). (The
         integrand is singular at $x=0$, so the theorem applies on intervals
         away from the start.)
   \item \emph{Dirichlet energy.} $F=\frac12(p\eta^2+q\xi^2)-f\xi$ gives the
@@ -245,6 +264,7 @@ equation,
 \end{enumerate}
 \end{example}
 
+\input{figures/ch15-values}
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
@@ -270,7 +290,7 @@ speed early, and arrives horizontally. The
 bead takes time $\pi/\sqrt g$ along it, since
 $\frac{ds}{\sqrt{2gx}}=\frac{\sqrt{2(1-\cos\theta)}}{\sqrt{2g(1-\cos\theta)}}
 \,d\theta=\frac{d\theta}{\sqrt g}$, against
-$\sqrt{(\pi^2+4)/g}\approx3.72/\sqrt g$ along the straight line, of length
+$\sqrt{(\pi^2+4)/g}\approx\brachline/\sqrt g$ along the straight line, of length
 $\ell=\sqrt{\pi^2+4}$, travelled with constant acceleration $2g/\ell$.}
 \label{optimisation:fig:brachistochrone}
 \end{figure}
@@ -381,8 +401,8 @@ $f(x_k)-f^*\ge f(x_k)-f(x_{k+1})\ge\frac1{2L}\norm{g_k}^2$. Hence
   ytick={1e-4,1e-2,1,100}, xlabel={$k$}, legend style={draw=none,
   font=\small, at={(1.02,0.5)}, anchor=west}, legend cell align=left]
   \addplot[only marks, mark=*, mark size=1.3pt, bookaccent, domain=1:20,
-    samples=20] {8*0.5625^x};
-  \addplot[thick, bookexample, domain=1:20, samples=100] {36.5/x};
+    samples=20] {\gdconst*\gdratio^x};
+  \addplot[thick, bookexample, domain=1:20, samples=100] {\gdbound/x};
   \addplot[thick, bookpitfall, dashed, domain=1:20, samples=100]
     {0.5*4*18.25*0.75^x};
   \legend{{$f(x_k)-f^*$},{$\frac{L\norm{x_0-x^*}^2}{2k}$},
@@ -392,8 +412,9 @@ $f(x_k)-f^*\ge f(x_k)-f(x_{k+1})\ge\frac1{2L}\norm{g_k}^2$. Hence
 \caption{\Cref{optimisation:thm:gradient-descent} on
 $f(x)=\frac12(x_1^2+4x_2^2)$ in $\R^2$, with $L=4$, $\mu=1$, $x^*=0$ and
 $x_0=(4,\frac32)$, plotted from exact formulas: the iterates are
-$x_k=(4\cdot0.75^k,0)$ for $k\ge1$, so $f(x_k)=8\cdot0.5625^k$ (dots). The
-general bound $\frac{36.5}k$ is far from sharp here; the strongly convex
+$x_k=(4\cdot0.75^k,0)$ for $k\ge1$, so $f(x_k)=\gdconst\cdot\gdratio^k$
+(dots). The general bound $\frac{\gdbound}k$ is far from sharp here; the
+strongly convex
 bound, combined with $f(x)-f^*\le\frac L2\norm{x-x^*}^2$, decays
 geometrically, like the iterates, though with a slower ratio.}
 \label{optimisation:fig:gradient-descent}
@@ -401,17 +422,59 @@ geometrically, like the iterates, though with a slower ratio.}
 
 Nothing in these estimates depends on the dimension: they hold in $\R^n$ with
 constants independent of $n$, and in function spaces. For a constrained problem
-on a closed convex set $C$ with $f$ strongly convex, \emph{projected gradient
-descent} $x_{k+1}=P_C(x_k-\frac1L\nabla f(x_k))$ iterates $T=P_C\circ G$ with
-$G(x)=x-\frac1L\nabla f(x)$; $T$ fixes the minimiser and is a contraction
-(\cref{optimisation:exr:projected}), so the iterates converge to it
-geometrically. Without strong convexity, infinite-dimensional phenomena
+on a closed convex set $C$, \emph{projected gradient descent}
+$x_{k+1}=P_C(x_k-\frac1L\nabla f(x_k))$ iterates $T=P_C\circ G$ with
+$G(x)=x-\frac1L\nabla f(x)$.
+
+\begin{proposition}[Projected gradient descent]
+\label{optimisation:prop:projected}
+Let $H$ be a real Hilbert space, $C\subseteq H$ non-empty, closed and
+convex, and $f\colon H\to\R$ convex and $L$-smooth.
+\begin{enumerate}[label=(\roman*)]
+  \item (Co-coercivity) $\inner{\nabla f(x)-\nabla f(y)}{x-y}\ge
+        \frac1L\norm{\nabla f(x)-\nabla f(y)}^2$ for all $x,y$.
+  \item If $x^*$ minimises $f$ on $C$, then $T(x^*)=x^*$. If moreover $f$
+        is $\mu$-strongly convex, $T$ is a contraction with constant
+        $(1-\frac\mu L)^{1/2}$, so $\norm{x_k-x^*}\le(1-\frac\mu
+        L)^{k/2}\norm{x_0-x^*}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Fix $x$ and let $\varphi(y)=f(y)-\inner{\nabla f(x)}y$, convex and
+$L$-smooth with $\nabla\varphi(x)=0$, hence minimal at $x$
+(\cref{optimisation:prop:convex}). By the descent lemma
+(\cref{optimisation:lem:descent}),
+$\varphi(x)\le\varphi(y-\frac1L\nabla\varphi(y))\le\varphi(y)
+-\frac1{2L}\norm{\nabla\varphi(y)}^2$, that is,
+$f(y)-f(x)-\inner{\nabla f(x)}{y-x}\ge\frac1{2L}\norm{\nabla f(y)-\nabla
+f(x)}^2$. Add the same inequality with $x$ and $y$ exchanged.
+
+(ii) By \cref{optimisation:prop:variational-inequality} with $\eta=\frac1L$,
+$x^*=P_C(x^*-\frac1L\nabla f(x^*))=T(x^*)$. Adding the strong convexity
+inequalities at $x$ and at $y$ gives
+$\delta=\inner{\nabla f(x)-\nabla f(y)}{x-y}\ge\mu\norm{x-y}^2$. With (i),
+\begin{align*}
+  \norm{G(x)-G(y)}^2&=\norm{x-y}^2-\frac2L\delta
+  +\frac1{L^2}\norm{\nabla f(x)-\nabla f(y)}^2\\
+  &\le\norm{x-y}^2-\frac1L\delta\le\Bigl(1-\frac\mu L\Bigr)\norm{x-y}^2 .
+\end{align*}
+As $P_C$ is $1$-Lipschitz (\cref{inner-products:cor:metric-projection}),
+$T=P_C\circ G$ is a contraction with constant $(1-\frac\mu L)^{1/2}$, and
+$\norm{x_{k}-x^*}=\norm{T(x_{k-1})-T(x^*)}\le(1-\frac\mu
+L)^{1/2}\norm{x_{k-1}-x^*}$; iterate.
+\end{proof}
+
+Without strong convexity $T$ is still non-expansive
+(\cref{optimisation:exr:projected}). Without strong convexity,
+infinite-dimensional phenomena
 appear: even when a minimiser exists, the iterates of gradient descent on a
-convex function converge weakly to one, but in general not in norm (see
-Bauschke and Combettes, \emph{Convex Analysis and Monotone Operator Theory in
-Hilbert Spaces}; O.~Güler, \emph{SIAM J.\ Control Optim.}~29, 1991, gives a
-counterexample for the closely related proximal point method), and their
-averages (by Mazur's theorem) are then the natural objects to consider.
+convex function converge weakly to one, but in general not in norm (a
+result we quote without proof: Bauschke and Combettes, \emph{Convex Analysis
+and Monotone Operator Theory in Hilbert Spaces}, treat it as the
+unconstrained case of the forward--backward algorithm); the
+counterexample of O.~Güler (\emph{SIAM J.\ Control Optim.}~29, 1991) is for
+the closely related proximal point method.
 
 \begin{mlthread}[Learning as optimisation in function space]
 Training a model is minimising an empirical risk, and the steps of this
@@ -533,12 +596,8 @@ $\norm{x_k-x^*}\le(1-\frac\mu L)^k\norm{x_0-x^*}$.
 
 \begin{exercise}[Projected gradient]
 \label{optimisation:exr:projected}
-Let $C$ be closed and convex, and $f$ convex and $L$-smooth with a minimiser
-$x^*$ on $C$. Show that $T(x)=P_C(x-\frac1L\nabla f(x))$
-satisfies $T(x^*)=x^*$, and
-that $T$ is a contraction when $f$ is $\mu$-strongly convex.
-\hint{let $G(x)=x-\frac1L\nabla f(x)$ and $\delta=\inner{\nabla f(x)-\nabla
-f(y)}{x-y}$; show $\norm{G(x)-G(y)}^2\le(1-\frac\mu L)\norm{x-y}^2$, using
-$\delta\ge\mu\norm{x-y}^2$ and the co-coercivity
-$\delta\ge\frac1L\norm{\nabla f(x)-\nabla f(y)}^2$.}
+In the setting of \cref{optimisation:prop:projected}, without strong
+convexity, show that $\norm{T(x)-T(y)}\le\norm{x-y}$ for all $x,y$, and that
+the distance $\norm{x_k-x^*}$ to a minimiser $x^*$ on $C$ does not
+increase.
 \end{exercise}

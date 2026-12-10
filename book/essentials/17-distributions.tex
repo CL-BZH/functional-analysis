@@ -41,7 +41,7 @@ $\varphi\in\mathcal D(\Omega)$:
   \item $\pair{\delta_a}\varphi=\varphi(a)$ for $a\in\Omega$, and
         $\varphi\mapsto\int\varphi\,d\mu$ for every locally finite Borel
         measure $\mu$; order $0$. We write $\delta=\delta_0$.
-  \item On $\R$, $\varphi\mapsto-\varphi'(0)$, of order $1$ ($\delta'$).
+  \item On $\R$, $\varphi\mapsto-\varphi'(0)$, of order at most $1$ ($\delta'$).
   \item On $\R$, $\operatorname{pv}\frac1x$: $\lim_{\eps\to0}\int_{\abs
         x>\eps} \frac{\varphi(x)}x\,dx$, of order at most $1$, though
         $1/x$ is not locally integrable.
@@ -80,8 +80,7 @@ $\varphi\in\mathcal D(\Omega)$. Then $aT$ is a distribution; for locally
 integrable $f$, $a$ times the distribution $f$ is the function $af$; and
 $\partial_j(aT)=(\partial_ja)T+a\,\partial_jT$
 (\bk{distributions:prop:product}). Example: for $a\in\Cont^\infty(\R)$,
-$a\delta'=a(0)\delta'-a'(0) \delta$, so $x\delta'=-\delta$
-(\exr{distributions:exr:a-delta}).
+$a\delta'=a(0)\delta'-a'(0) \delta$, so $x\delta'=-\delta$.
 \end{essdef}
 
 \begin{essex}[3]{Convergence; approximations of the identity}{distributions:ex:mollifier}
@@ -105,7 +104,10 @@ the space of $u\in L^2(a,b)$ with distributional derivative in $L^2(a,b)$,
 with $\inner uv=\int_a^b(u\overline v+u' \overline{v'})$: a Hilbert space
 whose elements are the (classes of) absolutely continuous functions on
 $[a,b]$ with $L^2$ derivative, in which $\Cont^1[a,b]$ is dense
-(\bk{distributions:thm:h1}).
+(\bk{distributions:thm:h1}). A fundamental solution of
+$P=\sum_{\abs\alpha\le m}c_\alpha\partial^\alpha$ with constant coefficients
+is a distribution $E$ with $PE=\delta$; on $\R$, $E=\frac12\abs x$ is one
+for $\frac{d^2}{dx^2}$, and $u=E*f$ solves $u''=f$ for $f\in\mathcal D(\R)$.
 \end{essdef}
 
 \esssection{Tempered distributions and the Fourier transform}
@@ -116,9 +118,9 @@ $\varphi\colon\R\to\C$ with
 $p_{k,m}(\varphi)=\sup_x\abs{x^k\varphi^{(m)}(x)}<\infty$ for all $k,m\in\N$.
 A tempered distribution is a linear $T\colon\mathcal S(\R)\to\C$ with
 $\abs{\pair T\varphi}\le C\sum_{k,m\le N}p_{k,m}(\varphi)$ for some $C$, $N$
-and all $\varphi$; they form $\mathcal S'(\R)$. Polynomials and functions in
-$L^p(\R)$, $1\le p\le\infty$, are tempered, $e^x$ is not
-(\exr{distributions:exr:tempered}).
+and all $\varphi$; they form $\mathcal S'(\R)$. Bounded measurable functions
+are tempered; so are polynomials and functions in $L^p(\R)$, $1\le
+p\le\infty$, while $e^x$ is not (\exr{distributions:exr:tempered}).
 \end{essdef}
 
 \begin{essthm}[3]{Fourier inversion and Plancherel}{distributions:thm:plancherel}
@@ -171,14 +173,17 @@ are not tempered).
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{distributions:exr:pv}: $\operatorname{pv}\frac1x$ is a
-        distribution of order at most $1$ (\stars{3}).
+  \item \exr{distributions:exr:pv}: $x\operatorname{pv}\frac1x=1$, and
+        $\operatorname{pv}\frac1x$ is the derivative of $\log\abs x$
+        (\stars{3}).
   \item \exr{distributions:exr:a-delta}: for $a\in\Cont^\infty(\R)$,
-        $a\delta'=a(0)\delta'-a'(0)\delta$ (\stars{3}).
+        $a\delta''=a(0)\delta''-2a'(0)\delta'+a''(0)\delta$, so
+        $x\delta''=-2\delta'$ (\stars{2}).
   \item \exr{distributions:exr:fundamental}: for $f\in\mathcal D(\R)$,
         $u(x)=\frac12\int_\R\abs{x-y}f(y)\,dy$ solves $u''=f$ (\stars{2}).
-  \item \exr{distributions:exr:yukawa}: the Fourier transform of
-        $e^{-\abs x}$ (\stars{2}).
+  \item \exr{distributions:exr:yukawa}: $\widehat{e^{-\abs x}}=
+        \frac2{1+\xi^2}$, so $\frac12e^{-\abs x}$ is a fundamental solution
+        of $-u''+u$ (\stars{2}).
   \item \exr{distributions:exr:tempered}: polynomials and functions in
         $L^p(\R)$ are tempered, $e^x$ is not.
   \item \exr{distributions:exr:sequential}: for an open
