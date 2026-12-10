@@ -136,21 +136,31 @@ $\norm{(S+\lambda T)x}\le(M+\abs\lambda N)\norm x$. We write $\Lin(X)$ for
 $\Lin(X,X)$ and $\dual X=\Lin(X,\K)$ for the \emph{dual space} of
 continuous linear functionals.
 
+\begin{definition}[Operator norm]
+\label{operators:def:norm}
+The \emph{norm} of $T\in\Lin(X,Y)$ is
+\[
+  \norm T=\inf\{M\ge0:\norm{Tx}\le M\norm x\ \text{for all }x\in X\},
+\]
+an infimum over a non-empty set, since $T$ is bounded.
+\end{definition}
+
 \begin{proposition}[Four formulas for one number]
 \label{operators:prop:norm-formulas}
-For $T\in\Lin(X,Y)$ and $X\ne\{0\}$, the following four numbers are equal:
+Let $T\in\Lin(X,Y)$. The infimum defining $\norm T$ is attained:
+$\norm{Tx}\le\norm T\norm x$ for all $x$. If $X\ne\{0\}$, $\norm T$ also
+equals each of
 \[
-  \inf\{M\ge0:\norm{Tx}\le M\norm x\ \forall x\},\quad
   \sup_{\norm x\le1}\norm{Tx},\quad
   \sup_{\norm x=1}\norm{Tx},\quad
   \sup_{x\ne0}\frac{\norm{Tx}}{\norm x}.
 \]
-Moreover the infimum is attained: $\norm{Tx}\le\norm T\norm x$ for all $x$,
-where $\norm T$ denotes this common value.
 \end{proposition}
 
 \begin{proof}
-Call the four numbers $a,b,c,d$. If $x\ne0$, then $u=x/\norm x$ has norm
+If $X=\{0\}$, every $M\ge0$ is admissible, so $\norm T=0$, which is
+admissible. Let $X\ne\{0\}$, and call $a=\norm T$ and $b,c,d$ the three
+suprema. If $x\ne0$, then $u=x/\norm x$ has norm
 one and $\norm{Tu}=\norm{Tx}/\norm x$; so the sets over which $c$ and $d$
 are suprema are equal, and $c=d$. Clearly $c\le b$. If $0<\norm x\le1$,
 then $\norm{Tx}\le\norm{Tx}/\norm x\le d$, and $T0=0$, so $b\le d$. Hence
@@ -168,6 +178,9 @@ Banach space.
 \end{theorem}
 
 \begin{proof}
+If $X=\{0\}$, $\Lin(X,Y)=\{0\}$ and there is nothing to prove; let
+$X\ne\{0\}$.
+
 \emph{Norm.} If $\norm T=0$, then $\norm{Tx}\le0$ for all $x$, so $T=0$.
 $\norm{\lambda T}=\sup_{\norm x\le1}\abs\lambda\norm{Tx}=\abs\lambda\norm T$.
 For $\norm x\le1$, $\norm{(S+T)x}\le\norm{Sx}+\norm{Tx}\le\norm S+\norm T$;
@@ -191,7 +204,11 @@ both sides, $\norm A$ is the largest column sum
 $c=\max_j\sum_i\abs{a_{ij}}$: indeed $\norm{Ax}_1=\sum_i\abs{\sum_ja_{ij}x_j}
 \le\sum_j\abs{x_j}\sum_i\abs{a_{ij}}\le c\norm x_1$, with equality for $x$ the
 basis vector of a column of largest sum. With $\norm\cdot_\infty$, it is the
-largest row sum $\max_i\sum_j\abs{a_{ij}}$ (\cref{operators:exr:matrix-norms});
+largest row sum $r=\max_i\sum_j\abs{a_{ij}}$: indeed
+$\abs{(Ax)_i}\le\sum_j\abs{a_{ij}}\abs{x_j}\le r\norm x_\infty$, with equality
+for row $i_0$ of largest sum and $x_j=\overline{a_{i_0j}}/\abs{a_{i_0j}}$
+($x_j=1$ if $a_{i_0j}=0$), which has $\norm x_\infty=1$ and
+$(Ax)_{i_0}=\sum_j\abs{a_{i_0j}}=r$;
 with
 $\norm\cdot_2$, it is the largest singular value
 (\cref{ch:spectral-theorem}). Writing $\norm A_{p\to p}$ for the norm of $A$
@@ -377,6 +394,7 @@ $e^{\lambda s}-\lambda\int_0^se^{\lambda t}\,dt=e^{\lambda s}-(e^{\lambda s}-1)
 =1$.
 \end{example}
 
+\input{figures/ch02-volterra}
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
@@ -398,7 +416,8 @@ N}\frac{(3s)^n}{n!}$ for $N=1,2,4$, and the solution $e^{3s}$ (dashed), all
 plotted from these formulas. Here $\norm{\lambda V}=3>1$, yet the series
 converges, because $\norm{(\lambda V)^n}\le\frac{3^n}{n!}$. The partial sum
 for $N=8$ would be indistinguishable from $e^{3s}$ at this scale (the gap
-at $s=1$ is $e^3-\sum_{n\le8}\frac{3^n}{n!}\approx0.076$).}
+at $s=1$ is $e^3-\sum_{n\le8}\frac{3^n}{n!}\approx\volterragap$, computed by
+\texttt{tools/volterra\_gap.py}).}
 \label{operators:fig:volterra}
 \end{figure}
 
@@ -420,7 +439,9 @@ Let $A,B\in\Lin(X)$, $X$ a Banach space.
   \item If $AB=BA$, then $e^{A+B}=e^Ae^B$; in particular $e^A$ is invertible,
         with inverse $e^{-A}$.
   \item $t\mapsto e^{tA}$ is differentiable from $\R$ to $\Lin(X)$, with
-        derivative $Ae^{tA}=e^{tA}A$. So $t\mapsto e^{tA}x_0$ solves
+        derivative $Ae^{tA}=e^{tA}A$, that is,
+        $\frac1h(e^{(t+h)A}-e^{tA})\to Ae^{tA}$ in $\Lin(X)$ as $h\to0$. So
+        $t\mapsto e^{tA}x_0$ solves
         $x'=Ax$, $x(0)=x_0$, in $X$.
 \end{enumerate}
 \end{proposition}
@@ -593,10 +614,10 @@ functionals).
 
 \begin{exercise}[Norms of matrices]
 \label{operators:exr:matrix-norms}
-For $A\in\K^{m\times n}$, show that the norm of $A$ from $(\K^n,\norm\cdot
-_1)$ to $(\K^m,\norm\cdot_1)$ is the largest column sum
-$\max_j\sum_i\abs{a_{ij}}$, and from $(\K^n,\norm\cdot_\infty)$ to
-$(\K^m,\norm\cdot_\infty)$ the largest row sum $\max_i\sum_j\abs{a_{ij}}$.
+For $A\in\K^{m\times n}$, show that the norm of $A$ from
+$(\K^n,\norm\cdot_1)$ to $(\K^m,\norm\cdot_\infty)$ is the largest entry
+$\max_{i,j}\abs{a_{ij}}$. Compute it, and the two norms of
+\cref{operators:ex:matrices}, for $A=\begin{pmatrix}1&-2\\3&4\end{pmatrix}$.
 \end{exercise}
 
 \begin{exercise}[The norm of an integral operator]

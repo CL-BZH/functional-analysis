@@ -85,13 +85,30 @@ limit of linear maps, and $\norm{Tx}=\lim_n\norm{T_nx}\le\liminf_n\norm{T_n}
 The theorem does not say that $T_n\to T$ in norm; on $\ell^2$, the
 projections $P_n$ of \cref{operators:ex:strong} converge strongly to $I$
 with $\norm{I-P_n}=1$. Conversely, a uniform bound on the norms is what one
-needs to pass from convergence on a dense set to convergence everywhere
-(\cref{completeness-consequences:exr:dense-convergence}): for
-$\sup_n\norm{T_n}<\infty$ and $Y$ complete, $(T_nx)$ converges for every $x$ as
-soon as it converges on a dense subset. This is
-the principle behind most convergence proofs for
-approximation schemes, for instance quadrature rules
-(\cref{completeness-consequences:exr:quadrature}).
+needs to pass from convergence on a dense set to convergence everywhere.
+
+\begin{proposition}[Convergence on a dense set]
+\label{completeness-consequences:prop:dense-convergence}
+Let $X$ be a normed space, $Y$ a Banach space, $T_n\in\Lin(X,Y)$ with
+$M=\sup_n\norm{T_n}<\infty$, and suppose that $(T_nx)$ converges for every $x$
+in a dense subset $D$ of $X$. Then $(T_nx)$ converges for every $x\in X$.
+\end{proposition}
+
+\begin{proof}
+Let $x\in X$ and $\eps>0$. Choose $d\in D$ with $\norm{x-d}<\eps$, and $N$
+such that $\norm{T_md-T_nd}<\eps$ for $m,n\ge N$ ($(T_nd)$ converges, so it is
+Cauchy). Then for $m,n\ge N$,
+\[
+  \norm{T_mx-T_nx}\le\norm{T_m(x-d)}+\norm{T_md-T_nd}+\norm{T_n(d-x)}
+  <(2M+1)\eps .
+\]
+So $(T_nx)$ is Cauchy, and converges since $Y$ is complete.
+\end{proof}
+
+This is the principle behind most convergence proofs for approximation
+schemes, for instance quadrature rules
+(\cref{completeness-consequences:exr:quadrature}); the bound $M$ cannot be
+dropped (\cref{completeness-consequences:exr:dense-convergence}).
 
 % =====================================================================
 \section{Fourier series: two negative results}
@@ -170,8 +187,8 @@ grows, and its oscillations do not cancel in absolute value. Right: the
 Lebesgue constants $L_N$, computed numerically by
 \texttt{tools/lebesgue\_constants.py}, and the lower bound of
 \cref{completeness-consequences:lem:lebesgue}. The bound grows like
-$\frac4{\pi^2}\ln N$, slowly but without bound, and here $L_N$ stays about
-$1.03$ above it.}
+$\frac4{\pi^2}\ln N$, slowly but without bound, and here $L_N$ stays
+between $\lebesguegapmin$ and $\lebesguegapmax$ above it.}
 \label{completeness-consequences:fig:dirichlet}
 \end{figure}
 
@@ -209,9 +226,11 @@ convergence in $L^2$ rather than pointwise.
 The second negative result uses the open mapping theorem of the next
 section. Let $\ell^\infty(\Z)$ be the space of bounded two-sided sequences
 $(a_n)_{n\in\Z}$ with the supremum norm, and $c_0(\Z)$ the subspace of those
-with $a_n\to0$ as $\abs n\to\infty$; as for $\ell^\infty$ and $c_0$
-(\cref{normed-spaces:lem:lp}), the first is a Banach space and the second a
-closed subspace.
+with $a_n\to0$ as $\abs n\to\infty$; with the same proofs as for
+$\ell^\infty$ and $c_0$, index set $\Z$ replacing $\N$
+(\cref{normed-spaces:thm:lp-complete} and
+\cref{normed-spaces:ex:banach}~(c)), the first is a Banach space and the
+second a closed subspace.
 
 \begin{lemma}[Continuous periodic functions are dense]
 \label{completeness-consequences:lem:periodic-dense}
@@ -243,7 +262,11 @@ $\abs{\hat f(n)}\le\frac1{2\pi}\int\abs f=\norm f_1$, so $\mathcal F$ is a
 bounded operator into $\ell^\infty(\Z)$. It maps the trigonometric
 polynomials $\sum_{\abs n\le N}c_ne^{int}$ into $c_0(\Z)$, as their
 coefficients vanish for $\abs n>N$. These are dense in $\Cont(\mathbb T)$ for
-the supremum norm (\emph{Topology}, Chapter~22), hence in $L^1(\mathbb T)$,
+the supremum norm: by \emph{Topology}, Corollary~22.13~(ii), applied to the
+real and imaginary parts of $f\in\Cont(\mathbb T)$, since a real
+trigonometric polynomial $\sum_{\abs k\le N}(a_k\cos kt+b_k\sin kt)$ is of
+the form $\sum_{\abs n\le N}c_ne^{int}$. Hence they are dense in $L^1(\mathbb
+T)$,
 since continuous periodic functions are dense in $L^1(\mathbb T)$
 (\cref{completeness-consequences:lem:periodic-dense})
 and $\norm\cdot_1\le\norm\cdot_\infty$.
@@ -262,14 +285,17 @@ almost everywhere.
 \emph{Step 1: $\int fg=0$ for continuous $g$.} For a trigonometric
 polynomial $p=\sum_{\abs n\le N}c_ne^{int}$, $\frac1{2\pi}\int fp=\sum_n
 c_n\hat f(-n)=0$. For $g\in\Cont(\mathbb T)$ choose trigonometric
-polynomials $p_k\to g$ uniformly (\emph{Topology}, Chapter~22); then
+polynomials $p_k\to g$ uniformly (as in the proof of
+\cref{completeness-consequences:lem:riemann-lebesgue}); then
 $\abs{\int f(g-p_k)}\le2\pi\norm f_1\norm{g-p_k}_\infty\to0$, so $\int fg=0$.
 
 \emph{Step 2: $\int\abs f=0$.} Let $s=\overline f/\abs f$ where $f\ne0$ and
 $s=0$ elsewhere, a bounded measurable function with $fs=\abs f$. Choose
 continuous periodic $h_k$ with $\norm{h_k-s}_1\to0$
 (\cref{completeness-consequences:lem:periodic-dense}); passing
-to a subsequence, $h_k\to s$ almost everywhere. The map
+to a subsequence, $h_k\to s$ almost everywhere (the Riesz--Fischer theorem,
+\emph{Measure Theory}, Theorem~12.10, in the complex form of
+\cref{normed-spaces:sec:banach}). The map
 $r(z)=z$ for $\abs z\le1$, $r(z)=z/\abs z$ for $\abs z>1$, is continuous on
 $\C$, so $g_k=r\circ h_k$ is continuous and periodic, $\abs{g_k}\le1$, and
 $g_k\to r\circ s=s$ almost everywhere. By dominated convergence (with
@@ -426,7 +452,9 @@ with the supremum norm on both, has closed graph: if $f_n\to f$ and
 $f_n'\to g$ uniformly, then $f(s)-f(0)=\lim(f_n(s)-f_n(0))=\lim\int_0^s
 f_n'=\int_0^sg$, so $f\in\Cont^1$ and $f'=g$. Yet $D$ is unbounded
 (\cref{operators:ex:unbounded}). No contradiction: the domain
-$(\Cont^1[0,1],\norm\cdot_\infty)$ is not complete. Operators of this kind,
+$(\Cont^1[0,1],\norm\cdot_\infty)$ is not complete (otherwise $D$ would be
+bounded by the theorem; directly, \cref{normed-spaces:exr:c1}). Operators of
+this kind,
 closed but not bounded and defined on a dense subspace, are the
 \emph{unbounded operators} of quantum mechanics and of partial differential
 equations.
@@ -603,9 +631,10 @@ not complete.
 
 \begin{exercise}[Convergence on a dense set]
 \label{completeness-consequences:exr:dense-convergence}
-Let $X$ be a normed space, $Y$ a Banach space, $T_n\in\Lin(X,Y)$ with
-$M=\sup_n\norm{T_n}<\infty$, and suppose that $(T_nx)$ converges for every $x$
-in a dense subset $D$ of $X$. Show that $(T_nx)$ converges for every $x\in X$.
+The bound in \cref{completeness-consequences:prop:dense-convergence} cannot
+be dropped. On $c_0$, let $\phi_n(x)=\sqrt n\,x_n$. Show that $(\phi_n(x))$
+converges for every $x\in c_{00}$, a dense subspace, but not for
+$x=(k^{-1/4})_k$, and compute $\norm{\phi_n}$.
 \end{exercise}
 
 \begin{exercise}[Quadrature rules]

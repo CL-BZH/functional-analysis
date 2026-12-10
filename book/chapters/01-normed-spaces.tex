@@ -356,9 +356,27 @@ f^p\,d\mu\bigr)^{1/p}<\infty$, and $L^\infty(\mu)$ that of essentially
 bounded functions with $\norm f_\infty=\esssup\abs f$. H\"older's and
 Minkowski's inequalities hold with the same proofs, integrals replacing
 sums, and $\ell^p$ is $L^p$ of the counting measure on $\N$. These spaces
-are the subject of a chapter of \emph{Measure Theory}, and we quote from
-there what we need: $L^p(\mu)$ is a normed space, and it is complete
-(the Riesz--Fischer theorem).
+are the subject of Chapter~12 of \emph{Measure Theory}, and we quote from
+there what we need, for real-valued functions: H\"older's and Minkowski's
+inequalities (Theorems~12.6 and~12.8), the fact that $L^p(\mu)$ is a
+Banach space for $1\le p\le\infty$, and that a sequence converging in $L^p$,
+$p<\infty$, has a subsequence converging almost everywhere (the
+Riesz--Fischer theorem, Theorem~12.10).
+
+For $\K=\C$, write $f=u+iv$ with $u,v$ real and measurable. Since
+$\abs u,\abs v\le\abs f\le\abs u+\abs v$, $f\in L^p$ if and only if
+$u,v\in L^p$, and
+$\max(\norm u_p,\norm v_p)\le\norm f_p\le\norm u_p+\norm v_p$ (the second
+inequality is Minkowski's for the real functions $\abs u,\abs v$). The
+complex inequalities follow from the real ones applied to $\abs f$ and
+$\abs g$: $\int\abs{fg}=\int\abs f\abs g$, and
+$\norm{f+g}_p\le\norm{\abs f+\abs g}_p\le\norm f_p+\norm g_p$. By the two
+bounds, $(f_n)$ is Cauchy, or converges, in $L^p$ if and only if the real and
+imaginary parts do; so complex $L^p$ is complete, a subset is dense as soon
+as it contains $p+iq$ for $p,q$ in a dense subset of real $L^p$, and a
+convergent sequence has an almost everywhere convergent subsequence (take a
+subsequence for the real parts, then a further one for the imaginary
+parts).
 
 % =====================================================================
 \section{Banach spaces}
@@ -444,7 +462,8 @@ $x+\lambda y$ by continuity of the operations
         $\abs{x_j-x_k}\le\abs{x_j-x^{(n)}_j}+\abs{x^{(n)}_j-x^{(n)}_k}
         +\abs{x^{(n)}_k-x_k}<\eps$, so $x$ is a Cauchy sequence of
         scalars, hence convergent, and $x\in c$.
-  \item $L^p(\mu)$ for $1\le p\le\infty$ (\emph{Measure Theory}).
+  \item $L^p(\mu)$ for $1\le p\le\infty$ (\emph{Measure Theory},
+        Theorem~12.10; for $\K=\C$, see above).
 \end{enumerate}
 \end{example}
 
@@ -719,9 +738,46 @@ The set $D$ of Step~1 of the proof above lies in $c_{00}$, and Step~2 shows
 that it is dense in $\ell^p$ and in $c_0$.
 \end{proof}
 
-$\Cont(K)$ is separable for every compact metric space $K$, by the
-Stone--Weierstrass theorem (\emph{Topology}, Chapter~22); for instance the
-polynomials with rational coefficients are dense in $\Cont[a,b]$.
+\begin{proposition}[Separability of $\Cont(K)$]
+\label{normed-spaces:prop:separable-ck}
+For every compact metric space $(K,d)$, $\Cont(K)$ is separable, for
+$\K=\R$ and for $\K=\C$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: real scalars.} $K$ is separable: for each $n$, the open
+balls of radius $\frac1n$ cover $K$, so finitely many of them do; the
+centres of these balls, over all $n$, form a countable set meeting every
+ball $\ball x{\frac1n}$. Let $\{d_k:k\in\N\}$ be dense in $K$ and
+$g_k(x)=d(x,d_k)$, a continuous function. Let $\mathcal A$ be the set of
+polynomials, with real coefficients, in finitely many of the $g_k$; it is a
+subalgebra of $\Cont(K)$ containing the constants. It separates points: if
+$x\ne y$ and $r=d(x,y)$, choose $d_k$ with $d(x,d_k)<\frac r2$; then
+$g_k(x)<\frac r2$ and $g_k(y)\ge d(x,y)-d(x,d_k)>\frac r2$. By the
+Stone--Weierstrass theorem (\emph{Topology}, Theorem~22.12), $\mathcal A$
+is dense in $\Cont(K)$.
+
+\emph{Step 2: rational coefficients.} Let $\mathcal A_\Q\subseteq\mathcal
+A$ be the polynomials with rational coefficients. It is countable: for
+each $n$, the polynomials of degree at most $n$ in $g_1,\dots,g_n$ with
+rational coefficients form a countable set, and $\mathcal A_\Q$ is the
+union of these sets over $n\in\N$. It is dense in $\mathcal A$: if
+$p=\sum_\alpha c_\alpha m_\alpha$ is a finite combination of monomials
+$m_\alpha$, which are bounded since $K$ is compact, and $q_\alpha\in\Q$,
+then $\norm{p-\sum_\alpha q_\alpha m_\alpha}_\infty\le\sum_\alpha\abs{c_\alpha
+-q_\alpha}\norm{m_\alpha}_\infty$, as small as we like. So $\mathcal A_\Q$
+is a countable dense subset of $\Cont(K)$.
+
+\emph{Step 3: complex scalars.} If $f=u+iv$ with $u,v$ real and
+continuous, and $p,q\in\mathcal A_\Q$ have
+$\norm{u-p}_\infty,\norm{v-q}_\infty<\frac\eps2$, then
+$\norm{f-(p+iq)}_\infty<\eps$. So the countable set $\{p+iq:p,q\in\mathcal
+A_\Q\}$ is dense.
+\end{proof}
+
+For instance, the polynomials with rational coefficients are dense in
+real $\Cont[a,b]$ (\emph{Topology}, Corollary~22.13~(i)), and their
+combinations $p+iq$ in complex $\Cont[a,b]$ (Step~3).
 
 \begin{mlthread}[Norms on parameters and on models]
 A model with $p$ parameters is a point $\theta\in\R^p$, and regularization

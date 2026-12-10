@@ -89,7 +89,7 @@ in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
 
 | Environment | Use | Look |
 |---|---|---|
-| `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
+| `theorem`, `proposition`, `lemma`, `corollary` | results that are proved; a theorem only quoted has "(quoted)" in its title and its reference next to it | blue left bar |
 | `definition` | definitions | green left bar |
 | `example` | worked examples with numbers | orange left bar |
 | `remark` | side comments | unboxed |

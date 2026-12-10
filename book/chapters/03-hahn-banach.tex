@@ -115,7 +115,9 @@ into $\dual{(\ell^\infty)}$ (Step~1 of the proof gives $\norm{\phi_y}\le\norm
 y_1$, and the sequence $x$ with $x_k=\overline{y_k}/\abs{y_k}$ where $y_k\ne0$,
 $x_k=0$ elsewhere, has $\norm x_\infty\le1$
 and $\phi_y(x)=\norm y_1$), but it is
-not onto (\cref{hahn-banach:exr:banach-limit}).
+not onto (\cref{hahn-banach:exr:banach-limit}; it also follows from
+\cref{hahn-banach:ex:reflexive}~(c): otherwise $\dual{(\ell^\infty)}$
+would be separable).
 
 The same computation, with sums replaced by integrals, gives the dual of
 $L^p$; the only new difficulty is to produce the function $y$, and this is
@@ -142,7 +144,7 @@ $\sigma$-finiteness). For $\Cont(K)$ the dual is a space of measures. We state
 the result without proof (see Rudin, \emph{Real and Complex Analysis},
 Theorem~6.19); it will only be used in examples.
 
-\begin{theorem}[Riesz representation theorem for $\Cont(K)$]
+\begin{theorem}[Riesz representation theorem for $\Cont(K)$ (quoted)]
 \label{hahn-banach:thm:riesz-CK}
 Let $K$ be a compact metric space. For every $\phi\in\dual{\Cont(K)}$
 there is a unique finite signed (complex if $\K=\C$) Borel measure $\mu$ on
@@ -378,8 +380,16 @@ linear in $x$. By \cref{hahn-banach:cor:norming}, $\norm{Jx}=\sup_{\norm\phi
 \end{proof}
 
 A Banach space containing an isometric dense copy of $X$ is called a
-\emph{completion} of $X$; any two are isometrically isomorphic
-(\emph{Topology}, Chapter~9).
+\emph{completion} of $X$; any two are isometrically isomorphic. Indeed, if
+$\iota\colon X\to\hat X$ and $\jmath\colon X\to\tilde X$ are two linear
+isometries with dense ranges into Banach spaces, \emph{Topology},
+Chapter~9, gives an isometry $\Phi\colon\hat X\to\tilde X$ onto $\tilde X$
+with $\Phi\circ\iota=\jmath$. It is linear on the dense subspace
+$\iota(X)$, since there $\Phi=\jmath\circ\iota^{-1}$, and hence linear
+everywhere: if $u_n\to u$ and $v_n\to v$ with $u_n,v_n\in\iota(X)$, then
+$\Phi(u+\lambda v)=\lim\Phi(u_n+\lambda v_n)=\lim(\Phi u_n+\lambda\Phi
+v_n)=\Phi u+\lambda\Phi v$ by continuity of $\Phi$ and of the
+operations.
 
 \begin{definition}[Reflexive space]
 \label{hahn-banach:def:reflexive}
@@ -423,8 +433,14 @@ if $\K=\C$) form a countable set, dense in $M$ and hence in $X$.
         $\dual{(c_0)}\cong\ell^1$ (\cref{hahn-banach:thm:c0-dual}) and
         $\dual{(\ell^1)}\cong\ell^\infty$, the functional $Jx$ is
         $y\mapsto\sum_kx_ky_k$, that is the sequence $x$ itself, viewed in
-        $\ell^\infty$. So $J(c_0)$ corresponds to $c_0\subsetneq\ell^\infty$,
-        and $J$ is not onto.
+        $\ell^\infty$. Concretely, every functional on $\dual{(c_0)}$ is
+        $\Phi(\phi_y)=\Psi(y)$ for some $\Psi\in\dual{(\ell^1)}$, since
+        $y\mapsto\phi_y$ is an isometric isomorphism of $\ell^1$ onto
+        $\dual{(c_0)}$. Take $\Phi(\phi_y)=\sum_ky_k$, which has
+        $\abs{\Phi(\phi_y)}\le\norm y_1=\norm{\phi_y}$, so
+        $\Phi\in(c_0)^{**}$. If $\Phi=Jx$ with $x\in c_0$, then
+        $\sum_kx_ky_k=\sum_ky_k$ for all $y\in\ell^1$; with $y=e_k$,
+        $x_k=1$ for every $k$, so $x\notin c_0$. Hence $J$ is not onto.
   \item $\ell^1$ is not reflexive. If it were, $\dual{(\ell^\infty)}\cong
         (\ell^1)^{**}=J(\ell^1)$ would be separable, as $\ell^1$ is
         (\cref{normed-spaces:prop:separable}); then $\ell^\infty\cong
@@ -715,7 +731,7 @@ $J(X)$.}
 Identify the dual of $(\K^n,\norm\cdot_1)$ with $(\K^n,\norm\cdot_\infty)$ by
 $\pair xy=\sum_kx_ky_k$. Show that the adjoint of $A\in\Lin(\K^n)$ is the
 transpose $A^\top$, and use $\norm{A'}=\norm A$ to relate the two formulas
-of \cref{operators:exr:matrix-norms}.
+of \cref{operators:ex:matrices} (largest column sum and largest row sum).
 \end{exercise}
 
 \begin{exercise}[Hahn--Banach without Zorn]

@@ -242,7 +242,7 @@ $\mathbb T$,
 $\int g(t)\sin(nt)\,dt=\pi i\bigl(\hat g(n)-\hat g(-n)\bigr)\to0$ by the
 Riemann--Lebesgue lemma (\cref{completeness-consequences:lem:riemann-lebesgue}),
 while $\norm{f_n}_2=\sqrt\pi$. A weak limit retains averages and loses
-oscillations: $f_n^2=\frac12-\frac12\cos(2nt)\rightharpoonup\frac12\ne0^2$,
+oscillations: $f_n^2=\frac12-\frac12\cos(2nt)\rightharpoonup\frac12\ne0^2$
 (by the same argument applied to $\cos(2nt)=\frac12(e^{2int}+e^{-2int})$), so
 weak convergence does not commute with nonlinear operations.
 \end{example}
@@ -467,11 +467,17 @@ So $m=f(x)$ is finite and attained.
 
 \begin{pitfall}
 Reflexivity cannot be dropped. In $c_0$, the closed convex set
-$K=\{x:\sum_k2^{-k}x_k=1\}$ has no point of minimal norm
-(\cref{weak-topologies:exr:no-nearest}). The theorem applies to $\ell^p$ and
-$L^p$ for $1<p<\infty$ (reflexive by \cref{hahn-banach:ex:reflexive}, and
-for $L^p$ by the same argument with \cref{hahn-banach:thm:Lp-dual} in place
-of \cref{hahn-banach:thm:lp-dual}), and to every
+$K=\{x:\sum_k2^{-k}x_k=1\}$ has no point of minimal norm. For $x\in K$,
+$1\le\sum_k2^{-k}\abs{x_k}\le\norm x_\infty\sum_k2^{-k}=\norm x_\infty$, and
+equality would force $\abs{x_k}=\norm x_\infty$ for every $k$, which for
+$x\in c_0$ means $x=0\notin K$; so $\norm x_\infty>1$. But
+$x^{(n)}=(1-2^{-n})^{-1}(1,\dots,1,0,0,\dots)$ ($n$ ones) is in $K$, and
+$\norm{x^{(n)}}_\infty\to1$ (see also
+\cref{weak-topologies:exr:no-nearest}). The theorem applies to $\ell^p$ and
+to $L^p(\mu)$ for $\sigma$-finite $\mu$, for $1<p<\infty$ (reflexive by
+\cref{hahn-banach:ex:reflexive}, and for $L^p$ by the same argument with
+\cref{hahn-banach:thm:Lp-dual} in place of \cref{hahn-banach:thm:lp-dual}),
+and to every
 Hilbert space (\cref{ch:inner-products}), which
 is why these are the spaces of variational calculus and of regularised
 learning (\cref{ch:optimisation}).
@@ -491,9 +497,12 @@ $y,z\in K$ and $0<t<1$ implies $y=z=x$.
 The extreme points of a closed triangle are its vertices, those of a closed
 disc its boundary circle. The extreme points of the closed unit ball of
 $\ell^1$ are the vectors $\lambda e_k$ with $\abs\lambda=1$; the closed unit
-ball of $c_0$ has none (\cref{weak-topologies:exr:extreme}).
+ball of $c_0$ has none: if $x\in c_0$ and $\norm x_\infty\le1$, some $k$ has
+$\abs{x_k}<\frac12$, and then $x=\frac12(x+\frac12e_k)+\frac12(x-\frac12e_k)$
+with $x\pm\frac12e_k$ two distinct points of the ball
+(\cref{weak-topologies:exr:extreme} treats $\ell^1$).
 
-\begin{theorem}[Krein--Milman]
+\begin{theorem}[Krein--Milman (quoted)]
 \label{weak-topologies:thm:krein-milman}
 Let $K$ be a non-empty weak$^*$ compact convex subset of a dual space
 $\dual X$ (or a non-empty compact convex subset of a normed space). Then $K$
@@ -510,10 +519,11 @@ proof is their Theorem~5.53). In finite
 dimension it is Minkowski's theorem, and the closure is not needed
 (\cref{weak-topologies:exr:minkowski}). Combined with Banach--Alaoglu, it
 shows that the closed unit ball of a dual space has extreme points. That of
-$c_0$ has none (\cref{weak-topologies:exr:extreme}), and an isometric
+$c_0$ has none (shown after \cref{weak-topologies:def:extreme}), and an
+isometric
 isomorphism maps closed unit ball onto closed unit ball and extreme points to
-extreme points (it is linear and bijective); so $c_0$ is not isometric to a
-dual space.
+extreme points (it is linear and bijective); so, granting the quoted
+Krein--Milman theorem, $c_0$ is not isometric to a dual space.
 
 \begin{mlthread}[Measures, averaging and infinite width]
 Weak$^*$ convergence of probability measures is convergence in

@@ -3,22 +3,15 @@
 
 % ---------------------------------------------------------------------
 \solution{operators:exr:matrix-norms}
-\emph{The norm $\norm\cdot_1$.} Let $c=\max_j\sum_i\abs{a_{ij}}$. For
-$x\in\K^n$,
-\[
-  \norm{Ax}_1=\sum_i\Bigl|\sum_ja_{ij}x_j\Bigr|
-  \le\sum_j\abs{x_j}\sum_i\abs{a_{ij}}\le c\norm x_1 ,
-\]
-so $\norm A\le c$. If column $j_0$ has the largest sum, the basis vector
-$e_{j_0}$ has $\norm{e_{j_0}}_1=1$ and $\norm{Ae_{j_0}}_1=\sum_i
-\abs{a_{ij_0}}=c$. So $\norm A=c$.
+Let $a=\max_{i,j}\abs{a_{ij}}$. For $x\in\K^n$ and every $i$,
+$\abs{(Ax)_i}\le\sum_j\abs{a_{ij}}\abs{x_j}\le a\norm x_1$, so
+$\norm{Ax}_\infty\le a\norm x_1$ and $\norm A\le a$. If
+$\abs{a_{i_0j_0}}=a$, the basis vector $e_{j_0}$ has $\norm{e_{j_0}}_1=1$ and
+$\norm{Ae_{j_0}}_\infty\ge\abs{a_{i_0j_0}}=a$. So $\norm A=a$.
 
-\emph{The norm $\norm\cdot_\infty$.} Let $r=\max_i\sum_j\abs{a_{ij}}$. For
-every $i$, $\abs{(Ax)_i}\le\sum_j\abs{a_{ij}}\abs{x_j}\le r\norm x_\infty$,
-so $\norm A\le r$. If row $i_0$ has the largest sum, let
-$x_j=\overline{a_{i_0j}}/\abs{a_{i_0j}}$ when $a_{i_0j}\ne0$ and $x_j=1$
-otherwise. Then $\norm x_\infty=1$ and $(Ax)_{i_0}=\sum_j\abs{a_{i_0j}}=r$,
-so $\norm{Ax}_\infty\ge r$ and $\norm A=r$.
+For the given $A$ this norm is $4$; the largest column sum is
+$\max(1+3,2+4)=6$ and the largest row sum $\max(1+2,3+4)=7$, as in
+Example~\ref*{book-operators:ex:matrices}.
 
 % ---------------------------------------------------------------------
 \solution{operators:exr:integral-norm}
