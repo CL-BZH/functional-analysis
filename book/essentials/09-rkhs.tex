@@ -92,11 +92,10 @@ $K=(k(x_i,x_j))$ the Gram matrix. For $\lambda>0$, $\min_{f\in
 H}\sum_i(y_i-f(x_i))^2+\lambda\norm f_H^2$ has a unique solution
 $f=\sum_i\alpha_ik_{x_i}$ with $\alpha=(K+\lambda I)^{-1} y$. Its
 prediction at $x\in E$ is $\kappa(x)^\top(K+\lambda I)^{-1}y$, with
-$\kappa(x)=(k(x_i,x))_i$; it is also the posterior mean of Gaussian process
-regression with covariance $k$ and noise variance $\lambda$.
+$\kappa(x)=(k(x_i,x))_i$.
 \end{essthm}
 
-\begin{essex}[2]{Support vector machines}{}
+\begin{essex}[2]{Support vector machines}{rkhs:par:svm}
 Let $H$ be an RKHS on a set $E$ with kernel $k$, and $\lambda>0$. For data
 $x_i\in E$ ($i\le n$) with labels $y_i\in\{-1,1\}$, the soft-margin SVM
 minimises $\frac1n\sum_i \max(0,1-y_i(f(x_i)+b))+\lambda\norm f_H^2$ over
@@ -122,8 +121,9 @@ with $X,X'\sim P$, $Y,Y'\sim Q$ independent (\bk{rkhs:prop:mmd}).
 A continuous even $\varphi\colon\R^d\to\R$ defines a positive definite kernel
 $\varphi(x-y)$ on $\R^d$ if and only if $\varphi(z)=\int_{\R^d}
 e^{i\omega^\top z}\, d\Lambda(\omega)$ for a finite positive Borel measure
-$\Lambda$ on $\R^d$. Sampling $\omega$ from $\Lambda$ gives random Fourier
-features (\exr{rkhs:exr:rff}).
+$\Lambda$ on $\R^d$. When $\varphi(0)=1$, $\Lambda$ is a probability measure,
+and sampling $\omega$ from it gives random Fourier features
+(\exr{rkhs:exr:rff}).
 \end{essthm}
 
 \begin{essmethod}[3]{prove that a function is a kernel}
@@ -141,7 +141,8 @@ features (\exr{rkhs:exr:rff}).
 \begin{tight}
   \item $L^2[0,1]$ is not an RKHS: its elements are classes of functions,
         and on continuous functions evaluation is not continuous for the
-        $L^2$ norm.
+        $L^2$ norm (tent functions of height $1$ at $\frac12$ and $L^2$ norm
+        tending to $0$).
   \item The MMD of a poor kernel may not separate distributions: for the
         linear kernel on $\R^d$ it only sees the means
         (\exr{rkhs:exr:mmd}).
@@ -157,8 +158,10 @@ features (\exr{rkhs:exr:rff}).
   \item \exr{rkhs:exr:uniform}: for a continuous positive definite kernel
         $k$ on a compact metric space, with RKHS $H_k$, $\norm
         f_\infty\le\sup_x\sqrt{k(x,x)}\norm f_{H_k}$ (\stars{2}).
-  \item \exr{rkhs:exr:rff}: random Fourier features for the Gaussian kernel
-        (\stars{2}).
+  \item \exr{rkhs:exr:rff}: for $\omega\sim N(0,\sigma^{-2}I_d)$ and $b$
+        uniform on $[0,2\pi]$, independent,
+        $\mathbb E[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)]
+        =e^{-\norm{x-y}^2/2\sigma^2}$ (\stars{2}).
   \item \exr{rkhs:exr:mmd}: for distributions on $\R^d$ with finite second
         moments, MMD with the linear kernel detects only differences of
         means; with $(1+x^\top y)^2$, of means and second moments.

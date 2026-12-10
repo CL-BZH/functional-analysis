@@ -89,13 +89,16 @@ If $k_1$, $k_2$, \dots{} are positive definite kernels on $E$, so are:
 
 \begin{proof}
 (i), (ii) and (iv) are immediate from the definition (for (iv), replace
-$c_i$ by $c_if(x_i)$). (iii) Let $A=(k_1(x_i,x_j))$ and $B=(k_2(x_i,x_j))$.
+$c_i$ by $c_if(x_i)$). The constant $a_0\ge0$ is a kernel, since
+$\sum_{i,j}c_ic_ja_0=a_0(\sum_ic_i)^2\ge0$. (iii) Let $A=(k_1(x_i,x_j))$ and
+$B=(k_2(x_i,x_j))$.
 By the spectral theorem for symmetric matrices, $A=\sum_l\lambda_lu_lu_l^\top$
 with $\lambda_l\ge0$. Then the entrywise product is
 $A\circ B=\sum_l\lambda_lD_lBD_l$, where $D_l$ is the diagonal matrix with
 diagonal $u_l$; each $D_lBD_l$ is positive semidefinite
 ($c^\top D_lBD_lc=(D_lc)^\top B(D_lc)$), and so is the sum. (v) follows from
-(i)--(iii): the partial sums are kernels, and they converge pointwise.
+(i)--(iii) and the constant kernel $a_0$: the partial sums are kernels, and
+they converge pointwise.
 \end{proof}
 
 \begin{example}[Standard kernels]
@@ -115,9 +118,11 @@ diagonal $u_l$; each $D_lBD_l$ is positive semidefinite
   \item The \emph{Laplacian kernel} $\exp(-\norm{x-y}/\sigma)$ and the
         Matérn kernels, by Bochner's theorem (\cref{rkhs:thm:bochner}): in
         dimension one, $e^{-\abs z/\sigma}=\int_\R e^{i\omega z}
-        \frac{\sigma\,d\omega}{\pi(1+\sigma^2\omega^2)}$; for the spectral
-        measures in general, see Rasmussen and Williams, \emph{Gaussian
-        Processes for Machine Learning}, Section~4.2.1.
+        \frac{\sigma\,d\omega}{\pi(1+\sigma^2\omega^2)}$, the case
+        $\nu=\frac12$ of the Matérn spectral density; for this and the
+        spectral measures in general, see Rasmussen and Williams,
+        \emph{Gaussian Processes for Machine Learning}, Section~4.2.1,
+        equations~(4.14)--(4.15).
 \end{enumerate}
 \end{example}
 
@@ -156,7 +161,9 @@ $x$ means $f(x)=0$ for all $x$.
 \begin{enumerate}[label=(\alph*)]
   \item $\R^n$, viewed as functions on $E=\{1,\dots,n\}$, is an RKHS with
         kernel $k(i,j)=\delta_{ij}$; with the inner product $x^\top Ay$ ($A$
-        positive definite), the kernel is $A^{-1}$.
+        positive definite), the kernel is $A^{-1}$: the reproducing property
+        $f(i)=f^\top Ak_i$ for all $f$ means $Ak_i=e_i$, so $k_i$ is the
+        $i$th column of $A^{-1}$.
   \item $L^2[0,1]$ is not an RKHS: its elements are classes of functions, and
         on the subspace of continuous functions with the $L^2$ norm,
         evaluation is not continuous (\cref{rkhs:exr:not-rkhs}).
@@ -250,7 +257,8 @@ with equality for $v=P_Nw$.
 For
 the linear kernel on $\R^d$, $H_k$ is the space of linear functions
 $x\mapsto w^\top x$ with norm $\norm w$; for the Gaussian kernel, $H_k$ is an
-infinite-dimensional space of real-analytic functions.
+infinite-dimensional space of real-analytic functions (Steinwart and
+Christmann, \emph{Support Vector Machines}, Section~4.4).
 
 \begin{example}[The Brownian bridge kernel]
 \label{rkhs:ex:bridge}
@@ -369,10 +377,13 @@ it is the kernel trick in operator form. With the linear kernel on $\R^d$, it
 is the familiar equivalence between the primal ridge solution
 $(X^\top X+\lambda I)^{-1}X^\top y$ and the dual one
 $X^\top(XX^\top+\lambda I)^{-1}y$. The predictor of kernel ridge regression is
-also the posterior mean of Gaussian process regression with covariance $k$
-and noise variance $\lambda$.
+also the posterior mean of Gaussian process regression with prior mean $0$,
+covariance $k$ and noise variance $\lambda$ (Suzuki, Proposition~62 and
+formula~(6.3), with $m=0$ and $\sigma^2=\lambda$).
 
-\paragraph{Support vector machines.} For classification with labels
+\paragraph{Support vector machines.}
+\label{rkhs:par:svm}
+For classification with labels
 $y_i\in\{-1,1\}$, the soft-margin support vector machine minimises
 \[
   \frac1n\sum_{i=1}^n\max\bigl(0,1-y_i(f(x_i)+b)\bigr)+\lambda\norm f_H^2
@@ -432,7 +443,9 @@ its supremum over the unit ball is at most $\norm{\mu_P-\mu_Q}$, and the
 value $\norm{\mu_P-\mu_Q}$ is attained at $f=(\mu_P-\mu_Q)/
 \norm{\mu_P-\mu_Q}$ (if $\mu_P\ne\mu_Q$). Next,
 $\inner{\mu_P}{\mu_Q}=\mathbb E_P\mu_Q=\mathbb E_{X\sim P}\mathbb E_{Y\sim Q}
-k(Y,X)$; the other terms of the expansion
+k(Y,X)=\mathbb E\,k(X,Y)$, by Fubini's theorem (\emph{Measure Theory},
+Chapter~8; $k$ is bounded and measurable on $E\times E$) and the symmetry of
+$k$; the other terms of the expansion
 \[
   \norm{\mu_P-\mu_Q}^2=\inner{\mu_P}{\mu_P}+\inner{\mu_Q}{\mu_Q}
   -2\inner{\mu_P}{\mu_Q}
@@ -444,7 +457,8 @@ The closed form can be estimated from samples by averaging $k$ over pairs of
 points, which gives a two-sample test and a training objective for
 generative models. Whether $\operatorname{MMD}(P,Q)=0$ forces $P=Q$ depends on
 the kernel: it does for \emph{characteristic} kernels, such as the Gaussian
-kernel on $\R^d$, but not for the linear kernel, whose MMD only compares the
+kernel on $\R^d$ (Suzuki, Example~82), but not for the linear kernel, whose MMD
+only compares the
 means (\cref{rkhs:exr:mmd}).
 
 % =====================================================================
@@ -483,8 +497,11 @@ on $[0,2\pi]$ and independent of $\omega$,
 \emph{Random Fourier features} draw $(\omega_j,b_j)$, $j=1,\dots,D$, and use
 the explicit feature map
 $z(x)=\sqrt{2/D}\,(\cos(\omega_j^\top x+b_j))_{j\le D}$,
-for which $z(x)^\top z(y)$ is an unbiased Monte Carlo estimate of $k(x,y)$,
-with error of order $D^{-1/2}$. A linear method on these $D$ features
+for which $z(x)^\top z(y)$ is an unbiased Monte Carlo estimate of $k(x,y)$:
+it is the mean of $D$ independent terms $2\cos(\omega_j^\top x+b_j)
+\cos(\omega_j^\top y+b_j)$, bounded by $2$ in absolute value, so its
+variance is at most $\frac4D$ and its standard deviation at most
+$\frac2{\sqrt D}$. A linear method on these $D$ features
 approximates the kernel method at a cost linear, rather than cubic, in the
 number of data points.
 
@@ -582,7 +599,8 @@ Let $A=(a_i^\top a_j)$ and $B=(b_i^\top b_j)$ be the Gram matrices of vectors
 $a_1,\dots,a_n\in\R^p$ and $b_1,\dots,b_n\in\R^q$. Show that the entrywise
 product $A\circ B$ is the Gram matrix of the matrices $a_ib_i^\top$ for the
 Frobenius inner product. Since every positive semidefinite matrix is a Gram
-matrix (for instance by the Cholesky factorisation), this proves Schur's
+matrix, $A=B^\top B$ (\emph{Linear and Multilinear Algebra},
+Theorem~10.11~(d)), this proves Schur's
 product theorem without diagonalising. Deduce from it and the power series
 of $\exp$ that $\exp(-\gamma\norm{x-y}^2)$ is positive definite for
 $\gamma>0$.

@@ -184,8 +184,10 @@ Gram--Schmidt applied to $1,t,t^2,\dots$ in $L^2[-1,1]$ gives
   u_2=\sqrt{\tfrac58}\,(3t^2-1),\ \dots,
 \]
 multiples of the Legendre polynomials $P_n(t)=\frac1{2^nn!}\frac{d^n}{dt^n}
-(t^2-1)^n$ (Rodrigues' formula), with $u_n=\sqrt{n+\frac12}\,P_n$; we only
-check this for $n\le2$, where $P_0=1$, $P_1=t$, $P_2=\frac12(3t^2-1)$. For
+(t^2-1)^n$ (Rodrigues' formula), with $u_n=\sqrt{n+\frac12}\,P_n$ (Sasane,
+Example~4.6: the $P_n$ have degree $n$, positive leading coefficient, are
+orthogonal, and $\int_{-1}^1P_n^2=\frac2{2n+1}$); we check this here for
+$n\le2$, where $P_0=1$, $P_1=t$, $P_2=\frac12(3t^2-1)$. For
 instance
 $v_2=t^2-\inner{t^2}{u_0}u_0=t^2-\frac13$, as $t^2\perp u_1$ by symmetry, and
 $\int_{-1}^1(t^2-\frac13)^2=\frac8{45}$.
@@ -267,11 +269,39 @@ $\operatorname{Re}\inner{x-p}{k-p}\le0$.}
 \label{inner-products:fig:closest}
 \end{figure}
 
-The map $P_K\colon x\mapsto p$ is the \emph{metric projection} onto $K$. It is
-$1$-Lipschitz (\cref{inner-products:exr:convex-projections}), and for simple
-sets it has explicit formulas: onto the closed unit ball,
-$P_Kx=x/\max(1,\norm x)$; onto the cone of non-negative sequences in real
-$\ell^2$, $P_Kx=(\max(x_k,0))_k$. These projections are the building block
+The map $P_K\colon x\mapsto p$ is the \emph{metric projection} onto $K$.
+
+\begin{corollary}[Metric projections]
+\label{inner-products:cor:metric-projection}
+Let $K$ be a non-empty closed convex subset of a Hilbert space $H$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\norm{P_Kx-P_Ky}\le\norm{x-y}$ for all $x,y\in H$.
+  \item If $K$ is the closed ball of radius $r>0$ about $0$, then
+        $P_Kx=x$ for $\norm x\le r$ and $P_Kx=\frac r{\norm x}x$ otherwise.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) Let $p=P_Kx$ and $p'=P_Ky$. By the characterisation of
+\cref{inner-products:thm:closest}, $\operatorname{Re}\inner{x-p}{p'-p}\le0$
+and $\operatorname{Re}\inner{y-p'}{p-p'}\le0$. The sum of the two left
+sides is $\operatorname{Re}\inner{(x-y)-(p-p')}{p'-p}
+=\operatorname{Re}\inner{x-y}{p'-p}+\norm{p-p'}^2$, so
+$\norm{p-p'}^2\le\operatorname{Re}\inner{x-y}{p-p'}\le\norm{x-y}\norm{p-p'}$
+by Cauchy--Schwarz, and $\norm{p-p'}\le\norm{x-y}$.
+
+(ii) If $\norm x\le r$, then $x\in K$ and $p=x$. Otherwise let
+$u=\frac r{\norm x}x$, so $\norm u=r$ and $x-u=(\norm x-r)\frac u r$. For
+$\norm k\le r$,
+$\operatorname{Re}\inner{x-u}{k-u}=\frac{\norm x-r}r\bigl(\operatorname{Re}
+\inner uk-r^2\bigr)\le0$, since $\operatorname{Re}\inner uk\le\norm u\norm k
+\le r^2$; so $u=P_Kx$ by the characterisation.
+\end{proof}
+
+For other simple sets there are explicit formulas too: onto the cone of
+non-negative sequences in real $\ell^2$, $P_Kx=(\max(x_k,0))_k$
+(\cref{inner-products:exr:convex-projections}). These projections are the
+building block
 of projected gradient methods.
 
 \begin{theorem}[Projection theorem]
@@ -362,8 +392,13 @@ minimises $\sum_i(s_i-a-bt_i)^2=\norm{s-a\mathbf 1-bt}^2$ in $\R^m$, so
 $a\mathbf 1+bt$ is the projection of the data vector $s$ onto
 $\spn\{\mathbf 1,t\}$. The normal equations read
 $am+b\sum t_i=\sum s_i$ and $a\sum t_i+b\sum t_i^2=\sum t_is_i$. In
-$L^2[0,1]$, the same computation for $s(t)=t^2$ gives the best affine
-approximation $t-\frac16$ (\cref{inner-products:exr:least-squares}).
+$L^2[0,1]$, the same computation for $s(t)=t^2$, with
+$\inner11=1$, $\inner1t=\frac12$, $\inner tt=\frac13$, $\inner1{t^2}=\frac13$
+and $\inner t{t^2}=\frac14$, gives the normal equations
+$a+\frac b2=\frac13$ and $\frac a2+\frac b3=\frac14$; subtracting half the
+first from the second, $\frac b{12}=\frac1{12}$, so $b=1$ and $a=-\frac16$:
+the best affine approximation is $t-\frac16$
+(\cref{inner-products:exr:least-squares} computes the error).
 \end{example}
 
 \begin{figure}[ht]
@@ -432,7 +467,9 @@ $A^+=A^{-1}$; if $A$ is injective, $A^+=(A^*A)^{-1}A^*$.
 $\norm{Ax-y}$ is minimal iff $Ax$ is the point of $\Ran A$ nearest to $y$,
 that is $Ax=P_{\Ran A}y$, iff $y-Ax\perp\Ran A$, iff $A^*(y-Ax)=0$. The set
 of minimisers is $A^+y+\Ker A$, and since $A^+y\perp\Ker A$, Pythagoras gives
-$\norm{A^+y+k}^2=\norm{A^+y}^2+\norm k^2$. If $A$ is injective, $A^*A$ is
+$\norm{A^+y+k}^2=\norm{A^+y}^2+\norm k^2$. If $A$ is invertible, $\Ker
+A=\{0\}$ and $\Ran A=\K^m$, so $A^+y$ is the unique $x$ with $Ax=y$, that is
+$A^{-1}y$. If $A$ is injective, $A^*A$ is
 invertible (if $A^*Ax=0$ then $\norm{Ax}^2=0$) and the unique minimiser is
 $(A^*A)^{-1}A^*y$.
 \end{proof}
@@ -550,10 +587,13 @@ of a boundary value problem.
 Least squares regression is orthogonal projection of the vector of
 targets onto the span of the features, and the normal equations
 $A^*Ax=A^*y$ are the orthogonality conditions. In the overparameterised
-regime ($n>m$, more parameters than data), there are infinitely many
-interpolating solutions, and gradient descent on $\norm{Ax-y}^2$ started at
-$x=0$ stays in $\Ran A^*=(\Ker A)^\perp$ (every gradient $2A^*(Ax-y)$ lies
-there) and therefore converges to the minimum-norm interpolant $A^+y$: an
+regime ($n>m$, more parameters than data) with $A$ of rank $m$, every $y$ is
+in $\Ran A$ and there are infinitely many interpolating solutions. Gradient
+descent on $\norm{Ax-y}^2$ started at $x=0$ stays in $\Ran A^*=(\Ker
+A)^\perp$, since every gradient $2A^*(Ax-y)$ lies there. With a constant step
+small enough (below $1/\norm A^2$) it converges, and its limit is a solution
+of $A^*Ax=A^*y$ lying in $(\Ker A)^\perp$, that is the minimum-norm
+interpolant $A^+y$ (\cref{inner-products:prop:pseudoinverse}): an
 ``implicit regularisation'' that the projection theorem explains. In
 probability, the conditional expectation $\mathbb E[Y\mid X]$ of a square
 integrable $Y$ is the orthogonal projection of $Y$ onto the closed subspace
@@ -637,9 +677,10 @@ value.
 \label{inner-products:exr:convex-projections}
 Let $K$ be a non-empty closed convex subset of a Hilbert space.
 \begin{enumerate}[label=(\alph*)]
-  \item Show that $\norm{P_Kx-P_Ky}\le\norm{x-y}$.
-  \item Verify the formulas for $P_K$ given in the text for the closed unit
-        ball and for the non-negative cone of real $\ell^2$.
+  \item Show that $\norm{P_Kx-x}^2+\norm{P_Kx-k}^2\le\norm{x-k}^2$ for every
+        $k\in K$.
+  \item Verify the formula for $P_K$ given in the text for the non-negative
+        cone of real $\ell^2$.
 \end{enumerate}
 \end{exercise}
 

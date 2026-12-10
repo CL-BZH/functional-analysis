@@ -59,10 +59,13 @@ and at most countably many coefficients of $x$ are non-zero.
 \end{theorem}
 
 \begin{proof}
-$y=\sum_{i\in F}\inner x{e_i}e_i$ is the orthogonal projection of $x$ onto the
-span of the $e_i$, $i\in F$ (\cref{inner-products:sec:least-squares}, with
-Gram matrix $I$), and $\norm y^2=\sum_{i\in F}\abs{\inner x{e_i}}^2$ by
-Pythagoras. Since $x-y\perp y$, $\norm{x-y}^2=\norm x^2-\norm y^2$. A sum of
+Let $y=\sum_{i\in F}\inner x{e_i}e_i$ and $M=\spn\{e_i:i\in F\}$. For
+$j\in F$, $\inner{x-y}{e_j}=\inner x{e_j}-\inner x{e_j}=0$, so $x-y\perp M$.
+For $z\in M$, $y-z\in M$, so by Pythagoras
+$\norm{x-z}^2=\norm{x-y}^2+\norm{y-z}^2\ge\norm{x-y}^2$: $y$ is the point of
+$M$ nearest to $x$ (no completeness is needed). Also
+$\norm y^2=\sum_{i\in F}\abs{\inner x{e_i}}^2$ by Pythagoras, and since
+$x-y\perp y$, $\norm{x-y}^2=\norm x^2-\norm y^2$. A sum of
 non-negative terms over $I$ is the supremum of its finite partial sums, so
 it is at most $\norm x^2$. For each $n$, at most $n\norm x^2$ indices have
 $\abs{\inner x{e_i}}^2\ge\frac1n$, so the set of non-zero coefficients is a
@@ -90,7 +93,8 @@ $\inner{x-y}{e_j}=c_j-c_j=0$; as $x-y$ lies in the closed span of the $e_k$,
 it is $0$ (it is orthogonal to that span and in it).
 \end{proof}
 
-By Bessel, for every $x$ the series $\sum_k\inner x{e_k}e_k$ converges, to the
+In a Hilbert space $H$, by Bessel and \cref{orthonormal-bases:prop:series},
+for every $x$ the series $\sum_k\inner x{e_k}e_k$ converges, to the
 orthogonal projection of $x$ onto $M=\cspan\{e_k\}$: indeed $x-\sum_k\inner x
 {e_k}e_k$ is orthogonal to every $e_j$, hence to $M$. Whether this
 projection is $x$ itself depends on whether $M=H$.
@@ -263,7 +267,7 @@ gives
 \label{orthonormal-bases:lem:fejer-kernel}
 For $t\notin2\pi\Z$,
 \[
-  F_N(t)=\frac1{N+1}\biggl(\frac{\sin\frac{(N+1)t}2}{\sin\frac t2}\biggr)^2 .
+  F_N(t)=\frac1{N+1}\biggl(\frac{\sin\frac{(N+1)t}2}{\sin\frac t2}\biggr)^2 ,
 \]
 and $F_N(0)=\frac1{N+1}\sum_{n\le N}(2n+1)=N+1$. Hence $F_N\ge0$,
 $\frac1{2\pi}\int_{-\pi}^\pi F_N=1$, and for $0<\delta<\pi$,
@@ -318,8 +322,13 @@ Restrictions of elements of $\Cont(\mathbb T)$ are dense in
 $L^2(-\pi,\pi)$ (\cref{completeness-consequences:lem:periodic-dense}).
 By Fejér's theorem each of them is a uniform, hence $L^2$,
 limit of trigonometric polynomials, since $\norm g_2\le\norm g_\infty$. So
-the span of the $e_n$ is dense, and \cref{orthonormal-bases:thm:onb,%
-orthonormal-bases:thm:l2} apply (with $\Z$ in place of $\N$).
+the span of the $e_n$ is dense. Enumerate $\Z$ as $0,1,-1,2,-2,\dots$;
+then \cref{orthonormal-bases:thm:onb,orthonormal-bases:thm:l2} apply, with
+$\ell^2(\Z)$, the space of $(a_n)_{n\in\Z}$ with
+$\sum_n\abs{a_n}^2<\infty$, in place of $\ell^2$. The $S_Nf$ are the partial
+sums of odd length $2N+1$ of the series of
+\cref{orthonormal-bases:thm:onb}~(iii) in this enumeration, so
+$S_Nf\to f$.
 \end{proof}
 
 \begin{example}[The Basel problem]
@@ -374,7 +383,8 @@ does not overshoot, being an average of $f$ against a positive kernel.}
 \begin{remark}
 \Cref{completeness-consequences:thm:du-bois-reymond} and
 \cref{orthonormal-bases:thm:trig} are not in conflict: $L^2$ convergence says
-nothing about convergence at a given point. Carleson's theorem (1966) shows
+nothing about convergence at a given point. Carleson's theorem (L.~Carleson,
+\emph{Acta Math.}~116, 1966) shows
 that the Fourier series of every $f\in L^2(\mathbb T)$ converges almost
 everywhere; its proof is far beyond this book. For smooth functions the
 situation is simple: if $f\in\Cont^1(\mathbb T)$ the Fourier series converges
