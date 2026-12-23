@@ -3,106 +3,253 @@
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:sequential}
-Suppose the estimate fails for some compact
-$K$. Then for each $n$ (taking $C=N=n$)
-there is $\psi_n$ supported in $K$ with
-$\abs{\pair T{\psi_n}}>n\sum_{\abs\alpha\le n}
-\sup\abs{\partial^\alpha\psi_n}$. Let
-$\varphi_n=\psi_n/\pair T{\psi_n}$; then $\pair T{\varphi_n}=1$
-and $\sum_{\abs\alpha\le n}\sup\abs{\partial^\alpha\varphi_n}<\frac1n$.
-For each fixed $\alpha$
-and $n\ge\abs\alpha$, $\sup\abs{\partial^\alpha\varphi_n}<\frac1n$,
-so $\varphi_n\to0$ in
-$\mathcal D(\Omega)$ (all supports lie in
-$K$), while $\pair T{\varphi_n}=1\not\to0$.
+We argue by contradiction. Suppose that the estimate of
+Definition~\ref*{book-distributions:def:distribution} fails for some
+compact $K\subseteq\Omega$: no pair $(C,N)$ works. In particular, for each
+$n\ge1$ the pair $C=N=n$ does not work, so there is
+$\psi_n\in\mathcal D(\Omega)$ with $\supp\psi_n\subseteq K$ and
+\[
+  \abs{\pair T{\psi_n}}>n\sum_{\abs\alpha\le n}
+  \sup\abs{\partial^\alpha\psi_n} .
+\]
+The right-hand side is at least $0$, so $\pair T{\psi_n}\ne0$, and we may
+set $\varphi_n=\psi_n/\pair T{\psi_n}$. By linearity of $T$ and of the
+derivatives,
+\[
+  \pair T{\varphi_n}=1,\qquad
+  \sum_{\abs\alpha\le n}\sup\abs{\partial^\alpha\varphi_n}
+  =\frac{\sum_{\abs\alpha\le n}\sup\abs{\partial^\alpha\psi_n}}
+  {\abs{\pair T{\psi_n}}}<\frac1n .
+\]
+\emph{$\varphi_n\to0$ in $\mathcal D(\Omega)$.} All the supports lie in the
+fixed compact set $K$. Fix a multi-index $\alpha$. For $n\ge\abs\alpha$,
+the term $\sup\abs{\partial^\alpha\varphi_n}$ is one of the terms of the
+sum above, so $\sup\abs{\partial^\alpha\varphi_n}<\frac1n$; hence
+$\partial^\alpha\varphi_n\to0$ uniformly. This is the convergence of
+Definition~\ref*{book-distributions:def:test}.
+
+\emph{Conclusion.} By hypothesis $\pair T{\varphi_n}\to0$; but
+$\pair T{\varphi_n}=1$ for all $n$. This contradiction shows that the
+estimate holds on every compact set.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:pv}
-By the definitions of the product and of the principal value,
+\emph{$x\operatorname{pv}\frac1x=1$.} Let $\varphi\in\mathcal D(\R)$, with
+support in $[-R,R]$. The function $x\varphi(x)$ is again a test function,
+and by the definitions of the product by a smooth function and of the
+principal value,
 \[
   \pair{x\operatorname{pv}\tfrac1x}\varphi
   =\pair{\operatorname{pv}\tfrac1x}{x\varphi}
   =\lim_{\eps\to0}\int_{\abs x>\eps}\frac{x\varphi(x)}x\,dx
-  =\lim_{\eps\to0}\int_{\abs x>\eps}\varphi(x)\,dx=\int\varphi
-  =\pair1\varphi ,
+  =\lim_{\eps\to0}\int_{\abs x>\eps}\varphi(x)\,dx .
 \]
-so $x\operatorname{pv}\frac1x=1$.
-Next, $\log\abs x$ is locally
-integrable, and integrating by parts on $(\eps,\infty)$ and $(-\infty,-\eps)$,
+The integral over $\abs x>\eps$ differs from $\int_\R\varphi$ by
+$\int_{-\eps}^\eps\varphi$, which is at most $2\eps\sup\abs\varphi$ in
+absolute value. So the limit is $\int_\R\varphi=\pair1\varphi$, and
+$x\operatorname{pv}\frac1x=1$.
+
+\emph{$\log\abs x$ is a distribution.} It is locally integrable:
+$\int_{-1}^1\abs{\log\abs x}\,dx=2\int_0^1(-\log x)\,dx
+=2\bigl[x-x\log x\bigr]_0^1=2$, and $\log\abs x$ is continuous away from
+$0$.
+
+\emph{Its derivative.} By definition,
+$\pair{(\log\abs x)'}\varphi=-\int_\R\log\abs x\,\varphi'(x)\,dx$. For
+$\eps>0$, integrate by parts on each of the two intervals
+$[\eps,R]$ and $[-R,-\eps]$, on which $\log\abs x$ is smooth with
+derivative $\frac1x$, and use $\varphi(\pm R)=0$:
+\begin{align*}
+  -\int_\eps^R\log x\,\varphi'(x)\,dx
+  &=\log\eps\,\varphi(\eps)+\int_\eps^R\frac{\varphi(x)}x\,dx,\\
+  -\int_{-R}^{-\eps}\log\abs x\,\varphi'(x)\,dx
+  &=-\log\eps\,\varphi(-\eps)+\int_{-R}^{-\eps}\frac{\varphi(x)}x\,dx .
+\end{align*}
+Adding the two lines,
 \[
-  -\int_{\abs x>\eps}\log\abs
-  x\,\varphi'(x)\,dx=\log\eps\,\bigl(\varphi(\eps)-\varphi(-\eps)\bigr)
+  -\int_{\abs x>\eps}\log\abs x\,\varphi'(x)\,dx
+  =\log\eps\,\bigl(\varphi(\eps)-\varphi(-\eps)\bigr)
   +\int_{\abs x>\eps}\frac{\varphi(x)}x\,dx .
 \]
-(the boundary terms are $-\log\eps\,\varphi(-\eps)$ at $-\eps$ and
-$+\log\eps\,\varphi(\eps)$ at $\eps$). As
-$\abs{\varphi(\eps)-\varphi(-\eps)}\le2\eps\sup\abs{\varphi'}$, the first
-term is at most $2\eps\abs{\log\eps}\sup\abs{\varphi'}\to0$; and the
-left-hand side tends to $-\int\log\abs x\,\varphi'$ because $\log\abs x$ is
-locally integrable. Letting $\eps\to0$,
-\[
-  \pair{(\log\abs x)'}\varphi=-\int\log\abs x\,\varphi'
-  =\pair{\operatorname{pv}\tfrac1x}\varphi .
-\]
+Now let $\eps\to0$.
+\begin{itemize}
+  \item The left-hand side tends to $-\int_\R\log\abs x\,\varphi'(x)\,dx$:
+        the missing part $\int_{-\eps}^\eps\log\abs x\,\varphi'$ is at
+        most $\sup\abs{\varphi'}\int_{-\eps}^\eps\abs{\log\abs x}\,dx$,
+        which tends to $0$ because $\log\abs x$ is integrable near $0$.
+  \item By the mean value theorem,
+        $\abs{\varphi(\eps)-\varphi(-\eps)}\le2\eps\sup\abs{\varphi'}$; so
+        the first term on the right is at most
+        $2\eps\abs{\log\eps}\sup\abs{\varphi'}$, which tends to $0$.
+  \item The last term tends to $\pair{\operatorname{pv}\frac1x}\varphi$,
+        by the definition of the principal value.
+\end{itemize}
+Therefore
+$\pair{(\log\abs x)'}\varphi=\pair{\operatorname{pv}\frac1x}\varphi$ for
+every test function $\varphi$: the derivative of $\log\abs x$ is
+$\operatorname{pv}\frac1x$, not the function $\frac1x$, which is not a
+distribution on $\R$.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:a-delta}
-Since $\pair{\delta''}\psi=\psi''(0)$ and $\pair{\delta'}\psi=-\psi'(0)$,
+By the definition of the derivative of a distribution, applied once and
+twice to $\delta$,
+\[
+  \pair{\delta'}\psi=-\pair\delta{\psi'}=-\psi'(0),\qquad
+  \pair{\delta''}\psi=(-1)^2\pair\delta{\psi''}=\psi''(0) .
+\]
+Let $\varphi$ be a test function. The product $a\varphi$ is a test
+function, and by Leibniz's rule
+$(a\varphi)''=a\varphi''+2a'\varphi'+a''\varphi$. Hence
 \begin{align*}
   \pair{a\delta''}\varphi&=\pair{\delta''}{a\varphi}=(a\varphi)''(0)
   =a(0)\varphi''(0)+2a'(0)\varphi'(0)+a''(0)\varphi(0)\\
-  &=\pair{a(0)\delta''-2a'(0)\delta'+a''(0)\delta}\varphi .
+  &=a(0)\pair{\delta''}\varphi-2a'(0)\pair{\delta'}\varphi
+  +a''(0)\pair\delta\varphi ,
 \end{align*}
-For $a(x)=x$: $a(0)=0$, $a'(0)=1$, $a''(0)=0$, so $x\delta''=-2\delta'$. For
-$a(x)=x^2$: $a(0)=a'(0)=0$, $a''(0)=2$, so $x^2\delta''=2\delta$.
+which is the claim: $a\delta''=a(0)\delta''-2a'(0)\delta'+a''(0)\delta$.
+(Note the sign of the middle term: $\varphi'(0)=-\pair{\delta'}\varphi$.)
+
+For $a(x)=x$: $a(0)=0$, $a'(0)=1$ and $a''(0)=0$, so
+$x\delta''=-2\delta'$. For $a(x)=x^2$: $a(0)=0$, $a'(0)=0$ and
+$a''(0)=2$, so $x^2\delta''=2\delta$.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:fundamental}
-$u(x)=\frac12\int_{-\infty}^x(x-y)f(y)\,dy+\frac12\int_x^\infty(y-x)f(y)\,dy$.
-Differentiating
-under the integrals (the integrands vanish at $y=x$),
-$u'(x)=\frac12\int_{-\infty}^xf-\frac12\int_x^\infty f$,
-and then $u''(x)=\frac12f(x)+\frac12f(x)=f(x)$.
+Let the support of $f$ lie in $[-R,R]$; all the integrals below are over
+bounded intervals, and $f$ is continuous. Splitting the integral at
+$y=x$, where $\abs{x-y}$ changes its formula,
+\begin{align*}
+  2u(x)&=\int_{-R}^x(x-y)f(y)\,dy+\int_x^R(y-x)f(y)\,dy\\
+  &=x\int_{-R}^xf-\int_{-R}^xyf(y)\,dy+\int_x^Ryf(y)\,dy-x\int_x^Rf .
+\end{align*}
+Each term is differentiable, by the fundamental theorem of calculus and
+the product rule:
+\[
+  2u'(x)=\Bigl(\int_{-R}^xf+xf(x)\Bigr)-xf(x)-xf(x)
+  -\Bigl(\int_x^Rf-xf(x)\Bigr)
+  =\int_{-R}^xf-\int_x^Rf ,
+\]
+the four terms $\pm xf(x)$ cancelling. Differentiating once more,
+\[
+  2u''(x)=f(x)-\bigl(-f(x)\bigr)=2f(x) ,
+\]
+so $u$ is of class $\Cont^2$ and $u''=f$. This is the statement
+$u=E*f$ with $E=\frac12\abs x$, the fundamental solution of
+$\frac{d^2}{dx^2}$.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:tempered}
-\emph{Polynomials.} If $\abs{P(x)}\le C(1+\abs x)^k$, then
-$\abs{\int P\varphi}\le C\int\frac{dx}{1+x^2}\cdot\sup_x(1+x^2)(1+\abs
-x)^k\abs{\varphi(x)}$, which is
-bounded by a finite combination of the $p_{j,0}(\varphi)$, $j\le k+2$.
+We use $\int_\R\frac{dx}{1+x^2}=\pi$ and the seminorms
+$p_{k,m}(\varphi)=\sup_x\abs{x^k\varphi^{(m)}(x)}$ of
+Definition~\ref*{book-distributions:def:schwartz}; in particular
+$\sup_x(1+x^2)\abs{\varphi(x)}\le p_{0,0}(\varphi)+p_{2,0}(\varphi)$.
 
-\emph{$L^p$ functions.} By Hölder,
-$\abs{\int f\varphi}\le\norm f_p\norm\varphi_q$, and
-$\norm\varphi_q\le\norm{(1+x^2)^{-1}}_q\sup(1+x^2)\abs\varphi$
-(for $q=\infty$, just $\sup\abs\varphi$).
+\emph{Polynomials.} Let $P$ be a polynomial of degree $k$. There is $C$
+with $\abs{P(x)}\le C(1+\abs x^k)$ for all $x$ (each monomial satisfies
+$\abs x^j\le1+\abs x^k$ for $j\le k$). For $\varphi\in\mathcal S$,
+\[
+  \abs{\int P\varphi}
+  \le\int\frac{C(1+\abs x^k)(1+x^2)\abs{\varphi(x)}}{1+x^2}\,dx
+  \le C\pi\sup_x\bigl(1+\abs x^k+x^2+\abs x^{k+2}\bigr)\abs{\varphi(x)} ,
+\]
+and the supremum is at most
+$p_{0,0}(\varphi)+p_{k,0}(\varphi)+p_{2,0}(\varphi)+p_{k+2,0}(\varphi)$.
+This is the estimate that defines a tempered distribution, with
+$N=k+2$.
 
-\emph{$e^x$.} It is locally integrable,
-hence a distribution. Let $\theta\ge0$ be a
-test function supported in $[0,1]$ with $\int\theta>0$,
-and $\varphi_n(x)=\theta(x-n)e^{-x/2}$.
-Then $\pair{e^x}{\varphi_n}=\int\theta(x-n)e^{x/2}\,dx\ge e^{n/2}\int\theta$,
-while each
-$p_{k,m}(\varphi_n)\le C_{k,m}(n+1)^ke^{-n/2}$ (on $[n,n+1]$, the derivatives of
-$\theta(x-n)e^{-x/2}$ are bounded by a constant
-times $e^{-x/2}$). If $e^x$ extended to a
-tempered $T$, then
-$\abs{\pair T{\varphi_n}}\le C(n+1)^Ne^{-n/2}\to0$, a contradiction.
+\emph{$L^p$ functions.} Let $f\in L^p(\R)$ and let $q$ be the conjugate
+exponent, $\frac1p+\frac1q=1$. By Hölder's inequality,
+$\abs{\int f\varphi}\le\norm f_p\norm\varphi_q$, so it is enough to bound
+$\norm\varphi_q$ by seminorms. If $p=1$, then $q=\infty$ and
+$\norm\varphi_\infty=p_{0,0}(\varphi)$. If $p>1$, then $1\le q<\infty$ and
+\[
+  \norm\varphi_q^q=\int\frac{\bigl((1+x^2)\abs{\varphi(x)}\bigr)^q}
+  {(1+x^2)^q}\,dx
+  \le\Bigl(\sup_x(1+x^2)\abs{\varphi(x)}\Bigr)^q\int\frac{dx}{(1+x^2)^q}
+  \le\pi\bigl(p_{0,0}(\varphi)+p_{2,0}(\varphi)\bigr)^q ,
+\]
+because $(1+x^2)^q\ge1+x^2$. In both cases
+$\abs{\int f\varphi}\le\norm f_p\,\pi^{1/q}\bigl(p_{0,0}(\varphi)
++p_{2,0}(\varphi)\bigr)$ (with $\pi^{1/\infty}=1$).
+
+\emph{$e^x$ is a distribution.} It is continuous, hence locally
+integrable, and locally integrable functions define distributions
+(Example~\ref*{book-distributions:ex:examples}).
+
+\emph{$e^x$ is not tempered.} Let $\theta\ge0$ be a test function
+supported in $[0,1]$ with $\int\theta>0$ (for instance
+$\theta(x)=\rho(2x-1)$ with the bump $\rho$ of
+Lemma~\ref*{book-distributions:lem:bump}), and
+\[
+  \varphi_n(x)=\theta(x-n)e^{-x/2},
+\]
+a test function supported in $[n,n+1]$. On the one hand, as
+$e^{x/2}\ge e^{n/2}$ on $[n,n+1]$,
+\[
+  \pair{T_{e^x}}{\varphi_n}=\int e^x\theta(x-n)e^{-x/2}\,dx
+  =\int\theta(x-n)e^{x/2}\,dx\ge e^{n/2}\int\theta .
+\]
+On the other hand, by Leibniz's rule
+$\varphi_n^{(m)}(x)=\sum_{j=0}^m\binom mj\theta^{(j)}(x-n)
+\bigl(-\tfrac12\bigr)^{m-j}e^{-x/2}$, so on $[n,n+1]$
+\[
+  \abs{\varphi_n^{(m)}(x)}\le A_me^{-n/2},\qquad
+  A_m=\sum_{j=0}^m\binom mj\sup\abs{\theta^{(j)}} ,
+\]
+and $\abs x^k\le(n+1)^k$ there; hence
+$p_{k,m}(\varphi_n)\le A_m(n+1)^ke^{-n/2}$. Suppose now that some
+$T\in\mathcal S'(\R)$ agrees with $T_{e^x}$ on test functions, with the
+estimate $\abs{\pair T\varphi}\le C\sum_{k,m\le N}p_{k,m}(\varphi)$. Then
+\[
+  e^{n/2}\int\theta\le\abs{\pair T{\varphi_n}}
+  \le C(N+1)^2\max_{m\le N}A_m\,(n+1)^Ne^{-n/2} ,
+\]
+that is, $e^n\int\theta\le C(N+1)^2\max_{m\le N}A_m\,(n+1)^N$ for all
+$n$. This is impossible, since $e^n$ grows faster than any power of $n$.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:yukawa}
+\emph{The Fourier transform.} The function $e^{-\abs x}$ is integrable.
+Split the integral at $0$ and substitute $x\mapsto-x$ on the negative
+half-line:
 \[
-  \int_\R e^{-\abs x}e^{-ix\xi}\,dx=\int_0^\infty
-  e^{-x(1+i\xi)}\,dx+\int_0^\infty e^{-x(1-i\xi)}\,dx
-  =\frac1{1+i\xi}+\frac1{1-i\xi}=\frac2{1+\xi^2}.
+  \int_\R e^{-\abs x}e^{-ix\xi}\,dx
+  =\int_0^\infty e^{-x(1+i\xi)}\,dx+\int_0^\infty e^{-x(1-i\xi)}\,dx .
 \]
-So $u=\frac12e^{-\abs x}$ has $\hat u=\frac1{1+\xi^2}$,
-and $\widehat{-u''+u}=(\xi^2+1)\hat u=1=
-\hat\delta$; as the Fourier transform is
-injective on $\mathcal S'$, $-u''+u=\delta$.
-Directly: $u$ is continuous, $\Cont^1$ off $0$,
-with $u'=-\frac12\operatorname{sgn}(x)e^{-\abs x}$
-(no Dirac mass, since $u$ has no jump). $u'$
-jumps by $u'(0^+)-u'(0^-)=-\frac12-\frac12=-1$ at
-$0$, and off $0$ its derivative is
-$\frac12e^{-\abs x}=u$. By the jump rule $u''=u-\delta$,
-that is $-u''+u=\delta$.
+For $c=1\pm i\xi$, $\int_0^\infty e^{-cx}\,dx
+=\bigl[-\frac1ce^{-cx}\bigr]_0^\infty=\frac1c$, because
+$\abs{e^{-cx}}=e^{-x}\to0$. So
+\[
+  \widehat{e^{-\abs x}}(\xi)=\frac1{1+i\xi}+\frac1{1-i\xi}
+  =\frac{(1-i\xi)+(1+i\xi)}{1+\xi^2}=\frac2{1+\xi^2} .
+\]
+
+\emph{A fundamental solution.} Let $u=\frac12e^{-\abs x}$. It is
+integrable and bounded, hence a tempered distribution, and its Fourier
+transform is the function $\hat u=\frac1{1+\xi^2}$. Applying the rule
+$\widehat{T'}=i\xi\hat T$ twice gives
+$\widehat{u''}=(i\xi)^2\hat u=-\xi^2\hat u$; therefore
+\[
+  \widehat{-u''+u}=(\xi^2+1)\hat u=1=\hat\delta
+\]
+(Example~\ref*{book-distributions:ex:fourier}~(a)). The Fourier transform
+is a bijection of $\mathcal S'$, in particular injective; so
+$-u''+u=\delta$: $u$ is a fundamental solution of $-\frac{d^2}{dx^2}+1$.
+
+\emph{Directly, with the jump rule}
+(Example~\ref*{book-distributions:ex:derivatives}~(d)). For $x>0$,
+$u=\frac12e^{-x}$, with classical derivatives $u'=-\frac12e^{-x}$ and
+$u''=\frac12e^{-x}=u$; for $x<0$, $u=\frac12e^x$, with $u'=\frac12e^x$ and
+$u''=\frac12e^x=u$.
+\begin{itemize}
+  \item \emph{First derivative.} $u$ is continuous at $0$
+        ($u(0^+)=u(0^-)=\frac12$): no jump, so the distribution $u'$ is
+        the function $\{u'\}=-\frac12\operatorname{sgn}(x)e^{-\abs x}$,
+        without a Dirac mass.
+  \item \emph{Second derivative.} The function $u'$ jumps at $0$ by
+        $u'(0^+)-u'(0^-)=-\frac12-\frac12=-1$, and its classical
+        derivative away from $0$ is $u$. By the jump rule,
+        $u''=u+(-1)\delta=u-\delta$.
+\end{itemize}
+Hence $-u''+u=\delta$, as found with the Fourier transform.

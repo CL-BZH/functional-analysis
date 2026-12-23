@@ -21,61 +21,238 @@ controllable.
 
 % ---------------------------------------------------------------------
 \solution{optimal-control:exr:scalar}
-$H=x^2+u^2+pu$, so $\partial_uH=2u+p=0$, $p'=-\partial_xH=-2x$, $p(1)=0$. Then
-$x'=u=-p/2$ and $x''=-p'/2=x$, with $x(0)=1$ and $x'(1)=-p(1)/2=0$. So
-$x(t)=\cosh(1-t)/\cosh1$ and $u=x'=-\sinh(1-t)/\cosh1$. This is a
-linear--quadratic problem, whose cost is strictly convex in $u$, so the
-conditions, which give $I'(u)=0$, are sufficient
-(Proposition~\ref*{book-optimisation:prop:convex}), and this $u$ is the
-optimal control. Substituting
-$u=x'$, the problem is the free end point problem of
-Exercise~\ref*{book-optimisation:exr:free}, with the same solution and the same
-minimum $\tanh1$: the Pontryagin conditions are the Euler--Lagrange equation and
-the natural boundary condition $x'(1)=0$ in disguise.
+\emph{The setting.} In the notation of
+Section~\ref*{book-optimal-control:sec:pontryagin}, $n=m=1$, $T=1$,
+$f(\xi,\nu)=\nu$ (so $f_x=0$ is bounded and $f_u=1$), $x_0=1$ and
+$F(\xi,\nu,t)=\xi^2+\nu^2$. The Hamiltonian is
+\[
+  H(x,u,p,t)=F+pf=x^2+u^2+pu ,\qquad
+  \partial_xH=2x,\quad\partial_uH=2u+p,\quad\partial_pH=u .
+\]
+
+\emph{The Pontryagin conditions.} By
+Theorem~\ref*{book-optimal-control:thm:pontryagin}, an optimal control $u$,
+with state $x$ and costate $p$, satisfies
+\begin{align*}
+  &x'=\partial_pH=u,\quad x(0)=1;\qquad p'=-\partial_xH=-2x,\quad p(1)=0;\\
+  &\partial_uH=2u+p=0\ \text{ on }[0,1].
+\end{align*}
+
+\emph{Solving them.} The third condition gives $u=-\frac p2$. Then
+$x'=u=-\frac p2$, and differentiating once more,
+$x''=-\frac{p'}2=-\frac{-2x}2=x$. The boundary conditions are $x(0)=1$ and
+$x'(1)=-\frac{p(1)}2=0$. The solutions of $x''=x$ are
+$x(t)=a\cosh t+b\sinh t$, with $x(0)=a$ and
+$x'(1)=a\sinh1+b\cosh1$; so $a=1$ and $b=-\frac{\sinh1}{\cosh1}=-\tanh1$.
+By the addition formula
+$\cosh(1-t)=\cosh1\cosh t-\sinh1\sinh t$,
+\[
+  x(t)=\cosh t-\tanh1\,\sinh t=\frac{\cosh1\cosh t-\sinh1\sinh t}{\cosh1}
+  =\frac{\cosh(1-t)}{\cosh1} .
+\]
+Hence
+\[
+  u(t)=x'(t)=-\frac{\sinh(1-t)}{\cosh1},\qquad
+  p(t)=-2u(t)=\frac{2\sinh(1-t)}{\cosh1} .
+\]
+Check of the adjoint equation:
+$p'(t)=-\frac{2\cosh(1-t)}{\cosh1}=-2x(t)$ and $p(1)=2\sinh0/\cosh1=0$.
+
+\emph{This control is optimal.} The conditions are only necessary in
+general, so we check that $u$ is a minimiser. For this $u$, the function
+$p$ above is the costate of $u$, and $\partial_uH=2u+p=0$; so, by the
+formula of Theorem~\ref*{book-optimal-control:thm:pontryagin},
+$I'(u)v=\int_0^1\partial_uH\,v\,dt=0$ for every continuous $v$. The cost
+$I$ is convex on $\Cont[0,1]$: the state $x_v(t)=1+\int_0^tv$ is an affine
+function of the control $v$, and $(\xi,\nu)\mapsto\xi^2+\nu^2$ is convex.
+By Proposition~\ref*{book-optimisation:prop:convex}, a point where the
+derivative of a convex function vanishes is a global minimum: $u$ is an
+optimal control. It is the only one, because $I$ is strictly convex
+($\nu\mapsto\nu^2$ is).
+
+\emph{The minimal cost.} Since $u=x'$ and $x''=x$, the integrand is
+$x^2+x'^2=xx''+x'^2=(xx')'$; therefore
+\[
+  I(u)=\int_0^1(xx')'\,dt=x(1)x'(1)-x(0)x'(0)=0-1\cdot x'(0)
+  =\frac{\sinh1}{\cosh1}=\tanh1\approx0.762 .
+\]
+
+\emph{Comparison with Exercise~\ref*{book-optimisation:exr:free}.} A
+continuous control $u$ and its state are related by $x(t)=1+\int_0^tu$:
+the states are exactly the functions $x\in\Cont^1[0,1]$ with $x(0)=1$,
+and $u=x'$. Substituting, the problem is to minimise
+$\int_0^1(x^2+x'^2)\,dt$ over these $x$, with $x(1)$ free; this is
+Exercise~\ref*{book-optimisation:exr:free}, and we find the same
+minimiser $\cosh(1-t)/\cosh1$ and the same minimum $\tanh1$. The two sets
+of conditions are the same in different notation: with $p=-2x'$, the
+adjoint equation $p'=-2x$ is the Euler--Lagrange equation $x''=x$, and
+the final condition $p(1)=0$ is the natural boundary condition $x'(1)=0$.
 
 % ---------------------------------------------------------------------
 \solution{optimal-control:exr:riccati}
-With $p=Px$ and $x'=(A-BR^{-1}B^\top P)x$,
+\emph{The costate equation.} Let $P$ solve the Riccati equation
 \[
-  p'=P'x+Px'=\bigl(-PA-A^\top P+PBR^{-1}B^\top
-  P-Q\bigr)x+P\bigl(A-BR^{-1}B^\top P\bigr)x
-  =-A^\top p-Qx,
+  P'=-PA-A^\top P+PBR^{-1}B^\top P-Q,\qquad P(T)=0 ,
 \]
-and $p(T)=P(T)x(T)=0$. With $u=-R^{-1}B^\top p$, $x'=Ax+Bu$, and
-$\partial_uH=Ru+B^\top p=0$. So the conditions of
-Theorem~\ref*{book-optimal-control:thm:pontryagin} hold: $I'(u)=0$, and as the
-cost is convex, $u$ is the optimal control
-(Proposition~\ref*{book-optimisation:prop:convex}).
+let $x$ solve $x'=(A-BR^{-1}B^\top P)x$, and let $p=Px$. By the product
+rule, and then the two differential equations,
+\begin{align*}
+  p'&=P'x+Px'\\
+  &=\bigl(-PA-A^\top P+PBR^{-1}B^\top P-Q\bigr)x
+    +\bigl(PA-PBR^{-1}B^\top P\bigr)x\\
+  &=-A^\top Px-Qx=-A^\top p-Qx ,
+\end{align*}
+since the terms $\mp PAx$ and $\pm PBR^{-1}B^\top Px$ cancel. At the final
+time, $p(T)=P(T)x(T)=0$.
 
-For $A=0$, $B=Q=R=1$: $P'=P^2-1$, $P(T)=0$.
-The function $P(t)=\tanh(T-t)$ works,
-since $\frac d{dt}\tanh(T-t)=-(1-\tanh^2(T-t))$. The feedback law is
-$u(t)=-\tanh(T-t)\,x(t)$: strong correction far from the final time, none at the
-end.
+\emph{The conditions of the regulator.} Let $u=-R^{-1}B^\top p
+=-R^{-1}B^\top Px$, a continuous control. Then:
+\begin{itemize}
+  \item $x'=Ax-BR^{-1}B^\top Px=Ax+Bu$, so $x$ is the state of the control
+        $u$;
+  \item $p'=-A^\top p-Qx$ and $p(T)=0$, so $p$ is the costate of $u$ (here
+        $f_x=A$ and $F_x^\top=Qx$);
+  \item $Ru+B^\top p=-B^\top p+B^\top p=0$, that is,
+        $\partial_uH=(Ru+B^\top p)^\top=0$.
+\end{itemize}
+These are the three conditions written in the paragraph on the
+linear--quadratic regulator. By
+Theorem~\ref*{book-optimal-control:thm:pontryagin},
+$I'(u)v=\int_0^T\partial_uH\,v\,dt=0$ for all $v$; as the cost is convex
+(same paragraph), Proposition~\ref*{book-optimisation:prop:convex} shows
+that $u$ is an optimal control.
+
+\emph{The scalar case.} For $n=m=1$, $A=0$ and $B=Q=R=1$, the Riccati
+equation reads
+\[
+  P'=-0-0+P\cdot1\cdot1\cdot1\cdot P-1=P^2-1,\qquad P(T)=0 .
+\]
+To solve it, separate the variables: while $\abs P<1$,
+$\frac{P'}{1-P^2}=-1$, and $\frac{P'}{1-P^2}$ is the derivative of
+$\operatorname{artanh}P$; so $\operatorname{artanh}P(t)=c-t$, and
+$P(T)=0$ gives $c=T$. Hence
+\[
+  P(t)=\tanh(T-t) .
+\]
+Check: $\frac d{dt}\tanh(T-t)=-\bigl(1-\tanh^2(T-t)\bigr)=P(t)^2-1$, and
+$P(T)=\tanh0=0$. By
+Proposition~\ref*{book-optimal-control:prop:lqr} this is the only
+solution. The feedback law is
+\[
+  u(t)=-R^{-1}B^\top P(t)x(t)=-\tanh(T-t)\,x(t) :
+\]
+the gain $\tanh(T-t)$ is close to $1$ far from the final time and
+decreases to $0$ at $t=T$, where correcting the state no longer pays. The
+closed-loop equation $x'=-\tanh(T-t)x$, $x(0)=x_0$, has the solution
+$x(t)=x_0\frac{\cosh(T-t)}{\cosh T}$ (its derivative is
+$-x_0\frac{\sinh(T-t)}{\cosh T}=-\tanh(T-t)x(t)$); this is the example
+``The scalar regulator''
+(p.~\pageref*{book-optimal-control:ex:scalar-lqr} of the book).
 
 % ---------------------------------------------------------------------
 \solution{optimal-control:exr:gradient}
-Here $f(x,u)=-x+u$, $F=\frac12(x-1)^2$, so
-$H=\frac12(x-1)^2+p(-x+u)$. At $u=0$ the
-state is $x=0$. The adjoint equation is
-$p'=-\partial_xH=-(x-1)+p=p+1$, $p(1)=0$,
-whose solution is $p(t)=e^{t-1}-1$. The gradient is
-$\partial_uH=p$: $\nabla I(0)(t)=e^{t-1}-1<0$ for $t<1$. Increasing the control
-anywhere lowers the cost, more so early on, since the state then has longer to
-approach $1$.
+\emph{The setting.} Here $n=m=1$, $T=1$, $f(\xi,\nu)=-\xi+\nu$ (so
+$f_x=-1$ and $f_u=1$) and $F(\xi,\nu,t)=\frac12(\xi-1)^2$ (so
+$F_x=\xi-1$ and $F_u=0$). The Hamiltonian is
+\[
+  H(x,u,p,t)=\tfrac12(x-1)^2+p(-x+u),\qquad
+  \partial_xH=(x-1)-p,\quad\partial_uH=p .
+\]
+
+\emph{The adjoint equation.} For a control $u$ with state $x$, it is
+\[
+  p'=-\partial_xH=p-(x-1),\qquad p(1)=0 .
+\]
+
+\emph{At $u=0$.} The state solves $x'=-x$, $x(0)=0$, so $x=0$. The adjoint
+equation becomes $p'=p+1$, $p(1)=0$. The function $q=p+1$ satisfies
+$q'=q$, so $q(t)=ce^t$, and $q(1)=1$ gives $c=e^{-1}$:
+\[
+  p(t)=e^{t-1}-1 .
+\]
+By Theorem~\ref*{book-optimal-control:thm:pontryagin}, the $L^2$-gradient
+of $I$ at $u=0$ is the function $\partial_uH=p$:
+\[
+  \nabla I(0)(t)=e^{t-1}-1,\qquad
+  I'(0)v=\int_0^1\bigl(e^{t-1}-1\bigr)v(t)\,dt .
+\]
+
+\emph{Check without the adjoint.} By the variation of constants formula
+(with $A=-1$, $B=1$, $x_0=0$), the state of a control $v$ is
+$x_v(t)=\int_0^te^{-(t-s)}v(s)\,ds$, which is linear in $v$, with
+$\abs{x_v(t)}\le\norm v_\infty$. Expanding the square,
+\[
+  I(v)-I(0)=\frac12\int_0^1\bigl((x_v-1)^2-1\bigr)\,dt
+  =-\int_0^1x_v\,dt+\frac12\int_0^1x_v^2\,dt ,
+\]
+and the last term is at most $\frac12\norm v_\infty^2$. So the derivative
+at $0$ is the linear term:
+\[
+  I'(0)v=-\int_0^1x_v(t)\,dt
+  =-\int_0^1\!\!\int_0^te^{-(t-s)}v(s)\,ds\,dt
+  =-\int_0^1v(s)\int_s^1e^{-(t-s)}\,dt\,ds ,
+\]
+after exchanging the order of integration on the triangle
+$0\le s\le t\le1$. The inner integral is $1-e^{-(1-s)}$, so
+$I'(0)v=\int_0^1\bigl(e^{s-1}-1\bigr)v(s)\,ds$, as found above.
+
+\emph{Reading the result.} The gradient is negative on $[0,1)$: increasing
+the control anywhere lowers the cost, because it pushes the state from $0$
+towards the target $1$. The gradient is largest in absolute value at
+$t=0$ ($1-e^{-1}\approx0.632$) and vanishes at $t=1$: a push given early
+acts on the state for longer.
 
 % ---------------------------------------------------------------------
 \solution{optimal-control:exr:discrete}
-By backward induction, the optimal cost $V_k(x)$ from $x$ at step $k$ satisfies
-$V_N(x)=x^2$ and $V_k(x)=\min_u\bigl(x^2+u^2+V_{k+1}(x+u)\bigr)$. If
-$V_{k+1}(x)=p_{k+1}x^2$ with $p=p_{k+1}>0$,
-the function $u^2+p(x+u)^2$ is minimal at
-$u=-\frac p{1+p}x$, with value
-$\frac{p^2x^2}{(1+p)^2}+\frac{px^2}{(1+p)^2}=\frac p{1+p}x^2$.
-So $V_k(x)=p_kx^2$ with $p_k=1+\frac{p_{k+1}}{1+p_{k+1}}$,
-and the optimal feedback
-is $u_k=-\frac{p_{k+1}}{1+p_{k+1}}x_k$. The
-map $g(p)=1+\frac p{1+p}$ sends $[1,2]$ into
-itself with $\abs{g'(p)}=(1+p)^{-2}\le\frac14$, so it is a contraction, and the
-iterates converge to its fixed point, the positive root of $p^2-p-1=0$, that is
-$\frac{1+\sqrt5}2$.
+\emph{The recursion for the optimal cost.} For $0\le k\le N$ let $V_k(x)$
+be the least cost from the state $x$ at step $k$, that is, the minimum
+over $u_k,\dots,u_{N-1}$ of $\sum_{j=k}^{N-1}(x_j^2+u_j^2)+x_N^2$ with
+$x_k=x$. For $k=N$ there is nothing to choose: $V_N(x)=x^2$. For $k<N$,
+the cost is $x^2+u_k^2$ plus the cost from the state $x+u_k$ at step
+$k+1$; minimising first over $u_{k+1},\dots,u_{N-1}$ and then over
+$u_k=u$,
+\[
+  V_k(x)=\min_{u\in\R}\bigl(x^2+u^2+V_{k+1}(x+u)\bigr) .
+\]
+
+\emph{Induction.} We show by backward induction that $V_k(x)=p_kx^2$ with
+$p_k>0$. This holds for $k=N$ with $p_N=1$. Suppose
+$V_{k+1}(x)=px^2$ with $p=p_{k+1}>0$. The function
+\[
+  \phi(u)=u^2+p(x+u)^2
+\]
+is a quadratic polynomial in $u$ with leading coefficient $1+p>0$, so it
+has a unique minimum, at the zero of $\phi'(u)=2u+2p(x+u)$:
+\[
+  u=-\frac p{1+p}\,x,\qquad x+u=\frac x{1+p} .
+\]
+The minimal value is
+\[
+  \phi(u)=\frac{p^2x^2}{(1+p)^2}+\frac{px^2}{(1+p)^2}
+  =\frac{p(p+1)}{(1+p)^2}\,x^2=\frac p{1+p}\,x^2 .
+\]
+Therefore $V_k(x)=x^2+\frac p{1+p}x^2=p_kx^2$ with
+\[
+  p_k=1+\frac{p_{k+1}}{1+p_{k+1}}>0 ,
+\]
+and the optimal control at step $k$ is the feedback
+$u_k=-\frac{p_{k+1}}{1+p_{k+1}}\,x_k$.
+
+\emph{The limit.} Let $g(p)=1+\frac p{1+p}=2-\frac1{1+p}$, so that
+$p_k=g(p_{k+1})$ and $p_{N-j}=g^j(1)$ ($g$ applied $j$ times to
+$p_N=1$). The function $g$ is increasing, with $g(1)=\frac32$ and
+$g(2)=\frac53$, so it maps $[1,2]$ into $[1,2]$; and
+$g'(p)=\frac1{(1+p)^2}\le\frac14$ on $[1,2]$, so by the mean value theorem
+$\abs{g(p)-g(q)}\le\frac14\abs{p-q}$ there: $g$ is a contraction of
+$[1,2]$. Its fixed point solves $p=1+\frac p{1+p}$, that is
+$p(1+p)=1+2p$, or $p^2-p-1=0$; the positive root is the golden ratio
+$\phi_0=\frac{1+\sqrt5}2\approx1.618\in[1,2]$. Hence
+\[
+  \abs{p_{N-j}-\phi_0}=\abs{g^j(1)-g^j(\phi_0)}\le4^{-j}\abs{1-\phi_0}
+  \le4^{-j}\longrightarrow0\quad(j=N-k\to\infty) .
+\]
+With numbers: $p_N=1$, $p_{N-1}=1+\frac12=1.5$,
+$p_{N-2}=1+\frac{1.5}{2.5}=1.6$, $p_{N-3}=1+\frac{1.6}{2.6}\approx1.615$.
+Far from the final step the feedback gain $\frac{p_{k+1}}{1+p_{k+1}}$ is
+close to $\frac{\phi_0}{1+\phi_0}=\phi_0-1\approx0.618$ (the fixed point
+equation says $\frac{\phi_0}{1+\phi_0}=\phi_0-1$).
