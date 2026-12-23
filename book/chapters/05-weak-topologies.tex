@@ -717,20 +717,34 @@ Let $X$ be a reflexive Banach space.
 \end{theorem}
 
 \begin{proof}
-(i) For $x\in X$ and $\phi\in\dual X$, $(Jx)(\phi)=\phi(x)$. So
-$J\colon X\to X^{**}$ is a homeomorphism from the weak topology of $X$
-(initial for the maps $x\mapsto\phi(x)$) onto the weak$^*$ topology of
-$X^{**}=\dual{(\dual X)}$ (initial for the maps $\Phi\mapsto\Phi(\phi)$). It
-maps the closed unit ball of $X$ onto that of $X^{**}$, since $J$ is an onto
-isometry, and the latter is weak$^*$ compact by Banach--Alaoglu.
+(i) $X$ is reflexive, so $J\colon X\to X^{**}$ is a bijection. For $x\in X$
+and $\phi\in\dual X$, $(Jx)(\phi)=\phi(x)$; hence $J$ maps the basic weak
+neighbourhood $U(x_0;\phi_1,\dots,\phi_n;\eps)$ of $x_0$ in $X$ onto the set
+$\{\Phi\in X^{**}:\abs{\Phi(\phi_i)-(Jx_0)(\phi_i)}<\eps,\ i=1,\dots,n\}$,
+which is a basic weak$^*$ neighbourhood of $Jx_0$ in
+$X^{**}=\dual{(\dual X)}$, and every basic weak$^*$ neighbourhood is of
+this form. So $J$ is a homeomorphism from $X$ with the weak topology
+onto $X^{**}$ with the weak$^*$ topology. $J$
+maps the closed unit ball $B$ of $X$ onto the closed unit ball of $X^{**}$,
+since $J$ is an onto isometry, and the latter is weak$^*$ compact by
+Banach--Alaoglu (\cref{weak-topologies:thm:alaoglu}, applied to the normed
+space $\dual X$). Therefore $B$, its image under the homeomorphism
+$J^{-1}$, is weakly compact.
 
-(ii) Let $Y$ be a closed subspace and $\Phi\in Y^{**}$. The functional
-$\Psi(\phi)=\Phi(\phi|_Y)$ on $\dual X$ is in $X^{**}$, so $\Psi=Jx$ for
-some $x\in X$. If $x\notin Y$, \cref{hahn-banach:cor:distance} gives
-$\phi\in\dual X$ vanishing on $Y$ with $\phi(x)\ne0$; but
-$\phi(x)=\Psi(\phi)=\Phi(0)=0$. So $x\in Y$. Every $\psi\in\dual Y$ is the
-restriction of some $\phi\in\dual X$ (Hahn--Banach), and
-$\Phi(\psi)=\Psi(\phi)=\phi(x)=\psi(x)$. So $\Phi$ is evaluation at $x$.
+(ii) Let $Y$ be a closed subspace and $\Phi\in Y^{**}$; we must find
+$x\in Y$ with $\Phi=J_Yx$. The functional
+$\Psi(\phi)=\Phi(\phi|_Y)$ on $\dual X$ is linear, and
+$\abs{\Psi(\phi)}\le\norm\Phi\norm{\phi|_Y}\le\norm\Phi\norm\phi$; so
+$\Psi\in X^{**}$, and, $X$ being reflexive, $\Psi=Jx$ for
+some $x\in X$, that is, $\Phi(\phi|_Y)=\phi(x)$ for all $\phi\in\dual X$.
+First, $x\in Y$: if $x\notin Y$, then $\dist(x,Y)>0$ because $Y$ is closed,
+and \cref{hahn-banach:cor:distance} gives
+$\phi\in\dual X$ vanishing on $Y$ with $\phi(x)\ne0$; but then
+$\phi|_Y=0$ and $\phi(x)=\Phi(\phi|_Y)=\Phi(0)=0$, a contradiction.
+Second, $\Phi=J_Yx$: every $\psi\in\dual Y$ is the
+restriction $\phi|_Y$ of some $\phi\in\dual X$
+(\cref{hahn-banach:cor:normed}), and then
+$\Phi(\psi)=\Phi(\phi|_Y)=\phi(x)=\psi(x)=(J_Yx)(\psi)$, since $x\in Y$.
 
 (iii) Let $(x_n)$ be bounded and $Y=\cspan\{x_n\}$, a closed separable
 subspace (rational combinations of the $x_n$ are dense), reflexive by (ii).
@@ -760,12 +774,18 @@ then $f$ attains its minimum on $K$.
 \end{theorem}
 
 \begin{proof}
-Let $m=\inf_Kf\in[-\infty,\infty)$ and $(x_n)$ in $K$ with $f(x_n)\to m$.
-The sequence is bounded: either $K$ is, or an unbounded subsequence would
-have $f(x_{n_k})\to\infty$. By \cref{weak-topologies:thm:reflexive-compact}
-a subsequence converges weakly to some $x$, which lies in $K$ by Mazur's
-theorem. By \cref{weak-topologies:cor:wlsc}, $f(x)\le\liminf f(x_{n_k})=m$.
-So $m=f(x)$ is finite and attained.
+Let $m=\inf_Kf\in[-\infty,\infty)$ and $(x_n)$ in $K$ with $f(x_n)\to m$
+(a \emph{minimising sequence}).
+The sequence is bounded: either $K$ is, or, if $(x_n)$ were unbounded, a
+subsequence with $\norm{x_{n_k}}\to\infty$ would have
+$f(x_{n_k})\to\infty$ by coercivity, contradicting
+$f(x_{n_k})\to m<\infty$. By \cref{weak-topologies:thm:reflexive-compact}~(iii)
+a subsequence $(x_{n_k})$ converges weakly to some $x\in X$. The set $K$ is
+closed and convex, hence weakly closed by Mazur's theorem
+(\cref{weak-topologies:thm:mazur}); therefore $x\in K$. By
+\cref{weak-topologies:cor:wlsc}, $f(x)\le\liminf_kf(x_{n_k})=m$. As
+$f(x)\ge m$ by the definition of $m$, we get $f(x)=m$: the infimum is
+finite and attained at $x$.
 \end{proof}
 
 \begin{keyidea}[The direct method]
