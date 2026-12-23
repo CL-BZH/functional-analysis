@@ -3,10 +3,21 @@
 
 % ---------------------------------------------------------------------
 \solution{integral-equations:exr:green}
-$u(s)=(1-s)\int_0^stf(t)\,dt+s\int_s^1(1-t)f(t)\,dt$. Differentiating (the terms
-$\pm s(1-s)f(s)$ cancel), $u'(s)=-\int_0^stf+\int_s^1(1-t)f$, and then
-$u''(s)=-sf(s)-(1-s)f(s)=-f(s)$. Clearly $u(0)=u(1)=0$. For $f=1$,
-$u(s)=(1-s)\frac{s^2}2+s\frac{(1-s)^2}2=\frac{s(1-s)}2$, and indeed
+For $t\le s$, $\min(s,t)-st=t(1-s)$, and for $t\ge s$,
+$\min(s,t)-st=s(1-t)$. So
+$u(s)=(1-s)\int_0^stf(t)\,dt+s\int_s^1(1-t)f(t)\,dt$. Differentiating
+with the product rule and the fundamental theorem of calculus,
+\begin{align*}
+  u'(s)&=-\int_0^stf(t)\,dt+(1-s)sf(s)+\int_s^1(1-t)f(t)\,dt-s(1-s)f(s)\\
+  &=-\int_0^stf(t)\,dt+\int_s^1(1-t)f(t)\,dt ,
+\end{align*}
+and then
+$u''(s)=-sf(s)-(1-s)f(s)=-f(s)$. At $s=0$ the first term of $u$ is an
+integral over an empty interval and the second has the factor $s=0$; at
+$s=1$ the first has the factor $1-s=0$ and the second is an integral
+over an empty interval. So $u(0)=u(1)=0$. For $f=1$,
+$u(s)=(1-s)\frac{s^2}2+s\frac{(1-s)^2}2=\frac{s(1-s)}2\bigl(s+(1-s)\bigr)
+=\frac{s(1-s)}2$, and indeed
 $-u''=1$.
 
 % ---------------------------------------------------------------------
