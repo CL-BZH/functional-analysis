@@ -18,18 +18,32 @@ $K$), while $\pair T{\varphi_n}=1\not\to0$.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:pv}
-$\pair{x\operatorname{pv}\frac1x}\varphi=\pair{\operatorname{pv}\frac1x}
-{x\varphi}=\int\varphi$, so $x\operatorname{pv}\frac1x=1$.
-Finally, $\log\abs x$ is locally
+By the definitions of the product and of the principal value,
+\[
+  \pair{x\operatorname{pv}\tfrac1x}\varphi
+  =\pair{\operatorname{pv}\tfrac1x}{x\varphi}
+  =\lim_{\eps\to0}\int_{\abs x>\eps}\frac{x\varphi(x)}x\,dx
+  =\lim_{\eps\to0}\int_{\abs x>\eps}\varphi(x)\,dx=\int\varphi
+  =\pair1\varphi ,
+\]
+so $x\operatorname{pv}\frac1x=1$.
+Next, $\log\abs x$ is locally
 integrable, and integrating by parts on $(\eps,\infty)$ and $(-\infty,-\eps)$,
 \[
   -\int_{\abs x>\eps}\log\abs
   x\,\varphi'(x)\,dx=\log\eps\,\bigl(\varphi(\eps)-\varphi(-\eps)\bigr)
   +\int_{\abs x>\eps}\frac{\varphi(x)}x\,dx .
 \]
-The first term is $O(\eps\log\eps)\to0$; letting
-$\eps\to0$, $\pair{(\log\abs x)'}\varphi=
--\int\log\abs x\,\varphi'=\pair{\operatorname{pv}\frac1x}\varphi$.
+(the boundary terms are $-\log\eps\,\varphi(-\eps)$ at $-\eps$ and
+$+\log\eps\,\varphi(\eps)$ at $\eps$). As
+$\abs{\varphi(\eps)-\varphi(-\eps)}\le2\eps\sup\abs{\varphi'}$, the first
+term is at most $2\eps\abs{\log\eps}\sup\abs{\varphi'}\to0$; and the
+left-hand side tends to $-\int\log\abs x\,\varphi'$ because $\log\abs x$ is
+locally integrable. Letting $\eps\to0$,
+\[
+  \pair{(\log\abs x)'}\varphi=-\int\log\abs x\,\varphi'
+  =\pair{\operatorname{pv}\tfrac1x}\varphi .
+\]
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:a-delta}
