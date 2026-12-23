@@ -47,9 +47,26 @@ Let $X$ be a Banach space, $Y$ a normed space, and $\mathcal T\subseteq
 X$. Then $\sup_{T\in\mathcal T}\norm T<\infty$.
 \end{theorem}
 
-Completeness of $X$ is essential: on $c_{00}$ with $\norm\cdot_\infty$ the
-functionals $\phi_n(x)=nx_n$ are pointwise bounded (for each $x$, only
-finitely many are non-zero), but $\norm{\phi_n}=n$.
+\begin{intuition}
+The hypothesis is a bound for each $x$ separately, with a constant that
+may depend on $x$: $\norm{Tx}\le C_x$ for all $T\in\mathcal T$. The
+conclusion is one constant $C$ for all $x$ at once:
+$\norm{Tx}\le C\norm x$ for all $T\in\mathcal T$ and all $x\in X$. In the
+contrapositive form in which the principle is often used: if
+$\sup_{T\in\mathcal T}\norm T=\infty$, then there is a single $x\in X$ with
+$\sup_{T\in\mathcal T}\norm{Tx}=\infty$.
+\end{intuition}
+
+\begin{pitfall}[Completeness of $X$ is essential]
+On $c_{00}$ with $\norm\cdot_\infty$, let $\phi_n(x)=nx_n$. Each $\phi_n$ is
+a bounded functional: $\abs{\phi_n(x)}\le n\norm x_\infty$, with equality
+for $x=e_n$, so $\norm{\phi_n}=n$. The family is pointwise bounded: if
+$x\in c_{00}$ has $x_k=0$ for $k>m$, then $\phi_n(x)=0$ for $n>m$, so
+$\sup_n\abs{\phi_n(x)}=\max_{n\le m}n\abs{x_n}<\infty$. But
+$\sup_n\norm{\phi_n}=\infty$. On the complete space $c_0$ the same
+functionals are not pointwise bounded: for $x=(k^{-1/2})_k\in c_0$,
+$\phi_n(x)=n^{1/2}\to\infty$, as the principle predicts.
+\end{pitfall}
 
 \begin{corollary}[Weakly bounded sets are bounded]
 \label{completeness-consequences:cor:weakly-bounded}
@@ -64,9 +81,13 @@ hypothesis. By the principle $\sup_a\norm{Ja}<\infty$, and $\norm{Ja}=\norm a$
 (\cref{hahn-banach:thm:embedding}).
 \end{proof}
 
-Here $X$ need not be complete, since the principle is applied on $\dual X$.
+Here $X$ need not be complete, since the principle is applied on
+$\dual X$, which is always complete.
 In the other direction, a subset $B$ of $\dual X$ with $\sup_{\phi\in B}
-\abs{\phi(x)}<\infty$ for all $x$ is bounded when $X$ is a Banach space.
+\abs{\phi(x)}<\infty$ for all $x\in X$ is bounded when $X$ is a Banach
+space: this is \cref{completeness-consequences:thm:ubp} itself, for the
+family $\mathcal T=B\subseteq\Lin(X,\K)$. Here the completeness of $X$ is
+needed, as the pitfall above shows.
 
 \begin{theorem}[Banach--Steinhaus]
 \label{completeness-consequences:thm:banach-steinhaus}
@@ -78,13 +99,38 @@ $T\in\Lin(X,Y)$, and $\norm T\le\liminf_n\norm{T_n}$.
 \begin{proof}
 A convergent sequence is bounded, so $(T_nx)$ is bounded for each $x$, and
 the principle gives $M=\sup_n\norm{T_n}<\infty$. $T$ is linear as a pointwise
-limit of linear maps, and $\norm{Tx}=\lim_n\norm{T_nx}\le\liminf_n\norm{T_n}
-\norm x$.
+limit of linear maps:
+$T(x+\lambda y)=\lim_n(T_nx+\lambda T_ny)=Tx+\lambda Ty$. The norm is
+continuous, so $\norm{Tx}=\lim_n\norm{T_nx}$; and
+$\norm{T_nx}\le\norm{T_n}\norm x$ for every $n$, so, taking the lower limit
+of both sides,
+\[
+  \norm{Tx}=\lim_n\norm{T_nx}\le\Bigl(\liminf_n\norm{T_n}\Bigr)\norm x ,
+\]
+where $\liminf_n\norm{T_n}\le M<\infty$. Hence $T$ is bounded, with
+$\norm T\le\liminf_n\norm{T_n}$.
 \end{proof}
 
 The theorem does not say that $T_n\to T$ in norm; on $\ell^2$, the
 projections $P_n$ of \cref{operators:ex:strong} converge strongly to $I$
-with $\norm{I-P_n}=1$. Conversely, a uniform bound on the norms is what one
+with $\norm{I-P_n}=1$. The inequality $\norm T\le\liminf_n\norm{T_n}$ can
+be strict: the powers $L^n$ of the left shift on $\ell^2$ converge
+strongly to $T=0$, while $\norm{L^n}=1$ for all $n$
+(\cref{operators:exr:left-shift}).
+
+\begin{pitfall}[A pointwise limit of bounded operators on an incomplete
+space]
+On $c_{00}$ with $\norm\cdot_\infty$, the functionals
+$\psi_n(x)=\sum_{k\le n}x_k$ are bounded, with
+$\abs{\psi_n(x)}\le n\norm x_\infty$. For every $x\in c_{00}$ the sequence
+$(\psi_n(x))_n$ is eventually constant, equal to $\phi(x)=\sum_kx_k$. So
+$\psi_n\to\phi$ pointwise, and yet $\phi$ is not bounded
+(\cref{operators:ex:unbounded}~(b)). The conclusion of
+\cref{completeness-consequences:thm:banach-steinhaus} fails because
+$c_{00}$ is not complete.
+\end{pitfall}
+
+Conversely, a uniform bound on the norms is what one
 needs to pass from convergence on a dense set to convergence everywhere.
 
 \begin{proposition}[Convergence on a dense set]
@@ -102,8 +148,18 @@ Cauchy). Then for $m,n\ge N$,
   \norm{T_mx-T_nx}\le\norm{T_m(x-d)}+\norm{T_md-T_nd}+\norm{T_n(d-x)}
   <(2M+1)\eps .
 \]
+Here $\norm{T_m(x-d)}\le M\norm{x-d}<M\eps$, and likewise
+$\norm{T_n(d-x)}<M\eps$.
 So $(T_nx)$ is Cauchy, and converges since $Y$ is complete.
 \end{proof}
+
+The limit $Tx=\lim_nT_nx$ then defines a linear map with
+$\norm{Tx}\le M\norm x$, as in the proof of
+\cref{completeness-consequences:thm:banach-steinhaus}; so $T\in\Lin(X,Y)$.
+Together, the two results give the criterion that is used in practice:
+for Banach spaces $X$, $Y$ and $T_n\in\Lin(X,Y)$, the sequence $(T_nx)$
+converges for every $x\in X$ if and only if $\sup_n\norm{T_n}<\infty$ and
+$(T_nx)$ converges for every $x$ in some dense subset.
 
 This is the principle behind most convergence proofs for approximation
 schemes, for instance quadrature rules
@@ -131,9 +187,16 @@ Substituting the integral for $\hat f(n)$,
   D_N(t)=\sum_{n=-N}^Ne^{int}=\frac{\sin\bigl((N+\frac12)t\bigr)}
   {\sin(t/2)},
 \]
-the second expression for $D_N$, the \emph{Dirichlet kernel}, being obtained
-by summing the geometric progression $e^{-iNt}\sum_{k=0}^{2N}e^{ikt}$ (for
-$t\notin2\pi\Z$; at $t=0$, $D_N(0)=2N+1$).
+where $D_N$ is the \emph{Dirichlet kernel}. Its second expression is
+obtained by summing a geometric progression: for $t\notin2\pi\Z$,
+\[
+  D_N(t)=e^{-iNt}\sum_{k=0}^{2N}e^{ikt}
+  =e^{-iNt}\,\frac{e^{i(2N+1)t}-1}{e^{it}-1}
+  =\frac{e^{i(N+\frac12)t}-e^{-i(N+\frac12)t}}{e^{it/2}-e^{-it/2}}
+  =\frac{\sin\bigl((N+\frac12)t\bigr)}{\sin(t/2)} ,
+\]
+where the third expression is the second with numerator and denominator
+multiplied by $e^{-it/2}$. At $t=0$, $D_N(0)=2N+1$, the number of terms.
 
 \begin{lemma}[Lebesgue constants]
 \label{completeness-consequences:lem:lebesgue}
@@ -142,17 +205,25 @@ particular $L_N\to\infty$.
 \end{lemma}
 
 \begin{proof}
-$D_N$ is even, and $\abs{\sin(t/2)}\le t/2$ for $t\in[0,\pi]$, so
+$D_N$ is even, so $L_N=\frac1{2\pi}\int_{-\pi}^\pi\abs{D_N}
+=\frac1\pi\int_0^\pi\abs{D_N}$. For $t\in(0,\pi]$,
+$0<\sin(t/2)\le t/2$, so
+$\abs{D_N(t)}\ge\frac{\abs{\sin((N+\frac12)t)}}{t/2}$, and
 \[
   L_N=\frac1\pi\int_0^\pi\abs{D_N(t)}\,dt
   \ge\frac2\pi\int_0^\pi\frac{\abs{\sin((N+\frac12)t)}}t\,dt
   =\frac2\pi\int_0^{(N+\frac12)\pi}\frac{\abs{\sin u}}u\,du ,
 \]
-where we substituted $u=(N+\frac12)t$. On the interval
-$[(k-1)\pi,k\pi]$ the integrand is at least $\abs{\sin u}/(k\pi)$, and
-the integral of $\abs{\sin u}$ over that interval is $2$.
-Summing over $k=1,\dots,N$ gives the bound, and the harmonic series
-diverges.
+where we substituted $u=(N+\frac12)t$, for which $\frac{dt}t=\frac{du}u$.
+The interval of integration contains $[(k-1)\pi,k\pi]$ for $k=1,\dots,N$.
+On $[(k-1)\pi,k\pi]$ we have $\frac1u\ge\frac1{k\pi}$, and
+$\int_{(k-1)\pi}^{k\pi}\abs{\sin u}\,du=\int_0^\pi\sin u\,du=2$; therefore
+\[
+  L_N\ge\frac2\pi\sum_{k=1}^N\int_{(k-1)\pi}^{k\pi}\frac{\abs{\sin u}}u\,du
+  \ge\frac2\pi\sum_{k=1}^N\frac2{k\pi}=\frac4{\pi^2}\sum_{k=1}^N\frac1k .
+\]
+The partial sums of the harmonic series tend to $\infty$; hence
+$L_N\to\infty$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -213,7 +284,9 @@ $D_N^2\ge D_N^2-\eps^2=(\abs{D_N}-\eps)(\abs{D_N}+\eps)$;
 so $\norm{\phi_N}=L_N\to\infty$ (\cref{completeness-consequences:lem:lebesgue}).
 If $(\phi_N(f))_N$ were bounded for every
 $f$, the uniform boundedness principle on the Banach space $\Cont(\mathbb T)$
-would bound the $\norm{\phi_N}$.
+would give $\sup_N\norm{\phi_N}<\infty$, which is false. Therefore there
+is $f\in\Cont(\mathbb T)$ with $\sup_N\abs{\phi_N(f)}=\sup_N\abs{S_Nf(0)}
+=\infty$; an unbounded sequence does not converge.
 \end{proof}
 
 The proof shows more: the functions whose Fourier series is unbounded at
@@ -315,8 +388,12 @@ $\mathcal F\colon L^1(\mathbb T)\to c_0(\Z)$ is not onto.
 If it were, it would be a bounded bijection between Banach spaces, so by
 the bounded inverse theorem (\cref{completeness-consequences:cor:inverse})
 there would be $C$ with $\norm f_1\le C\norm{\hat f}_\infty$ for every $f$.
-But $\hat D_N(n)=1$ for $\abs n\le N$ and $0$ otherwise, so
-$\norm{\hat D_N}_\infty=1$, while $\norm{D_N}_1=L_N\to\infty$.
+But $D_N=\sum_{\abs m\le N}e^{imt}$ and
+$\frac1{2\pi}\int_{-\pi}^\pi e^{imt}e^{-int}\,dt$ equals $1$ if $m=n$ and $0$
+otherwise; so $\hat D_N(n)=1$ for $\abs n\le N$ and $0$ otherwise. Thus
+$\norm{\hat D_N}_\infty=1$, while $\norm{D_N}_1=L_N\to\infty$
+(\cref{completeness-consequences:lem:lebesgue}): no constant $C$ can
+satisfy $L_N\le C$ for all $N$.
 \end{proof}
 
 % =====================================================================
@@ -332,7 +409,43 @@ $\ball x\eps\subseteq U$, then $T(U)\supseteq Tx+\eps T(B_X)\supseteq
 \ball{Tx}{\eps\delta}$. Conversely, if $T$ is open, $T(B_X)$ is an open set
 containing $0$, so it contains some ball $\delta B_Y$.
 An open linear map is onto, since $T(X)$ contains a
-ball around $0$ and is a subspace.
+ball $\delta B_Y$ around $0$ and is a subspace: every $y\ne0$ is
+$\frac{2\norm y}\delta\cdot\frac{\delta y}{2\norm y}$, a multiple of an
+element of $\delta B_Y$ (\cref{completeness-consequences:fig:open}).
+
+\medskip\noindent\begin{minipage}{\linewidth}
+\noindent\begin{tikzpicture}[scale=1.25]
+  \draw[->, gray] (-2.1,0) -- (2.3,0);
+  \draw[->, gray] (0,-1.5) -- (0,1.6);
+  \draw[thick, bookexample, fill=bookexample!15, domain=0:360, samples=120,
+    smooth] plot ({1.4*cos(\x)+0.6*sin(\x)},{0.2*cos(\x)+0.8*sin(\x)});
+  \draw[thick, bookaccent, fill=bookaccent!20] (0,0) circle (0.6);
+  \node[bookexample] at (1.55,1.15) {$T(B_X)$};
+  \node[bookaccent] at (1.0,-1.1) {$\delta B_Y$};
+  \draw[bookaccent, thin] (0.8,-0.95) -- (0.3,-0.4);
+  \fill (0,0) circle (1pt);
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.25]
+  \draw[->, gray] (-2.1,0) -- (2.3,0);
+  \draw[->, gray] (0,-1.5) -- (0,1.6);
+  \draw[gray, dashed] (-2,-1) -- (2,1);
+  \draw[very thick, bookexample] (-1.414,-0.707) -- (1.414,0.707);
+  \node[bookexample] at (0.75,0.95) {$S(B_X)$};
+  \node[gray] at (-1.45,-1.15) {$\Ran S$};
+  \fill (0,0) circle (1pt);
+\end{tikzpicture}
+\captionof{figure}{What ``open'' means for a linear map, in $X=Y=\R^2$
+with the Euclidean norm; both panels show the image of the open unit ball
+$B_X$. Left: $T=\bigl(\begin{smallmatrix}1.4&0.6\\0.2&0.8
+\end{smallmatrix}\bigr)$ is onto, and $T(B_X)$ (orange ellipse) contains
+the ball $\delta B_Y$ with $\delta=0.6$ (blue disc). Right:
+$S=\bigl(\begin{smallmatrix}1&1\\0.5&0.5\end{smallmatrix}\bigr)$ is not
+onto; $S(B_X)$ (orange segment) lies in the line $\Ran S$ (dashed) and
+contains no ball of $Y$. The open mapping theorem says that in Banach
+spaces the left picture is the only possibility for a bounded surjection.}
+\label{completeness-consequences:fig:open}
+\end{minipage}\medskip
 
 \begin{theorem}[Open mapping theorem]
 \label{completeness-consequences:thm:open}
@@ -340,24 +453,45 @@ Let $X$, $Y$ be Banach spaces and $T\in\Lin(X,Y)$ onto. Then $T$ is open.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: $\cl{T(B_X)}$ contains a ball about $0$.} As $T$ is onto,
-$Y=\bigcup_n\cl{T(nB_X)}$, a countable union of closed sets. By Baire's
-theorem (\emph{Topology}, Chapter~10) one of them, $\cl{T(nB_X)}=n\cl{T(B_X)}$,
-has non-empty interior, hence so does $C=\cl{T(B_X)}$: say $\ball{y_0}r
-\subseteq C$. $C$ is convex and symmetric, as the closure of a convex
-symmetric set (\cref{normed-spaces:prop:metric}~(v)). If
-$\norm y<r$, then $y_0+y$ and $-y_0+y=-(y_0-y)$ are in
-$C$, so $y=\frac12(y_0+y)+\frac12(-y_0+y)\in C$. So $rB_Y\subseteq C$.
+\emph{Step 1: $\cl{T(B_X)}$ contains a ball about $0$.} Every $x\in X$ lies
+in $nB_X$ for $n>\norm x$, and $T$ is onto; so
+$Y=\bigcup_nT(nB_X)=\bigcup_n\cl{T(nB_X)}$, a countable union of closed
+sets. By Baire's theorem (\emph{Topology}, Chapter~10), applied in the
+complete space $Y$, one of them, $\cl{T(nB_X)}=n\,\cl{T(B_X)}$,
+has non-empty interior. Multiplication by $\frac1n$ is a homeomorphism of
+$Y$, so $C=\cl{T(B_X)}$ has non-empty interior too: say
+$\ball{y_0}r\subseteq C$. The set $T(B_X)$ is convex and symmetric, as the
+linear image of the convex symmetric set $B_X$; therefore, by
+\cref{normed-spaces:prop:metric}~(v), its closure $C$ is convex and
+symmetric. Let $\norm y<r$. Then $y_0+y\in\ball{y_0}r\subseteq C$, and
+$y_0-y\in\ball{y_0}r\subseteq C$, so $-y_0+y=-(y_0-y)\in C$ by symmetry. By
+convexity, $y=\frac12(y_0+y)+\frac12(-y_0+y)\in C$. So $rB_Y\subseteq C$.
+Multiplying by $s>0$, we get the scaled form that Step~2 uses:
+\[
+  srB_Y\subseteq\cl{T(sB_X)}\qquad\text{for every }s>0 .
+\]
+In words: every $y$ with $\norm y<sr$ can be approximated, as closely as
+we like, by some $Tx$ with $\norm x<s$.
 
 \emph{Step 2: removing the closure.} Let $\delta=r/2$ and $\norm y<\delta$.
-By Step~1 scaled by $\frac12$, $y\in\cl{T(\frac12B_X)}$, so there is
-$x_1\in\frac12B_X$ with $\norm{y-Tx_1}<\frac r4$. Then $y-Tx_1\in
-\cl{T(\frac14B_X)}$, so there is $x_2\in\frac14B_X$ with
-$\norm{y-Tx_1-Tx_2}<\frac r8$. Continuing, we get $x_k$ with $\norm{x_k}<2^{-k}$
+We build a solution $x$ of $Tx=y$ by successive corrections. By Step~1
+with $s=\frac12$, $y\in\cl{T(\frac12B_X)}$, so there is
+$x_1\in\frac12B_X$ with $\norm{y-Tx_1}<\frac r4$. By Step~1 with
+$s=\frac14$, the remainder $y-Tx_1$ is in
+$\cl{T(\frac14B_X)}$, so there is $x_2\in\frac14B_X$ with
+$\norm{y-Tx_1-Tx_2}<\frac r8$. Continuing by induction (at step $k$, apply
+Step~1 with $s=2^{-k}$ to the remainder $y-T(x_1+\dots+x_{k-1})$, of norm
+less than $r2^{-k}$), we get $x_k$ with $\norm{x_k}<2^{-k}$
 and $\norm{y-T(x_1+\dots+x_k)}<r2^{-k-1}$. The series $\sum_kx_k$ converges
 absolutely, hence converges in the Banach space $X$
 (\cref{normed-spaces:thm:series}), to some $x$ with $\norm x\le\sum_k
-\norm{x_k}<1$; by continuity $Tx=y$. So $\delta B_Y\subseteq T(B_X)$.
+\norm{x_k}<\sum_k2^{-k}=1$. By continuity of $T$,
+$Tx=\lim_kT(x_1+\dots+x_k)=y$. So $y\in T(B_X)$, and
+$\delta B_Y\subseteq T(B_X)$.
+
+Note where each hypothesis enters: the completeness of $Y$ in Step~1
+(Baire's theorem), the completeness of $X$ in Step~2 (the series
+converges), and the continuity of $T$ at the very end.
 \end{proof}
 
 \begin{corollary}[Bounded inverse theorem]
@@ -367,9 +501,12 @@ bounded.
 \end{corollary}
 
 \begin{proof}
-$T^{-1}$ is linear, and for $U$ open, $(T^{-1})^{-1}(U)=T(U)$ is open.
-Quantitatively, $\delta B_Y\subseteq T(B_X)$ gives $\norm{T^{-1}}\le
-\frac1\delta$.
+$T^{-1}$ is linear, and for $U$ open in $X$, the preimage of $U$ under
+$T^{-1}$ is $(T^{-1})^{-1}(U)=T(U)$, which is open by the open mapping
+theorem; therefore $T^{-1}$ is continuous. Quantitatively,
+$\delta B_Y\subseteq T(B_X)$ says that $\norm y<\delta$ implies
+$\norm{T^{-1}y}<1$; by homogeneity $\norm{T^{-1}y}\le\frac1\delta\norm y$
+for all $y$, that is $\norm{T^{-1}}\le\frac1\delta$.
 \end{proof}
 
 \begin{corollary}[Comparable complete norms are equivalent]
@@ -379,8 +516,10 @@ with $\norm x_a\le C\norm x_b$ for all $x$, the two norms are equivalent.
 \end{corollary}
 
 \begin{proof}
-The identity $(X,\norm\cdot_b)\to(X,\norm\cdot_a)$ is a bounded bijection;
-its inverse is bounded.
+The identity $(X,\norm\cdot_b)\to(X,\norm\cdot_a)$ is a bounded bijection
+between Banach spaces. By \cref{completeness-consequences:cor:inverse} its
+inverse is bounded: there is $C'$ with $\norm x_b\le C'\norm x_a$ for all
+$x$.
 \end{proof}
 
 \begin{lemma}[The induced map]
@@ -392,8 +531,8 @@ T,Y)$ with the same range as $T$ and $\norm{\tilde T}\le\norm T$.
 
 \begin{proof}
 $\Ker T$ is closed (\cref{operators:prop:kernel-range}), so $X/\Ker T$ is a
-normed space (\cref{normed-spaces:thm:quotient}). If $x+\Ker T=x'+\Ker T$,
-then $x-x'\in\Ker T$ and $Tx=Tx'$: $\tilde T$ is well defined, and it is
+normed space (\cref{normed-spaces:thm:quotient}). If $x+\Ker T=z+\Ker T$,
+then $x-z\in\Ker T$ and $Tx=Tz$: $\tilde T$ is well defined, and it is
 linear because $T$ is. $\tilde T(x+\Ker T)=0$ means $x\in\Ker T$, that is,
 $x+\Ker T=0$; so $\tilde T$ is injective, and its range is that of $T$.
 Finally, $\norm{\tilde T(x+\Ker T)}=\norm{T(x-m)}\le\norm T\norm{x-m}$ for
@@ -415,9 +554,10 @@ bijection of $X/\Ker T$ onto $Y$, and $X/\Ker T$ is a Banach space
 
 \begin{pitfall}
 Both spaces must be complete. The identity from $(\Cont[0,1],\norm\cdot_\infty)$
-to $(\Cont[0,1],\norm\cdot_1)$ is a bounded bijection whose inverse is not
-bounded; the target is not complete
-(\cref{completeness-consequences:exr:norms}).
+to $(\Cont[0,1],\norm\cdot_1)$ is a bounded bijection, since
+$\norm f_1\le\norm f_\infty$, whose inverse is not bounded: $f_n(t)=t^n$
+has $\norm{f_n}_1=\frac1{n+1}$ and $\norm{f_n}_\infty=1$. Here the target is
+not complete (\cref{completeness-consequences:exr:norms}).
 \end{pitfall}
 
 % =====================================================================
@@ -429,7 +569,20 @@ The \emph{graph} of a map $T\colon X\to Y$ is $G(T)=\{(x,Tx):x\in X\}\subseteq
 X\times Y$. If $T$ is continuous its graph is closed. For linear maps, the
 graph is a subspace, and it is closed exactly when: $x_n\to x$ and
 $Tx_n\to y$ imply $y=Tx$. This is weaker than continuity, which asks that
-$x_n\to x$ imply that $Tx_n$ converges, to $Tx$.
+$x_n\to x$ imply that $Tx_n$ converges, to $Tx$. Side by side, with the
+three statements (a)~$x_n\to x$, (b)~$(Tx_n)$ converges to some $y$,
+(c)~$y=Tx$:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$T$ is continuous & (a) implies (b) and (c) \\
+$T$ has closed graph & (a) and (b) together imply (c) \\
+\bottomrule
+\end{tabular}
+\end{center}
+To prove that a graph is closed, one may therefore \emph{assume} that
+$(Tx_n)$ converges, which is the hard part of a continuity proof; the
+theorem says that between Banach spaces this costs nothing.
 
 \begin{theorem}[Closed graph theorem]
 \label{completeness-consequences:thm:closed-graph}
@@ -444,6 +597,18 @@ to $X$ is linear, bijective and bounded ($\norm x\le\norm x+\norm{Tx}$). By
 the bounded inverse theorem there is $C$ with $\norm x+\norm{Tx}\le C\norm x$
 for all $x$; in particular $\norm{Tx}\le C\norm x$.
 \end{proof}
+
+\paragraph{How the theorem is used.} Let $(a_k)$ be a sequence of scalars
+such that $(a_kx_k)_k\in\ell^2$ for every $x\in\ell^2$. Then $(a_k)$ is
+bounded. Indeed, $Dx=(a_kx_k)_k$ is a linear map from $\ell^2$ to $\ell^2$,
+defined everywhere by hypothesis. Its graph is closed: if $x^{(n)}\to x$
+and $Dx^{(n)}\to y$ in $\ell^2$, then for each $k$ the coordinates
+converge (\cref{normed-spaces:prop:inclusions}): $x^{(n)}_k\to x_k$, so
+$a_kx^{(n)}_k\to a_kx_k$, and also $a_kx^{(n)}_k=(Dx^{(n)})_k\to y_k$;
+hence $y_k=a_kx_k$ for all $k$, that is $y=Dx$. By the closed graph
+theorem $D$ is bounded, and $\abs{a_k}=\norm{De_k}_2\le\norm D$ for all
+$k$. No estimate on $(a_k)$ was needed: boundedness came for free from the
+fact that $D$ is defined on all of the Banach space $\ell^2$.
 
 \begin{example}[Differentiation again]
 \label{completeness-consequences:ex:differentiation}
@@ -467,9 +632,35 @@ is a closed subspace $N$ with $X=M\oplus N$, that is, $M+N=X$ and $M\cap
 N=\{0\}$. A \emph{projection} is a linear $P\colon X\to X$ with $P^2=P$.
 \end{definition}
 
-If $X=M\oplus N$ algebraically, every $x$ is uniquely $x=m+n$, and
-$P_Mx=m$ is a projection with range $M$ and kernel $N$; conversely every
-projection $P$ gives $X=\Ran P\oplus\Ker P$, with $\Ran P=\Ker(I-P)$.
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.25]
+  \draw[thick, bookaccent] (-1.0,-0.2) -- (3.6,0.72) node[right] {$M$};
+  \draw[thick, bookexample] (-0.32,-0.8) -- (0.96,2.4) node[above] {$N$};
+  \draw[dashed, gray] (2,0.4) -- (2.6,1.9);
+  \draw[dashed, gray] (0.6,1.5) -- (2.6,1.9);
+  \fill (0,0) circle (1.3pt) node[below right] {$0$};
+  \fill (2.6,1.9) circle (1.3pt) node[above right] {$x=m+n$};
+  \fill[bookaccent] (2,0.4) circle (1.3pt) node[below] {$m=P_Mx$};
+  \fill[bookexample] (0.6,1.5) circle (1.3pt) node[left] {$n=x-P_Mx$};
+\end{tikzpicture}
+\captionof{figure}{The projection onto $M$ along $N$ in $X=\R^2=M\oplus N$,
+for two lines $M$ (blue) and $N$ (orange) through $0$. The point $x$ is
+the sum of $m\in M$ and $n\in N$, the two sides of the dashed
+parallelogram; $P_Mx=m$ is reached from $x$ by moving parallel to $N$. The
+lines need not be perpendicular, and then $\norm{P_M}$ can be larger than
+$1$ (\cref{completeness-consequences:exr:projections}).}
+\label{completeness-consequences:fig:projection}
+\end{minipage}\medskip
+
+If $X=M\oplus N$ algebraically, every $x$ is uniquely $x=m+n$ with $m\in M$
+and $n\in N$, and
+$P_Mx=m$ is a projection with range $M$ and kernel $N$, the
+\emph{projection onto $M$ along $N$}
+(\cref{completeness-consequences:fig:projection}). Conversely, let $P$ be a
+projection. First, $\Ran P=\Ker(I-P)$: if $x=Pz$, then $Px=P^2z=Pz=x$, so
+$(I-P)x=0$; and if $(I-P)x=0$, then $x=Px\in\Ran P$. Next,
+$X=\Ran P\oplus\Ker P$: every $x$ is $x=Px+(x-Px)$ with $Px\in\Ran P$ and
+$P(x-Px)=Px-P^2x=0$; and if $x\in\Ran P\cap\Ker P$, then $x=Px=0$.
 
 \begin{proposition}[Complemented subspaces and projections]
 \label{completeness-consequences:prop:projections}
@@ -499,13 +690,21 @@ Let $e_1,\dots,e_n$ be a basis of $M$ (or the given independent vectors,
 and $M$ their span), with coordinate functionals
 $f_i(\sum_ja_je_j)=a_i$, continuous on $M$ by
 \cref{operators:prop:finite-dim}. Extend them to $\phi_i\in\dual X$ by
-Hahn--Banach and put $Px=\sum_i\phi_i(x)e_i$: a bounded projection onto $M$
-(as $Pe_j=e_j$), so $X=M\oplus\Ker P$.
+Hahn--Banach (\cref{hahn-banach:cor:normed}); then
+$\phi_i(e_j)=f_i(e_j)=\delta_{ij}$. Put $Px=\sum_i\phi_i(x)e_i$. The map
+$P$ is linear and bounded, $\norm{Px}\le\sum_i\norm{\phi_i}\norm{e_i}\norm x$,
+its range lies in $M$, and $Pe_j=\sum_i\delta_{ij}e_i=e_j$, so $Pm=m$ for
+$m\in M$. Hence $P^2x=P(Px)=Px$: $P$ is a bounded projection with range
+$M$, so $X=M\oplus\Ker P$ with $\Ker P$ closed.
 
 Now let $\dim X/M=n$. Choose vectors $x_1,\dots,x_n$ whose classes form a
 basis of $X/M$, and let $N$ be their span.
 Then $\pi|_N\colon N\to X/M$ is a linear
-bijection, with $\pi$ the quotient map, so $X=M\oplus N$, and $N$ is closed,
+bijection, with $\pi$ the quotient map: it maps the spanning vectors
+$x_1,\dots,x_n$ of $N$ to a basis. Injectivity gives $M\cap N=\{0\}$ (if
+$x\in N$ and $\pi(x)=0$, then $x=0$), and surjectivity gives $M+N=X$ (for
+$x\in X$ choose $y\in N$ with $\pi(y)=\pi(x)$; then $x-y\in M$). So
+$X=M\oplus N$, and $N$ is closed,
 being finite-dimensional (\cref{normed-spaces:thm:finite-dim}). The
 projection onto $N$ along $M$ is $(\pi|_N)^{-1}\circ\pi$, bounded as a
 composition of bounded maps.
@@ -555,7 +754,10 @@ The diagonal operator $D(x_k)=(x_k/k)$ on $\ell^2$ is injective with dense
 range, but not bounded below: $\norm{De_k}=\frac1k$. By the theorem its
 range is not closed, and $D^{-1}$, defined on the range, is unbounded.
 Solving $Dx=y$ is \emph{ill-posed}: a perturbation of $y$ of size $\eps$ in
-the coordinate $k$ changes the solution by $k\eps$. The integral operators
+the coordinate $k$ changes the solution by $k\eps$, since
+$D^{-1}(\eps e_k)=k\eps e_k$: with $\eps=10^{-3}$ and $k=10^6$, an error of
+one thousandth in the data becomes an error of one thousand in the
+solution. The integral operators
 of \cref{ch:compact-operators} on infinite-dimensional spaces are never
 bounded below, so the equations $Kf=g$ they define are always ill-posed.
 \end{example}
