@@ -18,48 +18,73 @@ below: a contradiction.
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:not-compact}
 $Re_k=e_{k+1}$ and $Le_{k+1}=e_k$, and $\norm{e_j-e_k}_p=2^{1/p}$ for $j\ne k$
-($\norm{e_j-e_k}_\infty=1$), so the images of the bounded sequence $(e_k)$ have
-no convergent subsequence.
+($\norm{e_j-e_k}_\infty=1$). So the images under $R$ of the bounded sequence
+$(e_k)_{k\ge1}$, and the images under $L$ of the bounded sequence
+$(e_{k+1})_{k\ge1}$, are sequences whose terms are at mutual distance at
+least $1$: no subsequence is Cauchy, hence none converges. By
+Lemma~\ref*{book-compact-operators:lem:sequential}, $R$ and $L$ are not
+compact.
 
-If $\varphi\ne0$, there are $\delta>0$ and an interval $I$ with
-$\abs\varphi\ge\delta$ on $I$. Choose
-continuous $f_n$ with $\norm{f_n}_\infty=1$
-supported in disjoint subintervals of $I$.
-Then $\norm{\varphi f_n}_\infty\ge\delta$
-and, the supports being disjoint,
-$\norm{\varphi f_n-\varphi f_m}_\infty\ge\delta$
-for $n\ne m$. So $M_\varphi$ is not compact.
+$M_0=0$ is compact. If $\varphi\ne0$, choose $t_0$ with
+$\varphi(t_0)\ne0$ and let $\delta=\frac12\abs{\varphi(t_0)}$; by
+continuity there is a non-trivial interval $I$ with
+$\abs\varphi\ge\delta$ on $I$. Choose points $t_1<t_2<\cdots$ in $I$ and
+continuous ``tent'' functions $f_n$ with $0\le f_n\le1$, $f_n(t_n)=1$,
+and $f_n=0$ outside a small interval around $t_n$, these intervals being
+pairwise disjoint. Then $\norm{f_n}_\infty=1$, and for $n\ne m$,
+evaluating at $t_n$, where $f_m(t_n)=0$,
+\[
+  \norm{\varphi f_n-\varphi f_m}_\infty\ge\abs{\varphi(t_n)f_n(t_n)}
+  =\abs{\varphi(t_n)}\ge\delta .
+\]
+The bounded sequence $(f_n)$ has an image without Cauchy subsequence. So
+$M_\varphi$ is not compact.
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:closed-range}
 If $\Ran K$ is closed, it is a Banach space and $K\colon X\to\Ran K$ is a
-bounded surjection. By the open mapping theorem, $K(B_X)$ contains a ball
-$\delta B$ of $\Ran K$. As $K(B_X)$ is relatively compact, so is $\delta B$, so
-the closed unit ball of $\Ran K$ is compact, and $\Ran K$ is
-finite-dimensional by Riesz's theorem.
+bounded surjection between Banach spaces. By the open mapping theorem
+(Theorem~\ref*{book-completeness-consequences:thm:open}), $K(B_X)$
+contains a closed ball $\delta B$ of $\Ran K$, where $B$ is the closed
+unit ball of $\Ran K$ and $\delta>0$. The set $K(B_X)$ is relatively
+compact in $Y$, and its closure lies in the closed set $\Ran K$; so the
+closed subset $\delta B$ of this compact closure is compact. Hence
+$B=\delta^{-1}(\delta B)$ is compact, and $\Ran K$ is
+finite-dimensional by Riesz's theorem
+(Theorem~\ref*{book-normed-spaces:thm:finite-dim}~(iii)).
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:reflexive}
 Let $(x_n)$ be bounded. By
 Theorem~\ref*{book-weak-topologies:thm:reflexive-compact}~(iii), a subsequence
-converges weakly, and $T$ maps it to a norm-convergent sequence. So $T$ is
-compact.
+$(x_{n_k})$ converges weakly to some $x\in X$. By hypothesis
+$Tx_{n_k}\to Tx$ in norm. So every bounded sequence has a subsequence
+along which its image converges; by
+Lemma~\ref*{book-compact-operators:lem:sequential}, $T$ is compact.
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:hilbert-alternative}
-$\lambda-K=\lambda(I-L)$ with $L=\lambda^{-1}K$ compact, and
+Write $L$ for the operator $\lambda^{-1}K$ (in this solution $L$ is not
+the left shift). Then $\lambda-K=\lambda(I-L)$ with $L$ compact, and
 $L^*=\overline\lambda^{-1}K^*$, so
 $\overline\lambda-K^*=\overline\lambda(I-L^*)$.
 Hence $\Ker(\lambda-K)=\Ker(I-L)$, $\Ran(\lambda-K)=\Ran(I-L)$ and
 $\Ker(\overline\lambda-K^*)=\Ker(I-L^*)$. By
 Corollary~\ref*{book-compact-operators:cor:hilbert-alternative} applied to $L$,
 $\dim\Ker(\lambda-K)=\dim\Ker(\overline\lambda-K^*)$, so one is non-zero iff
-the other is, and $\Ran(\lambda-K)=\Ker(\overline\lambda-K^*)^\perp$.
+the other is: $\lambda$ is an eigenvalue of $K$ iff $\overline\lambda$ is
+an eigenvalue of $K^*$, and the eigenspaces have the same dimension. The
+same corollary gives $\Ran(\lambda-K)=\Ker(\overline\lambda-K^*)^\perp$;
+that is, $(\lambda-K)x=y$ has a solution iff
+$y\perp\Ker(\overline\lambda-K^*)$.
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:degenerate}
-A solution has the form $f=g+\mu(a+bs)$ with $a=\int_0^1f$ and
-$b=\int_0^1tf(t)\,dt$. Integrating against $1$ and $t$,
+Since $\int_0^1(1+st)f(t)\,dt=\int_0^1f+s\int_0^1tf(t)\,dt$, a solution
+has the form $f=g+\mu(a+bs)$ with $a=\int_0^1f$ and
+$b=\int_0^1tf(t)\,dt$. Integrating $f=g+\mu(a+bs)$ against $1$ and
+against $t$ gives $a=\int_0^1g+\mu(a+\frac b2)$ and
+$b=\int_0^1tg+\mu(\frac a2+\frac b3)$, that is
 \[
   (1-\mu)a-\tfrac\mu2b=\int_0^1g,\qquad
   -\tfrac\mu2a+\bigl(1-\tfrac\mu3\bigr)b=\int_0^1tg(t)\,dt .
