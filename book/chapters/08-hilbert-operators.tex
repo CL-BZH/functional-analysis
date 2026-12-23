@@ -55,30 +55,77 @@ bounded, and for $S,T\in\Lin(H,K)$, $R\in\Lin(K,L)$, $\lambda\in\K$:
 \end{theorem}
 
 \begin{proof}
-For fixed $y$, $x\mapsto\inner{Tx}y$ is a bounded linear functional on $H$,
-so by Riesz--Fréchet there is a unique $T^*y\in H$ with $\inner{Tx}y=
-\inner x{T^*y}$. Uniqueness gives the linearity of $T^*$: for all $x$,
+\emph{Definition of $T^*y$.} Fix $y\in K$. The map
+$\phi(x)=\inner{Tx}y$ is linear on $H$, and
+$\abs{\phi(x)}\le\norm{Tx}\norm y\le\norm T\norm y\norm x$, so
+$\phi\in\dual H$. By the Riesz--Fréchet theorem
+(\cref{inner-products:thm:riesz}) there is a unique vector of $H$, which we
+call $T^*y$, with $\inner{Tx}y=\inner x{T^*y}$ for all $x\in H$.
+
+All the other statements are proved in the same way: move $T$ across the
+inner product, then use that two vectors $u,v$ with
+$\inner xu=\inner xv$ for all $x$ are equal (testing against all vectors,
+\cref{inner-products:sec:inner}).
+
+\emph{Linearity.} For $y,z\in K$, $\lambda\in\K$ and all $x\in H$,
 \[
   \inner x{T^*y+\lambda T^*z}=\inner{Tx}y+\overline\lambda\inner{Tx}z
-  =\inner{Tx}{y+\lambda z},
+  =\inner{Tx}{y+\lambda z}=\inner x{T^*(y+\lambda z)} ;
 \]
-so $T^*(y+\lambda z)=T^*y+\lambda T^*z$. It gives the algebraic rules in the
-same way; for instance $\inner x{(RT)^*z}=\inner{RTx}z=\inner{Tx}{R^*z}=
-\inner x{T^*R^*z}$. Next, $\norm{T^*y}^2=\inner{TT^*y}y\le\norm T
-\norm{T^*y}\norm y$, so $\norm{T^*}\le\norm T$; then $T^{**}=T$ (from
-$\inner{T^*y}x=\overline{\inner x{T^*y}}=\inner y{Tx}$) gives the reverse
-inequality. Finally $\norm{T^*T}\le\norm T^2$, and
-$\norm{Tx}^2=\inner{T^*Tx}x\le\norm{T^*T}\norm x^2$.
+therefore $T^*(y+\lambda z)=T^*y+\lambda T^*z$.
+
+\emph{Boundedness.} For $y\in K$, take $x=T^*y$ in the defining identity:
+\[
+  \norm{T^*y}^2=\inner{T^*y}{T^*y}=\inner{TT^*y}y\le\norm T\norm{T^*y}\norm y .
+\]
+Dividing by $\norm{T^*y}$ (if it is not $0$) gives
+$\norm{T^*y}\le\norm T\norm y$. So $T^*$ is bounded and
+$\norm{T^*}\le\norm T$.
+
+\emph{Algebraic rules.} For $x\in H$, $y\in K$ and $z\in L$,
+\begin{align*}
+  \inner x{(S+T)^*y}&=\inner{Sx+Tx}y=\inner x{S^*y}+\inner x{T^*y}
+  =\inner x{(S^*+T^*)y},\\
+  \inner x{(\lambda T)^*y}&=\inner{\lambda Tx}y=\lambda\inner x{T^*y}
+  =\inner x{\overline\lambda T^*y},\\
+  \inner x{(RT)^*z}&=\inner{RTx}z=\inner{Tx}{R^*z}=\inner x{T^*R^*z} .
+\end{align*}
+The operator $T^{**}=(T^*)^*\colon H\to K$ is defined by
+$\inner{T^*y}x=\inner y{T^{**}x}$ for all $y\in K$, $x\in H$. As
+$\inner{T^*y}x=\overline{\inner x{T^*y}}=\overline{\inner{Tx}y}
+=\inner y{Tx}$, we get $T^{**}x=Tx$.
+
+\emph{Norms.} We have seen that $\norm{T^*}\le\norm T$. The same inequality
+for the operator $T^*$ reads $\norm{T^{**}}\le\norm{T^*}$, that is
+$\norm T\le\norm{T^*}$. Finally
+$\norm{T^*T}\le\norm{T^*}\norm T=\norm T^2$, and conversely, for $x\in H$,
+\[
+  \norm{Tx}^2=\inner{Tx}{Tx}=\inner x{T^*Tx}\le\norm{T^*T}\norm x^2 ,
+\]
+so $\norm T^2\le\norm{T^*T}$.
 \end{proof}
+
+\begin{intuition}
+The adjoint is the operator that lets $T$ jump from one side of an inner
+product to the other. Mind the direction: $T$ goes from $H$ to $K$ and
+$T^*$ comes back from $K$ to $H$; the inner product on the left of
+$\inner{Tx}y=\inner x{T^*y}$ is that of $K$, the one on the right that of
+$H$. Conjugating the identity gives $\inner{T^*y}x=\inner y{Tx}$: the jump
+works from either side. Clearly $I^*=I$.
+\end{intuition}
 
 The identity $\norm{T^*T}=\norm T^2$ makes $\Lin(H)$ a
 \emph{C$^*$-algebra}; it has no analogue for general Banach spaces. The
-Banach space adjoint $T'\colon\dual K\to\dual H$
+Banach space adjoint $T'\colon\dual K\to\dual H$, $T'\phi=\phi\circ T$,
 of \cref{hahn-banach:def:adjoint}
 and $T^*$ are related by the Riesz--Fréchet maps $\Phi_H\colon y\mapsto
-\inner\cdot y$: $\Phi_HT^*=T'\Phi_K$, since $(T'\inner\cdot y)(x)=\inner{Tx}y=
-\inner x{T^*y}$. Because the $\Phi$'s are conjugate-linear, $T\mapsto T^*$ is
-conjugate-linear while $T\mapsto T'$ is linear.
+\inner\cdot y$ of $H$ and $\Phi_K$ of $K$: for $y\in K$ and $x\in H$,
+\[
+  (T'\Phi_Ky)(x)=(\Phi_Ky)(Tx)=\inner{Tx}y=\inner x{T^*y}=(\Phi_HT^*y)(x) ,
+\]
+that is, $T'\Phi_K=\Phi_HT^*$. Because the maps $\Phi_H$, $\Phi_K$ are
+conjugate-linear, $T\mapsto T^*$ is conjugate-linear
+($(\lambda T)^*=\overline\lambda T^*$) while $T\mapsto T'$ is linear.
 
 \begin{proposition}[Kernels and ranges]
 \label{hilbert-operators:prop:ker-ran}
@@ -88,24 +135,99 @@ if and only if $T^*$ is, and then $(T^*)^{-1}=(T^{-1})^*$.
 \end{proposition}
 
 \begin{proof}
-$y\in\Ker T^*$ iff $\inner x{T^*y}=0$ for all $x$ iff $\inner{Tx}y=0$ for all
-$x$. The second formula follows from $M^{\perp\perp}=\cl M$
-(\cref{inner-products:cor:density}), and the others by exchanging $T$ and
-$T^*$. If $ST=I$ and $TS=I$, taking adjoints gives $T^*S^*=I$ and $S^*T^*=I$;
-the converse uses $T^{**}=T$.
+\emph{$\Ker T^*=(\Ran T)^\perp$.} A vector $y\in K$ is in $\Ker T^*$ iff
+$\inner x{T^*y}=0$ for all $x\in H$ (testing against all vectors), iff
+$\inner{Tx}y=0$ for all $x\in H$, iff $y\perp\Ran T$.
+
+\emph{$\cl{\Ran T}=(\Ker T^*)^\perp$.} Taking orthogonal complements in the
+first identity, $(\Ker T^*)^\perp=(\Ran T)^{\perp\perp}$; therefore, by
+\cref{inner-products:cor:density} applied to the subspace $\Ran T$,
+$(\Ker T^*)^\perp=\cl{\Ran T}$.
+
+\emph{The two other identities} are the first two applied to
+$T^*\in\Lin(K,H)$, whose adjoint is $T^{**}=T$.
+
+\emph{Inverses.} Let $T$ be invertible, with inverse $S\in\Lin(K,H)$:
+$ST=I_H$ and $TS=I_K$. Taking adjoints, with $(RT)^*=T^*R^*$ and $I^*=I$,
+gives $T^*S^*=I_H$ and $S^*T^*=I_K$. So $T^*$ is invertible, with inverse
+$S^*=(T^{-1})^*$. Conversely, if $T^*$ is invertible, then so is
+$T^{**}=T$, by what has just been proved.
 \end{proof}
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \draw[thick, bookaccent] (0,0) rectangle (4.4,3.0);
+  \draw[bookaccent] (0,1.2) -- (4.4,1.2);
+  \node[bookaccent] at (2.2,3.3) {$H$};
+  \node at (2.2,2.1) {$(\Ker T)^\perp=\cl{\Ran T^*}$};
+  \node at (2.2,0.6) {$\Ker T$};
+  \draw[thick, bookexample] (8.2,0) rectangle (12.6,3.0);
+  \draw[bookexample] (8.2,1.2) -- (12.6,1.2);
+  \node[bookexample] at (10.4,3.3) {$K$};
+  \node at (10.4,2.1) {$\cl{\Ran T}=(\Ker T^*)^\perp$};
+  \node at (10.4,0.6) {$\Ker T^*$};
+  \draw[thick, -{Stealth}] (4.5,2.45) -- node[above] {$T$} (8.1,2.45);
+  \draw[thick, -{Stealth}] (8.1,1.75) -- node[below] {$T^*$} (4.5,1.75);
+  \node (Z) at (6.3,0.6) {$0$};
+  \draw[gray, -{Stealth}] (4.5,0.6) -- node[above, font=\small] {$T$} (Z);
+  \draw[gray, -{Stealth}] (8.1,0.6) -- node[above, font=\small] {$T^*$} (Z);
+\end{tikzpicture}
+\captionof{figure}{The four subspaces of
+\cref{hilbert-operators:prop:ker-ran}. The space $H$ (blue box) is the
+orthogonal sum of $\Ker T$ and $(\Ker T)^\perp=\cl{\Ran T^*}$; the space $K$
+(orange box) is the orthogonal sum of $\Ker T^*$ and
+$(\Ker T^*)^\perp=\cl{\Ran T}$. The operator $T$ sends $\Ker T$ to $0$ and
+$H$ into the upper part of $K$; $T^*$ sends $\Ker T^*$ to $0$ and $K$ into
+the upper part of $H$.}
+\label{hilbert-operators:fig:four-subspaces}
+\end{minipage}\medskip
+
+\paragraph{How these identities are used.} Mostly in one of three forms.
+\begin{itemize}
+  \item \emph{$T^*$ is injective if and only if $\Ran T$ is dense}:
+        $\Ker T^*=\{0\}$ means $(\Ran T)^\perp=\{0\}$, which is density by
+        \cref{inner-products:cor:density}.
+  \item \emph{A recipe for surjectivity.} If $T$ is bounded below, then
+        $\Ran T$ is closed (\cref{operators:prop:kernel-range}); if moreover
+        $T^*$ is injective, $\Ran T$ is dense; hence $\Ran T=K$ and $T$ is a
+        bijection. This is the argument of the Lax--Milgram theorem
+        (\cref{inner-products:thm:lax-milgram}), and it will be used again
+        in \cref{hilbert-operators:prop:tikhonov}.
+  \item \emph{A necessary condition for solving $Tx=y$}: $y\perp\Ker T^*$.
+        When $\Ran T$ is closed the condition is also sufficient, since
+        then $\Ran T=(\Ker T^*)^\perp$. With numbers: for the symmetric
+        matrix $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ on $\R^2$,
+        $\Ker A^*=\Ker A=\spn\{(2,-1)\}$, so $Ax=y$ has a solution if and
+        only if $2y_1-y_2=0$; and indeed $\Ran A=\spn\{(1,2)\}$.
+\end{itemize}
+
+\begin{pitfall}[The closure cannot be removed]
+On $\ell^2$, the diagonal operator $D$ with entries $\frac1k$ equals its
+adjoint (\cref{hilbert-operators:ex:adjoints}~(b) below) and is injective.
+So $(\Ker D^*)^\perp=\{0\}^\perp=\ell^2$, and $\Ran D$ is dense; but
+$\Ran D\ne\ell^2$, since $(\frac1k)_k=Dx$ would force $x=(1,1,1,\dots)$,
+which is not in $\ell^2$. For this operator the condition $y\perp\Ker D^*$
+holds for every $y$ and does not make $Dx=y$ solvable.
+\end{pitfall}
 
 \begin{example}[Adjoints]
 \label{hilbert-operators:ex:adjoints}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item A matrix $A\in\K^{m\times n}$ has adjoint the conjugate transpose
-        $A^*$.
-  \item On $\ell^2$, the right and left shifts satisfy $R^*=L$, since
+  \item A matrix $A=(a_{ij})\in\K^{m\times n}$ has adjoint the conjugate
+        transpose $A^*=(\overline{a_{ji}})$: for $x\in\K^n$, $y\in\K^m$,
+        $\inner{Ax}y=\sum_i\sum_ja_{ij}x_j\overline{y_i}
+        =\sum_jx_j\overline{\sum_i\overline{a_{ij}}y_i}$. For instance
+        $A=\begin{pmatrix}1&i\\0&2\end{pmatrix}$ has
+        $A^*=\begin{pmatrix}1&0\\-i&2\end{pmatrix}$.
+  \item On $\ell^2$, the right shift $Rx=(0,x_1,x_2,\dots)$ and the left
+        shift $Lx=(x_2,x_3,\dots)$ satisfy $R^*=L$, since
         $\inner{Rx}y=\sum_{k\ge2}x_{k-1}\overline{y_k}=\sum_{k\ge1}x_k
-        \overline{y_{k+1}}=\inner x{Ly}$, and $L^*=R^{**}=R$;
-        the diagonal operator with entries $\lambda_k$ has adjoint the
-        diagonal operator with entries $\overline{\lambda_k}$.
+        \overline{y_{k+1}}=\inner x{Ly}$, and $L^*=R^{**}=R$. The diagonal
+        operator $D$ with bounded entries $\lambda_k$ has adjoint the
+        diagonal operator with entries $\overline{\lambda_k}$:
+        $\inner{Dx}y=\sum_k\lambda_kx_k\overline{y_k}
+        =\sum_kx_k\overline{\overline{\lambda_k}y_k}$.
   \item On $L^2(\mu)$, the multiplication operator $M_\varphi f=\varphi f$ by
         $\varphi\in L^\infty(\mu)$ is bounded with $\norm{M_\varphi}\le
         \norm\varphi_\infty$ (with equality when $\mu$ is $\sigma$-finite,
@@ -149,16 +271,53 @@ An operator $T\in\Lin(H)$ is
 An operator $V\in\Lin(H,K)$ is an \emph{isometry} if $V^*V=I$.
 \end{definition}
 
-Since $\inner{V^*Vx}y=\inner{Vx}{Vy}$, $V^*V=I$ holds iff $\inner{Vx}{Vy}=
-\inner xy$ for all $x$, $y$, and by polarisation
-(\cref{inner-products:sec:inner}) iff $\norm{Vx}=\norm x$ for all $x$.
+Since $\inner{V^*Vx}y=\inner{Vx}{Vy}$, the equality $V^*V=I$ holds iff
+$\inner{Vx}{Vy}=\inner xy$ for all $x$, $y$ (testing against all vectors),
+and by polarisation (\cref{inner-products:sec:inner}) iff
+$\norm{Vx}=\norm x$ for all $x$: the definition agrees with the earlier
+meaning of the word isometry. Here are the first relations between the
+classes, and the examples to keep in mind.
+\begin{itemize}
+  \item \emph{Self-adjoint and unitary operators are normal}: if $T^*=T$,
+        then $TT^*=T^2=T^*T$; if $T$ is unitary, $TT^*=I=T^*T$.
+  \item \emph{For any $T\in\Lin(H,K)$, the operator $T^*T\in\Lin(H)$ is
+        self-adjoint and positive}: $(T^*T)^*=T^*T^{**}=T^*T$, and
+        $\inner{T^*Tx}x=\inner{Tx}{Tx}=\norm{Tx}^2\ge0$.
+  \item \emph{Diagonal operators.} Let $D$ be the diagonal operator on
+        $\ell^2$ with bounded entries $\lambda_k$. Then $DD^*$ and $D^*D$
+        are both the diagonal operator with entries $\abs{\lambda_k}^2$:
+        $D$ is normal. It is self-adjoint iff every $\lambda_k$ is real,
+        unitary iff every $\abs{\lambda_k}=1$, and positive iff every
+        $\lambda_k\ge0$ (for the last one, $\inner{Dx}x=\sum_k\lambda_k
+        \abs{x_k}^2$, and $x=e_k$ gives $\lambda_k$).
+  \item \emph{The right shift} $R$ on $\ell^2$ is an isometry:
+        $R^*Rx=LRx=x$. But $RR^*x=RLx=(0,x_2,x_3,\dots)$, so $RR^*\ne I$:
+        $R$ is not unitary, and not normal.
+\end{itemize}
+The diagonal case suggests a useful analogy, in which operators are
+compared with complex numbers and the adjoint with complex conjugation:
 
-Self-adjoint and unitary operators are normal. Diagonal operators on $\ell^2$
-are normal; they are self-adjoint iff all $\lambda_k$ are real, unitary iff
-all $\abs{\lambda_k}=1$, positive iff all $\lambda_k\ge0$. The right shift is
-an isometry ($R^*R=LR=I$) but not unitary ($RR^*=RL\ne I$) and not normal.
-For any $T\in\Lin(H,K)$, $T^*T$ is self-adjoint and positive:
-$\inner{T^*Tx}x=\norm{Tx}^2$.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+class & definition & diagonal operator & number $z\in\C$\\
+\midrule
+self-adjoint & $T^*=T$ & all $\lambda_k\in\R$ & $\overline z=z$: real\\
+positive & $\inner{Tx}x\ge0$ & all $\lambda_k\ge0$ & $z\ge0$\\
+unitary & $T^*T=TT^*=I$ & all $\abs{\lambda_k}=1$ & $\overline zz=1$\\
+orthogonal projection & $P^2=P=P^*$ & all $\lambda_k\in\{0,1\}$
+  & $z\in\{0,1\}$\\
+normal & $T^*T=TT^*$ & any bounded $(\lambda_k)$ & any $z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent In the same spirit, when $\K=\C$ every $T\in\Lin(H)$ has a
+``real part'' and an ``imaginary part'': $T=A+iB$ with
+$A=\frac12(T+T^*)$ and $B=\frac1{2i}(T-T^*)$, both self-adjoint
+(indeed $B^*=\frac1{-2i}(T^*-T)=B$). The analogy has limits: numbers
+commute, operators do not, and a non-normal operator such as the right
+shift has no counterpart among numbers.
 
 \begin{proposition}[Quadratic forms]
 \label{hilbert-operators:prop:quadratic}
@@ -174,25 +333,45 @@ Let $T\in\Lin(H)$, $H$ a complex Hilbert space.
 \end{proposition}
 
 \begin{proof}
-(i) By sesquilinearity,
+(i) By sesquilinearity, for $k=0,\dots,3$,
 \[
   \inner{T(x+i^ky)}{x+i^ky}=\inner{Tx}x+\overline{i^k}\inner{Tx}y
   +i^k\inner{Ty}x+\inner{Ty}y .
 \]
-Multiply by $i^k$ and sum over $k=0,\dots,3$: the coefficients of
-$\inner{Tx}x$ and $\inner{Ty}y$ are $\sum_ki^k=0$, that of $\inner{Ty}x$ is
-$\sum_ki^{2k}=0$, and that of $\inner{Tx}y$ is $\sum_k\abs{i^k}^2=4$.
+Multiply by $i^k$ and sum over $k$. The coefficients of
+$\inner{Tx}x$ and $\inner{Ty}y$ are $\sum_ki^k=1+i-1-i=0$; that of
+$\inner{Ty}x$ is $\sum_ki^{2k}=1-1+1-1=0$; and that of $\inner{Tx}y$ is
+$\sum_ki^k\overline{i^k}=4$. This is the formula. If $\inner{Tz}z=0$ for all
+$z$, the formula gives $\inner{Tx}y=0$ for all $x,y$; hence $Tx=0$ for all
+$x$ (testing against all vectors).
 
-(ii) $\overline{\inner{Tx}x}=\inner x{Tx}=\inner{T^*x}x$, so $\inner{Tx}x$ is
-real for all $x$ iff $\inner{(T-T^*)x}x=0$ for all $x$, iff $T=T^*$ by (i).
+(ii) For every $x$,
+$\overline{\inner{Tx}x}=\inner x{Tx}=\inner{T^*x}x$. So $\inner{Tx}x$ is
+real for all $x$ iff $\inner{Tx}x=\inner{T^*x}x$ for all $x$, iff
+$\inner{(T-T^*)x}x=0$ for all $x$, iff $T-T^*=0$ by (i). A positive
+operator has $\inner{Tx}x\ge0$, in particular real; so it is self-adjoint.
 
-(iii) $\norm{Tx}^2-\norm{T^*x}^2=\inner{(T^*T-TT^*)x}x$, and $T^*T-TT^*$ is
-self-adjoint; apply (i).
+(iii) For every $x$, $\norm{Tx}^2=\inner{T^*Tx}x$ and
+$\norm{T^*x}^2=\inner{TT^*x}x$, so
+\[
+  \norm{Tx}^2-\norm{T^*x}^2=\inner{(T^*T-TT^*)x}x .
+\]
+By (i), this vanishes
+for all $x$ iff $T^*T-TT^*=0$. Then $Tx=0$ iff $\norm{Tx}=0$ iff
+$\norm{T^*x}=0$ iff $T^*x=0$: $\Ker T=\Ker T^*$.
 \end{proof}
 
-Over $\R$, (i) and (ii) fail: rotation by a right angle in $\R^2$ has
-$\inner{Tx}x=0$ for all $x$. In real Hilbert spaces one therefore requires
-positive operators to be self-adjoint as part of the definition.
+\begin{pitfall}[Over $\R$ the quadratic form does not determine the
+operator]
+On $\R^2$, let $T(x_1,x_2)=(-x_2,x_1)$, the rotation by a right angle. Then
+$\inner{Tx}x=-x_2x_1+x_1x_2=0$ for all $x$, although $T\ne0$: (i) fails.
+And $\inner{Tx}x$ is real (every number is), although
+$T^*=\begin{pmatrix}0&1\\-1&0\end{pmatrix}=-T\ne T$: (ii) fails. The proof
+of (i) uses the scalars $i^k$, which are not available. In real Hilbert
+spaces one therefore requires positive operators to be self-adjoint as part
+of the definition. For \emph{self-adjoint} operators the conclusion of (i)
+does hold over $\R$ as well: this follows from the next theorem.
+\end{pitfall}
 
 \begin{theorem}[Norm of a self-adjoint operator]
 \label{hilbert-operators:thm:sa-norm}
@@ -202,20 +381,51 @@ orthogonal.
 \end{theorem}
 
 \begin{proof}
-Let $m$ be the supremum; clearly $m\le\norm T$. For all $x$, $y$, using
-$\inner{Ty}x=\overline{\inner{Tx}y}$,
-\begin{align*}
-  4\operatorname{Re}\inner{Tx}y&=\inner{T(x+y)}{x+y}-\inner{T(x-y)}{x-y}\\
-  &\le m\bigl(\norm{x+y}^2+\norm{x-y}^2\bigr)=2m\bigl(\norm x^2+\norm y^2\bigr).
-\end{align*}
-(we used $\abs{\inner{Tz}z}\le m\norm z^2$, which holds for every $z$ by
-scaling). For $\norm x=1$ and $Tx\ne0$, take $y=Tx/\norm{Tx}$: then
-$\operatorname{Re}\inner{Tx}y=\norm{Tx}$ and $4\norm{Tx}\le4m$.
-So $\norm T\le m$. If $Tx=\lambda x$ with $x\ne0$, then $\lambda\norm x^2=
-\inner{Tx}x$ is real. If also $Ty=\mu y$ with $\mu\ne\lambda$, then
-$\lambda\inner xy=\inner{Tx}y=\inner x{Ty}=\overline\mu\inner xy=\mu\inner
-xy$, as $\mu$ is real; so $\inner xy=0$.
+\emph{The norm.} Let $m=\sup_{\norm x=1}\abs{\inner{Tx}x}$. For $\norm x=1$,
+$\abs{\inner{Tx}x}\le\norm{Tx}\norm x\le\norm T$, so $m\le\norm T$. By
+scaling, $\abs{\inner{Tz}z}\le m\norm z^2$ for every $z\in H$ (apply the
+definition of $m$ to $z/\norm z$). For all $x$, $y$, expanding and using
+$\inner{Ty}x=\inner y{Tx}=\overline{\inner{Tx}y}$,
+\[
+  \inner{T(x+y)}{x+y}-\inner{T(x-y)}{x-y}
+  =2\inner{Tx}y+2\inner{Ty}x=4\operatorname{Re}\inner{Tx}y .
+\]
+Therefore, by the parallelogram law,
+\[
+  4\operatorname{Re}\inner{Tx}y
+  \le m\bigl(\norm{x+y}^2+\norm{x-y}^2\bigr)
+  =2m\bigl(\norm x^2+\norm y^2\bigr).
+\]
+Let $\norm x=1$ with $Tx\ne0$, and take $y=Tx/\norm{Tx}$, a unit vector
+with $\inner{Tx}y=\norm{Tx}$. The inequality reads
+$4\norm{Tx}\le2m(1+1)$, that is $\norm{Tx}\le m$; this also holds if
+$Tx=0$. Hence $\norm T\le m$.
+
+\emph{Eigenvalues.} If $Tx=\lambda x$ with $x\ne0$, then
+$\lambda\norm x^2=\inner{Tx}x=\inner x{Tx}=\overline{\inner{Tx}x}$ is real,
+so $\lambda$ is real. If also $Ty=\mu y$ with $\mu\ne\lambda$, then, as
+$\mu$ is real,
+$\lambda\inner xy=\inner{Tx}y=\inner x{Ty}=\overline\mu\inner xy
+=\mu\inner xy$; so $(\lambda-\mu)\inner xy=0$ and $\inner xy=0$.
 \end{proof}
+
+In particular, \emph{a self-adjoint operator $T$ with $\inner{Tx}x=0$ for
+all $x$ is $0$, over $\R$ as over $\C$}: its norm is $m=0$. With numbers:
+the real symmetric matrix $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ has
+$\inner{Ax}x=2x_1^2+2x_1x_2+2x_2^2=2\norm x^2+2x_1x_2$; on the unit circle
+$\abs{2x_1x_2}\le x_1^2+x_2^2=1$, with $2x_1x_2=1$ at
+$x=\frac1{\sqrt2}(1,1)$, so $\inner{Ax}x$ ranges over $[1,3]$ and
+$\norm A=3$, the larger of the two eigenvalues $1$ and $3$, whose
+eigenvectors $(1,-1)$ and $(1,1)$ are orthogonal.
+
+\begin{pitfall}[The norm formula needs self-adjointness]
+On $\C^2$, let $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, so
+$Nx=(x_2,0)$. Then $\norm N=1$ ($\norm{Nx}=\abs{x_2}\le\norm x$, with
+equality for $x=e_2$), but
+$\abs{\inner{Nx}x}=\abs{x_2\overline{x_1}}\le\frac12(\abs{x_1}^2
++\abs{x_2}^2)=\frac12$ for $\norm x=1$: the supremum of the quadratic form
+is $\frac12$, not $\norm N$.
+\end{pitfall}
 
 \begin{proposition}[Unitary operators]
 \label{hilbert-operators:prop:unitary}
@@ -225,15 +435,33 @@ orthonormal basis of $H$ onto an orthonormal basis of $K$.
 \end{proposition}
 
 \begin{proof}
-A unitary $U$ is an isometry ($\norm{Ux}^2=\inner{U^*Ux}x$) and onto
-($UU^*=I$). An isometry onto $K$ is a bijection with $U^*U=I$, so
-$U^*=U^{-1}$ and $UU^*=I$. An isometry preserves inner products, so maps an
-orthonormal basis $(e_i)$ to an orthonormal family whose closed span is
-$\cl{U(\spn\{e_i\})}=\cl{U(H)}$; this is $K$ iff $U$ is onto ($U(H)$ is
-closed, being complete). Conversely, if $(Ue_i)$ is an orthonormal basis of
-$K$, $U$ maps $\sum_ic_ie_i$ to $\sum_ic_iUe_i$, which is isometric by Parseval
-and onto.
+\emph{Unitary $\Rightarrow$ isometry onto.} If $U^*U=I_H$, then
+$\norm{Ux}^2=\inner{U^*Ux}x=\norm x^2$; and if $UU^*=I_K$, every $y\in K$ is
+$y=U(U^*y)$, so $U$ is onto.
+
+\emph{Isometry onto $\Rightarrow$ unitary.} An isometry onto $K$ is a
+bijection with $U^*U=I_H$. Composing with $U^{-1}$ on the right,
+$U^*=U^{-1}$; hence $UU^*=UU^{-1}=I_K$.
+
+\emph{Isometry onto $\Rightarrow$ bases go to bases.} An isometry
+preserves inner products, so it maps an orthonormal basis $(e_i)$ of $H$ to
+an orthonormal family $(Ue_i)$ of $K$. The closed span of this family
+contains $U(\spn\{e_i\})$, hence, $U$ being continuous and $\spn\{e_i\}$
+dense in $H$, it contains $U(H)=K$. So $(Ue_i)$ is an orthonormal basis.
+
+\emph{One basis goes to a basis $\Rightarrow$ isometry onto.} Let $(e_i)$
+be an orthonormal basis of $H$ such that $(Ue_i)$ is an orthonormal basis
+of $K$. Every $x\in H$ is $x=\sum_ic_ie_i$ with $c_i=\inner x{e_i}$ (a sum
+over the countably many non-zero coefficients). As $U$ is linear and
+continuous, $Ux=\sum_ic_iUe_i$, and by Parseval's identity in $K$ and in
+$H$, $\norm{Ux}^2=\sum_i\abs{c_i}^2=\norm x^2$. And $U$ is onto: every
+$y\in K$ is $y=\sum_id_iUe_i$ with $\sum_i\abs{d_i}^2<\infty$, and then
+$y=U\bigl(\sum_id_ie_i\bigr)$.
 \end{proof}
+
+In finite dimension an isometry of $H$ into itself is injective, hence
+onto, hence unitary. In infinite dimension this fails: the right shift on
+$\ell^2$ is an isometry whose range $\{x:x_1=0\}$ is not the whole space.
 
 \begin{example}[Unitary operators]
 \label{hilbert-operators:ex:unitary}
@@ -253,10 +481,16 @@ $e^{iA}$ for self-adjoint $A$ (\cref{hilbert-operators:sec:quantum}).
 % =====================================================================
 
 For self-adjoint $S$, $T$ we write $S\le T$ if $T-S\ge0$. This is a partial
-order: reflexivity and transitivity are clear, and if $S\le T\le S$, then
-$\inner{(T-S)x}x=0$ for all $x$, so $T-S=0$ by
-\cref{hilbert-operators:thm:sa-norm};
-$0\le T\le I$ means $0\le\inner{Tx}x\le\norm x^2$.
+order on self-adjoint operators. It is reflexive ($T-T=0\ge0$) and
+transitive (if $S\le T$ and $T\le V$, then
+$\inner{(V-S)x}x=\inner{(V-T)x}x+\inner{(T-S)x}x\ge0$). It is antisymmetric:
+if $S\le T$ and $T\le S$, then $\inner{(T-S)x}x$ is both $\ge0$ and
+$\le0$, so it is $0$ for all $x$; as $T-S$ is self-adjoint, $T-S=0$ by
+\cref{hilbert-operators:thm:sa-norm}. For instance
+$0\le T\le I$ means $0\le\inner{Tx}x\le\norm x^2$ for all $x$. The order is
+only partial: $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ and
+$\begin{pmatrix}0&0\\0&1\end{pmatrix}$ are not comparable, their difference
+having the quadratic form $\abs{x_1}^2-\abs{x_2}^2$, which takes both signs.
 
 \begin{proposition}[Cauchy--Schwarz for positive operators]
 \label{hilbert-operators:prop:positive-cs}
@@ -266,14 +500,36 @@ $\norm A=\sup_{\norm x=1}\inner{Ax}x$, and $Ax=0$ iff $\inner{Ax}x=0$.
 \end{proposition}
 
 \begin{proof}
-$[x,y]=\inner{Ax}y$ is a sesquilinear form with $[x,x]\ge0$ and
-$[y,x]=\overline{[x,y]}$, and the proof of the Cauchy--Schwarz inequality
-(\cref{inner-products:thm:cs}) only uses these properties (when $[y,y]=0$,
-expand $[x+ty,x+ty]\ge0$ for real $t$ of both signs to get $\operatorname{Re}
-[x,y]=0$, and similarly $\operatorname{Im}[x,y]=0$). The norm formula is
-\cref{hilbert-operators:thm:sa-norm}. If $\inner{Ax}x=0$, the inequality
-gives $\inner{Ax}y=0$ for all $y$.
+Let $[x,y]=\inner{Ax}y$. This is a sesquilinear form with $[x,x]\ge0$ and
+$[y,x]=\inner{Ay}x=\inner y{Ax}=\overline{[x,y]}$, as $A$ is self-adjoint.
+It has all the properties of an inner product except that $[x,x]$ may
+vanish for $x\ne0$, and we repeat the proof of
+\cref{inner-products:thm:cs} with care for that case.
+
+\emph{If $[y,y]>0$,} let $\lambda=[x,y]/[y,y]$. As in that proof,
+\[
+  0\le[x-\lambda y,x-\lambda y]=[x,x]-\frac{\abs{[x,y]}^2}{[y,y]} ,
+\]
+which is the inequality.
+
+\emph{If $[y,y]=0$,} let $\theta=[x,y]$ and $t\in\R$. Then
+$[x,t\theta y]=t\overline\theta[x,y]=t\abs{[x,y]}^2$, and
+\[
+  0\le[x+t\theta y,x+t\theta y]=[x,x]+2t\abs{[x,y]}^2+t^2\abs\theta^2[y,y]
+  =[x,x]+2t\abs{[x,y]}^2 .
+\]
+This holds for every real $t$, in particular for $t\to-\infty$, which
+forces $\abs{[x,y]}^2=0$: the inequality holds, as $0\le0$.
+
+\emph{Consequences.} As $\abs{\inner{Ax}x}=\inner{Ax}x$, the norm formula
+is that of \cref{hilbert-operators:thm:sa-norm}. If $\inner{Ax}x=0$, the
+inequality gives $\abs{\inner{Ax}y}^2\le0$ for all $y$; therefore $Ax=0$
+(testing against all vectors). The converse is clear.
 \end{proof}
+
+The last statement is special to positive operators. For the self-adjoint
+matrix $A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ and $x=(1,1)$,
+$\inner{Ax}x=1-1=0$ but $Ax=(1,-1)\ne0$.
 
 \begin{theorem}[Square roots]
 \label{hilbert-operators:thm:sqrt}
@@ -283,47 +539,87 @@ commuting with $A$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: reduction.}
-Scaling, we may assume $\norm A\le1$. Then $C=I-A$ satisfies $0\le C\le I$,
-so $\norm C\le1$ by \cref{hilbert-operators:prop:positive-cs}.
+\emph{Step 1: reduction to $0\le A\le I$.}
+If $A=0$, take $B=0$. Otherwise, if $B_1$ is a positive square root of
+$A/\norm A$, then $B=\norm A^{1/2}B_1$ is one of $A$, with the same
+commutation property; so we may assume $\norm A\le1$. Let $C=I-A$. For all
+$x$, $0\le\inner{Ax}x\le\norm A\norm x^2\le\norm x^2$, so
+$\inner{Cx}x=\norm x^2-\inner{Ax}x$ lies in $[0,\norm x^2]$: $C$ is
+positive, and $\norm C=\sup_{\norm x=1}\inner{Cx}x\le1$ by
+\cref{hilbert-operators:prop:positive-cs}. The idea is now to define
+$\sqrt A=\sqrt{I-C}$ by the power series of $\sqrt{1-s}$.
 
-\emph{Step 2: the binomial series.}
-Let $a_n=\frac{(2n-2)!}{2^{2n-1}n!(n-1)!}>0$, so that $a_1=\frac12$ and
-$a_{n+1}=\frac{2n-1}{2(n+1)}a_n$. By the ratio test, $g(s)=1-\sum_{n\ge1}a_n
-s^n$ converges for $\abs s<1$, and the recursion is exactly the condition that
-the coefficients of $2(1-s)g'(s)+g(s)$ vanish: $1-2a_1=0$, and
-$2na_n-a_n-2(n+1)a_{n+1}=0$ for $n\ge1$. So $2(1-s)g'=-g$ on $(-1,1)$, and
-$h(s)=g(s)^2/(1-s)$ has $h'=g\bigl(2(1-s)g'+g\bigr)/(1-s)^2=0$ and $h(0)=1$.
-Hence $g(s)^2=1-s$; as $g(0)=1$ and $g$ does not vanish on $[0,1)$, $g(s)=
-\sqrt{1-s}$ there. Next, $\sum_{n\ge1}a_n=1$. Indeed, for
-$0\le s<1$, $\sum_{n\le N}a_ns^n\le1-\sqrt{1-s}\le1$; letting $s\to1$, the
-partial sums $\sum_{n\le N}a_n$ are at most $1$, so the series converges to
-some $L\le1$; and $1-\sqrt{1-s}=\sum_na_ns^n\le L$ gives $L\ge1$ as $s\to1$.
+\emph{Step 2: the power series of $\sqrt{1-s}$.}
+Let $a_n=\frac{(2n-2)!}{2^{2n-1}n!(n-1)!}>0$ for $n\ge1$, so that
+$a_1=\frac12$ and $a_{n+1}=\frac{2n-1}{2(n+1)}a_n$; the first values are
+$a_1=\frac12$, $a_2=\frac18$, $a_3=\frac1{16}$, $a_4=\frac5{128}$. As
+$a_{n+1}/a_n\to1$, the ratio test shows that
+\[
+  g(s)=1-\sum_{n\ge1}a_ns^n
+\]
+converges for $\abs s<1$, where it can be differentiated term by term:
+$g'(s)=-\sum_{n\ge1}na_ns^{n-1}$. We compute the coefficients of
+$2(1-s)g'(s)+g(s)$. The constant coefficient is $-2a_1+1=0$. For $n\ge1$,
+the coefficient of $s^n$ is $-2(n+1)a_{n+1}$ (from $2g'$), plus $2na_n$
+(from $-2sg'$), minus $a_n$ (from $g$), that is
+$(2n-1)a_n-2(n+1)a_{n+1}=0$ by the recursion. So $2(1-s)g'+g=0$ on
+$(-1,1)$. Consequently the function $h(s)=g(s)^2/(1-s)$ has derivative
+\[
+  h'(s)=\frac{2g(s)g'(s)(1-s)+g(s)^2}{(1-s)^2}
+  =\frac{g(s)\bigl(2(1-s)g'(s)+g(s)\bigr)}{(1-s)^2}=0 ,
+\]
+and $h(0)=g(0)^2=1$; hence $g(s)^2=1-s$ on $(-1,1)$. On $[0,1)$ the
+continuous function $g$ does not vanish, since $g^2=1-s>0$, and $g(0)=1>0$;
+so $g>0$ there and $g(s)=\sqrt{1-s}$ for $0\le s<1$.
+
+Next, $\sum_{n\ge1}a_n=1$. Indeed, for $0\le s<1$ and every $N$,
+$\sum_{n\le N}a_ns^n\le\sum_{n\ge1}a_ns^n=1-\sqrt{1-s}\le1$; letting
+$s\to1$ in the finite sum, $\sum_{n\le N}a_n\le1$. So the series of positive
+terms $\sum_na_n$ converges, to some $L\le1$. And
+$1-\sqrt{1-s}=\sum_na_ns^n\le\sum_na_n=L$ for $0\le s<1$; letting $s\to1$,
+$1\le L$.
 
 \emph{Step 3: the square root.}
-Hence $B=I-\sum_{n\ge1}a_nC^n$ converges absolutely in $\Lin(H)$. Write
-$B=\sum_{n\ge0}x_n$ with $x_0=I$, $x_n=-a_nC^n$, and $c_0=1$, $c_n=-a_n$, so
-that $\norm{x_n}\le\abs{c_n}$ and $\sum_n\abs{c_n}=2$. As the $x_n$ commute,
-$\bigl(\sum_{j\le N}x_j\bigr)^2-\sum_{n\le N}\sum_{j+k=n}x_jx_k$ is the sum
-of the $x_jx_k$ with $j,k\le N<j+k$, of norm at most
+Let $c_0=1$ and $c_n=-a_n$ for $n\ge1$, so that $g(s)=\sum_{n\ge0}c_ns^n$
+and $\sum_{n\ge0}\abs{c_n}=2$. As $\norm{C^n}\le\norm C^n\le1$, the series
 \[
-  \Bigl(\sum_{j\le N}\abs{c_j}\Bigr)^2-\sum_{j+k\le N}\abs{c_j}\abs{c_k}
-  \le\Bigl(\sum_{j\le N}\abs{c_j}\Bigr)^2
-   -\Bigl(\sum_{j\le N/2}\abs{c_j}\Bigr)^2\to0 .
+  B=\sum_{n\ge0}c_nC^n=I-\sum_{n\ge1}a_nC^n
 \]
-So $B^2=\sum_n\bigl(\sum_{j+k=n}c_jc_k\bigr)C^n$. The inner sums are the
-coefficients of $g(s)^2=1-s$ (the Cauchy product of the absolutely convergent
-series of $g$ with itself, for $\abs s<1$), that is, $1$, $-1$, then $0$.
-So $B^2=I-C=A$. Each partial sum is self-adjoint, as $C$ is, and so is $B$,
-by continuity of $T\mapsto T^*$. For $\norm x=1$,
+converges absolutely in the Banach space $\Lin(H)$. Let
+$B_N=\sum_{n\le N}c_nC^n$ be its partial sums, and
+$d_n=\sum_{j+k=n}c_jc_k$. Expanding the square,
+$B_N^2=\sum_{j,k\le N}c_jc_kC^{j+k}$, so
 \[
-  \inner{Bx}x=1-\sum_{n\ge1}a_n\inner{C^nx}x\ge1-\sum_{n\ge1}a_n=0,
+  B_N^2-\sum_{n\le N}d_nC^n=\sum_{\substack{j,k\le N\\ j+k>N}}c_jc_kC^{j+k} .
 \]
-since $\abs{\inner{C^nx}x}\le\norm C^n\le1$.
-
+In each term of the right side, $j>\frac N2$ or $k>\frac N2$, and
+$\norm{C^{j+k}}\le1$; therefore the norm of the right side is at most
+\[
+  2\Bigl(\sum_{j>N/2}\abs{c_j}\Bigr)\Bigl(\sum_{k\ge0}\abs{c_k}\Bigr)
+  =4\sum_{j>N/2}\abs{c_j} ,
+\]
+which tends to $0$ as $N\to\infty$ (the tail of a convergent series). On the other hand the numbers $d_n$ are the
+coefficients of the Cauchy product $g(s)^2=\sum_nd_ns^n$, valid for
+$\abs s<1$ where the series of $g$ converges absolutely; as $g(s)^2=1-s$,
+the uniqueness of the coefficients of a power series gives $d_0=1$,
+$d_1=-1$ and $d_n=0$ for $n\ge2$ (one checks $d_1=2c_0c_1=-2a_1=-1$ and
+$d_2=2c_0c_2+c_1^2=-\frac14+\frac14=0$). So $\sum_{n\le N}d_nC^n=I-C$ for
+$N\ge1$, and letting $N\to\infty$ in the display, using $B_N^2\to B^2$,
+\[
+  B^2=I-C=A .
+\]
+\emph{$B$ is self-adjoint and positive.} The operator $C=I-A$ is
+self-adjoint, so are its powers, and the $c_n$ are real; so each $B_N$ is
+self-adjoint. As $\norm{B_N^*-B^*}=\norm{B_N-B}\to0$, we get
+$B^*=\lim_NB_N^*=\lim_NB_N=B$. For $\norm x=1$, as
+$\abs{\inner{C^nx}x}\le\norm{C^n}\le1$,
+\[
+  \inner{Bx}x=1-\sum_{n\ge1}a_n\inner{C^nx}x\ge1-\sum_{n\ge1}a_n=0 .
+\]
 \emph{Step 4: commutation.}
-If $TA=AT$, then $TC=CT$, so $T$
-commutes with every partial sum, hence with $B$.
+If $TA=AT$, then $TC=T-TA=T-AT=CT$, so $T$ commutes with every power of
+$C$, hence with every partial sum $B_N$, and, letting $N\to\infty$ in
+$TB_N=B_NT$, with $B$.
 \end{proof}
 
 We write $A^{1/2}$ for the operator $B$ constructed in the proof (with the
@@ -332,12 +628,30 @@ $A\ne0$). It is in fact the only positive square root of $A$ (Reed and
 Simon, \emph{Methods of Modern Mathematical Physics~I}, Theorem~VI.9); we
 prove this for compact operators in
 \cref{ch:spectral-theorem}, where it is also computed from the spectral
-decomposition. We write $\abs T=(T^*T)^{1/2}$; then $\norm{\abs Tx}=\norm{Tx}$,
-since $\norm{\abs Tx}^2=\inner{T^*Tx}x$.
+decomposition. With numbers: a diagonal operator with entries
+$\lambda_k\ge0$ has the positive square root with entries
+$\sqrt{\lambda_k}$; and for $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, whose
+eigenvalues are $1$ and $3$,
+\[
+  B=\frac12\begin{pmatrix}\sqrt3+1&\sqrt3-1\\\sqrt3-1&\sqrt3+1\end{pmatrix}
+  \quad\text{satisfies}\quad
+  B^2=\frac14\begin{pmatrix}8&4\\4&8\end{pmatrix}=A ,
+\]
+since $(\sqrt3+1)^2+(\sqrt3-1)^2=8$ and $2(\sqrt3+1)(\sqrt3-1)=4$; and $B$
+is positive, being symmetric with $\inner{Bx}x=\frac{\sqrt3+1}2\norm x^2
++(\sqrt3-1)x_1x_2\ge\frac{\sqrt3+1}2\norm x^2-\frac{\sqrt3-1}2\norm x^2
+=\norm x^2$. Without the word ``positive'' there is no uniqueness: $-B$ is
+another square root of $A$, and on $\R^2$ the identity has the square roots
+$\pm I$, $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ and every reflection.
+
+We write $\abs T=(T^*T)^{1/2}$ for $T\in\Lin(H,K)$; then
+$\norm{\abs Tx}=\norm{Tx}$ for all $x$, since
+$\norm{\abs Tx}^2=\inner{\abs T^2x}x=\inner{T^*Tx}x=\norm{Tx}^2$.
 
 By \cref{inner-products:prop:orthogonal-projections}, the orthogonal
-projections are the operators with $P=P^2=P^*$. They are positive
-($\inner{Px}x=\norm{Px}^2$), and for two of them, $P\le Q$ iff
+projections are the operators with $P=P^2=P^*$. They are positive, since
+$\inner{Px}x=\inner{P^2x}x=\inner{Px}{P^*x}=\norm{Px}^2$, and for two of
+them, $P\le Q$ iff
 $\Ran P\subseteq\Ran Q$ (\cref{hilbert-operators:exr:projections}).
 
 \begin{proposition}[Tikhonov regularisation]
@@ -350,28 +664,91 @@ $\norm{Tx-y}^2+\alpha\norm x^2$, and $\norm{x_\alpha}\le\frac1{2\sqrt\alpha}
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: invertibility.} Let $S=T^*T+\alpha I$, self-adjoint with
+\emph{Step 1: invertibility.} Let $S=T^*T+\alpha I\in\Lin(H)$. It is
+self-adjoint, and
 $\inner{Sx}x=\norm{Tx}^2+\alpha\norm x^2\ge\alpha\norm x^2$. By
-Cauchy--Schwarz $\norm{Sx}\ge\alpha\norm x$, so $S$ is bounded below:
-injective with closed range (\cref{operators:prop:kernel-range}). Its range is
-dense since $(\Ran S)^\perp=\Ker S^*=\Ker S=\{0\}$
-(\cref{hilbert-operators:prop:ker-ran}). So $S$ is invertible, with
+Cauchy--Schwarz, $\norm{Sx}\norm x\ge\inner{Sx}x\ge\alpha\norm x^2$, so
+$\norm{Sx}\ge\alpha\norm x$: $S$ is bounded below, hence injective with
+closed range (\cref{operators:prop:kernel-range}). And its range is dense,
+since $(\Ran S)^\perp=\Ker S^*=\Ker S=\{0\}$
+(\cref{hilbert-operators:prop:ker-ran}). Therefore $\Ran S=H$ and $S$ is
+invertible. For $z\in H$, the inequality $\norm{Sx}\ge\alpha\norm x$ with
+$x=S^{-1}z$ reads $\norm{S^{-1}z}\le\frac1\alpha\norm z$; hence
 $\norm{S^{-1}}\le\frac1\alpha$.
 
 \emph{Step 2: the minimiser.} Let $J(x)=\norm{Tx-y}^2+\alpha\norm x^2$.
-Expanding, and using $Sx_\alpha=T^*y$,
-\[
-  J(x_\alpha+h)-J(x_\alpha)=2\operatorname{Re}\inner{Sx_\alpha-T^*y}h
-  +\norm{Th}^2+\alpha\norm h^2=\norm{Th}^2+\alpha\norm h^2,
-\]
-which is positive for $h\ne0$. So $x_\alpha$ is the unique minimiser.
+For $x,h\in H$, expanding the two squares,
+\begin{align*}
+  J(x+h)-J(x)
+  &=2\operatorname{Re}\inner{Tx-y}{Th}+\norm{Th}^2
+  +2\alpha\operatorname{Re}\inner xh+\alpha\norm h^2\\
+  &=2\operatorname{Re}\inner{T^*Tx-T^*y+\alpha x}h+\norm{Th}^2
+  +\alpha\norm h^2\\
+  &=2\operatorname{Re}\inner{Sx-T^*y}h+\norm{Th}^2+\alpha\norm h^2 .
+\end{align*}
+For $x=x_\alpha$ we have $Sx_\alpha=T^*y$, so
+$J(x_\alpha+h)-J(x_\alpha)=\norm{Th}^2+\alpha\norm h^2$, which is positive
+for $h\ne0$. Therefore $x_\alpha$ is the unique minimiser of $J$.
 
 \emph{Step 3: the bound.} Taking the inner product of $Sx_\alpha=T^*y$ with
-$x_\alpha$ gives $\norm{Tx_\alpha}^2+\alpha\norm{x_\alpha}^2=\inner
-y{Tx_\alpha}\le\norm y\norm{Tx_\alpha}$. Hence $\alpha\norm{x_\alpha}^2\le
-u\norm y-u^2$ with $u=\norm{Tx_\alpha}$, and the right side is at most
-$\frac14\norm y^2$. So $\norm{x_\alpha}\le\frac{\norm y}{2\sqrt\alpha}$.
+$x_\alpha$ gives
+$\norm{Tx_\alpha}^2+\alpha\norm{x_\alpha}^2=\inner{T^*y}{x_\alpha}
+=\inner y{Tx_\alpha}\le\norm y\norm{Tx_\alpha}$. With $u=\norm{Tx_\alpha}$,
+this reads $\alpha\norm{x_\alpha}^2\le u\norm y-u^2
+=\frac14\norm y^2-(u-\frac12\norm y)^2\le\frac14\norm y^2$. Hence
+$\norm{x_\alpha}\le\frac{\norm y}{2\sqrt\alpha}$.
 \end{proof}
+
+\paragraph{Why regularise: an example with numbers.} Let $T=D$ be the
+diagonal operator on $\ell^2$ with entries $\sigma_k=\frac1k$. It is
+injective with dense range, but $D^{-1}$, defined on $\Ran D$, multiplies
+the $k$-th coordinate by $\frac1{\sigma_k}=k$ and is unbounded: an error of
+size $\eps$ in the data $y$, placed in the coordinate $k$, becomes an error
+$k\eps$ in the solution of $Dx=y$. Here $D^*D+\alpha I$ is diagonal with
+entries $\sigma_k^2+\alpha$, so
+\[
+  x_\alpha=\Bigl(\frac{\sigma_k}{\sigma_k^2+\alpha}\,y_k\Bigr)_k :
+\]
+the factor $\frac1\sigma$ is replaced by
+$m_\alpha(\sigma)=\frac\sigma{\sigma^2+\alpha}$. For $\sigma^2$ much larger
+than $\alpha$ the two factors nearly agree, and for small $\sigma$ the new
+one is small instead of huge. As $\sigma^2+\alpha\ge2\sigma\sqrt\alpha$,
+$m_\alpha(\sigma)\le\frac1{2\sqrt\alpha}$, with equality at
+$\sigma=\sqrt\alpha$ (\cref{hilbert-operators:fig:tikhonov}). So the bound of
+\cref{hilbert-operators:prop:tikhonov} is attained: for
+$\alpha=\frac1{k^2}$ and $y=e_k$, $x_\alpha=\frac k2e_k$ and
+$\norm{x_\alpha}=\frac k2=\frac1{2\sqrt\alpha}\norm y$. The price of
+stability is a bias: $x_\alpha$ is not the solution of $Dx=y$, and
+$\alpha$ has to balance the two effects.
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm, height=5.8cm, axis lines=left, xmin=0, xmax=1.03,
+  ymin=0, ymax=8.5, xtick={0,0.1,0.2,0.5,1}, ytick={0,2.5,5,7.5},
+  xlabel={$\sigma$}, samples=300, domain=0.004:1,
+  legend style={draw=none, font=\small, at={(1.02,0.5)}, anchor=west},
+  legend cell align=left, restrict y to domain=0:8.5]
+  \addplot[thick, gray, dashed] {1/x};
+  \addplot[thick, bookaccent] {x/(x^2+0.04)};
+  \addplot[thick, bookexample] {x/(x^2+0.01)};
+  \addplot[only marks, mark=*, mark size=1.4pt, bookaccent]
+    coordinates {(0.2,2.5)};
+  \addplot[only marks, mark=*, mark size=1.4pt, bookexample]
+    coordinates {(0.1,5)};
+  \legend{{$1/\sigma$},{$m_\alpha(\sigma)$, $\alpha=0.04$},
+    {$m_\alpha(\sigma)$, $\alpha=0.01$}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Tikhonov regularisation of a diagonal operator, plotted
+from the formulas. The exact inverse multiplies the coordinate with entry
+$\sigma$ by $\frac1\sigma$ (dashed grey), which is unbounded as
+$\sigma\to0$. The regularised solution multiplies it by
+$m_\alpha(\sigma)=\frac\sigma{\sigma^2+\alpha}$ instead, shown for
+$\alpha=0.04$ (blue) and $\alpha=0.01$ (orange): close to $\frac1\sigma$ for
+large $\sigma$, and never above $\frac1{2\sqrt\alpha}$, the value at
+$\sigma=\sqrt\alpha$ (dots at $(0.2,2.5)$ and $(0.1,5)$).}
+\label{hilbert-operators:fig:tikhonov}
+\end{minipage}\medskip
 
 % =====================================================================
 \section{A glimpse of quantum mechanics}
@@ -383,9 +760,17 @@ complex Hilbert space $H$ (up to a phase factor), and an \emph{observable},
 such as position, momentum or energy, is a self-adjoint operator $A$. The
 expected value of $A$ in the state $\psi$ is $\inner{A\psi}\psi$, real by
 \cref{hilbert-operators:prop:quadratic}, and its variance is
-$\operatorname{Var}_\psi(A)=\norm{(A-\inner{A\psi}\psi)\psi}^2$. When
-$A\psi=\lambda\psi$, the observable has the sharp value $\lambda$, with
-variance $0$.
+$\operatorname{Var}_\psi(A)=\norm{(A-\inner{A\psi}\psi)\psi}^2$. Writing
+$a=\inner{A\psi}\psi$, and using that $A-aI$ is self-adjoint and
+$\norm\psi=1$,
+\[
+  \operatorname{Var}_\psi(A)=\inner{(A-aI)^2\psi}\psi
+  =\inner{A^2\psi}\psi-2a\inner{A\psi}\psi+a^2
+  =\inner{A^2\psi}\psi-\inner{A\psi}\psi^2 ,
+\]
+the familiar ``mean of the square minus square of the mean''. When
+$A\psi=\lambda\psi$, then $a=\lambda$ and $(A-aI)\psi=0$: the observable
+has the sharp value $\lambda$, with variance $0$.
 
 \begin{theorem}[Uncertainty principle]
 \label{hilbert-operators:thm:uncertainty}
@@ -397,15 +782,24 @@ Let $A$, $B$ be bounded self-adjoint operators and $\psi$ a unit vector. Then
 \end{theorem}
 
 \begin{proof}
-Let $A_0=A-\inner{A\psi}\psi I$ and $B_0=B-\inner{B\psi}\psi I$, self-adjoint
-with $[A_0,B_0]=[A,B]$. Then
-$\inner{[A,B]\psi}\psi=\inner{B_0\psi}{A_0\psi}-\inner{A_0\psi}{B_0\psi}=
--2i\operatorname{Im}\inner{A_0\psi}{B_0\psi}$, so by Cauchy--Schwarz
+Let $a=\inner{A\psi}\psi$ and $b=\inner{B\psi}\psi$, which are real, and
+$A_0=A-aI$, $B_0=B-bI$. These operators are self-adjoint, and
+$[A_0,B_0]=[A,B]$, since multiples of $I$ commute with every operator.
+Let $z=\inner{A_0\psi}{B_0\psi}$. Moving the self-adjoint operators $A_0$
+and $B_0$ across the inner product,
 \[
-  \abs{\inner{[A,B]\psi}\psi}\le2\abs{\inner{A_0\psi}{B_0\psi}}
-  \le2\norm{A_0\psi}\norm{B_0\psi}.
+  \inner{[A,B]\psi}\psi=\inner{A_0B_0\psi}\psi-\inner{B_0A_0\psi}\psi
+  =\inner{B_0\psi}{A_0\psi}-\inner{A_0\psi}{B_0\psi}
+  =\overline z-z=-2i\operatorname{Im}z .
 \]
-Square both sides.
+Therefore, by the Cauchy--Schwarz inequality,
+\[
+  \abs{\inner{[A,B]\psi}\psi}=2\abs{\operatorname{Im}z}\le2\abs z
+  \le2\norm{A_0\psi}\norm{B_0\psi} .
+\]
+Squaring both sides and dividing by $4$ gives the inequality, as
+$\norm{A_0\psi}^2=\operatorname{Var}_\psi(A)$ and
+$\norm{B_0\psi}^2=\operatorname{Var}_\psi(B)$.
 \end{proof}
 
 Position $Q$ and momentum $P$ satisfy $[Q,P]=i\hbar I$, where $\hbar$ is the
