@@ -157,10 +157,13 @@ and sampling $\omega$ from it gives random Fourier features
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{rkhs:exr:ridge}: kernel ridge regression with the linear
-        kernel is ridge regression (\stars{3}).
-  \item \exr{rkhs:exr:not-rkhs}: on $\Cont[0,1]$, evaluation at a point is
-        not continuous for the $L^2$ norm (\stars{2}).
+  \item \exr{rkhs:exr:ridge}: for the linear kernel $k(x,y)=xy$ on $\R$,
+        the kernel ridge regression predictor is
+        $f(x)=\frac{\sum_ix_iy_i}{\sum_ix_i^2+\lambda}\,x$, the ridge
+        regression line through the origin (\stars{3}).
+  \item \exr{rkhs:exr:not-rkhs}: on $\Cont[0,1]$, $f\mapsto f(\frac12)$
+        is not continuous for the $L^2$ norm; so no RKHS on $[0,1]$ has the
+        $L^2$ norm and contains all continuous functions (\stars{2}).
   \item \exr{rkhs:exr:uniform}: for a continuous positive definite kernel
         $k$ on a compact metric space, with RKHS $H_k$, $\norm
         f_\infty\le\sup_x\sqrt{k(x,x)}\norm f_{H_k}$ (\stars{2}).
@@ -168,11 +171,14 @@ and sampling $\omega$ from it gives random Fourier features
         uniform on $[0,2\pi]$, independent,
         $\mathbb E[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)]
         =e^{-\norm{x-y}^2/2\sigma^2}$ (\stars{2}).
-  \item \exr{rkhs:exr:mmd}: for distributions on $\R^d$ with finite second
-        moments, MMD with the linear kernel detects only differences of
-        means; with $(1+x^\top y)^2$, of means and second moments.
-  \item \exr{rkhs:exr:schur}: Schur's product theorem by Gram matrices,
-        and positive definiteness of $\exp(-\gamma\norm{x-y}^2)$ on $\R^d$
-        for $\gamma>0$.
+  \item \exr{rkhs:exr:mmd}: for distributions $P$, $Q$ on $\R^d$ with
+        finite second moments, means $m_P,m_Q$ and second-moment matrices
+        $M_P,M_Q$: $\operatorname{MMD}(P,Q)=\norm{m_P-m_Q}$ for the linear
+        kernel, and $\operatorname{MMD}(P,Q)^2=2\norm{m_P-m_Q}^2
+        +\norm{M_P-M_Q}_F^2$ for $(1+x^\top y)^2$.
+  \item \exr{rkhs:exr:schur}: the entrywise product of two Gram matrices
+        is a Gram matrix (Schur's product theorem); hence
+        $\exp(-\gamma\norm{x-y}^2)$ is positive definite on $\R^d$ for
+        $\gamma>0$.
 \end{tight}
 \end{essexercises}

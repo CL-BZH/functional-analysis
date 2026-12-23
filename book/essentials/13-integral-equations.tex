@@ -117,6 +117,7 @@ v$ for all such $v$ (the space $H^1_0(a,b)$); and $\norm{u'}_2\le\frac{b-a}
 of $v\mapsto\int f\overline v$ from Poincaré.)
 \end{essthm}
 
+\bookroom{12\baselineskip}
 \begin{essmethod}[3]{solve a boundary value problem}
 \begin{steps}
   \item Explicitly, for $Lu=-(pu')'+qu=f$ on $[a,b]$ with $u(a)=u(b)=0$:
@@ -149,20 +150,25 @@ of $v\mapsto\int f\overline v$ from Poincaré.)
 \begin{tight}
   \item \exr{integral-equations:exr:green}: for $f\in\Cont[0,1]$,
         $u(s)=\int_0^1(\min(s,t)-st)f(t)\,dt$ solves $-u''=f$,
-        $u(0)=u(1)=0$ (\stars{3}).
+        $u(0)=u(1)=0$; for $f=1$, $u(s)=\frac{s(1-s)}2$ (\stars{3}).
   \item \exr{integral-equations:exr:expansion}: for $f\in\Cont[0,\pi]$ and
-        $\mu\ne n^2$ for all $n\ge1$, solve $-u''-\mu u=f$,
-        $u(0)=u(\pi)=0$, by a sine series (\stars{3}).
-  \item \exr{integral-equations:exr:neumann}: eigenfunctions of $-u''$ on
-        $[0,\pi]$ with Neumann conditions $u'(0)=u'(\pi)=0$, and why
-        $-u''$ has no Green's function there (\stars{2}).
+        $\mu\ne n^2$ for all $n\ge1$, the problem $-u''-\mu u=f$,
+        $u(0)=u(\pi)=0$ has the unique solution
+        $u=\sum_{n\ge1}\frac{\inner f{e_n}}{n^2-\mu}e_n$ (in $L^2$), with
+        $e_n(x)=\sqrt{2/\pi}\sin(nx)$ (\stars{3}).
+  \item \exr{integral-equations:exr:neumann}: $-u''=\lambda u$ on
+        $[0,\pi]$ with Neumann conditions $u'(0)=u'(\pi)=0$ has eigenvalues
+        $n^2$, $n\ge0$, and eigenfunctions $\cos(nx)$; as the constants
+        are in the kernel, $-u''$ has no Green's function there, while
+        $-u''+u$ has one (\stars{2}).
   \item \exr{integral-equations:exr:energy-norm}: for $q\ge0$, the energy
         norm $(\int_a^b(p\abs{u'}^2+q\abs u^2))^{1/2}$ is equivalent to
         the $H^1_0(a,b)$ norm $\norm{u'}_2$, and for continuous $q>0$ the
         Green's function of $L$ is the reproducing kernel of $H^1_0(a,b)$
         with this inner product.
   \item \exr{integral-equations:exr:ivp}: for $q,f\in\Cont[0,1]$,
-        $u''=qu+f$, $u(0)=u_0$, $u'(0)=u_1$ is equivalent to a Volterra
-        integral equation, which has a unique solution.
+        $u''=qu+f$, $u(0)=u_0$, $u'(0)=u_1$ is equivalent to the Volterra
+        equation $u(s)=u_0+u_1s+\int_0^s(s-t)(q(t)u(t)+f(t))\,dt$ for
+        continuous $u$, which has a unique solution.
 \end{tight}
 \end{essexercises}

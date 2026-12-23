@@ -122,6 +122,7 @@ the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
 \end{tight}
 \end{esspitfall}
 
+\bookroom{20\baselineskip}
 \begin{essexercises}
 \begin{tight}
   \item \exr{optimal-control:exr:scalar}: $\int_0^1(x^2+u^2)$ with $x'=u$,
@@ -130,12 +131,15 @@ the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
   \item \exr{optimal-control:exr:uncontrollable}: $x'=Ax+Bu$ with
         $A=\operatorname{diag}(1,2)$, $B=(1,0)^\top$ is not controllable,
         with $B=(1,1)^\top$ it is (\stars{2}).
-  \item \exr{optimal-control:exr:gradient}: the adjoint equation and the
-        $L^2$ gradient at $u=0$ for $x'=-x+u$, $x(0)=0$, $I(u)=\frac12\int_0^1
-        (x-1)^2$ (\stars{2}).
+  \item \exr{optimal-control:exr:gradient}: for $x'=-x+u$, $x(0)=0$ and
+        $I(u)=\frac12\int_0^1(x-1)^2$, the adjoint equation is
+        $p'=p-(x-1)$, $p(1)=0$, and the $L^2$ gradient at $u=0$ is
+        $\nabla I(0)(t)=e^{t-1}-1$ (\stars{2}).
   \item \exr{optimal-control:exr:riccati}: in the linear--quadratic
-        regulator, $p=Px$ is the costate when $P$ solves the Riccati
-        equation.
+        regulator, if $P$ solves the Riccati equation and
+        $x'=(A-BR^{-1}B^\top P)x$, then $p=Px$ is the costate of
+        $u=-R^{-1}B^\top Px$; for $n=m=1$, $A=0$, $B=Q=R=1$:
+        $P(t)=\tanh(T-t)$.
   \item \exr{optimal-control:exr:discrete}: for $x_{k+1}=x_k+u_k$
         ($k<N$) and the cost $\sum_{k<N}(x_k^2+u_k^2)+x_N^2$, the optimal
         cost from $x$ at step $k$ is $p_kx^2$ with $p_N=1$ and

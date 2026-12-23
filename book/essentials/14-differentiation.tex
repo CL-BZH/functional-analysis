@@ -59,6 +59,7 @@ f_L\circ \dots\circ f_1$ at $x$ is $f_1'(x_0)^*\cdots
 f_L'(x_{L-1})^*\nabla\ell(x_L)$, computed from right to left: backpropagation.
 \end{essthm}
 
+\bookroom{8\baselineskip}
 \begin{essthm}[3]{Gradient}{}
 If $H$ is a real Hilbert space, $U\subseteq H$ is open and $f\colon
 U\to\R$ is differentiable at $x\in U$, the gradient $\nabla f(x)\in H$ is
@@ -162,14 +163,21 @@ F(x,\varphi(x))$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{differentiation:exr:integral}: derivative and $L^2$ gradient
-        of $I(x)=\int_0^1(x(t)^2+\sin x(t))\,dt$ on $\Cont[0,1]$
-        (\stars{3}).
-  \item \exr{differentiation:exr:inverse}: $A\mapsto x^\top A^{-1}y$ has
+  \item \exr{differentiation:exr:integral}: on $\Cont[0,1]$,
+        $I(x)=\int_0^1(x(t)^2+\sin x(t))\,dt$ has derivative
+        $I'(x)h=\int_0^1(2x(t)+\cos x(t))h(t)\,dt$ and $L^2$ gradient
+        $2x+\cos\circ x$ (\stars{3}).
+  \item \exr{differentiation:exr:inverse}: on invertible matrices, for
+        fixed vectors $x,y$, $A\mapsto x^\top A^{-1}y$ has
         derivative $H\mapsto-x^\top A^{-1}HA^{-1}y$ and Frobenius gradient
         $-A^{-\top}xy^\top A^{-\top}$ (\stars{2}).
-  \item \exr{differentiation:exr:backprop}: backpropagation by hand for a
-        two-layer network (\stars{2}).
+  \item \exr{differentiation:exr:backprop}: for
+        $L(W_1,W_2)=\frac12(W_2\sigma(W_1x)-y)^2$ with $W_1\in\R^{m\times
+        d}$, $W_2\in\R^{1\times m}$, $x\in\R^d$, $y\in\R$, $\sigma$ applied
+        entrywise, and $a=\sigma(W_1x)$, $o=W_2a$: the Frobenius gradients
+        are $\nabla_{W_2}L=(o-y)a^\top$ and $\nabla_{W_1}L=
+        \bigl((o-y)\,\sigma'(W_1x)\odot W_2^\top\bigr)x^\top$, with $\odot$
+        the entrywise product (\stars{2}).
   \item \exr{differentiation:exr:gateaux}: $x^3/(x^2+y^2)$ on $\R^2$ has
         directional derivatives $\frac{h^3}{h^2+k^2}$ at the origin, not
         linear in $(h,k)$, so it is not Gateaux differentiable there
