@@ -39,11 +39,21 @@ Appendix~A).}
 
 Throughout, $H$ is an inner product space, and a Hilbert space when this is
 said. A family $(e_i)_{i\in I}$ in $H$ is \emph{orthonormal} if
-$\inner{e_i}{e_j}=\delta_{ij}$. Orthonormal vectors are linearly independent:
-if $\sum_{i\in F}c_ie_i=0$ with $F$ finite, the inner product with $e_j$ gives
-$c_j=0$. And $\norm{e_i-e_j}^2=1+1-2\operatorname{Re}\inner{e_i}{e_j}=2$ for
-$i\ne j$. For $x\in H$, the numbers
-$\inner x{e_i}$ are the \emph{coefficients} of $x$.
+$\inner{e_i}{e_j}=\delta_{ij}$, that is $1$ if $i=j$ and $0$ if $i\ne j$; the
+index set $I$ may be finite, countable or uncountable. Two facts follow at
+once.
+\begin{itemize}
+  \item \emph{Orthonormal vectors are linearly independent.} If
+        $\sum_{i\in F}c_ie_i=0$ with $F\subseteq I$ finite, then for each
+        $j\in F$,
+        $0=\inner{\sum_{i\in F}c_ie_i}{e_j}=\sum_{i\in F}c_i\delta_{ij}=c_j$.
+  \item \emph{Two of them are at distance $\sqrt2$.} For $i\ne j$,
+        $\norm{e_i-e_j}^2=\norm{e_i}^2-2\operatorname{Re}\inner{e_i}{e_j}
+        +\norm{e_j}^2=1-0+1=2$. In particular an orthonormal sequence has
+        no Cauchy subsequence.
+\end{itemize}
+For $x\in H$, the numbers $\inner x{e_i}$ are the \emph{coefficients} of $x$
+with respect to the family.
 
 \begin{theorem}[Bessel's inequality]
 \label{orthonormal-bases:thm:bessel}
@@ -59,18 +69,50 @@ and at most countably many coefficients of $x$ are non-zero.
 \end{theorem}
 
 \begin{proof}
-Let $y=\sum_{i\in F}\inner x{e_i}e_i$ and $M=\spn\{e_i:i\in F\}$. For
-$j\in F$, $\inner{x-y}{e_j}=\inner x{e_j}-\inner x{e_j}=0$, so $x-y\perp M$.
-For $z\in M$, $y-z\in M$, so by Pythagoras
-$\norm{x-z}^2=\norm{x-y}^2+\norm{y-z}^2\ge\norm{x-y}^2$: $y$ is the point of
-$M$ nearest to $x$ (no completeness is needed). Also
-$\norm y^2=\sum_{i\in F}\abs{\inner x{e_i}}^2$ by Pythagoras, and since
-$x-y\perp y$, $\norm{x-y}^2=\norm x^2-\norm y^2$. A sum of
-non-negative terms over $I$ is the supremum of its finite partial sums, so
-it is at most $\norm x^2$. For each $n$, at most $n\norm x^2$ indices have
-$\abs{\inner x{e_i}}^2\ge\frac1n$, so the set of non-zero coefficients is a
-countable union of finite sets.
+Let $c_i=\inner x{e_i}$, $y=\sum_{i\in F}c_ie_i$ and
+$M=\spn\{e_i:i\in F\}$.
+
+\emph{$x-y\perp M$.} For $j\in F$,
+$\inner y{e_j}=\sum_{i\in F}c_i\inner{e_i}{e_j}=c_j$, so
+$\inner{x-y}{e_j}=c_j-c_j=0$; by linearity, $x-y$ is orthogonal to every
+element of $M$.
+
+\emph{$y$ is the nearest point.} Let $z\in M$. Then $y-z\in M$, so
+$x-y\perp y-z$, and by Pythagoras
+\[
+  \norm{x-z}^2=\norm{(x-y)+(y-z)}^2=\norm{x-y}^2+\norm{y-z}^2\ge\norm{x-y}^2 ,
+\]
+with equality only for $z=y$. (No completeness is needed here: the nearest
+point is exhibited, not obtained as a limit.)
+
+\emph{The identity.} The vectors $c_ie_i$, $i\in F$, are pairwise orthogonal
+and $\norm{c_ie_i}=\abs{c_i}$, so
+$\norm y^2=\sum_{i\in F}\abs{c_i}^2$ by Pythagoras. As $y\in M$, we have
+$x-y\perp y$, and Pythagoras again gives
+$\norm x^2=\norm{x-y}^2+\norm y^2$; hence
+$\norm{x-y}^2=\norm x^2-\sum_{i\in F}\abs{c_i}^2$.
+
+\emph{Bessel's inequality.} The left side of the identity is non-negative,
+so $\sum_{i\in F}\abs{c_i}^2\le\norm x^2$ for every finite $F\subseteq I$.
+The sum over $I$ of a family of non-negative numbers is by definition the
+supremum of its finite partial sums; therefore
+$\sum_{i\in I}\abs{c_i}^2\le\norm x^2$.
+
+\emph{Countably many non-zero coefficients.} For $n\ge1$ let
+$I_n=\{i\in I:\abs{c_i}^2\ge\frac1n\}$. If $F\subseteq I_n$ is finite with
+$N$ elements, then $\frac Nn\le\sum_{i\in F}\abs{c_i}^2\le\norm x^2$, so
+$N\le n\norm x^2$: the set $I_n$ is finite. Therefore
+$\{i:c_i\ne0\}=\bigcup_{n\ge1}I_n$ is a countable union of finite sets, hence
+countable.
 \end{proof}
+
+With numbers: in $\R^3$, $e_1=(1,0,0)$ and $e_2=(0,1,0)$ are orthonormal.
+For $x=(1,2,2)$ the coefficients are $\inner x{e_1}=1$ and $\inner
+x{e_2}=2$, the nearest point of $\spn\{e_1,e_2\}$ is $y=(1,2,0)$, and
+$\norm{x-y}^2=4=9-(1+4)=\norm x^2-\sum_i\abs{\inner x{e_i}}^2$. Bessel's
+inequality reads $5\le9$; it is strict because $x$ is not in the span of
+the family, and the difference $4$ is the squared distance from $x$ to that
+span (the picture is that of \cref{inner-products:fig:projection}).
 
 \begin{proposition}[Orthogonal series]
 \label{orthonormal-bases:prop:series}
@@ -82,22 +124,75 @@ $\inner{\sum_kc_ke_k}{e_j}=c_j$.
 \end{proposition}
 
 \begin{proof}
-For $m<n$, $\norm{\sum_{k=m+1}^nc_ke_k}^2=\sum_{k=m+1}^n\abs{c_k}^2$ by
-Pythagoras, so the partial sums are Cauchy iff $\sum\abs{c_k}^2$ converges;
-$H$ is complete. Let $x$ be the sum. The norm
-identity holds for the partial sums and passes to
-the limit, and so does $\inner{\sum_{k\le n}c_ke_k}{e_j}=c_j$ ($n\ge j$). If
-$\sigma$ is a permutation of $\N$, the series $\sum_kc_{\sigma(k)}e_{\sigma(k)}$
-also converges, to some $y$, and $x-y$ has all coefficients
-$\inner{x-y}{e_j}=c_j-c_j=0$; as $x-y$ lies in the closed span of the $e_k$,
-it is $0$ (it is orthogonal to that span and in it).
+Let $s_n=\sum_{k\le n}c_ke_k$. For $m<n$, the vectors $c_ke_k$ being
+pairwise orthogonal, Pythagoras gives
+\[
+  \norm{s_n-s_m}^2=\Bigl\|\sum_{k=m+1}^nc_ke_k\Bigr\|^2
+  =\sum_{k=m+1}^n\abs{c_k}^2 .
+\]
+\emph{Convergence.} The right side is the difference $\tau_n-\tau_m$ of the
+partial sums $\tau_n=\sum_{k\le n}\abs{c_k}^2$. So $(s_n)$ is a Cauchy
+sequence in $H$ if and only if $(\tau_n)$ is a Cauchy sequence in $\R$. As
+$H$ and $\R$ are complete, ``Cauchy'' can be replaced by ``convergent'' on
+both sides: $\sum_kc_ke_k$ converges if and only if $\sum_k\abs{c_k}^2$
+converges. Suppose that they do, and let $x=\lim_ns_n$.
+
+\emph{Norm and coefficients.} By Pythagoras
+$\norm{s_n}^2=\sum_{k\le n}\abs{c_k}^2$; letting $n\to\infty$, the
+continuity of the norm gives $\norm x^2=\sum_k\abs{c_k}^2$. For $n\ge j$,
+$\inner{s_n}{e_j}=c_j$; letting $n\to\infty$, the continuity of the inner
+product gives $\inner x{e_j}=c_j$.
+
+\emph{Order of the terms.} Let $\sigma$ be a bijection of $\N$ onto itself.
+The series $\sum_k\abs{c_{\sigma(k)}}^2$, a rearrangement of a convergent
+series of non-negative terms, converges. Therefore, by what has been proved,
+applied to the orthonormal sequence $(e_{\sigma(k)})_k$, the series
+$\sum_kc_{\sigma(k)}e_{\sigma(k)}$ converges to some $y\in H$ with
+$\inner y{e_{\sigma(k)}}=c_{\sigma(k)}$ for all $k$, that is
+$\inner y{e_j}=c_j$ for all $j$. Let $M=\cspan\{e_k\}$. Both $x$ and $y$ are
+limits of elements of $\spn\{e_k\}$, so $x-y\in M$. And
+$\inner{x-y}{e_j}=c_j-c_j=0$ for all $j$, so
+$x-y\in\{e_j\}^\perp=M^\perp$ (rule (e) of
+\cref{inner-products:sec:orthogonality}). Hence
+$x-y\in M\cap M^\perp=\{0\}$.
 \end{proof}
 
-In a Hilbert space $H$, by Bessel and \cref{orthonormal-bases:prop:series},
-for every $x$ the series $\sum_k\inner x{e_k}e_k$ converges, to the
-orthogonal projection of $x$ onto $M=\cspan\{e_k\}$: indeed $x-\sum_k\inner x
-{e_k}e_k$ is orthogonal to every $e_j$, hence to $M$. Whether this
-projection is $x$ itself depends on whether $M=H$.
+\begin{pitfall}[Square summable, not summable]
+The condition is $\sum_k\abs{c_k}^2<\infty$, not $\sum_k\abs{c_k}<\infty$.
+In $\ell^2$, with the unit vectors $e_k$, the series $\sum_k\frac1ke_k$
+converges, to $(1,\frac12,\frac13,\dots)$, because
+$\sum_k\frac1{k^2}<\infty$; but
+$\sum_k\norm{\frac1ke_k}=\sum_k\frac1k=\infty$, so this series is not
+absolutely convergent in the sense of \cref{normed-spaces:sec:series}, and
+still every rearrangement of it converges to the same sum. Orthogonality
+does better than the triangle inequality:
+$\norm{\sum_kc_ke_k}=(\sum_k\abs{c_k}^2)^{1/2}$, which can be much smaller
+than $\sum_k\abs{c_k}$. Completeness is needed for the ``if'' part: in
+$c_{00}$ with the inner product of $\ell^2$, the partial sums of
+$\sum_k\frac1ke_k$ form a Cauchy sequence that has no limit in $c_{00}$.
+\end{pitfall}
+
+\paragraph{The expansion is the projection onto the closed span.} Let
+$(e_k)_{k\ge1}$ be an orthonormal sequence in a Hilbert space $H$,
+$M=\cspan\{e_k:k\ge1\}$ and $x\in H$. By Bessel's inequality,
+$\sum_k\abs{\inner x{e_k}}^2\le\norm x^2<\infty$; therefore, by
+\cref{orthonormal-bases:prop:series}, the series $\sum_k\inner x{e_k}e_k$
+converges. Call its sum $p$. Then $p\in M$, as a limit of elements of the
+span, and $\inner{x-p}{e_j}=\inner x{e_j}-\inner x{e_j}=0$ for every $j$, so
+$x-p\perp M$ (rule (e) of \cref{inner-products:sec:orthogonality}). By the
+orthogonality condition (after \cref{inner-products:thm:projection}),
+$p=P_Mx$:
+\[
+  P_Mx=\sum_k\inner x{e_k}e_k,\qquad
+  \norm{P_Mx}^2=\sum_k\abs{\inner x{e_k}}^2,\qquad
+  \dist(x,M)^2=\norm x^2-\sum_k\abs{\inner x{e_k}}^2 .
+\]
+Thus the deficit in Bessel's inequality is the squared distance from $x$ to
+$M$, and equality holds in Bessel's inequality exactly when $x\in M$.
+Whether the expansion gives back $x$ itself depends on whether $M=H$. For
+instance, in $\ell^2$ the orthonormal sequence $(e_2,e_3,\dots)$ has
+$M=\{x:x_1=0\}$, and $\sum_{k\ge2}\inner x{e_k}e_k=(0,x_2,x_3,\dots)$, which
+is $x$ only when $x_1=0$.
 
 % =====================================================================
 \section{Orthonormal bases}
@@ -128,14 +223,96 @@ $I=\N$) in a Hilbert space $H$. The following are equivalent:
 \end{theorem}
 
 \begin{proof}
-(i)$\Leftrightarrow$(ii) by \cref{inner-products:cor:density}, since
-$\{e_k\}^\perp=(\spn\{e_k\})^\perp$. (ii)$\Rightarrow$(iii): the difference
-$x-\sum_k\inner x{e_k}e_k$ has all coefficients zero. (iii)$\Rightarrow$(v)
-by \cref{orthonormal-bases:prop:series} and continuity of the inner product:
-$\inner xy=\lim_n\inner{\sum_{k\le n}\inner x{e_k}e_k}y=\sum_k\inner x{e_k}
-\inner{e_k}y$. (v)$\Rightarrow$(iv): take $y=x$. (iv)$\Rightarrow$(ii): if
-all coefficients vanish, $\norm x=0$.
+Let $M=\cspan\{e_k\}$, and for $x\in H$ let
+$p_x=\sum_k\inner x{e_k}e_k$. As shown at the end of
+\cref{orthonormal-bases:sec:bessel} (or in the proof of
+\cref{orthonormal-bases:thm:bessel} when $I$ is finite), the series
+converges and $\inner{x-p_x}{e_k}=0$ for every $k$.
+
+(i)$\Leftrightarrow$(ii). By rule (e) of
+\cref{inner-products:sec:orthogonality}, $\{e_k\}^\perp=(\spn\{e_k\})^\perp$.
+Condition (ii) says that $\{e_k\}^\perp=\{0\}$; by
+\cref{inner-products:cor:density}, applied to the subspace $\spn\{e_k\}$,
+this holds if and only if $\spn\{e_k\}$ is dense, that is $M=H$, which is
+(i).
+
+(ii)$\Rightarrow$(iii). The vector $x-p_x$ has all its coefficients equal to
+$0$; hence, by (ii), $x=p_x$.
+
+(iii)$\Rightarrow$(v). The inner product with $y$ can be taken inside the
+convergent series:
+$\inner xy=\sum_k\inner{\inner x{e_k}e_k}y=\sum_k\inner x{e_k}\inner{e_k}y
+=\sum_k\inner x{e_k}\overline{\inner y{e_k}}$.
+
+(v)$\Rightarrow$(iv). Take $y=x$.
+
+(iv)$\Rightarrow$(ii). If all the coefficients of $x$ vanish, then
+$\norm x^2=0$, so $x=0$.
 \end{proof}
+
+\begin{intuition}
+An orthonormal basis is a system of coordinates. Condition (iii) says that
+a vector is recovered from its coordinates $\inner x{e_k}$; (iv) that its
+length is computed from them as in $\K^n$; (v) that inner products are too
+(\cref{orthonormal-bases:fig:coordinates}). Each condition alone
+characterises bases. In practice one \emph{checks} (i), the density of the
+span, or (ii), and one \emph{uses} (iii), (iv) and (v).
+\end{intuition}
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.25]
+  \coordinate (O) at (0,0);
+  \coordinate (E1) at (0.9397,0.3420);
+  \coordinate (E2) at (-0.3420,0.9397);
+  \coordinate (A) at (2.8191,1.0261);
+  \coordinate (B) at (-0.6840,1.8794);
+  \coordinate (X) at (2.1351,2.9055);
+  \draw[gray] (-0.6,-0.2184) -- (3.6,1.3103);
+  \draw[gray] (0.2184,-0.6) -- (-0.95,2.61);
+  \draw[gray, dashed] (A) -- (X);
+  \draw[gray, dashed] (B) -- (X);
+  \draw[very thick, bookexample, -{Stealth}] (O) -- (E1)
+    node[pos=0.6, below right, inner sep=1.5pt] {$e_1$};
+  \draw[very thick, bookexample, -{Stealth}] (O) -- (E2)
+    node[pos=0.7, left] {$e_2$};
+  \draw[thick, bookaccent, -{Stealth}] (O) -- (X) node[above right] {$x$};
+  \fill[bookpitfall] (A) circle (1.3pt)
+    node[below right] {$\inner x{e_1}e_1$};
+  \fill[bookpitfall] (B) circle (1.3pt)
+    node[left] {$\inner x{e_2}e_2$};
+  \fill (O) circle (1.3pt) node[below left] {$0$};
+\end{tikzpicture}
+\captionof{figure}{Coordinates in an orthonormal basis
+(\cref{orthonormal-bases:thm:onb}), in the plane with a basis $e_1,e_2$
+(orange) that is not the standard one. The vector $x$ (blue) is the sum of
+its two components $\inner x{e_1}e_1$ and $\inner x{e_2}e_2$ (red points on
+the grey axes; here $\inner x{e_1}=3$ and $\inner x{e_2}=2$), and by
+Pythagoras in the dashed rectangle
+$\norm x^2=\abs{\inner x{e_1}}^2+\abs{\inner x{e_2}}^2=13$.}
+\label{orthonormal-bases:fig:coordinates}
+\end{minipage}\medskip
+
+\begin{pitfall}[An orthonormal sequence need not be a basis]
+In $\ell^2$, the sequence $(e_2,e_3,\dots)$ is orthonormal, but all five
+conditions fail: $x=e_1\ne0$ has all its coefficients equal to $0$, the sum
+in (iii) is $0\ne e_1$, and (iv) would read $1=0$. In the same way, in
+$L^2(\mathbb T)$ (\cref{orthonormal-bases:sec:fourier}) the functions
+$e^{int}$ with $n\ne0$ are orthonormal, but the constant function $1$ is
+orthogonal to all of them. Removing a single vector from an orthonormal
+basis destroys the property.
+
+The completeness of $H$ matters for (ii)$\Rightarrow$(i). In $c_{00}$ with
+the inner product of $\ell^2$, let $M=\{x:\sum_kx_k/k=0\}$ be the closed
+subspace of the pitfall on p.~\pageref{inner-products:pit:c00}. The vectors
+$f_j=je_j-(j+1)e_{j+1}$, $j\ge1$, span $M$ (they are in $M$, they are
+linearly independent, and the elements of $M$ supported in
+$\{1,\dots,N\}$ form a space of dimension $N-1$, which contains the $N-1$
+vectors $f_1,\dots,f_{N-1}$), so Gram--Schmidt applied to $(f_j)$ gives an
+orthonormal sequence $(u_j)$ with span $M$. A vector of $c_{00}$ orthogonal
+to every $u_j$ is orthogonal to $M$, hence is $0$, since $M^\perp=\{0\}$:
+the sequence $(u_j)$ is maximal. But its closed span in $c_{00}$ is
+$M\ne c_{00}$.
+\end{pitfall}
 
 \begin{corollary}[Arbitrary orthonormal families]
 \label{orthonormal-bases:cor:uncountable}
@@ -152,21 +329,36 @@ following are equivalent:
 \end{corollary}
 
 \begin{proof}
-For $x\in H$, enumerate $I_x$. By Bessel and
-\cref{orthonormal-bases:prop:series}, the series $s_x=\sum_{i\in I_x}\inner
-x{e_i}e_i$ converges, to a sum independent of the enumeration, with
-$\norm{s_x}^2=\sum_{i\in I}\abs{\inner x{e_i}}^2$ and $\inner{s_x}{e_j}=\inner
-x{e_j}$ for $j\in I_x$; for $j\notin I_x$ both sides are $0$, since $e_j$ is
-orthogonal to every partial sum. So $x-s_x$ has all coefficients zero.
-(i)$\Leftrightarrow$(ii) by \cref{inner-products:cor:density}, since
-$\{e_i\}^\perp=(\spn\{e_i\})^\perp$. (ii)$\Rightarrow$(iii): $x-s_x=0$.
-(iii)$\Rightarrow$(iv): $\norm x^2=\norm{s_x}^2$. (iv)$\Rightarrow$(ii): if all
-coefficients vanish, $\norm x=0$.
+Fix $x\in H$ and enumerate $I_x$ as $i_1,i_2,\dots$ (a finite or infinite
+list). By Bessel's inequality,
+$\sum_k\abs{\inner x{e_{i_k}}}^2\le\norm x^2$; therefore, by
+\cref{orthonormal-bases:prop:series}, the series
+$s_x=\sum_k\inner x{e_{i_k}}e_{i_k}$ converges, its sum does not depend on
+the enumeration,
+$\norm{s_x}^2=\sum_{i\in I_x}\abs{\inner x{e_i}}^2
+=\sum_{i\in I}\abs{\inner x{e_i}}^2$, and
+$\inner{s_x}{e_j}=\inner x{e_j}$ for $j\in I_x$. For $j\notin I_x$,
+$\inner{s_x}{e_j}=0$, since $e_j$ is orthogonal to every partial sum of the
+series, and $\inner x{e_j}=0$ by the definition of $I_x$. Hence
+$\inner{x-s_x}{e_j}=0$ for every $j\in I$.
+
+(i)$\Leftrightarrow$(ii) is proved as in
+\cref{orthonormal-bases:thm:onb}: $\{e_i\}^\perp=(\spn\{e_i\})^\perp$, and
+by \cref{inner-products:cor:density} this complement is $\{0\}$ if and only
+if the span is dense. (ii)$\Rightarrow$(iii): the vector $x-s_x$ has all its
+coefficients equal to $0$, so $x=s_x$. (iii)$\Rightarrow$(iv):
+$\norm x^2=\norm{s_x}^2=\sum_{i\in I}\abs{\inner x{e_i}}^2$.
+(iv)$\Rightarrow$(ii): if all the coefficients of $x$ vanish, then
+$\norm x^2=0$.
 \end{proof}
 
-An orthonormal basis need not be a Hamel basis: in $\ell^2$, the vectors $e_k$
-form an orthonormal basis, but $(1,\frac12,\frac13,\dots)$ is not a finite
-linear combination of them.
+An orthonormal basis need not be a Hamel basis, that is, a basis in the
+sense of linear algebra, in which every vector is a \emph{finite} linear
+combination of basis vectors. In $\ell^2$ the unit vectors $e_k$ form an
+orthonormal basis (condition (ii) holds, since $\inner x{e_k}=x_k$), but
+$(1,\frac12,\frac13,\dots)$ has infinitely many non-zero terms, while a
+finite linear combination of the $e_k$ has finitely many. In a Hilbert
+space, ``basis'' will always mean orthonormal basis.
 
 \begin{theorem}[Existence of orthonormal bases]
 \label{orthonormal-bases:thm:existence}
@@ -177,27 +369,48 @@ orthonormal basis is separable.
 \end{theorem}
 
 \begin{proof}
-\emph{Existence.} Order the orthonormal subsets
-of $H$ by inclusion. They exist ($\{x/\norm
-x\}$), and the union of a chain is orthonormal (two of its elements lie in a
-common member of the chain). By Zorn's lemma there is a maximal orthonormal
-set $E$. It satisfies (ii) of \cref{orthonormal-bases:cor:uncountable}: if
-$x\ne0$ were orthogonal to every element of $E$, then $E\cup\{x/\norm x\}$
-would be a larger orthonormal set. So $E$ is a basis.
+\emph{Existence.} Let $\mathcal E$ be the set of orthonormal subsets of
+$H$, ordered by inclusion. It is not empty: $\{x/\norm x\}\in\mathcal E$ for
+any $x\ne0$. Let $\mathcal C\subseteq\mathcal E$ be a chain and $E_0$ the
+union of its members. If $e\ne e'$ are in $E_0$, then $e\in E$ and
+$e'\in E'$ for some $E,E'\in\mathcal C$; one of the two contains the other,
+say $E\subseteq E'$, so $e$ and $e'$ both belong to the orthonormal set
+$E'$, and $\inner e{e'}=0$. Thus $E_0\in\mathcal E$ is an upper bound of
+$\mathcal C$. By Zorn's lemma (\emph{Topology}, Appendix~A), $\mathcal E$ has
+a maximal element $E$. This $E$ satisfies (ii) of
+\cref{orthonormal-bases:cor:uncountable}: if some $x\ne0$ were orthogonal
+to every element of $E$, then $x/\norm x\notin E$ and $E\cup\{x/\norm x\}$
+would be an orthonormal set strictly larger than $E$. Therefore $E$ is an
+orthonormal basis.
 
-\emph{Separable spaces.} If $(x_n)$ is dense, discard each $x_n$ that is a
-linear combination of the
-previous ones, and apply Gram--Schmidt to the remaining ones. The
-orthonormal vectors obtained have the same span as $(x_n)$, which is dense:
-they form a countable basis. Any orthonormal basis $(e_i)$ of a separable
-space is countable, since the open balls $\ball{e_i}{1/\sqrt2}$ are
-disjoint and each contains a point of a countable dense set.
+\emph{A separable space has a countable basis, obtained by Gram--Schmidt.}
+Let $(x_n)$ be a dense sequence. Discard each $x_n$ that is a linear
+combination of $x_1,\dots,x_{n-1}$ (in particular each $x_n=0$). The
+remaining vectors $y_1,y_2,\dots$ are linearly independent, and they have
+the same span as $(x_n)$: by induction on $n$, each $x_n$ is a combination
+of the vectors kept among $x_1,\dots,x_n$. Gram--Schmidt
+(\cref{inner-products:prop:gram-schmidt}) gives orthonormal vectors
+$u_1,u_2,\dots$ with $\spn\{u_k\}=\spn\{y_k\}=\spn\{x_n\}$, which contains
+the dense set $\{x_n\}$. So the closed span of $(u_k)$ is $H$: it is a
+countable orthonormal basis.
 
-\emph{Conversely,} let $(e_k)$ be a countable orthonormal basis. Its span is
-dense. A finite combination $\sum_{k\le n}c_ke_k$ is within $\sum_{k\le
-n}\abs{c_k-q_k}$ of $\sum_{k\le n}q_ke_k$, which is small for suitable
-rational (or $\Q+i\Q$) $q_k$. So the countable set of finite rational
-combinations is dense.
+\emph{In a separable space every basis is countable.} Let $(e_i)_{i\in I}$
+be an orthonormal basis and $D$ a countable dense set. The open balls
+$\ball{e_i}{1/\sqrt2}$ are pairwise disjoint: a point $z$ in two of them
+would give
+$\sqrt2=\norm{e_i-e_j}\le\norm{e_i-z}+\norm{z-e_j}<\frac1{\sqrt2}
++\frac1{\sqrt2}=\sqrt2$. Each ball contains some $d_i\in D$, and as the balls
+are disjoint, $i\mapsto d_i$ is an injection of $I$ into $D$. Hence $I$ is
+countable.
+
+\emph{Conversely,} let $(e_k)_{k\ge1}$ be a countable orthonormal basis, and
+$D$ the set of finite combinations $\sum_{k\le n}q_ke_k$ with $q_k\in\Q$ (or
+$q_k\in\Q+i\Q$ if $\K=\C$), a countable set. Let $x\in H$ and $\eps>0$. As
+the span of $(e_k)$ is dense, there is a combination $\sum_{k\le n}c_ke_k$
+within $\frac\eps2$ of $x$. Choose $q_k$ with
+$\abs{c_k-q_k}\le\frac\eps{2n}$. By the triangle inequality,
+$\norm{\sum_{k\le n}c_ke_k-\sum_{k\le n}q_ke_k}\le\sum_{k\le n}\abs{c_k-q_k}
+\le\frac\eps2$. So $D$ contains a point within $\eps$ of $x$: $D$ is dense.
 \end{proof}
 
 \begin{theorem}[Separable Hilbert spaces]
@@ -210,22 +423,34 @@ inner product space to $\K^n$.
 \end{theorem}
 
 \begin{proof}
-$U$ is linear, and isometric by Parseval; it preserves inner products by
-(v) of \cref{orthonormal-bases:thm:onb}. It is onto: for $c\in\ell^2$, the
-series $\sum_kc_ke_k$ converges to some $x$ with $Ux=c$
-(\cref{orthonormal-bases:prop:series}).
+For $x\in H$, $Ux\in\ell^2$ by Bessel's inequality, and $U$ is linear
+because $\inner x{e_k}$ is linear in $x$. By Parseval's identity
+(\cref{orthonormal-bases:thm:onb}~(iv)),
+$\norm{Ux}_2^2=\sum_k\abs{\inner x{e_k}}^2=\norm x^2$: $U$ is an isometry,
+hence injective. By (v) of the same theorem,
+$\inner{Ux}{Uy}=\sum_k\inner x{e_k}\overline{\inner y{e_k}}=\inner xy$. And
+$U$ is onto: for $c\in\ell^2$, we have $\sum_k\abs{c_k}^2<\infty$;
+therefore, by \cref{orthonormal-bases:prop:series}, the series
+$\sum_kc_ke_k$ converges to some $x\in H$ with $\inner x{e_k}=c_k$ for all
+$k$, that is $Ux=c$.
 
 An infinite-dimensional separable Hilbert space has a countable orthonormal
-basis (\cref{orthonormal-bases:thm:existence}), which is infinite, since
+basis (\cref{orthonormal-bases:thm:existence}). This basis is infinite:
 otherwise $H$ would be the closed span of finitely many vectors, which is
-their span; so the first part applies. An $n$-dimensional inner product space
-has an orthonormal basis $e_1,\dots,e_n$ (Gram--Schmidt applied to a basis),
-and the same argument, with $I=\{1,\dots,n\}$ in
+their span (a finite-dimensional subspace is closed), and $H$ would be
+finite-dimensional. So the first part applies. An $n$-dimensional inner
+product space has an orthonormal basis $e_1,\dots,e_n$ (Gram--Schmidt
+applied to a basis), and the same argument, with $I=\{1,\dots,n\}$ in
 \cref{orthonormal-bases:thm:onb}, shows that $Ux=(\inner
 x{e_k})_{k\le n}$ is an isometry of $H$ onto $\K^n$ preserving inner products.
 \end{proof}
 
-A linear bijection between Hilbert spaces preserving inner products is a
+The map $U$ sends a vector to its sequence of coordinates (\emph{analysis});
+its inverse $c\mapsto\sum_kc_ke_k$ rebuilds the vector from them
+(\emph{synthesis}). Under $U$, the basis vector $e_k$ of $H$ corresponds to
+the unit vector $e_k$ of $\ell^2$, the norm of $H$ to $\norm\cdot_2$, and
+convergence in $H$ to convergence in $\ell^2$. A linear bijection between
+Hilbert spaces preserving inner products is a
 \emph{unitary} operator (\cref{ch:hilbert-operators}). The theorem says that
 up to unitary equivalence there is only one infinite-dimensional separable
 Hilbert space. What differs between its incarnations ($\ell^2$, $L^2[0,1]$,
@@ -237,17 +462,37 @@ operators are natural on them.
 \label{orthonormal-bases:sec:fourier}
 % =====================================================================
 
-On $L^2(\mathbb T)$, the $2\pi$-periodic square integrable functions, we use
-the normalised inner product $\inner fg=\frac1{2\pi}\int_{-\pi}^\pi
-f\overline g$, so that the functions $e_n(t)=e^{int}$, $n\in\Z$, are
-orthonormal: $\inner{e_n}{e_m}=\frac1{2\pi}\int_{-\pi}^\pi e^{i(n-m)t}\,dt=
-\delta_{nm}$. The coefficients $\inner f{e_n}=\hat f(n)$ are the Fourier
-coefficients of \cref{completeness-consequences:sec:fourier}, and the
-orthogonal projection onto $\spn\{e_n:\abs n\le N\}$ is the partial sum
-$S_Nf$. By Bessel, $\sum_n\abs{\hat f(n)}^2\le\norm f_2^2$. To show that the
-$e_n$ form a basis, we prove that trigonometric polynomials are dense, using
-averages of partial sums, which behave much better than the partial sums
-themselves.
+Let $L^2(\mathbb T)$ be the space of $2\pi$-periodic functions $\R\to\C$
+that are square integrable on $(-\pi,\pi)$, two functions equal almost
+everywhere being identified. A periodic function is determined by its
+restriction to $(-\pi,\pi)$, so $L^2(\mathbb T)$ is $L^2(-\pi,\pi)$, a Hilbert
+space, on which we use the normalised inner product
+$\inner fg=\frac1{2\pi}\int_{-\pi}^\pi f\overline g$. With this
+normalisation the functions $e_n(t)=e^{int}$, $n\in\Z$, are orthonormal:
+\[
+  \inner{e_n}{e_m}=\frac1{2\pi}\int_{-\pi}^\pi e^{i(n-m)t}\,dt
+  =\begin{cases}1&\text{if }n=m,\\[2pt]
+  \dfrac1{2\pi}\Bigl[\dfrac{e^{i(n-m)t}}{i(n-m)}\Bigr]_{-\pi}^{\pi}=0
+  &\text{if }n\ne m,\end{cases}
+\]
+the bracket vanishing because $e^{i(n-m)t}$ takes the same value at $\pi$
+and $-\pi$. By the Cauchy--Schwarz inequality,
+$\norm f_1=\inner{\abs f}1\le\norm f_2\norm 1_2=\norm f_2$, so
+$L^2(\mathbb T)\subseteq L^1(\mathbb T)$, and the coefficients
+\[
+  \inner f{e_n}=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt=\hat f(n)
+\]
+are the Fourier coefficients of
+\cref{completeness-consequences:sec:fourier}. By the formula for the
+projection onto the span of finitely many orthonormal vectors
+(\cref{inner-products:sec:least-squares}), the partial sum
+$S_Nf=\sum_{\abs n\le N}\hat f(n)e_n$ is the orthogonal projection of $f$
+onto $\spn\{e_n:\abs n\le N\}$, the space of trigonometric polynomials of
+degree at most $N$: \emph{$S_Nf$ is the trigonometric polynomial of degree at
+most $N$ nearest to $f$ in $L^2(\mathbb T)$.} By Bessel's inequality,
+$\sum_n\abs{\hat f(n)}^2\le\norm f_2^2$. To show that the $e_n$ form a
+basis, we prove that trigonometric polynomials are dense, using averages of
+partial sums, which behave much better than the partial sums themselves.
 
 \begin{definition}[Fejér means]
 \label{orthonormal-bases:def:fejer}
@@ -257,11 +502,23 @@ $F_N=\frac1{N+1}(D_0+\dots+D_N)$.
 \end{definition}
 
 Averaging the formula $S_nf(x)=\frac1{2\pi}\int_{-\pi}^\pi
-f(t)D_n(x-t)\,dt$ of \cref{completeness-consequences:sec:fourier} over $n\le N$
-gives
+f(t)D_n(x-t)\,dt$ of \cref{completeness-consequences:sec:fourier} over
+$n=0,\dots,N$ gives
 \[
-  \sigma_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(t)F_N(x-t)\,dt .
+  \sigma_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(t)F_N(x-t)\,dt
+  =\frac1{2\pi}\int_{-\pi}^\pi f(x-t)F_N(t)\,dt ,
 \]
+where the second form is obtained by substituting $s=x-t$ and using that
+the integral of a $2\pi$-periodic function is the same over every interval
+of length $2\pi$. Each $\sigma_Nf$ is a trigonometric polynomial of degree at most $N$. More
+precisely, the term $\hat f(n)e^{inx}$ appears in $S_kf$ exactly for
+$\abs n\le k\le N$, that is for $N+1-\abs n$ values of $k$, so
+\[
+  \sigma_Nf(x)=\sum_{\abs n\le N}\Bigl(1-\frac{\abs n}{N+1}\Bigr)
+  \hat f(n)e^{inx} :
+\]
+the Fejér mean is the partial sum $S_Nf$ in which the high frequencies have
+been damped by weights decreasing linearly from $1$ to $\frac1{N+1}$.
 
 \begin{lemma}[The Fejér kernel]
 \label{orthonormal-bases:lem:fejer-kernel}
@@ -275,17 +532,85 @@ $\sup_{\delta\le\abs t\le\pi}F_N(t)\le\frac1{(N+1)\sin^2(\delta/2)}\to0$.
 \end{lemma}
 
 \begin{proof}
-Using $D_n(t)=\sin((n+\frac12)t)/\sin(t/2)$ and
-$2\sin\frac t2\sin((n+\frac12)t)=\cos(nt)-\cos((n+1)t)$, the sum telescopes:
+\emph{The formula.} Let $t\notin2\pi\Z$. We use
+$D_n(t)=\sin((n+\frac12)t)/\sin\frac t2$ and the identity
+$2\sin a\sin b=\cos(a-b)-\cos(a+b)$ with $a=(n+\frac12)t$ and
+$b=\frac t2$:
 \[
-  \sin^2\tfrac t2\sum_{n=0}^ND_n(t)=\tfrac12\sum_{n=0}^N\bigl(\cos(nt)-
-  \cos((n+1)t)\bigr)=\tfrac12\bigl(1-\cos((N+1)t)\bigr)=\sin^2\tfrac{(N+1)t}2 .
+  \sin^2\tfrac t2\,D_n(t)=\sin\tfrac t2\,\sin\bigl((n+\tfrac12)t\bigr)
+  =\tfrac12\bigl(\cos(nt)-\cos((n+1)t)\bigr) .
 \]
-The integral of each $D_n$ is $2\pi$ (only the term $n=0$ of
-$\sum_{\abs k\le n}e^{ikt}$ contributes), so the average $F_N$ also has
-integral $2\pi$. The bound follows from $\abs{\sin\frac{(N+1)t}2}\le1$ and
-$\sin^2\frac t2\ge\sin^2\frac\delta2$ for $\delta\le\abs t\le\pi$.
+Summing over $n=0,\dots,N$, the right side telescopes:
+\[
+  \sin^2\tfrac t2\sum_{n=0}^ND_n(t)=\tfrac12\bigl(1-\cos((N+1)t)\bigr)
+  =\sin^2\tfrac{(N+1)t}2 ,
+\]
+by $1-\cos\theta=2\sin^2\frac\theta2$. Dividing by $(N+1)\sin^2\frac t2$
+gives the formula. At $t=0$, $D_n(0)=2n+1$, so
+$F_N(0)=\frac1{N+1}\sum_{n=0}^N(2n+1)=\frac{(N+1)^2}{N+1}=N+1$.
+
+\emph{Positivity.} For $t\notin2\pi\Z$, $F_N(t)$ is a square divided by
+$N+1$; and $F_N=N+1$ at the points of $2\pi\Z$, by periodicity.
+
+\emph{Integral.} For each $n$,
+$\frac1{2\pi}\int_{-\pi}^\pi D_n=\sum_{\abs k\le n}\frac1{2\pi}\int_{-\pi}^\pi
+e^{ikt}\,dt=1$, as only the term $k=0$ contributes. The average $F_N$ of
+$D_0,\dots,D_N$ therefore also satisfies
+$\frac1{2\pi}\int_{-\pi}^\pi F_N=1$.
+
+\emph{Concentration.} Let $\delta\le\abs t\le\pi$. Then
+$\frac{\abs t}2\in[\frac\delta2,\frac\pi2]$, an interval on which the sine
+is increasing, so $\sin^2\frac t2\ge\sin^2\frac\delta2$. With
+$\abs{\sin\frac{(N+1)t}2}\le1$, the formula gives
+$F_N(t)\le\frac1{(N+1)\sin^2(\delta/2)}$.
 \end{proof}
+
+\begin{intuition}
+The three properties say that
+$\sigma_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(x-t)F_N(t)\,dt$ is a weighted
+average of the values of $f$, with non-negative weights of total mass $1$
+that concentrate near $t=0$ as $N$ grows: an average of the values of $f$
+at points closer and closer to $x$. The Dirichlet kernel $D_N$ also has
+mean $1$ and also peaks at $0$, but it changes sign, and its absolute mass
+$\norm{D_N}_1=L_N$ tends to infinity
+(\cref{completeness-consequences:lem:lebesgue}): $S_Nf(x)$ is not an average
+of values of $f$ (\cref{orthonormal-bases:fig:kernels}).
+\end{intuition}
+
+\medskip\noindent\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=7.3cm, height=5.4cm, axis lines=left,
+  xmin=-3.3, xmax=3.3, ymin=-5, ymax=19, xtick={-3.14159,0,3.14159},
+  xticklabels={$-\pi$,$0$,$\pi$}, ytick={-4,0,4,8,12,16},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  samples=400, domain=-3.14159:3.14159, xlabel={$t$},
+  title={Dirichlet kernel $D_8$}]
+  \addplot[thick, bookaccent] {sin(deg(8.5*x))/sin(deg(x/2))};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.3cm, height=5.4cm, axis lines=left,
+  xmin=-3.3, xmax=3.3, ymin=-5, ymax=19, xtick={-3.14159,0,3.14159},
+  xticklabels={$-\pi$,$0$,$\pi$}, ytick={-4,0,4,8,12,16},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  samples=400, domain=-3.14159:3.14159, xlabel={$t$},
+  title={Fejér kernels $F_8$, $F_{16}$},
+  legend style={draw=none, font=\small}, legend cell align=left]
+  \addplot[thick, bookexample!55] {(sin(deg(4.5*x))/sin(deg(x/2)))^2/9};
+  \addplot[thick, bookexample] {(sin(deg(8.5*x))/sin(deg(x/2)))^2/17};
+  \legend{{$N=8$},{$N=16$}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The two kernels, plotted from their formulas on the same
+scale. Left: the Dirichlet kernel $D_8$ (blue) has peak $D_8(0)=17$ and
+oscillates between positive and negative values all the way to $\pm\pi$.
+Right: the Fejér kernels $F_8$ (light orange, peak $9$) and $F_{16}$ (orange,
+peak $17$) of \cref{orthonormal-bases:lem:fejer-kernel} are non-negative,
+and away from $0$ they are small and decrease as $N$ grows.}
+\label{orthonormal-bases:fig:kernels}
+\end{minipage}\medskip
 
 \begin{theorem}[Fejér]
 \label{orthonormal-bases:thm:fejer}
@@ -294,17 +619,42 @@ trigonometric polynomials are dense in $\Cont(\mathbb T)$.
 \end{theorem}
 
 \begin{proof}
-$f$ is uniformly continuous; given $\eps>0$ choose $\delta$ with
-$\abs{f(x-t)-f(x)}<\eps$ for $\abs t<\delta$. Using the properties of $F_N$,
-substituting $t\mapsto x-t$ and periodicity,
+Let $f\in\Cont(\mathbb T)$ and $\eps>0$. A continuous periodic function is
+bounded and uniformly continuous, so there is $\delta\in(0,\pi)$ with
+$\abs{f(x-t)-f(x)}<\eps$ for all $x$ and all $\abs t<\delta$.
+
+\emph{A formula for the error.} We have
+$\sigma_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(x-t)F_N(t)\,dt$ (the second form
+of the formula after \cref{orthonormal-bases:def:fejer}). As
+$\frac1{2\pi}\int_{-\pi}^\pi F_N=1$, also
+$f(x)=\frac1{2\pi}\int_{-\pi}^\pi f(x)F_N(t)\,dt$. Subtracting,
 \[
-  \abs{\sigma_Nf(x)-f(x)}=\Bigl|\frac1{2\pi}\int_{-\pi}^\pi
-  \bigl(f(x-t)-f(x)\bigr)F_N(t)\,dt\Bigr|
-  \le\eps+2\norm f_\infty\sup_{\delta\le\abs t\le\pi}F_N(t),
+  \sigma_Nf(x)-f(x)=\frac1{2\pi}\int_{-\pi}^\pi
+  \bigl(f(x-t)-f(x)\bigr)F_N(t)\,dt .
 \]
-splitting the integral at $\abs t=\delta$. The last term tends to $0$
-uniformly in $x$. Each $\sigma_Nf$ is a trigonometric polynomial.
+\emph{Splitting the integral at $\abs t=\delta$.} As $F_N\ge0$,
+\begin{align*}
+  \abs{\sigma_Nf(x)-f(x)}
+  &\le\frac1{2\pi}\int_{\abs t<\delta}\abs{f(x-t)-f(x)}F_N(t)\,dt
+  +\frac1{2\pi}\int_{\delta\le\abs t\le\pi}\abs{f(x-t)-f(x)}F_N(t)\,dt\\
+  &\le\eps\cdot\frac1{2\pi}\int_{-\pi}^\pi F_N(t)\,dt
+  +2\norm f_\infty\sup_{\delta\le\abs t\le\pi}F_N(t)
+  \le\eps+\frac{2\norm f_\infty}{(N+1)\sin^2(\delta/2)} ,
+\end{align*}
+where the second integral was bounded by the supremum of its integrand,
+its domain having length at most $2\pi$, and the last step is
+\cref{orthonormal-bases:lem:fejer-kernel}. This bound does not depend on
+$x$, and its second term is less than $\eps$ for $N\ge N_0$. Hence
+$\norm{\sigma_Nf-f}_\infty\le2\eps$ for $N\ge N_0$. Finally each $\sigma_Nf$
+is a trigonometric polynomial.
 \end{proof}
+
+Positivity of the kernel is what makes the first term small: it lets
+$\abs{f(x-t)-f(x)}<\eps$ be integrated against $F_N$ without loss. The same
+proof with $D_N$ in place of $F_N$ would give $\eps\,\norm{D_N}_1=\eps L_N$,
+which is useless since $L_N\to\infty$; and indeed $S_Nf$ need not converge
+to $f$ uniformly, nor even at every point, for a continuous $f$
+(\cref{completeness-consequences:thm:du-bois-reymond}).
 
 \begin{theorem}[Completeness of the trigonometric system]
 \label{orthonormal-bases:thm:trig}
@@ -318,30 +668,63 @@ $\ell^2(\Z)$.
 \end{theorem}
 
 \begin{proof}
-Restrictions of elements of $\Cont(\mathbb T)$ are dense in
-$L^2(-\pi,\pi)$ (\cref{completeness-consequences:lem:periodic-dense}).
-By Fejér's theorem each of them is a uniform, hence $L^2$,
-limit of trigonometric polynomials, since $\norm g_2\le\norm g_\infty$. So
-the span of the $e_n$ is dense. Enumerate $\Z$ as $0,1,-1,2,-2,\dots$;
-then \cref{orthonormal-bases:thm:onb,orthonormal-bases:thm:l2} apply, with
+\emph{The span of the $e_n$ is dense.} Let $f\in L^2(\mathbb T)$ and
+$\eps>0$. By \cref{completeness-consequences:lem:periodic-dense} with $p=2$
+(the factor $\frac1{2\pi}$ in our norm only multiplies norms by a
+constant), there is $g\in\Cont(\mathbb T)$ with $\norm{f-g}_2<\frac\eps2$.
+By Fejér's theorem there is a trigonometric polynomial $q$ with
+$\norm{g-q}_\infty<\frac\eps2$. For a bounded function $h$,
+$\norm h_2^2=\frac1{2\pi}\int_{-\pi}^\pi\abs h^2\le\norm h_\infty^2$; hence
+$\norm{g-q}_2<\frac\eps2$ and $\norm{f-q}_2<\eps$. So the closed span of
+the $e_n$ is $L^2(\mathbb T)$, and $(e_n)_{n\in\Z}$ is an orthonormal basis.
+
+\emph{Consequences.} Enumerate $\Z$ as $0,1,-1,2,-2,\dots$; then
+\cref{orthonormal-bases:thm:onb,orthonormal-bases:thm:l2} apply, with
 $\ell^2(\Z)$, the space of $(a_n)_{n\in\Z}$ with
-$\sum_n\abs{a_n}^2<\infty$, in place of $\ell^2$. The $S_Nf$ are the partial
-sums of odd length $2N+1$ of the series of
-\cref{orthonormal-bases:thm:onb}~(iii) in this enumeration, so
-$S_Nf\to f$.
+$\sum_n\abs{a_n}^2<\infty$, in place of $\ell^2$. Parseval's identity
+(\cref{orthonormal-bases:thm:onb}~(iv)) is the displayed formula. By
+(iii), $f$ is the sum in $L^2$ of the series $\sum\hat f(n)e_n$ in this
+enumeration; the partial sum of its first $2N+1$ terms is $S_Nf$, and a
+subsequence of a convergent sequence has the same limit, so $S_Nf\to f$ in
+$L^2$. Finally $f\mapsto\hat f$ is the map $U$ of
+\cref{orthonormal-bases:thm:l2}: a linear isometry of $L^2(\mathbb T)$ onto
+$\ell^2(\Z)$ preserving inner products.
 \end{proof}
+
+The last statement contains Parseval's identity for two functions,
+$\frac1{2\pi}\int_{-\pi}^\pi f\overline g=\sum_{n\in\Z}\hat f(n)
+\overline{\hat g(n)}$, and the Riesz--Fischer theorem: every sequence
+$(a_n)\in\ell^2(\Z)$ is the sequence of Fourier coefficients of a function
+of $L^2(\mathbb T)$, namely the sum in $L^2$ of $\sum_na_ne_n$.
 
 \begin{example}[The Basel problem]
 \label{orthonormal-bases:ex:basel}
-For $f(t)=t$ on $(-\pi,\pi)$, integration by parts gives
-$\hat f(n)=\frac{i(-1)^n}n$ for $n\ne0$ and $\hat f(0)=0$. Parseval gives
-$\frac1{2\pi}\int_{-\pi}^\pi t^2\,dt=\frac{\pi^2}3=\sum_{n\ne0}\frac1{n^2}$,
-that is
+Let $f(t)=t$ on $(-\pi,\pi)$, extended $2\pi$-periodically. Then
+$\hat f(0)=\frac1{2\pi}\int_{-\pi}^\pi t\,dt=0$, and for $n\ne0$,
+integrating by parts,
+\begin{align*}
+  \hat f(n)=\frac1{2\pi}\int_{-\pi}^\pi te^{-int}\,dt
+  &=\frac1{2\pi}\Bigl[\frac{te^{-int}}{-in}\Bigr]_{-\pi}^{\pi}
+  +\frac1{2\pi}\cdot\frac1{in}\int_{-\pi}^\pi e^{-int}\,dt\\
+  &=\frac1{2\pi}\cdot\frac{2\pi(-1)^n}{-in}+0=\frac{i(-1)^n}n ,
+\end{align*}
+since $e^{-in\pi}=e^{in\pi}=(-1)^n$ and $\frac1{-i}=i$. So
+$\abs{\hat f(n)}^2=\frac1{n^2}$, and Parseval gives
 \[
+  \sum_{n\ne0}\frac1{n^2}=\frac1{2\pi}\int_{-\pi}^\pi t^2\,dt
+  =\frac1{2\pi}\cdot\frac{2\pi^3}3=\frac{\pi^2}3,
+  \qquad\text{that is}\qquad
   \sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6 .
 \]
-The Fourier series of $f$ converges to $f$ in $L^2$, but not uniformly: its
-sum is $0$ at $\pm\pi$, while $f(\pi^-)=\pi$.
+Grouping the terms $n$ and $-n$,
+$\hat f(n)e^{int}+\hat f(-n)e^{-int}=\frac{i(-1)^n}n(e^{int}-e^{-int})
+=\frac{i(-1)^n}n\cdot2i\sin(nt)$, so the partial sums are real:
+\[
+  S_Nf(t)=\sum_{n=1}^N\frac{2(-1)^{n+1}}n\sin(nt) .
+\]
+The Fourier series of $f$ converges to $f$ in $L^2$, but not uniformly: every
+$S_Nf$ vanishes at $t=\pm\pi$, since $\sin(\pm n\pi)=0$, while
+$f(t)\to\pi$ as $t\to\pi^-$ (\cref{orthonormal-bases:fig:sawtooth}).
 \end{example}
 
 \begin{figure}[ht]
@@ -399,13 +782,19 @@ absolutely and uniformly (\cref{orthonormal-bases:exr:smooth}).
 \begin{example}[Legendre polynomials]
 \label{orthonormal-bases:ex:legendre}
 The orthonormalised Legendre polynomials $u_n=\sqrt{n+\frac12}P_n$ of
-\cref{inner-products:ex:legendre} form an orthonormal basis of $L^2[-1,1]$:
-their span is the space of all polynomials, dense in $\Cont[-1,1]$ for the
-supremum norm by Weierstrass's theorem (\emph{Topology}, Chapter~22), hence
-dense in $L^2[-1,1]$ as above. Truncating the Legendre expansion gives the
-best polynomial approximation in the mean square sense; it is the basis of
-spectral methods for differential equations and of Gauss--Legendre
-quadrature.
+\cref{inner-products:ex:legendre} form an orthonormal basis of $L^2[-1,1]$.
+Indeed their span is the space of all polynomials
+(\cref{inner-products:prop:gram-schmidt}), and polynomials are dense in
+$L^2[-1,1]$: given $f\in L^2[-1,1]$ and $\eps>0$, there is a continuous $g$
+with $\norm{f-g}_2<\frac\eps2$ (\emph{Measure Theory}, Chapter~12), then a
+polynomial $q$ with $\norm{g-q}_\infty<\frac\eps{2\sqrt2}$ by Weierstrass's
+theorem (\emph{Topology}, Chapter~22), and
+$\norm{g-q}_2=(\int_{-1}^1\abs{g-q}^2)^{1/2}\le\sqrt2\norm{g-q}_\infty
+<\frac\eps2$. Truncating the Legendre expansion of $f$ after $u_n$ gives
+the polynomial of degree at most $n$ nearest to $f$ in the mean square
+sense (\cref{inner-products:exr:legendre} does it for $\abs t$ and $n=2$);
+it is the basis of spectral methods for differential equations and of
+Gauss--Legendre quadrature.
 \end{example}
 
 \begin{example}[The Haar basis]
@@ -423,29 +812,9 @@ it lies inside one half of the support of $h_{j,k}$, where $h_{j,k}$ is
 constant, or outside that support; in both cases $\inner{h_{j',k'}}{h_{j,k}}$
 is a constant times $\int h_{j',k'}=0$.
 
-\emph{Span.} Let $V_J$ be the space of functions constant on each interval
-$[k2^{-J},(k+1)2^{-J})$, of dimension $2^J$. The functions $\ind$ and
-$h_{j,k}$ with $j<J$ lie in $V_J$, and there are $1+\sum_{j<J}2^j=2^J$ of
-them; being orthonormal, they are linearly independent, so they span $V_J$.
-
-\emph{Basis.} Continuous functions are dense in $L^2[0,1]$ (\emph{Measure
-Theory}, Chapter~12). A continuous $g$ is uniformly continuous, so the step
-function equal to $g(k2^{-J})$ on $[k2^{-J},(k+1)2^{-J})$ is uniformly within
-$\eps$ of $g$ for large $J$, hence within $\eps$ in $L^2$. So $\bigcup_JV_J$,
-which is the span of the family, is dense: the family is an orthonormal basis.
-
-Unlike the trigonometric system, the
-Haar functions are localised in space: a coefficient $\inner f{h_{j,k}}$
-only depends on $f$ near the interval of $h_{j,k}$, and is small where $f$ is
-nearly constant. This is the simplest \emph{wavelet} basis; smoother
-wavelets (Daubechies) underlie image compression standards such as
-JPEG~2000.
-\end{example}
-
-\begin{figure}[ht]
-\centering
+\medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm, height=5.4cm, axis lines=left, xmin=0, xmax=1.02,
+\begin{axis}[width=10.5cm, height=4.8cm, axis lines=left, xmin=0, xmax=1.02,
   ymin=-2.2, ymax=2.2, xtick={0,0.25,0.5,0.75,1}, ytick={-2,-1,0,1,2},
   extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
   xlabel={$t$}, legend style={draw=none, font=\small, at={(1.02,0.5)},
@@ -459,14 +828,81 @@ JPEG~2000.
   \legend{{$h_{0,0}$},{$h_{1,0}$},{$h_{2,2}$}}
 \end{axis}
 \end{tikzpicture}
-\caption{Three Haar functions of \cref{orthonormal-bases:ex:haar}, drawn
+\captionof{figure}{Three Haar functions of \cref{orthonormal-bases:ex:haar}, drawn
 exactly: $h_{j,k}$ equals $2^{j/2}$ on the left half of
 $[k2^{-j},(k+1)2^{-j})$, $-2^{j/2}$ on its right half, and $0$ elsewhere.
 Each has norm $1$, and two of them are orthogonal: their supports are
 disjoint, or one is constant on the support of the other, where the other
 has integral $0$.}
 \label{orthonormal-bases:fig:haar}
-\end{figure}
+\end{minipage}\medskip
+
+\emph{Span.} Let $V_J$ be the space of functions constant on each interval
+$[k2^{-J},(k+1)2^{-J})$, of dimension $2^J$. The functions $\ind$ and
+$h_{j,k}$ with $j<J$ lie in $V_J$, and there are $1+\sum_{j<J}2^j=2^J$ of
+them; being orthonormal, they are linearly independent, so they span $V_J$.
+
+\emph{Basis.} Continuous functions are dense in $L^2[0,1]$ (\emph{Measure
+Theory}, Chapter~12). A continuous $g$ is uniformly continuous, so the step
+function equal to $g(k2^{-J})$ on $[k2^{-J},(k+1)2^{-J})$ is uniformly within
+$\eps$ of $g$ for large $J$, hence within $\eps$ in $L^2$. So $\bigcup_JV_J$,
+which is the span of the family, is dense: the family is an orthonormal basis.
+
+\emph{Truncation is averaging.} The $2^J$ functions
+$2^{J/2}\ind_{[k2^{-J},(k+1)2^{-J})}$, $0\le k<2^J$, form another orthonormal
+basis of $V_J$. Computing the projection $P_{V_J}f$ of $f\in L^2[0,1]$ in
+that basis shows that on each interval $I=[k2^{-J},(k+1)2^{-J})$,
+$P_{V_J}f$ is the constant $2^J\int_If$, the mean of $f$ over $I$. So the
+sum of the terms of the Haar expansion of $f$ with $j<J$, together with
+the constant term, replaces $f$ by its averages over the dyadic intervals
+of length $2^{-J}$ (\cref{orthonormal-bases:fig:haar-projection}).
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm, height=5.6cm, axis lines=left, xmin=0, xmax=1.02,
+  ymin=0, ymax=1.05, xtick={0,0.25,0.5,0.75,1}, ytick={0,0.25,0.5,0.75,1},
+  xlabel={$t$}, legend style={draw=none, font=\small, at={(1.02,0.5)},
+  anchor=west}, legend cell align=left]
+  \addplot[thick, gray, dashed, domain=0:1, samples=2] {x};
+  \addplot[thick, bookaccent, const plot] coordinates {(0,0.125)
+    (0.25,0.375) (0.5,0.625) (0.75,0.875) (1,0.875)};
+  \addplot[thick, bookexample, const plot] coordinates {(0,0.0625)
+    (0.125,0.1875) (0.25,0.3125) (0.375,0.4375) (0.5,0.5625) (0.625,0.6875)
+    (0.75,0.8125) (0.875,0.9375) (1,0.9375)};
+  \legend{{$f(t)=t$},{$P_{V_2}f$},{$P_{V_3}f$}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Truncated Haar expansions of $f(t)=t$
+(\cref{orthonormal-bases:ex:haar}), drawn exactly. The projection $P_{V_J}f$
+is the step function equal, on each dyadic interval of length $2^{-J}$, to
+the mean of $f$ there, which is the value of $f$ at the midpoint: four
+steps for $J=2$ (blue), eight for $J=3$ (orange). The dashed grey line is
+$f$.}
+\label{orthonormal-bases:fig:haar-projection}
+\end{minipage}\medskip
+
+\emph{With numbers.} Let $f(t)=t$. Then $\inner f\ind=\frac12$. On the
+support $[a,a+\ell)$ of $h_{j,k}$, where $\ell=2^{-j}$, the function
+$h_{j,k}$ is $2^{j/2}$ on the left half and $-2^{j/2}$ on the right half,
+and each point of the right half is a point of the left half shifted by
+$\frac\ell2$; so
+$\inner f{h_{j,k}}=2^{j/2}\bigl(\int_a^{a+\ell/2}t\,dt
+-\int_{a+\ell/2}^{a+\ell}t\,dt\bigr)=-2^{j/2}\cdot\frac\ell2\cdot\frac\ell2
+=-2^{-\frac32j-2}$, whatever $k$ is. Parseval's identity can be checked:
+there are $2^j$ functions at level $j$, so
+\[
+  \abs{\inner f\ind}^2+\sum_{j\ge0}2^j\bigl(2^{-\frac32j-2}\bigr)^2
+  =\frac14+\frac1{16}\sum_{j\ge0}4^{-j}=\frac14+\frac1{16}\cdot\frac43
+  =\frac13=\int_0^1t^2\,dt .
+\]
+
+Unlike the trigonometric system, the
+Haar functions are localised in space: a coefficient $\inner f{h_{j,k}}$
+only depends on $f$ near the interval of $h_{j,k}$, and is small where $f$ is
+nearly constant. This is the simplest \emph{wavelet} basis; smoother
+wavelets (Daubechies) underlie image compression standards such as
+JPEG~2000.
+\end{example}
 
 \begin{mlthread}[Fourier features and compression]
 Orthonormal expansions convert functions into coefficient sequences in which

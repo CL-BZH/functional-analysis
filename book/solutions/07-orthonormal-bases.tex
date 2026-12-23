@@ -32,10 +32,13 @@ $\hat f(0)=\frac1{2\pi}\int_{-\pi}^\pi t^2\,dt=\frac{\pi^2}3$. For $n\ne0$,
 integrating by parts (the boundary term vanishes because $t^2$ takes the
 same value at $\pm\pi$ and $e^{-in\pi}=e^{in\pi}$),
 \[
-  \int_{-\pi}^\pi t^2e^{-int}\,dt=\frac2{in}\int_{-\pi}^\pi te^{-int}\,dt
-  =\frac2{in}\cdot\frac{2\pi i(-1)^n}n=\frac{4\pi(-1)^n}{n^2},
+  \int_{-\pi}^\pi t^2e^{-int}\,dt
+  =\Bigl[\frac{t^2e^{-int}}{-in}\Bigr]_{-\pi}^{\pi}
+  +\frac2{in}\int_{-\pi}^\pi te^{-int}\,dt
+  =0+\frac2{in}\cdot\frac{2\pi i(-1)^n}n=\frac{4\pi(-1)^n}{n^2},
 \]
-using the computation of Example~\ref*{book-orthonormal-bases:ex:basel}. So
+using $\int_{-\pi}^\pi te^{-int}\,dt=2\pi\cdot\frac{i(-1)^n}n$, the
+computation of Example~\ref*{book-orthonormal-bases:ex:basel}. So
 $\hat f(n)=\frac{2(-1)^n}{n^2}$. Parseval:
 \[
   \frac1{2\pi}\int_{-\pi}^\pi t^4\,dt=\frac{\pi^4}5
@@ -52,9 +55,13 @@ f(t)e^{-int}\,dt=in\hat f(n)$. By Cauchy--Schwarz and Bessel for $f'$,
 \[
   \sum_{n\ne0}\abs{\hat f(n)}=\sum_{n\ne0}\frac{\abs{\widehat{f'}(n)}}{\abs n}
   \le\Bigl(\sum_{n\ne0}\frac1{n^2}\Bigr)^{1/2}\Bigl(\sum_n
-  \abs{\widehat{f'}(n)}^2\Bigr)^{1/2}\le\frac\pi{\sqrt3}\norm{f'}_2<\infty .
+  \abs{\widehat{f'}(n)}^2\Bigr)^{1/2}\le\frac\pi{\sqrt3}\norm{f'}_2<\infty ,
 \]
-By the Weierstrass M-test, $S_Nf$ converges uniformly to a continuous $g$.
+where $\sum_{n\ne0}\frac1{n^2}=\frac{\pi^2}3$ by
+Example~\ref*{book-orthonormal-bases:ex:basel}. As
+$\abs{\hat f(n)e^{int}}=\abs{\hat f(n)}$ for all $t$, the
+Weierstrass M-test shows that $S_Nf$ converges uniformly to a continuous
+$g$.
 Uniform convergence implies $L^2$ convergence, and $S_Nf\to f$ in $L^2$
 (Theorem~\ref*{book-orthonormal-bases:thm:trig}); so $g=f$ almost everywhere,
 hence everywhere since both are continuous.
