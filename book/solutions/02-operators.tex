@@ -115,3 +115,28 @@ solution, and $\norm f_\infty\le2\norm g_\infty$. For the iteration, $f=g+Kf$
 gives $f_{n+1}-f=K(f_n-f)$, so $\norm{f_n-f}_\infty\le2^{-n}\norm{f_0-f}
 _\infty\to0$. (Starting from $f_0=0$, $f_n$ is the partial sum
 $\sum_{j<n}K^jg$ of the Neumann series.)
+
+% ---------------------------------------------------------------------
+\solution{operators:exr:dense-kernel}
+Let $N=\Ker\phi$. Since $\phi$ is not continuous, $N$ is not closed
+(Proposition~\ref*{book-operators:prop:functional-kernel}); so there is
+$x_1\in\cl N$ with $x_1\notin N$, that is, $\phi(x_1)\ne0$. The closure
+$\cl N$ is a subspace of $X$
+(Proposition~\ref*{book-normed-spaces:prop:closed-subspace}; the proof
+given there for the closure of a subspace does not use completeness). Let
+$x\in X$ and $\alpha=\frac{\phi(x)}{\phi(x_1)}$. Then
+\[
+  \phi(x-\alpha x_1)=\phi(x)-\frac{\phi(x)}{\phi(x_1)}\phi(x_1)=0,
+\]
+so $x-\alpha x_1\in N\subset\cl N$. As $x_1\in\cl N$ and $\cl N$ is a
+subspace, $x=(x-\alpha x_1)+\alpha x_1\in\cl N$. Hence $\cl N=X$: the kernel
+is dense.
+
+For the functional $\phi(x)=\sum_kx_k$ on $(c_{00},\norm\cdot_\infty)$ of
+Example~\ref*{book-operators:ex:unbounded}~(b), this can be seen directly:
+for $x\in c_{00}$ with $x_k=0$ for $k>m$, and $n\ge1$, let $y^{(n)}$ be the
+sequence obtained from $x$ by putting $-\frac{\phi(x)}n$ in the $n$
+positions $m+1,\dots,m+n$. Then
+$\phi(y^{(n)})=\phi(x)-n\cdot\frac{\phi(x)}n=0$ and
+$\norm{y^{(n)}-x}_\infty=\frac{\abs{\phi(x)}}n\to0$.
+

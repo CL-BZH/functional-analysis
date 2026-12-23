@@ -126,6 +126,26 @@ convergence, Cauchy sequences, continuity, compactness) applies to a
 normed space with this metric, and we use it without further comment.
 In particular $x_n\to x$ means $\norm{x_n-x}\to0$.
 
+\paragraph{How the inequality (ii) is used.} The inequality
+$\abs{\norm x-\norm y}\le\norm{x-y}$ of
+\cref{normed-spaces:prop:metric}~(ii) will mostly be applied in one of the
+following three forms.
+\begin{itemize}
+  \item \emph{Two-sided bound.} If $\norm{x-y}\le r$, then
+        $\norm x-r\le\norm y\le\norm x+r$: a vector $y$ within distance $r$
+        of $x$ has a norm within $r$ of the norm of $x$.
+  \item \emph{The norm of a limit.} If $x_n\to x$, then
+        $\abs{\norm{x_n}-\norm x}\le\norm{x_n-x}\to0$; therefore
+        $\norm{x_n}\to\norm x$.
+  \item \emph{Convergent sequences are bounded.} If $x_n\to x$, choose $N$
+        with $\norm{x_n-x}\le1$ for $n\ge N$. By the two-sided bound,
+        $\norm{x_n}\le\norm x+1$ for $n\ge N$; hence
+        \[
+          \sup_n\norm{x_n}
+          \le\max\{\norm{x_1},\dots,\norm{x_{N-1}},\norm x+1\}<\infty .
+        \]
+\end{itemize}
+
 \begin{example}[First examples]
 \label{normed-spaces:ex:first}
 \leavevmode
@@ -170,13 +190,23 @@ If $1<p<\infty$, $\frac1p+\frac1q=1$ and $a,b\ge0$, then
 \end{lemma}
 
 \begin{proof}
-If $a=0$ or $b=0$ the left side is $0$. Otherwise write $a^p=e^s$ and
-$b^q=e^t$. The exponential is convex and $\frac1p+\frac1q=1$, so
+If $a=0$ or $b=0$ the left side is $0$ and the right side is non-negative.
+Otherwise $a,b>0$; let $s=p\ln a$ and $t=q\ln b$, so that $a^p=e^s$,
+$b^q=e^t$, $a=e^{s/p}$ and $b=e^{t/q}$. The exponential function is convex:
+$e^{(1-\theta)s+\theta t}\le(1-\theta)e^s+\theta e^t$ for all
+$\theta\in[0,1]$. With $\theta=\frac1q$, for which $1-\theta=\frac1p$,
 \[
-  ab=e^{s/p+t/q}\le\frac1pe^s+\frac1qe^t=\frac{a^p}p+\frac{b^q}q .
+  ab=e^{s/p}e^{t/q}=e^{\frac1ps+\frac1qt}
+  \le\frac1pe^s+\frac1qe^t=\frac{a^p}p+\frac{b^q}q .
   \qedhere
 \]
 \end{proof}
+
+For $p=q=2$, Young's inequality reads $ab\le\frac12(a^2+b^2)$, which is
+$(a-b)^2\ge0$ rewritten. With numbers, for $p=3$, $q=\frac32$, $a=2$ and
+$b=4$: $ab=8$, while $\frac{a^3}3+\frac{b^{3/2}}{3/2}=\frac83+\frac23\cdot8
+=8$. The two sides are equal here because $a^p=8=b^q$, the case $s=t$ in
+which the convexity inequality is an equality.
 
 For a sequence $x=(x_k)_{k\ge1}$ of scalars we write, for $1\le p<\infty$
 and for $p=\infty$,
@@ -209,8 +239,17 @@ $k$,
 \[
   \sum_ku_kv_k\le\frac1p+\frac1q=1 .
 \]
-Multiplying by $\norm x_p\norm y_q$ gives the inequality.
+As $u_kv_k=\abs{x_ky_k}/(\norm x_p\norm y_q)$, multiplying by
+$\norm x_p\norm y_q$ gives the inequality.
 \end{proof}
+
+For $p=q=2$, H\"older's inequality is the \emph{Cauchy--Schwarz
+inequality} $\sum_k\abs{x_ky_k}\le\norm x_2\norm y_2$. H\"older's
+inequality also says that the series $\sum_kx_ky_k$ converges absolutely
+when $x\in\ell^p$ and $y\in\ell^q$, with
+$\bigl|\sum_kx_ky_k\bigr|\le\norm x_p\norm y_q$; in this form the
+inequality will produce the continuous linear functionals on $\ell^p$ in
+\cref{ch:hahn-banach}.
 
 \begin{theorem}[Minkowski's inequality]
 \label{normed-spaces:thm:minkowski}
@@ -223,20 +262,34 @@ For $p=1$ and $p=\infty$ this follows from $\abs{x_k+y_k}\le\abs{x_k}+
 \abs{y_k}$. Let $1<p<\infty$, and assume the right side is finite.
 
 \emph{Finite sums first.} Fix $n$ and write $S=\sum_{k=1}^n\abs{x_k+y_k}^p$.
-Since $\abs{x_k+y_k}^p\le\abs{x_k}\abs{x_k+y_k}^{p-1}+\abs{y_k}
-\abs{x_k+y_k}^{p-1}$, H\"older's inequality (for finite sums) with the
-exponents $p$ and $q=\frac p{p-1}$, for which $(p-1)q=p$, gives
+For each $k$,
 \[
-  S\le\Bigl(\sum_{k=1}^n\abs{x_k}^p\Bigr)^{1/p}S^{1/q}
-  +\Bigl(\sum_{k=1}^n\abs{y_k}^p\Bigr)^{1/p}S^{1/q}
-  \le(\norm x_p+\norm y_p)\,S^{1/q} .
+  \abs{x_k+y_k}^p=\abs{x_k+y_k}\,\abs{x_k+y_k}^{p-1}
+  \le\abs{x_k}\abs{x_k+y_k}^{p-1}+\abs{y_k}\abs{x_k+y_k}^{p-1} .
+\]
+Let $q=\frac p{p-1}$ be the conjugate exponent of $p$, for which
+$(p-1)q=p$. H\"older's inequality, applied to the finite sequences
+$(\abs{x_k})_{k\le n}$ and $(\abs{x_k+y_k}^{p-1})_{k\le n}$, gives
+\[
+  \sum_{k=1}^n\abs{x_k}\abs{x_k+y_k}^{p-1}
+  \le\Bigl(\sum_{k=1}^n\abs{x_k}^p\Bigr)^{1/p}
+     \Bigl(\sum_{k=1}^n\abs{x_k+y_k}^{(p-1)q}\Bigr)^{1/q}
+  =\Bigl(\sum_{k=1}^n\abs{x_k}^p\Bigr)^{1/p}S^{1/q}
+  \le\norm x_p\,S^{1/q},
+\]
+and in the same way, with $y_k$ in place of the first factor $x_k$,
+$\sum_{k=1}^n\abs{y_k}\abs{x_k+y_k}^{p-1}\le\norm y_p\,S^{1/q}$. Adding the
+two bounds,
+\[
+  S\le(\norm x_p+\norm y_p)\,S^{1/q} .
 \]
 If $S>0$, divide by $S^{1/q}$: as $1-\frac1q=\frac1p$, we get
-$S^{1/p}\le\norm x_p+\norm y_p$. This also holds if $S=0$.
+$S^{1/p}\le\norm x_p+\norm y_p$. This inequality also holds if $S=0$.
 
-\emph{Then the limit.} The partial sums $S=S_n$ increase with $n$ and are
-bounded by $(\norm x_p+\norm y_p)^p$, so $\norm{x+y}_p=\lim_nS_n^{1/p}\le
-\norm x_p+\norm y_p$.
+\emph{Then the limit.} Write $S_n$ for the sum $S$ above, to show its
+dependence on $n$. The numbers $S_n$ increase with $n$ and, by the first
+step, $S_n\le(\norm x_p+\norm y_p)^p$ for every $n$; therefore
+$\norm{x+y}_p=\lim_nS_n^{1/p}\le\norm x_p+\norm y_p$.
 \end{proof}
 
 \begin{lemma}[Sequence spaces are normed spaces]
@@ -294,6 +347,29 @@ $\frac qp>1$, and $x\in\ell^\infty$) but not in $\ell^p$ (as $\sum_kk^{-1}$
 diverges).
 \end{proof}
 
+\begin{pitfall}[For functions on {$[0,1]$} the inclusions go the other way]
+The inclusion $\ell^p\subset\ell^q$ for $p<q$ is special to sequences. On
+$[0,1]$ with Lebesgue measure, let $1\le p<q<\infty$ and $f\in L^q[0,1]$.
+H\"older's inequality for integrals, with the conjugate exponents
+$\frac qp$ and $\frac q{q-p}$, applied to $\abs f^p$ and the constant
+function $1$, gives
+\[
+  \int_0^1\abs f^p\cdot1
+  \le\Bigl(\int_0^1\abs f^{p\cdot\frac qp}\Bigr)^{p/q}
+     \Bigl(\int_0^11\Bigr)^{(q-p)/q}
+  =\norm f_q^p ;
+\]
+hence $\norm f_p\le\norm f_q$ and $L^q[0,1]\subset L^p[0,1]$: the
+\emph{larger} exponent gives the \emph{smaller} space. The inclusion is
+strict: $f(t)=t^{-1/q}$ has $\int_0^1\abs f^p=\int_0^1t^{-p/q}\,dt
+=\frac1{1-p/q}<\infty$ and $\int_0^1\abs f^q=\int_0^1t^{-1}\,dt=\infty$. The
+reason for the reversal is that a sequence in $\ell^p$ can only be ``large''
+through a slow decay at infinity, which a larger exponent tames, while a
+function on $[0,1]$ can only be large through a spike, which a larger
+exponent amplifies. On $\R$, where both can happen, neither of
+$L^p(\R)$, $L^q(\R)$ contains the other.
+\end{pitfall}
+
 Two norms $\norm\cdot$ and $\norm\cdot'$ on a vector space $X$ are
 \emph{equivalent} if there are constants $0<c\le C$ with
 $c\norm x\le\norm x'\le C\norm x$ for all $x\in X$; equivalent norms have
@@ -302,14 +378,35 @@ the same open sets, the same convergent and the same Cauchy sequences
 
 \begin{example}[Comparing norms on $\K^n$]
 \label{normed-spaces:ex:compare}
-On $\K^n$ the inequalities reverse direction up to constants: for $x\in
-\K^n$, H\"older's inequality with $y=(1,\dots,1)$ gives
-$\norm x_1\le n^{1/2}\norm x_2$, and $\sum_k\abs{x_k}^2\le n\norm x_\infty^2$
-gives $\norm x_2\le n^{1/2}\norm x_\infty$.
+On $\K^n$ the inequalities reverse direction up to constants. Let $x\in
+\K^n$. H\"older's inequality with $p=q=2$ and $y=(1,\dots,1)$, for which
+$\norm y_2=n^{1/2}$, gives
+\[
+  \norm x_1=\sum_{k=1}^n\abs{x_k}\cdot1\le\norm x_2\norm y_2
+  =n^{1/2}\norm x_2 ,
+\]
+and $\norm x_2^2=\sum_{k=1}^n\abs{x_k}^2\le n\max_k\abs{x_k}^2
+=n\norm x_\infty^2$ gives $\norm x_2\le n^{1/2}\norm x_\infty$. Together
+with \cref{normed-spaces:prop:inclusions},
+\[
+  \norm x_\infty\le\norm x_2\le\norm x_1\le n^{1/2}\norm x_2
+  \le n\norm x_\infty ,
+\]
+so the three norms are equivalent on $\K^n$.
 For $n=100$ and $x=(1,\dots,1)$: $\norm x_1=100$, $\norm x_2=10$, $\norm
-x_\infty=1$, so both inequalities are equalities. The constants grow with
-$n$, which is a first sign that in infinite dimension the norms will not be
-equivalent.
+x_\infty=1$, so $\norm x_1=n^{1/2}\norm x_2$ and
+$\norm x_2=n^{1/2}\norm x_\infty$: the constants cannot be improved.
+
+The constants grow with $n$, and in infinite dimension the equivalence is
+lost. On $c_{00}$, both $\norm\cdot_1$ and $\norm\cdot_\infty$ are norms, and
+$\norm x_\infty\le\norm x_1$; but the sequence
+$u^{(n)}=(1,\dots,1,0,0,\dots)$, with $n$ terms equal to $1$, has
+$\norm{u^{(n)}}_\infty=1$ and $\norm{u^{(n)}}_1=n$, so no constant $C$
+satisfies $\norm x_1\le C\norm x_\infty$ for all $x\in c_{00}$. The two
+norms do not have the same convergent sequences either:
+$\frac1nu^{(n)}\to0$ for $\norm\cdot_\infty$, since
+$\norm{\frac1nu^{(n)}}_\infty=\frac1n$, while
+$\norm{\frac1nu^{(n)}}_1=1$ for every $n$.
 \end{example}
 
 \begin{figure}[ht]
@@ -373,7 +470,7 @@ $\abs g$: $\int\abs{fg}=\int\abs f\abs g$, and
 $\norm{f+g}_p\le\norm{\abs f+\abs g}_p\le\norm f_p+\norm g_p$. By the two
 bounds, $(f_n)$ is Cauchy, or converges, in $L^p$ if and only if the real and
 imaginary parts do; so complex $L^p$ is complete, a subset is dense as soon
-as it contains $p+iq$ for $p,q$ in a dense subset of real $L^p$, and a
+as it contains $g+ih$ for $g,h$ in a dense subset of real $L^p$, and a
 convergent sequence has an almost everywhere convergent subsequence (take a
 subsequence for the real parts, then a further one for the imaginary
 parts).
@@ -417,8 +514,24 @@ $x^{(n)}\to x$ in $\ell^p$.
 \emph{Case $p=\infty$.} For every $k$ and $m,n\ge N$,
 $\abs{x^{(n)}_k-x^{(m)}_k}<\eps$; letting $m\to\infty$,
 $\abs{x^{(n)}_k-x_k}\le\eps$ for all $k$, that is $\norm{x^{(n)}-x}_\infty
-\le\eps$ for $n\ge N$. As before, $x\in\ell^\infty$ and $x^{(n)}\to x$.
+\le\eps$ for $n\ge N$. As before, $x=x^{(N)}-(x^{(N)}-x)\in\ell^\infty$ and
+$x^{(n)}\to x$ in $\ell^\infty$.
 \end{proof}
+
+\begin{pitfall}[Coordinatewise convergence is not convergence in norm]
+The proof has three steps: a candidate limit, found coordinate by
+coordinate; convergence \emph{in norm} to the candidate; membership of the
+candidate in the space. The second step cannot be skipped. In $\ell^p$,
+the unit vectors $e_n=(0,\dots,0,1,0,\dots)$ (with $1$ in position $n$)
+converge to $0$ coordinatewise: for each fixed $k$, the $k$-th coordinate
+of $e_n$ is $0$ as soon as $n>k$. But $\norm{e_n-0}_p=1$ for every $n$, so
+$(e_n)$ does not converge to $0$ in $\ell^p$. What made the second step
+work in the proof is the Cauchy property, which gives a bound
+$\norm{x^{(n)}-x^{(m)}}_p<\eps$ that is \emph{uniform} in the coordinates;
+the sequence $(e_n)$ is not Cauchy (\cref{normed-spaces:ex:ball}).
+Convergence in norm does imply coordinatewise convergence, by
+$\abs{x^{(n)}_k-x_k}\le\norm{x^{(n)}-x}_p$.
+\end{pitfall}
 
 \begin{proposition}[Closed subspaces]
 \label{normed-spaces:prop:closed-subspace}
@@ -482,15 +595,18 @@ $x+\lambda y$ by continuity of the operations
         outside $[\frac12,\frac12+\frac1n]$ and takes values in $[0,1]$, so
         $\norm{f_m-f_n}_1\le\frac1n$: the sequence is Cauchy. Suppose
         $\norm{f_n-f}_1\to0$ with $f$ continuous. For $a\in(\frac12,1]$ and
-        $n$ with $\frac12+\frac1n\le a$,
+        $n$ with $\frac12+\frac1n\le a$, we have $f_n=1$ on $[a,1]$, so
         \[
           \int_a^1\abs{f-1}=\int_a^1\abs{f-f_n}\le\norm{f-f_n}_1\to0,
         \]
         so $\int_a^1\abs{f-1}=0$, and $f=1$ on $[a,1]$ by the argument of
         \cref{normed-spaces:ex:first}~(d). Hence $f=1$ on $(\frac12,1]$.
-        In the same way, $\int_0^{1/2}\abs f\le\norm{f-f_n}_1\to0$ gives
-        $f=0$ on $[0,\frac12]$. Such an $f$ is not continuous at
-        $\frac12$: a contradiction. (Its completion, in the sense of
+        In the same way, as $f_n=0$ on $[0,\frac12]$,
+        $\int_0^{1/2}\abs f=\int_0^{1/2}\abs{f-f_n}\le\norm{f-f_n}_1\to0$
+        gives $f=0$ on $[0,\frac12]$. Such an $f$ has $f(\frac12)=0$ and
+        $\lim_{t\downarrow1/2}f(t)=1$, so $f$ is not continuous at
+        $\frac12$: a contradiction. (The completion of
+        $(\Cont[0,1],\norm\cdot_1)$, in the sense of
         \cref{hahn-banach:thm:embedding}, is $L^1[0,1]$, since continuous
         functions are dense in $L^1[0,1]$: \emph{Measure Theory},
         Chapter~12.)
@@ -582,6 +698,20 @@ $1.645$. This is the Weierstrass $M$-test, here a corollary of the
 completeness of $\Cont[0,1]$.
 \end{example}
 
+\begin{pitfall}[Without completeness, absolute convergence is not enough]
+In $c_{00}$ with $\norm\cdot_\infty$, let $x_k=\frac1{k^2}e_k$, where $e_k$
+is the sequence with $1$ in position $k$ and $0$ elsewhere. Then
+$\sum_k\norm{x_k}_\infty=\sum_k\frac1{k^2}<\infty$: the series $\sum_kx_k$ is
+absolutely convergent. Its partial sums are
+$s_n=(1,\frac14,\dots,\frac1{n^2},0,0,\dots)$. If $s_n\to s$ in $c_{00}$,
+then for each $k$ and $n\ge k$,
+$\abs{\frac1{k^2}-s_k}\le\norm{s_n-s}_\infty\to0$, so $s_k=\frac1{k^2}\ne0$
+for every $k$, and $s\notin c_{00}$. Hence the series does not converge in
+$c_{00}$. (The series does converge in the larger, complete space $c_0$,
+to $(\frac1{k^2})_k$; whether a series converges depends on the space in
+which the limit is sought.)
+\end{pitfall}
+
 % =====================================================================
 \section{Products and quotients}
 \label{normed-spaces:sec:quotients}
@@ -608,7 +738,15 @@ origin:
   \norm{x+M}=\dist(x,M)=\inf_{m\in M}\norm{x-m}.
 \]
 This does not depend on the representative: if $x+M=x'+M$, then
-$x'=x+m_0$ with $m_0\in M$, and $\{x'-m:m\in M\}=\{x-m:m\in M\}$.
+$x'=x+m_0$ with $m_0\in M$, and $\{x'-m:m\in M\}=\{x-(m-m_0):m\in M\}
+=\{x-m:m\in M\}$, because $m\mapsto m-m_0$ is a bijection of $M$. Since
+$x+M=\{x-m:m\in M\}$ (as $-M=M$), the same number can be read as
+\[
+  \norm{x+M}=\inf\{\norm z:z\in x+M\},
+\]
+the infimum of the norms of the elements of the coset; this second form
+is the one used in the proof of (iii) below, and
+\cref{normed-spaces:fig:quotient} shows both.
 
 \begin{theorem}[Quotient spaces]
 \label{normed-spaces:thm:quotient}
@@ -633,8 +771,15 @@ infimum over $m_1$, then over $m_2$. \emph{Definiteness.} $\dist(x,M)=0$
 iff $x\in\cl M$; so $\norm{x+M}=0$ implies $x+M=M$ (the zero coset) for
 every $x$ exactly when $\cl M\subset M$, that is, when $M$ is closed.
 
-(ii) $\dist(x,M)\le\norm{x-0}$. If $\norm{x+M}<1$, some $m\in M$ has
-$\norm{x-m}<1$, and $\pi(x-m)=x+M$.
+(ii) As $0\in M$, $\norm{\pi(x)}=\dist(x,M)\le\norm{x-0}=\norm x$. By
+linearity, $\norm{\pi(x)-\pi(y)}=\norm{\pi(x-y)}\le\norm{x-y}$; hence
+$\pi$ is ($1$-Lipschitz, so) continuous. For the unit balls, there are two
+inclusions to prove. If $\norm x<1$, then $\norm{\pi(x)}\le\norm x<1$: the
+image of the open unit ball of $X$ lies in the open unit ball of $X/M$.
+Conversely, let $\norm{x+M}<1$. By the definition of the infimum, some
+$m\in M$ has $\norm{x-m}<1$, and $\pi(x-m)=\pi(x)-\pi(m)=x+M$, since
+$\pi(m)$ is the zero coset. Thus every element of the open unit ball of
+$X/M$ is the image of an element of the open unit ball of $X$.
 
 (iii) We use the series criterion. Let $\sum_k\xi_k$ be absolutely
 convergent in $X/M$. For each $k$, choose $x_k\in X$ with $\pi(x_k)=\xi_k$
@@ -643,6 +788,36 @@ infimum). Then $\sum_k\norm{x_k}<\sum_k\norm{\xi_k}+1<\infty$, so
 $\sum_kx_k$ converges in $X$ to some $x$. As $\pi$ is linear and
 continuous, $\sum_{k=1}^n\xi_k=\pi\bigl(\sum_{k=1}^nx_k\bigr)\to\pi(x)$.
 \end{proof}
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+  % subspace M and coset x+M: direction (2,1)
+  \draw[thick, bookaccent] (-3,-1.5) -- (4.6,2.3)
+    node[right] {$M$};
+  \draw[thick, bookexample] (-3.4,0.8) -- (2.6,3.8)
+    node[right] {$x+M$};
+  \fill (0,0) circle (1.6pt) node[below right] {$0$};
+  % x on the coset: x = (1.2,3.1)
+  \fill (1.2,3.1) circle (1.6pt) node[above left] {$x$};
+  % foot of 0 on the coset: z0 = (-1,2)
+  \fill[bookpitfall] (-1,2) circle (1.6pt) node[above left] {$z_0$};
+  \draw[thick, bookpitfall] (0,0) -- (-1,2)
+    node[pos=0.3, left] {$\norm{x+M}$};
+  % nearest point of M to x: m0 = x - z0 = (2.2,1.1)
+  \fill (2.2,1.1) circle (1.6pt) node[below right] {$m_0$};
+  \draw[thick, bookpitfall, dashed] (1.2,3.1) -- (2.2,1.1)
+    node[pos=0.4, right] {$\dist(x,M)$};
+  \draw[gray, -{Stealth[length=5pt]}, shorten >=1.5pt] (0,0) -- (1.2,3.1);
+\end{tikzpicture}
+\captionof{figure}{The quotient norm in $X=\R^2$ with the Euclidean norm, for a line
+$M$ through $0$ (blue). The coset $x+M$ (orange) is the line through $x$
+parallel to $M$. Its norm $\norm{x+M}$ is the distance from $x$ to $M$
+(dashed red segment from $x$ to the nearest point $m_0$ of $M$), which is
+also the smallest norm of an element of the coset (solid red segment from
+$0$ to $z_0=x-m_0$). The grey arrow is the vector $x$, longer than $z_0$:
+$\norm{x+M}\le\norm x$.}
+\label{normed-spaces:fig:quotient}
+\end{minipage}\medskip
 
 \begin{example}[A quotient of $\ell^\infty$]
 \label{normed-spaces:ex:quotient}
@@ -686,11 +861,33 @@ of a metric space is closed (\emph{Topology}, Chapter~9).
 
 \begin{example}[The unit ball of $\ell^p$]
 \label{normed-spaces:ex:ball}
-The unit vectors $e_n=(0,\dots,0,1,0,\dots)$ of $\ell^p$ satisfy $\norm
-{e_n-e_m}_p=2^{1/p}$ for $n\ne m$ (and $1$ for $p=\infty$). So $(e_n)$ is a
-sequence in the closed unit ball without a convergent subsequence, which
-shows directly that the ball is not compact.
+Let $e_n=(0,\dots,0,1,0,\dots)$ be the unit vector of $\ell^p$ with $1$ in
+position $n$. For $n\ne m$, the sequence $e_n-e_m$ has exactly two non-zero
+terms, $1$ and $-1$; therefore
+$\norm{e_n-e_m}_p=(1^p+1^p)^{1/p}=2^{1/p}$ for $p<\infty$, and
+$\norm{e_n-e_m}_\infty=1$. In both cases any two distinct terms of $(e_n)$
+are at distance at least $1$, so no subsequence of $(e_n)$ is Cauchy, and
+none converges. Thus $(e_n)$ is a sequence in the closed unit ball
+($\norm{e_n}_p=1$) without a convergent subsequence, which shows directly
+that the ball is not compact.
 \end{example}
+
+\begin{pitfall}[What fails in infinite dimension]
+Each part of \cref{normed-spaces:thm:finite-dim} is false without the
+finite dimension, and the counterexamples are worth knowing.
+\begin{itemize}
+  \item \emph{(i) fails.} On $c_{00}$ the norms $\norm\cdot_1$ and
+        $\norm\cdot_\infty$ are not equivalent
+        (\cref{normed-spaces:ex:compare}), and $c_{00}$ is not complete for
+        $\norm\cdot_\infty$ (\cref{normed-spaces:ex:incomplete}~(a)).
+  \item \emph{(ii) fails.} The subspace $c_{00}$ of $\ell^\infty$ is not
+        closed: its closure is $c_0$
+        (\cref{normed-spaces:ex:incomplete}~(a) and
+        \cref{normed-spaces:exr:c00-dense}).
+  \item \emph{(iii).} The closed unit ball of $\ell^p$ is closed and
+        bounded, but not compact (\cref{normed-spaces:ex:ball}).
+\end{itemize}
+\end{pitfall}
 
 \begin{definition}[Separable space]
 \label{normed-spaces:def:separable}
@@ -724,8 +921,16 @@ $\abs{x_k}<\eps$ for $k>n$, and $\abs{x_k-d_k}<\eps$ for $k\le n$.
 \emph{Step 3: $\ell^\infty$ is not separable.}
 For $\ell^\infty$, the indicator sequences $\ind_A$ of the subsets $A\subset
 \N$ form an uncountable family with $\norm{\ind_A-\ind_B}_\infty=1$ for
-$A\ne B$. A dense set must meet each of the disjoint balls
-$\ball{\ind_A}{\frac12}$, so it is uncountable.
+$A\ne B$: the sequence $\ind_A-\ind_B$ takes the values $0$, $1$, $-1$, and
+is not $0$. The family is uncountable because the set of subsets of $\N$
+is uncountable (Cantor). The balls $\ball{\ind_A}{\frac12}$, $A\subset\N$,
+are pairwise disjoint: if $z$ belonged to $\ball{\ind_A}{\frac12}$ and to
+$\ball{\ind_B}{\frac12}$ with $A\ne B$, then
+$1=\norm{\ind_A-\ind_B}_\infty\le\norm{\ind_A-z}_\infty+\norm{z-\ind_B}_\infty
+<\frac12+\frac12$, which is absurd. A dense set $D'$ must contain a point
+$z_A$ of each ball $\ball{\ind_A}{\frac12}$, and $A\mapsto z_A$ is
+injective because the balls are disjoint; therefore $D'$ is uncountable,
+and $\ell^\infty$ has no countable dense subset.
 \end{proof}
 
 \begin{corollary}[Finitely supported sequences are dense]
