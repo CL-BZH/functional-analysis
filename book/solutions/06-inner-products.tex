@@ -46,9 +46,11 @@ $\int_{-1}^1\abs t^3=\frac12$:
   integrand)},\qquad
   \inner f{u_2}=\sqrt{\tfrac58}\bigl(3\cdot\tfrac12-1\bigr)=\tfrac12\sqrt{\tfrac58}.
 \]
-So
+Hence $\inner f{u_0}u_0=\frac1{\sqrt2}\cdot\frac1{\sqrt2}=\frac12$ and
+$\inner f{u_2}u_2=\frac12\sqrt{\frac58}\cdot\sqrt{\frac58}\,(3t^2-1)
+=\frac5{16}(3t^2-1)$, so
 \[
-  q(t)=\frac12+\frac12\cdot\frac58(3t^2-1)=\frac{15t^2+3}{16} .
+  q(t)=\frac12+\frac5{16}(3t^2-1)=\frac{8+15t^2-5}{16}=\frac{15t^2+3}{16} .
 \]
 
 % ---------------------------------------------------------------------
@@ -62,9 +64,11 @@ From the first, $a=\frac13-\frac b2$; substituting, $\frac1{12}-\frac b{12}=0$,
 so $b=1$ and $a=-\frac16$. The minimal value is
 \[
   \int_0^1\Bigl(t^2-t+\frac16\Bigr)^2dt
-  =\frac15-\frac12+\frac13+\frac19-\frac16+\frac1{36}=\frac1{180},
+  =\frac15-\frac12+\frac49-\frac16+\frac1{36}
+  =\frac{36-90+80-30+5}{180}=\frac1{180},
 \]
-using $(t^2-t+\frac16)^2=t^4-2t^3+\frac43t^2-\frac13t+\frac1{36}$.
+using $(t^2-t+\frac16)^2=t^4-2t^3+\frac43t^2-\frac13t+\frac1{36}$ and
+$\int_0^1t^j\,dt=\frac1{j+1}$.
 
 % ---------------------------------------------------------------------
 \solution{inner-products:exr:convex-projections}
@@ -75,13 +79,17 @@ $\operatorname{Re}\inner{x-p}{p-k}=-\operatorname{Re}\inner{x-p}{k-p}\ge0$ by
 the characterisation of Theorem~\ref*{book-inner-products:thm:closest}. So
 $\norm{x-p}^2+\norm{p-k}^2\le\norm{x-k}^2$.
 
-(b) \emph{Non-negative cone.} Write $x=x^+-x^-$ with $x^\pm_k=\max(\pm x_k,0)$;
-both
-are in $\ell^2$, $x^+\in K$, and $x^+_kx^-_k=0$. For $k\in K$,
+(b) \emph{Non-negative cone.} The cone $K=\{k\in\ell^2:k_j\ge0\text{ for all
+}j\}$ is convex, and closed because convergence in $\ell^2$ implies
+convergence of each coordinate. Write $x=x^+-x^-$ with
+$x^\pm_j=\max(\pm x_j,0)$; both are in $\ell^2$ (as $\abs{x^\pm_j}\le
+\abs{x_j}$), $x^+\in K$, and $x^+_jx^-_j=0$ for every $j$. For $k\in K$, as
+$x-x^+=-x^-$,
 \[
-  \inner{x-x^+}{k-x^+}=-\sum_jx^-_j(k_j-x^+_j)=-\sum_jx^-_jk_j\le0 .
+  \inner{x-x^+}{k-x^+}=-\sum_jx^-_j(k_j-x^+_j)=-\sum_jx^-_jk_j\le0 ,
 \]
-So $P_Kx=x^+$.
+since $x^-_j\ge0$ and $k_j\ge0$. Therefore, by the characterisation of
+Theorem~\ref*{book-inner-products:thm:closest}, $P_Kx=x^+$.
 
 % ---------------------------------------------------------------------
 \solution{inner-products:exr:pseudoinverse}
@@ -95,9 +103,9 @@ so also $(AX)^*=AX$ and $(XA)^*=XA$; these four identities are the Penrose
 equations (R.~Penrose, \emph{Proc.\ Cambridge Philos.\ Soc.}~51, 1955), which
 characterise $A^+$.
 
-(b) Let $N=(\Ker A)^\perp$. As $(\Ran A^*)^\perp=\Ker A$ (the argument
-before Definition~\ref*{book-inner-products:def:pseudoinverse} with $A^*$ in
-place of $A$) and subspaces of $\K^n$ are closed, $\Ran A^*=N$. The operator
+(b) Let $N=(\Ker A)^\perp$. By the identity $\Ran A^*=(\Ker A)^\perp$
+proved before Lemma~\ref*{book-inner-products:lem:restriction},
+$\Ran A^*=N$. The operator
 $B_\alpha=A^*A+\alpha I$ satisfies $\inner{B_\alpha x}x=\norm{Ax}^2+\alpha\norm
 x^2$, so it is injective, hence invertible. It maps $N$ into $N$: if
 $z\perp\Ker A$ and $k\in\Ker A$, $\inner{A^*Az}k=\inner{Az}{Ak}=0$. So
@@ -118,9 +126,14 @@ $\norm{x_\alpha-x_+}\le\frac{\alpha}{c^2+\alpha}\norm{x_+}\to0$.
 \solution{inner-products:exr:energy}
 By Lax--Milgram, $a(u,w)=\inner fw$ for all $w$. For $v\in H$, using
 bilinearity and symmetry,
+\begin{align*}
+  E(v)-E(u)&=\tfrac12a(v,v)-\tfrac12a(u,u)-\inner f{v-u}
+  =\tfrac12a(v,v)-\tfrac12a(u,u)-a(u,v-u)\\
+  &=\tfrac12a(v,v)-a(u,v)+\tfrac12a(u,u) .
+\end{align*}
+By symmetry, $a(v-u,v-u)=a(v,v)-2a(u,v)+a(u,u)$; therefore, by coercivity,
 \[
-  E(v)-E(u)=\tfrac12a(v,v)-\tfrac12a(u,u)-a(u,v-u)
-  =\tfrac12a(v-u,v-u)\ge\tfrac c2\norm{v-u}^2 .
+  E(v)-E(u)=\tfrac12a(v-u,v-u)\ge\tfrac c2\norm{v-u}^2 .
 \]
 So $E(v)>E(u)$ for $v\ne u$, and $u$ is the unique minimiser.
 

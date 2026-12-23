@@ -48,29 +48,131 @@ $x,y,z\in H$ and $\lambda\in\K$:
 \end{enumerate}
 \end{definition}
 
-It follows that $\inner x{y+\lambda z}=\inner xy+\overline\lambda\inner xz$:
-the inner product is \emph{sesquilinear}, conjugate-linear in the second
-argument (over $\R$ it is bilinear and symmetric). Some books, in particular
-in physics, use the opposite convention. We write $\norm x=\inner xx^{1/2}$.
+Three consequences of the axioms are used all the time.
+\begin{itemize}
+  \item \emph{Conjugate-linearity in the second argument.} By (ii), then
+        (i), then (ii) again,
+        \[
+          \inner x{y+\lambda z}=\overline{\inner{y+\lambda z}x}
+          =\overline{\inner yx+\lambda\inner zx}
+          =\inner xy+\overline\lambda\inner xz .
+        \]
+        The inner product is \emph{sesquilinear}: linear in the first
+        argument, conjugate-linear in the second (over $\R$ it is bilinear
+        and symmetric). Some books, in particular in physics, use the
+        opposite convention.
+  \item \emph{$\inner xx$ is a non-negative real number.} By (ii) with
+        $y=x$, $\inner xx=\overline{\inner xx}$, so $\inner xx$ is real and
+        axiom (iii) makes sense when $\K=\C$. By (i),
+        $\inner 0z=\inner{x+(-1)x}z=\inner xz-\inner xz=0$ for every $z$;
+        therefore $\inner xx\ge0$ for all $x$, with equality if and only if
+        $x=0$.
+  \item \emph{Testing against all vectors.} If $\inner xy=0$ for all
+        $y\in H$, then $x=0$ (take $y=x$). Consequently, if
+        $\inner xy=\inner{x'}y$ for all $y\in H$, then $\inner{x-x'}y=0$ for
+        all $y$ and $x=x'$. This is how the uniqueness of a vector
+        ``representing'' something is proved throughout the chapter.
+\end{itemize}
+We write $\norm x=\inner xx^{1/2}$.
 
 \begin{theorem}[Cauchy--Schwarz inequality]
 \label{inner-products:thm:cs}
+Let $\inner\cdot\cdot$ be an inner product on $H$ and
+$\norm x=\inner xx^{1/2}$. For all $x,y\in H$,
 $\abs{\inner xy}\le\norm x\norm y$, with equality if and only if $x$ and $y$
 are linearly dependent. Consequently $\norm\cdot$ is a norm.
 \end{theorem}
 
 \begin{proof}
-If $y=0$ both sides vanish. Otherwise let $\lambda=\inner xy/\norm y^2$, so
-that $z=x-\lambda y$ satisfies $\inner zy=0$. Then
+\emph{The inequality.} If $y=0$, then $\inner xy=0$ and both sides vanish.
+Otherwise let
 \[
-  0\le\norm z^2=\inner{x-\lambda y}x=\norm x^2-\lambda\inner yx
-  =\norm x^2-\frac{\abs{\inner xy}^2}{\norm y^2},
+  \lambda=\frac{\inner xy}{\norm y^2},\qquad z=x-\lambda y .
 \]
-which is the inequality, with equality iff $z=0$, that is iff $x$ is a
-multiple of $y$. For the triangle inequality,
-$\norm{x+y}^2=\norm x^2+2\operatorname{Re}\inner xy+\norm y^2\le
-(\norm x+\norm y)^2$. The other norm axioms are immediate.
+The vector $\lambda y$ is the component of $x$ along $y$, and $z$ is what
+remains (\cref{inner-products:fig:cs}); the scalar $\lambda$ is chosen so
+that $z$ is orthogonal to $y$:
+\[
+  \inner zy=\inner xy-\lambda\inner yy=\inner xy-\inner xy=0 .
+\]
+Therefore, expanding the second argument and then the first,
+\begin{align*}
+  0\le\norm z^2=\inner z{x-\lambda y}
+  &=\inner zx-\overline\lambda\inner zy=\inner zx
+  =\inner xx-\lambda\inner yx\\
+  &=\norm x^2-\frac{\inner xy\,\overline{\inner xy}}{\norm y^2}
+  =\norm x^2-\frac{\abs{\inner xy}^2}{\norm y^2} .
+\end{align*}
+Multiplying by $\norm y^2>0$ gives $\abs{\inner xy}^2\le\norm x^2\norm y^2$.
+
+\emph{The case of equality.} If $y=0$, then $x$ and $y$ are linearly
+dependent and equality holds ($0=0$). Let $y\ne0$; then $x$ and $y$ are
+linearly dependent if and only if $x$ is a multiple of $y$. By the last
+display, equality holds if and only if $\norm z^2=0$, that is $x=\lambda y$,
+a multiple of $y$. Conversely, if $x=\mu y$ for a scalar $\mu$, then
+$\abs{\inner xy}=\abs\mu\norm y^2$ and $\norm x^2=\mu\overline\mu\inner yy
+=\abs\mu^2\norm y^2$, so $\norm x\norm y=\abs\mu\norm y^2=\abs{\inner xy}$.
+
+\emph{The norm.} By the remarks after \cref{inner-products:def:inner},
+$\norm x\ge0$ with equality only for $x=0$. For a scalar $\lambda$,
+$\norm{\lambda x}^2=\lambda\overline\lambda\inner xx=\abs\lambda^2\norm x^2$.
+For the triangle inequality, expand and use
+$\inner xy+\inner yx=\inner xy+\overline{\inner xy}=2\operatorname{Re}\inner
+xy$:
+\[
+  \norm{x+y}^2=\norm x^2+2\operatorname{Re}\inner xy+\norm y^2
+  \le\norm x^2+2\norm x\norm y+\norm y^2=(\norm x+\norm y)^2 ,
+\]
+since $\operatorname{Re}\inner xy\le\abs{\inner xy}\le\norm x\norm y$.
 \end{proof}
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (O) at (0,0);
+  \coordinate (Y) at (5.2,0);
+  \coordinate (X) at (3,2.1);
+  \coordinate (L) at (3,0);
+  \draw[thick, -{Stealth}] (O) -- (Y) node[right] {$y$};
+  \draw[very thick, bookexample, -{Stealth}] (O) -- (L)
+    node[midway, below] {$\lambda y$};
+  \draw[thick, bookaccent, -{Stealth}] (O) -- (X)
+    node[midway, above left] {$x$};
+  \draw[thick, bookpitfall, -{Stealth}] (L) -- (X)
+    node[midway, right] {$z=x-\lambda y$};
+  \draw (2.75,0) -- (2.75,0.25) -- (3,0.25);
+  \fill (O) circle (1.4pt) node[below left] {$0$};
+\end{tikzpicture}
+\captionof{figure}{The proof of the Cauchy--Schwarz inequality
+(\cref{inner-products:thm:cs}), sketched in the plane. The vector $x$ (blue)
+is split into its component $\lambda y$ along $y$ (orange, drawn on top of
+the black arrow $y$) and the remainder $z=x-\lambda y$ (red), which is
+orthogonal to $y$. The inequality is $\norm z^2\ge0$ written out, and
+equality holds exactly when $z=0$.}
+\label{inner-products:fig:cs}
+\end{minipage}\medskip
+
+\paragraph{How the Cauchy--Schwarz inequality is used.} Mostly in one of
+the following three forms.
+\begin{itemize}
+  \item \emph{Inner products with a fixed vector are continuous
+        functionals.} For fixed $y$, the map $x\mapsto\inner xy$ is linear
+        and $\abs{\inner xy}\le\norm y\norm x$: it is a bounded linear
+        functional of norm at most $\norm y$.
+  \item \emph{The norm as a supremum.} For every $x$,
+        \[
+          \norm x=\sup_{\norm y\le1}\abs{\inner xy} ,
+        \]
+        and for $x\ne0$ the supremum is attained at $y=x/\norm x$. Indeed
+        $\abs{\inner xy}\le\norm x\norm y\le\norm x$ when $\norm y\le1$, and
+        $\inner x{x/\norm x}=\norm x^2/\norm x=\norm x$.
+  \item \emph{Angles.} Over $\R$ and for $x,y\ne0$, the quotient
+        $\inner xy/(\norm x\norm y)$ lies in $[-1,1]$, so it is the cosine
+        of a unique angle $\theta\in[0,\pi]$, the angle between $x$ and
+        $y$. With numbers, in $\R^3$ with $\inner xy=\sum_kx_ky_k$: for
+        $x=(1,2,2)$ and $y=(3,0,4)$, $\inner xy=3+0+8=11$,
+        $\norm x=\sqrt{1+4+4}=3$ and $\norm y=\sqrt{9+16}=5$; so
+        $11\le15$, and $\cos\theta=\frac{11}{15}$.
+\end{itemize}
 
 \begin{definition}[Hilbert space]
 \label{inner-products:def:hilbert}
@@ -84,13 +186,25 @@ inner product space.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item $\K^n$ with $\inner xy=\sum_kx_k\overline{y_k}$; $\ell^2$ with the same
-        formula, the series converging by Hölder's inequality.
+        formula, the series converging absolutely by Hölder's inequality
+        with $p=q=2$ (\cref{normed-spaces:thm:holder}).
   \item $L^2(\mu)$ with $\inner fg=\int f\overline g\,d\mu$, complete by the
-        Riesz--Fischer theorem (\emph{Measure Theory}, Chapter~12).
-  \item $\Cont[a,b]$ with $\inner fg=\int_a^bf\overline g$: an inner product
-        space that is not complete; its completion is $L^2[a,b]$, which is
-        complete and in which $\Cont[a,b]$ is dense (\emph{Measure Theory},
-        Chapter~12).
+        Riesz--Fischer theorem (\emph{Measure Theory}, Chapter~12). The
+        elements of $L^2(\mu)$ are classes of functions equal almost
+        everywhere; this is what makes $\inner ff=\int\abs f^2\,d\mu=0$
+        imply $f=0$.
+  \item $\Cont[a,b]$ with $\inner fg=\int_a^bf\overline g$. Positivity holds
+        because a continuous $f$ with $\int_a^b\abs f^2=0$ vanishes
+        identically. This inner product space is not complete: on $[0,1]$,
+        the functions $f_n$ of \cref{normed-spaces:ex:incomplete}~(b)
+        satisfy $\norm{f_m-f_n}_2^2\le\frac1n$ for $m\ge n$ (the difference
+        takes values in $[0,1]$ and vanishes outside an interval of length
+        $\frac1n$), so $(f_n)$ is Cauchy; and a continuous limit $f$ in the
+        norm $\norm\cdot_2$ would also be a limit in $\norm\cdot_1$, since
+        $\norm g_1=\inner{\abs g}1\le\norm g_2\norm 1_2=\norm g_2$ by
+        Cauchy--Schwarz, which that example excludes. The completion of
+        $\Cont[a,b]$ is $L^2[a,b]$, which is complete and in which
+        $\Cont[a,b]$ is dense (\emph{Measure Theory}, Chapter~12).
   \item Matrices $\K^{m\times n}$ with $\inner AB=\operatorname{tr}(B^*A)=
         \sum_{i,j}a_{ij}\overline{b_{ij}}$, the \emph{Frobenius} inner product;
         $B^*$ is the conjugate transpose.
@@ -100,22 +214,91 @@ inner product space.
 \end{enumerate}
 \end{example}
 
-The inner product is continuous: $\abs{\inner xy-\inner{x'}{y'}}\le
-\norm{x-x'}\norm y+\norm{x'}\norm{y-y'}$. Two identities follow by expanding
-$\norm{x\pm y}^2=\norm x^2\pm2\operatorname{Re}\inner xy+\norm y^2$:
-\begin{align*}
-  \norm{x+y}^2+\norm{x-y}^2&=2\norm x^2+2\norm y^2
-  &&\text{(parallelogram law)},\\
-  \inner xy&=\frac14\sum_{k=0}^{3}i^k\norm{x+i^ky}^2
-  &&\text{(polarisation, $\K=\C$)},
-\end{align*}
-and over $\R$, $\inner xy=\frac14(\norm{x+y}^2-\norm{x-y}^2)$. Polarisation
-shows that the norm determines the inner product, so a linear isometry
-between inner product spaces preserves inner products. The parallelogram
-law characterises the norms that come from inner products (P.~Jordan and
-J.~von Neumann, \emph{Ann.\ of Math.}~36, 1935; for real scalars, see
-\cref{inner-products:exr:jvn}); it fails in $\ell^p$ for $p\ne2$
+\paragraph{Continuity of the inner product.} For $x,x',y,y'\in H$,
+$\inner xy-\inner{x'}{y'}=\inner{x-x'}y+\inner{x'}{y-y'}$, so by the
+Cauchy--Schwarz inequality
+\[
+  \abs{\inner xy-\inner{x'}{y'}}\le\norm{x-x'}\norm y+\norm{x'}\norm{y-y'} .
+\]
+The form in which this estimate is used is: \emph{if $x_n\to x$ and
+$y_n\to y$, then $\inner{x_n}{y_n}\to\inner xy$.} Indeed the estimate, with
+$(x_n,y_n)$ and $(x,y)$ in the roles of $(x,y)$ and $(x',y')$, gives
+$\abs{\inner{x_n}{y_n}-\inner xy}\le\norm{x_n-x}\norm{y_n}+\norm x
+\norm{y_n-y}$, which tends to $0$ because the convergent sequence $(y_n)$ is
+bounded. In particular an inner product can be taken inside a convergent
+series: if $s=\sum_{k=1}^\infty x_k$ converges in $H$, then, applying the
+statement to the partial sums and the constant sequence $y$,
+\[
+  \inner sy=\lim_n\Bigl\langle\sum_{k=1}^nx_k,\,y\Bigr\rangle
+  =\sum_{k=1}^\infty\inner{x_k}y .
+\]
+
+\paragraph{Parallelogram law and polarisation.} The expansion made in the
+proof of \cref{inner-products:thm:cs}, for $y$ and for $-y$, reads
+\[
+  \norm{x\pm y}^2=\norm x^2\pm2\operatorname{Re}\inner xy+\norm y^2 .
+\]
+Adding the two equalities gives the \emph{parallelogram law}; subtracting
+them gives the real part of the inner product:
+\[
+  \norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2,\qquad
+  \operatorname{Re}\inner xy=\tfrac14\bigl(\norm{x+y}^2-\norm{x-y}^2\bigr) .
+\]
+Over $\R$ the second identity is $\inner xy=\frac14(\norm{x+y}^2-
+\norm{x-y}^2)$. Over $\C$, apply it to $iy$ in place of $y$: as $\inner
+x{iy}=-i\inner xy$ and $\operatorname{Re}(-iw)=\operatorname{Im}w$ for
+$w\in\C$, we get $\operatorname{Im}\inner xy=\frac14(\norm{x+iy}^2-
+\norm{x-iy}^2)$, and therefore
+\[
+  \inner xy=\frac14\Bigl(\norm{x+y}^2-\norm{x-y}^2+i\norm{x+iy}^2
+  -i\norm{x-iy}^2\Bigr)=\frac14\sum_{k=0}^{3}i^k\norm{x+i^ky}^2 ,
+\]
+the \emph{polarisation identity} for $\K=\C$.
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (O) at (0,0);
+  \coordinate (X) at (3.6,0);
+  \coordinate (Y) at (1.3,1.7);
+  \coordinate (S) at (4.9,1.7);
+  \draw[thick, bookaccent, -{Stealth}] (O) -- (X) node[midway, below] {$x$};
+  \draw[thick, bookaccent, -{Stealth}] (O) -- (Y)
+    node[midway, above left] {$y$};
+  \draw[bookaccent] (X) -- (S);
+  \draw[bookaccent] (Y) -- (S);
+  \draw[thick, bookexample, -{Stealth}] (O) -- (S)
+    node[right] {$x+y$};
+  \draw[thick, bookpitfall, -{Stealth}] (Y) -- (X)
+    node[below right] {$x-y$};
+  \fill (O) circle (1.4pt) node[below left] {$0$};
+\end{tikzpicture}
+\captionof{figure}{The parallelogram law in the plane: in the parallelogram
+with sides $x$ and $y$ (blue), the sum of the squares of the two diagonals
+$x+y$ (orange, labelled at its tip) and $x-y$ (red, labelled at its tip)
+equals the sum of the squares of the four
+sides, $2\norm x^2+2\norm y^2$.}
+\label{inner-products:fig:parallelogram}
+\end{minipage}\medskip
+
+Polarisation shows that the norm determines the inner product. Therefore a
+linear isometry $T$ between inner product spaces preserves inner products:
+over $\C$,
+\[
+  \inner{Tx}{Ty}=\frac14\sum_{k=0}^3i^k\norm{Tx+i^kTy}^2
+  =\frac14\sum_{k=0}^3i^k\norm{T(x+i^ky)}^2
+  =\frac14\sum_{k=0}^3i^k\norm{x+i^ky}^2=\inner xy ,
+\]
+and over $\R$ the same computation with the two-term formula. The
+parallelogram law characterises the norms that come from inner products
+(P.~Jordan and J.~von Neumann, \emph{Ann.\ of Math.}~36, 1935; for real
+scalars, see \cref{inner-products:exr:jvn}), so it is the test to apply to
+a given norm. It fails in $\ell^p$ for $p\ne2$
 (\cref{inner-products:exr:lp}) and in $\Cont[0,1]$ with the supremum norm.
+With numbers: in $\ell^1$, $\norm{e_1+e_2}_1=\norm{e_1-e_2}_1=2$ and
+$\norm{e_1}_1=\norm{e_2}_1=1$, so the two sides of the law are $4+4=8$ and
+$2+2=4$; in $\Cont[0,1]$, for $f=1$ and $g(t)=t$, $\norm{f+g}_\infty=2$,
+$\norm{f-g}_\infty=1$ and $\norm f_\infty=\norm g_\infty=1$, so the two
+sides are $4+1=5$ and $2+2=4$. Neither norm comes from an inner product.
 
 \begin{proposition}[Completion of an inner product space]
 \label{inner-products:prop:completion}
@@ -125,19 +308,36 @@ extends that of $H$.
 \end{proposition}
 
 \begin{proof}
-Identify $H$ with its dense image in $\widehat H$. For $x,y\in\widehat H$
-choose $x_n\to x$, $y_n\to y$ in $H$. Then
+Identify $H$ with its dense image in $\widehat H$. Let $x,y\in\widehat H$
+and choose $x_n\to x$, $y_n\to y$ with $x_n,y_n\in H$.
+
+\emph{The limit exists.} By the continuity estimate above, in $H$,
 \[
   \abs{\inner{x_n}{y_n}-\inner{x_m}{y_m}}\le\norm{x_n-x_m}\norm{y_n}
-  +\norm{x_m}\norm{y_n-y_m},
+  +\norm{x_m}\norm{y_n-y_m} .
 \]
-and the sequences are bounded, so $(\inner{x_n}{y_n})$ is Cauchy; the same
-estimate shows that its limit, which we call $\inner xy$, does not depend on
-the approximating sequences, and that it agrees with the original inner
-product on $H$. Linearity in the first argument and conjugate symmetry pass
-to the limit, and $\inner xx=\lim\norm{x_n}^2=\norm x^2$, which is positive
-for $x\ne0$. So the complete norm of $\widehat H$ is induced by an inner
-product.
+The convergent sequences $(x_n)$ and $(y_n)$ are bounded and Cauchy, so the
+right side tends to $0$ as $n,m\to\infty$: the sequence of scalars
+$(\inner{x_n}{y_n})$ is Cauchy, and it converges in $\K$.
+
+\emph{The limit does not depend on the sequences.} Let $x_n'\to x$ and
+$y_n'\to y$ be other sequences of $H$. The same estimate gives
+$\abs{\inner{x_n}{y_n}-\inner{x_n'}{y_n'}}\le\norm{x_n-x_n'}\norm{y_n}
++\norm{x_n'}\norm{y_n-y_n'}$, which tends to $0$ since $x_n-x_n'\to x-x=0$ and
+$y_n-y_n'\to0$. So we may define $\inner xy=\lim_n\inner{x_n}{y_n}$. For
+$x,y\in H$, the constant sequences $x_n=x$, $y_n=y$ show that the new
+$\inner xy$ is the original one.
+
+\emph{It is an inner product inducing the norm of $\widehat H$.} If
+$x_n\to x$, $x_n'\to x'$ and $y_n\to y$, then $x_n+\lambda x_n'\to x+\lambda
+x'$ and
+$\inner{x_n+\lambda x_n'}{y_n}=\inner{x_n}{y_n}+\lambda\inner{x_n'}{y_n}$;
+letting $n\to\infty$ gives linearity in the first argument. In the same
+way $\inner{y_n}{x_n}=\overline{\inner{x_n}{y_n}}$ gives conjugate symmetry
+in the limit. Finally, as the norm is continuous,
+$\inner xx=\lim_n\inner{x_n}{x_n}=\lim_n\norm{x_n}^2=\norm x^2$, which is
+positive for $x\ne0$. Therefore the complete norm of $\widehat H$ is induced
+by an inner product, and $\widehat H$ is a Hilbert space.
 \end{proof}
 
 % =====================================================================
@@ -145,16 +345,58 @@ product.
 \label{inner-products:sec:orthogonality}
 % =====================================================================
 
-Vectors $x$, $y$ are \emph{orthogonal}, $x\perp y$, if $\inner xy=0$; then
-$\norm{x+y}^2=\norm x^2+\norm y^2$ (Pythagoras), and more generally
-$\norm{\sum_kx_k}^2=\sum_k\norm{x_k}^2$ for finitely many pairwise orthogonal
-vectors. For $A\subseteq H$, the \emph{orthogonal complement} is
+Vectors $x$, $y$ are \emph{orthogonal}, $x\perp y$, if $\inner xy=0$. Then
+$\norm{x+y}^2=\norm x^2+2\operatorname{Re}\inner xy+\norm y^2=\norm x^2+
+\norm y^2$ (\emph{Pythagoras}). More generally, for finitely many pairwise
+orthogonal vectors $x_1,\dots,x_n$,
+\[
+  \Bigl\|\sum_{k=1}^nx_k\Bigr\|^2=\sum_{j=1}^n\sum_{k=1}^n\inner{x_j}{x_k}
+  =\sum_{k=1}^n\norm{x_k}^2 ,
+\]
+since the terms with $j\ne k$ vanish. A family is \emph{orthonormal} if its
+vectors are pairwise orthogonal and of norm $1$.
+
+\begin{pitfall}[Over $\C$, Pythagoras has no converse]
+The equality $\norm{x+y}^2=\norm x^2+\norm y^2$ holds if and only if
+$\operatorname{Re}\inner xy=0$. Over $\R$ this is $x\perp y$. Over $\C$ it is
+weaker: in $H=\C$ with $\inner xy=x\overline y$, the vectors $x=1$ and $y=i$
+satisfy $\abs{1+i}^2=2=\abs1^2+\abs i^2$, but $\inner 1i=\overline i=-i\ne0$.
+\end{pitfall}
+
+For $A\subseteq H$, the \emph{orthogonal complement} is
 \[
   A^\perp=\{x\in H:\inner xa=0\text{ for all }a\in A\}.
 \]
-It is a closed subspace, as an intersection of kernels of the continuous
-functionals $x\mapsto\inner xa$, and $A^\perp=(\cl{\spn A})^\perp$ by linearity
-and continuity. The notation agrees with the annihilators of
+For instance, in $\R^3$ and for $A=\{(1,1,0)\}$, $A^\perp$ is the plane
+$\{x:x_1+x_2=0\}$; in $\ell^2$, $\{e_1\}^\perp=\{x:x_1=0\}$. The following
+rules hold in every inner product space $H$, for all subsets $A$, $B$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{$A^\perp$ is a closed subspace of $H$, whatever $A$ is.} For
+        $a\in A$, the functional $\phi_a(x)=\inner xa$ is linear and
+        continuous (Cauchy--Schwarz), so $\Ker\phi_a$ is a closed subspace
+        (\cref{operators:prop:kernel-range}~(i)); and
+        $A^\perp=\bigcap_{a\in A}\Ker\phi_a$ is an intersection of closed
+        subspaces.
+  \item \emph{If $A\subseteq B$, then $B^\perp\subseteq A^\perp$}: a vector
+        orthogonal to all of $B$ is orthogonal to all of $A$.
+  \item \emph{$A\cap A^\perp\subseteq\{0\}$}: if $x\in A\cap A^\perp$, then
+        $\inner xx=0$, so $x=0$.
+  \item \emph{$A\subseteq A^{\perp\perp}$}, where
+        $A^{\perp\perp}=(A^\perp)^\perp$: if $a\in A$ and $x\in A^\perp$,
+        then $\inner ax=\overline{\inner xa}=0$.
+  \item \emph{$A^\perp=(\spn A)^\perp=(\cl{\spn A})^\perp$.} The inclusions
+        $(\cl{\spn A})^\perp\subseteq(\spn A)^\perp\subseteq A^\perp$ follow
+        from (b). Conversely let $x\in A^\perp$. For a finite combination,
+        $\inner x{\sum_j\lambda_ja_j}=\sum_j\overline{\lambda_j}\inner x{a_j}
+        =0$, so $x\in(\spn A)^\perp$; and if $y=\lim_ny_n$ with
+        $y_n\in\spn A$, then $\inner xy=\lim_n\inner x{y_n}=0$ by the
+        continuity of the inner product, so $x\in(\cl{\spn A})^\perp$.
+\end{enumerate}
+In the example of $\R^3$, $A^{\perp\perp}$ is the line $\spn A$, which is
+larger than $A$: by (a), $A^{\perp\perp}$ is always a closed subspace, so
+equality in (d) can only hold for closed subspaces
+(\cref{inner-products:thm:projection} shows that in a Hilbert space it then
+does). The notation $A^\perp$ agrees with the annihilators of
 \cref{hahn-banach:def:annihilator} once $\dual H$ is identified with $H$
 (\cref{inner-products:thm:riesz}).
 
@@ -170,27 +412,99 @@ $\spn\{u_1,\dots,u_n\}=\spn\{x_1,\dots,x_n\}$ for every $n$.
 \end{proposition}
 
 \begin{proof}
-By induction: if $u_1,\dots,u_{n-1}$ are orthonormal with the same span as
-$x_1,\dots,x_{n-1}$, then $v_n\ne0$ (else $x_n$ would be in that span) and
-$\inner{v_n}{u_j}=\inner{x_n}{u_j}-\inner{x_n}{u_j}=0$ for $j<n$. The spans
-agree since $v_n\in x_n+\spn\{x_1,\dots,x_{n-1}\}$.
+By induction on $n$. For $n=1$: $x_1\ne0$ as the family is linearly
+independent, so $u_1$ is defined, has norm $1$ and spans the same line as
+$x_1$. Let $n\ge2$ and suppose that $u_1,\dots,u_{n-1}$ are orthonormal with
+$\spn\{u_1,\dots,u_{n-1}\}=\spn\{x_1,\dots,x_{n-1}\}$; call this subspace
+$S_{n-1}$, and let $s_n=\sum_{k<n}\inner{x_n}{u_k}u_k\in S_{n-1}$, so that
+$v_n=x_n-s_n$.
+
+\emph{$v_n\ne0$.} If $v_n=0$, then $x_n=s_n\in S_{n-1}=\spn\{x_1,\dots,
+x_{n-1}\}$, which contradicts linear independence. So $u_n=v_n/\norm{v_n}$
+is defined and $\norm{u_n}=1$.
+
+\emph{$u_n\perp u_j$ for $j<n$.} As $\inner{u_k}{u_j}=\delta_{kj}$ for
+$k,j<n$,
+\[
+  \inner{v_n}{u_j}=\inner{x_n}{u_j}-\sum_{k<n}\inner{x_n}{u_k}\inner{u_k}{u_j}
+  =\inner{x_n}{u_j}-\inner{x_n}{u_j}=0 ,
+\]
+and $\inner{u_n}{u_j}=\inner{v_n}{u_j}/\norm{v_n}=0$.
+
+\emph{The spans agree.} On the one hand $u_n=(x_n-s_n)/\norm{v_n}$ with
+$s_n\in\spn\{x_1,\dots,x_{n-1}\}$, so $u_n\in\spn\{x_1,\dots,x_n\}$. On the
+other hand $x_n=\norm{v_n}u_n+s_n$ with $s_n\in\spn\{u_1,\dots,u_{n-1}\}$, so
+$x_n\in\spn\{u_1,\dots,u_n\}$. With the induction hypothesis,
+$\spn\{u_1,\dots,u_n\}=\spn\{x_1,\dots,x_n\}$.
 \end{proof}
+
+\begin{intuition}
+At step $n$, the sum $s_n=\sum_{k<n}\inner{x_n}{u_k}u_k$ is the part of $x_n$
+that lies in the span of the earlier vectors (it is the orthogonal
+projection of $x_n$ onto that span, see
+\cref{inner-products:sec:least-squares}). Gram--Schmidt removes that part,
+keeps the remainder $v_n$, which is orthogonal to the earlier vectors, and
+rescales it to length $1$ (\cref{inner-products:fig:gram-schmidt}).
+\end{intuition}
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.5]
+  \coordinate (O) at (0,0);
+  \coordinate (X1) at (2.4,0.8);
+  \coordinate (U1) at (0.9487,0.3162);
+  \coordinate (X2) at (1.2,2.4);
+  \coordinate (S2) at (1.8,0.6);
+  \coordinate (U2) at (-0.3162,0.9487);
+  \draw[gray, dashed] (-0.6,-0.2) -- (3.0,1.0);
+  \draw[thick, bookaccent, -{Stealth}] (O) -- (X1)
+    node[below right] {$x_1$};
+  \draw[thick, bookaccent, -{Stealth}] (O) -- (X2) node[above] {$x_2$};
+  \draw[very thick, bookexample, -{Stealth}] (O) -- (U1)
+    node[pos=0.55, below right] {$u_1$};
+  \draw[very thick, bookexample, -{Stealth}] (O) -- (U2)
+    node[left] {$u_2$};
+  \draw[thick, bookpitfall, -{Stealth}] (S2) -- (X2)
+    node[midway, right] {$v_2=x_2-s_2$};
+  \fill (S2) circle (1pt) node[below right] {$s_2=\inner{x_2}{u_1}u_1$};
+  \draw ($(S2)!0.16cm!(O)$) -- ($(S2)!0.16cm!(O)+(-0.0337,0.1012)$)
+    -- ($(S2)+(-0.0337,0.1012)$);
+  \fill (O) circle (1pt) node[below left] {$0$};
+\end{tikzpicture}
+\captionof{figure}{One step of the Gram--Schmidt process
+(\cref{inner-products:prop:gram-schmidt}) in the plane. The unit vector
+$u_1$ (orange) points along $x_1$ (blue). The point $s_2$ is the foot of the
+perpendicular from $x_2$ to the dashed line $\spn\{x_1\}$; the remainder
+$v_2=x_2-s_2$ (red) is orthogonal to $u_1$, and $u_2$ (orange) is the unit
+vector in the direction of $v_2$, drawn from $0$.}
+\label{inner-products:fig:gram-schmidt}
+\end{minipage}\medskip
 
 \begin{example}[Legendre polynomials]
 \label{inner-products:ex:legendre}
-Gram--Schmidt applied to $1,t,t^2,\dots$ in $L^2[-1,1]$ gives
-\[
-  u_0=\tfrac1{\sqrt2},\qquad u_1=\sqrt{\tfrac32}\,t,\qquad
-  u_2=\sqrt{\tfrac58}\,(3t^2-1),\ \dots,
-\]
-multiples of the Legendre polynomials $P_n(t)=\frac1{2^nn!}\frac{d^n}{dt^n}
-(t^2-1)^n$ (Rodrigues' formula), with $u_n=\sqrt{n+\frac12}\,P_n$ (Sasane,
-Example~4.6: the $P_n$ have degree $n$, positive leading coefficient, are
-orthogonal, and $\int_{-1}^1P_n^2=\frac2{2n+1}$); we check this here for
-$n\le2$, where $P_0=1$, $P_1=t$, $P_2=\frac12(3t^2-1)$. For
-instance
-$v_2=t^2-\inner{t^2}{u_0}u_0=t^2-\frac13$, as $t^2\perp u_1$ by symmetry, and
-$\int_{-1}^1(t^2-\frac13)^2=\frac8{45}$.
+Apply Gram--Schmidt to $x_0=1$, $x_1=t$, $x_2=t^2,\dots$ in real $L^2[-1,1]$
+(indices start at $0$, so that $u_n$ has degree $n$). We use
+$\int_{-1}^1t^{2j}\,dt=\frac2{2j+1}$ and $\int_{-1}^1t^{2j+1}\,dt=0$.
+\begin{itemize}
+  \item $\norm 1^2=\int_{-1}^11\,dt=2$; hence $u_0=\frac1{\sqrt2}$.
+  \item $\inner t{u_0}=\frac1{\sqrt2}\int_{-1}^1t\,dt=0$, so $v_1=t$, and
+        $\norm t^2=\int_{-1}^1t^2\,dt=\frac23$; hence
+        $u_1=\sqrt{\frac32}\,t$.
+  \item $\inner{t^2}{u_0}u_0=\frac12\int_{-1}^1t^2\,dt=\frac13$ and
+        $\inner{t^2}{u_1}=\sqrt{\frac32}\int_{-1}^1t^3\,dt=0$, so
+        $v_2=t^2-\frac13$. Its norm is given by
+        $\int_{-1}^1(t^2-\frac13)^2\,dt=\int_{-1}^1(t^4-\frac23t^2+\frac19)\,dt
+        =\frac25-\frac49+\frac29=\frac8{45}$; hence
+        $u_2=\sqrt{\frac{45}8}\,(t^2-\frac13)=\frac13\sqrt{\frac{45}8}\,
+        (3t^2-1)=\sqrt{\frac58}\,(3t^2-1)$.
+\end{itemize}
+In general the $u_n$ are multiples of the Legendre polynomials
+$P_n(t)=\frac1{2^nn!}\frac{d^n}{dt^n}(t^2-1)^n$ (Rodrigues' formula), with
+$u_n=\sqrt{n+\frac12}\,P_n$ (Sasane, Example~4.6: the $P_n$ have degree $n$,
+positive leading coefficient, are orthogonal, and
+$\int_{-1}^1P_n^2=\frac2{2n+1}$). The three computations above check this
+relation for $n\le2$, where $P_0=1$, $P_1=t$ and $P_2=\frac12(3t^2-1)$: for
+instance $\sqrt{2+\frac12}\,P_2=\frac12\sqrt{\frac52}\,(3t^2-1)
+=\sqrt{\frac58}\,(3t^2-1)=u_2$.
 \end{example}
 
 % =====================================================================
@@ -209,31 +523,43 @@ characterised among the points of $K$ by
 \end{theorem}
 
 \begin{proof}
-\emph{Existence.} Let $d=\dist(x,K)$ and $k_n\in K$ with
-$\norm{x-k_n}\to d$. The parallelogram law applied to $x-k_n$ and $x-k_m$
-gives
+\emph{Existence.} Let $d=\dist(x,K)=\inf_{k\in K}\norm{x-k}$ and choose
+$k_n\in K$ with $\norm{x-k_n}\to d$ (a \emph{minimising sequence}). Apply
+the parallelogram law to $a=x-k_n$ and $b=x-k_m$, for which $a-b=k_m-k_n$
+and $a+b=2\bigl(x-\frac{k_n+k_m}2\bigr)$:
 \[
   \norm{k_n-k_m}^2=2\norm{x-k_n}^2+2\norm{x-k_m}^2
   -4\Bigl\|x-\frac{k_n+k_m}2\Bigr\|^2
-  \le2\norm{x-k_n}^2+2\norm{x-k_m}^2-4d^2 ,
+  \le2\norm{x-k_n}^2+2\norm{x-k_m}^2-4d^2 .
 \]
-since $\frac12(k_n+k_m)\in K$. The right side tends to $0$, so $(k_n)$ is
-Cauchy. It converges to some $p$, in $K$ since $K$ is closed, and
-$\norm{x-p}=d$.
+The inequality holds because $K$ is convex: the midpoint
+$\frac12(k_n+k_m)$ is in $K$, so its distance to $x$ is at least $d$. As
+$n,m\to\infty$ the right side tends to $2d^2+2d^2-4d^2=0$; hence $(k_n)$ is
+a Cauchy sequence. Since $H$ is complete, $(k_n)$ converges to some
+$p\in H$; since $K$ is closed, $p\in K$; and since the norm is continuous,
+$\norm{x-p}=\lim_n\norm{x-k_n}=d$.
 
-\emph{Uniqueness.} If $p$, $p'$ both work, the same inequality with
-$k_n=p$, $k_m=p'$ gives $\norm{p-p'}^2\le2d^2+2d^2-4d^2=0$.
+\emph{Uniqueness.} If $p$ and $p'$ are two points of $K$ at distance $d$
+from $x$, the same inequality with $k_n=p$ and $k_m=p'$ gives
+$\norm{p-p'}^2\le2d^2+2d^2-4d^2=0$, so $p=p'$.
 
-\emph{Characterisation.} If $p$ is nearest, $k\in K$ and $0<t\le1$, then
-$p+t(k-p)\in K$ and
+\emph{Characterisation.} Let $p\in K$ be the nearest point, $k\in K$ and
+$0<t\le1$. By convexity, $p+t(k-p)=(1-t)p+tk\in K$, so
 \[
-  \norm{x-p}^2\le\norm{x-p-t(k-p)}^2
+  \norm{x-p}^2\le\norm{(x-p)-t(k-p)}^2
   =\norm{x-p}^2-2t\operatorname{Re}\inner{x-p}{k-p}+t^2\norm{k-p}^2 .
 \]
-Dividing by $t$ and letting $t\to0$ gives the inequality. Conversely, if
-it holds, then for $k\in K$,
-$\norm{x-k}^2=\norm{x-p}^2-2\operatorname{Re}\inner{x-p}{k-p}+\norm{k-p}^2
-\ge\norm{x-p}^2$.
+Subtracting $\norm{x-p}^2$ and dividing by $t>0$ gives
+$2\operatorname{Re}\inner{x-p}{k-p}\le t\norm{k-p}^2$, and letting $t\to0^+$,
+$\operatorname{Re}\inner{x-p}{k-p}\le0$. Conversely, suppose that $p\in K$
+satisfies this inequality for all $k\in K$. For $k\in K$, write
+$x-k=(x-p)-(k-p)$; then
+\[
+  \norm{x-k}^2=\norm{x-p}^2-2\operatorname{Re}\inner{x-p}{k-p}+\norm{k-p}^2
+  \ge\norm{x-p}^2 ,
+\]
+because $-2\operatorname{Re}\inner{x-p}{k-p}\ge0$ and $\norm{k-p}^2\ge0$.
+Hence $p$ is the nearest point of $K$ to $x$.
 \end{proof}
 
 \begin{intuition}
@@ -244,8 +570,7 @@ reflexivity argument, although they are reflexive
 (\cref{inner-products:cor:reflexive}).
 \end{intuition}
 
-\begin{figure}[ht]
-\centering
+\medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[scale=1.1]
   \fill[bookaccent!12] (0,0) -- (2.6,-0.4) -- (3.3,1.2) -- (1.6,2.3) --
     (-0.3,1.6) -- cycle;
@@ -261,13 +586,77 @@ reflexivity argument, although they are reflexive
   \draw[thick, bookexample, -{Stealth}] (p) -- (x);
   \draw[thick, bookexample, -{Stealth}] (p) -- (k);
 \end{tikzpicture}
-\caption{The closest point $p$ of a closed convex set $K$ to a point $x$
-outside it (\cref{inner-products:thm:closest}), sketched in the plane: the
-vector $x-p$ is normal to the boundary of $K$ at $p$, and it makes an angle of
-at least $90^\circ$ with every direction $k-p$ into $K$, which is
+\captionof{figure}{The closest point $p$ of a closed convex set $K$ to a
+point $x$ outside it (\cref{inner-products:thm:closest}), sketched in the
+plane: the vector $x-p$ is normal to the boundary of $K$ at $p$, and it makes
+an angle of at least $90^\circ$ with every direction $k-p$ into $K$, which is
 $\operatorname{Re}\inner{x-p}{k-p}\le0$.}
 \label{inner-products:fig:closest}
-\end{figure}
+\end{minipage}\medskip
+
+\begin{pitfall}[What each hypothesis of the closest point theorem is for]
+\leavevmode
+\begin{itemize}
+  \item \emph{Convexity gives uniqueness.} In $\R^2$ with the Euclidean
+        norm, the unit circle $K=\{k:\norm k=1\}$ is closed but not convex,
+        and every point of $K$ is at distance $1$ from $x=0$: all of them
+        are nearest points
+        (\cref{inner-products:fig:hypotheses}, left).
+  \item \emph{Closedness gives existence.} In the same plane, let $K$ be the
+        open unit ball and $x=(2,0)$. For $k\in K$,
+        $\norm{x-k}\ge\norm x-\norm k>2-1=1$, while
+        $\norm{x-(1-\frac1n,0)}=1+\frac1n\to1$: so $\dist(x,K)=1$ is not
+        attained.
+  \item \emph{The inner product gives the parallelogram law.} On $\R^2$ with
+        the norm $\norm\cdot_\infty$, let $K=\{(s,0):s\in\R\}$, a closed
+        subspace, and $x=(0,1)$. Then
+        $\norm{x-(s,0)}_\infty=\max(\abs s,1)$, which equals
+        $1=\dist(x,K)$ for every $s\in[-1,1]$: a whole segment of nearest
+        points (\cref{inner-products:fig:hypotheses}, right). In an
+        infinite-dimensional Banach space a closed convex set may also have
+        no nearest point at all (\cref{weak-topologies:exr:no-nearest}).
+  \item \emph{Completeness gives the limit of the minimising sequence.} In
+        the incomplete inner product space $c_{00}$ there are a closed
+        subspace and a point without a nearest point in it
+        (p.~\pageref{inner-products:pit:c00}).
+\end{itemize}
+\end{pitfall}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=1.25]
+  \draw[thick, bookaccent] (0,0) circle (1);
+  \node[bookaccent] at (-0.95,0.95) {$K$};
+  \foreach \a in {20,95,170,250,320}
+    \draw[bookexample, thick] (0,0) -- (\a:1);
+  \foreach \a in {20,95,170,250,320}
+    \fill[bookpitfall] (\a:1) circle (1.3pt);
+  \fill (0,0) circle (1.4pt);
+  \node[font=\small] at (285:0.36) {$x$};
+  \node[font=\small] at (0,-1.45) {Euclidean norm, $K$ not convex};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.25]
+  \draw[thick, bookaccent] (-2.1,0) -- (2.1,0) node[above left] {$K$};
+  \draw[gray, dashed] (-1,0) rectangle (1,2);
+  \draw[very thick, bookpitfall] (-1,0) -- (1,0);
+  \fill[bookpitfall] (-1,0) circle (1.3pt) node[below, font=\small]
+    {$(-1,0)$};
+  \fill[bookpitfall] (1,0) circle (1.3pt) node[below, font=\small]
+    {$(1,0)$};
+  \fill (0,1) circle (1.4pt) node[above, font=\small] {$x=(0,1)$};
+  \node[font=\small] at (0,-0.75) {norm $\norm\cdot_\infty$, $K$ a line};
+\end{tikzpicture}
+\captionof{figure}{Two failures of uniqueness of the nearest point. Left:
+for the Euclidean norm and the unit circle $K$ (blue), which is not convex,
+every point of $K$ is nearest to the centre $x$; five of them are marked in
+red, each at the end of an orange radius. Right: for the norm
+$\norm\cdot_\infty$ of $\R^2$ and the horizontal line $K$ (blue), the ball of
+radius $1$ about $x=(0,1)$ is the dashed square, which touches $K$ along the
+whole red segment from $(-1,0)$ to $(1,0)$: every point of this segment is
+nearest to $x$.}
+\label{inner-products:fig:hypotheses}
+\end{minipage}\medskip
 
 The map $P_K\colon x\mapsto p$ is the \emph{metric projection} onto $K$.
 
@@ -282,27 +671,53 @@ Let $K$ be a non-empty closed convex subset of a Hilbert space $H$.
 \end{corollary}
 
 \begin{proof}
-(i) Let $p=P_Kx$ and $p'=P_Ky$. By the characterisation of
-\cref{inner-products:thm:closest}, $\operatorname{Re}\inner{x-p}{p'-p}\le0$
-and $\operatorname{Re}\inner{y-p'}{p-p'}\le0$. The sum of the two left
-sides is $\operatorname{Re}\inner{(x-y)-(p-p')}{p'-p}
-=\operatorname{Re}\inner{x-y}{p'-p}+\norm{p-p'}^2$, so
-$\norm{p-p'}^2\le\operatorname{Re}\inner{x-y}{p-p'}\le\norm{x-y}\norm{p-p'}$
-by Cauchy--Schwarz, and $\norm{p-p'}\le\norm{x-y}$.
+(i) Let $p=P_Kx$ and $p'=P_Ky$. The characterisation of
+\cref{inner-products:thm:closest}, at $x$ with $k=p'\in K$ and at $y$ with
+$k=p\in K$, gives
+\[
+  \operatorname{Re}\inner{x-p}{p'-p}\le0,\qquad
+  \operatorname{Re}\inner{y-p'}{p-p'}=\operatorname{Re}\inner{p'-y}{p'-p}
+  \le0
+\]
+(in the second inner product both arguments have changed sign). Adding the
+two inequalities,
+\[
+  0\ge\operatorname{Re}\inner{(x-p)+(p'-y)}{p'-p}
+  =\operatorname{Re}\inner{x-y}{p'-p}+\norm{p'-p}^2 .
+\]
+Therefore, by the Cauchy--Schwarz inequality,
+\[
+  \norm{p-p'}^2\le-\operatorname{Re}\inner{x-y}{p'-p}
+  =\operatorname{Re}\inner{x-y}{p-p'}\le\norm{x-y}\norm{p-p'} .
+\]
+If $p=p'$ there
+is nothing to prove; otherwise dividing by $\norm{p-p'}$ gives
+$\norm{p-p'}\le\norm{x-y}$.
 
-(ii) If $\norm x\le r$, then $x\in K$ and $p=x$. Otherwise let
-$u=\frac r{\norm x}x$, so $\norm u=r$ and $x-u=(\norm x-r)\frac u r$. For
-$\norm k\le r$,
-$\operatorname{Re}\inner{x-u}{k-u}=\frac{\norm x-r}r\bigl(\operatorname{Re}
-\inner uk-r^2\bigr)\le0$, since $\operatorname{Re}\inner uk\le\norm u\norm k
-\le r^2$; so $u=P_Kx$ by the characterisation.
+(ii) The closed ball $K$ is closed and convex. If $\norm x\le r$, then
+$x\in K$ is its own nearest point. Otherwise let $u=\frac r{\norm x}x$, so
+that $\norm u=r$, $u\in K$, $x=\frac{\norm x}ru$ and
+$x-u=\frac{\norm x-r}r\,u$ with $\frac{\norm x-r}r>0$. For $k\in K$, that
+is $\norm k\le r$,
+\[
+  \operatorname{Re}\inner{x-u}{k-u}
+  =\frac{\norm x-r}r\bigl(\operatorname{Re}\inner uk-\norm u^2\bigr)
+  =\frac{\norm x-r}r\bigl(\operatorname{Re}\inner uk-r^2\bigr)\le0 ,
+\]
+since $\operatorname{Re}\inner uk\le\norm u\norm k\le r^2$. Thus, by the
+characterisation of \cref{inner-products:thm:closest}, $u=P_Kx$.
 \end{proof}
 
-For other simple sets there are explicit formulas too: onto the cone of
-non-negative sequences in real $\ell^2$, $P_Kx=(\max(x_k,0))_k$
-(\cref{inner-products:exr:convex-projections}). These projections are the
-building block
-of projected gradient methods.
+Part (i) says that $P_K$ is $1$-Lipschitz, hence continuous: moving $x$
+moves its nearest point by no more than $x$ has moved. Note also that
+$P_Kx=x$ if and only if $x\in K$, so that $P_K\circ P_K=P_K$. But $P_K$ is
+not linear in general: for the ball of radius $1$ in $H=\R$, $P_K(2)=1$
+while $P_K(1)+P_K(1)=2$. For other simple sets there are explicit formulas
+too: onto the cone of non-negative sequences in real $\ell^2$,
+$P_Kx=(\max(x_k,0))_k$ (\cref{inner-products:exr:convex-projections}).
+These projections are the building block of projected gradient methods.
+When $K$ is a closed subspace, the nearest point is obtained by dropping a
+perpendicular, and $P_K$ becomes linear.
 
 \begin{theorem}[Projection theorem]
 \label{inner-products:thm:projection}
@@ -315,18 +730,109 @@ $M^{\perp\perp}=M$.
 \end{theorem}
 
 \begin{proof}
-Let $p$ be the nearest point of $M$ to $x$. Applying the characterisation of
-\cref{inner-products:thm:closest} with $k=p\pm m$ and $k=p\pm im$ ($m\in
-M$) gives $\inner{x-p}m=0$, so $q=x-p\in M^\perp$. If $x=p'+q'$ is another
-such decomposition, $p-p'=q'-q\in M\cap M^\perp=\{0\}$. Uniqueness gives
-linearity: $(p_1+\lambda p_2)+(q_1+\lambda q_2)$ decomposes $x_1+\lambda x_2$.
-$P_M$ is the identity on $M$, so $P_M^2=P_M$ and $\Ran P_M=M$, and
-$P_Mx=0$ iff $x\in M^\perp$. Next $\inner{P_Mx}y=\inner{P_Mx}{P_My}
-=\inner x{P_My}$, as the cross terms with $M^\perp$ vanish. Pythagoras gives
-$\norm x^2=\norm{P_Mx}^2+\norm{x-P_Mx}^2\ge\norm{P_Mx}^2$, with equality on $M$.
-Finally $M\subseteq M^{\perp\perp}$, and if $x\in M^{\perp\perp}$ then
-$x-P_Mx\in M^\perp\cap M^{\perp\perp}=\{0\}$.
+A closed subspace is a non-empty closed convex set, so
+\cref{inner-products:thm:closest} applies to $K=M$. Fix $x\in H$, let $p$ be
+the point of $M$ nearest to $x$, and $q=x-p$.
+
+\emph{$q\in M^\perp$.} Let $m\in M$. Both $p+m$ and $p-m$ are in $M$, and
+the characterisation of \cref{inner-products:thm:closest} with $k=p+m$ and
+with $k=p-m$ gives $\operatorname{Re}\inner qm\le0$ and
+$\operatorname{Re}\inner q{-m}=-\operatorname{Re}\inner qm\le0$; so
+$\operatorname{Re}\inner qm=0$. If $\K=\C$, the vector $im$ is in $M$ too,
+so $\operatorname{Re}\inner q{im}=0$; as $\inner q{im}=-i\inner qm$ has real
+part $\operatorname{Im}\inner qm$, also $\operatorname{Im}\inner qm=0$.
+Therefore $\inner qm=0$.
+
+\emph{Uniqueness of the decomposition.} If $x=p'+q'$ with $p'\in M$ and
+$q'\in M^\perp$, then $p-p'=q'-q$ belongs to $M\cap M^\perp=\{0\}$
+(rule (c) of \cref{inner-products:sec:orthogonality}), so $p'=p$ and
+$q'=q$. In particular, a point $p'\in M$ with $x-p'\perp M$ is the nearest
+point of $M$ to $x$.
+
+\emph{Linearity.} Let $x_1=p_1+q_1$ and $x_2=p_2+q_2$ be the decompositions
+of two vectors, and $\lambda\in\K$. Then
+$x_1+\lambda x_2=(p_1+\lambda p_2)+(q_1+\lambda q_2)$ with
+$p_1+\lambda p_2\in M$ and $q_1+\lambda q_2\in M^\perp$, both being
+subspaces. By uniqueness, $P_M(x_1+\lambda x_2)=p_1+\lambda p_2
+=P_Mx_1+\lambda P_Mx_2$.
+
+\emph{Range, kernel, $P_M^2=P_M$.} If $x\in M$, then $x=x+0$ is the
+decomposition and $P_Mx=x$; hence $M\subseteq\Ran P_M\subseteq M$ and
+$P_M(P_Mx)=P_Mx$ for every $x$. If $x\in M^\perp$, then $x=0+x$ and
+$P_Mx=0$; conversely, if $P_Mx=0$ then $x=q\in M^\perp$. So
+$\Ker P_M=M^\perp$.
+
+\emph{Symmetry.} Write $y=P_My+q_y$ and $x=P_Mx+q_x$ with $q_x,q_y\in
+M^\perp$. As $P_Mx$ and $P_My$ are in $M$,
+\begin{align*}
+  \inner{P_Mx}y&=\inner{P_Mx}{P_My}+\inner{P_Mx}{q_y}=\inner{P_Mx}{P_My},\\
+  \inner x{P_My}&=\inner{P_Mx}{P_My}+\inner{q_x}{P_My}=\inner{P_Mx}{P_My} .
+\end{align*}
+
+\emph{Norm.} By Pythagoras, $\norm x^2=\norm{P_Mx}^2+\norm{x-P_Mx}^2\ge
+\norm{P_Mx}^2$, so $\norm{P_M}\le1$. If $M\ne\{0\}$, a non-zero $x\in M$ has
+$P_Mx=x$, so $\norm{P_M}\ge1$.
+
+\emph{$M^{\perp\perp}=M$.} We know that $M\subseteq M^{\perp\perp}$ (rule
+(d)). Let $x\in M^{\perp\perp}$. The vector $x-P_Mx$ is in $M^\perp$; it is
+also in the subspace $M^{\perp\perp}$, since $x\in M^{\perp\perp}$ and
+$P_Mx\in M\subseteq M^{\perp\perp}$. By rule (c) applied to $A=M^\perp$,
+$x-P_Mx\in M^\perp\cap M^{\perp\perp}=\{0\}$; hence $x=P_Mx\in M$.
 \end{proof}
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[bookaccent!10] (-1.2,-0.9) -- (5.0,-0.9) -- (6.4,1.3) -- (0.2,1.3)
+    -- cycle;
+  \draw[bookaccent] (-1.2,-0.9) -- (5.0,-0.9) -- (6.4,1.3) -- (0.2,1.3)
+    -- cycle;
+  \node[bookaccent] at (5.6,0.95) {$M$};
+  \coordinate (O) at (0.4,-0.1);
+  \coordinate (P) at (3.0,0.3);
+  \coordinate (X) at (3.0,2.9);
+  \coordinate (Mm) at (4.7,-0.3);
+  \draw[thick, bookexample, -{Stealth}] (O) -- (P)
+    node[midway, below] {$p$};
+  \draw[thick, bookpitfall, -{Stealth}] (P) -- (X)
+    node[pos=0.45, left] {$q$};
+  \draw[thick, bookaccent, -{Stealth}] (O) -- (X)
+    node[pos=0.55, above left] {$x$};
+  \draw[gray, dashed] (X) -- (Mm) node[pos=0.25, right] {$\norm{x-m}$};
+  \fill (Mm) circle (1.3pt) node[below] {$m$};
+  \draw (P) ++(-0.22,-0.034) -- ++(0,0.22) -- ++(0.22,0.034);
+  \fill (O) circle (1.4pt) node[below left] {$0$};
+\end{tikzpicture}
+\captionof{figure}{The projection theorem
+(\cref{inner-products:thm:projection}), sketched with a plane $M$ through
+$0$ (shaded blue). The vector $x$ (blue arrow) is the sum of $p=P_Mx$ in $M$
+(orange arrow) and $q=x-p$ orthogonal to $M$ (red arrow, with the right
+angle marked at its foot). Any other point $m$ of $M$ is
+farther from $x$ (dashed grey segment): by Pythagoras,
+$\norm{x-m}^2=\norm q^2+\norm{p-m}^2$.}
+\label{inner-products:fig:projection}
+\end{minipage}\medskip
+
+\paragraph{How the projection theorem is used.} Three forms of the theorem
+come back constantly.
+\begin{itemize}
+  \item \emph{The orthogonality condition.} To compute $P_Mx$ there is
+        nothing to minimise: $p=P_Mx$ if and only if $p\in M$ and
+        $x-p\perp M$. By rule (e) of
+        \cref{inner-products:sec:orthogonality} it is enough to check
+        $\inner{x-p}a=0$ for $a$ in a set $A$ with $\cl{\spn A}=M$.
+  \item \emph{Distance.} $\dist(x,M)=\norm{x-P_Mx}$, and
+        $\norm x^2=\norm{P_Mx}^2+\dist(x,M)^2$.
+  \item \emph{The complementary projection.} $I-P_M=P_{M^\perp}$. Indeed
+        $M^\perp$ is a closed subspace, and $x=(x-P_Mx)+P_Mx$ with
+        $x-P_Mx\in M^\perp$ and $P_Mx\in M=(M^\perp)^\perp$; by uniqueness,
+        this is the decomposition of $x$ relative to $M^\perp$.
+\end{itemize}
+With numbers: in $\R^3$, let $M=\{x:x_1+x_2+x_3=0\}$ and $x=(1,2,3)$. Here
+$M=\{n\}^\perp$ with $n=(1,1,1)$, so $n\in M^\perp$. We look for $q=cn$ with
+$x-q\in M$, that is $\inner{x-cn}n=6-3c=0$: $c=2$ and $q=(2,2,2)$. Then
+$x=(x-q)+q$ with $x-q\in M$ and $q\in M^\perp$; hence, by uniqueness,
+$P_Mx=x-q=(-1,0,1)$. The distance from $x$ to $M$ is
+$\norm q=2\sqrt3$, and $\norm x^2=14=2+12=\norm{P_Mx}^2+\norm q^2$.
 
 \begin{corollary}[Density and complements]
 \label{inner-products:cor:density}
@@ -336,12 +842,60 @@ space is complemented.
 \end{corollary}
 
 \begin{proof}
-$M^\perp=(\cl M)^\perp$, so $M^{\perp\perp}=(\cl M)^{\perp\perp}=\cl M$ by the
-theorem. The second statement follows, and the third is $H=M\oplus M^\perp$.
+By rule (e) of \cref{inner-products:sec:orthogonality}, $M^\perp=(\cl
+M)^\perp$. The subspace $\cl M$ is closed; therefore, by
+\cref{inner-products:thm:projection},
+$M^{\perp\perp}=(\cl M)^{\perp\perp}=\cl M$. If $M$ is dense, then $\cl M=H$
+and $M^\perp=H^\perp=\{0\}$ (a vector orthogonal to all of $H$ is orthogonal
+to itself). Conversely, if $M^\perp=\{0\}$, then
+$\cl M=M^{\perp\perp}=\{0\}^\perp=H$. Finally, if $M$ is closed, then
+$H=M\oplus M^\perp$ with $M^\perp$ closed (rule (a)); thus $M$ is
+complemented in the sense of
+\cref{completeness-consequences:def:complemented}.
 \end{proof}
 
-A projection $P$ (that is, $P^2=P$) is \emph{orthogonal} if $\Ran P\perp
-\Ker P$; the orthogonal projections are exactly the maps $P_M$.
+The density criterion is the way density is proved in a Hilbert space:
+\emph{to show that a subspace $M$ (for instance the span of a family of
+vectors) is dense, show that a vector orthogonal to $M$ must be $0$}. And
+the last statement is special to Hilbert spaces: in a Banach space a closed
+subspace need not be complemented, as $c_0$ in $\ell^\infty$ (see the end of
+\cref{completeness-consequences:sec:closed-graph}).
+
+\begin{pitfall}[Without completeness: a closed subspace $M\ne H$ with
+$M^\perp=\{0\}$]
+\label{inner-products:pit:c00}
+Let $H=c_{00}$ with the inner product of $\ell^2$, let
+$y=(\frac1k)_k\in\ell^2\setminus c_{00}$, and
+\[
+  \phi(x)=\sum_k\frac{x_k}k=\inner xy_{\ell^2},\qquad
+  M=\Ker\phi=\Bigl\{x\in c_{00}:\sum_k\frac{x_k}k=0\Bigr\}.
+\]
+As $\abs{\phi(x)}\le\norm y_2\norm x_2$, $\phi$ is a continuous linear
+functional on $c_{00}$, so $M$ is a closed subspace of $c_{00}$; and
+$M\ne c_{00}$ since $\phi(e_1)=1$. But $M^\perp=\{0\}$, the complement
+being taken in $c_{00}$. Indeed, let $z\in c_{00}$ be orthogonal to $M$ and
+choose $N$ with $z_k=0$ for $k\ge N$. For $j<N$, the vector $m=je_j-Ne_N$ is
+in $M$, as $\phi(m)=j\cdot\frac1j-N\cdot\frac1N=0$; so
+$0=\inner zm=jz_j-Nz_N=jz_j$, and $z=0$. Every conclusion of this section
+fails for this $M$:
+\begin{itemize}
+  \item $M\oplus M^\perp=M\ne H$, and $M^{\perp\perp}=\{0\}^\perp=H\ne M$
+        although $M$ is closed;
+  \item $M^\perp=\{0\}$ although $M$ is not dense;
+  \item $e_1$ has no nearest point in $M$: a nearest point $p$ would
+        satisfy $e_1-p\in M^\perp$ (the first step of the proof of
+        \cref{inner-products:thm:projection} uses only that $p$ is
+        nearest), so $e_1=p\in M$, which is false.
+\end{itemize}
+In the completion $\ell^2$ of $c_{00}$ the missing vector is there: every
+$m\in M$ satisfies $\inner my=0$, so the orthogonal complement of $M$ in
+$\ell^2$ contains $y\ne0$.
+\end{pitfall}
+
+A projection $P$ (that is, a linear map with $P^2=P$) is \emph{orthogonal}
+if $\Ran P\perp\Ker P$. By \cref{inner-products:thm:projection} the maps
+$P_M$ are orthogonal projections, and the next proof shows that there are
+no others.
 
 \begin{proposition}[Recognising orthogonal projections]
 \label{inner-products:prop:orthogonal-projections}
@@ -351,47 +905,149 @@ For a projection $P\ne0$ on a Hilbert space, the following are equivalent:
 \end{proposition}
 
 \begin{proof}
-(i)$\Rightarrow$(ii),(iii). Write $x=Px+(x-Px)$, with $x-Px\in\Ker P$
-orthogonal to $Px\in\Ran P$. Pythagoras gives $\norm x^2=\norm{Px}^2+
-\norm{x-Px}^2$, so $\norm P\le1$; and $\norm P\ge1$, since $Px=x$ for $x$ in
-$\Ran P\ne\{0\}$. Similarly
-$\inner{Px}y=\inner{Px}{Py}=\inner x{Py}$, the cross terms between $\Ran P$
-and $\Ker P$ vanishing. In particular $P$ is bounded, $M=\Ran P=\Ker(I-P)$ is
-closed, and by the uniqueness in \cref{inner-products:thm:projection},
-$P=P_M$.
+Recall that for any projection, $x-Px\in\Ker P$ for every $x$, since
+$P(x-Px)=Px-P^2x=0$; and $\Ran P=\Ker(I-P)$: if $x=Pw$ then
+$(I-P)x=Pw-P^2w=0$, and if $(I-P)x=0$ then $x=Px\in\Ran P$.
 
-(ii)$\Rightarrow$(i). If $x\in\Ran P$ and $y\in\Ker P$, then
-$\inner xy=\inner{Px}y=\inner x{Py}=0$.
+(i)$\Rightarrow$(iii). Let $P$ be orthogonal. In $x=Px+(x-Px)$ the two terms
+are orthogonal, so Pythagoras gives
+$\norm x^2=\norm{Px}^2+\norm{x-Px}^2\ge\norm{Px}^2$: $P$ is bounded and
+$\norm P\le1$. As $P\ne0$ there is $x\ne0$ in $\Ran P$, for which $Px=x$;
+hence $\norm P\ge1$.
 
-(iii)$\Rightarrow$(i). Let $x\in\Ran P$, $y\in\Ker P$ and $t\in\K$. Then
-$P(x+ty)=x$, so $\norm x\le\norm{x+ty}$ for all $t$: the point of the line
-$\{x+ty\}$ nearest to $0$, or equivalently the point of $\K y$ nearest to
-$-x$, is $0$. By the projection theorem applied to $M=\K y$, $x\perp y$.
+(i)$\Rightarrow$(ii). Let $P$ be orthogonal. As $Px,Py\in\Ran P$ and
+$x-Px,y-Py\in\Ker P$,
+\begin{align*}
+  \inner{Px}y&=\inner{Px}{Py}+\inner{Px}{y-Py}=\inner{Px}{Py},\\
+  \inner x{Py}&=\inner{Px}{Py}+\inner{x-Px}{Py}=\inner{Px}{Py} .
+\end{align*}
+
+\emph{An orthogonal projection is some $P_M$.} Let $P$ be orthogonal. We
+have just seen that $P$ is bounded, so $M=\Ran P=\Ker(I-P)$ is a closed
+subspace. The decomposition $x=Px+(x-Px)$ has $Px\in M$ and
+$x-Px\in\Ker P\subseteq M^\perp$; by the uniqueness in
+\cref{inner-products:thm:projection}, $Px=P_Mx$.
+
+(ii)$\Rightarrow$(i). If $x\in\Ran P$ and $y\in\Ker P$, then $x=Px$ and
+$\inner xy=\inner{Px}y=\inner x{Py}=\inner x0=0$.
+
+(iii)$\Rightarrow$(i). Let $x\in\Ran P$ and $y\in\Ker P$. For every
+$t\in\K$, $P(x+ty)=Px+tPy=x$, so $\norm x=\norm{P(x+ty)}\le\norm{x+ty}$.
+Take $t=-s\inner xy$ with $s>0$ real; then
+$\inner x{ty}=\overline t\inner xy=-s\abs{\inner xy}^2$, and
+\[
+  \norm x^2\le\norm{x+ty}^2=\norm x^2+2\operatorname{Re}\inner x{ty}
+  +\abs t^2\norm y^2
+  =\norm x^2-2s\abs{\inner xy}^2+s^2\abs{\inner xy}^2\norm y^2 .
+\]
+Subtracting $\norm x^2$ and dividing by $s$,
+$2\abs{\inner xy}^2\le s\abs{\inner xy}^2\norm y^2$ for every $s>0$; letting
+$s\to0^+$ gives $\inner xy=0$.
 \end{proof}
+
+\begin{pitfall}[A projection that is not orthogonal]
+On $\R^2$ with the Euclidean inner product, let $P(x_1,x_2)=(x_1+x_2,0)$.
+Then $P^2=P$, $\Ran P$ is the horizontal axis and
+$\Ker P=\{x:x_2=-x_1\}$, which is not orthogonal to the range:
+$\inner{(1,0)}{(1,-1)}=1$. Accordingly the two other conditions of
+\cref{inner-products:prop:orthogonal-projections} fail. The map $P$ is not
+symmetric: $\inner{Pe_2}{e_1}=\inner{e_1}{e_1}=1$, while
+$\inner{e_2}{Pe_1}=\inner{e_2}{e_1}=0$. And $\norm P>1$: $P(1,1)=(2,0)$ has
+norm $2$, while $\norm{(1,1)}=\sqrt2$, so $\norm P\ge\sqrt2$ (in fact
+$\norm P=\sqrt2$, since $\abs{x_1+x_2}\le\sqrt2\norm x$ by Cauchy--Schwarz).
+This $P$ moves each point to the axis along the direction $(1,-1)$ of its
+kernel, not perpendicularly, and $Px$ is not the point of the range nearest
+to $x$: the point of the axis nearest to $(1,1)$ is $(1,0)$, not $(2,0)$
+(\cref{inner-products:fig:oblique}).
+\end{pitfall}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=1.2]
+  \draw[thick, bookaccent] (-0.8,0) -- (3.3,0)
+    node[above left, font=\small] {$\Ran P_M$};
+  \draw[gray, dashed] (0,-0.8) -- (0,1.7)
+    node[right, font=\small] {$\Ker P_M$};
+  \draw[thick, bookpitfall, -{Stealth}] (1,1) -- (1,0.04);
+  \fill (1,1) circle (1.4pt) node[above right, font=\small] {$x=(1,1)$};
+  \fill[bookexample] (1,0) circle (1.4pt);
+  \node[bookexample, font=\small] at (1.1,-0.3) {$P_Mx=(1,0)$};
+  \draw (1,0.18) -- (1.18,0.18) -- (1.18,0);
+  \fill (0,0) circle (1.2pt) node[above left, font=\small] {$0$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.2]
+  \draw[thick, bookaccent] (-0.8,0) -- (3.3,0)
+    node[above left, font=\small] {$\Ran P$};
+  \draw[gray, dashed] (-0.8,0.8) -- (0.8,-0.8)
+    node[right, font=\small] {$\Ker P$};
+  \draw[thick, bookpitfall, -{Stealth}] (1,1) -- (1.97,0.03);
+  \fill (1,1) circle (1.4pt) node[above right, font=\small] {$x=(1,1)$};
+  \fill[bookexample] (2,0) circle (1.4pt);
+  \node[bookexample, font=\small] at (2.0,-0.3) {$Px=(2,0)$};
+  \fill (0,0) circle (1.2pt) node[below left, font=\small] {$0$};
+\end{tikzpicture}
+\captionof{figure}{Two projections of $\R^2$ onto the horizontal axis
+(blue), applied to $x=(1,1)$. Left: the orthogonal projection $P_M$, whose
+kernel (dashed grey) is the vertical axis; the red arrow from $x$ to
+$P_Mx=(1,0)$ (orange point) is perpendicular to the range. Right: the
+projection $P(x_1,x_2)=(x_1+x_2,0)$, whose kernel (dashed grey) is the line
+$x_2=-x_1$; the red arrow from $x$ to $Px=(2,0)$ (orange point) is parallel
+to the kernel, and $Px$ is longer than $x$.}
+\label{inner-products:fig:oblique}
+\end{minipage}\medskip
 
 % =====================================================================
 \section{Least squares and the pseudoinverse}
 \label{inner-products:sec:least-squares}
 % =====================================================================
 
-If $M=\spn\{y_1,\dots,y_n\}$ is finite-dimensional, $P_Mx=\sum_jc_jy_j$
-where the coefficients are determined by $x-P_Mx\perp y_i$ for every $i$,
-that is by the \emph{normal equations}
+Let $M=\spn\{y_1,\dots,y_n\}$ be a finite-dimensional subspace of a Hilbert
+space $H$. Then $M$ is closed (\cref{normed-spaces:thm:finite-dim}~(ii)), so
+$P_M$ is defined, and $P_Mx=\sum_jc_jy_j$ for some scalars $c_j$. By the
+orthogonality condition, the coefficients are characterised by
+$x-P_Mx\perp y_i$ for every $i$:
+\[
+  0=\Bigl\langle x-\sum_jc_jy_j,\,y_i\Bigr\rangle
+  =\inner x{y_i}-\sum_jc_j\inner{y_j}{y_i},
+\]
+that is, by the \emph{normal equations}
 \[
   \sum_jc_j\inner{y_j}{y_i}=\inner x{y_i},\qquad i=1,\dots,n .
 \]
-The matrix $G=(\inner{y_j}{y_i})$ is the \emph{Gram matrix}; it is
-invertible when the $y_j$ are linearly independent (if $Gc=0$ then
-$\norm{\sum_jc_jy_j}^2=0$). If the $y_j$ are orthonormal, $G=I$ and
-$P_Mx=\sum_j\inner x{y_j}y_j$.
+In matrix form, $Gc=b$ with $G_{ij}=\inner{y_j}{y_i}$ and
+$b_i=\inner x{y_i}$. The matrix $G$ is the \emph{Gram matrix} of
+$y_1,\dots,y_n$. It is invertible when the $y_j$ are linearly independent:
+if $Gc=0$, then
+\[
+  \Bigl\|\sum_jc_jy_j\Bigr\|^2=\sum_i\sum_jc_j\overline{c_i}\inner{y_j}{y_i}
+  =\sum_i\overline{c_i}\,(Gc)_i=0 ,
+\]
+so $\sum_jc_jy_j=0$ and $c=0$ by independence; and a square matrix with
+trivial kernel is invertible. (If the $y_j$ are dependent, the normal
+equations still have solutions, since $P_Mx$ exists, but the coefficients
+are no longer unique.) If the $y_j$ are orthonormal, $G=I$ and the normal
+equations read $c_i=\inner x{y_i}$:
+\[
+  P_Mx=\sum_{j=1}^n\inner x{y_j}y_j .
+\]
+This is the sum $s_n$ subtracted at each step of the Gram--Schmidt process.
 
 \begin{example}[Linear regression]
 \label{inner-products:ex:regression}
 Given data $(t_i,s_i)$, $i=1,\dots,m$, the least squares line $s=a+bt$
-minimises $\sum_i(s_i-a-bt_i)^2=\norm{s-a\mathbf 1-bt}^2$ in $\R^m$, so
+minimises $\sum_i(s_i-a-bt_i)^2=\norm{s-a\mathbf 1-bt}^2$ in $\R^m$, where
+$s=(s_i)$, $t=(t_i)$ and $\mathbf 1=(1,\dots,1)$; so
 $a\mathbf 1+bt$ is the projection of the data vector $s$ onto
-$\spn\{\mathbf 1,t\}$. The normal equations read
-$am+b\sum t_i=\sum s_i$ and $a\sum t_i+b\sum t_i^2=\sum t_is_i$. In
+$\spn\{\mathbf 1,t\}$. The normal equations, with $y_1=\mathbf 1$ and
+$y_2=t$, read
+$am+b\sum t_i=\sum s_i$ and $a\sum t_i+b\sum t_i^2=\sum t_is_i$. With
+numbers: for the three points $(0,1)$, $(1,1)$, $(2,3)$ we have $m=3$,
+$\sum t_i=3$, $\sum t_i^2=5$, $\sum s_i=5$ and $\sum t_is_i=7$, so
+$3a+3b=5$ and $3a+5b=7$; subtracting, $2b=2$, so $b=1$ and $a=\frac23$. The
+residual vector $s-a\mathbf 1-bt=(\frac13,-\frac23,\frac13)$ is indeed
+orthogonal to $\mathbf 1$ (its entries add up to $0$) and to $t=(0,1,2)$
+($-\frac23+\frac23=0$). In
 $L^2[0,1]$, the same computation for $s(t)=t^2$, with
 $\inner11=1$, $\inner1t=\frac12$, $\inner tt=\frac13$, $\inner1{t^2}=\frac13$
 and $\inner t{t^2}=\frac14$, gives the normal equations
@@ -430,8 +1086,16 @@ For a matrix $A\in\K^{m\times n}$, viewed as a map $\K^n\to\K^m$ with the
 Euclidean inner products, the equation $Ax=y$ may have no solution (if
 $y\notin\Ran A$) or many (if $\Ker A\ne\{0\}$). Projections resolve both
 problems. Let $A^*$ be the conjugate transpose, so that $\inner{Ax}y=
-\inner x{A^*y}$; then $(\Ran A)^\perp=\Ker A^*$, since $y\perp Ax$ for all $x$
-iff $A^*y=0$.
+\inner x{A^*y}$ for $x\in\K^n$, $y\in\K^m$. Then
+\[
+  (\Ran A)^\perp=\Ker A^*,\qquad \Ran A^*=(\Ker A)^\perp .
+\]
+For the first identity: $y\in(\Ran A)^\perp$ iff $\inner{Ax}y=0$ for all
+$x$, iff $\inner x{A^*y}=0$ for all $x$, iff $A^*y=0$ (testing against all
+vectors). The same identity for $A^*$, whose conjugate transpose is $A$,
+reads $(\Ran A^*)^\perp=\Ker A$; taking orthogonal complements and using
+$M^{\perp\perp}=M$ for the subspace $M=\Ran A^*$ (closed, as every subspace
+of $\K^n$) gives the second identity.
 
 \begin{lemma}[Restriction to the orthogonal complement of the kernel]
 \label{inner-products:lem:restriction}
@@ -440,9 +1104,12 @@ $\Ran A$.
 \end{lemma}
 
 \begin{proof}
-It is injective since $(\Ker A)^\perp\cap\Ker A=\{0\}$. It is onto since
-$A=AP_{(\Ker A)^\perp}$: $x-P_{(\Ker A)^\perp}x$ lies in $\Ker A$
-(\cref{inner-products:thm:projection}), as $\Ker A$ is closed.
+Write $N=(\Ker A)^\perp$. The restriction $A|_N$ is injective: if $x\in N$
+and $Ax=0$, then $x\in N\cap\Ker A=\{0\}$. It maps $N$ onto $\Ran A$: let
+$y=Ax$ with $x\in\K^n$. By \cref{inner-products:thm:projection} applied to
+the closed subspace $N$, $x=P_Nx+(x-P_Nx)$ with
+$x-P_Nx\in N^\perp=(\Ker A)^{\perp\perp}=\Ker A$. Hence
+$A(P_Nx)=Ax-A(x-P_Nx)=Ax=y$, with $P_Nx\in N$.
 \end{proof}
 
 \begin{definition}[Pseudoinverse]
@@ -453,7 +1120,52 @@ $Ax=P_{\Ran A}y$.
 \end{definition}
 
 By \cref{inner-products:lem:restriction}, $A^+=(A|_{(\Ker
-A)^\perp})^{-1}P_{\Ran A}$ is well defined and linear.
+A)^\perp})^{-1}P_{\Ran A}$ is well defined and linear. In words: first
+replace $y$ by the nearest vector $P_{\Ran A}y$ for which the equation can
+be solved, then among the solutions take the one orthogonal to the kernel
+(\cref{inner-products:fig:pseudoinverse}).
+
+\paragraph{With numbers.} \emph{More unknowns than equations.} Let
+$A=\begin{pmatrix}1&1\end{pmatrix}\colon\R^2\to\R$ and $y=2$. Here $\Ran
+A=\R$, so $P_{\Ran A}y=y$, and the solutions of $Ax=y$ form the line
+$x_1+x_2=2$, parallel to $\Ker A=\spn\{(1,-1)\}$. The solution in
+$(\Ker A)^\perp=\spn\{(1,1)\}$ is $A^+y=(1,1)$, of norm $\sqrt2$; the other
+solutions $(1,1)+s(1,-1)$ have squared norm $2+2s^2$, which is larger
+(\cref{inner-products:fig:pseudoinverse}). For a general $y\in\R$,
+$A^+y=(\frac y2,\frac y2)$.
+\emph{More equations than unknowns.} Let $B=\begin{pmatrix}1\\1\end{pmatrix}
+\colon\R\to\R^2$ and $y=(1,3)$. The equation $Bx=y$ has no solution, since
+$\Ran B=\spn\{(1,1)\}$. The projection of $y$ onto $\Ran B$ is
+$P_{\Ran B}y=\frac{\inner y{(1,1)}}{\norm{(1,1)}^2}(1,1)=\frac42(1,1)=(2,2)$,
+and $Bx=(2,2)$ for $x=2$; as $\Ker B=\{0\}$, $B^+y=2$. The residual
+$y-B(B^+y)=(-1,1)$ is orthogonal to $\Ran B$.
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[->, gray] (-1.6,0) -- (3.2,0) node[below] {$x_1$};
+  \draw[->, gray] (0,-1.3) -- (0,3.0) node[left] {$x_2$};
+  \draw[thick, gray, dashed] (-1.2,1.2) -- (1.2,-1.2)
+    node[right] {$\Ker A$};
+  \draw[thick, bookexample] (-0.9,-0.9) -- (1.9,1.9)
+    node[right] {$(\Ker A)^\perp$};
+  \draw[thick, bookaccent] (-0.8,2.8) -- (2.9,-0.9)
+    node[right] {$x_1+x_2=2$};
+  \fill[bookpitfall] (1,1) circle (1.6pt);
+  \node[bookpitfall, right] at (1.4,1.0) {$A^+y=(1,1)$};
+  \fill (0.3,1.7) circle (1.4pt);
+  \node[above right, font=\small] at (0.3,1.7) {$A^+y+k$};
+  \draw[thick, -{Stealth}] (1,1) -- (0.34,1.66);
+  \node at (0.5,1.2) {$k$};
+\end{tikzpicture}
+\captionof{figure}{The pseudoinverse of
+$A=\begin{pmatrix}1&1\end{pmatrix}$ at $y=2$
+(\cref{inner-products:def:pseudoinverse}). The solutions of $Ax=y$ form the
+blue line $x_1+x_2=2$, parallel to $\Ker A$ (dashed grey). The red point
+$A^+y=(1,1)$ is the solution that lies on the orange line $(\Ker A)^\perp$;
+it is the point of the blue line nearest to the origin. Any other solution
+(black point) is $A^+y+k$ with $k\in\Ker A$ (black arrow), and is longer.}
+\label{inner-products:fig:pseudoinverse}
+\end{minipage}\medskip
 
 \begin{proposition}[Minimum-norm least squares]
 \label{inner-products:prop:pseudoinverse}
@@ -464,17 +1176,32 @@ $A^+=A^{-1}$; if $A$ is injective, $A^+=(A^*A)^{-1}A^*$.
 \end{proposition}
 
 \begin{proof}
-$\norm{Ax-y}$ is minimal iff $Ax$ is the point of $\Ran A$ nearest to $y$,
-that is $Ax=P_{\Ran A}y$, iff $y-Ax\perp\Ran A$, iff $A^*(y-Ax)=0$. The set
-of minimisers is $A^+y+\Ker A$, and since $A^+y\perp\Ker A$, Pythagoras gives
-$\norm{A^+y+k}^2=\norm{A^+y}^2+\norm k^2$. If $A$ is invertible, $\Ker
+\emph{The minimisers.} As $x$ ranges over $\K^n$, $Ax$ ranges over the
+subspace $\Ran A$, which is closed. So $\norm{Ax-y}\ge\dist(y,\Ran A)$, with
+equality if and only if $Ax$ is the point of $\Ran A$ nearest to $y$, that
+is $Ax=P_{\Ran A}y$. By the orthogonality condition, this holds iff
+$y-Ax\perp\Ran A$, iff $y-Ax\in(\Ran A)^\perp=\Ker A^*$, iff $A^*Ax=A^*y$.
+
+\emph{The one of minimal norm.} Let $x_+=A^+y$. By definition
+$Ax_+=P_{\Ran A}y$, so $x_+$ is a minimiser, and a vector $x$ is a minimiser
+iff $Ax=Ax_+$, iff $k=x-x_+\in\Ker A$. As $x_+\in(\Ker A)^\perp$, Pythagoras
+gives $\norm{x_++k}^2=\norm{x_+}^2+\norm k^2\ge\norm{x_+}^2$, with equality
+only for $k=0$.
+
+\emph{The two special cases.} If $A$ is invertible ($m=n$), then $\Ker
 A=\{0\}$ and $\Ran A=\K^m$, so $A^+y$ is the unique $x$ with $Ax=y$, that is
-$A^{-1}y$. If $A$ is injective, $A^*A$ is
-invertible (if $A^*Ax=0$ then $\norm{Ax}^2=0$) and the unique minimiser is
-$(A^*A)^{-1}A^*y$.
+$A^{-1}y$. If $A$ is injective, the $n\times n$ matrix $A^*A$ is injective
+too: if $A^*Ax=0$, then $\norm{Ax}^2=\inner{Ax}{Ax}=\inner x{A^*Ax}=0$, so
+$Ax=0$ and $x=0$. Hence $A^*A$ is invertible, the equation $A^*Ax=A^*y$ has
+the unique solution $(A^*A)^{-1}A^*y$, and this solution is the minimiser
+$A^+y$.
 \end{proof}
 
-The pseudoinverse is the limit of ridge regression:
+For the matrix $B=\begin{pmatrix}1\\1\end{pmatrix}$ of the numerical
+example, which is injective, the formula of the proposition gives
+$B^*B=2$ and $B^+y=(B^*B)^{-1}B^*y=\frac12(y_1+y_2)$, that is $2$ for
+$y=(1,3)$, as found from the definition. The pseudoinverse is the limit of
+ridge regression:
 $(A^*A+\alpha I)^{-1}A^*\to A^+$ as $\alpha\to0^+$
 (\cref{inner-products:exr:pseudoinverse}).
 
@@ -492,18 +1219,97 @@ bijection of $H$ onto $\dual H$.
 \end{theorem}
 
 \begin{proof}
-For $y\in H$, $\phi_y=\inner\cdot y$ is linear with $\abs{\phi_y(x)}\le
-\norm x\norm y$, and $\phi_y(y)=\norm y^2$; so $\norm{\phi_y}=\norm y$, and
-$\Phi$ is conjugate-linear and isometric, hence injective. For surjectivity,
-let $\phi\ne0$ and $M=\Ker\phi$, a closed proper subspace. By
-\cref{inner-products:cor:density}, $M^\perp\ne\{0\}$; choose $z\in M^\perp$ with
-$\norm z=1$. For every $x$, $\phi(x)z-\phi(z)x\in M$, so it is orthogonal to
-$z$:
+\emph{$\Phi$ is well defined, conjugate-linear and isometric.} For $y\in H$,
+the functional $\phi_y=\inner\cdot y$ is linear and
+$\abs{\phi_y(x)}\le\norm y\norm x$ by Cauchy--Schwarz, so $\phi_y\in\dual H$
+and $\norm{\phi_y}\le\norm y$. If $y\ne0$, then
+$\phi_y(y/\norm y)=\norm y$, so $\norm{\phi_y}=\norm y$ (also true for
+$y=0$). Since $\inner x{y+\lambda y'}=\inner xy+\overline\lambda\inner
+x{y'}$, we have $\Phi(y+\lambda y')=\Phi(y)+\overline\lambda\Phi(y')$. Hence
+$\norm{\Phi(y)-\Phi(y')}=\norm{\Phi(y-y')}=\norm{y-y'}$, and $\Phi$ is
+injective: this is the uniqueness of $y$.
+
+\emph{$\Phi$ is onto.} Let $\phi\in\dual H$. If $\phi=0$, take $y=0$.
+Otherwise $M=\Ker\phi$ is a closed subspace
+(\cref{operators:prop:kernel-range}~(i)) and $M\ne H$. A closed subspace
+different from $H$ is not dense; therefore, by
+\cref{inner-products:cor:density}, $M^\perp\ne\{0\}$. Choose $z\in M^\perp$
+with $\norm z=1$. For every $x\in H$, the vector $w=\phi(x)z-\phi(z)x$
+satisfies $\phi(w)=\phi(x)\phi(z)-\phi(z)\phi(x)=0$, so $w\in M$ and $w$ is
+orthogonal to $z$:
 \[
-  0=\inner{\phi(x)z-\phi(z)x}z=\phi(x)-\phi(z)\inner xz .
+  0=\inner{\phi(x)z-\phi(z)x}z=\phi(x)\inner zz-\phi(z)\inner xz
+  =\phi(x)-\phi(z)\inner xz .
 \]
-So $\phi(x)=\inner x{\overline{\phi(z)}z}$.
+Therefore $\phi(x)=\phi(z)\inner xz=\inner x{\overline{\phi(z)}z}$ for all
+$x$, and $y=\overline{\phi(z)}z$ represents $\phi$.
 \end{proof}
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+  \foreach \c/\lab in {-1/{$\phi=-\norm y^2$}, 0/{$\Ker\phi$},
+      1/{$\phi=\norm y^2$}, 2/{$\phi=2\norm y^2$}}
+    \draw[bookaccent, thick] ($(-2.4,1.2)+\c*(0.6,1.2)$)
+      -- ($(2.4,-1.2)+\c*(0.6,1.2)$) node[right, font=\small] {\lab};
+  \draw[very thick, bookpitfall, -{Stealth}] (0,0) -- (0.6,1.2)
+    node[pos=0.6, left] {$y$};
+  \draw[thick, bookexample, -{Stealth}] (0,0) -- (-0.6,2.8)
+    node[above] {$x$};
+  \draw[bookexample, dashed] (-0.6,2.8) -- (1.0,2.0);
+  \draw[gray] (0.6,1.2) -- (1.0,2.0);
+  \fill[bookexample] (1.0,2.0) circle (1.3pt);
+  \fill (0,0) circle (1.4pt) node[below left] {$0$};
+\end{tikzpicture}
+\captionof{figure}{The Riesz--Fréchet theorem
+(\cref{inner-products:thm:riesz}) in the real plane. The level sets of
+$\phi=\inner\cdot y$ (blue) are the lines parallel to $\Ker\phi$, and the
+representing vector $y$ (red) is normal to them. The vector $x$ (orange)
+has the same value of $\phi$ as its orthogonal projection onto the line
+$\R y$ (orange point, reached by the dashed segment parallel to
+$\Ker\phi$).}
+\label{inner-products:fig:riesz}
+\end{minipage}\medskip
+
+\begin{intuition}
+A non-zero functional $\phi$ is constant on each affine hyperplane parallel
+to $\Ker\phi$, and the representing vector $y$ is normal to these
+hyperplanes: $\Ker\phi=\{y\}^\perp$, and $(\Ker\phi)^\perp=\K y$ is a line
+(\cref{inner-products:fig:riesz}). The value $\phi(x)=\inner xy$ only
+depends on the component of $x$ along $y$.
+\end{intuition}
+
+\paragraph{With numbers.} On $\R^3$, the functional
+$\phi(x)=x_1+2x_2+2x_3$ is $\inner\cdot y$ with $y=(1,2,2)$, and
+$\norm\phi=\norm y=3$; on $\K^n$ in general,
+$\phi(x)=\sum_ka_kx_k$ is represented by $y=(\overline{a_k})_k$. On
+$L^2[0,1]$, the functional $\phi(f)=\int_0^{1/2}f$ is $\inner\cdot y$ with
+$y=\ind_{[0,1/2]}$, so
+$\norm\phi=\norm{\ind_{[0,1/2]}}_2=(\int_0^{1/2}1)^{1/2}=\frac1{\sqrt2}$. On
+$\ell^2$, the theorem says that every continuous functional is
+$x\mapsto\sum_kx_k\overline{y_k}$ with $y\in\ell^2$, which agrees with the
+description of $\dual{(\ell^2)}$ in \cref{hahn-banach:thm:lp-dual}.
+
+\begin{pitfall}[What the Riesz--Fréchet theorem needs]
+\leavevmode
+\begin{itemize}
+  \item \emph{Completeness.} On $c_{00}$ with the inner product of
+        $\ell^2$, the functional $\phi(x)=\sum_k\frac{x_k}k$ of the
+        pitfall on p.~\pageref{inner-products:pit:c00} is continuous, but
+        it is not $\inner\cdot z$ for any $z\in c_{00}$: such a $z$ would
+        satisfy $\overline{z_k}=\inner{e_k}z=\phi(e_k)=\frac1k$ for every
+        $k$, and would have infinitely many non-zero terms.
+  \item \emph{Continuity.} On $\Cont[0,1]$ with
+        $\inner fg=\int_0^1f\overline g$, the evaluation $\phi(f)=f(0)$ is
+        linear but not continuous: the functions $f_n(t)=\max(1-nt,0)$ have
+        $f_n(0)=1$ and $\norm{f_n}_2^2=\int_0^{1/n}(1-nt)^2\,dt=\frac1{3n}
+        \to0$. So evaluation at a point is not an inner product with a
+        fixed function; the Hilbert spaces of functions in which it is are
+        the subject of \cref{ch:rkhs}.
+  \item \emph{The identification is conjugate-linear.} When $\K=\C$, the
+        functional $\lambda\phi_y$ is represented by $\overline\lambda y$,
+        not by $\lambda y$.
+\end{itemize}
+\end{pitfall}
 
 \begin{corollary}[Consequences]
 \label{inner-products:cor:reflexive}
@@ -522,29 +1328,64 @@ Let $H$ be a Hilbert space.
 \begin{proof}
 (i) By \cref{inner-products:thm:riesz}, every element of $\dual H$ is
 $\phi_x=\inner\cdot x$ for a unique $x$, with $\phi_x+\phi_{x'}=\phi_{x+x'}$
-and $\lambda\phi_x=\phi_{\overline\lambda x}$. So the formula is well defined,
-linear in the first variable
-($\inner{\phi_{\overline\lambda x}}{\phi_y}=\inner y{\overline\lambda x}=\lambda
-\inner yx$, and similarly for sums), conjugate symmetric, and
+and $\lambda\phi_x=\phi_{\overline\lambda x}$. So the formula
+$\inner{\phi_x}{\phi_y}=\inner yx$ is well defined. It is linear in the
+first variable: $\inner{\lambda\phi_x}{\phi_y}
+=\inner{\phi_{\overline\lambda x}}{\phi_y}=\inner y{\overline\lambda x}
+=\lambda\inner yx=\lambda\inner{\phi_x}{\phi_y}$, and
+$\inner{\phi_x+\phi_{x'}}{\phi_y}=\inner{\phi_{x+x'}}{\phi_y}=\inner y{x+x'}
+=\inner yx+\inner y{x'}$. It is conjugate symmetric:
+$\inner{\phi_y}{\phi_x}=\inner xy=\overline{\inner yx}
+=\overline{\inner{\phi_x}{\phi_y}}$. And
 $\inner{\phi_x}{\phi_x}=\norm x^2=\norm{\phi_x}^2$: it is an inner product
-inducing the dual norm. And $\dual H$ is complete
-(\cref{operators:thm:LXY}). A functional on $\dual H$ is,
-by Riesz--Fréchet in $\dual H$, of the form $\phi_y\mapsto\inner{\phi_y}
-{\phi_x}=\inner xy=\phi_y(x)$ for some $x$, that is, evaluation at $x$.
+inducing the dual norm. As $\dual H$ is complete
+(\cref{operators:thm:LXY}), $\dual H$ is a Hilbert space.
 
-(ii) The first statement is Riesz--Fréchet; the second is
-\cref{weak-topologies:thm:reflexive-compact}. (A direct proof in a separable
-Hilbert space is a diagonal argument, as in
-\cref{weak-topologies:prop:alaoglu-seq}.)
+For reflexivity we must show that the canonical embedding $J\colon H\to
+H^{**}$, $(Jx)(\phi)=\phi(x)$, is onto (\cref{hahn-banach:def:reflexive}).
+Let $\Psi\in H^{**}$. By the Riesz--Fréchet theorem in the Hilbert space
+$\dual H$, there is $x\in H$ with $\Psi(\phi)=\inner\phi{\phi_x}$ for all
+$\phi\in\dual H$. Every $\phi\in\dual H$ is $\phi_y$ for some $y\in H$, and
+\[
+  \Psi(\phi_y)=\inner{\phi_y}{\phi_x}=\inner xy=\phi_y(x)=(Jx)(\phi_y) .
+\]
+Therefore $\Psi=Jx$.
 
-(iii) A norm-preserving extension of $f\in\dual M$ to $\cl M$ exists and is
-unique by continuity, so let $M$ be closed. By Riesz--Fréchet in the Hilbert
-space $M$, $f=\inner\cdot y$ with $y\in M$, and $\inner\cdot y$ is an extension
-to $H$ of norm $\norm y=\norm f$. Any extension is $\inner\cdot{y'}$ with
-$\inner m{y'-y}=0$ for $m\in M$, so $y'-y\in M^\perp$ and
-$\norm{y'}^2=\norm y^2+\norm{y'-y}^2$. A norm-preserving one has
-$\norm{y'}=\norm y$, hence $y'=y$.
+(ii) By definition, $x_n\rightharpoonup x$ means $\phi(x_n)\to\phi(x)$ for
+every $\phi\in\dual H$, and by Riesz--Fréchet the functionals
+$\phi\in\dual H$ are exactly the maps $\inner\cdot y$, $y\in H$. The second
+statement is \cref{weak-topologies:thm:reflexive-compact}, since $H$ is
+reflexive by (i). (A direct proof in a separable Hilbert space is a diagonal
+argument, as in \cref{weak-topologies:prop:alaoglu-seq}.)
+
+(iii) Let $f\in\dual M$. \emph{Reduction to closed $M$.} For $x\in\cl M$
+choose $m_n\in M$ with $m_n\to x$. As
+$\abs{f(m_n)-f(m_k)}\le\norm f\norm{m_n-m_k}$, the sequence $(f(m_n))$ is
+Cauchy; let $F(x)$ be its limit. If $m_n'\to x$ is another such sequence,
+$\abs{f(m_n)-f(m_n')}\le\norm f\norm{m_n-m_n'}\to0$, so $F(x)$ does not
+depend on the sequence, and $F=f$ on $M$. Passing to the limit in
+$f(m_n+\lambda m_n')=f(m_n)+\lambda f(m_n')$ and in
+$\abs{f(m_n)}\le\norm f\norm{m_n}$ shows that $F$ is linear on $\cl M$ with
+$\norm F=\norm f$. And $F$ is the only continuous extension of $f$ to
+$\cl M$, as two continuous functions that agree on $M$ agree on $\cl M$. As
+every continuous extension of $f$ to $H$ extends $F$, we may replace $M$ by
+$\cl M$ and $f$ by $F$.
+
+\emph{Closed $M$.} A closed subspace $M$ of $H$ is complete, so $M$ is a
+Hilbert space, and by Riesz--Fréchet in $M$ there is $y\in M$ with
+$f(m)=\inner my$ for $m\in M$ and $\norm f=\norm y$. The functional
+$\inner\cdot y$ on $H$ is an extension of $f$, of norm $\norm y=\norm f$.
+Now let $g\in\dual H$ be any extension of $f$. By Riesz--Fréchet in $H$,
+$g=\inner\cdot{y'}$ for some $y'\in H$, and $\inner m{y'}=f(m)=\inner my$ for
+$m\in M$ means $y'-y\in M^\perp$. By Pythagoras
+($y\in M$, $y'-y\in M^\perp$),
+$\norm g^2=\norm{y'}^2=\norm y^2+\norm{y'-y}^2$. If $g$ is norm-preserving,
+$\norm{y'}=\norm y$; hence $\norm{y'-y}=0$ and $g=\inner\cdot y$.
 \end{proof}
+
+The proof of (iii) shows what the unique norm-preserving extension is:
+$x\mapsto F(P_{\cl M}x)$, the functional that ignores the component of $x$
+orthogonal to $M$ (indeed $\inner xy=\inner{P_{\cl M}x}y$ for $y\in\cl M$).
 
 Contrast (iii) with \cref{hahn-banach:exr:non-unique}, where the extension in
 $\ell^1$ is not unique. The Riesz--Fréchet theorem also produces solutions of
@@ -563,20 +1404,67 @@ all $v\in H$, and $\norm u\le\frac1c\norm f$.
 \end{theorem}
 
 \begin{proof}
-For fixed $u$, $v\mapsto\overline{a(u,v)}$ is a bounded linear functional,
-so by Riesz--Fréchet there is a unique $Au\in H$ with $a(u,v)=\inner{Au}v$
-for all $v$. By uniqueness, $A$ is linear, and $\norm{Au}=\sup_{\norm v\le1}
-\abs{a(u,v)}\le C\norm u$. Coercivity gives $c\norm u^2\le\operatorname{Re}
-\inner{Au}u\le\norm{Au}\norm u$, so $\norm{Au}\ge c\norm u$: $A$ is bounded
-below, hence injective with closed range (\cref{operators:prop:kernel-range}).
-If $w\perp\Ran A$, then $0=\operatorname{Re}\inner{Aw}w\ge c\norm w^2$, so
-$w=0$; the range is dense, hence equal to $H$. So $A$ is invertible with
-$\norm{A^{-1}}\le\frac1c$, and $u=A^{-1}f$ is the unique solution.
+\emph{An operator representing $a$.} Fix $u\in H$. The map
+$v\mapsto\overline{a(u,v)}$ is linear (as $a$ is conjugate-linear in $v$)
+and bounded by $C\norm u\norm v$. By Riesz--Fréchet there is a unique
+vector, which we call $Au$, with $\overline{a(u,v)}=\inner v{Au}$, that is
+\[
+  a(u,v)=\inner{Au}v\qquad\text{for all }v\in H .
+\]
+\emph{$A$ is linear and bounded.} For $u,u'\in H$ and $\lambda\in\K$,
+$\inner{A(u+\lambda u')}v=a(u+\lambda u',v)=a(u,v)+\lambda a(u',v)
+=\inner{Au+\lambda Au'}v$ for all $v$; testing against all vectors,
+$A(u+\lambda u')=Au+\lambda Au'$. By the formula for the norm as a supremum
+(after \cref{inner-products:thm:cs}),
+$\norm{Au}=\sup_{\norm v\le1}\abs{\inner{Au}v}=\sup_{\norm v\le1}
+\abs{a(u,v)}\le C\norm u$.
+
+\emph{$A$ is bounded below.} By coercivity and Cauchy--Schwarz,
+$c\norm u^2\le\operatorname{Re}a(u,u)=\operatorname{Re}\inner{Au}u\le
+\norm{Au}\norm u$, so $\norm{Au}\ge c\norm u$ for all $u$. Therefore, by
+\cref{operators:prop:kernel-range}~(ii), $A$ is injective and $\Ran A$ is
+closed.
+
+\emph{$A$ is onto.} Let $w\perp\Ran A$. Then $\inner{Aw}w=0$, and
+$0=\operatorname{Re}\inner{Aw}w=\operatorname{Re}a(w,w)\ge c\norm w^2$, so
+$w=0$. Thus $(\Ran A)^\perp=\{0\}$, the subspace $\Ran A$ is dense by
+\cref{inner-products:cor:density}, and being closed, $\Ran A=H$.
+
+\emph{Conclusion.} The condition ``$a(u,v)=\inner fv$ for all $v$'' reads
+$\inner{Au}v=\inner fv$ for all $v$, that is $Au=f$. As $A$ is a bijection
+of $H$, there is exactly one such $u$, namely $u=A^{-1}f$, and
+$c\norm u\le\norm{Au}=\norm f$ gives $\norm u\le\frac1c\norm f$.
 \end{proof}
 
-If $a$ is symmetric ($a(v,u)=\overline{a(u,v)}$), it is an inner product
-equivalent to the original one, and Lax--Milgram is Riesz--Fréchet in this
-new inner product. In the real symmetric case, $u$ is also the unique
+In $H=\R^n$ every bilinear form is $a(u,v)=\inner{Bu}v$ for a matrix $B$,
+and the theorem says: \emph{if $\inner{Bu}u\ge c\norm u^2$ for all $u$,
+then $B$ is invertible and $\norm{B^{-1}}\le\frac1c$}, whether $B$ is
+symmetric or not. For instance $B=\begin{pmatrix}2&1\\-1&2\end{pmatrix}$ has
+$\inner{Bu}u=2u_1^2+u_1u_2-u_1u_2+2u_2^2=2\norm u^2$, so $c=2$; and indeed
+$B^{-1}=\frac15\begin{pmatrix}2&-1\\1&2\end{pmatrix}$, with
+$\norm{B^{-1}u}^2=\frac1{25}\bigl((2u_1-u_2)^2+(u_1+2u_2)^2\bigr)
+=\frac15\norm u^2$, has norm $\frac1{\sqrt5}\le\frac12$.
+
+\begin{pitfall}[Positivity is not coercivity]
+On $H=\ell^2$, let $a(u,v)=\sum_k\frac1ku_k\overline{v_k}$. This form is
+sesquilinear, bounded ($\abs{a(u,v)}\le\norm u\norm v$) and
+$a(u,u)=\sum_k\frac1k\abs{u_k}^2>0$ for $u\ne0$; but it is not coercive,
+since $a(e_k,e_k)=\frac1k\norm{e_k}^2$ and $\frac1k\to0$. And the conclusion
+fails: for $f=(\frac1k)_k\in\ell^2$, the equation $a(u,v)=\inner fv$ with
+$v=e_k$ reads $\frac1ku_k=\frac1k$, so $u_k=1$ for all $k$, and
+$(1,1,1,\dots)\notin\ell^2$: there is no solution. In finite dimension
+$a(u,u)>0$ for $u\ne0$ does imply coercivity (a continuous positive
+function on the compact unit sphere has a positive minimum); in infinite
+dimension the constant $c>0$ has to be proved.
+\end{pitfall}
+
+If $a$ is symmetric ($a(v,u)=\overline{a(u,v)}$), then $a$ is itself an inner
+product on $H$ (it is sesquilinear, conjugate symmetric, and
+$a(u,u)\ge c\norm u^2>0$ for $u\ne0$), and its norm is equivalent to the
+original one, since $c\norm u^2\le a(u,u)\le C\norm u^2$; so $H$ is a
+Hilbert space for $a$, the functional $v\mapsto\inner vf$ is continuous for
+the new norm, and Lax--Milgram is Riesz--Fréchet in this new inner product.
+In the real symmetric case, $u$ is also the unique
 minimiser of the energy $\frac12a(v,v)-\inner fv$
 (\cref{inner-products:exr:energy}). In
 \cref{ch:integral-equations,ch:distributions}
