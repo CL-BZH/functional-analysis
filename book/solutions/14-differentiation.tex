@@ -26,15 +26,28 @@ Fix $x\in U$ and $h$ with $[x,x+h]\subseteq U$. If
 $f(x+h)-f(x)-A(x)h=0$ there is nothing to prove; otherwise choose
 $\phi\in\dual Y$ of norm $1$ with
 $\phi(f(x+h)-f(x)-A(x)h)=\norm{f(x+h)-f(x)-A(x)h}$, and let
-$g(t)=\phi(f(x+th)-tA(x)h)$. Since the
-Gateaux derivative of $f$ at $x+th$ in the
-direction $h$ is $A(x+th)h$, $g$ is differentiable with
-$g'(t)=\phi\bigl(A(x+th)h-A(x)h\bigr)$. By the mean value theorem,
+$g(t)=\phi(f(x+th)-tA(x)h)$ for $t\in[0,1]$. For $t\in[0,1]$ and
+$s\ne0$ small,
+\[
+  \frac{g(t+s)-g(t)}s=\phi\Bigl(\frac{f(x+th+sh)-f(x+th)}s\Bigr)
+  -\phi(A(x)h) .
+\]
+As $s\to0$, the quotient inside $\phi$ tends to the directional derivative of
+$f$ at the point $x+th$ in the direction $h$, which is $A(x+th)h$ by
+hypothesis; and $\phi$ is continuous. So $g$ is differentiable (hence
+continuous) with $g'(t)=\phi\bigl(A(x+th)h-A(x)h\bigr)$, and
+$\abs{g'(t)}\le\norm\phi\norm{A(x+th)-A(x)}\norm h$ with $\norm\phi=1$. By
+the mean value theorem there is $\tau\in(0,1)$ with
 \[
   \norm{f(x+h)-f(x)-A(x)h}=g(1)-g(0)=g'(\tau)\le\sup_{0\le t\le1}
   \norm{A(x+th)-A(x)}\norm h ,
 \]
-which is $o(\norm h)$ by continuity of $A$ at $x$. So $f'(x)=A(x)$.
+This is $o(\norm h)$: given $\eps>0$, the continuity of $A$ at $x$ gives
+$\delta>0$ with $\ball x\delta\subseteq U$ and
+$\norm{A(z)-A(x)}\le\eps$ for $\norm{z-x}<\delta$; for $\norm
+h<\delta$ every point $x+th$, $t\in[0,1]$, is such a $z$, so the right-hand
+side is at most $\eps\norm h$. As $A(x)$ is a bounded linear map, $f$ is
+Fréchet differentiable at $x$ with $f'(x)=A(x)$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:sup-norm}
@@ -45,9 +58,13 @@ For $h(s)=s$ these are $1$ and $0$: the directional derivative does not exist,
 and $N$ is not Gateaux differentiable at $1$.
 
 In a real Hilbert space, $\norm x=\sqrt{q(x)}$ with $q(x)=\norm x^2$,
-differentiable with $q'(x)h=2\inner xh$, and $\sqrt\cdot$ is differentiable at
-$q(x)>0$. By the chain rule, the derivative is $h\mapsto\frac{2\inner xh}
-{2\norm x}=\inner{x/\norm x}h$.
+differentiable with $q'(x)h=2\inner xh$
+(Example~\ref*{book-differentiation:ex:derivatives}~(c)), and the real
+function $s\mapsto\sqrt s$ is differentiable at $s=q(x)>0$, with derivative
+$\frac1{2\sqrt s}=\frac1{2\norm x}$. By the chain rule, the norm is Fréchet
+differentiable at $x\ne0$, with derivative $h\mapsto\frac{2\inner xh}
+{2\norm x}=\inner{x/\norm x}h$; so the gradient is $x/\norm x$, a unit
+vector.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:inverse}
@@ -55,10 +72,19 @@ For $g(A)=x^\top A^{-1}y$, the chain rule, with the derivative
 $H\mapsto-A^{-1}HA^{-1}$ of inversion
 (Example~\ref*{book-differentiation:ex:derivatives}~(f)) and the linear map
 $B\mapsto x^\top By$, gives
-$g'(A)H=-x^\top A^{-1}HA^{-1}y=-\operatorname{tr}(A^{-1}yx^\top A^{-1}H)$,
-so the
-gradient for the Frobenius inner product $\inner PQ=\operatorname{tr}(P^\top Q)$
-is $-A^{-\top}xy^\top A^{-\top}$.
+$g'(A)H=-x^\top A^{-1}HA^{-1}y$. To read off the gradient, write this
+number as a trace: a number is the trace of the $1\times1$ matrix it forms,
+and $\operatorname{tr}(PQ)=\operatorname{tr}(QP)$, so
+\[
+  x^\top A^{-1}HA^{-1}y=\operatorname{tr}\bigl(x^\top A^{-1}H\,A^{-1}y\bigr)
+  =\operatorname{tr}\bigl(A^{-1}yx^\top A^{-1}\,H\bigr)
+  =\operatorname{tr}(G^\top H),
+\]
+where $G^\top=A^{-1}yx^\top A^{-1}$.
+Transposing, $G=A^{-\top}xy^\top A^{-\top}$, where
+$A^{-\top}=(A^{-1})^\top$. So $g'(A)H=-\inner GH_F$ for the Frobenius inner
+product $\inner PQ_F=\operatorname{tr}(P^\top Q)$, and the gradient is
+$-A^{-\top}xy^\top A^{-\top}$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:backprop}
@@ -80,11 +106,44 @@ vector, as in the text.
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:nonlinear}
 Let $G(u)=u-K(u^2)$ on $\Cont[0,1]$, where
-$(Kv)(s)=s\int_0^1tv(t)\,dt$ is bounded
-and linear. The squaring map is $\Cont^1$ with derivative $h\mapsto2uh$
-(Example~\ref*{book-differentiation:ex:derivatives}~(d)), continuous in $u$; so
-$G$ is $\Cont^1$ with $G'(u)h=h-2K(uh)$, and $G'(0)=I$. By the inverse function
-theorem, there are neighbourhoods $V$ of $0$ and $W$ of $G(0)=0$ such that
+$(Kv)(s)=s\int_0^1tv(t)\,dt$ is linear and bounded:
+$\abs{(Kv)(s)}\le\int_0^1t\,dt\,\norm v_\infty=\frac12\norm v_\infty$. The
+squaring map $S(u)=u^2$ is $\Cont^1$ with derivative $S'(u)h=2uh$
+(Example~\ref*{book-differentiation:ex:derivatives}~(d)). By the chain rule
+($K$ is its own derivative), $G$ is differentiable with
+\[
+  G'(u)h=h-2K(uh) ,
+\]
+and $\norm{G'(u)-G'(v)}=\sup_{\norm h_\infty\le1}\norm{2K((u-v)h)}_\infty\le
+\norm{u-v}_\infty$, so $G$ is $\Cont^1$. At $u=0$, $G(0)=0$ and $G'(0)=I$,
+which is invertible, and $\Cont[0,1]$ is a Banach space. By the inverse
+function theorem, there are neighbourhoods $V$ of $0$ and $W$ of $G(0)=0$ such
+that
 $G\colon V\to W$ is a bijection with $\Cont^1$
 inverse. For $h\in W$, $u=G^{-1}(h)$
 is the unique solution in $V$ of $G(u)=h$, which is the given equation.
+
+% ---------------------------------------------------------------------
+\solution{differentiation:exr:no-gradient}
+\emph{The derivative.} The functional $\phi$ is linear, and
+$\abs{\phi(x)}=\abs{x(0)}\le\norm x_\infty$, so $\phi$ is bounded. A bounded
+linear map is its own derivative at every point
+(Example~\ref*{book-differentiation:ex:derivatives}~(a)):
+$\phi(x+h)=\phi(x)+\phi(h)$ with remainder $0$, so $\phi'(x)=\phi$.
+
+\emph{No $L^2$-gradient.} Suppose that $g\in L^2[0,1]$ satisfies
+$h(0)=\int_0^1g(t)h(t)\,dt$ for all $h\in\Cont[0,1]$. Take
+$h_n(t)=\max(0,1-nt)$, a continuous function with $h_n(0)=1$, which
+vanishes for $t\ge\frac1n$ and has
+\[
+  \norm{h_n}_2^2=\int_0^{1/n}(1-nt)^2\,dt=\Bigl[-\frac{(1-nt)^3}{3n}
+  \Bigr]_0^{1/n}=\frac1{3n} .
+\]
+By the Cauchy--Schwarz inequality,
+\[
+  1=h_n(0)=\int_0^1g(t)h_n(t)\,dt\le\norm g_2\norm{h_n}_2
+  =\frac{\norm g_2}{\sqrt{3n}} ,
+\]
+which is false for $n>\norm g_2^2/3$. So no such $g$ exists. The reason is
+that $\phi$, although bounded for the supremum norm, is not bounded for the
+norm of $L^2[0,1]$: $\phi(h_n)=1$ while $\norm{h_n}_2\to0$.
