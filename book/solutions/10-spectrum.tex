@@ -3,17 +3,32 @@
 
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:iteration}
-Choose $\rho$ with $r(A)<\rho<1$. By the spectral radius formula,
-$\norm{A^n}^{1/n}<\rho$ for $n\ge N$, so $\norm{A^n}\le\rho^n$ eventually and
-$\sum_n\norm{A^n}<\infty$. By the Neumann series
-(Theorem~\ref*{book-operators:thm:neumann}), $I-A$ is invertible with inverse
-$\sum_nA^n$. By induction $x_k=A^kx_0+\sum_{j<k}A^jb$, and $\norm{A^kx_0}\le
-\norm{A^k}\norm{x_0}\to0$, so $x_k\to(I-A)^{-1}b$.
+Choose $q$ with $r(A)<q<1$. By the spectral radius formula
+(Theorem~\ref*{book-spectrum:thm:radius}), $\norm{A^n}^{1/n}\to r(A)<q$, so
+there is $N$ with $\norm{A^n}^{1/n}<q$, that is $\norm{A^n}\le q^n$, for
+$n\ge N$. Hence
+$\sum_n\norm{A^n}\le\sum_{n<N}\norm{A^n}+\sum_{n\ge N}q^n<\infty$. By the
+Neumann series
+(Theorem~\ref*{book-operators:thm:neumann}, whose hypothesis is exactly
+$\sum_n\norm{A^n}<\infty$), $I-A$ is invertible with inverse
+$\sum_nA^n$.
 
-If $X=\C^n$ and $r(A)\ge1$, let $\lambda$
-be an eigenvalue with $\abs\lambda\ge1$
-and $v\ne0$ an eigenvector. If $\lambda=1$, take $x_0=0$ and $b=v$: then
-$x_k=kv$ diverges. Otherwise take $b=0$ and $x_0=v$: then $x_k=\lambda^kv$, and
+We show by induction that $x_k=A^kx_0+\sum_{j=0}^{k-1}A^jb$. For $k=0$
+this reads $x_0=x_0$. If it holds for $k$, then
+\[
+  x_{k+1}=Ax_k+b=A^{k+1}x_0+\sum_{j=0}^{k-1}A^{j+1}b+b
+  =A^{k+1}x_0+\sum_{j=0}^kA^jb .
+\]
+As $k\to\infty$, $\norm{A^kx_0}\le\norm{A^k}\norm{x_0}\to0$ (the terms of a
+convergent series tend to $0$), and
+$\sum_{j=0}^{k-1}A^jb\to\bigl(\sum_jA^j\bigr)b=(I-A)^{-1}b$. Therefore
+$x_k\to(I-A)^{-1}b$.
+
+If $X=\C^n$ and $r(A)\ge1$, the spectrum of $A$ is its set of
+eigenvalues, so there is an eigenvalue $\lambda$ with $\abs\lambda=r(A)
+\ge1$; let $v\ne0$ be an eigenvector. If $\lambda=1$, take $x_0=0$ and
+$b=v$: then $x_1=v$, $x_2=Av+v=2v$, and by induction
+$x_k=kv$, which diverges. Otherwise take $b=0$ and $x_0=v$: then $x_k=\lambda^kv$, and
 $(\lambda^k)$ does not converge when $\abs\lambda\ge1$, $\lambda\ne1$ (if
 $\lambda^k\to c$ then $c=\lambda c$, so
 $c=0$, impossible as $\abs{\lambda^k}\ge1$).
@@ -26,51 +41,79 @@ $\lambda=\varphi(t_0)$, every function in
 the range of $\lambda-M_\varphi$ vanishes
 at $t_0$, so the constant $1$ is not in it and $\lambda\in\sigma(M_\varphi)$.
 
-If $(\lambda-\varphi)f=0$ with $f\ne0$ continuous, then $f\ne0$ on some open
-interval, on which $\varphi=\lambda$.
+Let $\lambda$ be an eigenvalue: $(\lambda-\varphi)f=0$ with $f\ne0$
+continuous. Choose $t_1$ with $f(t_1)\ne0$; by continuity $f\ne0$ on a
+non-trivial interval around $t_1$, and on this interval
+$(\lambda-\varphi(t))f(t)=0$ forces $\varphi(t)=\lambda$.
 Conversely, if $\varphi=\lambda$ on $[c,d]$
-with $c<d$, any non-zero continuous $f$ vanishing outside $[c,d]$ satisfies
+with $c<d$, the function $f(t)=\max\{0,(t-c)(d-t)\}$ is continuous,
+non-zero, and vanishes outside $[c,d]$; so $(\lambda-\varphi(t))f(t)=0$
+for every $t$ (one of the two factors vanishes), that is
 $M_\varphi f=\lambda f$.
 
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:jacobson}
-Let $c=(1-ab)^{-1}$. Then
+Let $c=(1-ab)^{-1}$,
+so that $(1-ab)c=c(1-ab)=1$. Then
 \[
-  (1-ba)(1+bca)=1-ba+b(1-ab)ca=1-ba+ba=1,
+  (1-ba)(1+bca)=1-ba+bca-babca=1-ba+b(1-ab)ca=1-ba+ba=1,
 \]
-and similarly $(1+bca)(1-ba)=1-ba+bc(1-ab)a=1$. For $\lambda\ne0$,
+and similarly
+\[
+  (1+bca)(1-ba)=1-ba+bca-bcaba=1-ba+bc(1-ab)a=1-ba+ba=1 .
+\]
+Exchanging the roles of $a$ and $b$, $1-ab$ is invertible iff $1-ba$ is.
+For $\lambda\ne0$, apply this to $\lambda^{-1}a$ and $b$:
 $\lambda-ab=\lambda(1-(\lambda^{-1}a)b)$ is invertible iff
-$\lambda-ba=\lambda(1-b(\lambda^{-1}a))$ is. So $\sigma(ab)$ and $\sigma(ba)$
-agree outside $0$.
+$\lambda-ba=\lambda(1-b(\lambda^{-1}a))$ is. So a non-zero $\lambda$
+belongs to $\sigma(ab)$ iff it belongs to $\sigma(ba)$, that is
+$\sigma(ab)\cup\{0\}=\sigma(ba)\cup\{0\}$.
 
 On $\ell^2$, $LR=I$ has spectrum $\{1\}$, while $RL$ is the orthogonal
-projection onto $\{x:x_1=0\}$, which is neither $0$ nor $I$; its spectrum is
-$\{0,1\}$: for $\lambda\ne0,1$, $(\lambda-P)^{-1}=\lambda^{-1}(I-P)+
-(\lambda-1)^{-1}P$ (multiply out, using $P^2=P$); and $0$, $1$ are
-eigenvalues, with eigenvectors $e_1$ and $e_2$.
+projection $P$ onto $\{x:x_1=0\}$: $RL(x_1,x_2,\dots)=(0,x_2,x_3,\dots)$.
+Its spectrum is
+$\{0,1\}$: $0$ and $1$ are
+eigenvalues, with eigenvectors $e_1$ ($Pe_1=0$) and $e_2$ ($Pe_2=e_2$);
+and for $\lambda\ne0,1$, $\lambda-P$ is invertible, with inverse
+$\lambda^{-1}(I-P)+(\lambda-1)^{-1}P$: using
+$\lambda-P=\lambda(I-P)+(\lambda-1)P$, $P^2=P$ and $(I-P)P=0$,
+\[
+  \bigl(\lambda(I-P)+(\lambda-1)P\bigr)
+  \bigl(\lambda^{-1}(I-P)+(\lambda-1)^{-1}P\bigr)=(I-P)+P=I .
+\]
+So $\sigma(LR)=\{1\}\ne\{0,1\}=\sigma(RL)$: the two spectra differ, but
+only at $0$.
 
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:positive}
-$A$ is self-adjoint, and by
+A positive operator on a complex Hilbert space is self-adjoint
+(Proposition~\ref*{book-hilbert-operators:prop:quadratic}~(ii)), and by
 Proposition~\ref*{book-hilbert-operators:prop:positive-cs},
 $\norm A=\sup_{\norm x=1}\inner{Ax}x$, which belongs to $\sigma(A)$ by
 Theorem~\ref*{book-spectrum:thm:hilbert}~(ii).
 Also $\sigma(A)\subseteq[0,\norm A]$
 is compact and non-empty, so $m=\min\sigma(A)\ge0$ exists. For $\alpha>0$,
-$\sigma(A+\alpha I)=\sigma(A)+\alpha\subseteq[m+\alpha,\infty)$, so $A+\alpha I$
-is invertible, and its inverse is self-adjoint, hence normal, with spectrum
+$\sigma(A+\alpha I)=\sigma(A)+\alpha\subseteq[m+\alpha,\infty)$
+(Proposition~\ref*{book-spectrum:prop:polynomial}~(i) with
+$p(z)=z+\alpha$), which does not contain $0$; so $A+\alpha I$
+is invertible. Its inverse is self-adjoint (the adjoint of the inverse
+is the inverse of the adjoint,
+Proposition~\ref*{book-hilbert-operators:prop:ker-ran}), hence normal,
+with spectrum
 $\{(\lambda+\alpha)^{-1}:\lambda\in\sigma(A)\}$ by
 Proposition~\ref*{book-spectrum:prop:polynomial}~(ii). By
 Theorem~\ref*{book-spectrum:thm:hilbert}~(i),
 $\norm{(A+\alpha I)^{-1}}=r((A+\alpha I)^{-1})=\max_{\lambda\in\sigma(A)}
-\frac1{\lambda+\alpha}=\frac1{m+\alpha}$.
+\frac1{\lambda+\alpha}=\frac1{m+\alpha}$, the maximum being attained at
+the smallest $\lambda$, which is $m$.
 
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:CK}
 Suppose that for every $x\in K$ there is $f$ with $\chi(f)\ne f(x)$. Then
 $f_x=f-\chi(f)\ind$ satisfies $\chi(f_x)=0$ and $f_x(x)\ne0$. The open sets
 $\{f_x\ne0\}$ cover $K$; choose a finite subcover indexed by $x_1,\dots,x_m$
-and let $g=\sum_jf_{x_j}\overline{f_{x_j}}$.
+and let $g=\sum_jf_{x_j}\overline{f_{x_j}}=\sum_j\abs{f_{x_j}}^2$.
+Every $y\in K$ lies in some $\{f_{x_j}\ne0\}$, so $g(y)>0$.
 Then $g>0$ on $K$, so $1/g\in\Cont(K)$
 and $g$ is invertible, whence $\chi(g)\ne0$. But
 $\chi(g)=\sum_j\chi(f_{x_j})\chi(\overline{f_{x_j}})=0$. So there is $x$ with
