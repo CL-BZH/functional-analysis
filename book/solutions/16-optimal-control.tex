@@ -3,10 +3,18 @@
 
 % ---------------------------------------------------------------------
 \solution{optimal-control:exr:uncontrollable}
-$AB=(1,0)^\top$, so $[B\ AB]$ has rank $1$: not controllable. From $0$,
-$x(T)=\int_0^T(e^{T-s}u(s),0)^\top ds$, so the reachable set is the axis
-$\R\times\{0\}$: the second coordinate never moves, and any value of the first
-is reached (take $u$ constant). With $B=(1,1)^\top$, $AB=(1,2)^\top$ and
+$AB=(1,0)^\top$, so $[B\ AB]=\bigl(\begin{smallmatrix}1&1\\0&0
+\end{smallmatrix}\bigr)$ has rank $1<2$: by Kalman's criterion
+(Theorem~\ref*{book-optimal-control:thm:kalman}) the system is not
+controllable. Here $e^{tA}=\operatorname{diag}(e^t,e^{2t})$ and
+$e^{(T-s)A}B=(e^{T-s},0)^\top$, so from $x_0=0$ the variation of constants
+formula gives
+$x(T)=\bigl(\int_0^Te^{T-s}u(s)\,ds,\ 0\bigr)^\top$. The second coordinate
+never moves; and every value $a$ of the first is reached, for instance by
+the constant control $u=c$, for which
+$\int_0^Te^{T-s}c\,ds=c(e^T-1)$, with $c=a/(e^T-1)$. So the set of states
+reachable from $0$ is the axis $\R\times\{0\}$. With $B=(1,1)^\top$,
+$AB=(1,2)^\top$ and
 $\det\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)=1$,
 so the system is
 controllable.
