@@ -1,7 +1,4 @@
 % Chapter 15: Optimisation in Function Spaces
-% \bookroom{length}: start a new page unless that much room is left on it
-\providecommand{\bookroom}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax
-  <\dimexpr#1\relax\newpage\fi}
 \chapter{Optimisation in Function Spaces}
 \label{ch:optimisation}
 \chaptersubtitle{Calculus of variations and gradient methods}
@@ -327,6 +324,8 @@ $-\eta<0$, it is the variational inequality, whatever the value of
 $\eta>0$.
 \end{proof}
 
+\figureintro{\Cref{optimisation:fig:variational-inequality} shows the variational
+inequality, and its reading as a projection, on a disc of $\R^2$.}
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.9cm, y=1.9cm, >={Stealth}]
   % level curves of f(x) = |x - a|^2 / 2, a = (2.2, 0.9)
@@ -677,8 +676,8 @@ minimum of $\Psi$: $I(x+h)\ge I(x)$ for all $h\in\Cont^1_0$, that is,
 $I(y)\ge I(x)$ for all $y\in S$.
 \end{proof}
 
-\begin{intuition}[Worked example: a first variational problem]
-\label{optimisation:ex:first}
+\begin{example*}[A first variational problem]
+\pagelabel{optimisation:ex:first}
 Minimise $I(x)=\int_0^1\bigl(\frac12x'(t)^2+x(t)\bigr)\,dt$ over
 $x\in\Cont^1[0,1]$ with $x(0)=x(1)=0$. Here
 $F(t,\xi,\eta)=\frac12\eta^2+\xi$, with $F_\xi=1$ and $F_\eta=\eta$. The
@@ -699,7 +698,7 @@ so
 For comparison, the competitor $x=0$ has $I(0)=0>-\frac1{24}$. The
 functional trades the cost $\frac12x'^2$ of bending against the gain of
 making $x$ negative.
-\end{intuition}
+\end{example*}
 
 \paragraph{The Beltrami identity.} If $F$ does not depend on $t$, every
 solution $x$ of the Euler--Lagrange equation that is $\Cont^2$ (with $F$
@@ -891,7 +890,8 @@ along these curves, so $f'(x_0)$ vanishes on the tangent directions, and a
 functional that vanishes on the kernel of $g'(x_0)$ is a multiple of
 $g'(x_0)$. In a Hilbert space: $\nabla f(x_0)=\lambda\nabla g(x_0)$, the
 two gradients are parallel, and the level set of $f$ through $x_0$ is
-tangent to the constraint set, as in the worked example below.
+tangent to the constraint set, as in the example ``A multiplier in the
+plane'' (p.~\pageref{optimisation:ex:multiplier}).
 \end{intuition}
 
 \begin{pitfall}[The hypothesis $g'(x_0)\ne0$ cannot be dropped]
@@ -921,8 +921,8 @@ eigenvalues of \cref{integral-equations:thm:sturm-liouville} are the
 critical values of the Rayleigh quotient $\int x'^2/\int x^2$.
 
 \bookroom{13.5cm}
-\begin{intuition}[Worked example: a multiplier in the plane]
-\label{optimisation:ex:multiplier}
+\begin{example*}[A multiplier in the plane]
+\pagelabel{optimisation:ex:multiplier}
 Minimise $f(x,y)=x+y$ on the circle $g(x,y)=x^2+y^2=2$. The gradients are
 $\nabla f=(1,1)$ and $\nabla g=(2x,2y)$, which is non-zero on the circle.
 The condition $\nabla f=\lambda\nabla g$ reads $1=2\lambda x$,
@@ -932,8 +932,9 @@ $\lambda=\frac12$, and $(-1,-1)$, with $f=-2$ and $\lambda=-\frac12$. The
 circle is compact, so $f$ has a minimum and a maximum on it; they are among
 the candidates, so the minimum is $-2$, at $(-1,-1)$, and the maximum is
 $2$, at $(1,1)$. The theorem gives candidates; which of them is a minimum
-must be decided separately.
-\end{intuition}
+must be decided separately. \Cref{optimisation:fig:lagrange} shows the
+circle, the level sets of $f$ and the two candidates.
+\end{example*}
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.15cm, y=1.15cm, >={Stealth}]
@@ -961,7 +962,8 @@ must be decided separately.
   \node[bookpitfall, fill=white, inner sep=1pt, anchor=east]
     at (-1.2,-0.86) {$(-1,-1)$};
 \end{tikzpicture}
-\captionof{figure}{The worked example above: $f(x,y)=x+y$ on the circle
+\captionof{figure}{The example ``A multiplier in the plane''
+(p.~\pageref{optimisation:ex:multiplier}): $f(x,y)=x+y$ on the circle
 $g=x^2+y^2=2$ (thick black). The thin blue lines are the level sets
 $f=-2,-1,0,1,2$. At the minimum $(-1,-1)$ (red point) the level line
 $f=-2$ is tangent to the circle, and the gradients $\nabla f=(1,1)$ (blue
@@ -1168,6 +1170,9 @@ $(\frac34)^{k/2}\le10^{-3}$, that is,
 $k\ge\frac{2\ln1000}{\ln(4/3)}\approx48.02$, so for $k=49$.
 \end{intuition}
 
+\figureintro{\Cref{optimisation:fig:gradient-descent} compares the two bounds of
+\cref{optimisation:thm:gradient-descent} with the values $f(x_k)$ on a
+quadratic function with $L/\mu=4$.}
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
 \begin{axis}[width=9cm, height=5.6cm, axis lines=left, ymode=log, xmin=0,

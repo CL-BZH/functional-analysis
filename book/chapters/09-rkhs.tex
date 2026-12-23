@@ -245,8 +245,11 @@ By Riesz--Fréchet, for each $x$ there is a unique $k_x\in H$ with
   \qquad\text{(reproducing property)}.
 \]
 The function $k(x,y)=k_x(y)$ of two variables is the \emph{reproducing
-kernel} of $H$. Four facts follow, and they are all one needs to work in an
-RKHS.
+kernel} of $H$.
+
+\paragraph{Four facts about an RKHS.}\pagelabel{rkhs:par:four-facts}
+They follow from the reproducing property, and they are all one needs to
+work in an RKHS.
 \begin{itemize}
   \item \emph{$k(x,y)=\inner{k_x}{k_y}_H$.} This is the reproducing property
         applied to $f=k_x$ at the point $y$. Hence $k$ is symmetric and
@@ -392,7 +395,8 @@ $k_x(y)=k(x,y)$.
 kernel $k$. It contains every $k_x$, and
 $\inner{k_x}{k_y}_H=k(x,y)$; so $H_0\subseteq H$, and on $H_0$ the inner
 product of $H$ is that of Step~1, hence that of $H_k$. Moreover $H_0$ is
-dense in $H$ (the fourth fact after \cref{rkhs:def:rkhs}). Let $f\in H$ and
+dense in $H$ (the fourth of the four facts about an RKHS,
+p.~\pageref{rkhs:par:four-facts}). Let $f\in H$ and
 choose $f_n\in H_0$ with $f_n\to f$ in $H$. The sequence $(f_n)$ is Cauchy
 for the norm of $H_0$, so it converges in $H_k$ to some $g$. Convergence in
 an RKHS implies pointwise convergence, in $H$ and in $H_k$; so for every
@@ -469,8 +473,8 @@ maps $F$ onto $H_k$, with kernel $N^\perp$, and $\norm{f_w}_{H_k}=
 
 \begin{proof}
 \emph{The map $W$.} $W$ is linear, and $f_w=0$ iff
-$\inner w{\Phi(x)}=0$ for all $x$, iff $w\in\Phi(E)^\perp=N^\perp$ (rule (e)
-of \cref{inner-products:sec:orthogonality}). So $\Ker W=N^\perp$. As
+$\inner w{\Phi(x)}=0$ for all $x$, iff $w\in\Phi(E)^\perp=N^\perp$ (rule (e) for
+orthogonal complements, p.~\pageref{inner-products:par:perp-rules}). So $\Ker W=N^\perp$. As
 $w-P_Nw\in N^\perp$, we have $f_w=f_{P_Nw}$ for all $w$; hence the
 restriction of $W$ to $N$ is injective and has the same range $G=W(F)$ as
 $W$.
@@ -541,6 +545,7 @@ lies in the finite-dimensional space $M=\spn\{k_{x_1},\dots,k_{x_n}\}$:
 it has the form $f=\sum_i\alpha_ik_{x_i}$.
 \end{theorem}
 
+\figureintro{The idea of the proof is sketched in \cref{rkhs:fig:representer}.}
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[scale=1.0]
   \fill[bookaccent!10] (-1.2,-0.9) -- (5.6,-0.9) -- (7.0,1.3) -- (0.2,1.3)
@@ -709,15 +714,15 @@ formula~(6.3), with $m=0$ and $\sigma^2=\lambda$).
 \paragraph{Support vector machines.}
 \label{rkhs:par:svm}
 For classification with labels
-$y_i\in\{-1,1\}$, the soft-margin support vector machine minimises
+$y_i\in\{-1,1\}$, the soft-margin support vector machine minimises, over
+$f\in H$ and $b\in\R$,
 \[
-  \frac1n\sum_{i=1}^n\max\bigl(0,1-y_i(f(x_i)+b)\bigr)+\lambda\norm f_H^2
+  \frac1n\sum_{i=1}^n\max\bigl(0,1-y_i(f(x_i)+b)\bigr)+\lambda\norm f_H^2 .
 \]
-over $f\in H$ and $b\in\R$. The function $\max(0,1-m)$ of the \emph{margin}
+\figureintro{The function $\max(0,1-m)$ of the \emph{margin}
 $m=y_i(f(x_i)+b)$ is the \emph{hinge loss}
 (\cref{rkhs:fig:hinge}): it vanishes when the point is classified
-correctly with margin at least $1$, and grows linearly otherwise.
-
+correctly with margin at least $1$, and grows linearly otherwise.}
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
 \begin{axis}[width=8.6cm, height=5cm, axis lines=middle, xmin=-2.2, xmax=3.2,
@@ -841,7 +846,7 @@ where $X,X'\sim P$ and $Y,Y'\sim Q$ are independent.
 \emph{The norm.} By the definition of the embeddings,
 $\mathbb E_Pf-\mathbb E_Qf=\inner f{\mu_P}-\inner f{\mu_Q}
 =\inner f{\mu_P-\mu_Q}$. The supremum of $\inner fv$ over $\norm f\le1$ is
-$\norm v$ (the norm as a supremum, after \cref{inner-products:thm:cs}; no
+$\norm v$ (the norm as a supremum, p.~\pageref{inner-products:par:cs-uses}; no
 absolute value is needed, since $-f$ is in the unit ball with $f$). With
 $v=\mu_P-\mu_Q$ this is the first formula.
 

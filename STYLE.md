@@ -92,6 +92,7 @@ in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
 | `theorem`, `proposition`, `lemma`, `corollary` | results that are proved; a theorem only quoted has "(quoted)" in its title and its reference next to it | blue left bar |
 | `definition` | definitions | green left bar |
 | `example` | worked examples with numbers | orange left bar |
+| `example*` | unnumbered worked example or counterexample, with a title and a `\pagelabel`; cited by title and page | orange left bar |
 | `remark` | side comments | unboxed |
 | `intuition` | what a definition or result says, in words | blue box "In words" |
 | `keyidea` | the one thing to remember from a section | purple box |
@@ -100,6 +101,28 @@ in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
 | `sources` | matching sections of the textbooks | brown box |
 | `chapterintro`, `chaptersummary`, `chapterplan` | chapter frame | shaded / grey |
 | `exercise` (+ `\hint`) | exercises of the book, numbered per chapter | plain |
+
+## Unnumbered items, figures and page layout
+
+- Results keep their numbers: a worked example, counterexample, contrast
+  or warning added later goes in an unnumbered box (`example*` with a
+  title, `pitfall`, `intuition`) or in a run-in `\paragraph{Title.}`.
+- An unnumbered item that is cited gets `\pagelabel{slug:ex:name}`
+  (`slug:box:name` for a box, `slug:par:name` for a paragraph) and is
+  cited by its title and page, "the example ``Title''
+  (p.~\pageref{slug:ex:name})"; in the solutions and the Essentials,
+  `p.~\pageref*{book-slug:ex:name}`. Never by position ("the box
+  after Lemma 2.3", "rule (e) of Section 6.2").
+- Every figure is cited in the text (`\cref`), on the page where the
+  figure is. Figures are placed where they are used: an in-place
+  `minipage` with `\captionof{figure}`, or a float with `[H]` (package
+  `float`). When the sentence that cites the figure could be separated
+  from it by a page break, write it as `\figureintro{sentence}` right
+  before the figure: the sentence and the figure then stay together.
+- `\bookroom{length}` starts a new page unless that much room is left
+  (the hard `\Needspace` of the package `needspace`); it keeps a
+  statement and the figure that follows it together. No chapter-local
+  layout macros, no raw `\penalty`/`\vskip`/`\newpage` in chapters.
 
 ## Notation
 

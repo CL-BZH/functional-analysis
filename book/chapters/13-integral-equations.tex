@@ -118,7 +118,9 @@ $\frac1{1-\mu\lambda_n}$ multiplies the $n$-th coefficient of $g$; it is
 close to $1$ for large $n$ and becomes large when $\mu$ approaches
 $1/\lambda_n$ (resonance).
 
-\paragraph{With numbers.} For $k(s,t)=st$ on $[0,1]$, the only non-zero
+\begin{example*}[The second-kind equation with the kernel $st$]
+\pagelabel{integral-equations:ex:second-kind-numbers}
+For $k(s,t)=st$ on $[0,1]$, the only non-zero
 eigenvalue is $\lambda_1=\frac13$, with $e_1(s)=\sqrt3\,s$
 (\cref{spectral-theorem:sec:theorem}). For $\mu\ne3$ the formula gives
 \[
@@ -129,6 +131,7 @@ which is the solution $f=g+\mu cs$, $c=\frac3{3-\mu}\int_0^1tg$, found by
 hand in \cref{compact-operators:ex:degenerate}. For $g(s)=s$ and
 $\mu=2.9$: $f(s)=\frac{3s}{3-2.9}=30s$, thirty times the data, because
 $\mu$ is close to $1/\lambda_1=3$.
+\end{example*}
 
 Equations of the \emph{first kind}, $Kf=g$, behave differently. For a
 compact $K$ with singular value decomposition $(\sigma_n,v_n,w_n)$ (no symmetry
@@ -193,8 +196,8 @@ second-kind equations the corresponding factor $\frac1{1-\mu\lambda_n}$
 tends to $1$: they are well-posed.
 \end{intuition}
 
-\paragraph{With numbers: differentiation is ill-posed.}
-\label{integral-equations:par:differentiation}
+\begin{example*}[Differentiation is ill-posed]
+\pagelabel{integral-equations:par:differentiation}
 Let $(Vf)(s)=\int_0^sf(t)\,dt$ on $L^2[0,1]$. Solving $Vf=g$ means
 differentiating $g$. With $\omega_n=(n-\frac12)\pi$, the singular value
 decomposition of $V$ is
@@ -250,6 +253,7 @@ $n\ge13$, carry no information, and dividing them by $\sigma_n$ only
 amplifies the error.}
 \label{integral-equations:fig:picard}
 \end{minipage}\par\medskip
+\end{example*}
 
 % =====================================================================
 \section{Green's functions}
@@ -261,7 +265,8 @@ Let $p\in\Cont^1[a,b]$ with $p>0$, $q\in\Cont[a,b]$ real, and
   Lu=-(pu')'+qu ,
 \]
 a \emph{Sturm--Liouville operator}, acting on $u\in\Cont^2[a,b]$; we impose the
-Dirichlet conditions $u(a)=u(b)=0$. For $u$, $v$ in
+Dirichlet conditions $u(a)=u(b)=0$.
+\pagelabel{integral-equations:par:parts}For $u$, $v$ in
 $\Cont^2$ vanishing at $a$ and $b$, an integration by parts, whose
 boundary term $[-pu'\overline v]_a^b$ vanishes, gives
 \[
@@ -382,6 +387,7 @@ the Brownian bridge kernel of \cref{rkhs:ex:bridge}. (For $s\le t$ both
 expressions are $s(1-t)$, and for $s\ge t$ both are $t(1-s)$.) So
 $u(s)=\int_0^1G(s,t)f(t)
 \,dt$ solves $-u''=f$, $u(0)=u(1)=0$ (\cref{integral-equations:exr:green}).
+\Cref{integral-equations:fig:green} shows $G$ and the solution for $f=1$.
 \end{example}
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
@@ -436,7 +442,9 @@ formally, $-(pg')'$ is zero away from $t$ and has total mass
 $-[pg']_{t^-}^{t^+}=1$ at $t$ (this is made precise with distributions in
 \cref{ch:distributions}).
 
-\paragraph{With numbers: a case with $q>0$.} For $Lu=-u''+u$ on $[0,1]$
+\begin{example*}[A Green's function with $q>0$]
+\pagelabel{integral-equations:ex:green-q}
+For $Lu=-u''+u$ on $[0,1]$
 ($p=1$, $q=1$), the solutions of $u''=u$ are combinations of $\sinh$ and
 $\cosh$; $\varphi(s)=\sinh s$ has $\varphi(0)=0$, $\varphi'(0)=1$, and
 $\psi(s)=\sinh(1-s)$ has $\psi(1)=0$, $\psi'(1)=-1$. Then
@@ -449,7 +457,7 @@ At the midpoint, $G(\frac12,\frac12)=\sinh^2(\frac12)/\sinh1\approx
 0.2715/1.1752\approx0.231$, a little less than the value
 $\frac12\cdot\frac12=0.25$ for $-u''$: the extra term $qu$ makes the
 system stiffer, and the same load produces a smaller response.
-
+\end{example*}
 
 % =====================================================================
 \section{The Sturm--Liouville theorem}
@@ -511,7 +519,9 @@ $Lu=Lh$ with Dirichlet conditions, and the solution is unique). So $T$
 is the inverse of $L$.
 
 \emph{Step 1: $T$ is positive.} For continuous $f$, with $u=Tf$, the
-computation at the beginning of \cref{integral-equations:sec:green}
+integration by parts at the beginning of
+\cref{integral-equations:sec:green}
+(p.~\pageref{integral-equations:par:parts})
 gives
 \[
   \inner{Tf}f=\inner u{Lu}=\int_a^b\bigl(p\abs{u'}^2+q\abs u^2\bigr)\ge0 .
@@ -596,7 +606,9 @@ $-((1-x^2)u')'$ on $[-1,1]$ (a classical fact, which this theorem does not
 cover).
 \end{example}
 
-\paragraph{With numbers: the Green's function as a series.} For
+\begin{example*}[The Green's function as a series]
+\pagelabel{integral-equations:ex:green-series}
+For
 $-u''$ on $[0,1]$ the same computation gives $\lambda_n=n^2\pi^2$ and
 $e_n(s)=\sqrt2\sin(n\pi s)$. The Green's operator $T$ has the eigenvalues
 $\mu_n=\frac1{n^2\pi^2}$, and its kernel $G(s,t)=\min(s,t)-st$
@@ -606,12 +618,15 @@ theorem (\cref{spectral-theorem:thm:mercer}) therefore gives, uniformly
 on $[0,1]^2$,
 \[
   \min(s,t)-st=\sum_{n\ge1}\frac{2\sin(n\pi s)\sin(n\pi t)}{n^2\pi^2},
-  \qquad
-  \sum_{n\ge1}\frac1{n^2\pi^2}=\int_0^1G(s,s)\,ds=\int_0^1s(1-s)\,ds
-  =\frac16 ,
 \]
-and the trace formula is once more $\sum_n\frac1{n^2}=\frac{\pi^2}6$
+and its trace formula reads
+\[
+  \sum_{n\ge1}\frac1{n^2\pi^2}=\int_0^1G(s,s)\,ds=\int_0^1s(1-s)\,ds
+  =\frac16 ;
+\]
+this is once more $\sum_n\frac1{n^2}=\frac{\pi^2}6$
 (\cref{orthonormal-bases:ex:basel}).
+\end{example*}
 
 \paragraph{Solving $Lu-\mu u=f$ by eigenfunction expansion.}
 \label{integral-equations:par:expansion}
@@ -797,7 +812,8 @@ and $\norm{u'}_2\le\norm{\tilde f}_{H^1_0}/\min p\le\frac{b-a}{\min p}
 \norm f_2$.
 \end{proof}
 
-\paragraph{With numbers: a weak solution that is not classical.}
+\begin{example*}[A weak solution that is not classical]
+\pagelabel{integral-equations:ex:weak-numbers}
 Take $-u''=f$ on $[0,1]$ ($p=1$, $q=0$) with the discontinuous load
 $f=\ind_{[0,\frac12]}$. A classical solution cannot exist, since $u''$
 would have to jump. The weak solution is
@@ -852,6 +868,7 @@ continuous, with a corner at $s=\frac12$: the slope of $u'$, that is
 $u''$, jumps from $-1$ to $0$ there, so $u$ is not $\Cont^2$.}
 \label{integral-equations:fig:weak}
 \end{minipage}\par\medskip
+\end{example*}
 
 In the real case the weak formulation is the \emph{Dirichlet principle}:
 $u$ minimises the

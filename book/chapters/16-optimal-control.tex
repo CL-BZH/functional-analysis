@@ -1,7 +1,4 @@
 % Chapter 16: Optimal Control
-% \bookroom{length}: start a new page unless that much room is left on it
-\providecommand{\bookroom}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax
-  <\dimexpr#1\relax\newpage\fi}
 \chapter{Optimal Control}
 \label{ch:optimal-control}
 \chaptersubtitle{Steering a system, and doing it well}
@@ -98,13 +95,14 @@ For a control $u\in L^2([0,T],\R^m)$, which need not be continuous, we
 continuous with $y'=e^{-tA}Bu$ almost everywhere (\emph{Measure Theory},
 Chapter~10), and the equation $x'=Ax+Bu$ holds almost everywhere.
 
-\begin{intuition}[Worked example: one dimension]
+\begin{example*}[Variation of constants in one dimension]
+\pagelabel{optimal-control:ex:scalar}
 For $n=m=1$, $A=a$ and $B=1$, the system is $x'=ax+u$ and the formula reads
 $x(t)=e^{at}x_0+\int_0^te^{a(t-s)}u(s)\,ds$. With the constant control
 $u=c$ and $a\ne0$: $x(t)=e^{at}x_0+\frac ca(e^{at}-1)$. For instance, with
 $a=-1$, $x_0=0$ and $c=2$, the state $x(t)=2(1-e^{-t})$ rises from $0$
 towards the equilibrium $2$, where $-x+2=0$.
-\end{intuition}
+\end{example*}
 
 \begin{definition}[Controllability]
 \label{optimal-control:def:controllable}
@@ -583,6 +581,8 @@ $x^{*\prime}=\partial_pH$ is the state equation, and
 $p^{*\prime}=-\partial_xH$ is the adjoint equation.
 \end{proof}
 
+\figureintro{\Cref{optimal-control:fig:adjoint} summarises the adjoint method: one
+integration forwards for the state, one backwards for the costate.}
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[>={Stealth}, x=1cm, y=1cm]
   \draw[->] (0,0) -- (10.6,0) node[below] {$t$};
@@ -635,9 +635,9 @@ gradient step $u\leftarrow u-\eta\,(\partial_uH)^\top$, as in
 \cref{optimisation:sec:gradient}.
 \end{intuition}
 
-\begin{intuition}[Worked example: a gradient computed by the adjoint
+\begin{example*}[A gradient computed by the adjoint
 method]
-\label{optimal-control:ex:adjoint}
+\pagelabel{optimal-control:ex:adjoint}
 Let $n=m=1$, $x'=u$, $x(0)=0$, and $I(u)=\frac12\int_0^1(x(t)-1)^2\,dt$:
 the state should be close to $1$. Here $f(x,u)=u$,
 $F(x,u,t)=\frac12(x-1)^2$ and $H=\frac12(x-1)^2+pu$, so
@@ -661,7 +661,7 @@ $I(\eps v)=\frac12\int_0^1(\eps V-1)^2=\frac12-\eps\int_0^1V+\frac{\eps^2}2
 \]
 (exchange the integrals: for fixed $s$, $t$ runs over $[s,1]$), in
 agreement with the adjoint computation.
-\end{intuition}
+\end{example*}
 
 \paragraph{Variants.} With constraints on the control values,
 $u(t)\in\Omega$ for a given set $\Omega\subseteq\R^m$, the condition
@@ -935,8 +935,8 @@ give $I(\frac12(u_1+u_2))<\frac12(I(u_1)+I(u_2))$, a cost below the
 minimum.
 \end{proof}
 
-\begin{intuition}[Worked example: the scalar regulator]
-\label{optimal-control:ex:scalar-lqr}
+\begin{example*}[The scalar regulator]
+\pagelabel{optimal-control:ex:scalar-lqr}
 Let $n=m=1$, $x'=u$ (so $A=0$, $B=1$) and $Q=R=1$: the cost is
 $\frac12\int_0^T(x^2+u^2)\,dt$. The Riccati equation is
 \[
@@ -956,7 +956,7 @@ $\frac12\int_0^31\,dt=1.5$ for the zero control
 (\cref{optimal-control:fig:scalar-lqr}). Far from the final time the gain
 $P(t)$ is close to $1$, the value for an infinite horizon; near $T$ it
 drops to $0$, because correcting the state is no longer worth the effort.
-\end{intuition}
+\end{example*}
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
@@ -971,7 +971,8 @@ drops to $0$, because correcting the state is no longer worth the effort.
   \legend{{state $x$},{gain $P$},{control $u$}}
 \end{axis}
 \end{tikzpicture}
-\captionof{figure}{The scalar regulator of the worked example above, for
+\captionof{figure}{The example ``The scalar regulator''
+(p.~\pageref{optimal-control:ex:scalar-lqr}), for
 $T=3$ and $x_0=1$, plotted from the formulas: the gain
 $P(t)=\tanh(3-t)$ (orange), the optimal state $x(t)=\cosh(3-t)/\cosh3$
 (blue) and the optimal control $u(t)=-P(t)x(t)=-\sinh(3-t)/\cosh3$ (red).

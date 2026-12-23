@@ -311,6 +311,9 @@ matrix $A\in\C^{n\times n}$, injective and onto are equivalent, so
 $\sigma(A)$ is the set of eigenvalues, the roots of
 $\det(\lambda I-A)$.
 
+\Cref{spectrum:fig:spectrum} shows the spectrum, the resolvent set and the
+spectral radius of an element $a$.
+
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1.25]
@@ -606,8 +609,8 @@ is Step~1.) In particular, if $r(a)<1$ then $a^n\to0$ geometrically,
 even when $\norm a$ is large; and if $r(a)>1$ then $\norm{a^n}\to\infty$.
 \end{intuition}
 
-\paragraph{With numbers: norm large, spectral radius small.}
-\label{spectrum:par:transient}
+\begin{example*}[Norm large, spectral radius small]
+\pagelabel{spectrum:par:transient}
 Let $A=\frac12I+10N=\bigl(\begin{smallmatrix}1/2&10\\0&1/2
 \end{smallmatrix}\bigr)$, with
 $N=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$.
@@ -630,7 +633,10 @@ $20n\,2^{-n}\le\norm{A^n}\le(20n+2)2^{-n}$, and
   \to\tfrac12=r(A),
 \]
 as the formula predicts ($(20n)^{1/n}=e^{\ln(20n)/n}\to1$).
+\end{example*}
 
+\begin{example*}[Two quasinilpotent operators: a nilpotent matrix and the Volterra operator]
+\pagelabel{spectrum:ex:quasinilpotent}
 The nilpotent matrix $N$ is the extreme case: $\norm N=1$ but $r(N)=0$.
 An element with $r(a)=0$ is \emph{quasinilpotent}; its spectrum is
 $\{0\}$, the only non-empty subset of the disc of radius $0$.
@@ -645,6 +651,7 @@ so $r(V)=0$ and $\sigma(V)=\{0\}$. This explains why $(I-\lambda V)f=g$
 was solvable for every $\lambda$ in \cref{operators:ex:volterra}: for
 $\lambda\ne0$, $I-\lambda V=\lambda(\lambda^{-1}-V)$, and
 $\lambda^{-1}\notin\sigma(V)$.
+\end{example*}
 
 \begin{pitfall}[The spectral radius is not a norm]
 For $N=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$ and its
@@ -778,6 +785,8 @@ In a complex unital Banach algebra, $\norm{R(\lambda)}\ge1/\dist(\lambda,
 \sigma(a))$ for $\lambda\in\rho(a)$. For $T\in\Lin(X)$, every boundary point
 of $\sigma(T)$ is in $\sigma_{ap}(T)$.
 \end{proposition}
+
+\Cref{spectrum:fig:boundary} illustrates the argument of the proof.
 
 \begin{figure}[ht]
 \centering
@@ -961,11 +970,13 @@ to avoid confusion with a closure.)
         $x_{k+1}=x_k/\lambda=0$. In both cases $x=0$: $R$ has no
         eigenvalue.
   \item \emph{Volterra.} For $(Vf)(s)=\int_0^sf(t)\,dt$ on $\Cont[0,1]$,
-        $\sigma(V)=\{0\}$ (shown after \cref{spectrum:thm:radius}), and
+        $\sigma(V)=\{0\}$ (the example ``Two quasinilpotent operators'',
+        p.~\pageref{spectrum:ex:quasinilpotent}), and
         $0$ is not an eigenvalue:
         $Vf=0$ means $\int_0^sf=0$ for all $s$, and differentiating in
         $s$ gives $f=0$.
 \end{enumerate}
+These spectra are drawn in \cref{spectrum:fig:operators}.
 \end{example}
 
 \begin{figure}[ht]
@@ -1070,7 +1081,27 @@ Let $H$ be a complex Hilbert space and $T\in\Lin(H)$.
 \end{enumerate}
 \end{theorem}
 
-\begin{figure}[ht]
+
+\begin{proof}
+(i) \emph{The norm.} Let $T$ be normal. By
+\cref{hilbert-operators:prop:quadratic}~(iii), $\norm{Ty}=\norm{T^*y}$
+for all $y$; with $y=Tx$ this gives $\norm{T^2x}=\norm{T^*Tx}$ for all
+$x$. Taking the supremum over unit vectors $x$,
+\[
+  \norm{T^2}=\norm{T^*T}=\norm T^2
+\]
+(\cref{hilbert-operators:thm:adjoint} for the second equality). Every
+power $T^n$ is normal, since $(T^n)^*=(T^*)^n$ commutes with $T^n$ when
+$T^*$ commutes with $T$. Applying the identity to $T$, $T^2$, $T^4$,
+\dots\ gives by induction $\norm{T^{2^k}}=\norm T^{2^k}$ for all $k$.
+The limit in the spectral radius formula can be computed along the
+subsequence $n=2^k$:
+\[
+  r(T)=\lim_k\norm{T^{2^k}}^{1/2^k}=\norm T .
+\]
+
+\figureintro{\Cref{spectrum:fig:hilbert} shows where these spectra lie.}
+\begin{figure}[H]
 \centering
 \noindent
 \begin{tikzpicture}[scale=1.05]
@@ -1106,32 +1137,12 @@ Let $H$ be a complex Hilbert space and $T\in\Lin(H)$.
   \node[font=\small] at (0.1,-2.0) {normal};
 \end{tikzpicture}
 \caption{\Cref{spectrum:thm:hilbert}: where the spectrum (red) of an
-operator on a complex Hilbert space can lie. Left: for a self-adjoint
-operator, in the real interval $[m,M]$, and the endpoints $m$ and $M$
-belong to it. Middle: for a unitary operator, in the unit circle
-(dashed). Right: for a normal operator, anywhere in the plane, but the
-spectrum reaches the circle of radius $\norm T$ (dashed), because
-$r(T)=\norm T$.}
+operator on a complex Hilbert space lies. Left: self-adjoint, in
+$[m,M]$, with $m$ and $M$ in the spectrum. Middle: unitary, in the unit
+circle (dashed). Right: normal, anywhere in the plane, but reaching the
+circle of radius $\norm T$ (dashed), because $r(T)=\norm T$.}
 \label{spectrum:fig:hilbert}
 \end{figure}
-
-\begin{proof}
-(i) \emph{The norm.} Let $T$ be normal. By
-\cref{hilbert-operators:prop:quadratic}~(iii), $\norm{Ty}=\norm{T^*y}$
-for all $y$; with $y=Tx$ this gives $\norm{T^2x}=\norm{T^*Tx}$ for all
-$x$. Taking the supremum over unit vectors $x$,
-\[
-  \norm{T^2}=\norm{T^*T}=\norm T^2
-\]
-(\cref{hilbert-operators:thm:adjoint} for the second equality). Every
-power $T^n$ is normal, since $(T^n)^*=(T^*)^n$ commutes with $T^n$ when
-$T^*$ commutes with $T$. Applying the identity to $T$, $T^2$, $T^4$,
-\dots\ gives by induction $\norm{T^{2^k}}=\norm T^{2^k}$ for all $k$.
-The limit in the spectral radius formula can be computed along the
-subsequence $n=2^k$:
-\[
-  r(T)=\lim_k\norm{T^{2^k}}^{1/2^k}=\norm T .
-\]
 
 \emph{The approximate point spectrum.} The inclusion
 $\sigma_{ap}(T)\subseteq\sigma(T)$ always holds. Conversely let
@@ -1194,7 +1205,9 @@ $\abs\lambda=1$.
 \end{proof}
 
 
-\paragraph{With numbers.} The symmetric matrix
+\begin{example*}[The numerical range of a symmetric matrix]
+\pagelabel{spectrum:ex:numerical-range}
+The symmetric matrix
 $T=\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)$ on $\C^2$
 has, for a unit vector $x=(x_1,x_2)$,
 \[
@@ -1206,6 +1219,7 @@ and $\abs{2\operatorname{Re}(x_1\overline{x_2})}\le2\abs{x_1}\abs{x_2}\le
 $x=\frac1{\sqrt2}(1,\pm1)$. So $m=1$ and $M=3$; these are the two
 eigenvalues ($T(1,-1)=(1,-1)$ and $T(1,1)=(3,3)$), $\sigma(T)=\{1,3\}
 \subseteq[1,3]$, and $\norm T=r(T)=3$.
+\end{example*}
 
 \begin{pitfall}[Without normality]
 The nilpotent matrix
@@ -1422,7 +1436,9 @@ $\chi_t$ gives $f(t)f_b(t)=1$, that is
 $1/f(t)=f_b(t)=\sum_nb_ne^{int}$, with $\sum_n\abs{b_n}=\norm b_1<\infty$.
 \end{proof}
 
-\paragraph{With numbers.} Let $f(t)=1+\frac12e^{it}$, that is $f=f_a$ with
+\begin{example*}[Wiener's theorem for $f(t)=1+\frac12e^{it}$]
+\pagelabel{spectrum:ex:wiener-numbers}
+Let $f(t)=1+\frac12e^{it}$, that is $f=f_a$ with
 $a=e_0+\frac12e_1$. Then $\abs{f(t)}\ge1-\frac12>0$, and Wiener's theorem
 promises an absolutely convergent Fourier series for $1/f$. Here it can
 be written down: $a=e_0-c$ with $c=-\frac12e_1$, $\norm c_1=\frac12<1$,
@@ -1442,6 +1458,7 @@ $f(t)\ne0$ for all $t$ cannot be weakened. The strength of the theorem
 is that it applies when no formula for the coefficients $b_n$ is
 available, for instance when $\norm{e_0-a}_1\ge1$ and the Neumann series
 cannot be used.
+\end{example*}
 
 Wiener's original proof (1932) was a delicate piece of harmonic analysis;
 Gelfand's proof above (1941) launched the theory of commutative Banach

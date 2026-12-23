@@ -112,7 +112,8 @@ defined. With the notation above, the definition reads
 \[
   f(x+h)=f(x)+f'(x)h+o(\norm h) .
 \]
-
+\figureintro{\Cref{differentiation:fig:derivative} shows the linear part
+$f'(x)h$ and the remainder for $X=Y=\R$.}
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.55cm, y=1.15cm, >={Stealth}]
   \draw[->] (-0.2,0) -- (4.7,0) node[below] {$X$};
@@ -191,8 +192,9 @@ $x_n\to x$.
         linear maps nor the meaning of $\norm{r(h)}/\norm h\to0$ (the
         quotient is multiplied by a factor that stays between two positive
         constants), so differentiability and $f'(x)$ are unchanged. With a
-        norm that is not equivalent, they can change: see the pitfall on
-        p.~\pageref{differentiation:pit:two-norms}.
+        norm that is not equivalent, they can change: see the pitfall
+        ``The same formula in two spaces''
+        (p.~\pageref{differentiation:pit:two-norms}).
 \end{itemize}
 
 \paragraph{How to compute a derivative.} In a function space there are no
@@ -528,8 +530,8 @@ every proof of this chapter and of the next ones.
         \]
 \end{itemize}
 
-\begin{intuition}[Worked example: the chain rule]
-\label{differentiation:ex:chain}
+\begin{example*}[The chain rule for $e^{-\norm x^2}$]
+\pagelabel{differentiation:ex:chain}
 On a real inner product space $X$ let $f(x)=e^{-\norm x^2}$. It is the
 composition of $q(x)=\norm x^2$, with $q'(x)h=2\inner xh$
 (\cref{differentiation:ex:derivatives}~(c)), and of
@@ -543,7 +545,7 @@ $I(y)=\int_0^1y(t)^2\,dt$, with $I'(y)k=2\int_0^1yk$ (item (e) of that
 example). The chain rule gives
 $J'(x)h=I'(x^2)(2xh)=2\int_0^1x^2\cdot2xh=4\int_0^1x^3h$, which is also
 what item (e) gives directly with $F(u)=u^4$.
-\end{intuition}
+\end{example*}
 
 \paragraph{Gradients.}
 \label{differentiation:sec:gradients}
@@ -581,7 +583,7 @@ $M\in\Lin(H)$ be positive, self-adjoint and invertible, and put
   \inner xy_M=\inner{Mx}y .
 \]
 This is an inner product on $H$ whose norm is equivalent to $\norm\cdot$
-(we check this after the worked example), so $f'(x)$ is also represented by a
+(this is checked on p.~\pageref{differentiation:par:M-norm}), so $f'(x)$ is also represented by a
 vector for $\inner\cdot\cdot_M$.
 \emph{The gradient for $\inner\cdot\cdot_M$ is $M^{-1}\nabla f(x)$.}
 Indeed, for every $h$,
@@ -591,8 +593,8 @@ Indeed, for every $h$,
 \]
 and the vector representing $f'(x)$ for $\inner\cdot\cdot_M$ is unique.
 
-\begin{intuition}[Worked example: two gradients of the same function]
-\label{differentiation:ex:two-gradients}
+\begin{example*}[Two gradients of the same function]
+\pagelabel{differentiation:ex:two-gradients}
 On $\R^2$ let $f(x)=\frac12(x_1^2+4x_2^2)=\frac12\inner{Mx}x$ with
 $M=\begin{pmatrix}1&0\\0&4\end{pmatrix}$; the minimiser of $f$ is the
 point $0$. For the
@@ -605,7 +607,7 @@ curve and misses the minimiser; the steepest descent direction $-(2,1)$
 for $\inner\cdot\cdot_M$ points exactly at the minimiser
 (\cref{differentiation:fig:two-gradients}). Choosing $M$ well is called
 \emph{preconditioning}.
-\end{intuition}
+\end{example*}
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.2cm, y=1.2cm, >={Stealth}]
@@ -629,14 +631,15 @@ for $\inner\cdot\cdot_M$ points exactly at the minimiser
   \node[bookaccent] at (-1.55,-0.78) {$f=1$};
   \node[bookaccent] at (-2.55,-1.2) {$f=4$};
 \end{tikzpicture}
-\captionof{figure}{The worked example above, at $x=(2,1)$. Blue ellipses:
+\captionof{figure}{The example ``Two gradients of the same function''
+(p.~\pageref{differentiation:ex:two-gradients}), at $x=(2,1)$. Blue ellipses:
 the level curves $f=1$ and $f=4$. Red arrow: $-\nabla f(x)=-(2,4)$ (length
 scaled by $0.6$), perpendicular to the level curve through $x$. Orange
 arrow: $-M^{-1}\nabla f(x)=-(2,1)$, which points at the minimiser $0$.}
 \label{differentiation:fig:two-gradients}
 \end{minipage}\medskip
 
-\emph{Why $\inner\cdot\cdot_M$ is an inner product whose norm
+\pagelabel{differentiation:par:M-norm}\emph{Why $\inner\cdot\cdot_M$ is an inner product whose norm
 $\norm x_M=\inner{Mx}x^{1/2}$ is equivalent to $\norm\cdot$.} It is bilinear,
 symmetric because $M$ is
 self-adjoint, and $\inner xx_M\ge0$ because $M$ is positive. The upper
@@ -722,7 +725,8 @@ which is $o(\norm h_2)$. Therefore $I$ is Fréchet differentiable on
 $L^2[a,b]$, with gradient $\nabla I(x)=F'\circ x$. (For $F(u)=u^3$ of the
 pitfall, $F'(u)=3u^2$ is not Lipschitz.)
 
-\paragraph{Backpropagation.} Let a network compute $y=f_L(\cdots f_1(x))$
+\paragraph{Backpropagation.}\pagelabel{differentiation:par:backprop}
+Let a network compute $y=f_L(\cdots f_1(x))$
 through \emph{layers}
 $f_l\colon X_{l-1}\to X_l$, differentiable maps between real Hilbert
 spaces, with intermediate values
@@ -823,8 +827,8 @@ $gx^\top$: the gradient with respect to $W$ is $g\,x^\top$, where $g$ is the
 backpropagated vector at the output of the layer and $x$ is the input of
 the layer.
 
-\begin{intuition}[Worked example: backpropagation with numbers]
-\label{differentiation:ex:backprop}
+\begin{example*}[Backpropagation with numbers]
+\pagelabel{differentiation:ex:backprop}
 Take $x_0=(1,2)\in\R^2$, a linear layer $f_1(x)=Wx$ with
 $W=\begin{pmatrix}1&-1\\2&0\end{pmatrix}$, the entrywise square
 $f_2(u)=(u_1^2,u_2^2)$, and the loss $\ell(v)=\frac12\norm{v-y}^2$ with
@@ -850,7 +854,7 @@ respect to $b$; at $(a,b)=(1,2)$ these are $-2+8=6$ and $2$, in agreement
 with $g_0$.
 \cref{differentiation:exr:backprop} treats a network with an activation
 function.
-\end{intuition}
+\end{example*}
 
 % =====================================================================
 \section{The mean value inequality and higher derivatives}
@@ -866,7 +870,7 @@ satisfies $\gamma(2\pi)-\gamma(0)=2\pi\gamma'(\tau)$. What the real theorem
 is used for, however, is almost always an \emph{estimate} of
 $g(1)-g(0)$ by a bound on $g'$, and this estimate survives.
 
-\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<6\baselineskip\newpage\fi
+\bookroom{6\baselineskip}
 \begin{theorem}[Mean value inequality]
 \label{differentiation:thm:mean-value}
 Let $f$ be differentiable on $U$, and let the segment $[x,y]=\{x+t(y-x):t\in
@@ -995,8 +999,8 @@ $\norm{Th}=\sup_{\norm k\le1}\norm{B(h,k)}\le\norm B\norm h$. If $f''$
 exists at every point of $U$ and $x\mapsto f''(x)$ is continuous, $f$ is
 \emph{twice continuously differentiable}, or $\Cont^2$.
 
-\begin{intuition}[Worked example: three second derivatives]
-\label{differentiation:ex:second}
+\begin{example*}[Three second derivatives]
+\pagelabel{differentiation:ex:second}
 \begin{enumerate}[label=(\alph*)]
   \item A bounded linear map $T$ has $T'(x)=T$ for all $x$: the map $T'$ is
         constant, so $T''=0$.
@@ -1024,9 +1028,10 @@ exists at every point of $U$ and $x\mapsto f''(x)$ is continuous, $f$ is
           I''(x)(k,h)=6\int_0^1x(t)k(t)h(t)\,dt .
         \]
 \end{enumerate}
-\end{intuition}
+\end{example*}
 
-In both (b) and (c) of the worked example the bilinear map $f''(x)$ is
+In both (b) and (c) of the example ``Three second derivatives''
+(p.~\pageref{differentiation:ex:second}) the bilinear map $f''(x)$ is
 symmetric: exchanging the
 two increments does not change the value. This is a general fact, the
 analogue of the equality of mixed partial derivatives.
@@ -1308,8 +1313,8 @@ and the guesses converge. Completeness of $X$ is what guarantees that the
 limit exists.
 \end{intuition}
 
-\begin{intuition}[Worked example: the iteration with numbers]
-\label{differentiation:ex:iteration}
+\begin{example*}[The iteration of the proof, with numbers]
+\pagelabel{differentiation:ex:iteration}
 On $\R$ let $f(x)=x+x^2$, with $f(0)=0$ and $f'(0)=1$. Here
 $\abs{f'(x)-1}=2\abs x\le\frac12$ for $\abs x\le r=\frac14$, so the proof
 solves $f(x)=y$ for $\abs y<\frac18$ by iterating
@@ -1323,7 +1328,7 @@ $g(0.1)=\frac{-1+\sqrt{1.4}}2\approx0.09161$. The formula of the theorem
 gives $g'(y)=1/f'(g(y))=1/(1+2g(y))$, for instance $g'(0)=1$. The other
 solution of $x+x^2=0.1$, about $-1.092$, lies outside $V$: the theorem is
 local.
-\end{intuition}
+\end{example*}
 
 \medskip\noindent\begin{minipage}{\linewidth}
 \noindent
@@ -1366,7 +1371,8 @@ local.
   \fill (0,0) circle (1.5pt);
 \end{tikzpicture}
 \captionof{figure}{Left: the inverse function theorem for $f(x)=x+x^2$ at
-$x_0=0$ (worked example above), with $r=\frac14$. The orange
+$x_0=0$ (the example on p.~\pageref{differentiation:ex:iteration}), with
+$r=\frac14$. The orange
 interval on the $y$-axis is $W=(-\frac18,\frac18)$; the red interval on the
 $x$-axis is $V=(-\frac14,\frac14)\cap f^{-1}(W)\approx(-0.146,0.112)$, and
 the blue graph maps $V$ bijectively onto $W$. Right: $f(x)=x^2$ at $x_0=0$,

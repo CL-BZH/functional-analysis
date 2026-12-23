@@ -48,7 +48,9 @@ $x,y,z\in H$ and $\lambda\in\K$:
 \end{enumerate}
 \end{definition}
 
-Three consequences of the axioms are used all the time.
+\paragraph{Three consequences of the axioms.}
+\pagelabel{inner-products:par:consequences}
+They are used all the time.
 \begin{itemize}
   \item \emph{Conjugate-linearity in the second argument.} By (ii), then
         (i), then (ii) again,
@@ -95,36 +97,6 @@ that $z$ is orthogonal to $y$:
 \[
   \inner zy=\inner xy-\lambda\inner yy=\inner xy-\inner xy=0 .
 \]
-Therefore, expanding the second argument and then the first,
-\begin{align*}
-  0\le\norm z^2=\inner z{x-\lambda y}
-  &=\inner zx-\overline\lambda\inner zy=\inner zx
-  =\inner xx-\lambda\inner yx\\
-  &=\norm x^2-\frac{\inner xy\,\overline{\inner xy}}{\norm y^2}
-  =\norm x^2-\frac{\abs{\inner xy}^2}{\norm y^2} .
-\end{align*}
-Multiplying by $\norm y^2>0$ gives $\abs{\inner xy}^2\le\norm x^2\norm y^2$.
-
-\emph{The case of equality.} If $y=0$, then $x$ and $y$ are linearly
-dependent and equality holds ($0=0$). Let $y\ne0$; then $x$ and $y$ are
-linearly dependent if and only if $x$ is a multiple of $y$. By the last
-display, equality holds if and only if $\norm z^2=0$, that is $x=\lambda y$,
-a multiple of $y$. Conversely, if $x=\mu y$ for a scalar $\mu$, then
-$\abs{\inner xy}=\abs\mu\norm y^2$ and $\norm x^2=\mu\overline\mu\inner yy
-=\abs\mu^2\norm y^2$, so $\norm x\norm y=\abs\mu\norm y^2=\abs{\inner xy}$.
-
-\emph{The norm.} By the remarks after \cref{inner-products:def:inner},
-$\norm x\ge0$ with equality only for $x=0$. For a scalar $\lambda$,
-$\norm{\lambda x}^2=\lambda\overline\lambda\inner xx=\abs\lambda^2\norm x^2$.
-For the triangle inequality, expand and use
-$\inner xy+\inner yx=\inner xy+\overline{\inner xy}=2\operatorname{Re}\inner
-xy$:
-\[
-  \norm{x+y}^2=\norm x^2+2\operatorname{Re}\inner xy+\norm y^2
-  \le\norm x^2+2\norm x\norm y+\norm y^2=(\norm x+\norm y)^2 ,
-\]
-since $\operatorname{Re}\inner xy\le\abs{\inner xy}\le\norm x\norm y$.
-\end{proof}
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[scale=1.0]
@@ -151,7 +123,42 @@ equality holds exactly when $z=0$.}
 \label{inner-products:fig:cs}
 \end{minipage}\medskip
 
-\paragraph{How the Cauchy--Schwarz inequality is used.} Mostly in one of
+Therefore, expanding the second argument and then the first,
+\begin{align*}
+  0\le\norm z^2=\inner z{x-\lambda y}
+  &=\inner zx-\overline\lambda\inner zy=\inner zx
+  =\inner xx-\lambda\inner yx\\
+  &=\norm x^2-\frac{\inner xy\,\overline{\inner xy}}{\norm y^2}
+  =\norm x^2-\frac{\abs{\inner xy}^2}{\norm y^2} .
+\end{align*}
+Multiplying by $\norm y^2>0$ gives $\abs{\inner xy}^2\le\norm x^2\norm y^2$.
+
+\emph{The case of equality.} If $y=0$, then $x$ and $y$ are linearly
+dependent and equality holds ($0=0$). Let $y\ne0$; then $x$ and $y$ are
+linearly dependent if and only if $x$ is a multiple of $y$. By the last
+display, equality holds if and only if $\norm z^2=0$, that is $x=\lambda y$,
+a multiple of $y$. Conversely, if $x=\mu y$ for a scalar $\mu$, then
+$\abs{\inner xy}=\abs\mu\norm y^2$ and $\norm x^2=\mu\overline\mu\inner yy
+=\abs\mu^2\norm y^2$, so $\norm x\norm y=\abs\mu\norm y^2=\abs{\inner xy}$.
+
+\emph{The norm.} By the second of the three consequences of the axioms
+(p.~\pageref{inner-products:par:consequences}),
+$\norm x\ge0$ with equality only for $x=0$. For a scalar $\lambda$,
+$\norm{\lambda x}^2=\lambda\overline\lambda\inner xx=\abs\lambda^2\norm x^2$.
+For the triangle inequality, expand and use
+$\inner xy+\inner yx=\inner xy+\overline{\inner xy}=2\operatorname{Re}\inner
+xy$:
+\[
+  \norm{x+y}^2=\norm x^2+2\operatorname{Re}\inner xy+\norm y^2
+  \le\norm x^2+2\norm x\norm y+\norm y^2=(\norm x+\norm y)^2 ,
+\]
+since $\operatorname{Re}\inner xy\le\abs{\inner xy}\le\norm x\norm y$.
+\end{proof}
+
+
+\paragraph{How the Cauchy--Schwarz inequality is used.}
+\pagelabel{inner-products:par:cs-uses}
+Mostly in one of
 the following three forms.
 \begin{itemize}
   \item \emph{Inner products with a fixed vector are continuous
@@ -254,6 +261,8 @@ $w\in\C$, we get $\operatorname{Im}\inner xy=\frac14(\norm{x+iy}^2-
   -i\norm{x-iy}^2\Bigr)=\frac14\sum_{k=0}^{3}i^k\norm{x+i^ky}^2 ,
 \]
 the \emph{polarisation identity} for $\K=\C$.
+\Cref{inner-products:fig:parallelogram} shows the parallelogram law in the
+plane.
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[scale=0.95]
@@ -368,7 +377,11 @@ For $A\subseteq H$, the \emph{orthogonal complement} is
   A^\perp=\{x\in H:\inner xa=0\text{ for all }a\in A\}.
 \]
 For instance, in $\R^3$ and for $A=\{(1,1,0)\}$, $A^\perp$ is the plane
-$\{x:x_1+x_2=0\}$; in $\ell^2$, $\{e_1\}^\perp=\{x:x_1=0\}$. The following
+$\{x:x_1+x_2=0\}$; in $\ell^2$, $\{e_1\}^\perp=\{x:x_1=0\}$.
+
+\paragraph{Rules for orthogonal complements.}
+\pagelabel{inner-products:par:perp-rules}
+The following
 rules hold in every inner product space $H$, for all subsets $A$, $B$.
 \begin{enumerate}[label=(\alph*)]
   \item \emph{$A^\perp$ is a closed subspace of $H$, whatever $A$ is.} For
@@ -564,7 +577,8 @@ Hence $p$ is the nearest point of $K$ to $x$.
 
 \begin{intuition}
 The inequality says that the angle between $x-p$ and any direction $k-p$
-pointing into $K$ is at least a right angle. The existence proof uses only
+pointing into $K$ is at least a right angle
+(\cref{inner-products:fig:closest}). The existence proof uses only
 the parallelogram law and completeness: this is why Hilbert spaces need no
 reflexivity argument, although they are reflexive
 (\cref{inner-products:cor:reflexive}).
@@ -617,8 +631,8 @@ $\operatorname{Re}\inner{x-p}{k-p}\le0$.}
         no nearest point at all (\cref{weak-topologies:exr:no-nearest}).
   \item \emph{Completeness gives the limit of the minimising sequence.} In
         the incomplete inner product space $c_{00}$ there are a closed
-        subspace and a point without a nearest point in it
-        (p.~\pageref{inner-products:pit:c00}).
+        subspace and a point without a nearest point in it (the pitfall
+        ``Without completeness'', p.~\pageref{inner-products:pit:c00}).
 \end{itemize}
 \end{pitfall}
 
@@ -713,7 +727,8 @@ moves its nearest point by no more than $x$ has moved. Note also that
 $P_Kx=x$ if and only if $x\in K$, so that $P_K\circ P_K=P_K$. But $P_K$ is
 not linear in general: for the ball of radius $1$ in $H=\R$, $P_K(2)=1$
 while $P_K(1)+P_K(1)=2$. For other simple sets there are explicit formulas
-too: onto the cone of non-negative sequences in real $\ell^2$,
+too: onto the cone of non-negative sequences in real
+$\ell^2$,\pagelabel{inner-products:par:cone}
 $P_Kx=(\max(x_k,0))_k$ (\cref{inner-products:exr:convex-projections}).
 These projections are the building block of projected gradient methods.
 When $K$ is a closed subspace, the nearest point is obtained by dropping a
@@ -745,7 +760,8 @@ Therefore $\inner qm=0$.
 
 \emph{Uniqueness of the decomposition.} If $x=p'+q'$ with $p'\in M$ and
 $q'\in M^\perp$, then $p-p'=q'-q$ belongs to $M\cap M^\perp=\{0\}$
-(rule (c) of \cref{inner-products:sec:orthogonality}), so $p'=p$ and
+(rule (c) for orthogonal complements,
+p.~\pageref{inner-products:par:perp-rules}), so $p'=p$ and
 $q'=q$. In particular, a point $p'\in M$ with $x-p'\perp M$ is the nearest
 point of $M$ to $x$.
 
@@ -774,12 +790,14 @@ M^\perp$. As $P_Mx$ and $P_My$ are in $M$,
 $P_Mx=x$, so $\norm{P_M}\ge1$.
 
 \emph{$M^{\perp\perp}=M$.} We know that $M\subseteq M^{\perp\perp}$ (rule
-(d)). Let $x\in M^{\perp\perp}$. The vector $x-P_Mx$ is in $M^\perp$; it is
+(d) for orthogonal complements, p.~\pageref{inner-products:par:perp-rules}). Let $x\in M^{\perp\perp}$. The vector $x-P_Mx$ is in $M^\perp$; it is
 also in the subspace $M^{\perp\perp}$, since $x\in M^{\perp\perp}$ and
-$P_Mx\in M\subseteq M^{\perp\perp}$. By rule (c) applied to $A=M^\perp$,
+$P_Mx\in M\subseteq M^{\perp\perp}$. By rule (c) for orthogonal complements, applied to $A=M^\perp$,
 $x-P_Mx\in M^\perp\cap M^{\perp\perp}=\{0\}$; hence $x=P_Mx\in M$.
 \end{proof}
 
+\figureintro{\Cref{inner-products:fig:projection} shows the decomposition $x=p+q$ of
+\cref{inner-products:thm:projection} for a plane $M$ of $\R^3$.}
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[scale=1.0]
   \fill[bookaccent!10] (-1.2,-0.9) -- (5.0,-0.9) -- (6.4,1.3) -- (0.2,1.3)
@@ -812,13 +830,15 @@ $\norm{x-m}^2=\norm q^2+\norm{p-m}^2$.}
 \label{inner-products:fig:projection}
 \end{minipage}\medskip
 
-\paragraph{How the projection theorem is used.} Three forms of the theorem
+\paragraph{How the projection theorem is used.}
+\pagelabel{inner-products:par:projection-uses}
+Three forms of the theorem
 come back constantly.
 \begin{itemize}
   \item \emph{The orthogonality condition.} To compute $P_Mx$ there is
         nothing to minimise: $p=P_Mx$ if and only if $p\in M$ and
-        $x-p\perp M$. By rule (e) of
-        \cref{inner-products:sec:orthogonality} it is enough to check
+        $x-p\perp M$. By rule (e) for orthogonal complements
+        (p.~\pageref{inner-products:par:perp-rules}) it is enough to check
         $\inner{x-p}a=0$ for $a$ in a set $A$ with $\cl{\spn A}=M$.
   \item \emph{Distance.} $\dist(x,M)=\norm{x-P_Mx}$, and
         $\norm x^2=\norm{P_Mx}^2+\dist(x,M)^2$.
@@ -842,14 +862,14 @@ space is complemented.
 \end{corollary}
 
 \begin{proof}
-By rule (e) of \cref{inner-products:sec:orthogonality}, $M^\perp=(\cl
-M)^\perp$. The subspace $\cl M$ is closed; therefore, by
+By rule (e) for orthogonal complements
+(p.~\pageref{inner-products:par:perp-rules}), $M^\perp=(\cl M)^\perp$. The subspace $\cl M$ is closed; therefore, by
 \cref{inner-products:thm:projection},
 $M^{\perp\perp}=(\cl M)^{\perp\perp}=\cl M$. If $M$ is dense, then $\cl M=H$
 and $M^\perp=H^\perp=\{0\}$ (a vector orthogonal to all of $H$ is orthogonal
 to itself). Conversely, if $M^\perp=\{0\}$, then
 $\cl M=M^{\perp\perp}=\{0\}^\perp=H$. Finally, if $M$ is closed, then
-$H=M\oplus M^\perp$ with $M^\perp$ closed (rule (a)); thus $M$ is
+$H=M\oplus M^\perp$ with $M^\perp$ closed (rule (a) for orthogonal complements); thus $M$ is
 complemented in the sense of
 \cref{completeness-consequences:def:complemented}.
 \end{proof}
@@ -1054,7 +1074,8 @@ and $\inner t{t^2}=\frac14$, gives the normal equations
 $a+\frac b2=\frac13$ and $\frac a2+\frac b3=\frac14$; subtracting half the
 first from the second, $\frac b{12}=\frac1{12}$, so $b=1$ and $a=-\frac16$:
 the best affine approximation is $t-\frac16$
-(\cref{inner-products:exr:least-squares} computes the error).
+(\cref{inner-products:exr:least-squares} computes the error), drawn with
+$t^2$ in \cref{inner-products:fig:regression}.
 \end{example}
 
 \begin{figure}[ht]
@@ -1083,7 +1104,8 @@ graphs cross.}
 \end{figure}
 
 For a matrix $A\in\K^{m\times n}$, viewed as a map $\K^n\to\K^m$ with the
-Euclidean inner products, the equation $Ax=y$ may have no solution (if
+Euclidean inner products,\pagelabel{inner-products:par:matrix-subspaces}
+the equation $Ax=y$ may have no solution (if
 $y\notin\Ran A$) or many (if $\Ker A\ne\{0\}$). Projections resolve both
 problems. Let $A^*$ be the conjugate transpose, so that $\inner{Ax}y=
 \inner x{A^*y}$ for $x\in\K^n$, $y\in\K^m$. Then
@@ -1125,7 +1147,9 @@ replace $y$ by the nearest vector $P_{\Ran A}y$ for which the equation can
 be solved, then among the solutions take the one orthogonal to the kernel
 (\cref{inner-products:fig:pseudoinverse}).
 
-\paragraph{With numbers.} \emph{More unknowns than equations.} Let
+\begin{example*}[Two pseudoinverses computed]
+\pagelabel{inner-products:ex:pseudoinverse-numbers}
+\emph{More unknowns than equations.} Let
 $A=\begin{pmatrix}1&1\end{pmatrix}\colon\R^2\to\R$ and $y=2$. Here $\Ran
 A=\R$, so $P_{\Ran A}y=y$, and the solutions of $Ax=y$ form the line
 $x_1+x_2=2$, parallel to $\Ker A=\spn\{(1,-1)\}$. The solution in
@@ -1166,6 +1190,7 @@ it is the point of the blue line nearest to the origin. Any other solution
 (black point) is $A^+y+k$ with $k\in\Ker A$ (black arrow), and is longer.}
 \label{inner-products:fig:pseudoinverse}
 \end{minipage}\medskip
+\end{example*}
 
 \begin{proposition}[Minimum-norm least squares]
 \label{inner-products:prop:pseudoinverse}
@@ -1278,7 +1303,9 @@ hyperplanes: $\Ker\phi=\{y\}^\perp$, and $(\Ker\phi)^\perp=\K y$ is a line
 depends on the component of $x$ along $y$.
 \end{intuition}
 
-\paragraph{With numbers.} On $\R^3$, the functional
+\begin{example*}[Representing vectors in $\R^3$, {$L^2[0,1]$} and $\ell^2$]
+\pagelabel{inner-products:ex:riesz-numbers}
+On $\R^3$, the functional
 $\phi(x)=x_1+2x_2+2x_3$ is $\inner\cdot y$ with $y=(1,2,2)$, and
 $\norm\phi=\norm y=3$; on $\K^n$ in general,
 $\phi(x)=\sum_ka_kx_k$ is represented by $y=(\overline{a_k})_k$. On
@@ -1288,13 +1315,15 @@ $\norm\phi=\norm{\ind_{[0,1/2]}}_2=(\int_0^{1/2}1)^{1/2}=\frac1{\sqrt2}$. On
 $\ell^2$, the theorem says that every continuous functional is
 $x\mapsto\sum_kx_k\overline{y_k}$ with $y\in\ell^2$, which agrees with the
 description of $\dual{(\ell^2)}$ in \cref{hahn-banach:thm:lp-dual}.
+\end{example*}
 
 \begin{pitfall}[What the Riesz--Fréchet theorem needs]
 \leavevmode
 \begin{itemize}
   \item \emph{Completeness.} On $c_{00}$ with the inner product of
         $\ell^2$, the functional $\phi(x)=\sum_k\frac{x_k}k$ of the
-        pitfall on p.~\pageref{inner-products:pit:c00} is continuous, but
+        pitfall ``Without completeness''
+        (p.~\pageref{inner-products:pit:c00}) is continuous, but
         it is not $\inner\cdot z$ for any $z\in c_{00}$: such a $z$ would
         satisfy $\overline{z_k}=\inner{e_k}z=\phi(e_k)=\frac1k$ for every
         $k$, and would have infinitely many non-zero terms.
@@ -1415,7 +1444,8 @@ vector, which we call $Au$, with $\overline{a(u,v)}=\inner v{Au}$, that is
 $\inner{A(u+\lambda u')}v=a(u+\lambda u',v)=a(u,v)+\lambda a(u',v)
 =\inner{Au+\lambda Au'}v$ for all $v$; testing against all vectors,
 $A(u+\lambda u')=Au+\lambda Au'$. By the formula for the norm as a supremum
-(after \cref{inner-products:thm:cs}),
+(``How the Cauchy--Schwarz inequality is used'',
+p.~\pageref{inner-products:par:cs-uses}),
 $\norm{Au}=\sup_{\norm v\le1}\abs{\inner{Au}v}=\sup_{\norm v\le1}
 \abs{a(u,v)}\le C\norm u$.
 
@@ -1567,8 +1597,9 @@ Let $K$ be a non-empty closed convex subset of a Hilbert space.
 \begin{enumerate}[label=(\alph*)]
   \item Show that $\norm{P_Kx-x}^2+\norm{P_Kx-k}^2\le\norm{x-k}^2$ for every
         $k\in K$.
-  \item Verify the formula for $P_K$ given in the text for the non-negative
-        cone of real $\ell^2$.
+  \item Verify the formula $P_Kx=(\max(x_k,0))_k$ given on
+        p.~\pageref{inner-products:par:cone} for the cone $K$ of
+        non-negative sequences of real $\ell^2$.
 \end{enumerate}
 \end{exercise}
 

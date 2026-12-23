@@ -1,12 +1,4 @@
 % Chapter 11: Compact Operators and Fredholm Theory
-% Start a new page unless at least #1 of vertical space is left (keeps a
-% statement and its figure together).
-\makeatletter
-\providecommand{\chapneedspace}[1]{\par\begingroup
-  \dimen@=\pagegoal\advance\dimen@-\pagetotal
-  \ifdim\dimen@<#1\relax\ifdim\dimen@>\z@\vfil\break\fi\fi\endgroup}
-\makeatother
-
 \chapter{Compact Operators and Fredholm Theory}
 \label{ch:compact-operators}
 \chaptersubtitle{Operators that behave like matrices}
@@ -351,7 +343,8 @@ of finite-rank operators; therefore, by
 \cref{compact-operators:thm:properties}~(i), $T$ is compact.
 \end{proof}
 
-\paragraph{With numbers: Hilbert--Schmidt is sufficient, not necessary.}
+\begin{example*}[Hilbert--Schmidt is sufficient for compactness, not necessary]
+\pagelabel{compact-operators:ex:hs-numbers}
 For the diagonal operator $D$ on $\ell^2$ with $\lambda_k=\frac1k$,
 $\sum_k\norm{De_k}^2=\sum_k\frac1{k^2}=\frac{\pi^2}6$
 (\cref{orthonormal-bases:ex:basel}), so $D$ is Hilbert--Schmidt. The
@@ -363,6 +356,7 @@ compact, because $\lambda_k\to0$
 (\cref{compact-operators:ex:compact}~(a)), but
 $\sum_k\norm{De_k}^2=\sum_k\frac1k=\infty$: a compact operator need not
 be Hilbert--Schmidt.
+\end{example*}
 
 \paragraph{Compact operators are never bounded below.}
 \label{compact-operators:par:not-below}
@@ -610,13 +604,15 @@ a bounded inverse (\cref{completeness-consequences:cor:inverse}).
 \end{itemize}
 \end{pitfall}
 
-\chapneedspace{7.2cm}
+\bookroom{7.2cm}
 \begin{theorem}[Rank--nullity for $I-K$]
 \label{compact-operators:thm:index}
 $\dim\Ker(I-K)=\operatorname{codim}\Ran(I-K)=\dim\Ker(I-K')$, and
 $\Ran(I-K)=\{y\in X:\phi(y)=0\text{ for all }\phi\in\Ker(I-K')\}$.
 \end{theorem}
 
+\figureintro{\Cref{compact-operators:fig:structure} shows the structure of $I-K$ that
+this theorem and \cref{compact-operators:thm:riesz} describe.}
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}[>=Stealth, font=\small]
@@ -751,7 +747,9 @@ the left side is $m$, and by Step~3 the right side is $n$; so $m\ge n$.
 With Step~2, $n=m$.
 \end{proof}
 
-\paragraph{With numbers.} On $\ell^2$, let $K$ be the diagonal operator
+\begin{example*}[Rank--nullity for a diagonal operator]
+\pagelabel{compact-operators:ex:index-numbers}
+On $\ell^2$, let $K$ be the diagonal operator
 with entries $1,\frac12,\frac13,\dots$, compact because the entries tend
 to $0$. Then $S=I-K$ is the diagonal operator with entries
 $0,\frac12,\frac23,\frac34,\dots$, that is
@@ -764,6 +762,7 @@ $\phi=\inner\cdot{e_1}$ spans the kernel of the adjoint (the same
 diagonal operator). On the complement $N=\{x:x_1=0\}$ of the kernel,
 $\norm{Sx}\ge\frac12\norm x$: $S$ is bounded below there, as in the
 proof of \cref{compact-operators:thm:riesz}~(ii).
+\end{example*}
 
 \begin{corollary}[The Fredholm alternative in a Hilbert space]
 \label{compact-operators:cor:hilbert-alternative}
@@ -797,6 +796,7 @@ each $\eps>0$ there are only finitely many eigenvalues with $\abs\lambda\ge
 is $0$. If $X$ is infinite-dimensional, $0\in\sigma(K)$.
 \end{theorem}
 
+\figureintro{\Cref{compact-operators:fig:spectrum} shows such a spectrum.}
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}[scale=1.7]
@@ -974,7 +974,9 @@ $g+\K s$. The only non-zero eigenvalue of
 $K$ is $\frac13$, with eigenfunction $s$.
 \end{example}
 
-\paragraph{With numbers.} In \cref{compact-operators:ex:degenerate} the
+\begin{example*}[The Fredholm alternative for the kernel $st$]
+\pagelabel{compact-operators:ex:alternative-numbers}
+In \cref{compact-operators:ex:degenerate} the
 unknown function $f$ is determined by the single number $c$, because
 $Kf=cs$ always lies in the one-dimensional range of $K$; the factor
 $\frac\mu3$ comes from $\int_0^1s\cdot s\,ds=\frac13$, which also gives
@@ -992,6 +994,7 @@ condition holds, $\int_0^1t(2-3t)\,dt=1-1=0$, and every
 $f(s)=2-3s+\alpha s$, $\alpha\in\K$, is a solution:
 $\int_0^1tf(t)\,dt=0+\frac\alpha3$, and
 $f(s)-3s\cdot\frac\alpha3=2-3s$.
+\end{example*}
 
 \paragraph{Fredholm operators.} An operator $T\in\Lin(X,Y)$ between Banach
 spaces is \emph{Fredholm} if $\Ker T$ is finite-dimensional and $\Ran T$ has
