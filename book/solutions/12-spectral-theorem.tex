@@ -5,13 +5,22 @@ Theorem for Compact Self-adjoint Operators}
 % ---------------------------------------------------------------------
 \solution{spectral-theorem:exr:brownian}
 Write $(Kf)(s)=\int_0^1\min(s,t)f(t)\,dt=\int_0^stf(t)\,dt+s\int_s^1f(t)\,dt$.
-For $f\in L^2$ this is absolutely continuous with $(Kf)'(s)=\int_s^1f$, again
-absolutely continuous with $(Kf)''=-f$ almost everywhere, and $(Kf)(0)=0$,
-$(Kf)'(1)=0$. If $Kf=\lambda f$ with $\lambda\ne0$, then $f=Kf/\lambda$ is
+For $f\in L^2$ both terms are absolutely continuous, and differentiating,
+\[
+  (Kf)'(s)=sf(s)+\int_s^1f(t)\,dt-sf(s)=\int_s^1f(t)\,dt
+\]
+almost everywhere. So $Kf$ is the integral of the continuous function
+$s\mapsto\int_s^1f$, hence $\Cont^1$ with this derivative everywhere;
+$(Kf)'$ is again absolutely continuous, with $(Kf)''=-f$ almost
+everywhere, and $(Kf)(0)=0$, $(Kf)'(1)=0$. If $Kf=\lambda f$ with $\lambda\ne0$, then $f=Kf/\lambda$ is
 continuous, hence $Kf$ is $\Cont^2$, and $\lambda f''=-f$, $f(0)=0$, $f'(1)=0$.
-($\lambda=0$ is not an eigenvalue: $Kf=0$ gives $f=-(Kf)''=0$.) As $K$ is
-positive (its kernel is), $\lambda>0$; write $\lambda=\omega^{-2}$. Then
-$f(s)=c\sin(\omega s)$, and $f'(1)=c\omega\cos\omega=0$ forces
+($\lambda=0$ is not an eigenvalue: $Kf=0$ gives $f=-(Kf)''=0$.) The operator $K$ is positive: since
+$\min(s,t)=\int_0^1\ind_{u\le s}\ind_{u\le t}\,du$, Fubini gives
+$\inner{Kf}f=\int_0^1\bigl|\int_u^1f(t)\,dt\bigr|^2du\ge0$. So
+$\lambda=\inner{Kf}f/\norm f^2>0$; write $\lambda=\omega^{-2}$ with
+$\omega>0$. The solutions of $f''=-\omega^2f$ are
+$c\sin(\omega s)+d\cos(\omega s)$, and $f(0)=0$ gives $d=0$. Then
+$f(s)=c\sin(\omega s)$ with $c\ne0$, and $f'(1)=c\omega\cos\omega=0$ forces
 $\omega=(n-\frac12)\pi$, $n\ge1$. Conversely these functions are eigenfunctions,
 by the same computation read backwards (if $f''=-\omega^2f$, $f(0)=0$,
 $f'(1)=0$, then $g=Kf-\omega^{-2}f$ satisfies $g''=0$, $g(0)=0$, $g'(1)=0$, so
@@ -34,10 +43,13 @@ by Fubini
 \]
 $V$ is compact, being a Hilbert--Schmidt integral operator with kernel
 $\ind_{t\le s}$ (Theorem~\ref*{book-spectral-theorem:thm:integral}). The
-non-zero eigenvalues of $VV^*$ and $V^*V$ coincide with multiplicities ($x
-\mapsto V^*x$ maps $\Ker(\lambda-VV^*)$
-injectively into $\Ker(\lambda-V^*V)$ for
-$\lambda\ne0$, and conversely with $V$). So the singular values of $V$ are the
+non-zero eigenvalues of $VV^*$ and $V^*V$ coincide, with the same
+multiplicities: if $VV^*x=\lambda x$ with $\lambda\ne0$, then
+$V^*V(V^*x)=\lambda V^*x$, and $V^*x\ne0$ unless $x=\lambda^{-1}VV^*x=0$;
+so $x\mapsto V^*x$ maps $\Ker(\lambda-VV^*)$ injectively into
+$\Ker(\lambda-V^*V)$, and in the same way $x\mapsto Vx$ maps
+$\Ker(\lambda-V^*V)$ injectively into $\Ker(\lambda-VV^*)$; hence the two
+(finite) dimensions are equal. So the singular values of $V$ are the
 square roots of the eigenvalues of
 Exercise~\ref*{book-spectral-theorem:exr:brownian}:
 $\sigma_n=\frac1{(n-\frac12)\pi}=\frac2{(2n-1)\pi}$, and $\norm V=\sigma_1=
@@ -87,7 +99,8 @@ $\{t=\lambda\}$, so $f=0$ in $L^2$: there are no eigenvalues. For
 $\lambda\notin[0,1]$, multiplication by the bounded function $1/(\lambda-t)$
 inverts $\lambda-M$. For $\lambda\in[0,1]$, the normalised indicators $f_n$ of
 $[\lambda-\frac1n,\lambda+\frac1n]\cap[0,1]$
-satisfy $\norm{(M-\lambda)f_n}\le\frac1n$,
-so $\lambda$ is an approximate eigenvalue. So $\sigma(M)=[0,1]$. There is no
+satisfy $\norm{(M-\lambda)f_n}\le\frac1n$ (on this interval
+$\abs{t-\lambda}\le\frac1n$, and $\norm{f_n}_2=1$),
+so $\lambda-M$ is not bounded below and $\lambda\in\sigma(M)$. So $\sigma(M)=[0,1]$. There is no
 contradiction: $M$ is not compact, since its non-zero spectrum is not made of
 eigenvalues (Theorem~\ref*{book-compact-operators:thm:spectrum}).
