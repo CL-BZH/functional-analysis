@@ -10,7 +10,16 @@ $x\mapsto q'(x)$ is linear and bounded, so $q''(x)(h,w)=2\inner{Dh}w$ for all
 $x$, and $q$ is $\Cont^2$.
 
 \emph{The quartic part.} Let $r(x)=\sum_kx_k^4$. We use
-$\norm x_\infty\le\norm x_2=\norm x$ throughout. Expanding,
+$\norm x_\infty\le\norm x_2=\norm x$ throughout: every coordinate
+satisfies $\abs{x_k}\le\norm x$. Hence
+$\sum_kx_k^4\le\norm x_\infty^2\sum_kx_k^2\le\norm x^4$, so $r$ (and $f$)
+is well defined, and more generally, for $u,v,w,z\in\ell^2$,
+\[
+  \sum_k\abs{u_kv_kw_kz_k}\le\norm u_\infty\norm v_\infty\sum_k\abs{w_kz_k}
+  \le\norm u\norm v\norm w\norm z
+\]
+by the Cauchy--Schwarz inequality. All the bounds below are instances of
+this one. Expanding $(x_k+h_k)^4$,
 $r(x+h)-r(x)-4\sum_kx_k^3h_k=\sum_k(6x_k^2h_k^2+4x_kh_k^3+h_k^4)$, of absolute
 value at most $6\norm x^2\norm h^2+4\norm x\norm h^3+\norm h^4=o(\norm h)$; and
 $\abs{\sum_kx_k^3h_k}\le\norm x_\infty^2\sum_k\abs{x_k}\abs{h_k}\le\norm
@@ -37,11 +46,15 @@ constant; as $\eta\mapsto\eta/\sqrt{1+\eta^2}$
 is injective, $x'$ is constant and $x$ is the affine function through the end
 points. By convexity it is a minimum
 (Theorem~\ref*{book-optimisation:thm:euler-lagrange}).
-If $y\ne x$ is another admissible graph, then $y'\ne x'$ on some interval (both
-have the same value at $a$), and strict convexity gives
-$F(\frac{x'+y'}2)<\frac12(F(x')+F(y'))$ there, so
-$I(\frac{x+y}2)<\frac12(I(x)+I(y))=I(x)$ if $I(y)=I(x)$, contradicting
-minimality. So the line is the unique minimiser.
+\emph{Uniqueness.} Let $y\ne x$ be another admissible function with
+$I(y)=I(x)$. If $y'=x'$ everywhere, then $y-x$ would be constant, hence $0$
+since $y(a)=x(a)$; so $y'(t_0)\ne x'(t_0)$ at some point $t_0$, and by
+continuity $y'\ne x'$ on an interval around $t_0$. On this interval strict
+convexity gives $F(\frac{x'+y'}2)<\frac12(F(x')+F(y'))$, and elsewhere
+convexity gives the same with $\le$. Integrating, the midpoint
+$\frac{x+y}2$, which is admissible, satisfies
+$I(\frac{x+y}2)<\frac12(I(x)+I(y))=I(x)$, contradicting the minimality of
+$x$. So the line is the unique minimiser.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:brachistochrone}
@@ -67,10 +80,22 @@ $x=\cosh t+B\sinh t$ with $\sinh1+B\cosh1=0$, that is
 \[
   x(t)=\cosh t-\tanh(1)\sinh t=\frac{\cosh(1-t)}{\cosh1}.
 \]
-Conversely, for this $x$ and any $h\in\Cont^1$
-with $h(0)=0$, integration by parts
-gives $I'(x)h=\int(2x-2x'')h+2x'(1)h(1)=0$, so by convexity $x$ is a minimiser.
-Since $(xx')'=x'^2+xx''=x'^2+x^2$, the minimum is $[xx']_0^1=-x'(0)=\tanh1$.
+Conversely, for this $x$ and any $h\in\Cont^1$ with $h(0)=0$,
+\[
+  I'(x)h=\int_0^1(2xh+2x'h')=\int_0^1(2x-2x'')h+\bigl[2x'h\bigr]_0^1
+  =0+2x'(1)h(1)-2x'(0)h(0)=0 ,
+\]
+by integration by parts, $x''=x$, $x'(1)=0$ and $h(0)=0$. The functional
+$h\mapsto I(x+h)$ is convex on the space of these $h$ (as in the proof of
+Theorem~\ref*{book-optimisation:thm:euler-lagrange}), with derivative $0$
+at $h=0$; so, by Proposition~\ref*{book-optimisation:prop:convex}, $x$ is
+a minimiser. \emph{The minimum value.} Since $x''=x$,
+$(xx')'=x'^2+xx''=x'^2+x^2$, so
+\[
+  I(x)=\bigl[xx'\bigr]_0^1=x(1)x'(1)-x(0)x'(0)=-x'(0)
+  =\frac{\sinh1}{\cosh1}=\tanh1\approx0.762 ,
+\]
+using $x'(t)=-\sinh(1-t)/\cosh1$.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:wirtinger}
