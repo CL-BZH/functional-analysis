@@ -56,9 +56,18 @@ semidefinite.
 \end{definition}
 
 The name is traditional; ``positive semidefinite kernel'' would be more
-accurate. Taking $n=1$ and $n=2$ gives $k(x,x)\ge0$ and the Cauchy--Schwarz
-inequality $k(x,y)^2\le k(x,x)k(y,y)$, since a positive semidefinite
-$2\times2$ matrix has non-negative determinant.
+accurate. Two consequences of the definition are used constantly.
+\begin{itemize}
+  \item \emph{$n=1$: the diagonal is non-negative.} With one point $x$ and
+        $c_1=1$, the condition reads $k(x,x)\ge0$.
+  \item \emph{$n=2$: the Cauchy--Schwarz inequality
+        $k(x,y)^2\le k(x,x)k(y,y)$.} Write $a=k(x,x)$, $b=k(x,y)$ and
+        $d=k(y,y)$; the condition for the points $x,y$ is
+        $ac_1^2+2bc_1c_2+dc_2^2\ge0$ for all $c_1,c_2\in\R$. If $a>0$, take
+        $(c_1,c_2)=(-b,a)$: $ab^2-2ab^2+a^2d=a(ad-b^2)\ge0$, so $b^2\le ad$.
+        If $a=0$, take $(c_1,c_2)=(t,1)$: $2bt+d\ge0$ for all real $t$,
+        which forces $b=0$, and again $b^2\le ad$.
+\end{itemize}
 
 \begin{proposition}[Feature maps give kernels]
 \label{rkhs:prop:feature}
@@ -67,12 +76,71 @@ $k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ is a positive definite kernel.
 \end{proposition}
 
 \begin{proof}
-$\sum_{i,j}c_ic_jk(x_i,x_j)=\norm{\sum_ic_i\Phi(x_i)}^2\ge0$.
+The function $k$ is symmetric because the inner product of the real space
+$F$ is. For $x_1,\dots,x_n\in E$ and $c_1,\dots,c_n\in\R$, by bilinearity,
+\[
+  \sum_{i,j}c_ic_jk(x_i,x_j)
+  =\Bigl\langle\sum_ic_i\Phi(x_i),\sum_jc_j\Phi(x_j)\Bigr\rangle_F
+  =\Bigl\|\sum_ic_i\Phi(x_i)\Bigr\|_F^2\ge0 .
+\]
 \end{proof}
 
 We shall see that every positive definite kernel is of this form
 (\cref{rkhs:thm:moore-aronszajn}). The map $\Phi$ is a \emph{feature map}
-and $F$ a \emph{feature space}; they are not unique.
+and $F$ a \emph{feature space}; they are not unique. For instance, on
+$E=\R$ the map $\Phi(x)=(x,x^2)\in\R^2$ gives the kernel
+$k(x,y)=xy+x^2y^2$. A function $x\mapsto\inner w{\Phi(x)}=w_1x+w_2x^2$,
+linear in the features, is a quadratic function of the input: data that no
+threshold on $x$ separates may be separated by a line in the feature space
+(\cref{rkhs:fig:feature}). Kernel methods work with such linear functions of
+$\Phi(x)$ while computing only the numbers $k(x_i,x_j)$.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=1.1]
+  \draw[-{Stealth}] (-2.1,0) -- (2.3,0) node[right] {$x$};
+  \foreach \t in {-2,-1,0,1,2}
+    \draw (\t,0.06) -- (\t,-0.06) node[below, font=\small] {$\t$};
+  \foreach \t in {-0.6,0.2,0.7}
+    \fill[bookaccent] (\t,0) circle (2pt);
+  \foreach \t in {-1.6,-1.3,1.5}
+    \fill[bookexample] (\t-0.07,-0.07) rectangle (\t+0.07,0.07);
+  \node[font=\small] at (0,0.6) {inputs $x\in\R$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.1]
+  \draw[-{Stealth}] (-2.1,0) -- (2.2,0) node[below] {$x$};
+  \draw[-{Stealth}] (0,-0.2) -- (0,2.9) node[right] {$x^2$};
+  \draw[gray, domain=-1.68:1.68, samples=60] plot (\x,{\x*\x});
+  \draw[thick, bookpitfall, dashed] (-2.05,1) -- (2.05,1);
+  \node[bookpitfall, right, font=\small] at (2.05,1) {$x^2=1$};
+  \foreach \t in {-0.6,0.2,0.7}
+    \fill[bookaccent] (\t,{\t*\t}) circle (2pt);
+  \foreach \t in {-1.6,-1.3,1.5}
+    \fill[bookexample] ({\t-0.07},{\t*\t-0.07}) rectangle
+      ({\t+0.07},{\t*\t+0.07});
+\end{tikzpicture}
+\captionof{figure}{A feature map. Left: six inputs on the line; no threshold
+separates the three blue discs ($-0.6$, $0.2$, $0.7$) from the three orange
+squares ($-1.6$, $-1.3$, $1.5$). Right: their images under
+$\Phi(x)=(x,x^2)$ lie on the grey parabola, and the dashed red line
+$x^2=1$ separates the two classes.}
+\label{rkhs:fig:feature}
+\end{minipage}\medskip
+
+\begin{pitfall}[Positive definite does not mean positive values]
+The condition is about the Gram matrices, not about the sign of $k(x,y)$.
+The linear kernel $k(x,y)=xy$ on $\R$ is positive definite
+($\sum_{i,j}c_ic_jx_ix_j=(\sum_ic_ix_i)^2\ge0$) although $k(1,-1)=-1$; for
+the points $1,2$ its Gram matrix is
+$\begin{pmatrix}1&2\\2&4\end{pmatrix}$, with
+$c^\top Kc=(c_1+2c_2)^2$. Conversely the symmetric function
+$k(x,y)=\abs{x-y}$ has non-negative values but is not a positive definite
+kernel: $k(0,1)^2=1$ while $k(0,0)k(1,1)=0$, against the Cauchy--Schwarz
+inequality; for the points $0,1$ its Gram matrix
+$\begin{pmatrix}0&1\\1&0\end{pmatrix}$ gives $c^\top Kc=2c_1c_2$, which is
+$-2$ for $c=(1,-1)$.
+\end{pitfall}
 
 \begin{proposition}[Building kernels]
 \label{rkhs:prop:closure}
@@ -88,32 +156,64 @@ If $k_1$, $k_2$, \dots{} are positive definite kernels on $E$, so are:
 \end{proposition}
 
 \begin{proof}
-(i), (ii) and (iv) are immediate from the definition (for (iv), replace
-$c_i$ by $c_if(x_i)$). The constant $a_0\ge0$ is a kernel, since
-$\sum_{i,j}c_ic_ja_0=a_0(\sum_ic_i)^2\ge0$. (iii) Let $A=(k_1(x_i,x_j))$ and
-$B=(k_2(x_i,x_j))$.
-By the spectral theorem for symmetric matrices, $A=\sum_l\lambda_lu_lu_l^\top$
-with $\lambda_l\ge0$. Then the entrywise product is
-$A\circ B=\sum_l\lambda_lD_lBD_l$, where $D_l$ is the diagonal matrix with
-diagonal $u_l$; each $D_lBD_l$ is positive semidefinite
-($c^\top D_lBD_lc=(D_lc)^\top B(D_lc)$), and so is the sum. (v) follows from
-(i)--(iii) and the constant kernel $a_0$: the partial sums are kernels, and
-they converge pointwise.
+All the functions listed are symmetric; we check the inequality for points
+$x_1,\dots,x_n$ and coefficients $c_1,\dots,c_n$.
+
+(i) $\sum_{i,j}c_ic_j(ak_1+bk_2)(x_i,x_j)=a\sum_{i,j}c_ic_jk_1(x_i,x_j)
++b\sum_{i,j}c_ic_jk_2(x_i,x_j)\ge0$.
+
+(ii) $\sum_{i,j}c_ic_jk(x_i,x_j)=\lim_n\sum_{i,j}c_ic_jk_n(x_i,x_j)$ is a
+limit of non-negative numbers.
+
+(iv) With $c_i'=c_if(x_i)$,
+$\sum_{i,j}c_ic_jf(x_i)k_1(x_i,x_j)f(x_j)=\sum_{i,j}c_i'c_j'k_1(x_i,x_j)\ge0$.
+
+(iii) Let $A=(k_1(x_i,x_j))$ and $B=(k_2(x_i,x_j))$; we must show that the
+entrywise product $A\circ B=(A_{ij}B_{ij})$ is positive semidefinite. By
+the spectral theorem for real symmetric matrices,
+$A=\sum_l\lambda_lu_lu_l^\top$ with orthonormal eigenvectors $u_l\in\R^n$
+and eigenvalues $\lambda_l\ge0$, that is
+$A_{ij}=\sum_l\lambda_lu_l(i)u_l(j)$. Hence
+\[
+  c^\top(A\circ B)c=\sum_{i,j}c_ic_jA_{ij}B_{ij}
+  =\sum_l\lambda_l\sum_{i,j}\bigl(c_iu_l(i)\bigr)B_{ij}\bigl(c_ju_l(j)\bigr)
+  \ge0 ,
+\]
+each inner sum being $d^\top Bd$ for the vector $d=(c_iu_l(i))_i$.
+
+(v) The constant function $1=k_1^0$ is a kernel, since
+$\sum_{i,j}c_ic_j=(\sum_ic_i)^2\ge0$. By (iii) and induction on $m$, every
+power $k_1^m$ is a kernel; by (i), so is every partial sum
+$\sum_{m\le M}a_mk_1^m$; and by (ii), so is the limit. For the exponential,
+$a_m=\frac1{m!}$.
 \end{proof}
 
 \begin{example}[Standard kernels]
 \label{rkhs:ex:kernels}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item The \emph{linear kernel} $x^\top y$, by \cref{rkhs:prop:feature}
-        with the feature map $x\mapsto x$; the constant kernel $c\ge0$, since
-        $\sum_{i,j}c_ic_jc=c(\sum_ic_i)^2\ge0$; and so, by (i) and (iii), the
-        \emph{polynomial kernels} $(c+x^\top y)^m$, $m\in\N$, on $\R^d$.
+  \item The \emph{linear kernel} $x^\top y$ on $\R^d$, by
+        \cref{rkhs:prop:feature} with the feature map $x\mapsto x$; the
+        constant kernel $c\ge0$, since
+        $\sum_{i,j}c_ic_jc=c(\sum_ic_i)^2\ge0$; hence, by (i), the kernel
+        $c+x^\top y$, and by (iii), the
+        \emph{polynomial kernels} $(c+x^\top y)^m$, $m\in\N$, on $\R^d$. A
+        feature map can be written down: on $\R^2$,
+        $(x^\top y)^2=x_1^2y_1^2+2x_1x_2y_1y_2+x_2^2y_2^2
+        =\inner{\Phi(x)}{\Phi(y)}$ with
+        $\Phi(x)=(x_1^2,\sqrt2\,x_1x_2,x_2^2)\in\R^3$.
   \item The \emph{Gaussian kernel} $k(x,y)=\exp(-\norm{x-y}^2/2\sigma^2)$ on
-        $\R^d$: write it as $f(x)\exp(x^\top y/\sigma^2)f(y)$ with
-        $f(x)=\exp(-\norm x^2/2\sigma^2)$, and apply (v) and (iv).
-  \item $k(s,t)=\min(s,t)$ on $[0,\infty)$: it equals $\inner{\ind_{[0,s]}}
-        {\ind_{[0,t]}}_{L^2}$, so \cref{rkhs:prop:feature} applies. It is the
+        $\R^d$. As $\norm{x-y}^2=\norm x^2-2x^\top y+\norm y^2$,
+        \[
+          k(x,y)=f(x)\exp\bigl(x^\top y/\sigma^2\bigr)f(y),\qquad
+          f(x)=\exp(-\norm x^2/2\sigma^2) .
+        \]
+        The function $x^\top y/\sigma^2$ is a kernel by (i), its
+        exponential is one by (v), and then $k$ is one by (iv).
+  \item $k(s,t)=\min(s,t)$ on $[0,\infty)$: the inner product
+        $\inner{\ind_{[0,s]}}{\ind_{[0,t]}}_{L^2}$ is the length of
+        $[0,s]\cap[0,t]$, that is $\min(s,t)$, so \cref{rkhs:prop:feature}
+        applies with $\Phi(s)=\ind_{[0,s]}\in L^2[0,\infty)$. It is the
         covariance of Brownian motion.
   \item The \emph{Laplacian kernel} $\exp(-\norm{x-y}/\sigma)$ and the
         Matérn kernels, by Bochner's theorem (\cref{rkhs:thm:bochner}): in
@@ -142,28 +242,45 @@ continuous.
 By Riesz--Fréchet, for each $x$ there is a unique $k_x\in H$ with
 \[
   f(x)=\inner f{k_x}_H\qquad\text{for all }f\in H
-  \qquad\text{(reproducing property)},
+  \qquad\text{(reproducing property)}.
 \]
-and $k(x,y)=k_x(y)=\inner{k_x}{k_y}_H$ is the \emph{reproducing kernel} of
-$H$. It is symmetric and positive definite (\cref{rkhs:prop:feature} with
-$\Phi(x)=k_x$): the map $x\mapsto k_x$ is a canonical feature map. The norm of
-evaluation at $x$ is $\norm{k_x}=\sqrt{k(x,x)}$, so
-\[
-  \abs{f(x)-g(x)}\le\sqrt{k(x,x)}\,\norm{f-g}_H :
-\]
-convergence in $H$ implies pointwise convergence, uniform on sets where $k(x,x)$
-is bounded. The span of the $k_x$ is dense in $H$, since $f\perp k_x$ for all
-$x$ means $f(x)=0$ for all $x$.
+The function $k(x,y)=k_x(y)$ of two variables is the \emph{reproducing
+kernel} of $H$. Four facts follow, and they are all one needs to work in an
+RKHS.
+\begin{itemize}
+  \item \emph{$k(x,y)=\inner{k_x}{k_y}_H$.} This is the reproducing property
+        applied to $f=k_x$ at the point $y$. Hence $k$ is symmetric and
+        positive definite (\cref{rkhs:prop:feature} with $\Phi(x)=k_x$): the
+        map $x\mapsto k_x$ is a canonical feature map, with feature space
+        $H$ itself.
+  \item \emph{The norm of the evaluation at $x$ is
+        $\norm{k_x}_H=\sqrt{k(x,x)}$}, by Riesz--Fréchet and
+        $\norm{k_x}^2=\inner{k_x}{k_x}=k(x,x)$.
+  \item \emph{Convergence in $H$ implies pointwise convergence.} For
+        $f,g\in H$,
+        \[
+          \abs{f(x)-g(x)}=\abs{\inner{f-g}{k_x}}
+          \le\sqrt{k(x,x)}\,\norm{f-g}_H ,
+        \]
+        so $f_n\to f$ in $H$ gives $f_n(x)\to f(x)$ for every $x$,
+        uniformly on sets where $k(x,x)$ is bounded.
+  \item \emph{The span of the functions $k_x$ is dense in $H$.} If
+        $f\perp k_x$ for all $x$, then $f(x)=\inner f{k_x}=0$ for all $x$,
+        so $f$ is the zero function; therefore, by
+        \cref{inner-products:cor:density}, $\spn\{k_x:x\in E\}$ is dense.
+\end{itemize}
 
 \begin{example}[RKHS and non-RKHS]
 \label{rkhs:ex:rkhs}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item $\R^n$, viewed as functions on $E=\{1,\dots,n\}$, is an RKHS with
-        kernel $k(i,j)=\delta_{ij}$; with the inner product $x^\top Ay$ ($A$
-        positive definite), the kernel is $A^{-1}$: the reproducing property
-        $f(i)=f^\top Ak_i$ for all $f$ means $Ak_i=e_i$, so $k_i$ is the
-        $i$th column of $A^{-1}$.
+  \item $\R^n$, viewed as the space of functions $f$ on $E=\{1,\dots,n\}$
+        with $f(i)=f_i$, is an RKHS: $f(i)=\inner f{e_i}$, so $k_i=e_i$ and
+        the kernel is $k(i,j)=\delta_{ij}$. With the inner product
+        $\inner fg=f^\top Ag$ ($A$ symmetric positive definite), the kernel
+        is $A^{-1}$: the reproducing property $f(i)=f^\top Ak_i$ for all
+        $f$ means $Ak_i=e_i$, so $k_i$ is the $i$th column of $A^{-1}$.
+        Same functions, another inner product, another kernel.
   \item $L^2[0,1]$ is not an RKHS: its elements are classes of functions, and
         on the subspace of continuous functions with the $L^2$ norm,
         evaluation is not continuous (\cref{rkhs:exr:not-rkhs}).
@@ -171,15 +288,41 @@ $x$ means $f(x)=0$ for all $x$.
         $f(0)=0$ and $f'\in L^2[0,1]$, with $\inner fg=\int_0^1f'g'$. The map
         $f\mapsto f'$ is an isometry of $H$ onto $L^2[0,1]$ (its inverse is
         $g\mapsto\int_0^tg$, \emph{Measure Theory}, Chapter~10), so $H$ is a
-        Hilbert space. For $t\in[0,1]$,
-        $f(t)=\int_0^1f'\ind_{[0,t]}=\inner f{k_t}$
-        where $k_t'=\ind_{[0,t]}$, $k_t(0)=0$,
-        that is $k_t(s)=\min(s,t)$. So $H$
-        is the RKHS of the Brownian motion kernel; it is a first Sobolev
-        space.
+        Hilbert space. For $f\in H$ and $t\in[0,1]$,
+        \[
+          f(t)=\int_0^tf'=\int_0^1f'\ind_{[0,t]}=\inner f{k_t},
+        \]
+        where $k_t$ is the element of $H$ with $k_t'=\ind_{[0,t]}$, that is
+        $k_t(s)=\int_0^s\ind_{[0,t]}=\min(s,t)$. So evaluations are
+        continuous, and $H$ is the RKHS of the Brownian motion kernel; it is
+        a first Sobolev space. Here $\norm{k_t}=\sqrt{k(t,t)}=\sqrt t$, so
+        $\abs{f(t)}\le\sqrt t\,\norm f_H$ for all $f\in H$: a function of
+        small norm is uniformly small. The functions $k_t$ are drawn in
+        \cref{rkhs:fig:kt}.
+
+        \medskip\noindent\begin{minipage}{\linewidth}\centering
+        \begin{tikzpicture}
+        \begin{axis}[width=7.6cm, height=4.4cm, axis lines=left, xmin=0,
+          xmax=1.04, ymin=0, ymax=0.8, xtick={0,0.3,0.7,1},
+          ytick={0,0.3,0.7}, xlabel={$s$},
+          legend style={draw=none, font=\small, at={(1.03,0.5)},
+          anchor=west}, legend cell align=left]
+          \addplot[thick, bookaccent] coordinates {(0,0) (0.3,0.3) (1,0.3)};
+          \addplot[thick, bookexample] coordinates {(0,0) (0.7,0.7) (1,0.7)};
+          \legend{{$k_{0.3}$},{$k_{0.7}$}}
+        \end{axis}
+        \end{tikzpicture}
+        \captionof{figure}{The functions $k_t(s)=\min(s,t)$ that represent
+        evaluation at $t$ in the RKHS of (c), for $t=0.3$ (blue) and
+        $t=0.7$ (orange), drawn exactly: slope $1$ up to $s=t$, then
+        constant.}
+        \label{rkhs:fig:kt}
+        \end{minipage}\medskip
   \item If $(e_j)$ is an orthonormal basis of an RKHS, then
-        $k(x,y)=\sum_je_j(x)e_j(y)$, by Parseval applied to $k_x$ and $k_y$
-        (\cref{orthonormal-bases:thm:onb}~(v)).
+        $k(x,y)=\sum_je_j(x)e_j(y)$. Indeed the coefficients of $k_x$ are
+        $\inner{k_x}{e_j}=e_j(x)$, and Parseval's identity for two vectors
+        (\cref{orthonormal-bases:thm:onb}~(v)) gives
+        $k(x,y)=\inner{k_x}{k_y}=\sum_je_j(x)e_j(y)$.
 \end{enumerate}
 \end{example}
 
@@ -195,70 +338,84 @@ $\sum_{i=1}^na_ik_{x_i}$ (with $k_x=k(x,\cdot)$) form a dense subspace, with
 \end{theorem}
 
 \begin{proof}
-\emph{The pre-Hilbert space.} Let $H_0$ be the span of the functions $k_x$.
-For $f=\sum_ia_ik_{x_i}$ and $g=\sum_jb_jk_{y_j}$ define $\inner fg$ by the
-formula. It does not depend on the representations of $f$ and $g$, since it
-equals $\sum_jb_jf(y_j)$ and also $\sum_ia_ig(x_i)$. It is bilinear,
-symmetric and $\inner ff\ge0$ by positive definiteness. Taking $g=k_x$ gives
-the reproducing property $\inner f{k_x}=f(x)$ on $H_0$. The Cauchy--Schwarz
-inequality holds for positive semidefinite symmetric bilinear forms (the proof
-of \cref{inner-products:thm:cs} applies, as in
-\cref{hilbert-operators:prop:positive-cs}), so
-$\abs{f(x)}\le\inner ff^{1/2}k(x,x)^{1/2}$; if $\inner ff=0$, then $f=0$. So
-$H_0$ is an inner product space.
-
-\emph{Completion.} Let $F$ be the completion of $H_0$, a Hilbert space
-containing $H_0$ as a dense subspace (\cref{inner-products:prop:completion}).
-For $u\in F$ let $(Ju)(x)=\inner u{k_x}_F$. The map $J$ from $F$ to functions
-on $E$ is linear, it is the identity on $H_0$ (reproducing property), and it is
-injective: if $\inner u{k_x}=0$ for all $x$, then $u$ is orthogonal to the
-dense subspace $H_0$, so $u=0$. Let $H_k=J(F)$ with the inner product
-$\inner{Ju}{Jv}=\inner uv_F$. Then $H_k$ is a Hilbert space of functions,
-containing $H_0$, and $(Ju)(x)=\inner u{k_x}_F=\inner{Ju}{k_x}_{H_k}$: the
-evaluations are continuous and $k$ is the reproducing kernel.
-
-\emph{Uniqueness.} If $H$ is any RKHS with kernel $k$, it contains every
-$k_x$, and the inner products of these are $k(x,y)$; so $H_0\subseteq H$ with
-the inner product of the theorem. Its closure in $H$ is $H$, since the $k_x$
-span a dense subspace. For $f\in H$, choose $f_n\in H_0$ converging to $f$ in
-$H$; $(f_n)$ is Cauchy in $H_0$, so it also converges in $H_k$ to some $g$, and
-both $f$ and $g$ are the pointwise limit of $f_n$. So $f=g$, $H\subseteq H_k$
-isometrically, and by symmetry $H=H_k$.
-\end{proof}
-
-The RKHS can also be described from any feature map.
-
-\begin{proposition}[The RKHS of a feature map]
-\label{rkhs:prop:feature-rkhs}
-Let $k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ with $F$ a Hilbert space, and
-$N=\cspan\Phi(E)$. Then $W\colon w\mapsto f_w$, $f_w(x)=\inner w{\Phi(x)}_F$,
-maps $F$ onto $H_k$, with kernel $N^\perp$, and $\norm{f_w}_{H_k}=
-\norm{P_Nw}_F=\min\{\norm v_F:f_v=f_w\}$.
-\end{proposition}
-
-\begin{proof}
-$W$ is linear, and $f_w=0$ iff $w\perp\Phi(x)$ for all $x$, iff $w\in N^\perp$.
-So $W$ restricted to $N$ is injective, and $f_w=f_{P_Nw}$ for all $w$; hence
-$W$ maps $N$ bijectively onto $G=W(F)$. Give $G$ the inner product
-$\inner{f_v}{f_w}_G=\inner{P_Nv}{P_Nw}_F$, which makes $W|_N$ an isometry onto
-$G$; so $G$ is a Hilbert space of functions. For $w\in F$ and $x\in E$,
-since $\Phi(x)\in N$,
+\emph{Step 1: an inner product on the span $H_0$ of the functions $k_x$.}
+For $f=\sum_ia_ik_{x_i}$ and $g=\sum_jb_jk_{y_j}$ in $H_0$, define
+$\inner fg$ by the formula of the statement. A function of $H_0$ can be
+written as such a combination in several ways, so we must check that
+$\inner fg$ does not depend on the way. As $k_{x_i}(y_j)=k(x_i,y_j)
+=k_{y_j}(x_i)$,
 \[
-  f_w(x)=\inner w{\Phi(x)}_F=\inner{P_Nw}{\Phi(x)}_F
-  =\inner{f_w}{f_{\Phi(x)}}_G ,
+  \sum_{i,j}a_ib_jk(x_i,y_j)=\sum_jb_jf(y_j)=\sum_ia_ig(x_i) :
 \]
-and $f_{\Phi(x)}(y)=\inner{\Phi(x)}{\Phi(y)}=k(x,y)$, that is $f_{\Phi(x)}=k_x$.
-So $G$ is an RKHS with kernel $k$, and $G=H_k$ with the same norm by the
-uniqueness in \cref{rkhs:thm:moore-aronszajn}. Finally $f_v=f_w$ iff
-$P_Nv=P_Nw$, and then $\norm v^2=\norm{P_Nv}^2+\norm{v-P_Nv}^2\ge\norm{P_Nw}^2$,
-with equality for $v=P_Nw$.
+the first expression involves $f$ only through its values, the second
+involves $g$ only through its values. So $\inner fg$ is well defined. It is
+bilinear and symmetric, and $\inner ff=\sum_{i,j}a_ia_jk(x_i,x_j)\ge0$ by
+positive definiteness. Taking $g=k_x$ (one term, $b_1=1$, $y_1=x$) in
+$\inner fg=\sum_jb_jf(y_j)$ gives the reproducing property on $H_0$:
+\[
+  \inner f{k_x}=f(x)\qquad(f\in H_0,\ x\in E).
+\]
+It remains to see that $\inner ff=0$ only for $f=0$. The form
+$\inner\cdot\cdot$ is symmetric, bilinear and $\inner ff\ge0$, so it
+satisfies the Cauchy--Schwarz inequality (the proof of
+\cref{hilbert-operators:prop:positive-cs} uses nothing else). Hence
+\[
+  \abs{f(x)}^2=\inner f{k_x}^2\le\inner ff\inner{k_x}{k_x}=\inner ff\,k(x,x) ,
+\]
+and if $\inner ff=0$ then $f(x)=0$ for all $x$. So $H_0$ is an inner product
+space.
+
+\emph{Step 2: completion.} Let $F$ be the completion of $H_0$, a Hilbert
+space containing $H_0$ as a dense subspace
+(\cref{inner-products:prop:completion}). The elements of $F$ are abstract;
+to turn them into functions on $E$, define for $u\in F$
+\[
+  (Ju)(x)=\inner u{k_x}_F\qquad(x\in E).
+\]
+The map $J$ from $F$ to the space of functions on $E$ is linear. It is the
+identity on $H_0$, by the reproducing property. It is injective: if
+$\inner u{k_x}_F=0$ for all $x$, then $u$ is orthogonal to $H_0$, which is
+dense in $F$, so $u=0$ (\cref{inner-products:cor:density}). Let $H_k=J(F)$,
+with the inner product transported by $J$:
+$\inner{Ju}{Jv}_{H_k}=\inner uv_F$. Then $J$ is an isometric isomorphism of
+$F$ onto $H_k$, so $H_k$ is a Hilbert space of functions on $E$, in which
+$H_0=J(H_0)$ is dense, with the inner product of Step~1 on $H_0$. For
+$u\in F$ and $x\in E$, as $Jk_x=k_x$,
+\[
+  (Ju)(x)=\inner u{k_x}_F=\inner{Ju}{Jk_x}_{H_k}=\inner{Ju}{k_x}_{H_k} .
+\]
+So every $f=Ju\in H_k$ satisfies $f(x)=\inner f{k_x}_{H_k}$: the evaluations
+are continuous, $H_k$ is an RKHS, and its reproducing kernel is
+$k_x(y)=k(x,y)$.
+
+\emph{Step 3: uniqueness.} Let $H$ be any RKHS on $E$ with reproducing
+kernel $k$. It contains every $k_x$, and
+$\inner{k_x}{k_y}_H=k(x,y)$; so $H_0\subseteq H$, and on $H_0$ the inner
+product of $H$ is that of Step~1, hence that of $H_k$. Moreover $H_0$ is
+dense in $H$ (the fourth fact after \cref{rkhs:def:rkhs}). Let $f\in H$ and
+choose $f_n\in H_0$ with $f_n\to f$ in $H$. The sequence $(f_n)$ is Cauchy
+for the norm of $H_0$, so it converges in $H_k$ to some $g$. Convergence in
+an RKHS implies pointwise convergence, in $H$ and in $H_k$; so for every
+$x$, $f(x)=\lim_nf_n(x)=g(x)$. Thus $f=g\in H_k$, and
+$\norm f_H=\lim_n\norm{f_n}=\norm g_{H_k}$. This shows that $H\subseteq H_k$
+with the same norm; exchanging the roles of $H$ and $H_k$, also
+$H_k\subseteq H$.
 \end{proof}
 
-For
-the linear kernel on $\R^d$, $H_k$ is the space of linear functions
-$x\mapsto w^\top x$ with norm $\norm w$; for the Gaussian kernel, $H_k$ is an
-infinite-dimensional space of real-analytic functions (Steinwart and
-Christmann, \emph{Support Vector Machines}, Section~4.4).
+\begin{intuition}
+The space $H_k$ is built in two steps: first the finite combinations of the
+``bumps'' $k_x$, with an inner product read off the kernel; then their
+limits, which are still functions because norm convergence forces pointwise
+convergence. With numbers: for $k(x,y)=xy$ on $\R$, $k_x$ is the linear
+function $t\mapsto xt$, so $H_0$ is the space of functions $f(t)=at$, of
+dimension $1$ and already complete. As $f=a\,k_1$ (here $k_1(t)=t$), we
+get $\norm f^2=a^2\inner{k_1}{k_1}=a^2k(1,1)=a^2$: $H_k$ is the space
+of linear functions $at$ with norm $\abs a$. For $k(x,y)=1+xy$, the same
+computation gives the affine functions $a+bt$ with
+$\norm{a+bt}^2=a^2+b^2$ (indeed $1=k_0$ and $t=k_1-k_0$, with
+$\norm{k_0}^2=1$, $\inner{k_0}{k_1-k_0}=k(0,1)-k(0,0)=0$ and
+$\norm{k_1-k_0}^2=k(1,1)-2k(0,1)+k(0,0)=1$).
+\end{intuition}
 
 \begin{example}[The Brownian bridge kernel]
 \label{rkhs:ex:bridge}
@@ -277,8 +434,89 @@ $t\in[0,1]$, using $f'\perp\ind$,
 \]
 where $k_t$ is the element of $H$ with $k_t'=\ind_{[0,t]}-t$, which lies in
 $L_0$. Integrating from $0$, $k_t(s)=\min(s,t)-ts$; it vanishes at $0$ and
-$1$. So evaluations are continuous and the kernel is $\min(s,t)-st$.
+$1$. So evaluations are continuous and the kernel is $\min(s,t)-st$
+(\cref{rkhs:fig:kt-bridge}).
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm, height=4.4cm, axis lines=left, xmin=0, xmax=1.04,
+  ymin=0, ymax=0.3, xtick={0,0.3,0.7,1}, ytick={0,0.1,0.21}, xlabel={$s$},
+  legend style={draw=none, font=\small, at={(1.03,0.5)}, anchor=west},
+  legend cell align=left]
+  \addplot[thick, bookaccent] coordinates {(0,0) (0.3,0.21) (1,0)};
+  \addplot[thick, bookexample] coordinates {(0,0) (0.7,0.21) (1,0)};
+  \legend{{$k_{0.3}$},{$k_{0.7}$}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The functions $k_t(s)=\min(s,t)-st$ of
+\cref{rkhs:ex:bridge}, for $t=0.3$ (blue) and $t=0.7$ (orange), drawn
+exactly: tents vanishing at both ends, with peak $k_t(t)=t(1-t)=0.21$ for
+both values of $t$. Compare with \cref{rkhs:fig:kt}: the condition $f(1)=0$
+has changed the functions that represent the evaluations.}
+\label{rkhs:fig:kt-bridge}
+\end{minipage}
 \end{example}
+
+The RKHS can also be described from any feature map.
+
+\begin{proposition}[The RKHS of a feature map]
+\label{rkhs:prop:feature-rkhs}
+Let $k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ with $F$ a Hilbert space, and
+$N=\cspan\Phi(E)$. Then $W\colon w\mapsto f_w$, $f_w(x)=\inner w{\Phi(x)}_F$,
+maps $F$ onto $H_k$, with kernel $N^\perp$, and $\norm{f_w}_{H_k}=
+\norm{P_Nw}_F=\min\{\norm v_F:f_v=f_w\}$.
+\end{proposition}
+
+\begin{proof}
+\emph{The map $W$.} $W$ is linear, and $f_w=0$ iff
+$\inner w{\Phi(x)}=0$ for all $x$, iff $w\in\Phi(E)^\perp=N^\perp$ (rule (e)
+of \cref{inner-products:sec:orthogonality}). So $\Ker W=N^\perp$. As
+$w-P_Nw\in N^\perp$, we have $f_w=f_{P_Nw}$ for all $w$; hence the
+restriction of $W$ to $N$ is injective and has the same range $G=W(F)$ as
+$W$.
+
+\emph{A Hilbert space structure on $G$.} Give $G$ the inner product
+$\inner{f_v}{f_w}_G=\inner{P_Nv}{P_Nw}_F$, which is well defined since
+$f_v$ determines $P_Nv$. It makes $W|_N$ an isometry of the Hilbert space
+$N$ (a closed subspace of $F$) onto $G$; so $G$ is a Hilbert space of
+functions on $E$, and $\norm{f_w}_G=\norm{P_Nw}_F$.
+
+\emph{$G$ is the RKHS of $k$.} For $x\in E$,
+$f_{\Phi(x)}(y)=\inner{\Phi(x)}{\Phi(y)}_F=k(x,y)$, that is
+$f_{\Phi(x)}=k_x$. For $w\in F$ and $x\in E$, since $\Phi(x)\in N$,
+\[
+  f_w(x)=\inner w{\Phi(x)}_F=\inner{P_Nw}{P_N\Phi(x)}_F
+  =\inner{f_w}{f_{\Phi(x)}}_G=\inner{f_w}{k_x}_G .
+\]
+So the evaluations are continuous on $G$ and its reproducing kernel is $k$.
+By the uniqueness in \cref{rkhs:thm:moore-aronszajn}, $G=H_k$ with the same
+norm.
+
+\emph{The minimum.} $f_v=f_w$ iff $v-w\in N^\perp$, iff $P_Nv=P_Nw$; and
+then, by Pythagoras,
+$\norm v^2=\norm{P_Nv}^2+\norm{v-P_Nv}^2\ge\norm{P_Nw}^2$, with equality for
+$v=P_Nw$.
+\end{proof}
+
+\begin{keyidea}
+The functions of $H_k$ are the linear functions of the features,
+$x\mapsto\inner w{\Phi(x)}$, and the RKHS norm of such a function is the
+smallest norm of a weight vector $w$ that represents it. A small RKHS norm
+means: representable with small weights.
+\end{keyidea}
+
+With numbers: for the linear kernel on $\R^d$, $\Phi(x)=x$ and $N=\R^d$, so
+$H_k$ is the space of linear functions $x\mapsto w^\top x$ with norm
+$\norm w$. A redundant feature map shows the role of $P_N$: on $E=\R$, let
+$\Phi(x)=(x,x)\in\R^2$, so $k(x,y)=2xy$ and $N=\spn\{(1,1)\}$. Then
+$f_w(x)=(w_1+w_2)x$; the function $f(x)=x$ is $f_w$ for $w=(1,0)$, for
+$w=(0,1)$ and for $w=(\frac12,\frac12)$, of norms $1$, $1$ and
+$\frac1{\sqrt2}$; the last one is $P_Nw$, and
+$\norm f_{H_k}=\frac1{\sqrt2}$. (Check with the kernel: $f=\frac12k_1$ and
+$\norm{\frac12k_1}^2=\frac14k(1,1)=\frac12$.) For the Gaussian kernel, $H_k$
+is an
+infinite-dimensional space of real-analytic functions (Steinwart and
+Christmann, \emph{Support Vector Machines}, Section~4.4).
 
 % =====================================================================
 \section{The representer theorem}
@@ -303,19 +541,78 @@ lies in the finite-dimensional space $M=\spn\{k_{x_1},\dots,k_{x_n}\}$:
 it has the form $f=\sum_i\alpha_ik_{x_i}$.
 \end{theorem}
 
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[bookaccent!10] (-1.2,-0.9) -- (5.6,-0.9) -- (7.0,1.3) -- (0.2,1.3)
+    -- cycle;
+  \draw[bookaccent] (-1.2,-0.9) -- (5.6,-0.9) -- (7.0,1.3) -- (0.2,1.3)
+    -- cycle;
+  \node[bookaccent, font=\small] at (3.0,-0.55)
+    {$M=\spn\{k_{x_1},\dots,k_{x_n}\}$};
+  \coordinate (O) at (0.4,-0.1);
+  \coordinate (P) at (3.0,0.3);
+  \coordinate (X) at (3.0,2.7);
+  \draw[thick, bookexample, -{Stealth}] (O) -- (P)
+    node[pos=0.62, above, inner sep=2pt] {$P_Mf$};
+  \draw[thick, bookpitfall, -{Stealth}] (P) -- (X)
+    node[pos=0.6, right] {$g\perp k_{x_i}$: $g(x_i)=0$};
+  \draw[thick, bookaccent, -{Stealth}] (O) -- (X)
+    node[pos=0.55, above left] {$f$};
+  \draw (P) ++(-0.22,-0.034) -- ++(0,0.22) -- ++(0.22,0.034);
+  \fill (O) circle (1.4pt) node[below left] {$0$};
+\end{tikzpicture}
+\captionof{figure}{The idea of the proof of the representer theorem
+(\cref{rkhs:thm:representer}), as a sketch. The function $f$ (blue) is
+split into its projection $P_Mf$ on the span $M$ of the functions
+$k_{x_i}$ (orange, in the shaded plane) and a remainder $g$ orthogonal to
+$M$ (red). The remainder vanishes at every data point, so it does not
+change the data term; it only makes the norm larger.}
+\label{rkhs:fig:representer}
+\end{minipage}\medskip
+
 \begin{proof}
-Write $f=P_Mf+g$ with $g\perp M$. Then $f(x_i)=\inner f{k_{x_i}}=
-\inner{P_Mf}{k_{x_i}}=(P_Mf)(x_i)$, so the first term of $J$ is the same for $f$
-and $P_Mf$, while $\norm f^2=\norm{P_Mf}^2+\norm g^2$. Let $f$ be a minimiser;
-$J(f)$ is finite, as $J$ is not identically $+\infty$. If $g\ne0$,
-$\Omega(\norm{P_Mf})<\Omega(\norm f)$ and $J(P_Mf)<J(f)$; so a minimiser has
-$g=0$.
+The subspace $M$ is finite-dimensional, hence closed, so every $f\in H$ is
+$f=P_Mf+g$ with $g\perp M$ (\cref{inner-products:thm:projection}).
+
+\emph{$f$ and $P_Mf$ have the same values at the data points.} As
+$g\perp k_{x_i}$,
+\[
+  f(x_i)=\inner f{k_{x_i}}=\inner{P_Mf}{k_{x_i}}+\inner g{k_{x_i}}
+  =\inner{P_Mf}{k_{x_i}}=(P_Mf)(x_i) .
+\]
+So the first term of $J$ is the same for $f$ and for $P_Mf$.
+
+\emph{$P_Mf$ has the smaller norm.} By Pythagoras,
+$\norm f^2=\norm{P_Mf}^2+\norm g^2$; so if $g\ne0$, then
+$\norm{P_Mf}<\norm f$ and, $\Omega$ being strictly increasing,
+$\Omega(\norm{P_Mf})<\Omega(\norm f)$.
+
+\emph{Conclusion.} Let $f$ be a minimiser of $J$. As $J$ is not identically
+$+\infty$, $J(f)$ is finite, and so is the common value of $L$ at $f$ and
+$P_Mf$. If $g\ne0$, the two steps give $J(P_Mf)<J(f)$, which contradicts
+minimality. Hence $g=0$ and $f=P_Mf\in M$.
 \end{proof}
 
-For $f=\sum_j\alpha_jk_{x_j}$, $f(x_i)=(K\alpha)_i$ and $\norm f^2=
-\alpha^\top K\alpha$, where $K=(k(x_i,x_j))$ is the Gram matrix: the
-infinite-dimensional problem becomes a problem in $\alpha\in\R^n$, in which
-the inputs only appear through $K$. Replacing a linear method's inner
+
+The theorem says where the minimisers are, not that there is one; existence
+needs hypotheses on $L$ (for instance convexity and continuity, by
+\cref{weak-topologies:thm:minimiser}, as for the two problems below). If
+$\Omega$ is only non-decreasing, the proof shows that $P_Mf$ is a minimiser
+whenever $f$ is one, so that some minimiser lies in $M$ if there is any.
+
+For $f=\sum_j\alpha_jk_{x_j}\in M$, the values and the norm are computed
+from the Gram matrix $K=(k(x_i,x_j))$:
+\[
+  f(x_i)=\sum_j\alpha_jk(x_j,x_i)=(K\alpha)_i,\qquad
+  \norm f_H^2=\sum_{i,j}\alpha_i\alpha_jk(x_i,x_j)=\alpha^\top K\alpha .
+\]
+So the infinite-dimensional problem becomes a problem in $\R^n$,
+\[
+  \min_{\alpha\in\R^n}\ L(K\alpha)
+  +\Omega\bigl((\alpha^\top K\alpha)^{1/2}\bigr) ,
+\]
+in which the inputs only appear through $K$. Replacing a
+linear method's inner
 products $x_i^\top x_j$ by $k(x_i,x_j)$, which amounts to running it on the
 features $k_{x_i}$, is the \emph{kernel trick}.
 
@@ -331,17 +628,45 @@ $f(x)=\kappa(x)^\top(K+\lambda I)^{-1}y$, with $\kappa(x)=(k(x_i,x))_i$.
 \end{theorem}
 
 \begin{proof}
-Let $S\colon H\to\R^n$ be the \emph{sampling operator} $Sf=(f(x_i))_i$,
-bounded since evaluations are. Its adjoint is $S^*c=\sum_ic_ik_{x_i}$, because
-$\inner{Sf}c=\sum_ic_if(x_i)=\inner f{\sum_ic_ik_{x_i}}_H$; hence $SS^*=K$. The
-problem is to minimise $\norm{Sf-y}^2+\lambda\norm f^2$, whose unique solution
-is $f=(S^*S+\lambda I)^{-1}S^*y$ by \cref{hilbert-operators:prop:tikhonov}.
-From $(S^*S+\lambda I)S^*=S^*(SS^*+\lambda I)$, and since $K+\lambda I$ is
-invertible ($K\ge0$), we get
-$(S^*S+\lambda I)^{-1}S^*=S^*(K+\lambda I)^{-1}$. So
-$f=S^*\alpha$ with $\alpha=(K+\lambda I)^{-1}y$, and $f(x)=\inner f{k_x}=
-\sum_i\alpha_ik(x_i,x)$.
+\emph{The sampling operator.} Let $S\colon H\to\R^n$, $Sf=(f(x_i))_i$. It is
+linear, and bounded since each evaluation is. Its adjoint is
+$S^*c=\sum_ic_ik_{x_i}$: for $f\in H$ and $c\in\R^n$,
+\[
+  \inner{Sf}c_{\R^n}=\sum_ic_if(x_i)=\sum_ic_i\inner f{k_{x_i}}_H
+  =\Bigl\langle f,\sum_ic_ik_{x_i}\Bigr\rangle_H .
+\]
+Hence $SS^*c=\bigl(\sum_jc_jk_{x_j}(x_i)\bigr)_i=Kc$: $SS^*=K$.
+
+\emph{Tikhonov.} The problem is to minimise
+$\norm{Sf-y}^2+\lambda\norm f^2$ over $f\in H$. By
+\cref{hilbert-operators:prop:tikhonov}, it has the unique solution
+$f=(S^*S+\lambda I)^{-1}S^*y$.
+
+\emph{From $H$ to $\R^n$.} We have
+$(S^*S+\lambda I)S^*=S^*SS^*+\lambda S^*=S^*(SS^*+\lambda I)
+=S^*(K+\lambda I)$. The matrix $K+\lambda I$ is invertible, since $K$ is
+positive semidefinite: $c^\top(K+\lambda I)c\ge\lambda\norm c^2$. Multiplying
+the identity by $(S^*S+\lambda I)^{-1}$ on the left and by
+$(K+\lambda I)^{-1}$ on the right,
+\[
+  S^*(K+\lambda I)^{-1}=(S^*S+\lambda I)^{-1}S^* .
+\]
+Therefore $f=S^*\alpha=\sum_i\alpha_ik_{x_i}$ with
+$\alpha=(K+\lambda I)^{-1}y$, and
+$f(x)=\sum_i\alpha_ik_{x_i}(x)=\kappa(x)^\top\alpha$.
 \end{proof}
+
+With numbers: for a single data point $(x_1,y_1)$, $K$ is the number
+$k(x_1,x_1)$, so $\alpha=\frac{y_1}{k(x_1,x_1)+\lambda}$ and
+\[
+  f(x)=\frac{y_1}{k(x_1,x_1)+\lambda}\,k(x_1,x),\qquad
+  f(x_1)=\frac{k(x_1,x_1)}{k(x_1,x_1)+\lambda}\,y_1 .
+\]
+For the Gaussian kernel, $k(x_1,x_1)=1$: the predictor is a bump centred at
+$x_1$ whose height $\frac{y_1}{1+\lambda}$ is smaller than $y_1$. With
+$\lambda=1$ the value $y_1=2$ is fitted by $1$: the penalty on $\norm f_H$
+shrinks the fit, more and more as $\lambda$ grows
+(\cref{rkhs:fig:krr}).
 
 \begin{figure}[ht]
 \centering
@@ -388,21 +713,57 @@ $y_i\in\{-1,1\}$, the soft-margin support vector machine minimises
 \[
   \frac1n\sum_{i=1}^n\max\bigl(0,1-y_i(f(x_i)+b)\bigr)+\lambda\norm f_H^2
 \]
-over $f\in H$ and $b\in\R$, using the \emph{hinge loss}. For fixed $b$, the
-representer theorem applies, so $f=\sum_i\alpha_ik_{x_i}$, and the problem
+over $f\in H$ and $b\in\R$. The function $\max(0,1-m)$ of the \emph{margin}
+$m=y_i(f(x_i)+b)$ is the \emph{hinge loss}
+(\cref{rkhs:fig:hinge}): it vanishes when the point is classified
+correctly with margin at least $1$, and grows linearly otherwise.
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm, height=5cm, axis lines=middle, xmin=-2.2, xmax=3.2,
+  ymin=-0.2, ymax=3.4, xtick={-2,-1,1,2,3}, ytick={2,3},
+  xlabel={$m$}, legend style={draw=none, font=\small, at={(1.02,0.5)},
+  anchor=west}, legend cell align=left]
+  \addplot[thick, bookaccent] coordinates {(-2.2,3.2) (1,0) (3.2,0)};
+  \addplot[thick, bookexample, dashed] coordinates {(-2.2,1) (0,1)};
+  \addplot[thick, bookexample, dashed, forget plot] coordinates {(0,0)
+    (3.2,0)};
+  \node[bookexample, above, font=\small] at (axis cs:-1.5,1) {$1$};
+  \legend{{hinge loss $\max(0,1-m)$},{$0$--$1$ loss}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The hinge loss as a function of the margin
+$m=y_i(f(x_i)+b)$ (blue), drawn exactly, and the $0$--$1$ loss (dashed
+orange), which is $1$ for a misclassified point ($m<0$, the level marked
+$1$) and $0$ for a correctly classified one ($m>0$). The hinge loss is convex, lies above the
+$0$--$1$ loss, and vanishes for $m\ge1$.}
+\label{rkhs:fig:hinge}
+\end{minipage}\medskip
+
+\noindent For fixed
+$b$, the objective has the form of \cref{rkhs:thm:representer}, with
+$L(u)=\frac1n\sum_i\max(0,1-y_i(u_i+b))$ and $\Omega(t)=\lambda t^2$; so
+$f=\sum_i\alpha_ik_{x_i}$, and the problem
 becomes a convex quadratic program in $(\alpha,b)$. Its Lagrangian dual
 (Schölkopf \& Smola, Chapter~7; Suzuki, Section~4.3) shows that one can take
 $\alpha_i=\beta_iy_i$ with $0\le\beta_i\le\frac1{2n\lambda}$, and that
 $\beta_i=0$ for every point classified with margin $y_i(f(x_i)+b)>1$: only
 the \emph{support vectors}, the points on or inside the margin, enter the
-classifier $x\mapsto\operatorname{sign}(f(x)+b)$. For fixed $b$, a minimiser
+classifier $x\mapsto\operatorname{sign}(f(x)+b)$.
+
+
+\emph{Existence of a minimiser.} For fixed $b$, a minimiser
 in $H$ exists by \cref{weak-topologies:thm:minimiser}: the objective is convex,
-continuous and coercive in $f$. If both labels occur, a minimiser in $(f,b)$
-exists by the same theorem on the Hilbert space $H\times\R$: with
-$C=\max_i\sqrt{k(x_i,x_i)}$, a point whose label has the sign opposite to
-that of $b$ contributes at least $(1+\abs b-C\norm f)/n$, so the objective is
-at least $(1+\abs b-C\norm f)/n+\lambda\norm f^2$, which tends to $\infty$ as
-$\norm f+\abs b\to\infty$.
+continuous and coercive in $f$ (it is at least $\lambda\norm f^2$). If both
+labels occur, a minimiser in $(f,b)$
+exists by the same theorem on the Hilbert space $H\times\R$. To see that
+the objective is coercive there, let $C=\max_i\sqrt{k(x_i,x_i)}$, so that
+$\abs{f(x_i)}\le C\norm f$, and choose a data point whose label $y_i$ has
+the sign opposite to that of $b$ (any point if $b=0$). For this point
+$y_ib=-\abs b$, so its hinge loss is at least
+$1-y_i(f(x_i)+b)=1+\abs b-y_if(x_i)\ge1+\abs b-C\norm f$. Hence the
+objective is at least $(1+\abs b-C\norm f)/n+\lambda\norm f^2$, which tends
+to $\infty$ as $\norm f+\abs b\to\infty$.
 
 % =====================================================================
 \section{Embedding probability distributions}
@@ -412,15 +773,54 @@ $\norm f+\abs b\to\infty$.
 Let $E$ be a measurable space, $k$ a bounded measurable positive definite
 kernel whose RKHS $H$ consists of measurable functions, and $P$ a probability
 measure on $E$. For $f\in H$,
-$\abs{f(x)}\le\norm f\sqrt{k(x,x)}\le\norm fC$ with
-$C=\sup_x\sqrt{k(x,x)}$,
-so $f\mapsto\mathbb E_Pf=\int f\,dP$ is a bounded linear functional on $H$. By
+$\abs{f(x)}\le\norm f\sqrt{k(x,x)}\le C\norm f$ with
+$C=\sup_x\sqrt{k(x,x)}$; so $f$ is bounded, and
+$\abs{\int f\,dP}\le C\norm f$: the map
+$f\mapsto\mathbb E_Pf=\int f\,dP$ is a bounded linear functional on $H$. By
 Riesz--Fréchet there is a unique $\mu_P\in H$, the \emph{kernel mean
 embedding} of $P$, with
 \[
-  \mathbb E_P f=\inner f{\mu_P}_H\quad(f\in H),\qquad
-  \mu_P(x)=\inner{\mu_P}{k_x}=\mathbb E_{X\sim P}\,k(X,x).
+  \mathbb E_P f=\inner f{\mu_P}_H\qquad(f\in H).
 \]
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=5cm, axis lines=left, xmin=0, xmax=1.02,
+  ymin=0, ymax=0.75, xtick={0,0.25,0.5,0.75,1}, ytick={0,0.25,0.5},
+  xlabel={$x$}, samples=200, domain=0:1,
+  legend style={draw=none, font=\small, at={(1.02,0.5)}, anchor=west},
+  legend cell align=left]
+  \addplot[thick, bookaccent]
+    {(exp(-(x-0.2)^2/0.0128)+exp(-(x-0.3)^2/0.0128)
+      +exp(-(x-0.45)^2/0.0128))/3};
+  \addplot[thick, bookexample]
+    {(exp(-(x-0.5)^2/0.0128)+exp(-(x-0.7)^2/0.0128)
+      +exp(-(x-0.8)^2/0.0128))/3};
+  \addplot[only marks, mark=*, mark size=1.6pt, bookaccent]
+    coordinates {(0.2,0) (0.3,0) (0.45,0)};
+  \addplot[only marks, mark=square*, mark size=1.6pt, bookexample]
+    coordinates {(0.5,0) (0.7,0) (0.8,0)};
+  \legend{{$\mu_P$},{$\mu_Q$},{sample of $P$},{sample of $Q$}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Kernel mean embeddings for the Gaussian kernel with
+$\sigma=0.08$, plotted from the formula
+$\mu_P=\frac13\sum_ik_{a_i}$. Blue: the empirical distribution $P$ of the
+three points $0.2$, $0.3$, $0.45$ (blue discs on the axis) and its embedding
+$\mu_P$, the average of three Gaussian bumps. Orange: the same for the three
+points $0.5$, $0.7$, $0.8$ (orange squares) and $\mu_Q$. The maximum mean
+discrepancy of \cref{rkhs:def:mmd} is the distance between the two curves,
+measured in the norm of $H$.}
+\label{rkhs:fig:embedding}
+\end{minipage}\medskip
+
+The element $\mu_P$ is a function on $E$, and its values are obtained by
+taking $f=k_x$:
+$\mu_P(x)=\inner{\mu_P}{k_x}=\mathbb E_Pk_x=\mathbb E_{X\sim P}\,k(X,x)$. In
+words, $\mu_P$ is the average of the functions $k_X$ when $X$ is drawn from
+$P$. For a point mass $P=\delta_a$, $\mu_P=k_a$; for the empirical
+distribution of a sample $a_1,\dots,a_m$,
+$\mu_P=\frac1m\sum_ik_{a_i}$ (\cref{rkhs:fig:embedding}).
+
 
 \begin{definition}[Maximum mean discrepancy]
 \label{rkhs:def:mmd}
@@ -438,23 +838,51 @@ where $X,X'\sim P$ and $Y,Y'\sim Q$ are independent.
 \end{proposition}
 
 \begin{proof}
-We have $\mathbb E_Pf-\mathbb E_Qf=\inner f{\mu_P-\mu_Q}$. By Cauchy--Schwarz
-its supremum over the unit ball is at most $\norm{\mu_P-\mu_Q}$, and the
-value $\norm{\mu_P-\mu_Q}$ is attained at $f=(\mu_P-\mu_Q)/
-\norm{\mu_P-\mu_Q}$ (if $\mu_P\ne\mu_Q$). Next,
-$\inner{\mu_P}{\mu_Q}=\mathbb E_P\mu_Q=\mathbb E_{X\sim P}\mathbb E_{Y\sim Q}
-k(Y,X)=\mathbb E\,k(X,Y)$, by Fubini's theorem (\emph{Measure Theory},
-Chapter~8; $k$ is bounded and measurable on $E\times E$) and the symmetry of
-$k$; the other terms of the expansion
+\emph{The norm.} By the definition of the embeddings,
+$\mathbb E_Pf-\mathbb E_Qf=\inner f{\mu_P}-\inner f{\mu_Q}
+=\inner f{\mu_P-\mu_Q}$. The supremum of $\inner fv$ over $\norm f\le1$ is
+$\norm v$ (the norm as a supremum, after \cref{inner-products:thm:cs}; no
+absolute value is needed, since $-f$ is in the unit ball with $f$). With
+$v=\mu_P-\mu_Q$ this is the first formula.
+
+\emph{The closed form.} Expanding the square,
 \[
   \norm{\mu_P-\mu_Q}^2=\inner{\mu_P}{\mu_P}+\inner{\mu_Q}{\mu_Q}
-  -2\inner{\mu_P}{\mu_Q}
+  -2\inner{\mu_P}{\mu_Q} .
 \]
-are computed in the same way.
+By the defining property of $\mu_P$, applied to the function $f=\mu_Q$, and
+then the formula for the values of $\mu_Q$,
+\[
+  \inner{\mu_Q}{\mu_P}=\mathbb E_P\mu_Q=\mathbb E_{X\sim P}\bigl[\mu_Q(X)\bigr]
+  =\mathbb E_{X\sim P}\,\mathbb E_{Y\sim Q}\,k(Y,X)=\mathbb E\,k(X,Y) ,
+\]
+where the last step uses the symmetry of $k$ and Fubini's theorem
+(\emph{Measure Theory}, Chapter~8; $k$ is bounded and measurable on
+$E\times E$) to write the iterated integral as an expectation over the
+independent pair $(X,Y)$. The same computation with $Q$ replaced by $P$
+gives $\inner{\mu_P}{\mu_P}=\mathbb E\,k(X,X')$, and with $P$ replaced by
+$Q$, $\inner{\mu_Q}{\mu_Q}=\mathbb E\,k(Y,Y')$.
 \end{proof}
 
-The closed form can be estimated from samples by averaging $k$ over pairs of
-points, which gives a two-sample test and a training objective for
+With numbers: for two point masses $P=\delta_a$, $Q=\delta_b$ on $\R^d$ and
+the Gaussian kernel, the closed form gives
+\[
+  \operatorname{MMD}(\delta_a,\delta_b)^2=k(a,a)+k(b,b)-2k(a,b)
+  =2-2e^{-\norm{a-b}^2/2\sigma^2} ,
+\]
+which is $0$ for $a=b$, close to $\norm{a-b}^2/\sigma^2$ for $\norm{a-b}$
+much smaller than $\sigma$, and never more than $2$: at the scale $\sigma$
+the MMD measures how far apart the two points are, and beyond it all pairs
+of points look equally different. For samples $a_1,\dots,a_m$ of $P$ and
+$b_1,\dots,b_n$ of $Q$, the squared MMD of the two empirical distributions
+is
+\[
+  \frac1{m^2}\sum_{i,j}k(a_i,a_j)+\frac1{n^2}\sum_{i,j}k(b_i,b_j)
+  -\frac2{mn}\sum_{i,j}k(a_i,b_j) ,
+\]
+an average of $k$ over pairs of points. This estimate of
+$\operatorname{MMD}(P,Q)^2$ gives a two-sample test and a training objective
+for
 generative models. Whether $\operatorname{MMD}(P,Q)=0$ forces $P=Q$ depends on
 the kernel: it does for \emph{characteristic} kernels, such as the Gaussian
 kernel on $\R^d$ (Suzuki, Example~82), but not for the linear kernel, whose MMD
@@ -476,9 +904,15 @@ finite positive Borel measure $\Lambda$ on $\R^d$ with
 $\varphi(z)=\int_{\R^d}e^{i\omega^\top z}\,d\Lambda(\omega)$.
 \end{theorem}
 
-We use only the easy direction: if $\varphi$ has this form, then
+We use only the easy direction. If $\varphi$ has this form, then
+$\varphi(x-y)$ is symmetric because $\varphi$ is even, and, as
+$e^{i\omega^\top(x_i-x_j)}=e^{i\omega^\top x_i}\,\overline{e^{i\omega^\top
+x_j}}$,
 \[
-  \sum_{i,j}c_ic_j\varphi(x_i-x_j)=\int\Bigl|\sum_ic_ie^{i\omega^\top x_i}
+  \sum_{i,j}c_ic_j\varphi(x_i-x_j)
+  =\int\sum_{i,j}c_ie^{i\omega^\top x_i}\,\overline{c_je^{i\omega^\top x_j}}
+  \,d\Lambda(\omega)
+  =\int\Bigl|\sum_ic_ie^{i\omega^\top x_i}
   \Bigr|^2d\Lambda(\omega)\ge0 .
 \]
 The converse, whose proof uses the Fourier transform of measures, is in
@@ -488,20 +922,40 @@ function. For the Gaussian kernel, $\Lambda$ is the Gaussian $N(0,\sigma^{-2}I)$
 (\cref{rkhs:exr:rff}); for the Laplacian kernel in dimension one, it is a
 Cauchy distribution (\cref{rkhs:ex:kernels}~(d)).
 
-Since $\varphi$ is real and even, with $\varphi(0)=1$,
-$\varphi(x-y)=\mathbb E_\omega\cos(\omega^\top(x-y))$, and with $b$ uniform
-on $[0,2\pi]$ and independent of $\omega$,
+\paragraph{Random Fourier features.} Suppose $\varphi(0)=1$, so that
+$\Lambda$ is a probability measure and
+$\varphi(z)=\mathbb E_\omega e^{i\omega^\top z}$ for $\omega\sim\Lambda$. As
+$\varphi$ is real, taking real parts gives
+$\varphi(x-y)=\mathbb E_\omega\cos(\omega^\top(x-y))$. Now let $b$ be
+uniform on $[0,2\pi]$ and independent of $\omega$. By the identity
+$2\cos u\cos v=\cos(u-v)+\cos(u+v)$ with $u=\omega^\top x+b$ and
+$v=\omega^\top y+b$,
+\[
+  2\cos(\omega^\top x+b)\cos(\omega^\top y+b)
+  =\cos\bigl(\omega^\top(x-y)\bigr)+\cos\bigl(\omega^\top(x+y)+2b\bigr) ,
+\]
+and the average over $b$ of the last term is
+$\frac1{2\pi}\int_0^{2\pi}\cos(c+2b)\,db=0$ for every constant $c$.
+Therefore
 \[
   \varphi(x-y)=\mathbb E\bigl[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)\bigr].
 \]
-\emph{Random Fourier features} draw $(\omega_j,b_j)$, $j=1,\dots,D$, and use
+\emph{Random Fourier features} draw independent pairs $(\omega_j,b_j)$,
+$j=1,\dots,D$, and use
 the explicit feature map
-$z(x)=\sqrt{2/D}\,(\cos(\omega_j^\top x+b_j))_{j\le D}$,
-for which $z(x)^\top z(y)$ is an unbiased Monte Carlo estimate of $k(x,y)$:
-it is the mean of $D$ independent terms $2\cos(\omega_j^\top x+b_j)
-\cos(\omega_j^\top y+b_j)$, bounded by $2$ in absolute value, so its
-variance is at most $\frac4D$ and its standard deviation at most
-$\frac2{\sqrt D}$. A linear method on these $D$ features
+$z(x)=\sqrt{2/D}\,(\cos(\omega_j^\top x+b_j))_{j\le D}\in\R^D$,
+for which
+\[
+  z(x)^\top z(y)=\frac1D\sum_{j=1}^D2\cos(\omega_j^\top x+b_j)
+  \cos(\omega_j^\top y+b_j)
+\]
+is an unbiased Monte Carlo estimate of $k(x,y)$:
+it is the mean of $D$ independent terms, each of expectation $k(x,y)$ and
+bounded by $2$ in absolute value, hence of variance at most $4$; so the
+variance of $z(x)^\top z(y)$ is at most $\frac4D$ and its standard
+deviation at most
+$\frac2{\sqrt D}$ (for $D=400$, at most $0.1$). A linear method on these $D$
+features
 approximates the kernel method at a cost linear, rather than cubic, in the
 number of data points.
 
