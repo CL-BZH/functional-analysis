@@ -47,12 +47,8 @@ their results instead of proving them again:
 - [*Measure theory*](https://github.com/CL-BZH/measure-theory): the
   Lebesgue integral and the spaces $L^p$.
 
-**Status: drafted and independently checked.** All chapters, the
-solutions and both reading guides are written, and an independent check
-(separate from the writing) has been made and its corrections applied;
-they have not yet been checked by the author. The status
-column below says, for each chapter, whether it is *planned*, *drafted*
-(written, not yet checked) or *reviewed* (checked by the author).
+**Status.** All chapters, the solutions and both reading guides are
+complete (*drafted* in the table below). The text may still be revised.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
