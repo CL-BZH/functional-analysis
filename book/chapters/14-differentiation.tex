@@ -597,7 +597,7 @@ and the vector representing $f'(x)$ for $\inner\cdot\cdot_M$ is unique.
 \begin{example*}[Two gradients of the same function]
 \pagelabel{differentiation:ex:two-gradients}
 On $\R^2$ let $f(x)=\frac12(x_1^2+4x_2^2)=\frac12\inner{Mx}x$ with
-$M=\begin{pmatrix}1&0\\0&4\end{pmatrix}$; the minimiser of $f$ is the
+$M=\begin{bmatrix}1&0\\0&4\end{bmatrix}$; the minimiser of $f$ is the
 point $0$. For the
 Euclidean inner product, $f'(x)h=x_1h_1+4x_2h_2$, so $\nabla f(x)=Mx=
 (x_1,4x_2)$. For the inner product $\inner xy_M=x_1y_1+4x_2y_2$, the
@@ -832,7 +832,7 @@ the layer.
 \begin{example*}[Backpropagation with numbers]
 \pagelabel{differentiation:ex:backprop}
 Take $x_0=(1,2)\in\R^2$, a linear layer $f_1(x)=Wx$ with
-$W=\begin{pmatrix}1&-1\\2&0\end{pmatrix}$, the entrywise square
+$W=\begin{bmatrix}1&-1\\2&0\end{bmatrix}$, the entrywise square
 $f_2(u)=(u_1^2,u_2^2)$, and the loss $\ell(v)=\frac12\norm{v-y}^2$ with
 $y=(0,3)$.
 
@@ -843,11 +843,11 @@ $\ell(x_2)=\frac12(1^2+1^2)=1$.
 $f_2$ at $u$ is the diagonal matrix $\operatorname{diag}(2u_1,2u_2)$, equal
 to its transpose; at $u=x_1$ it is $\operatorname{diag}(-2,4)$, so
 $g_1=(-2\cdot1,\,4\cdot1)=(-2,4)$. The derivative of $f_1$ is $W$, with
-adjoint $W^\top=\begin{pmatrix}1&2\\-1&0\end{pmatrix}$, so
+adjoint $W^\top=\begin{bmatrix}1&2\\-1&0\end{bmatrix}$, so
 \[
   g_0=W^\top g_1=(-2+8,\ 2+0)=(6,2),\qquad
-  \nabla_W=g_1x_0^\top=\begin{pmatrix}-2\\4\end{pmatrix}
-  \begin{pmatrix}1&2\end{pmatrix}=\begin{pmatrix}-2&-4\\4&8\end{pmatrix}.
+  \nabla_W=g_1x_0^\top=\begin{bmatrix}-2\\4\end{bmatrix}
+  \begin{bmatrix}1&2\end{bmatrix}=\begin{bmatrix}-2&-4\\4&8\end{bmatrix}.
 \]
 \emph{Check.} Directly, for an input $(a,b)$, $f_1(a,b)=(a-b,2a)$ and
 $\ell(F(a,b))=\frac12\bigl((a-b)^4+(4a^2-3)^2\bigr)$, with partial
@@ -1402,8 +1402,8 @@ of $f(0)$, on any neighbourhood of $0$.}
         $n$, which is not in $\ell^2$.
   \item \emph{The conclusion is local.} On $\R^2$,
         $f(x,y)=(e^x\cos y,e^x\sin y)$ has Jacobian matrix
-        $\begin{pmatrix}e^x\cos y&-e^x\sin y\\e^x\sin y&e^x\cos y
-        \end{pmatrix}$ of determinant $e^{2x}\ne0$, so $f'$ is invertible
+        $\begin{bmatrix}e^x\cos y&-e^x\sin y\\e^x\sin y&e^x\cos y
+        \end{bmatrix}$ of determinant $e^{2x}\ne0$, so $f'$ is invertible
         at every point, and $f$ is locally invertible near every point.
         Yet $f(x,y+2\pi)=f(x,y)$: $f$ is not injective on $\R^2$.
 \end{itemize}

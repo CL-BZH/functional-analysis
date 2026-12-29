@@ -128,6 +128,7 @@ in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
 
 | Symbol | Macro | Meaning |
 |---|---|---|
+| $(3,1)$ versus $\begin{bmatrix}3\\1\end{bmatrix}$ | `bmatrix`, `bsmallmatrix` | a tuple (vector or point given by numbers): round brackets, commas; a matrix: square brackets, no commas. A vector has a column, it is not one: no transposed tuple, a column of numbers only in a product of matrices |
 | $\mathbb K$ | `\K` | the scalar field, $\mathbb R$ or $\mathbb C$ |
 | $\lVert x\rVert$, $\langle x, y\rangle$ | `\norm`, `\inner` | norm, inner product |
 | $B(x; r)$, $B[x; r]$ | `\ball{x}{r}`, `\cball{x}{r}` | open and closed balls |

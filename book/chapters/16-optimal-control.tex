@@ -37,9 +37,10 @@ ch:optimisation}; the Picard--Lindelöf theorem and the Bellman equation
 
 
 In this chapter $t$ is the time, and a prime on a function of $t$ denotes
-its derivative with respect to $t$: $x'(t)=\frac{dx}{dt}(t)$. Vectors of
-$\R^n$ are columns, $\norm\cdot$ is the Euclidean norm, $z^\top$ is the
-transpose of $z$, and $\inner yz=y^\top z$.
+its derivative with respect to $t$: $x'(t)=\frac{dx}{dt}(t)$. In a product
+with matrices, a vector $z\in\R^n$ stands for its column, the $n\times1$
+matrix with the same entries, and $z^\top$ is the transpose of this column.
+$\norm\cdot$ is the Euclidean norm, and $\inner yz=y^\top z$.
 
 % =====================================================================
 \section{Linear control systems and controllability}
@@ -208,17 +209,18 @@ describe the condition $L_T^*z=0$ in three equivalent ways.
         $A^k$ with $k\ge n$. So $z^\top A^kB=0$ for $k<n$ implies the same
         for all $k$.
 \end{itemize}
-The last condition says that $z$ is orthogonal to every column of the
-matrix $K=[B\ AB\ \cdots\ A^{n-1}B]$. Hence $\Ker L_T^*$ is the orthogonal
-complement of the column space of $K$, and $L_T^*$ is injective iff the
-columns of $K$ span $\R^n$, that is, iff $K$ has rank $n$.
+The last condition says that $z^\top K=0$ for the matrix
+$K=[B\ AB\ \cdots\ A^{n-1}B]$, that is, $\inner{Kw}z=z^\top Kw=0$ for every
+$w\in\R^{nm}$. Hence $\Ker L_T^*$ is the orthogonal complement of
+$\Ran K\subseteq\R^n$, and $L_T^*$ is injective iff $\Ran K=\R^n$, that is, iff
+$K$ has rank $n$.
 
 Condition (iii) does not involve $T$; therefore neither do (i) and (ii).
 \end{proof}
 
 \begin{intuition}
-The columns of $B$ are the directions in which the control pushes the state
-directly; the columns of $AB$ are the directions reached when the dynamics
+The columns of $B$ give the directions in which the control pushes the state
+directly; the columns of $AB$ give the directions reached when the dynamics
 $A$ acts on those; and so on. The system is controllable when these
 directions together span the state space. A vector $z$ orthogonal to all of
 them is a direction that no control can influence: $z^\top x(t)$ evolves as
@@ -229,14 +231,14 @@ control, as \cref{optimal-control:ex:double-integrator} shows.
 
 \begin{pitfall}[A system that is not controllable]
 \label{optimal-control:pit:uncontrollable}
-For $A=\begin{pmatrix}1&0\\0&2\end{pmatrix}$ and
-$B=\begin{pmatrix}1\\0\end{pmatrix}$, the system is $x_1'=x_1+u$,
+For $A=\begin{bmatrix}1&0\\0&2\end{bmatrix}$ and
+$B=\begin{bmatrix}1\\0\end{bmatrix}$, the system is $x_1'=x_1+u$,
 $x_2'=2x_2$: the control does not enter the second equation, and
 $x_2(t)=e^{2t}x_2(0)$ whatever $u$ is. Kalman's matrix is
-$[B\ AB]=\begin{pmatrix}1&1\\0&0\end{pmatrix}$, of rank $1<2$, and
-$z=(0,1)^\top$ is orthogonal to its columns. With
-$B=\begin{pmatrix}1\\1\end{pmatrix}$ instead,
-$[B\ AB]=\begin{pmatrix}1&1\\1&2\end{pmatrix}$ has rank $2$: one input
+$[B\ AB]=\begin{bmatrix}1&1\\0&0\end{bmatrix}$, of rank $1<2$, and
+$z=(0,1)$ satisfies $z^\top[B\ AB]=0$. With
+$B=\begin{bmatrix}1\\1\end{bmatrix}$ instead,
+$[B\ AB]=\begin{bmatrix}1&1\\1&2\end{bmatrix}$ has rank $2$: one input
 controls both coordinates, because the two coordinates respond to it at
 different rates (\cref{optimal-control:exr:uncontrollable}).
 \end{pitfall}
@@ -290,33 +292,33 @@ $L_T^+=L_T^*(L_TL_T^*)^{-1}$ for an operator that is onto.
 A mass moves on a line under a force $u$: with $x_1$ the position and
 $x_2$ the velocity, $x_1'=x_2$ and $x_2'=u$, that is,
 \[
-  A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
-  B=\begin{pmatrix}0\\1\end{pmatrix},\qquad
-  AB=\begin{pmatrix}1\\0\end{pmatrix}.
+  A=\begin{bmatrix}0&1\\0&0\end{bmatrix},\qquad
+  B=\begin{bmatrix}0\\1\end{bmatrix},\qquad
+  AB=\begin{bmatrix}1\\0\end{bmatrix}.
 \]
-\emph{Controllability.} $[B\ AB]=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ has
+\emph{Controllability.} $[B\ AB]=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ has
 rank $2$: the system is controllable, although the force acts directly
 only on the velocity.
 
 \emph{The Gramian.} As $A^2=0$, the series of the exponential stops:
-$e^{sA}=I+sA=\begin{pmatrix}1&s\\0&1\end{pmatrix}$, and
-$e^{sA}B=\begin{pmatrix}s\\1\end{pmatrix}$. So
+$e^{sA}=I+sA=\begin{bmatrix}1&s\\0&1\end{bmatrix}$, and
+$e^{sA}B=\begin{bmatrix}s\\1\end{bmatrix}$. So
 \[
-  W_T=\int_0^T\begin{pmatrix}s\\1\end{pmatrix}\begin{pmatrix}s&1
-  \end{pmatrix}ds=\int_0^T\begin{pmatrix}s^2&s\\s&1\end{pmatrix}ds
-  =\begin{pmatrix}T^3/3&T^2/2\\T^2/2&T\end{pmatrix} .
+  W_T=\int_0^T\begin{bmatrix}s\\1\end{bmatrix}\begin{bmatrix}s&1
+  \end{bmatrix}ds=\int_0^T\begin{bmatrix}s^2&s\\s&1\end{bmatrix}ds
+  =\begin{bmatrix}T^3/3&T^2/2\\T^2/2&T\end{bmatrix} .
 \]
 Its determinant is $\frac{T^4}3-\frac{T^4}4=\frac{T^4}{12}$, so
 \[
-  W_T^{-1}=\frac{12}{T^4}\begin{pmatrix}T&-T^2/2\\-T^2/2&T^3/3\end{pmatrix}.
+  W_T^{-1}=\frac{12}{T^4}\begin{bmatrix}T&-T^2/2\\-T^2/2&T^3/3\end{bmatrix}.
 \]
-\emph{From rest at $0$ to rest at $1$.} Here $x_0=(0,0)^\top$ and
-$x_f=(1,0)^\top$, so $y=x_f-e^{TA}x_0=(1,0)^\top$ and
+\emph{From rest at $0$ to rest at $1$.} Here $x_0=(0,0)$ and
+$x_f=(1,0)$, so $y=x_f-e^{TA}x_0=(1,0)$ and
 \[
-  W_T^{-1}y=\frac{12}{T^4}\begin{pmatrix}T\\-T^2/2\end{pmatrix}
-  =\begin{pmatrix}12/T^3\\-6/T^2\end{pmatrix},\qquad
-  B^\top e^{(T-s)A^\top}=\begin{pmatrix}0&1\end{pmatrix}
-  \begin{pmatrix}1&0\\T-s&1\end{pmatrix}=\begin{pmatrix}T-s&1\end{pmatrix}.
+  W_T^{-1}y=\frac{12}{T^4}\Bigl(T,-\frac{T^2}2\Bigr)
+  =\Bigl(\frac{12}{T^3},-\frac6{T^2}\Bigr),\qquad
+  B^\top e^{(T-s)A^\top}=\begin{bmatrix}0&1\end{bmatrix}
+  \begin{bmatrix}1&0\\T-s&1\end{bmatrix}=\begin{bmatrix}T-s&1\end{bmatrix}.
 \]
 By \cref{optimal-control:prop:min-energy} the cheapest control is the
 force
@@ -387,7 +389,7 @@ Chapter~10). The \emph{cost} of the control $u$ is
 with $F\colon\R^n\times\R^m\times[0,T]\to\R$ of class $\Cont^1$, and we
 minimise $I$ over $u\in\Cont([0,T],\R^m)$ (with the supremum norm). The
 derivatives $F_x$ and $F_u$ of the real function $F$ with respect to its
-first two slots are \emph{row} vectors (linear functionals), so that
+first two slots are rows (matrices of linear functionals), so that
 $F_x\,h$ and $F_u\,v$ are numbers. The \emph{Hamiltonian} is
 \[
   H(x,u,p,t)=F(x,u,t)+p^\top f(x,u),\qquad p\in\R^n .
@@ -519,8 +521,9 @@ optimal control, with state $x^*$ and costate $p^*$, then
 \end{theorem}
 
 In the statement, $\partial_xH=F_x+p^\top f_x$ and
-$\partial_uH=F_u+p^\top f_u$ are row vectors, and the adjoint equation is
-written for the column vector $p$ (so that $-\partial_xH$ is transposed);
+$\partial_uH=F_u+p^\top f_u$ are rows, and the adjoint equation is
+written for the vector $p$, that is, for its column (so that $-\partial_xH$ is
+transposed);
 the star in $u^*$ marks optimality.
 
 \begin{proof}
@@ -1070,9 +1073,9 @@ control theory; Sasane's Section~2.4 has the exponential of an operator.
 
 \begin{exercise}[An uncontrollable system]
 \label{optimal-control:exr:uncontrollable}
-For $A=\operatorname{diag}(1,2)$ and $B=(1,0)^\top$, show that the system is not
+For $A=\operatorname{diag}(1,2)$ and $B=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$, show that the system is not
 controllable, and find the set of states reachable from $0$. What if
-$B=(1,1)^\top$?
+$B=\begin{bsmallmatrix}1\\1\end{bsmallmatrix}$?
 \end{exercise}
 
 \begin{exercise}[A scalar regulator]
