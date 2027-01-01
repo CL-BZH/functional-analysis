@@ -3,17 +3,21 @@
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:not-rkhs}
-Let $f_n$ be the continuous tent function equal to $1$ at $\frac12$, to $0$
+For $n\ge2$, let $f_n$ be the continuous tent function equal to $1$ at
+$\frac12$, to $0$
 outside $(\frac12-\frac1n,\frac12+\frac1n)$, and linear in between. Then
-$f_n(\frac12)=1$ while $\norm{f_n}_2^2\le\frac2n\to0$. So evaluation at
+$f_n(\frac12)=1$ while $\norm{f_n}_2^2\le\frac2n\to0$, because
+$0\le f_n\le1$ and $f_n$ vanishes outside an interval of length $\frac2n$. So
+evaluation at
 $\frac12$ is not bounded for the $L^2$ norm on $\Cont[0,1]$. If an RKHS on
 $[0,1]$ with the $L^2$ norm contained $\Cont[0,1]$, the restriction of the
 continuous evaluation at $\frac12$ to $\Cont[0,1]$ would be continuous.
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:uniform}
-$C=\sup_x\sqrt{k(x,x)}$ is finite, $k$ being continuous on the compact
-$E\times E$. Each $k_x=k(x,\cdot)$ is continuous, so every $f\in H_0=
+The number $C=\sup_x\sqrt{k(x,x)}$ is finite, because $x\mapsto k(x,x)$ is
+continuous on the compact space $E$. Each $k_x=k(x,\cdot)$ is continuous, so
+every $f\in H_0=
 \spn\{k_x\}$ is continuous. For $f\in H_k$,
 $\abs{f(x)}=\abs{\inner f{k_x}}\le\norm f\sqrt{k(x,x)}\le C\norm f$, so
 $\norm f_\infty\le C\norm f_{H_k}$. If $f_n\in H_0$ and $f_n\to f$ in $H_k$
@@ -23,7 +27,8 @@ inclusion $H_k\to\Cont(E)$ is then linear with norm at most $C$.
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:ridge}
-Write $\mathbf x=(x_1,\dots,x_n)$. Then $K=\mathbf x\mathbf x^\top$ and
+Write $\mathbf x=(x_1,\dots,x_n)$; in products of matrices the letter stands
+for the column of $\mathbf x$. Then $K=\mathbf x\mathbf x^\top$ and
 $\kappa(x)=x\mathbf x$, so
 $f(x)=x\,\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda I)^{-1}y$. From
 $\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda I)=(\mathbf x^\top\mathbf x+
@@ -45,11 +50,19 @@ With the Frobenius inner product $\inner PQ=\operatorname{tr}(P^\top Q)$,
   =(a_i^\top a_j)\operatorname{tr}(b_ib_j^\top)=(a_i^\top a_j)(b_i^\top b_j)
   =(A\circ B)_{ij},
 \]
-so $A\circ B$ is a Gram matrix, hence positive semidefinite. Consequently the
-product of two positive definite kernels is positive definite (apply this to
-the Gram matrices on $x_1,\dots,x_n$). Then $(x^\top y)^m$ is positive definite
-for every $m$, so is $\exp(2\gamma x^\top y)=\sum_m\frac{(2\gamma)^m}{m!}(x^\top
-y)^m$ as a pointwise limit of positive combinations, and so is
+so $A\circ B$ is a Gram matrix, hence positive semidefinite (the computation
+of Proposition~\ref*{book-rkhs:prop:feature}).
+
+Let $k_1$, $k_2$ be positive definite kernels and $x_1,\dots,x_n$ points. Their
+matrices $[k_1(x_i,x_j)]$ and $[k_2(x_i,x_j)]$ are positive semidefinite, hence
+Gram matrices of vectors $a_i$ and $b_i$, as recalled in the exercise; so their
+entrywise product is positive semidefinite, and the kernel $k_1k_2$ is positive
+definite.
+
+By induction, $(x^\top y)^m$ is positive definite
+for every $m\ge0$ (for $m=0$ it is the constant kernel $1$); so is $\exp(2\gamma
+x^\top y)=\sum_m\frac{(2\gamma)^m}{m!}(x^\top
+y)^m$ as a pointwise limit of combinations with coefficients $\ge0$, and so is
 $e^{-\gamma\norm x^2}e^{2\gamma x^\top y}e^{-\gamma\norm y^2}=e^{-\gamma
 \norm{x-y}^2}$ (Proposition~\ref*{book-rkhs:prop:closure}~(iv)).
 
@@ -57,9 +70,11 @@ $e^{-\gamma\norm x^2}e^{2\gamma x^\top y}e^{-\gamma\norm y^2}=e^{-\gamma
 \solution{rkhs:exr:rff}
 For $\omega\sim N(0,\sigma^{-2}I_d)$ the coordinates $\omega_j$ are
 independent $N(0,\sigma^{-2})$, so
-$\mathbb Ee^{i\omega^\top z}=\prod_j\mathbb Ee^{iz_j\omega_j}$ (\measurebook{}, Theorem~14.21~(i), applied to real and imaginary parts and by
+$\mathbb Ee^{i\omega^\top z}=\prod_j\mathbb Ee^{iz_j\omega_j}$ (\measurebook{},
+Theorem~14.21~(i), applied to real and imaginary parts and by
 induction on $d$), and $\mathbb Ee^{iz_j\omega_j}=e^{-z_j^2/2\sigma^2}$, the
-characteristic function of $N(0,\sigma^{-2})$ at $z_j$ (\measurebook{}, Proposition~14.32). So
+characteristic function of $N(0,\sigma^{-2})$ at $z_j$ (\measurebook{},
+Proposition~14.32). So
 $\mathbb E e^{i\omega^\top z}=e^{-\norm z^2/2\sigma^2}$, which is real; so
 $\mathbb E\cos(\omega^\top z)=\operatorname{Re}\mathbb Ee^{i\omega^\top z}=
 e^{-\norm z^2/2\sigma^2}$. Next,
@@ -92,5 +107,7 @@ E\Phi(Y)}$, with $X\sim P$, $Y\sim Q$.
         \[
           \operatorname{MMD}(P,Q)^2=2\norm{m_P-m_Q}^2+\norm{M_P-M_Q}_F^2 .
         \]
-        It vanishes iff the means and second moments agree.
+        It vanishes if and only if the means and the second moments agree. For
+        instance, on $\R$, $N(0,1)$ and $N(0,4)$ have $M_P=1$ and $M_Q=4$, and
+        $\operatorname{MMD}(P,Q)=3$.
 \end{itemize}

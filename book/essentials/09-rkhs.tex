@@ -10,18 +10,22 @@ ridge regression; kernel mean embeddings compare distributions.}
 \begin{essdef}[3]{Positive definite kernel}{rkhs:def:kernel}
 Let $E$ be a set. A function $k\colon E\times E\to\R$ is a positive definite
 kernel if it is symmetric and $\sum_{i,j=1}^nc_ic_jk(x_i,x_j)\ge0$ for all
-$n$, $x_i\in E$ and $c_i\in\R$: every Gram matrix $(k(x_i,x_j))_{i,j}$ is
+$n$, $x_i\in E$ and $c_i\in\R$: every Gram matrix $[k(x_i,x_j)]_{i,j}$ is
 positive semidefinite.
+
+Then $k(x,x)\ge0$ and $k(x,y)^2\le k(x,x)\,k(y,y)$ (\bk{rkhs:prop:cs}).
 \end{essdef}
 
-\begin{essthm}[3]{Feature maps give kernels; building kernels}{rkhs:prop:feature}
+\begin{essthm}[3]{Feature maps give kernels; building
+kernels}{rkhs:prop:feature}
 If $E$ is a set, $F$ a real Hilbert space and $\Phi\colon E\to F$ any map,
 $k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ is a positive definite kernel on $E$.
-For positive definite kernels on $E$, non-negative combinations, pointwise
-limits, products (Schur), $f(x)k(x,y)f(y)$ for any $f\colon E\to\R$, and
-power series with non-negative coefficients of a kernel, converging on its
-range (for instance $\exp(k)$), are positive definite kernels
-(\bk{rkhs:prop:closure}).
+
+From positive definite kernels on $E$ one gets others
+(\bk{rkhs:prop:closure}): non-negative combinations; pointwise limits; products
+(Schur); $(x,y)\mapsto f(x)k(x,y)f(y)$ for any $f\colon E\to\R$; power series
+with non-negative coefficients of a kernel, converging at all its values (for
+instance $\exp(k)$).
 \end{essthm}
 
 \begin{essex}[3]{Standard kernels}{rkhs:ex:kernels}
@@ -37,22 +41,29 @@ theorem (\bk{rkhs:thm:bochner}). Here $\sigma>0$.
 \esssection{Reproducing kernel Hilbert spaces}
 
 \begin{essdef}[3]{RKHS, reproducing kernel}{rkhs:def:rkhs}
-A reproducing kernel Hilbert space (RKHS) on a set $E$ is a Hilbert space $H$
-of functions $E\to\R$ in which every evaluation $f\mapsto f(x)$, $x\in E$, is
+A reproducing kernel Hilbert space (RKHS) on a set $E$ is a real Hilbert space
+$H$ of functions $E\to\R$ in which every evaluation $f\mapsto f(x)$, $x\in E$,
+is
 continuous. By Riesz--Fréchet there is a unique $k_x\in H$ with $f(x)=\inner
-f{k_x}$ for all $f\in H$ (the reproducing property); $k(x,y)=\inner{k_x}{k_y}$
-is the reproducing kernel.
+f{k_x}$ for all $f\in H$ (the reproducing property). The reproducing kernel is
+$k\colon E\times E\to\R$, $k(x,y)=k_x(y)=\inner{k_x}{k_y}$.
+
+Convergence in $H$ implies pointwise convergence, since $\abs{f(x)-g(x)}\le
+\sqrt{k(x,x)}\norm{f-g}_H$, and the span of the functions $k_x$ is dense in $H$
+(\bk{rkhs:prop:four-facts}).
 \end{essdef}
 
 \begin{essex}[3]{RKHS and non-RKHS}{rkhs:ex:rkhs}
-$\R^n$ as functions on $\{1,\dots,n\}$ has kernel $\delta_{ij}$ (and $A^{-1}$
-for the inner product $x^\top Ay$, $A$ positive definite). In an RKHS with
+$\R^n$, as a space of functions on $\{1,\dots,n\}$, has the kernel
+$k(i,j)=\delta_{ij}$ (and $k(i,j)=(A^{-1})_{ij}$ for the inner product
+$x^\top Ay$, $A$ symmetric positive definite). In an RKHS with
 kernel $k$, the norm of evaluation at $x$ is $\sqrt{k(x,x)}$. $L^2[0,1]$ is
 not an RKHS: evaluation is not continuous for the $L^2$ norm. The absolutely
 continuous $f$ on $[0,1]$ with $f(0)=0$, $f'\in L^2$ and $\inner
 fg=\int_0^1f'g'$ form the RKHS of $\min(s,t)$; with $f(0)=f(1)=0$ as well, the
 kernel is $\min(s,t)-st$, the Brownian bridge (\bk{rkhs:ex:bridge}). If
-$(e_j)$ is an orthonormal basis of an RKHS, $k(x,y)=\sum_je_j(x)e_j(y)$.
+$(e_j)$ is an orthonormal basis, finite or a sequence, of an RKHS with kernel
+$k$, then $k(x,y)=\sum_je_j(x)e_j(y)$.
 \end{essex}
 
 \begin{essthm}[3]{Moore--Aronszajn}{rkhs:thm:moore-aronszajn}
@@ -75,9 +86,13 @@ any function and $\Omega\colon[0,\infty) \to\R$ strictly increasing. If
 $J(f)=L(f(x_1),\dots,f(x_n))+\Omega(\norm f_H)$ is not identically
 $+\infty$ on $H$, every minimiser of $J$ over $H$ has the form
 $f=\sum_i\alpha_ik_{x_i}$ with $\alpha_i\in\R$.
+
+A minimiser exists if $L$ has real values, is convex, continuous and bounded
+below, and $\Omega$ is convex and continuous (\bk{rkhs:prop:existence}).
 \end{essthm}
 
-\begin{essproof}[3]{Project onto the span of the $k_{x_i}$}{rkhs:thm:representer}
+\begin{essproof}[3]{Project onto the span of the
+$k_{x_i}$}{rkhs:thm:representer}
 In the setting of \bk{rkhs:thm:representer}, write $f\in H$ as $f=P_Mf+g$ with
 $M=\spn\{k_{x_1},\dots,k_{x_n}\}$, $P_M$ the orthogonal projection onto $M$
 and $g\perp M$. Then $f(x_i)=\inner f{k_{x_i}}=(P_Mf)(x_i)$, so the data term
@@ -88,7 +103,7 @@ strictly increasing: a minimiser has $g=0$.
 \begin{essthm}[3]{Kernel ridge regression}{rkhs:thm:krr}
 Let $H$ be an RKHS of real functions on a set $E$, with kernel $k$ and
 $k_x=k(x,\cdot)$, data $(x_i,y_i)\in E\times\R$ ($i\le n$), $y=(y_i)$ and
-$K=(k(x_i,x_j))$ the Gram matrix. For $\lambda>0$, $\min_{f\in
+$K=[k(x_i,x_j)]$ the Gram matrix. For $\lambda>0$, $\min_{f\in
 H}\sum_i(y_i-f(x_i))^2+\lambda\norm f_H^2$ has a unique solution
 $f=\sum_i\alpha_ik_{x_i}$ with $\alpha=(K+\lambda I)^{-1} y$. Its
 prediction at $x\in E$ is $\kappa(x)^\top(K+\lambda I)^{-1}y$, with
@@ -99,29 +114,42 @@ $\kappa(x)=(k(x_i,x))_i$.
 Let $H$ be an RKHS on a set $E$ with kernel $k$, and $\lambda>0$. For data
 $x_i\in E$ ($i\le n$) with labels $y_i\in\{-1,1\}$, the soft-margin SVM
 minimises $\frac1n\sum_i \max(0,1-y_i(f(x_i)+b))+\lambda\norm f_H^2$ over
-$f\in H$, $b\in\R$ (hinge loss). For fixed $b$ the representer theorem
+$f\in H$, $b\in\R$ (hinge loss). A minimiser exists (\bk{rkhs:prop:svm}).
+
+For fixed $b$ the representer theorem
 (\bk{rkhs:thm:representer}) gives $f=\sum_i\alpha_ik_{x_i}$, and the problem
-becomes a convex quadratic program in $(\alpha,b)$; by its dual only the
-support vectors, the points on or inside the margin, enter the classifier
-$\operatorname{sign}(f(x)+b)$.
+becomes a convex quadratic program in $\alpha$, $b$ and one more variable per
+data point, which replaces its hinge loss. By its dual, $f$ is a combination of
+the $k_{x_i}$ of the support vectors only, which satisfy
+$y_i(f(x_i)+b)\le1$. The classifier is
+$x\mapsto\operatorname{sign}(f(x)+b)$.
 \end{essex}
 
 \begin{essdef}[2]{Kernel mean embedding, MMD}{rkhs:def:mmd}
-Let $E$ be a measurable space, $k$ a bounded measurable positive definite
-kernel whose RKHS $H$ consists of measurable functions, and $P$, $Q$
-probability measures on $E$. The kernel mean embedding of $P$ is the
-unique $\mu_P\in H$ with $\mathbb E_Pf=\inner f{\mu_P}$ for all $f\in H$;
-$\mu_P(x)=\mathbb E_{X\sim P}k(X,x)$. $\operatorname{MMD}(P,Q)=\sup\{\mathbb
+Let $E$ be a measurable space, $k$ a bounded positive definite kernel on $E$,
+measurable on $E\times E$, $H$ its RKHS, and $P$, $Q$
+probability measures on $E$. The functions of $H$ are bounded and measurable.
+The kernel mean embedding of $P$ is the
+unique $\mu_P\in H$ with $\mathbb E_Pf=\inner f{\mu_P}$ for all $f\in H$; its
+values are $\mu_P(x)=\mathbb E_{X\sim P}k(X,x)$ (\bk{rkhs:prop:embedding}).
+
+The maximum mean discrepancy is $\operatorname{MMD}(P,Q)=\sup\{\mathbb
 E_Pf-\mathbb E_Qf:\norm f_H\le1\}=\norm{\mu_P-\mu_Q}_H$, and
-$\operatorname{MMD}^2=\mathbb Ek(X,X')+\mathbb Ek(Y,Y')-2\mathbb Ek(X,Y)$
-with $X,X'\sim P$, $Y,Y'\sim Q$ independent (\bk{rkhs:prop:mmd}).
+\[
+  \operatorname{MMD}(P,Q)^2=\mathbb E\,k(X,\tilde X)+\mathbb E\,k(Y,\tilde Y)
+  -2\,\mathbb E\,k(X,Y)
+\]
+with $X,\tilde X\sim P$, $Y,\tilde Y\sim Q$ independent (\bk{rkhs:prop:mmd}).
 \end{essdef}
 
 \begin{essthm}[2]{Bochner}{rkhs:thm:bochner}
-A continuous even $\varphi\colon\R^d\to\R$ defines a positive definite kernel
-$\varphi(x-y)$ on $\R^d$ if and only if $\varphi(z)=\int_{\R^d}
-e^{i\omega^\top z}\, d\Lambda(\omega)$ for a finite positive Borel measure
-$\Lambda$ on $\R^d$. When $\varphi(0)=1$, $\Lambda$ is a probability measure,
+For a continuous even $\varphi\colon\R^d\to\R$, the function
+$k(x,y)=\varphi(x-y)$ is a positive definite kernel on $\R^d$ if and only if
+there is a finite positive Borel measure $\Lambda$ on $\R^d$ with
+$\varphi(z)=\int_{\R^d}e^{i\omega^\top z}\,d\Lambda(\omega)$ for all $z$ (the
+book proves ``if'' and quotes ``only if'').
+
+When $\varphi(0)=1$, $\Lambda$ is a probability measure,
 and sampling $\omega$ from it gives random Fourier features
 (\exr{rkhs:exr:rff}).
 \end{essthm}
@@ -148,7 +176,9 @@ and sampling $\omega$ from it gives random Fourier features
         while $\abs{x-y}$ has non-negative values and is not one
         ($k(0,1)^2=1>k(0,0)k(1,1)=0$).
   \item The representer theorem locates the minimisers; it does not prove
-        that one exists.
+        that one exists. With one point, $k(x_1,x_1)=1$, $L(u)=-u$ and
+        $\Omega(t)=\frac t2$, the objective is $-\frac s2$ at
+        $f=s\,k_{x_1}$, $s>0$: there is no minimiser.
   \item The MMD of a poor kernel may not separate distributions: for the
         linear kernel on $\R^d$ it only sees the means
         (\exr{rkhs:exr:mmd}).
