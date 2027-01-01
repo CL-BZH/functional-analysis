@@ -299,7 +299,8 @@ $\norm x_\infty=1$, and $a_{i_0j}x_j=\abs{a_{i_0j}}$ for all $j$, so
 $(Ax)_{i_0}=\sum_j\abs{a_{i_0j}}=r$ and $\norm{Ax}_\infty\ge r$.
 
 With $\norm\cdot_2$ on both sides, the norm is the largest singular value
-of $A$ (\cref{ch:spectral-theorem}).
+of $A$ (\linalgbook{}, Theorem~11.8; for compact operators,
+\cref{spectral-theorem:thm:svd}).
 
 \emph{With numbers.} For
 $A=\begin{bmatrix}1&-2\\3&4\end{bmatrix}$, the column sums are
@@ -874,14 +875,20 @@ constant at most $\norm{W_L}\cdots\norm{W_1}$, if the same norm
 $\norm\cdot_p$ is used between the layers. This bound controls how far the
 output can
 move when the input is perturbed. It is one of the tools of certified
-robustness against adversarial perturbations, and Wasserstein GANs ask for a
-$1$-Lipschitz discriminator (the ``critic''). \emph{Spectral normalisation}
-divides each weight
-matrix by its operator norm for $\norm\cdot_2$ (its largest singular
-value), so that every layer, and hence the network, is $1$-Lipschitz.
+robustness against adversarial perturbations. Wasserstein GANs (M.~Arjovsky,
+S.~Chintala and L.~Bottou, ICML 2017) estimate a distance between two
+distributions that is a supremum over $1$-Lipschitz functions, and so ask for a
+discriminator (the ``critic'') with a controlled Lipschitz constant.
+
+\emph{Spectral normalisation} (T.~Miyato, T.~Kataoka, M.~Koyama and
+Y.~Yoshida, ICLR 2018) divides each weight matrix by its operator norm for
+$\norm\cdot_2$ (its largest singular value), so that every layer, and hence
+the network with the activations above, is $1$-Lipschitz for
+$\norm\cdot_2$.
 
 Operators between function spaces also appear directly: \emph{neural
-operators} learn maps such as $g\mapsto f$ in \cref{operators:ex:volterra},
+operators} (N.~Kovachki et al., \emph{J.\ Mach.\ Learn.\ Res.}~24, 2023)
+learn maps such as $g\mapsto f$ in \cref{operators:ex:volterra},
 from the data of an integral or differential equation to its solution.
 \end{mlthread}
 
@@ -891,15 +898,17 @@ from the data of an integral or differential equation to its solution.
 maps (2.2); in 2.3, the equivalence of continuity and boundedness
 (Theorem~2.6), integral operators (Example~2.10), the normed space
 $\Lin(X,Y)$ (Theorem~2.7 for the operator norm, Theorem~2.8 for
-completeness) and strong and weak convergence of operators (Examples~2.14,
-2.15); in 2.4, composition, invertibility, the Neumann series
-(Theorem~2.9), the exponential (Theorem~2.10) and the diagonal operator
-(Exercise~2.20). His notation $\mathrm{CL}(X,Y)$ is the
+completeness), the norm of a diagonal operator (Exercise~2.17) and strong and
+weak convergence of operators (Examples~2.14, 2.15); in 2.4, composition, invertibility, the Neumann series
+(Theorem~2.9), the exponential (Theorem~2.10) and the invertible diagonal
+operators (Exercise~2.20). His notation $\mathrm{CL}(X,Y)$ is the
 book's $\Lin(X,Y)$, and his $X'$ the book's $\dual X$.
 
 \textbf{Bowers \& Kalton.} Bounded operators in their Chapter~1
 (Definition~1.5, Proposition~1.6 for continuity, Definition~1.9 and
-Propositions~1.10--1.11 for $\Lin(X,Y)$, Definition~1.12 for isomorphisms).
+Propositions~1.10--1.11 for $\Lin(X,Y)$, Definition~1.12 for isomorphisms);
+the Neumann series comes in their Chapter~8, for Banach algebras
+(Proposition~8.10).
 
 \textbf{Jacob \& Evans.} Their Chapter~4 (linear operators and linear
 functionals).
@@ -933,8 +942,8 @@ functionals).
 \begin{exercise}[Norms of matrices]
 \label{operators:exr:matrix-norms}
 For $A\in\K^{m\times n}$, show that the norm of $A$ from
-$(\K^n,\norm\cdot_1)$ to $(\K^m,\norm\cdot_\infty)$ is the largest entry
-$\max_{i,j}\abs{a_{ij}}$. Compute it, and the two norms of
+$(\K^n,\norm\cdot_1)$ to $(\K^m,\norm\cdot_\infty)$ is
+$\max_{i,j}\abs{a_{ij}}$, the largest absolute value of an entry. Compute it, and the two norms of
 \cref{operators:ex:matrices}, for $A=\begin{bmatrix}1&-2\\3&4\end{bmatrix}$.
 \end{exercise}
 
@@ -967,7 +976,7 @@ compute the norm of its inverse.
 \begin{exercise}[Unbounded functionals exist]
 \label{operators:exr:unbounded-functional}
 Let $X$ be an infinite-dimensional normed space. Using a basis of $X$ as a
-vector space (it exists by Zorn's lemma, \topobook{}, Appendix~A),
+vector space (it exists by Zorn's lemma, \topobook{}, Example~A.8),
 construct a linear functional on $X$ that is not continuous.
 \end{exercise}
 
