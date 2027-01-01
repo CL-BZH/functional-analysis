@@ -29,8 +29,9 @@ symmetric.
 \begin{tight}
   \item On $\K^n$: $\norm x_p=(\sum_k\abs{x_k}^p)^{1/p}$ for $1\le p<\infty$
         and $\norm x_\infty=\max_k\abs{x_k}$.
-  \item $\Bnd(S)$, the bounded functions on a set $S$, and $\Cont(K)$, the
-        continuous functions on a compact space $K$, with $\norm
+  \item $\Bnd(S)$, the bounded functions on a non-empty set $S$, and
+        $\Cont(K)$, the continuous functions on a non-empty compact space
+        $K$, with $\norm
         f_\infty=\sup_s\abs{f(s)}$.
   \item $\Cont^1[a,b]$ with $\norm f_{1,\infty}=\norm f_\infty+\norm
         {f'}_\infty$; $\Cont[a,b]$ with $\norm f_1=\int_a^b\abs f$.
@@ -41,9 +42,9 @@ symmetric.
 For $1<p<\infty$, $\frac1p+\frac1q=1$ and $a,b\ge0$, $ab\le\frac{a^p}p+
 \frac{b^q}q$ (Young, \bk{normed-spaces:lem:young}). For $1\le p\le\infty$
 with conjugate exponent $q$ and sequences $x$, $y$:
-$\sum_k\abs{x_ky_k}\le\norm x_p\norm y_q$ whenever the right side is finite
-(Hölder), and $\norm{x+y}_p\le\norm x_p+\norm y_p$ (Minkowski,
-\bk{normed-spaces:thm:minkowski}).
+$\sum_k\abs{x_ky_k}\le\norm x_p\norm y_q$ whenever $\norm x_p$ and
+$\norm y_q$ are finite (Hölder), and $\norm{x+y}_p\le\norm x_p+\norm y_p$
+(Minkowski, \bk{normed-spaces:thm:minkowski}).
 \end{essthm}
 
 \begin{essdef}[3]{Sequence spaces}{normed-spaces:def:lp}
@@ -70,8 +71,8 @@ norm.
 
 \begin{essthm}[3]{Complete spaces and subspaces}{normed-spaces:thm:lp-complete}
 For $1\le p\le\infty$, $\ell^p$ is a Banach space. A subspace of a Banach
-space is a Banach space if and only if it is closed; the closure of a
-subspace is a subspace (\bk{normed-spaces:prop:closed-subspace}); so
+space is a Banach space if and only if it is closed; in every normed space,
+the closure of a subspace is a subspace (\bk{normed-spaces:prop:closed-subspace}); so
 $c_0$ and $c$, closed in $\ell^\infty$, are Banach spaces. Further Banach
 spaces: $\Bnd(S)$ for a set $S$ and $\Cont(K)$ for a compact space $K$,
 with the supremum norm, $\K^n$ with any norm, and $L^p(\mu)$ for a measure
@@ -79,7 +80,7 @@ $\mu$ and $1\le p\le\infty$ (\bk{normed-spaces:ex:banach}).
 \end{essthm}
 
 \begin{essex}[3]{Normed spaces that are not complete}{normed-spaces:ex:incomplete}
-$c_{00}$ is not closed in $\ell^\infty$: $(1,\frac12,\dots,\frac1n,0,\dots)$
+$(c_{00},\norm\cdot_\infty)$ is not closed in $\ell^\infty$: $(1,\frac12,\dots,\frac1n,0,\dots)$
 tends to $(\frac1k)_k\notin c_{00}$. $\Cont[0,1]$ with $\norm\cdot_1$ is not
 complete: the functions equal to $0$ on $[0,\frac12]$, $1$ on
 $[\frac12+\frac1n,1]$ and linear in between form a Cauchy sequence whose
@@ -88,7 +89,8 @@ limit would have to jump at $\frac12$; its completion is $L^1[0,1]$.
 
 \begin{essthm}[3]{The series criterion}{normed-spaces:thm:series}
 A normed space $X$ is complete if and only if every absolutely convergent
-series ($\sum_k\norm{x_k}<\infty$) converges in $X$. Then $\norm{\sum_k
+series ($\sum_k\norm{x_k}<\infty$) converges in $X$. In every normed space, an
+absolutely convergent series that converges satisfies $\norm{\sum_k
 x_k}\le\sum_k\norm{x_k}$. Example: $\sum_k\frac{\sin(k^2t)}{k^2}$ converges
 in $\Cont[0,1]$ (\bk{normed-spaces:ex:series}).
 \end{essthm}
@@ -103,15 +105,24 @@ sequence with a convergent subsequence converges. (Conversely, in any normed
 space the partial sums of an absolutely convergent series are Cauchy.)
 \end{essproof}
 
+\begin{essthm}[2]{Products}{normed-spaces:prop:products}
+If $X$ and $Y$ are normed spaces, then $\norm x+\norm y$,
+$\max\{\norm x,\norm y\}$ and $(\norm x^2+\norm y^2)^{1/2}$ define equivalent
+norms of $(x,y)\in X\times Y$. For each of them, $(x_n,y_n)\to(x,y)$ if and
+only if $x_n\to x$ and $y_n\to y$. If $X$ and $Y$ are Banach spaces, so is
+$X\times Y$.
+\end{essthm}
+
 \begin{essthm}[3]{Quotient spaces}{normed-spaces:thm:quotient}
 Let $M$ be a subspace of a normed space $X$ and $\pi\colon X\to X/M$ the
-quotient map. $\norm{x+M}=\dist(x,M)$ is a seminorm on $X/M$, and a norm if
-and only if $M$ is closed. $\norm{\pi(x)}\le\norm x$, and $\pi$ maps the
+quotient map. $\norm{x+M}=\dist(x,M)$ defines a seminorm on $X/M$, and a norm
+if and only if $M$ is closed. $\norm{\pi(x)}\le\norm x$, and $\pi$ maps the
 open unit ball of $X$ onto that of $X/M$. If $X$ is Banach and $M$ closed,
 $X/M$ is Banach. Example: in $\ell^\infty/c_0$, $\norm{x+c_0}=\limsup_k
 \abs{x_k}$ (\exr{normed-spaces:exr:quotient}).
 \end{essthm}
 
+\bookroom{9\baselineskip}
 \esssection{Finite dimension and separability}
 
 \begin{essthm}[3]{Finite dimension}{normed-spaces:thm:finite-dim}
@@ -152,8 +163,13 @@ $\Cont(K)$ is separable (\bk{normed-spaces:prop:separable-ck}).
         $\norm\cdot_\infty$, $(1,\frac12,\dots,\frac1n,0,\dots)$ is Cauchy
         without limit in $c_{00}$; $\Cont[0,1]$ with $\norm\cdot_1$ is not
         complete either.
-  \item In infinite dimension, closed and bounded is not compact: the unit
-        vectors of $\ell^p$.
+  \item The infimum $\norm{x+M}=\inf\{\norm z:z\in x+M\}$ need not be
+        attained: in $c_0$, for $M=\{z:\sum_k2^{-k}z_k=0\}$ and
+        $x=(2,0,0,\dots)$, $\norm{x+M}=1$, but no $z\in x+M$ has norm $1$
+        (p.~\pageref*{book-normed-spaces:ex:quotient-not-attained}).
+  \item In infinite dimension, a closed bounded set need not be compact: the
+        closed unit ball of $\ell^p$ contains the unit vectors $e_n$, which
+        have no convergent subsequence.
   \item Convergence of every coordinate is not convergence in norm: in
         $\ell^p$ the unit vectors $e_n$ tend to $0$ coordinatewise, but
         $\norm{e_n}_p=1$.

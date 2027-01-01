@@ -7,7 +7,7 @@ If $d(x,y)=\norm{x-y}$, $d$ is translation invariant and homogeneous by
 Proposition~\ref*{book-normed-spaces:prop:metric}~(i). Conversely, suppose
 $d$ has both properties and let $\norm x=d(x,0)$. Then:
 \begin{itemize}
-  \item $\norm x=0$ iff $x=0$, since $d$ is a metric;
+  \item $\norm x=0$ if and only if $x=0$, since $d$ is a metric;
   \item $\norm{\lambda x}=d(\lambda x,\lambda0)=\abs\lambda d(x,0)=\abs
         \lambda\norm x$, using $\lambda0=0$ and homogeneity;
   \item $\norm{x+y}=d(x+y,0)\le d(x+y,y)+d(y,0)=d(x,0)+d(y,0)$, using
@@ -22,8 +22,11 @@ $d(\frac12\cdot1,\frac12\cdot0)=1\ne\frac12=\frac12d(1,0)$.
 If $x=0$ there is nothing to prove; let $x\ne0$. As $x\in\ell^{p_0}$,
 $x_k\to0$, so $\norm x_\infty=\abs{x_j}$ for some $j$ (the supremum of a
 sequence tending to $0$, not all of whose terms vanish, is attained).
-\emph{Lower bound.} For every $p$, $\norm x_p\ge(\abs{x_j}^p)^{1/p}=
-\norm x_\infty$. \emph{Upper bound.} For $p>p_0$,
+
+\emph{Lower bound.} For every $p\ge p_0$, $\norm x_p\ge(\abs{x_j}^p)^{1/p}=
+\norm x_\infty$.
+
+\emph{Upper bound.} For $p>p_0$,
 $\abs{x_k}^p=\abs{x_k}^{p-p_0}\abs{x_k}^{p_0}\le\norm
 x_\infty^{p-p_0}\abs{x_k}^{p_0}$; summing over $k$,
 \[
@@ -35,19 +38,26 @@ $b^{p_0/p}\to1$ for $a,b>0$). Writing $r(p)$ for the right side, we have
 $\norm x_\infty\le\norm x_p\le r(p)$ for $p>p_0$, with
 $r(p)\to\norm x_\infty$; therefore $\norm x_p\to\norm x_\infty$.
 
+The hypothesis $x\in\ell^{p_0}$ cannot be dropped: for the constant sequence
+$x=(1,1,\dots)$, $\norm x_p=\infty$ for every $p<\infty$, while
+$\norm x_\infty=1$.
+
 % ---------------------------------------------------------------------
 \solution{normed-spaces:exr:p-less-one}
 \emph{Not convex.} $(1,0)$ and $(0,1)$ are in the set, but their midpoint
 $(\frac12,\frac12)$ gives $2\cdot2^{-p}=2^{1-p}>1$, since $1-p>0$.
 
 \emph{A metric.} For $0<p<1$ and $s,t\ge0$, $(s+t)^p\le s^p+t^p$: if
-$s+t=0$ this is clear; otherwise $\frac s{s+t},\frac t{s+t}\in[0,1]$ and
+$s+t=0$, both sides are $0$; otherwise $\frac s{s+t},\frac t{s+t}\in[0,1]$ and
 $u^p\ge u$ on $[0,1]$, so $\bigl(\frac s{s+t}\bigr)^p+\bigl(\frac t{s+t}
 \bigr)^p\ge\frac s{s+t}+\frac t{s+t}=1$. With $\abs{a+b}\le\abs a+\abs b$
 and the monotonicity of $u\mapsto u^p$, this gives $\abs{a+b}^p\le\abs a^p
 +\abs b^p$. Applying it coordinatewise to $a=x_i-y_i$, $b=y_i-z_i$ and
-adding gives $d_p(x,z)\le d_p(x,y)+d_p(y,z)$. Positivity and symmetry are
-clear. \emph{Translation invariant}: $d_p$ depends only on $x-y$.
+adding gives $d_p(x,z)\le d_p(x,y)+d_p(y,z)$. Moreover $d_p(x,y)\ge0$, with
+equality only if $x_1=y_1$ and $x_2=y_2$, and $d_p(x,y)=d_p(y,x)$ because
+$\abs{x_i-y_i}=\abs{y_i-x_i}$. So $d_p$ is a metric.
+
+\emph{Translation invariant}: $d_p$ depends only on $x-y$.
 \emph{Not homogeneous}: $d_p(\lambda x,\lambda y)=\abs\lambda^pd_p(x,y)$,
 which differs from $\abs\lambda d_p(x,y)$ for $\abs\lambda\ne0,1$ when
 $x\ne y$.
@@ -113,21 +123,24 @@ $y=(x_1,\dots,x_n,0,\dots)\in c_{00}\subset c_0$. Then $\norm{x-y}_\infty=
 % ---------------------------------------------------------------------
 \solution{normed-spaces:exr:abs-fourier}
 In the Banach space of continuous $2\pi$-periodic functions with the
-supremum norm (a closed subspace of $\Cont[0,2\pi]$), the terms
-$a_ke^{ikt}$ have norm $\abs{a_k}$. The series is absolutely convergent, so
+supremum norm (by restriction to $[0,2\pi]$, the closed subspace
+$\{g\in\Cont[0,2\pi]:g(0)=g(2\pi)\}$ of $\Cont[0,2\pi]$), the functions
+$t\mapsto a_ke^{ikt}$ have norm $\abs{a_k}$. The series is absolutely convergent, so
 it converges uniformly to a continuous periodic $f$ with $\norm f_\infty\le
 \sum_k\abs{a_k}$ (Theorem~\ref*{book-normed-spaces:thm:series}).
 
-Let $s_n=\sum_{k=1}^na_ke^{ikt}$. For integers $j\ne k$,
+Let $s_n(t)=\sum_{k=1}^na_ke^{ikt}$. For integers $j\ne k$,
 $\int_0^{2\pi}e^{i(j-k)t}\,dt=\bigl[\frac{e^{i(j-k)t}}{i(j-k)}\bigr]_0^{2\pi}
 =0$, and the integral is $2\pi$ for $j=k$. Expanding
-$\abs{s_n}^2=s_n\overline{s_n}=\sum_{j,k\le n}a_j\overline{a_k}e^{i(j-k)t}$
+$\abs{s_n(t)}^2=s_n(t)\overline{s_n(t)}
+=\sum_{j,k\le n}a_j\overline{a_k}e^{i(j-k)t}$
 and integrating term by term,
 \[
   \int_0^{2\pi}\abs{s_n}^2=2\pi\sum_{k=1}^n\abs{a_k}^2 .
 \]
 Finally, $\abs{\abs f^2-\abs{s_n}^2}=\abs{\abs f-\abs{s_n}}(\abs f+\abs{s_n})
-\le\norm{f-s_n}_\infty\cdot2\sum_k\abs{a_k}$, which tends to $0$ uniformly;
+\le\norm{f-s_n}_\infty\cdot2\sum_k\abs{a_k}$ at every point, and the right
+side is a number that tends to $0$;
 so $\int_0^{2\pi}\abs{s_n}^2\to\int_0^{2\pi}\abs f^2$, and the series
 $\sum_k\abs{a_k}^2$ converges (it is bounded by $(\sum_k\abs{a_k})^2$) to
 $\frac1{2\pi}\int_0^{2\pi}\abs f^2$.
