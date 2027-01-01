@@ -63,15 +63,20 @@ $\abs{x_k-\ell}<\eps$ for $k>N$; then for $n>N$
 \[
   \abs{a_n(x)-\ell}\le\frac1n\sum_{k\le N}\abs{x_k-\ell}+\eps ,
 \]
-whose $\limsup$ is at most $\eps$. So $a_n(x)\to\ell$ and $p(x)=\ell$.
+whose $\limsup$ is at most $\eps$. As $\eps>0$ was arbitrary, $a_n(x)\to\ell$
+and $p(x)=\ell$.
 
 (b) On the subspace $c$, $f(x)=\lim x_n$ is linear and $f=p$ there. By the
 Hahn--Banach extension theorem there is a linear $\Lambda$ on $\ell^\infty$
-with $\Lambda=f$ on $c$ and $\Lambda\le p$. If $x_k\le\limsup_jx_j+\eps$ for
-$k>N$, then
-$a_n(x)\le\frac1n\sum_{k\le N}x_k+\frac{n-N}n\bigl(\limsup_jx_j+\eps\bigr)$
-for
-$n>N$; hence
+with $\Lambda=f$ on $c$ and $\Lambda\le p$.
+
+Given $x\in\ell^\infty$ and $\eps>0$, there is $N$ with
+$x_k\le\limsup_jx_j+\eps$ for $k>N$; then, for $n>N$,
+\[
+  a_n(x)\le\frac1n\sum_{k\le N}x_k
+  +\frac{n-N}n\bigl(\limsup_jx_j+\eps\bigr) .
+\]
+Letting $n\to\infty$ gives $p(x)\le\limsup_jx_j+\eps$ for every $\eps>0$; hence
 $p(x)\le\limsup_nx_n$. So
 \[
   \Lambda(x)\le\limsup_nx_n,\qquad
@@ -141,7 +146,7 @@ case of $\dual{(\ell^1)}\cong\ell^\infty$). For $x,y\in\K^n$,
 \]
 so $A'=A^\top$, acting on $(\K^n,\norm\cdot_\infty)$. Then
 $\norm A_{1\to1}=\norm{A'}=\norm{A^\top}_{\infty\to\infty}$. By
-Exercise~\ref*{book-operators:exr:matrix-norms}, the left side is the
+Example~\ref*{book-operators:ex:matrices}, the left side is the
 largest column sum of $A$ and the right side the largest row sum of
 $A^\top$; the rows of $A^\top$ are the columns of $A$, so the two formulas
 agree, as they must.
@@ -160,10 +165,11 @@ p(x)$, so $\abs{f_n}\le p$.
 \emph{Complex scalars.} As a real vector space, $M_n=M_{n-1}+\R x_n+\R ix_n$.
 Applying the lemma at most twice to $u_{n-1}=\operatorname{Re}f_{n-1}\le p$
 gives a real linear $u_n\le p$ on $M_n$ extending $u_{n-1}$. Since $M_n$ is a
-complex subspace, $f_n(x)=u_n(x)-iu_n(ix)$ is defined on $M_n$; it is complex
-linear, satisfies $\abs{f_n}\le p$, and extends $f_{n-1}$, which is
-$u_{n-1}(x)-iu_{n-1}(ix)$ on $M_{n-1}$ (all as in the proof of
-Theorem~\ref*{book-hahn-banach:thm:seminorm}).
+complex subspace, $f_n(x)=u_n(x)-iu_n(ix)$ is defined for $x\in M_n$. By
+Lemma~\ref*{book-hahn-banach:lem:real-part}~(ii) and~(iii), $f_n$ is complex
+linear with real part $u_n$, and $\abs{f_n}\le p$ on $M_n$. By part~(i) of the
+same lemma, $f_{n-1}(x)=u_{n-1}(x)-iu_{n-1}(ix)$ on $M_{n-1}$, so $f_n$ extends
+$f_{n-1}$.
 
 Let $N=\bigcup_nM_n$, a subspace containing $M$ and every $x_n$, hence
 dense, and let $g=f_n$ on $M_n$. Then $g$ is linear with $\abs{g(x)}\le
@@ -172,6 +178,9 @@ uniquely to a continuous $F\colon X\to\K$ (\topobook{}, Chapter~9). If
 $y_k\to y$ and $z_k\to z$ with $y_k,z_k\in N$, then
 $F(y+\lambda z)=\lim g(y_k+\lambda z_k)=F(y)+\lambda F(z)$ and
 $\abs{F(y)}=\lim\abs{g(y_k)}\le\norm f\norm y$. So $F\in\dual X$ extends $f$
-with $\norm F=\norm f$. No choice principle was used beyond choosing the
-constants in the lemma, which can be made explicit (take the infimum of
-the admissible values).
+with $\norm F=\norm f$.
+
+Not even the choices in this construction need the axiom of choice: in the
+lemma, take for $c$ the smallest admissible value $\alpha$; and as a sequence of
+$N$ that tends to $y$, take for $y_k$ the first term of $(x_n)$ with
+$\norm{x_n-y}<\frac1k$.

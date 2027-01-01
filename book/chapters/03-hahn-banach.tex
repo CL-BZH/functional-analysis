@@ -6,19 +6,22 @@
 \begin{chapterintro}
 The dual $\dual X$ of a normed space is the space of continuous linear
 functionals on it, the ``measurements'' one can make on vectors. For the
-classical spaces the dual can be computed: the dual of $\ell^p$ is $\ell^q$,
-the dual of $L^p$ is $L^q$, the dual of $c_0$ is $\ell^1$. For a general
-normed space, it is not even clear that $\dual X$ contains anything other than
-$0$. The Hahn--Banach theorem guarantees that it does: every continuous
-functional on a subspace extends to the whole space without increasing its
-norm. As a consequence there are enough functionals to separate points, to
+classical spaces the dual can be computed: for $1\le p<\infty$ and
+$\frac1p+\frac1q=1$, the dual of $\ell^p$ is $\ell^q$ and the dual of $L^p$
+is $L^q$ (for a $\sigma$-finite measure); the dual of $c_0$ is $\ell^1$. For a
+general
+normed space $X\ne\{0\}$, it is not even clear that $\dual X$ contains anything
+other than $0$. The Hahn--Banach theorem guarantees that it does: every
+continuous functional on a subspace extends to the whole space without
+increasing its norm. As a consequence there are enough functionals to separate points, to
 compute norms, and to detect whether a subspace is dense. We then study the
 bidual $X^{**}$, reflexive spaces, the adjoint of an operator, and the
 duals of subspaces and quotients. In machine learning, dual norms measure the
 worst-case effect of a bounded perturbation, and duality formulas of
 Hahn--Banach type, such as the Kantorovich--Rubinstein formula for the
-Wasserstein distance, turn an optimisation over one space into an
-optimisation over its dual.
+Wasserstein distance, turn an optimisation over one space (there, of
+measures) into an optimisation over another space paired with it (there, of
+functions).
 
 You will learn:
 \begin{itemize}
@@ -131,15 +134,20 @@ continuous and agree on each $e_k$, hence on $c_{00}$, which is dense in $c_0$
 $\norm y_1\le\norm{\phi_y}\le\norm y_1$ shows that it is isometric.
 \end{proof}
 
-The pairing $\sum_kx_ky_k$ has no complex conjugate: it is bilinear. For
-$p=\infty$ the theorem fails: $y\mapsto\phi_y$ is still an isometry of $\ell^1$
-into $\dual{(\ell^\infty)}$ (Step~1 of the proof gives $\norm{\phi_y}\le\norm
-y_1$, and the sequence $x$ with $x_k=\overline{y_k}/\abs{y_k}$ where $y_k\ne0$,
-$x_k=0$ elsewhere, has $\norm x_\infty\le1$
-and $\phi_y(x)=\norm y_1$), but it is
-not onto (\cref{hahn-banach:exr:banach-limit}; it also follows from
-\cref{hahn-banach:ex:reflexive}~(c): otherwise $\dual{(\ell^\infty)}$
-would be separable).
+The pairing $\sum_kx_ky_k$ has no complex conjugate: it is bilinear.
+
+For $p=\infty$ and $q=1$, \cref{hahn-banach:thm:lp-dual} fails. The map
+$y\mapsto\phi_y$ is still an isometry of $\ell^1$ into
+$\dual{(\ell^\infty)}$: H\"older's inequality gives
+$\norm{\phi_y}\le\norm y_1$, and the sequence $x$ with
+$x_k=\overline{y_k}/\abs{y_k}$ where $y_k\ne0$, $x_k=0$ elsewhere, has
+$\norm x_\infty\le1$ and $\phi_y(x)=\norm y_1$.
+
+But this isometry is not onto. For real scalars, a functional that is not
+of the form $\phi_y$ is constructed in \cref{hahn-banach:exr:banach-limit}. For
+both fields, the argument of \cref{hahn-banach:ex:reflexive}~(c) applies: if
+the map were onto, then $\dual{(\ell^\infty)}$ would be separable, hence
+$\ell^\infty$ too, which is false.
 
 The same computation, with sums replaced by integrals, gives the dual of
 $L^p$; the only new difficulty is to produce the function $y$, and this is
@@ -152,17 +160,47 @@ conjugate exponent. Then $g\mapsto\phi_g$, $\phi_g(f)=\int fg\,d\mu$, is an
 isometric isomorphism of $L^q(\mu)$ onto $\dual{(L^p(\mu))}$.
 \end{theorem}
 
-This is proved in \measurebook{}, Chapter~12, for real scalars. In
-the complex case, apply the real case to the real and imaginary parts of
-$\phi$ restricted to real functions: this gives real $g_1,g_2\in L^q$ with
-$\phi(f)=\int f(g_1+ig_2)\,d\mu$ for real $f$, hence for all $f$ by linearity;
-so $\phi=\phi_g$ with $g=g_1+ig_2$. Then $\norm{\phi_g}\le\norm g_q$ by
-Hölder's inequality, and equality is obtained by testing, as in Step~2 of
-\cref{hahn-banach:thm:lp-dual}: for $1<p<\infty$ on $f=\abs g^{q-2}\overline g$
-(zero where $g=0$), for which $\int\abs f^p=\int\abs g^q=\phi_g(f)$; for $p=1$
-on $f=\frac{\overline g}{\abs g}\ind_A$, with $A$ a set of finite positive
-measure on which $\abs g>\norm g_\infty-\eps$ (it exists by
-$\sigma$-finiteness).
+\begin{proof}
+\emph{Real scalars.} This is \measurebook{}, Theorem~12.21.
+
+\emph{Complex scalars: the map is onto.} Let $\phi\in\dual{(L^p(\mu))}$. The
+restrictions of $\operatorname{Re}\phi$ and $\operatorname{Im}\phi$ to the
+real functions of $L^p(\mu)$ are bounded real linear functionals. The real case
+gives real functions $g_1,g_2\in L^q(\mu)$ with
+$\phi(f)=\int fg_1\,d\mu+i\int fg_2\,d\mu$ for real $f$. Let $g=g_1+ig_2\in
+L^q(\mu)$. Then $\phi(f)=\int fg\,d\mu$ for real $f$, hence, by linearity, for
+every $f=u+iv$ with $u$, $v$ real: $\phi=\phi_g$.
+
+\emph{Complex scalars: the map is isometric.} By H\"older's inequality,
+$\norm{\phi_g}\le\norm g_q$. For the converse let $g\ne0$; we test
+$\phi_g$ as in Step~2 of the proof of \cref{hahn-banach:thm:lp-dual}.
+
+If $1<p<\infty$, let $f=\abs g^{q-2}\overline g$ (zero where $g=0$). Then
+$\phi_g(f)=\int\abs g^q\,d\mu=\norm g_q^q$, and
+$\int\abs f^p\,d\mu=\int\abs g^{(q-1)p}\,d\mu=\int\abs g^q\,d\mu$, so
+$\norm f_p=\norm g_q^{q/p}$. Therefore
+\[
+  \norm{\phi_g}\ge\frac{\phi_g(f)}{\norm f_p}=\norm g_q^{q-q/p}=\norm g_q ,
+\]
+because $q-\frac qp=q\bigl(1-\frac1p\bigr)=1$.
+
+If $p=1$, let $0<\eps<\norm g_\infty$. The set where
+$\abs g>\norm g_\infty-\eps$ has positive measure; by $\sigma$-finiteness this
+set contains a set $A$ with $0<\mu(A)<\infty$. Let
+$f=\frac{\overline g}{\abs g}\ind_A$, for which $\norm f_1=\mu(A)$. Then
+\[
+  \phi_g(f)=\int_A\abs g\,d\mu\ge(\norm g_\infty-\eps)\mu(A)
+  =(\norm g_\infty-\eps)\norm f_1 ;
+\]
+so $\norm{\phi_g}\ge\norm g_\infty-\eps$ for every such $\eps$, that is
+$\norm{\phi_g}\ge\norm g_\infty$.
+\end{proof}
+
+For $p=1$ the theorem can fail without $\sigma$-finiteness. Let $\Omega$ be a
+single point $\omega$ with $\mu(\{\omega\})=\infty$. A function $f$ with
+$f(\omega)\ne0$ has $\int\abs f\,d\mu=\infty$, so $L^1(\mu)=\{0\}$ and its dual
+is $\{0\}$; but $L^\infty(\mu)$ contains the constant function $1\ne0$, so
+$g\mapsto\phi_g$ is not injective.
 
 For $\Cont(K)$ the dual is a space of measures. We state
 the result without proof (see Rudin, \emph{Real and Complex Analysis},
@@ -265,17 +303,22 @@ functional $F$ on $E$ with $F=f$ on $M$ and $F\le p$ on $E$.
 \emph{Step 1: the partially ordered set of extensions.}
 Let $\mathcal P$ be the set of pairs $(N,g)$, where $N$ is a subspace
 containing $M$ and $g$ is a linear functional on $N$ extending $f$ with
-$g\le p$ on $N$. Order $\mathcal P$ by $(N,g)\preceq(N',g')$ if $N\subseteq
-N'$ and $g'$ extends $g$. $\mathcal P$ is non-empty, since it contains
+$g\le p$ on $N$. Order $\mathcal P$ by $(N_1,g_1)\preceq(N_2,g_2)$ if
+$N_1\subseteq N_2$ and $g_2$ extends $g_1$. $\mathcal P$ is non-empty, since it contains
 $(M,f)$.
 
 \emph{Step 2: chains have upper bounds.}
-If $\{(N_i,g_i)\}$ is a chain, then $N=\bigcup_iN_i$ is a subspace
-(two elements of $N$ lie in a common $N_i$, the chain being totally
-ordered), and $g(x)=g_i(x)$ for $x\in N_i$ is well defined (if $x\in
-N_i\cap N_j$, one of $g_i$, $g_j$ extends the other), linear (two points of $N$
-lie in a common $N_i$, on which $g=g_i$) and $\le p$; so
-$(N,g)$ is an upper bound of the chain. By Zorn's lemma
+The empty chain has the upper bound $(M,f)$. Let $\{(N_i,g_i)\}$ be a non-empty
+chain. Then $N=\bigcup_iN_i$ is a subspace containing $M$: two elements of $N$
+lie in a common $N_i$, the chain being totally ordered.
+
+Put $g(x)=g_i(x)$ for $x\in N_i$. This is well defined: if $x\in
+N_i\cap N_j$, one of $g_i$, $g_j$ extends the other. The map $g$ is linear,
+because two points of $N$ lie in a common $N_i$, on which $g=g_i$; $g$ extends
+$f$, and $g\le p$ on $N$. So $(N,g)\in\mathcal P$, and
+$(N,g)$ is an upper bound of the chain.
+
+By Zorn's lemma
 (\topobook{}, Appendix~A), $\mathcal P$ has a maximal element $(N,F)$.
 
 \emph{Step 3: a maximal extension is defined everywhere.}
@@ -284,22 +327,61 @@ of $\mathcal P$, contradicting maximality. So $N=E$.
 \end{proof}
 
 \begin{intuition}
-The proof extends $f$ one dimension at a time, and at each step there is
-room to choose: the admissible values of $c$ form an interval. Zorn's lemma
+The proof extends $f$ one dimension at a time, and at each step there may be
+room to choose: the admissible values of $c$ form a closed interval
+$[\alpha,\beta]$, which can be a single point (both cases occur in the
+example ``The room to choose, with numbers'', p.~\pageref{hahn-banach:ex:room}).
+Zorn's lemma
 is only needed to perform infinitely many, possibly uncountably many, such
 steps. In a separable normed space one can avoid it: extend along a
 sequence $x_1,x_2,\dots$ whose span is dense, then extend by continuity
 (\cref{hahn-banach:exr:separable-hb}).
 \end{intuition}
 
-For complex spaces, a complex linear functional is determined by its real
-part. Let $f=u+iv$, where $u=\operatorname{Re}f$ and
-$v=\operatorname{Im}f$ are real-valued and real linear. On the one hand
-$f(ix)=u(ix)+iv(ix)$; on the other hand $f(ix)=if(x)=iu(x)-v(x)$.
-Comparing real parts gives $u(ix)=-v(x)$, that is $v(x)=-u(ix)$, so
+\Cref{hahn-banach:thm:extension} is about real vector spaces. The passage to
+complex spaces rests on the fact that a complex linear functional is
+determined by its real part. A map between complex vector spaces is
+\emph{real linear} if it is linear for the real scalars.
+
+\begin{lemma}[Real parts of complex linear functionals]
+\label{hahn-banach:lem:real-part}
+Let $E$ be a complex vector space.
+\begin{enumerate}
+  \item If $f\colon E\to\C$ is complex linear and $u=\operatorname{Re}f$, then
+        $u$ is real linear and $f(x)=u(x)-iu(ix)$ for all $x\in E$.
+  \item If $u\colon E\to\R$ is real linear, then $f(x)=u(x)-iu(ix)$ defines a
+        complex linear functional $f$ on $E$ with $\operatorname{Re}f=u$.
+  \item If $f$ and $u$ are as in (i), $p$ is a seminorm on $E$ and $u\le p$ on
+        $E$, then $\abs f\le p$ on $E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Write $f=u+iv$ with $u=\operatorname{Re}f$ and $v=\operatorname{Im}f$;
+both are real-valued and real linear. On the one hand $f(ix)=u(ix)+iv(ix)$; on
+the other hand $f(ix)=if(x)=iu(x)-v(x)$. Comparing real parts gives
+$u(ix)=-v(x)$, that is $v(x)=-u(ix)$; hence $f(x)=u(x)-iu(ix)$.
+
+(ii) The map $f$ is real linear, and
 \[
-  f(x)=u(x)-iu(ix) .
+  f(ix)=u(ix)-iu(i\cdot ix)=u(ix)-iu(-x)=u(ix)+iu(x)
+  =i\bigl(u(x)-iu(ix)\bigr)=if(x) .
 \]
+For $a,b\in\R$ we get $f((a+ib)x)=af(x)+bf(ix)=(a+ib)f(x)$; thus $f$ is complex
+linear. As $u(x)$ and $u(ix)$ are real, $\operatorname{Re}f(x)=u(x)$.
+
+(iii) Given $x\in E$, choose $\theta\in\R$ with $e^{i\theta}f(x)=\abs{f(x)}$.
+Then $f(e^{i\theta}x)=e^{i\theta}f(x)=\abs{f(x)}$ is real, so this number equals
+its real part $u(e^{i\theta}x)$; therefore
+\[
+  \abs{f(x)}=u(e^{i\theta}x)\le p(e^{i\theta}x)=\abs{e^{i\theta}}p(x)=p(x).
+  \qedhere
+\]
+\end{proof}
+
+For example, on $E=\C$ let $f(z)=z$. Then $u(z)=\operatorname{Re}z$ and
+$u(iz)=-\operatorname{Im}z$, and indeed
+$u(z)-iu(iz)=\operatorname{Re}z+i\operatorname{Im}z=z$.
 
 \begin{theorem}[Hahn--Banach for seminorms]
 \label{hahn-banach:thm:seminorm}
@@ -320,23 +402,16 @@ $\abs{F(x)}=\max\{F(x),-F(x)\}\le p(x)$.
 
 \emph{Complex scalars.} Regard $E$ as a real vector space. The real part
 $u=\operatorname{Re}f$ is real linear on $M$ with $u\le\abs f\le p$; by
-\cref{hahn-banach:thm:extension}, let $U$ be a real linear
-extension of $u$ to $E$ with $U\le p$, and set $F(x)=U(x)-iU(ix)$. Then $F$
-is real linear, and
-\[
-  F(ix)=U(ix)-iU(i\cdot ix)=U(ix)-iU(-x)=U(ix)+iU(x)
-  =i\bigl(U(x)-iU(ix)\bigr)=iF(x),
-\]
-so $F$ is complex linear. $F$ extends $f$: if $x\in M$, then $ix\in M$
-($M$ is a complex subspace), so $U(x)=u(x)$ and $U(ix)=u(ix)$, and
-$F(x)=u(x)-iu(ix)=f(x)$ by the formula above. \emph{The bound.} Given
-$x\in E$, choose $\theta\in\R$ with $e^{i\theta}F(x)=\abs{F(x)}$. Then
-$F(e^{i\theta}x)=e^{i\theta}F(x)=\abs{F(x)}$ is real, so it equals its real
-part $U(e^{i\theta}x)$; therefore
-\[
-  \abs{F(x)}=U(e^{i\theta}x)\le p(e^{i\theta}x)=\abs{e^{i\theta}}p(x)=p(x).
-  \qedhere
-\]
+\cref{hahn-banach:thm:extension}, there is a real linear
+extension $U$ of $u$ to $E$ with $U\le p$. Set $F(x)=U(x)-iU(ix)$ for $x\in E$.
+
+By \cref{hahn-banach:lem:real-part}~(ii), $F$ is a complex linear functional
+with real part $U$; and since $U\le p$, part~(iii) of the lemma gives
+$\abs F\le p$ on $E$.
+
+It remains to see that $F$ extends $f$. If $x\in M$, then $ix\in M$, because $M$
+is a complex subspace; so $U(x)=u(x)$ and $U(ix)=u(ix)$, and
+$F(x)=u(x)-iu(ix)=f(x)$ by part~(i) of the lemma, applied to $f$ on $M$.
 \end{proof}
 
 \begin{corollary}[Norm-preserving extension]
@@ -375,7 +450,15 @@ $F(x)=x_1+cx_2$, where $c=F(e_2)$, and
 \end{itemize}
 Geometrically, a functional $F$ of norm
 $1$ with $F(e_1)=1$ is the same thing as a line $\{F=1\}$ through $e_1$
-that does not enter the open unit ball: $\abs{F(x)}\le\norm x<1$ there.
+that does not enter the open unit ball.
+
+Indeed, if $\norm F=1$, then $\abs{F(x)}\le\norm x<1$ in the open ball.
+Conversely, a line through $e_1$ that misses the open ball does not contain
+$0$, so it is $\{F=1\}$ for a unique functional $F$, and $F(e_1)=1$. If some
+$x$ had $\abs{F(x)}>\norm x$, the point $x/F(x)$ would be on the line and in
+the open ball; so $\abs{F(x)}\le\norm x$ for all $x$, and $\norm F=1$ because
+$F(e_1)=1=\norm{e_1}$.
+
 At a corner of the ball there are many such lines, at a smooth point only
 the tangent (\cref{hahn-banach:fig:support}). \Cref{hahn-banach:exr:non-unique}
 is the same phenomenon in
@@ -421,12 +504,22 @@ line $x_1=1$, that is $c=0$, stays outside the open ball.}
 \begin{pitfall}[Functionals, not operators]
 The Hahn--Banach theorem extends maps into the scalar field $\K$. A
 bounded operator from a subspace $M$ into another normed space need not
-have any bounded linear extension to $X$: the identity of $c_0$ does not
+have any bounded linear extension to $X$.
+
+\emph{An incomplete target.} Let $M\ne X$ be a dense subspace of $X$, for
+instance $M=c_{00}$ in $X=c_0$, and consider the identity $M\to M$. A bounded
+extension $P\colon X\to M$, seen as a map from $X$ to $X$, would agree with the
+identity of $X$ on the dense set $M$, hence everywhere; then $X=P(X)\subseteq
+M$, which is false.
+
+\emph{A complete target.} The identity of $c_0$ does not
 extend to a bounded operator from $\ell^\infty$ to $c_0$. (Such an
 extension $P$ would satisfy $Px=x$ for $x\in c_0$, and a theorem of
 R.~S. Phillips, \emph{Trans.\ Amer.\ Math.\ Soc.}~48, 1940, quoted here
 without proof, says that no bounded operator $P\colon\ell^\infty\to c_0$
-has this property.) The proof of \cref{hahn-banach:lem:one-step} used
+has this property.)
+
+The proof of \cref{hahn-banach:lem:one-step} used
 the order of $\R$ in an essential way, to find $c$ between $\alpha$ and
 $\beta$.
 \end{pitfall}
@@ -460,8 +553,9 @@ any $\phi$ does). For separation, apply the first part to $x_0=x-y\ne0$:
 it gives $\phi$ with $\phi(x)-\phi(y)=\phi(x-y)=\norm{x-y}\ne0$.
 \end{proof}
 
-In concrete spaces the norming functional can be written down. In
-$\Cont[0,1]$, if $\abs{f_0}$ attains its maximum at $t_0$, then
+In concrete spaces a norming functional can often be written down. In
+$\Cont[0,1]$, let $f_0\ne0$ and let $t_0$ be a point where $\abs{f_0}$ attains
+its maximum; then
 $\phi(f)=\frac{\overline{f_0(t_0)}}{\abs{f_0(t_0)}}f(t_0)$ has $\norm\phi=1$
 and $\phi(f_0)=\abs{f_0(t_0)}=\norm{f_0}_\infty$. In $\ell^1$, see
 \cref{hahn-banach:exr:norming}~(a). The corollary says that such a
@@ -518,15 +612,19 @@ not dense, choose $x_0\notin\cl M$; then $\dist(x_0,M)>0$, and
 By the Weierstrass theorem (\topobook{}, Chapter~22), polynomials are
 dense in $\Cont[0,1]$. With \cref{hahn-banach:cor:density} and
 \cref{hahn-banach:thm:riesz-CK}, this says: a finite signed Borel measure
-$\mu$ on $[0,1]$ with $\int_0^1t^n\,d\mu(t)=0$ for all $n\ge0$ is zero. A
-measure on $[0,1]$ is determined by its moments.
+$\mu$ on $[0,1]$ with $\int_0^1t^n\,d\mu(t)=0$ for all $n\ge0$ is zero.
+Applied to the difference of two measures, this says that a finite Borel
+measure on $[0,1]$ is determined by its moments $\int_0^1t^n\,d\mu(t)$,
+$n\ge0$.
 \end{example}
 
 \begin{pitfall}
 \Cref{hahn-banach:cor:density} needs continuous functionals. Every proper
 subspace $M$, dense or not, is contained in the kernel of some non-zero
-linear functional (extend a basis of $M$ to a basis of $X$); for a dense $M$
-that functional is discontinuous.
+linear functional $\phi$: extend a basis of $M$ to a basis of $X$ (possible by
+Zorn's lemma, \linalgbook{}, Theorem~2.29), and let $\phi$ be $0$ on the basis
+of $M$ and $1$ on the added vectors. For a dense $M$ this functional is
+discontinuous.
 \end{pitfall}
 
 % =====================================================================
@@ -552,17 +650,39 @@ linear in $x$. By \cref{hahn-banach:cor:norming}, $\norm{Jx}=\sup_{\norm\phi
 (\topobook{}, Chapter~9), and $J(X)$ is dense in it.
 \end{proof}
 
-A Banach space containing an isometric dense copy of $X$ is called a
-\emph{completion} of $X$; any two are isometrically isomorphic. Indeed, if
-$\iota\colon X\to\hat X$ and $\jmath\colon X\to\tilde X$ are two linear
-isometries with dense ranges into Banach spaces, \topobook{},
-Chapter~9, gives an isometry $\Phi\colon\hat X\to\tilde X$ onto $\tilde X$
-with $\Phi\circ\iota=\jmath$. It is linear on the dense subspace
-$\iota(X)$, since there $\Phi=\jmath\circ\iota^{-1}$, and hence linear
-everywhere: if $u_n\to u$ and $v_n\to v$ with $u_n,v_n\in\iota(X)$, then
-$\Phi(u+\lambda v)=\lim\Phi(u_n+\lambda v_n)=\lim(\Phi u_n+\lambda\Phi
-v_n)=\Phi u+\lambda\Phi v$ by continuity of $\Phi$ and of the
-operations.
+\begin{definition}[Completion]
+\label{hahn-banach:def:completion}
+A \emph{completion} of a normed space $X$ is a Banach space $Z$ together with a
+linear isometry $\iota\colon X\to Z$ whose range is dense in $Z$.
+\end{definition}
+
+By \cref{hahn-banach:thm:embedding}, $\widehat X$ with $\iota=J$ is a completion
+of $X$. Any other completion is a copy of $\widehat X$:
+
+\begin{proposition}[Uniqueness of the completion]
+\label{hahn-banach:prop:completion}
+Let $\iota\colon X\to Z$ and $\jmath\colon X\to W$ be two completions of a
+normed space $X$. There is a unique isometric isomorphism $\Phi$ of $Z$ onto $W$
+with $\Phi\circ\iota=\jmath$.
+\end{proposition}
+
+\begin{proof}
+As metric spaces, $Z$ and $W$ are completions of $X$; therefore, by
+\topobook{}, Theorem~9.18, there is a unique distance-preserving map $\Phi$
+of $Z$ onto $W$ with $\Phi\circ\iota=\jmath$. It remains to show that $\Phi$ is
+linear; then $\norm{\Phi z}=\norm{\Phi z-\Phi0}=\norm z$ for all $z\in Z$.
+
+On the dense subspace $\iota(X)$, $\Phi=\jmath\circ\iota^{-1}$ is linear. Let
+$u,v\in Z$ and $\lambda\in\K$, and choose $u_n,v_n\in\iota(X)$ with $u_n\to u$
+and $v_n\to v$. By continuity of $\Phi$ and of the operations,
+\[
+  \Phi(u+\lambda v)=\lim_n\Phi(u_n+\lambda v_n)
+  =\lim_n(\Phi u_n+\lambda\Phi v_n)=\Phi u+\lambda\Phi v ;
+\]
+hence $\Phi$ is linear.
+\end{proof}
+
+We therefore speak of \emph{the} completion of $X$.
 
 \begin{definition}[Reflexive space]
 \label{hahn-banach:def:reflexive}
@@ -570,8 +690,9 @@ A normed space $X$ is \emph{reflexive} if $J$ is onto $X^{**}$.
 \end{definition}
 
 A reflexive space is isometric to the Banach space $X^{**}$, hence
-complete. Finite-dimensional spaces are reflexive: $\dim\dual X=\dim X$
-(the dual basis), so $\dim X^{**}=\dim X$, and the injective linear map $J$
+complete. Finite-dimensional spaces are reflexive: every linear functional on
+such a space is continuous (\cref{operators:prop:finite-dim}), so
+$\dim\dual X=\dim X$ (the dual basis); applied to $\dual X$, this gives $\dim X^{**}=\dim X$, and therefore the injective linear map $J$
 is onto.
 
 \begin{proposition}[Separable duals]
@@ -619,11 +740,13 @@ than the space.
         $\Phi\in(c_0)^{**}$. If $\Phi=Jx$ with $x\in c_0$, then
         $\sum_kx_ky_k=\sum_ky_k$ for all $y\in\ell^1$; with $y=e_k$,
         $x_k=1$ for every $k$, so $x\notin c_0$. Hence $J$ is not onto.
-  \item $\ell^1$ is not reflexive. If it were, $\dual{(\ell^\infty)}\cong
-        (\ell^1)^{**}=J(\ell^1)$ would be separable, as $\ell^1$ is
-        (\cref{normed-spaces:prop:separable}); then $\ell^\infty\cong
-        \dual{(\ell^1)}$ would be separable by
-        \cref{hahn-banach:prop:separable-dual}, which it is not. Likewise
+  \item $\ell^1$ is not reflexive. Suppose it were. Then
+        $(\ell^1)^{**}=J(\ell^1)$ would be separable, as $\ell^1$ is
+        (\cref{normed-spaces:prop:separable}). This is the dual of the normed
+        space $\dual{(\ell^1)}$; so, by
+        \cref{hahn-banach:prop:separable-dual}, $\dual{(\ell^1)}$ would be
+        separable, and so would $\ell^\infty\cong\dual{(\ell^1)}$, which is
+        not. Likewise
         $\ell^\infty$, $\Cont[0,1]$ and $L^1[0,1]$ are not reflexive
         (\cref{hahn-banach:exr:l1-not-reflexive}; not used later).
 \end{enumerate}
@@ -651,10 +774,13 @@ biduals, up to isometric isomorphism ($\frac1p+\frac1q=1$).}
 Reflexivity asks that the specific map $J$ be onto. There are Banach spaces
 (James's space) that are isometric to their bidual through some other map
 but are not reflexive (R.~C. James, \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA}~37,
-1951). Reflexive spaces are the ones in which bounded
-sequences have weakly convergent subsequences, which is what makes them
-the natural setting for existence theorems in optimisation
-(\cref{ch:weak-topologies,ch:optimisation}).
+1951).
+
+In a reflexive space every bounded sequence has a weakly convergent
+subsequence (\cref{weak-topologies:thm:reflexive-compact}; among Banach spaces
+only the reflexive ones have this property, by a theorem quoted there). This
+makes reflexive spaces a natural setting for existence theorems in
+optimisation (\cref{ch:weak-topologies,ch:optimisation}).
 \end{remark}
 
 % =====================================================================
@@ -664,7 +790,8 @@ the natural setting for existence theorems in optimisation
 
 \begin{definition}[Adjoint]
 \label{hahn-banach:def:adjoint}
-The \emph{adjoint} (or \emph{transpose}) of $T\in\Lin(X,Y)$ is the map
+Let $X$ and $Y$ be normed spaces. The \emph{adjoint} (or \emph{transpose}) of
+$T\in\Lin(X,Y)$ is the map
 $T'\colon\dual Y\to\dual X$, $T'\psi=\psi\circ T$; that is,
 $\pair x{T'\psi}=\pair{Tx}\psi$.
 \end{definition}
@@ -685,6 +812,7 @@ apply $T$, then measure the result with $\psi$.
 
 \begin{proposition}[Properties of the adjoint]
 \label{hahn-banach:prop:adjoint}
+Let $X$, $Y$, $Z$ be normed spaces, $T\in\Lin(X,Y)$ and $S\in\Lin(Y,Z)$. Then
 $T'\in\Lin(\dual Y,\dual X)$ and $\norm{T'}=\norm T$. The map $T\mapsto T'$
 is linear, $(ST)'=T'S'$, and $I_X'=I_{\dual X}$. The bi-adjoint
 $T''=(T')'\colon X^{**}\to Y^{**}$ satisfies $T''J_X=J_YT$.
@@ -701,8 +829,15 @@ $T'\in\Lin(\dual Y,\dual X)$ and $\norm{T'}\le\norm T$. Conversely, by
   \norm{Tx}=\sup_{\norm\psi\le1}\abs{\psi(Tx)}
   =\sup_{\norm\psi\le1}\abs{(T'\psi)(x)}\le\norm{T'}\norm x ,
 \]
-so $\norm T\le\norm{T'}$. The algebraic rules follow from
-$(\psi\circ S)\circ T=\psi\circ(ST)$ and from linearity of composition.
+so $\norm T\le\norm{T'}$. 
+
+\emph{Algebraic rules.} For $\chi\in\dual Z$,
+$(ST)'\chi=\chi\circ(ST)=(\chi\circ S)\circ T=T'(S'\chi)$. For
+$T_1,T_2\in\Lin(X,Y)$ and $\psi\in\dual Y$, the linearity of $\psi$ gives
+$\psi\circ(T_1+\lambda T_2)=\psi\circ T_1+\lambda\,\psi\circ T_2$, that is
+$(T_1+\lambda T_2)'=T_1'+\lambda T_2'$. And $\phi\circ I_X=\phi$ for
+$\phi\in\dual X$.
+
 Finally, for $x\in X$ and $\psi\in\dual Y$,
 $(T''J_Xx)(\psi)=(J_Xx)(T'\psi)=(T'\psi)(x)=\psi(Tx)=(J_YTx)(\psi)$.
 \end{proof}
@@ -736,7 +871,7 @@ $\K^n$, the adjoint is the transpose (\cref{hahn-banach:exr:transpose}).
 
 \begin{definition}[Annihilators]
 \label{hahn-banach:def:annihilator}
-For $M\subseteq X$, the \emph{annihilator} of $M$ is
+Let $X$ be a normed space. For $M\subseteq X$, the \emph{annihilator} of $M$ is
 $M^\perp=\{\phi\in\dual X:\phi(x)=0\text{ for all }x\in M\}$. For
 $N\subseteq\dual X$, the \emph{pre-annihilator} of $N$ is
 ${}^\perp N=\{x\in X:\phi(x)=0\text{ for all }\phi\in N\}$.
@@ -744,8 +879,9 @@ ${}^\perp N=\{x\in X:\phi(x)=0\text{ for all }\phi\in N\}$.
 
 \begin{lemma}[Annihilators]
 \label{hahn-banach:lem:annihilators}
-$M^\perp$ and ${}^\perp N$ are closed subspaces, and ${}^\perp(M^\perp)=\cspan
-M$, the closed linear span of $M$.
+Let $X$ be a normed space, $M\subseteq X$ and $N\subseteq\dual X$. Then
+$M^\perp$ is a closed subspace of $\dual X$, ${}^\perp N$ is a closed subspace
+of $X$, and ${}^\perp(M^\perp)=\cspan M$, the closed linear span of $M$.
 \end{lemma}
 
 \begin{proof}
@@ -774,7 +910,7 @@ for the closed subspace $M$.
 
 \begin{proposition}[Kernels and ranges]
 \label{hahn-banach:prop:ker-ran}
-For $T\in\Lin(X,Y)$:
+Let $X$, $Y$ be normed spaces. For $T\in\Lin(X,Y)$:
 \[
   \Ker T'=(\Ran T)^\perp,\qquad \cl{\Ran T}={}^\perp(\Ker T'),\qquad
   \Ker T={}^\perp(\Ran T') .
@@ -810,6 +946,22 @@ The symmetric formula $\cl{\Ran T'}=(\Ker T)^\perp$ is false in general; the
 correct statement uses the weak$^*$ closure
 (\cref{weak-topologies:exr:range-adjoint}).
 
+\begin{example*}[The closure of the range of an adjoint]
+\pagelabel{hahn-banach:ex:range-adjoint}
+Let $T\colon\ell^1\to\ell^2$ be the inclusion $Tx=x$; it is bounded, since
+$\norm x_2\le\norm x_1$ (\cref{normed-spaces:prop:inclusions}). The operator $T$
+is injective, so $(\Ker T)^\perp=\{0\}^\perp=\dual{(\ell^1)}$, which is
+identified with $\ell^\infty$ (\cref{hahn-banach:thm:lp-dual}).
+
+The adjoint $T'$ restricts the functional $x\mapsto\sum_kx_ky_k$ from $\ell^2$
+to $\ell^1$. So $T'$ is the inclusion of $\ell^2$ in $\ell^\infty$, and
+$\Ran T'$ is the subspace $\ell^2$ of $\ell^\infty$. All its elements tend to
+$0$, and $c_0$ is closed in $\ell^\infty$
+(\cref{normed-spaces:ex:banach}~(c)); therefore $\cl{\Ran T'}\subseteq c_0$. The
+constant sequence $(1,1,1,\dots)$ is in $(\Ker T)^\perp$ and not in
+$\cl{\Ran T'}$.
+\end{example*}
+
 % =====================================================================
 \section{Duals of subspaces and quotients}
 \label{hahn-banach:sec:subspaces}
@@ -831,7 +983,9 @@ $\pi\colon X\to X/M$.
 (i) The map is well defined and injective, because for
 $\phi_1,\phi_2\in\dual X$, $\phi_1|_M=\phi_2|_M$ iff
 $\phi_1-\phi_2\in M^\perp$ iff $\phi_1+M^\perp=\phi_2+M^\perp$; and it is
-linear. For every $\chi\in M^\perp$,
+linear. The annihilator $M^\perp$ is closed
+(\cref{hahn-banach:lem:annihilators}), so $\dual X/M^\perp$ is a normed space.
+For every $\chi\in M^\perp$,
 $\norm{\phi|_M}=\norm{(\phi+\chi)|_M}\le\norm{\phi+\chi}$; taking the
 infimum over $\chi$, $\norm{\phi|_M}\le\norm{\phi+M^\perp}$. Conversely, given
 $f\in\dual M$, \cref{hahn-banach:cor:normed} gives $F\in\dual X$ with
@@ -868,21 +1022,29 @@ $x$ is determined by $x_1$).
 \begin{mlthread}[Dual norms in learning]
 For a linear score $x\mapsto\pair x w=\sum_kw_kx_k$ on $\R^n$, the largest
 change produced by a perturbation $\delta$ with $\norm\delta_p\le\eps$ is
-$\eps\norm w_q$, the dual norm (\cref{hahn-banach:exr:dual-norm}). This is
+$\eps\norm w_q$, where $q$ is the conjugate exponent of $p$: this is $\eps$
+times the dual norm of $w$ (\cref{hahn-banach:exr:dual-norm}). This is
 why robustness to $\ell^\infty$-bounded adversarial perturbations is
-governed by the $\ell^1$-norm of the weights. For a linear classifier
+governed by the $\ell^1$-norm of the weights.
+
+For a linear classifier with labels $y=\pm1$,
 trained with a loss that decreases with the margin $y\pair xw$, the
 worst-case loss over such perturbations is the loss at the reduced margin
 $y\pair xw-\eps\norm w_q$: adversarial training becomes training with an
-$\ell^q$ penalty inside the loss. Duality
-also turns hard optimisation problems into
-tractable ones: the Wasserstein-1 distance between distributions $P$ and
-$Q$ is, by the Kantorovich--Rubinstein formula, $\sup\{\mathbb E_Pf-\mathbb
-E_Qf\}$ over $1$-Lipschitz functions $f$, a supremum over a unit ball of
-functionals; a Wasserstein GAN approximates this supremum by a network
-constrained to be Lipschitz (\cref{ch:operators}). The maximum mean
+$\ell^q$ penalty inside the loss.
+
+Duality also gives a second form to some optimisation problems. The
+Wasserstein-1 distance between distributions $P$ and
+$Q$ on $\R^d$ with finite first moments is an infimum over the joint
+distributions of pairs with marginals $P$ and $Q$; by the
+Kantorovich--Rubinstein formula it is also $\sup\{\mathbb E_Pf-\mathbb
+E_Qf\}$ over the $1$-Lipschitz functions $f$, the functions whose Lipschitz
+seminorm is at most $1$. A Wasserstein GAN approximates this supremum by
+maximising over networks constrained to be Lipschitz (\cref{ch:operators}). The
+maximum mean
 discrepancy of \cref{ch:rkhs} is the same construction with the unit ball
-of a reproducing kernel Hilbert space, for which the supremum can be
+of a reproducing kernel Hilbert space of functions, for which the supremum can
+be
 computed in closed form.
 \end{mlthread}
 
@@ -919,10 +1081,12 @@ Proposition~3.51). Their Section~3.4 on Haar measure is not covered here.
         functional on a subspace extends to the whole space, still
         dominated; continuous functionals extend with the same norm.
   \item $\norm x=\max_{\norm\phi\le1}\abs{\phi(x)}$; $\dual X$ separates
-        points; a subspace is dense iff no non-zero functional kills it.
-  \item $J\colon X\to X^{**}$ is an isometry; $X$ is reflexive if it is
+        points; a subspace is dense if and only if $0$ is the only continuous
+        functional that vanishes on it.
+  \item $J\colon X\to X^{**}$ is an isometry; $X$ is reflexive if $J$ is
         onto; $\ell^p$ ($1<p<\infty$) is reflexive, $c_0$ and $\ell^1$ are
-        not. Every normed space has a completion.
+        not. Every normed space has a completion, unique up to isometric
+        isomorphism.
   \item $\norm{T'}=\norm T$; $\Ker T'=(\Ran T)^\perp$, so $T$ has dense
         range iff $T'$ is injective.
   \item $\dual M\cong\dual X/M^\perp$ and $\dual{(X/M)}\cong M^\perp$.
@@ -934,7 +1098,8 @@ Proposition~3.51). Their Section~3.4 on Haar measure is not covered here.
 
 \begin{exercise}[Dual norms on $\R^n$]
 \label{hahn-banach:exr:dual-norm}
-Let $w\in\R^n$, $1\le p\le\infty$ and $\eps>0$. Show that
+Let $w\in\R^n$, $1\le p\le\infty$ with conjugate exponent $q$, and $\eps>0$.
+Write $\pair\delta w=\sum_k\delta_kw_k$ for $\delta\in\R^n$. Show that
 $\max\{\pair\delta w:\norm\delta_p\le\eps\}=\eps\norm w_q$, and find a
 maximiser $\delta$ for $p=2$ and $p=\infty$.
 \end{exercise}
@@ -991,7 +1156,8 @@ $J(X)$.}
 \begin{exercise}[Transposes]
 \label{hahn-banach:exr:transpose}
 Identify the dual of $(\K^n,\norm\cdot_1)$ with $(\K^n,\norm\cdot_\infty)$ by
-$\pair xy=\sum_kx_ky_k$. Show that the adjoint of $A\in\Lin(\K^n)$ is the
+$\pair xy=\sum_kx_ky_k$. Show that the adjoint of the operator on
+$(\K^n,\norm\cdot_1)$ given by a matrix $A\in\K^{n\times n}$ is given by the
 transpose $A^\top$, and use $\norm{A'}=\norm A$ to relate the two formulas
 of \cref{operators:ex:matrices} (largest column sum and largest row sum).
 \end{exercise}
