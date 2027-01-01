@@ -66,24 +66,24 @@ sections that Sasane flags as optional.
 | | Chapter | Sasane | Bowers & Kalton | Jacob & Evans | Other |
 |---|---|---|---|---|---|
 | | **Part I — Banach Spaces and Operators** | | | | |
-| 1 | Normed and Banach Spaces | 1.1–1.5 | 1, 2.1–2.3 | 2, 3 | — |
-| 2 | Bounded Linear Operators | 2.1–2.4 | 1 | 4 | — |
-| 3 | The Hahn–Banach Theorems and Duality | 2.7 (\*) | 3.1–3.8 | 5 | — |
+| 1 | Normed and Banach Spaces | 1.1–1.5 | 1, 2.1–2.3, 3.7 | 2, 3 | — |
+| 2 | Bounded Linear Operators | 2.1–2.4 | 1, 8.1 (Neumann series) | 4 | — |
+| 3 | The Hahn–Banach Theorems and Duality | 2.7 (\*) | 2.1–2.2, 3.1–3.3, 3.5–3.8 | 2, 5, 7 | — |
 | 4 | Consequences of Completeness | 2.5 (\*) | 4.1–4.4 | 6 | — |
-| 5 | Weak Topologies and Convexity | — | 5.1–5.8 | 12, 13 | — |
+| 5 | Weak Topologies and Convexity | — | 5.1–5.8 | 5, 12, 13 | — |
 | | **Part II — Hilbert Spaces** | | | | |
 | 6 | Inner Products and Orthogonal Projections | 4.1–4.3, 4.5 | 7.1 | 8 | — |
-| 7 | Orthonormal Bases and Fourier Series | 4.4 | 7.1 | 8 | — |
-| 8 | Operators on Hilbert Spaces | 4.6–4.7 | 7.2 | 8 | — |
-| 9 | Reproducing Kernel Hilbert Spaces | — | — | — | Suzuki 1, 3.1, 4.1–4.3, 4.5; Schölkopf & Smola 2, 4.1–4.2, 7 |
+| 7 | Orthonormal Bases and Fourier Series | 4.4 | 7.2 (Fejér kernel: 4.2) | 8 | — |
+| 8 | Operators on Hilbert Spaces | 4.6–4.7 | 7.2 | 8, 9 | — |
+| 9 | Reproducing Kernel Hilbert Spaces | — | — | — | Suzuki 1, 3.1, 4.1, 4.3, 4.5, 5.2, 5.4, 6; Schölkopf & Smola 2, 4.2, 7 |
 | | **Part III — Spectral Theory** | | | | |
 | 10 | Spectrum and Banach Algebras | 2.6 | 8.1–8.3 | 10 | — |
 | 11 | Compact Operators and Fredholm Theory | 5.1–5.3 | 6.1–6.2, 8 (Fredholm alternative) | 7 | — |
-| 12 | The Spectral Theorem for Compact Self-adjoint Operators | 5.4 (\*) | 7.3 | 8, 11 | Suzuki 3.3, 4.2, 6.4 |
-| 13 | Integral and Differential Equations | — | 7.4 | 15, 18 | — |
+| 12 | The Spectral Theorem for Compact Self-adjoint Operators | 5.4 (\*) | 7.2–7.3 | 8, 11, 15 | Suzuki 2.6, 3.3, 4.2, 6.4 |
+| 13 | Integral and Differential Equations | — | 7.4 | 15, 18–20 | — |
 | | **Part IV — Calculus and Optimisation** | | | | |
 | 14 | Differentiation in Normed Spaces | 3.1 | — | — | MA305 1 |
-| 15 | Optimisation in Function Spaces | 3.2–3.4 | 5.6 (Mazur) | — | MA305 2; Schölkopf & Smola 6 |
+| 15 | Optimisation in Function Spaces | 3.2–3.4 | 5.6 (Mazur) | — | MA305 1–2; Schölkopf & Smola 6 |
 | 16 | Optimal Control | — | — | — | MA305 3–5 |
 | | **Part V — Towards Distributions** | | | | |
 | 17 | A First Look at Distributions | 6.1–6.5 | — | 22–25 | — |
