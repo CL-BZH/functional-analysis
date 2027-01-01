@@ -7,23 +7,30 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.42\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Sasane & Topic & The book \\
 \midrule
-5.1 & compact operators; a bounded operator that is not compact &
+5.1 & compact operators (definition by sequences; closure of the image of the unit
+      ball, Theorem~5.1); the identity is not compact in infinite dimension &
   Definition~\bookref{compact-operators:def:compact},
-  Example~\bookref{compact-operators:ex:compact} \\
-5.2 & the space $\mathrm K(X,Y)$: finite rank, closedness, limits of finite-rank
-      operators (Theorems~5.2--5.4); compact diagonal operators; Hilbert--Schmidt
-      operators; the ideal of compact operators (Theorem~5.5) &
-  Theorems~\bookref{compact-operators:thm:properties},
-  \bookref{compact-operators:thm:finite-rank};
-  Exercise~\bookref{compact-operators:exr:diagonal},
-  Proposition~\bookref{compact-operators:prop:integral-hs} \\
-5.3 & approximation of compact operators; Galerkin's method (Theorem~5.7) &
-  Section~\bookref{compact-operators:sec:riesz-schauder} (for $I-K$);
-  Section~\bookref{integral-equations:sec:weak} \\
+  Lemma~\bookref{compact-operators:lem:sequential},
+  Proposition~\bookref{compact-operators:prop:first}~(iii) \\
+5.2 & the space of the compact operators: operators of finite rank, subspace, limits
+      (Theorems~5.2--5.4) &
+  Proposition~\bookref{compact-operators:prop:first}~(ii),
+  Theorem~\bookref{compact-operators:thm:properties}~(i) \\
+ & compact diagonal operators (Example~5.3); Hilbert--Schmidt operators
+      (Exercise~5.1) &
+  Example~\bookref{compact-operators:ex:compact}~(a),
+  Proposition~\bookref{compact-operators:prop:integral-hs}~(ii) \\
+ & products and adjoints of compact operators (Theorem~5.5) &
+  Theorems~\bookref{compact-operators:thm:properties}~(ii),
+  \bookref{compact-operators:thm:schauder} \\
+5.3 & an approximate equation $(I-K_0)x_0=y_0$ (Theorem~5.6) &
+  Corollary~\bookref{operators:cor:open} (perturbation of an inverse) \\
+ & Galerkin's method: $P_nKP_n\to K$ in norm (Theorem~5.7) &
+  Theorem~\bookref{compact-operators:thm:finite-rank} (its proof shows $P_nK\to K$) \\
 5.4 ($\ast$) & the spectral theorem for compact self-adjoint operators
       (Theorem~5.8) & Theorem~\bookref{spectral-theorem:thm:spectral} \\
 \bottomrule
@@ -35,24 +42,29 @@ Sasane & Topic & The book \\
 % =====================================================================
 
 \paragraph{Numerical motivation.} Sasane presents compact operators as those that can
-be approximated by matrices, and his Section~5.3 shows how solutions of $(I-K)x=y$ are
-approximated by solutions of finite systems (Galerkin). The book instead develops
+be approximated by matrices. His Section~5.3 shows how the solution of $(I-K)x=y$ is
+approximated by solutions of finite systems (Galerkin).
+
+The book instead develops
 the Riesz--Schauder theory on Banach spaces: the Fredholm alternative, the
-rank--nullity theorem $\dim\Ker(I-K)=\operatorname{codim}\Ran(I-K)$
+equality $\dim\Ker(I-K)=\operatorname{codim}\Ran(I-K)$
 (Theorem~\bookref{compact-operators:thm:index}), and the structure of the spectrum
-of a compact operator (Theorem~\bookref{compact-operators:thm:spectrum}). These are
-not in Sasane.
+of a compact operator (Theorem~\bookref{compact-operators:thm:spectrum}). Sasane only
+quotes the structure of the spectrum, in the remark to his Exercise~2.33.
 
-\paragraph{Hilbert spaces only, mostly.} Most of Sasane's chapter is on Hilbert
-spaces, where compact operators are limits of finite-rank operators; the book notes
-that this characterisation can fail in Banach spaces (Enflo) and proves Schauder's
-theorem (Theorem~\bookref{compact-operators:thm:schauder}).
+\paragraph{Hilbert spaces, mostly.} Most of Sasane's chapter is on Hilbert
+spaces, where the compact operators are exactly the limits of operators of finite rank.
+The book notes that this can fail in Banach spaces (Enflo), and proves that the adjoint
+of a compact operator is compact on Banach spaces as well (Schauder's
+theorem, Theorem~\bookref{compact-operators:thm:schauder}).
 
-\paragraph{The spectral theorem.} His proof of Theorem~5.8 is the classical one: an
-extreme eigenvalue (his Lemma~5.2, the book's
-Lemma~\bookref{spectral-theorem:lem:extreme}), then induction on orthogonal
-complements (his Lemma~5.3). The book's proof uses the structure of the spectrum from
-\bookch{ch:compact-operators} instead of an induction. The book then adds the
+\paragraph{The spectral theorem.} His proof of Theorem~5.8 first finds an extreme
+eigenvalue (his Lemma~5.2, the book's
+Lemma~\bookref{spectral-theorem:lem:extreme}), and then continues by induction on orthogonal
+complements (his Lemma~5.3).
+
+The book's proof replaces the induction by what is known of the spectrum of a compact
+operator from \bookch{ch:compact-operators}. The book then adds the
 singular value decomposition, Mercer's theorem and principal components, which
 Sasane does not cover.
 
@@ -63,7 +75,31 @@ Sasane does not cover.
 \begin{pitfall}[The eigenvectors and the kernel]
 The eigenvectors of a compact self-adjoint operator for non-zero eigenvalues span a
 dense subspace only when the kernel is $\{0\}$; otherwise an orthonormal basis of the
-kernel must be added. Sasane's Exercise~5.6 assumes injectivity for this reason.
+kernel must be added (the book's
+Theorem~\bookref{spectral-theorem:thm:spectral}~(ii)). Sasane's Exercise~5.6 assumes
+injectivity for this reason.
+
+In this exercise ``the eigenvectors form an orthonormal basis'' means that an
+orthonormal basis can be \emph{chosen} among the eigenvectors: one takes an orthonormal
+basis of each eigenspace.
+\end{pitfall}
+
+\begin{pitfall}[Infinite rank in Theorem~5.8]
+Sasane states the spectral theorem for operators of infinite rank, so that there are
+infinitely many non-zero eigenvalues. For an operator of finite rank the sum is finite;
+the book's Theorem~\bookref{spectral-theorem:thm:spectral} covers both cases.
+
+His Exercise~5.7 has the same restriction. The book's
+Corollary~\bookref{spectral-theorem:cor:calculus}~(iii) does without it.
+\end{pitfall}
+
+\begin{pitfall}[The ideal of the compact operators]
+Theorem~5.5~(3) is printed with two compact factors $S$ and $T$. It should say: if $T$ is
+compact and $S\in\mathit{CL}(H)$ is \emph{any} bounded operator, then $ST$ is compact. This
+is what his proof shows, and what an ideal and Exercise~5.5 need.
+
+The book has both products in
+Theorem~\bookref{compact-operators:thm:properties}~(ii).
 \end{pitfall}
 
 % =====================================================================
@@ -71,23 +107,28 @@ kernel must be added. Sasane's Exercise~5.6 assumes injectivity for this reason.
 % =====================================================================
 
 {\small
-\begin{longtable}{@{}lp{0.47\linewidth}p{0.32\linewidth}@{}}
+\begin{longtable}{@{}lP{0.47\linewidth}P{0.36\linewidth}@{}}
 \toprule
 No. & What is asked & In the book \\
 \midrule
 \endhead
-5.1 & Hilbert--Schmidt operators are compact & Proposition~\bookref{compact-operators:prop:integral-hs} \\
-5.2 & rank-one operators $x\mapsto\inner x{y_0}x_0$: norm, compactness, products &
-  Theorem~\bookref{compact-operators:thm:properties} \\
-5.3 & $T^2$ compact without $T$ compact; but $T$ self-adjoint with $T^2$ compact is
-  compact & Theorem~\bookref{hilbert-operators:thm:adjoint} \\
-5.4 & true or false: sums and products of compact and non-compact operators &
-  Theorem~\bookref{compact-operators:thm:properties} \\
-5.5 & $T\mapsto A^*T+TA$ preserves compact operators &
-  Theorem~\bookref{compact-operators:thm:properties} \\
+5.1 & Hilbert--Schmidt operators are compact, as limits of the operators
+  $T_mx=\sum_{n\le m}\inner x{u_n}Tu_n$ &
+  Proposition~\bookref{compact-operators:prop:integral-hs}~(ii) \\
+5.2 & the operator $x_0\otimes y_0\colon x\mapsto\inner x{y_0}x_0$: bound for its norm,
+  compactness, and $A(x_0\otimes y_0)B=(Ax_0)\otimes(B^*y_0)$ &
+  Proposition~\bookref{compact-operators:prop:first}~(ii) (compactness) \\
+5.3 & (1) a non-compact $T$ with $T^2$ compact; (2) a self-adjoint $T$ with $T^2$ compact is
+  compact & --- (for (2): $\norm{Tx}^2=\inner{T^2x}x$) \\
+5.4 & true or false, in infinite dimension: (1) $S$, $T$ compact implies $S+T$ compact;
+  (2) $S+T$ compact implies $S$ or $T$ compact; (3) $S$ or $T$ compact implies $ST$
+  compact; (4) $ST$ compact implies $S$ or $T$ compact &
+  Theorem~\bookref{compact-operators:thm:properties}~(i), (ii) \\
+5.5 & $T\mapsto A^*T+TA$ maps compact operators to compact operators &
+  Theorem~\bookref{compact-operators:thm:properties}~(i), (ii) \\
 5.6 & an injective compact self-adjoint operator has an orthonormal basis of
-  eigenvectors & Theorem~\bookref{spectral-theorem:thm:spectral} \\
-5.7 & square roots of positive compact operators &
-  Corollary~\bookref{spectral-theorem:cor:calculus} \\
+  eigenvectors & Theorem~\bookref{spectral-theorem:thm:spectral}~(ii) \\
+5.7 & a positive compact operator of infinite rank has a square root &
+  Corollary~\bookref{spectral-theorem:cor:calculus}~(iii) \\
 \bottomrule
 \end{longtable}}
