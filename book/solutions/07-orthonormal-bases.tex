@@ -2,26 +2,155 @@
 \solchapter{ch:orthonormal-bases}{Orthonormal Bases and Fourier Series}
 
 % ---------------------------------------------------------------------
+\solution{orthonormal-bases:exr:zeta4}
+\emph{The coefficients.}
+$\hat f(0)=\frac1{2\pi}\int_{-\pi}^\pi t^2\,dt=\frac1{2\pi}\cdot\frac{2\pi^3}3
+=\frac{\pi^2}3$. For $n\ne0$, we integrate by parts:
+\[
+  \int_{-\pi}^\pi t^2e^{-int}\,dt
+  =\Bigl[\frac{t^2e^{-int}}{-in}\Bigr]_{-\pi}^{\pi}
+  +\frac2{in}\int_{-\pi}^\pi te^{-int}\,dt .
+\]
+The boundary term vanishes, because $t^2$ takes the same value at $\pm\pi$ and
+$e^{-in\pi}=e^{in\pi}$. The last integral was computed in
+Example~\ref*{book-orthonormal-bases:ex:basel}:
+$\int_{-\pi}^\pi te^{-int}\,dt=2\pi\cdot\frac{i(-1)^n}n$. Hence
+\[
+  \int_{-\pi}^\pi t^2e^{-int}\,dt
+  =\frac2{in}\cdot\frac{2\pi i(-1)^n}n=\frac{4\pi(-1)^n}{n^2},\qquad
+  \hat f(n)=\frac{2(-1)^n}{n^2} .
+\]
+
+\emph{Parseval.} On the one hand
+$\frac1{2\pi}\int_{-\pi}^\pi t^4\,dt=\frac1{2\pi}\cdot\frac{2\pi^5}5
+=\frac{\pi^4}5$. On the other hand, the terms $n$ and $-n$ being equal,
+\[
+  \sum_{n\in\Z}\abs{\hat f(n)}^2
+  =\frac{\pi^4}9+2\sum_{n\ge1}\frac4{n^4} .
+\]
+So $8\sum_{n\ge1}n^{-4}=\pi^4\bigl(\frac15-\frac19\bigr)=\frac{4\pi^4}{45}$,
+and $\sum_{n\ge1}n^{-4}=\frac{\pi^4}{90}$.
+
+% ---------------------------------------------------------------------
+\solution{orthonormal-bases:exr:rate}
+The nearest trigonometric polynomial of degree at most $N$ is the orthogonal
+projection $S_Nf$. By Parseval and
+Example~\ref*{book-orthonormal-bases:ex:basel}, where
+$\abs{\hat f(n)}^2=\frac1{n^2}$ for $n\ne0$,
+\[
+  \norm{f-S_Nf}_2^2=\sum_{\abs n>N}\abs{\hat f(n)}^2=2\sum_{n>N}\frac1{n^2}.
+\]
+We compare the sum with integrals. As $\frac1{t^2}$ is decreasing,
+$\int_n^{n+1}\frac{dt}{t^2}\le\frac1{n^2}\le\int_{n-1}^n\frac{dt}{t^2}$ for
+$n\ge2$. Summing over $n>N$, for $N\ge1$,
+\[
+  \frac1{N+1}=\int_{N+1}^\infty\frac{dt}{t^2}\le
+  \sum_{n>N}\frac1{n^2}\le\int_N^\infty\frac{dt}{t^2}=\frac1N .
+\]
+So the squared distance lies between $\frac2{N+1}$ and $\frac2N$. Hence the
+quotient of the distance by $\sqrt{2/N}$ lies between $\sqrt{N/(N+1)}$ and $1$;
+therefore it tends to $1$, that is, the distance is asymptotic to $\sqrt{2/N}$.
+
+With numbers: for $N=10$ the distance is $0.4363$ and $\sqrt{2/10}=0.4472$; for
+$N=100$ they are $0.1411$ and $0.1414$. To divide the error by $10$, one needs
+about $100$ times as many terms. This slow rate reflects the jump of the
+periodic extension of $f$ at $\pm\pi$.
+
+% ---------------------------------------------------------------------
+\solution{orthonormal-bases:exr:smooth}
+\emph{The coefficients of $f'$.} We integrate by parts. The boundary term is
+$\bigl[f(t)e^{-int}\bigr]_{-\pi}^\pi=0$, as $f(t)e^{-int}$ is $2\pi$-periodic,
+and the derivative of $e^{-int}$ is $-ine^{-int}$; so
+\[
+  \widehat{f'}(n)=\frac1{2\pi}\int_{-\pi}^\pi f'(t)e^{-int}\,dt
+  =\frac{in}{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt=in\hat f(n) .
+\]
+
+\emph{The coefficients are summable.} By the Cauchy--Schwarz inequality for
+sums, then Bessel's inequality for the continuous function $f'$,
+\[
+  \sum_{n\ne0}\abs{\hat f(n)}=\sum_{n\ne0}\frac{\abs{\widehat{f'}(n)}}{\abs n}
+  \le\Bigl(\sum_{n\ne0}\frac1{n^2}\Bigr)^{1/2}\Bigl(\sum_n
+  \abs{\widehat{f'}(n)}^2\Bigr)^{1/2}\le\frac\pi{\sqrt3}\norm{f'}_2<\infty ,
+\]
+where $\sum_{n\ne0}\frac1{n^2}=\frac{\pi^2}3$ by
+Example~\ref*{book-orthonormal-bases:ex:basel}.
+
+\emph{The series converges uniformly.} Let $e_n(t)=e^{int}$. As
+$\norm{\hat f(n)e_n}_\infty=\abs{\hat f(n)}$, the series
+$\hat f(0)+\sum_{n\ge1}(\hat f(n)e_n+\hat f(-n)e_{-n})$ converges absolutely
+in the Banach space $\Cont(\mathbb T)$; hence it converges there
+(Theorem~\ref*{book-normed-spaces:thm:series}): its partial sums $S_Nf$
+converge uniformly to some $g\in\Cont(\mathbb T)$.
+
+\emph{The limit is $f$.} Since $\norm\cdot_2\le\norm\cdot_\infty$, $S_Nf\to g$
+in $L^2(\mathbb T)$ too. But $S_Nf\to f$ in $L^2(\mathbb T)$
+(Theorem~\ref*{book-orthonormal-bases:thm:trig}); so $g=f$ almost everywhere.
+Two continuous functions that are equal almost everywhere are equal; hence
+$S_Nf\to f$ uniformly.
+
+% ---------------------------------------------------------------------
+\solution{orthonormal-bases:exr:weak}
+\emph{Weak convergence.} Let $(e_k)$ be an orthonormal sequence in the Hilbert
+space $H$, and $x\in H$. By Bessel's inequality,
+$\sum_k\abs{\inner x{e_k}}^2\le\norm x^2$, so the terms of this series tend to
+$0$: $\inner x{e_k}\to0$. By the Riesz--Fréchet theorem every bounded functional
+$\phi$ on $H$ is $\inner\cdot x$ for some $x\in H$. Hence
+$\phi(e_k)=\inner{e_k}x=\overline{\inner x{e_k}}\to0$ for every
+$\phi\in\dual H$, that is, $e_k\rightharpoonup0$.
+
+\emph{No norm-convergent subsequence.} Since $\norm{e_k-e_j}=\sqrt2$ for
+$k\ne j$, no subsequence is Cauchy, so none converges.
+
+\emph{The unit ball.} In an infinite-dimensional Hilbert space there is an
+infinite sequence of linearly independent vectors. Gram--Schmidt applied to it
+gives an orthonormal sequence in the closed unit ball, and this sequence has no
+convergent subsequence. So the closed unit ball is not sequentially compact,
+hence not compact.
+
+% ---------------------------------------------------------------------
+\solution{orthonormal-bases:exr:perturb}
+Let $x\perp f_k$ for every $k$. Then
+$\inner x{e_k}=\inner x{e_k}-\inner x{f_k}=\inner x{e_k-f_k}$. By Parseval's
+identity for $(e_k)$ and the Cauchy--Schwarz inequality for each term,
+\[
+  \norm x^2=\sum_k\abs{\inner x{e_k}}^2=\sum_k\abs{\inner x{e_k-f_k}}^2
+  \le\norm x^2\sum_k\norm{e_k-f_k}^2 .
+\]
+If $x$ were not $0$, dividing by $\norm x^2$ would give
+$1\le\sum_k\norm{e_k-f_k}^2$, which contradicts the hypothesis. So $x=0$.
+Thus only $0$ is orthogonal to every $f_k$; therefore, by
+Theorem~\ref*{book-orthonormal-bases:thm:onb}, (ii)$\Rightarrow$(i), $(f_k)$ is
+an orthonormal basis.
+
+% ---------------------------------------------------------------------
 \solution{orthonormal-bases:exr:nonseparable}
-Sums of non-negative terms over $I$ are suprema of finite partial sums. Since
-$\abs{a+b}^2\le2\abs a^2+2\abs b^2$, $\ell^2(I)$ is a vector space, and since
+Sums of non-negative terms over $I$ are suprema of finite partial sums.
+
+\emph{An inner product space.} Since
+$\abs{a+b}^2\le2\abs a^2+2\abs b^2$, $\ell^2(I)$ is a vector space. Since
 $\abs{a\overline b}\le\frac12(\abs a^2+\abs b^2)$, the sum
 $\inner xy=\sum_ix(i)\overline{y(i)}$ converges absolutely (over the countable
 set where $x$ or $y$ is non-zero). It is an inner product with
 $\inner xx=\sum_i\abs{x(i)}^2$.
 
-\emph{Completeness.} Let $(x_n)$ be Cauchy. For each $i$,
+\emph{Completeness.} Let $(x_n)$ be a Cauchy sequence. For each $i$,
 $\abs{x_n(i)-x_m(i)}\le\norm{x_n-x_m}$, so $(x_n(i))_n$ is a Cauchy sequence
-in $\K$; let $x(i)$ be its limit. Given $\eps$, take
-$N$ with $\norm{x_n-x_m}\le\eps$ for $m,n\ge N$. For finite $F\subseteq I$,
-$\sum_{i\in F}\abs{x_n(i)-x_m(i)}^2\le\eps^2$; letting $m\to\infty$ and then
-taking the supremum over $F$, $\norm{x_n-x}\le\eps$ for $n\ge N$. So
-$x=x_n-(x_n-x)\in\ell^2(I)$ and $x_n\to x$.
+in $\K$; let $x(i)$ be its limit.
 
-\emph{Basis.} The $\ind_{\{i\}}$ are orthonormal and $\inner x{\ind_{\{i\}}}=
-x(i)$, so a vector orthogonal to all of them is $0$: the family is maximal,
-hence a basis (Corollary~\ref*{book-orthonormal-bases:cor:uncountable},
-(ii)$\Rightarrow$(i)).
+Given $\eps>0$, take $N$ with $\norm{x_n-x_m}\le\eps$ for $m,n\ge N$. For
+finite $F\subseteq I$ and $m,n\ge N$,
+$\sum_{i\in F}\abs{x_n(i)-x_m(i)}^2\le\eps^2$. Letting $m\to\infty$ in this
+finite sum gives $\sum_{i\in F}\abs{x_n(i)-x(i)}^2\le\eps^2$; taking the
+supremum over $F$, we get $x_n-x\in\ell^2(I)$ and $\norm{x_n-x}\le\eps$ for
+$n\ge N$.
+
+So $x=x_n-(x_n-x)\in\ell^2(I)$, and $x_n\to x$: the space is complete.
+
+\emph{Basis.} The functions $\ind_{\{i\}}$ are orthonormal and
+$\inner x{\ind_{\{i\}}}=x(i)$, so a vector orthogonal to all of them is $0$;
+therefore, by Corollary~\ref*{book-orthonormal-bases:cor:uncountable},
+(ii)$\Rightarrow$(i), they form an orthonormal basis.
 
 \emph{Not separable.} $\norm{\ind_{\{i\}}-\ind_{\{j\}}}=\sqrt2$ for $i\ne j$,
 so the uncountably many balls $\ball{\ind_{\{i\}}}{1/\sqrt2}$ are pairwise
@@ -29,102 +158,29 @@ disjoint. A dense set contains a point of each ball, and these points are
 distinct; so a dense set is uncountable.
 
 % ---------------------------------------------------------------------
-\solution{orthonormal-bases:exr:zeta4}
-$\hat f(0)=\frac1{2\pi}\int_{-\pi}^\pi t^2\,dt=\frac{\pi^2}3$. For $n\ne0$,
-integrating by parts (the boundary term vanishes because $t^2$ takes the
-same value at $\pm\pi$ and $e^{-in\pi}=e^{in\pi}$),
-\[
-  \int_{-\pi}^\pi t^2e^{-int}\,dt
-  =\Bigl[\frac{t^2e^{-int}}{-in}\Bigr]_{-\pi}^{\pi}
-  +\frac2{in}\int_{-\pi}^\pi te^{-int}\,dt
-  =0+\frac2{in}\cdot\frac{2\pi i(-1)^n}n=\frac{4\pi(-1)^n}{n^2},
-\]
-using $\int_{-\pi}^\pi te^{-int}\,dt=2\pi\cdot\frac{i(-1)^n}n$, the
-computation of Example~\ref*{book-orthonormal-bases:ex:basel}. So
-$\hat f(n)=\frac{2(-1)^n}{n^2}$. Parseval:
-\[
-  \frac1{2\pi}\int_{-\pi}^\pi t^4\,dt=\frac{\pi^4}5
-  =\frac{\pi^4}9+2\sum_{n\ge1}\frac4{n^4},
-\]
-so $8\sum_{n\ge1}n^{-4}=\pi^4(\frac15-\frac19)=\frac{4\pi^4}{45}$, and
-$\sum_{n\ge1}n^{-4}=\frac{\pi^4}{90}$.
-
-% ---------------------------------------------------------------------
-\solution{orthonormal-bases:exr:smooth}
-Integrating by parts, with periodic boundary terms cancelling,
-$\widehat{f'}(n)=\frac1{2\pi}\int f'(t)e^{-int}\,dt=\frac{in}{2\pi}\int
-f(t)e^{-int}\,dt=in\hat f(n)$. By Cauchy--Schwarz and Bessel for $f'$,
-\[
-  \sum_{n\ne0}\abs{\hat f(n)}=\sum_{n\ne0}\frac{\abs{\widehat{f'}(n)}}{\abs n}
-  \le\Bigl(\sum_{n\ne0}\frac1{n^2}\Bigr)^{1/2}\Bigl(\sum_n
-  \abs{\widehat{f'}(n)}^2\Bigr)^{1/2}\le\frac\pi{\sqrt3}\norm{f'}_2<\infty ,
-\]
-where $\sum_{n\ne0}\frac1{n^2}=\frac{\pi^2}3$ by
-Example~\ref*{book-orthonormal-bases:ex:basel}. As
-$\norm{\hat f(n)e_n}_\infty=\abs{\hat f(n)}$, where $e_n(t)=e^{int}$, the series
-$\hat f(0)+\sum_{n\ge1}(\hat f(n)e_n+\hat f(-n)e_{-n})$ converges absolutely
-in the Banach space $\Cont(\mathbb T)$; hence it converges there
-(Theorem~\ref*{book-normed-spaces:thm:series}): its partial sums $S_Nf$
-converge uniformly to some $g\in\Cont(\mathbb T)$.
-Uniform convergence implies $L^2$ convergence, and $S_Nf\to f$ in $L^2$
-(Theorem~\ref*{book-orthonormal-bases:thm:trig}); so $g=f$ almost everywhere,
-hence everywhere since both are continuous.
-
-% ---------------------------------------------------------------------
-\solution{orthonormal-bases:exr:rate}
-The nearest trigonometric polynomial of degree at most $N$ is the orthogonal
-projection $S_Nf$, and by Parseval and
-Example~\ref*{book-orthonormal-bases:ex:basel},
-\[
-  \norm{f-S_Nf}_2^2=\sum_{\abs n>N}\abs{\hat f(n)}^2=2\sum_{n>N}\frac1{n^2}.
-\]
-Comparing with integrals, $\frac1{N+1}=\int_{N+1}^\infty\frac{dt}{t^2}\le
-\sum_{n>N}\frac1{n^2}\le\int_N^\infty\frac{dt}{t^2}=\frac1N$. So the squared
-distance lies between $\frac2{N+1}$ and $\frac2N$. Hence the quotient of the
-distance by $\sqrt{2/N}$ lies between $\sqrt{N/(N+1)}$ and $1$, and tends to
-$1$: the distance is asymptotic to $\sqrt{2/N}$. The slow rate reflects the jump of the periodic
-extension of $f$ at $\pm\pi$.
-
-% ---------------------------------------------------------------------
-\solution{orthonormal-bases:exr:perturb}
-Let $x\perp f_k$ for every $k$; then $\inner x{e_k}=\inner x{e_k-f_k}$. By
-Parseval for $(e_k)$ and Cauchy--Schwarz,
-\[
-  \norm x^2=\sum_k\abs{\inner x{e_k}}^2=\sum_k\abs{\inner x{e_k-f_k}}^2
-  \le\norm x^2\sum_k\norm{e_k-f_k}^2 .
-\]
-As the last sum is less than $1$, this is possible only for $x=0$. So
-$(f_k)$ is maximal, hence a basis
-(Theorem~\ref*{book-orthonormal-bases:thm:onb}, (ii)$\Rightarrow$(i)).
-
-% ---------------------------------------------------------------------
-\solution{orthonormal-bases:exr:weak}
-For every $x$, $\sum_k\abs{\inner x{e_k}}^2\le\norm x^2$ by Bessel, so
-$\inner x{e_k}\to0$; by Riesz--Fréchet every functional is $\inner\cdot x$
-for some $x$, so $\phi(e_k)=\overline{\inner x{e_k}}\to0$, that is
-$e_k\rightharpoonup0$. Since $\norm{e_k-e_j}=\sqrt2$ for $k\ne j$, no
-subsequence is Cauchy. In an infinite-dimensional Hilbert space, Gram--Schmidt
-applied to a sequence of linearly independent vectors gives an orthonormal
-sequence in the closed unit ball with no convergent subsequence; so the ball
-is not sequentially compact, hence not compact.
-
-% ---------------------------------------------------------------------
 \solution{orthonormal-bases:exr:countable}
-In an orthonormal family, distinct elements are at distance $\sqrt2$, so the
-balls of radius $1/\sqrt2$ about them are pairwise disjoint. A countable dense
-set $D$ contains a point of each ball, and these points are distinct; so the
-family has at most as many elements as $D$: it is countable.
+\emph{An orthonormal family is countable.} Step~3 of the proof of
+Theorem~\ref*{book-orthonormal-bases:thm:existence} uses only that the vectors
+are orthonormal, not that they form a basis, nor that the space is complete. We
+repeat the argument. In an orthonormal family, two different elements are at
+distance $\sqrt2$, so the open balls of radius $1/\sqrt2$ about them are
+pairwise disjoint. A countable dense set $D$ contains a point of each ball, and
+these points are distinct; so the family has at most as many elements as $D$:
+it is countable.
 
-Let $(f_k)$ be orthonormal in a separable Hilbert space $H$, and
-$M=\cspan\{f_k\}$. If $M^\perp=\{0\}$, $(f_k)$ is already a basis
-(Corollary~\ref*{book-inner-products:cor:density}). Otherwise the closed
-subspace $M^\perp$ is a separable Hilbert space (a subset of a separable metric
-space is separable, \topobook{}, Theorem~14.17), so it has a countable
-orthonormal basis $(g_j)$
-(Theorem~\ref*{book-orthonormal-bases:thm:existence}).
-The union of $(f_k)$ and
-$(g_j)$ is orthonormal, since $g_j\in M^\perp$. If $x$ is orthogonal to all
-these vectors, then $x\perp M$, so $x\in M^\perp$, and $x\perp g_j$ for all $j$
-gives $x=0$. So the union is a basis
-(Corollary~\ref*{book-orthonormal-bases:cor:uncountable},
-(ii)$\Rightarrow$(i)).
+\emph{Completing a family to a basis.} Let $(f_k)$ be orthonormal in a
+separable Hilbert space $H$, and $M=\cspan\{f_k\}$. If $M^\perp=\{0\}$, then
+$(f_k)$ is already a basis
+(Corollary~\ref*{book-inner-products:cor:density}).
+
+Otherwise the closed subspace $M^\perp$ is a separable Hilbert space (a subset
+of a separable metric space is separable, \topobook{}, Theorem~14.17), so it
+has a countable orthonormal basis $(g_j)$
+(Theorem~\ref*{book-orthonormal-bases:thm:existence}). The union of $(f_k)$ and
+$(g_j)$ is orthonormal, since $g_j\in M^\perp$ is orthogonal to every $f_k$.
+
+Let $x$ be orthogonal to all these vectors. Then $x\perp M$, so
+$x\in M^\perp$; and $x\perp g_j$ for all $j$, where $(g_j)$ is a basis of
+$M^\perp$, gives $x=0$. Therefore, by
+Corollary~\ref*{book-orthonormal-bases:cor:uncountable}, (ii)$\Rightarrow$(i),
+the union is an orthonormal basis of $H$.
