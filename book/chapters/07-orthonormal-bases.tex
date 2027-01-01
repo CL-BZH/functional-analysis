@@ -159,9 +159,9 @@ $\inner y{e_{\sigma(k)}}=c_{\sigma(k)}$ for all $k$, that is
 $\inner y{e_j}=c_j$ for all $j$. Let $M=\cspan\{e_k\}$. Both $x$ and $y$ are
 limits of elements of $\spn\{e_k\}$, so $x-y\in M$. And
 $\inner{x-y}{e_j}=c_j-c_j=0$ for all $j$, so
-$x-y\in\{e_j\}^\perp=M^\perp$ (rule (e) for orthogonal complements,
-p.~\pageref{inner-products:par:perp-rules}). Hence
-$x-y\in M\cap M^\perp=\{0\}$.
+$x-y\in\{e_j:j\ge1\}^\perp=M^\perp$
+(\cref{inner-products:prop:perp-rules}~(e)). Hence
+$x-y\in M\cap M^\perp=\{0\}$, that is $x=y$.
 \end{proof}
 
 \begin{pitfall}[Square summable, not summable]
@@ -204,10 +204,9 @@ converges.
 an element of the span or a limit of elements of the span. For every
 $j\in I$, $\inner p{e_j}=\inner x{e_j}$ (\cref{orthonormal-bases:prop:series};
 for a finite sum, by linearity), so $\inner{x-p}{e_j}=0$. Hence
-$x-p\perp M$ (rule (e) for orthogonal complements,
-p.~\pageref{inner-products:par:perp-rules}). By the orthogonality condition
-(``How the projection theorem is used'',
-p.~\pageref{inner-products:par:projection-uses}), $p=P_Mx$.
+$x-p\perp M$ (\cref{inner-products:prop:perp-rules}~(e)); therefore, by the
+orthogonality condition (\cref{inner-products:cor:projection-uses}~(i)),
+$p=P_Mx$.
 
 \emph{Norm and distance.} \Cref{orthonormal-bases:prop:series} (Pythagoras
 for a finite sum) gives $\norm p^2=\sum_k\abs{\inner x{e_k}}^2$. As
@@ -262,8 +261,7 @@ $p_x=\sum_k\inner x{e_k}e_k$. By \cref{orthonormal-bases:prop:projection},
 the series converges and $p_x=P_Mx$; so $x-p_x\perp M$, and in particular
 $\inner{x-p_x}{e_k}=0$ for every $k$.
 
-(i)$\Leftrightarrow$(ii). By rule (e) for orthogonal complements
-(p.~\pageref{inner-products:par:perp-rules}),
+(i)$\Leftrightarrow$(ii). By \cref{inner-products:prop:perp-rules}~(e),
 $\{e_k\}^\perp=(\spn\{e_k\})^\perp$.
 Condition (ii) says that $\{e_k\}^\perp=\{0\}$; by
 \cref{inner-products:cor:density}, applied to the subspace $\spn\{e_k\}$,
@@ -784,38 +782,44 @@ and
 \end{example}
 
 \begin{figure}[ht]
-\centering
-\input{figures/ch07-sawtooth}
+\input{figures/ch07-sawtooth}%
+\noindent
 \begin{tikzpicture}
-\begin{axis}[name=L, width=7.4cm, height=5.8cm, axis lines=left,
+\begin{axis}[width=7.6cm, height=5.8cm, axis lines=left,
   xmin=-3.3, xmax=3.3, ymin=-4, ymax=4, xtick={-3.14159,0,3.14159},
   xticklabels={$-\pi$,$0$,$\pi$}, ytick={-3.14159,0,3.14159},
   yticklabels={$-\pi$,$0$,$\pi$}, extra y ticks={0}, extra y tick labels={},
-  extra y tick style={grid=major}, xlabel={$t$}, title={partial sums $S_N$},
+  extra y tick style={grid=major}, xlabel={$t$},
+  title={Partial sums $S_Nf$},
   legend style={draw=none, font=\small, at={(0.97,0.03)}, anchor=south east},
   legend cell align=left]
   \addplot[thick, gray, dashed, domain=-3.14159:3.14159, samples=2] {x};
   \addplot[thick, bookaccent!50] coordinates {\sawtoothSten};
   \addplot[thick, bookaccent] coordinates {\sawtoothS};
-  \legend{{$t$},{$N=10$},{$N=20$}}
+  \legend{{$f(t)=t$},{$N=10$},{$N=20$}}
 \end{axis}
-\begin{axis}[at={(L.east)}, anchor=west, xshift=1cm, width=7.4cm,
-  height=5.8cm, axis lines=left, xmin=-3.3, xmax=3.3, ymin=-4, ymax=4,
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm, height=5.8cm, axis lines=left,
+  xmin=-3.3, xmax=3.3, ymin=-4, ymax=4,
   xtick={-3.14159,0,3.14159}, xticklabels={$-\pi$,$0$,$\pi$},
   ytick={-3.14159,0,3.14159}, yticklabels={$-\pi$,$0$,$\pi$},
   extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
-  xlabel={$t$}, title={Fejér mean $\sigma_{20}$}]
+  xlabel={$t$}, title={Fejér mean $\sigma_{20}f$}]
   \addplot[thick, gray, dashed, domain=-3.14159:3.14159, samples=2] {x};
   \addplot[thick, bookexample] coordinates {\sawtoothF};
 \end{axis}
 \end{tikzpicture}
 \caption{The Fourier series of $f(t)=t$ on $(-\pi,\pi)$
-(\cref{orthonormal-bases:ex:basel}), computed by
-\texttt{tools/fourier\_sawtooth.py}. Left: the partial sums $S_{10}f$ and
-$S_{20}f$ wiggle around $f$ and overshoot it near $\pm\pi$ (up to about
-$3.55>\pi$ for $N=20$: the Gibbs phenomenon), while their value at $\pm\pi$ is
-$0$. Right: the Fejér mean $\sigma_{20}f$ of \cref{orthonormal-bases:thm:fejer}
-does not overshoot, being an average of $f$ against a positive kernel.}
+(\cref{orthonormal-bases:ex:basel}; $f$ is dashed in both panels), computed by
+\texttt{tools/fourier\_sawtooth.py}. Left: the partial sums $S_{10}f$ (light
+blue) and $S_{20}f$ (blue) oscillate around $f$. Their value at $\pm\pi$ is
+$0$, but near $\pi$ they exceed $\pi$, the supremum of $f$: their maxima are
+about $3.41$ and $3.55$ (the Gibbs phenomenon). Right: the Fejér mean
+$\sigma_{20}f$ (orange) of \cref{orthonormal-bases:def:fejer} does not
+overshoot. As an average of values of $f$ with non-negative weights, it stays
+between $-\pi$ and $\pi$; its maximum is about $2.58$.}
 \label{orthonormal-bases:fig:sawtooth}
 \end{figure}
 
@@ -841,10 +845,13 @@ The orthonormalised Legendre polynomials $u_n=\sqrt{n+\frac12}P_n$ of
 \cref{inner-products:ex:legendre} form an orthonormal basis of $L^2[-1,1]$:
 they are orthonormal, their span is the space of all polynomials
 (\cref{inner-products:prop:gram-schmidt}), and polynomials are dense in
-$L^2[-1,1]$. To see the density, given $f\in L^2[-1,1]$ and $\eps>0$, there is a continuous $g$
-with $\norm{f-g}_2<\frac\eps2$ (\measurebook{}, Chapter~12), then a
-polynomial $q$ with $\norm{g-q}_\infty<\frac\eps{2\sqrt2}$ by Weierstrass's
-theorem (\topobook{}, Chapter~22, applied to the real and imaginary parts of
+$L^2[-1,1]$.
+
+To see the density, let $f\in L^2[-1,1]$ and $\eps>0$. There is a
+$g\in\Cont[-1,1]$ with $\norm{f-g}_2<\frac\eps2$
+(\cref{inner-products:ex:spaces}~(c)), then a polynomial $q$ with
+$\norm{g-q}_\infty<\frac\eps{2\sqrt2}$ by Weierstrass's theorem
+(\topobook{}, Corollary~22.21, applied to the real and imaginary parts of
 $g$ if $\K=\C$), and
 $\norm{g-q}_2=(\int_{-1}^1\abs{g-q}^2)^{1/2}\le\sqrt2\norm{g-q}_\infty
 <\frac\eps2$; hence $\norm{f-q}_2<\eps$.
@@ -873,24 +880,41 @@ it lies inside one half of the support of $h_{j,k}$, where $h_{j,k}$ is
 constant, or outside that support; in both cases $\inner{h_{l,m}}{h_{j,k}}$
 is a constant times $\int h_{l,m}=0$.
 
-\medskip\noindent\begin{minipage}{\linewidth}\centering
+\medskip\noindent\begin{minipage}{\linewidth}
+\noindent
 \begin{tikzpicture}
-\begin{axis}[width=10.5cm, height=4.8cm, axis lines=left, xmin=0, xmax=1.02,
-  ymin=-2.2, ymax=2.2, xtick={0,0.25,0.5,0.75,1}, ytick={-2,-1,0,1,2},
+\begin{axis}[width=5.6cm, height=4.8cm, axis lines=left, xmin=0, xmax=1.08,
+  ymin=-2.3, ymax=2.3, xtick={0,0.25,0.5,0.75,1},
+  xticklabels={$0$,$\frac14$,$\frac12$,$\frac34$,$1$}, ytick={-2,-1,0,1,2},
   extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
-  xlabel={$t$}, legend style={draw=none, font=\small, at={(1.02,0.5)},
-  anchor=west}, legend cell align=left]
-  \addplot[thick, bookaccent!45, const plot] coordinates {(0,1) (0.5,-1)
-    (1,-1)};
-  \addplot[thick, bookaccent, const plot] coordinates {(0,1.4142)
-    (0.25,-1.4142) (0.5,0) (1,0)};
-  \addplot[thick, bookexample, const plot] coordinates {(0,0) (0.5,2)
-    (0.625,-2) (0.75,0) (1,0)};
-  \legend{{$h_{0,0}$},{$h_{1,0}$},{$h_{2,2}$}}
+  xlabel={$t$}, title={$h_{0,0}$}]
+  \addplot[thick, bookaccent, const plot] coordinates {(0,1) (0.5,-1) (1,-1)};
 \end{axis}
 \end{tikzpicture}
-\captionof{figure}{Three Haar functions of \cref{orthonormal-bases:ex:haar}, drawn
-exactly: $h_{j,k}$ equals $2^{j/2}$ on the left half of
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=5.6cm, height=4.8cm, axis lines=left, xmin=0, xmax=1.08,
+  ymin=-2.3, ymax=2.3, xtick={0,0.25,0.5,0.75,1},
+  xticklabels={$0$,$\frac14$,$\frac12$,$\frac34$,$1$}, ytick={-2,-1,0,1,2},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  xlabel={$t$}, title={$h_{1,0}$}]
+  \addplot[thick, bookaccent, const plot] coordinates {(0,1.4142)
+    (0.25,-1.4142) (0.5,0) (1,0)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=5.6cm, height=4.8cm, axis lines=left, xmin=0, xmax=1.08,
+  ymin=-2.3, ymax=2.3, xtick={0,0.25,0.5,0.75,1},
+  xticklabels={$0$,$\frac14$,$\frac12$,$\frac34$,$1$}, ytick={-2,-1,0,1,2},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  xlabel={$t$}, title={$h_{2,2}$}]
+  \addplot[thick, bookaccent, const plot] coordinates {(0,0) (0.5,2)
+    (0.625,-2) (0.75,0) (1,0)};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Three Haar functions of \cref{orthonormal-bases:ex:haar},
+on the same scale: $h_{j,k}$ equals $2^{j/2}$ on the left half of
 $[k2^{-j},(k+1)2^{-j})$, $-2^{j/2}$ on its right half, and $0$ elsewhere.
 Each has norm $1$, and two of them are orthogonal: their supports are
 disjoint, or one is constant on the support of the other, where the other
@@ -904,8 +928,9 @@ $[k2^{-J},(k+1)2^{-J})$, $0\le k<2^J$, of dimension $2^J$. The functions $\ind$ 
 $h_{j,k}$ with $j<J$ lie in $V_J$, and there are $1+\sum_{j<J}2^j=2^J$ of
 them; being orthonormal, they are linearly independent, so they span $V_J$.
 
-\emph{Basis.} Continuous functions are dense in $L^2[0,1]$ (\measurebook{}, Chapter~12). A continuous $g$ is uniformly continuous, so the step
-function equal to $g(k2^{-J})$ on $[k2^{-J},(k+1)2^{-J})$ is uniformly within
+\emph{Basis.} Continuous functions are dense in $L^2[0,1]$
+(\cref{inner-products:ex:spaces}~(c)). A function $g\in\Cont[0,1]$ is
+uniformly continuous, so the step function equal to $g(k2^{-J})$ on $[k2^{-J},(k+1)2^{-J})$ is uniformly within
 $\eps$ of $g$ for large $J$, hence within $\eps$ in $L^2$. So $\bigcup_JV_J$,
 which is the span of the family, is dense: the family is an orthonormal basis.
 
@@ -976,12 +1001,14 @@ the geometry of $L^2$ becomes that of $\ell^2$. Several machine learning
 techniques use this idea.
 
 \emph{Fourier features}: mapping an
-input $t$ to $(\cos(\omega_jt),\sin(\omega_jt))_j$ lets a linear model, or a
-network, represent high-frequency functions it would otherwise learn slowly
-(networks trained by gradient descent fit low frequencies first, the
-``spectral bias''); the sinusoidal positional encodings of transformers are
-features of this kind, and random Fourier features (\cref{ch:rkhs})
-approximate kernels with them.
+input $t$ to $(\cos(\omega_jt),\sin(\omega_jt))_j$ lets a model that is
+linear in its features represent oscillating functions, which no linear
+function of $t$ does, and it helps a network to learn high frequencies
+(M.~Tancik et al., NeurIPS 2020). Networks trained by gradient descent tend to
+fit low frequencies first, the ``spectral bias'' (N.~Rahaman et al., ICML
+2019). The sinusoidal positional encodings of transformers are features of
+this kind, and random Fourier features (\cref{ch:rkhs}) approximate kernels
+with them.
 
 \emph{Compression}: by Parseval, among the approximations with a given number
 of terms in a fixed orthonormal basis, keeping the largest coefficients of the
@@ -1013,7 +1040,10 @@ $\ell^2$ (Example~7.27, Theorem~7.28) and the Fourier basis of $L^2(\mathbb
 T)$ (Example~7.29). The Fejér kernel is in their Chapter~4 (Definition~4.20,
 Lemma~4.21, Proposition~4.23).
 
-\textbf{Jacob \& Evans.} Their Chapter~8.
+\textbf{Jacob \& Evans.} Their Chapter~8 recalls, mostly from their
+Volume~IV, orthonormal bases of separable Hilbert spaces (Definition~8.11),
+Bessel's inequality (8.18), Parseval's identity (Theorem~8.12) and the
+Riesz--Fischer theorem (Theorem~8.13).
 \end{sources}
 
 \begin{chaptersummary}

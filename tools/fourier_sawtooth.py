@@ -37,8 +37,11 @@ def main():
         "\\def\\sawtoothSten{" + coords(lambda t: partial(t, 10)) + "}\n"
         "\\def\\sawtoothS{" + coords(lambda t: partial(t, 20)) + "}\n"
         "\\def\\sawtoothF{" + coords(lambda t: partial(t, 20, True)) + "}\n")
-    peak = max(partial(math.pi - k * 1e-4, 20) for k in range(1, 3000))
-    print(f"max of S_20 near pi: {peak:.4f}")
+    for name, n_max, fejer in (("S_10", 10, False), ("S_20", 20, False),
+                               ("sigma_20", 20, True)):
+        peak = max(partial(math.pi - k * 1e-4, n_max, fejer)
+                   for k in range(1, 5000))
+        print(f"max of {name} near pi: {peak:.4f}")
 
 
 if __name__ == "__main__":
