@@ -24,13 +24,13 @@ is differentiable on $U$ and $x\mapsto f'(x)\in\Lin(X,Y)$ is continuous.
         X\times Y\to Z$ has $B'(x,y)(h,k)=B(x,k)+B(h,y)$: products, inner
         products, composition of operators.
   \item On a real inner product space, $\norm x^2$ has derivative
-        $h\mapsto2\inner xh$; $\inner{Ax}x$ ($A$ bounded self-adjoint) has
-        $h\mapsto2\inner{Ax}h$.
+        $h\mapsto2\inner xh$; on a real Hilbert space, $\inner{Ax}x$ ($A$ bounded
+        self-adjoint) has $h\mapsto2\inner{Ax}h$.
   \item On $\Cont[a,b]$, $x\mapsto x^2$ has derivative $h\mapsto2xh$, and
         for $F\in\Cont^1(\R)$, $I(x)=\int_a^bF(x(t))\,dt$ has
         $I'(x)h=\int_a^bF'(x(t))h(t)\,dt$.
   \item Inversion $T\mapsto T^{-1}$ on the open set of invertible operators of
-        $\Lin(X)$, $X$ a Banach space, has derivative $H\mapsto-T^{-1}HT^{-1}$
+        $\Lin(X)$, $X\ne\{0\}$ a Banach space, has derivative $H\mapsto-T^{-1}HT^{-1}$
         (Neumann series).
 \end{tight}
 Here $\Cont[a,b]$ is the space of real continuous functions with the
@@ -44,7 +44,7 @@ it exists, is the directional derivative; $f$ is Gateaux differentiable at $x$
 if all $\partial_hf(x)$ exist and $h\mapsto\partial_hf(x)$ is bounded linear.
 Gateaux is weaker than Fréchet: on $\R^2$, $x^4y/(x^8+y^2)$ (with value $0$ at
 the origin) has all directional derivatives $0$ at the origin and is not
-continuous there (\bk{differentiation:def:gateaux}).
+continuous there (book, p.~\pageref*{book-differentiation:ex:not-frechet}).
 \end{essdef}
 
 \begin{essthm}[3]{Chain rule}{differentiation:thm:chain}
@@ -64,9 +64,11 @@ f_L'(x_{L-1})^*\nabla\ell(x_L)$, computed from right to left: backpropagation.
 If $H$ is a real Hilbert space, $U\subseteq H$ is open and $f\colon
 U\to\R$ is differentiable at $x\in U$, the gradient $\nabla f(x)\in H$ is
 the vector with $f'(x)h=\inner {\nabla f(x)}h$ for all $h\in H$
-(Riesz--Fréchet); it points in the direction of steepest ascent. It
+(Riesz--Fréchet); if it is not $0$, it points in the direction of steepest
+ascent. It
 depends on the inner product: for the inner product $\inner{Mx}y$, with
-$M\in\Lin(H)$ positive and invertible, it becomes $M^{-1}\nabla f(x)$.
+$M\in\Lin(H)$ positive and invertible, it becomes $M^{-1}\nabla f(x)$
+(\bk{differentiation:prop:M-gradient}).
 \end{essthm}
 
 \esssection{Mean value inequality and higher derivatives}
@@ -77,7 +79,9 @@ If $f$ is differentiable on $U$ and the segment $[x,y]=\{x+t(y-x):t\in[0,1]\}$
 lies in $U$, then $\norm{f(y)-f(x)}\le\sup_{z\in[x,y]}\norm{f'(z)}\norm{y-x}$,
 and more generally
 $\norm{f(y)-f(x)-A(y-x)}\le\sup_{z\in[x,y]}\norm{f'(z)-A}\norm {y-x}$ for
-every $A\in\Lin(X,Y)$. If $U$ is connected and $f'=0$, $f$ is constant
+every $A\in\Lin(X,Y)$.
+
+If $U$ is non-empty and connected and $f'=0$ on $U$, then $f$ is constant
 (\bk{differentiation:cor:constant}). There is no mean value equality for
 vector-valued maps: $t\mapsto(\cos t,\sin t)$ from $\R$ to $\R^2$ takes the
 same value at $0$ and $2\pi$ with non-zero derivative.
@@ -90,8 +94,9 @@ $f'\colon U\to\Lin(X,Y)$, is read as a bounded bilinear map
 $f''(x)(h,k)=(f''(x)h)k$ from $X\times X$ to $Y$; $f$ is $\Cont^2$ if $f''$
 exists and is continuous on $U$. If $f$ is $\Cont^2$ on $U$,
 $f''(x)(h,k)=f''(x)(k,h)$ for all $x\in U$ and $h,k\in X$
-(\bk{differentiation:prop:symmetric}). If $f\colon U\to\R$ is $\Cont^2$ and
-the segment $[x,x+h]\subseteq U$,
+(\bk{differentiation:prop:symmetric}).
+
+If $f\colon U\to\R$ is $\Cont^2$ and $x\in U$, then, as $h\to0$,
 $f(x+h)=f(x)+f'(x)h+\frac12f''(x)(h,h)+o(\norm h^2)$.
 \end{essthm}
 
@@ -119,9 +124,9 @@ fixed point theorem). Then show the inverse is Lipschitz, then differentiable.
 Let $X$, $Y$, $Z$ be real Banach spaces, $F\colon U\to Z$ of class
 $\Cont^1$ on an open $U\subseteq X\times Y$, $(x_0,y_0)\in U$ with
 $F(x_0,y_0)=0$, and the partial derivative $\partial_yF(x_0,y_0)\in
-\Lin(Y,Z)$ invertible. There are neighbourhoods $V$ of $x_0$, $W$ of $y_0$
-and a $\Cont^1$ map $\varphi\colon V\to W$ with $F(x,y)=0\iff y=\varphi(x)$
-on $V\times W$, and $\varphi'(x)=-\partial_yF(x,\varphi(x))^{-1}\partial_x
+\Lin(Y,Z)$ invertible. There are open neighbourhoods $V$ of $x_0$, $W$ of $y_0$
+and a $\Cont^1$ map $\varphi\colon V\to W$ such that, for $(x,y)\in V\times W$,
+$F(x,y)=0$ if and only if $y=\varphi(x)$; and $\varphi'(x)=-\partial_yF(x,\varphi(x))^{-1}\partial_x
 F(x,\varphi(x))$.
 \end{essthm}
 

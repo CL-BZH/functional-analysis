@@ -6,19 +6,22 @@
 With $F(u)=u^2+\sin u$, $F'(u)=2u+\cos u$, so by
 Example~\ref*{book-differentiation:ex:derivatives}~(e),
 $I'(x)h=\int_0^1\bigl(2x(t)+\cos x(t)\bigr)h(t)\,dt$. This is $\inner{2x+\cos x}
-h_{L^2}$, so the $L^2$ gradient is the
-function $\nabla I(x)=2x+\cos\circ x$. (As
-$F'$ is Lipschitz, $I$ is also Fréchet differentiable on $L^2[0,1]$ with this
-gradient: the remainder is at most $\frac32\int h^2$, since $\abs{F''}\le3$.)
+h_{L^2}$, so the $L^2$-gradient is the
+function $\nabla I(x)=2x+\cos\circ x$. (As $\abs{F''}=\abs{2-\sin}\le3$, $F'$ is
+Lipschitz with constant $3$; so $I$ is also Fréchet differentiable on $L^2[0,1]$
+with this gradient, by
+Proposition~\ref*{book-differentiation:prop:l2-functional}, and the remainder is
+at most $\frac32\int_0^1h^2$.)
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:gateaux}
 For a direction $(h,k)\ne(0,0)$ and $t\ne0$,
 $\frac{f(th,tk)}t=\frac{t^3h^3}{t\cdot t^2(h^2+k^2)}=\frac{h^3}{h^2+k^2}$, so
-$\partial_{(h,k)}f(0)=\frac{h^3}{h^2+k^2}$ exists (and is $0$ for $(h,k)=0$).
+$\partial_{(h,k)}f(0,0)=\frac{h^3}{h^2+k^2}$ exists (and it is $0$ for
+$(h,k)=(0,0)$).
 This is not linear in $(h,k)$: it is $1$ for $(1,0)$ and $0$ for $(0,1)$, but
 $\frac12$ for $(1,1)$, not $1+0$. So $f$ is not Gateaux differentiable at
-$0$.
+$(0,0)$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:gateaux-frechet}
@@ -40,7 +43,7 @@ $\abs{g'(t)}\le\norm\phi\norm{A(x+th)-A(x)}\norm h$ with $\norm\phi=1$. By
 the mean value theorem there is $\tau\in(0,1)$ with
 \[
   \norm{f(x+h)-f(x)-A(x)h}=g(1)-g(0)=g'(\tau)\le\sup_{0\le t\le1}
-  \norm{A(x+th)-A(x)}\norm h ,
+  \norm{A(x+th)-A(x)}\norm h .
 \]
 This is $o(\norm h)$: given $\eps>0$, the continuity of $A$ at $x$ gives
 $\delta>0$ with $\ball x\delta\subseteq U$ and
@@ -109,17 +112,17 @@ vector, as in the paragraph ``Backpropagation''
 Let $G(u)=u-K(u^2)$ on $\Cont[0,1]$, where
 $(Kv)(s)=s\int_0^1tv(t)\,dt$ is linear and bounded:
 $\abs{(Kv)(s)}\le\int_0^1t\,dt\,\norm v_\infty=\frac12\norm v_\infty$. The
-squaring map $S(u)=u^2$ is $\Cont^1$ with derivative $S'(u)h=2uh$
+squaring map $S(u)=u^2$ is $\Cont^1$ with derivative $S'(u)w=2uw$
 (Example~\ref*{book-differentiation:ex:derivatives}~(d)). By the chain rule
 ($K$ is its own derivative), $G$ is differentiable with
 \[
-  G'(u)h=h-2K(uh) ,
+  G'(u)w=w-2K(uw)\quad\text{for }w\in\Cont[0,1] ,
 \]
-and $\norm{G'(u)-G'(v)}=\sup_{\norm h_\infty\le1}\norm{2K((u-v)h)}_\infty\le
+and $\norm{G'(u)-G'(v)}=\sup_{\norm w_\infty\le1}\norm{2K((u-v)w)}_\infty\le
 \norm{u-v}_\infty$, so $G$ is $\Cont^1$. At $u=0$, $G(0)=0$ and $G'(0)=I$,
 which is invertible, and $\Cont[0,1]$ is a Banach space. By the inverse
-function theorem, there are neighbourhoods $V$ of $0$ and $W$ of $G(0)=0$ such
-that
+function theorem, there are open neighbourhoods $V$ of $0$ and $W$ of $G(0)=0$
+such that
 $G\colon V\to W$ is a bijection with $\Cont^1$
 inverse. For $h\in W$, $u=G^{-1}(h)$
 is the unique solution in $V$ of $G(u)=h$, which is the given equation.
