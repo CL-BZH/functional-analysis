@@ -333,8 +333,8 @@ says: $y\in\Ran D$ if and only if $\sum_nn^2\abs{y_n}^2<\infty$.
   \item $y=(\frac1n)_n$ belongs to $\ell^2$, but $n^2\abs{y_n}^2=1$ for all $n$:
         there is no solution in $\ell^2$. The only candidate,
         $x=(1,1,1,\dots)$, is not in $\ell^2$.
-  \item The perturbation $0.01\,u_{1000}$ of $y$ changes the solution by
-  $10\,u_{1000}$.
+  \item Adding $0.01\,u_{1000}$ to $y=(\frac1{n^2})_n$ changes the solution by
+        $10\,u_{1000}$.
 \end{itemize}
 \end{example*}
 
@@ -403,7 +403,7 @@ So $\abs{\inner g{w_n}}/\sigma_n=\sqrt2/\omega_n$, and
   \sum_n\frac2{\omega_n^2}=\sum_n\frac8{(2n-1)^2\pi^2}
   =\frac8{\pi^2}\cdot\frac{\pi^2}8=1=\norm\ind_2^2 ,
 \]
-as it must be, since the solution is $f=\ind$ (For the sum of the odd terms:
+as it must be, since the solution is $f=\ind$. (For the sum of the odd terms:
 $\sum_n\frac1{(2n-1)^2}=\sum_n\frac1{n^2}-\sum_n\frac1{(2n)^2}
 =\frac34\cdot\frac{\pi^2}6=\frac{\pi^2}8$,
 \cref{orthonormal-bases:ex:basel}.)
@@ -1130,8 +1130,10 @@ $u(s)=s^r$,
 \[
   Lu=-(s^2\,rs^{r-1})'=-(r\,s^{r+1})'=-r(r+1)\,s^r ,
 \]
-so $s^r$ solves $Lu=\lambda u$ with $\lambda=-r(r+1)$. For
-$r=-\frac12+i\omega$ we have $r+1=\frac12+i\omega$ and
+so $s^r$ solves $Lu=\lambda u$ with $\lambda=-r(r+1)$.
+
+\emph{The eigenvalues $\lambda>\frac14$.} For
+$r=-\frac12+i\omega$ with $\omega>0$ we have $r+1=\frac12+i\omega$ and
 $\lambda=-(i\omega-\frac12)(i\omega+\frac12)=\omega^2+\frac14$. As $\lambda$ is
 real, the imaginary part of $s^r=s^{-1/2}e^{i\omega\log s}$ is also a solution:
 \[
@@ -1144,11 +1146,22 @@ numbers
 $\lambda_n=n^2\pi^2+\frac14$:
 $\lambda_1\approx10.12$, $\lambda_2\approx39.73$, $\lambda_3\approx89.08$.
 
-There are no others. By \cref{integral-equations:prop:symmetry}~(iii) an
-eigenvalue is positive. For $\lambda=\frac14$ the solutions are the
-combinations of $s^{-1/2}$ and $s^{-1/2}\log s$, and for
-$0<\lambda<\frac14$ those of two distinct real powers $s^r$; if such a
-combination vanishes at $1$ and at $e$, it is $0$.
+\emph{There are no others.} As $q=0$, an eigenvalue is positive, by
+\cref{integral-equations:prop:symmetry}~(iii) and~(iv).
+
+For $0<\lambda<\frac14$ the equation $-r(r+1)=\lambda$ has two distinct real
+solutions $r_1$, $r_2$, and $u(s)=\alpha s^{r_1}+\beta s^{r_2}$. Then $u(1)=0$
+gives $\beta=-\alpha$, and $u(e)=\alpha(e^{r_1}-e^{r_2})=0$ gives $\alpha=0$; so
+$u=0$.
+
+For $\lambda=\frac14$ the only power is $s^{-1/2}$, and $v(s)=s^{-1/2}\log s$ is
+a second solution:
+\[
+  s^2v'(s)=-\tfrac12s^{1/2}\log s+s^{1/2},\qquad
+  -(s^2v')'(s)=\tfrac14s^{-1/2}\log s .
+\]
+So $u(s)=\alpha s^{-1/2}+\beta s^{-1/2}\log s$. Then $u(1)=0$ gives $\alpha=0$,
+and $u(e)=\beta e^{-1/2}=0$ gives $\beta=0$; again $u=0$.
 
 With $x=\log s$, $\int_1^es^{-1}\sin^2(n\pi\log s)\,ds
 =\int_0^1\sin^2(n\pi x)\,dx=\frac12$. So, by
@@ -1168,7 +1181,8 @@ eigenfunctions of the last two examples.}
 \begin{axis}[name=L, width=7.6cm, height=5.6cm, axis x line=middle,
   axis y line=left, xmin=0, xmax=3.4, ymin=-1.1, ymax=1.35,
   xtick={1.5708}, xticklabels={$\frac\pi2$}, extra x ticks={3.1416},
-  extra x tick labels={$\pi$}, ytick={-0.8,0,0.8}, xlabel={$x$},
+  extra x tick labels={$\pi$}, extra x tick style={tick label
+  style={anchor=north west, inner sep=2pt}}, ytick={-0.8,0,0.8}, xlabel={$x$},
   xlabel style={anchor=west}, clip=false, domain=0:pi, samples=100,
   title={$-u''$ on $[0,\pi]$}]
   \addplot[thick, bookaccent] {sqrt(2/pi)*sin(deg(x))};
@@ -1182,13 +1196,15 @@ eigenfunctions of the last two examples.}
 \begin{tikzpicture}[baseline=(R.south)]
 \begin{axis}[name=R, width=7.6cm, height=5.6cm, axis x line=middle,
   axis y line=left, xmin=1, xmax=2.88, ymin=-1.3, ymax=1.55,
-  xtick={1.5,2}, extra x ticks={2.71828}, extra x tick labels={$e$},
+  xtick={2}, extra x ticks={2.71828}, extra x tick labels={$e$},
+  extra x tick style={tick label style={anchor=north west, inner sep=2pt}},
   ytick={-1,0,1}, xlabel={$s$},
   xlabel style={anchor=west}, clip=false, domain=1:2.71828, samples=150,
   title={$-(s^2u')'$ on $[1,e]$}]
   \addplot[thick, bookaccent] {sqrt(2/x)*sin(deg(pi*ln(x)))};
   \addplot[thick, bookexample] {sqrt(2/x)*sin(deg(2*pi*ln(x)))};
   \addplot[thick, bookdef, dashed] {sqrt(2/x)*sin(deg(3*pi*ln(x)))};
+  \node[below right, inner sep=2pt] at (axis cs:1,0) {$1$};
   \node[bookaccent, font=\small, above right, inner sep=1pt]
     at (axis cs:1.66,1.11) {$e_1$};
   \node[bookexample, font=\small, above, inner sep=2pt]
@@ -1322,9 +1338,12 @@ is
 $\lambda_1=\pi^2\approx9.87$. For $0<\mu<\pi^2$ the solution is
 \[
   u(s)=\frac1\mu\Bigl(\frac{\cos(\sqrt\mu\,(s-\frac12))}{\cos(\frac12\sqrt\mu)}
-  -1\Bigr),
+  -1\Bigr) .
 \]
-as one checks by differentiating twice; for $\mu=0$ it is $\frac{s(1-s)}2$.
+Indeed the quotient of the two cosines, call it $w(s)$, satisfies $w''=-\mu w$
+and $w(0)=w(1)=1$; so $u=\frac1\mu(w-1)$ vanishes at $0$ and $1$, and
+$-u''-\mu u=w-(w-1)=1$. (The denominator is not $0$, as
+$0<\frac12\sqrt\mu<\frac\pi2$.) For $\mu=0$ the solution is $\frac{s(1-s)}2$.
 
 The value at the midpoint grows when $\mu$ approaches $\lambda_1$: it is
 $0.125$ for $\mu=0$, $0.257$ for $\mu=5$ and $0.677$ for $\mu=8$.
