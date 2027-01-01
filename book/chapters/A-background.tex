@@ -13,6 +13,11 @@ with the few facts from the calculus of one real variable (\realanbook{}),
 linear algebra (\linalgbook{}) and
 complex analysis (\complexanbook{}) that are quoted along the way.
 
+The words that a statement uses (contraction, net, equicontinuous, chain,
+absolutely continuous, \dots) are recalled before it. Small examples show a
+statement at work, or what goes wrong without one of its hypotheses; they are
+computed here and need nothing else.
+
 The statements are given
 in the form in which they are used. Where this form is not exactly the one of
 the
@@ -32,9 +37,13 @@ From \topobook{}, Chapters~5, 9, 11 and~16.
 \begin{itemize}
   \item A convergent sequence is Cauchy, a Cauchy sequence is bounded, and a
         Cauchy sequence with a convergent subsequence converges, to the same
-        limit (Proposition~5.28).
+        limit (Proposition~5.28). A Cauchy sequence need not converge: in the
+        metric space $(0,1]$ the sequence $(\frac1n)$ is Cauchy and has no
+        limit.
   \item A closed subset of a complete metric space is complete, and a complete
-        subset of a metric space is closed (Theorem~9.4).
+        subset of a metric space is closed (Theorem~9.4). So $[0,1]$ is
+        complete, as a closed subset of $\R$, and $(0,1]$ and $\Q$ are not,
+        because they are not closed in $\R$.
   \item Let $S$ be a non-empty set. The space $\Bnd(S)$ of bounded functions
         $S\to\K$ with the supremum norm is complete (Theorem~9.8). For a
         non-empty topological space $X$, the space $\Cont_b(X)$ of bounded
@@ -47,16 +56,22 @@ From \topobook{}, Chapters~5, 9, 11 and~16.
   \item \emph{Extension from a dense subset.} A uniformly continuous map from a
         dense subset of a metric space into a
         complete metric space extends uniquely to a continuous map on the whole
-        space (Theorem~9.14).
+        space (Theorem~9.14). Continuity alone is not enough: the function
+        $x\mapsto\sin\frac1x$ is continuous and bounded on $(0,1]$, which is
+        dense in $[0,1]$, but it has no continuous extension to $[0,1]$.
   \item \emph{Completion.} Every metric space $X$ has a completion, that is, a
         complete metric space $\hat X$ with a distance-preserving map
         $\iota\colon X\to\hat X$ whose image is dense. If $(\tilde X,\jmath)$ is
         another one, there is a unique distance-preserving map $\Phi$ of
         $\hat X$ onto $\tilde X$ with $\Phi\circ\iota=\jmath$ (Theorem~9.18).
+        For instance $\R$ is a completion of $\Q$.
+
         For normed spaces we construct the completion in
         \cref{hahn-banach:thm:embedding},
         and its uniqueness is \cref{hahn-banach:prop:completion}.
-  \item Equivalent norms on a vector space define the same open sets, the same
+  \item Two norms on a vector space are equivalent if each is at most a constant
+        times the other (\cref{normed-spaces:def:equivalent}). Equivalent norms
+        define the same open sets, the same
         bounded sets, the same Cauchy sequences, and the same convergent
         sequences with the same limits (Proposition~11.20).
 \end{itemize}
@@ -68,18 +83,34 @@ From \topobook{}, Chapters~5, 9, 11 and~16.
 
 From \topobook{}, Chapter~10.
 \begin{itemize}
-  \item \emph{Banach's fixed point theorem} (Theorem~10.1).
+  \item \emph{Banach's fixed point theorem} (Theorem~10.1). A map $f$ of a
+        metric space $(X,d)$ into itself is a \emph{contraction} if there is a
+        constant $\kappa<1$ with $d(f(x),f(y))\le\kappa\,d(x,y)$ for all $x,y\in
+        X$.
+
         A contraction of a non-empty complete
         metric space into itself has a unique fixed
         point, the limit of the iterates from any
         starting point. Used for the inverse function theorem
         (\cref{differentiation:thm:inverse}).
+
+        For example $f(x)=1+\frac x2$ is a contraction of $\R$ with
+        $\kappa=\frac12$; its fixed point is $2$, and the iterates from $0$ are
+        $0,1,\frac32,\frac74,\dots$ (\cref{background:fig:iteration}). One
+        constant $\kappa<1$ for all pairs is needed: on $[1,\infty)$, which is
+        complete, the map $f(x)=x+\frac1x$ satisfies
+        $\abs{f(x)-f(y)}=\abs{x-y}\bigl(1-\frac1{xy}\bigr)<\abs{x-y}$ for
+        $x\ne y$, and it has no fixed point, because $f(x)>x$.
   \item \emph{Picard--Lindelöf} (Theorem~10.11). Let $T>0$, and let
         $F\colon[0,T]\times\R^n\to\R^n$ be continuous and Lipschitz in the
         second
         variable, with a constant that does not depend on the first. For every
         $y_0\in\R^n$ the problem $y'(t)=F(t,y(t))$, $y(0)=y_0$, has a unique
         solution $y\in\Cont^1([0,T],\R^n)$.
+
+        Without the Lipschitz condition there may be several solutions: the
+        problem $y'=2\sqrt{\abs y}$, $y(0)=0$, has the solutions $y(t)=0$ and
+        $y(t)=t^2$.
 
         The same holds with a final value $y(T)=y_1$ instead of the
         initial value: $z(t)=y(T-t)$ solves $z'(t)=-F(T-t,z(t))$, $z(0)=y_1$.
@@ -89,33 +120,76 @@ From \topobook{}, Chapter~10.
         in \cref{ch:optimal-control}.
   \item \emph{The Bellman equation} (Theorem~10.9). For a Markov decision
   process
-        with finitely many states and actions and a discount factor
-        $0\le\gamma<1$, the Bellman operator is a $\gamma$-contraction for the
-        supremum norm. So the Bellman equation has a unique solution, the limit
-        of value iteration from any starting point.
+        with finitely many states $s\in S$ and actions $a\in A$, rewards
+        $r(s,a)$, transition probabilities $P(\tilde s\mid s,a)$ and a discount
+        factor $0\le\gamma<1$, the \emph{Bellman operator} acts on functions
+        $V\colon S\to\R$ by
+        \[
+          (BV)(s)=\max_{a\in A}\Bigl(r(s,a)
+          +\gamma\sum_{\tilde s\in S}P(\tilde s\mid s,a)V(\tilde s)\Bigr) .
+        \]
+        It is a contraction for the supremum norm, with $\kappa=\gamma$. So the
+        \emph{Bellman equation} $V=BV$ has a unique solution, the limit of the
+        iterates $B^kV_0$ (value iteration) from any starting point $V_0$.
   \item \emph{Baire's theorem} (Theorem~10.17). In a
         complete metric space, a countable intersection of dense open sets is
         dense; equivalently, a countable union of closed sets with empty
         interior has empty interior. In particular, a non-empty complete metric
         space is not such a union.
+
+        For example, $\R$ is not countable, since a set $\{x\}\subseteq\R$ is
+        closed and has empty interior. The set $\Q$ is the countable union of
+        its points, which are closed with empty interior in $\Q$; this shows
+        again that the metric space $\Q$ is not complete.
   \item \emph{The uniform boundedness principle} (Theorem~10.23), as stated in
         \cref{completeness-consequences:thm:ubp}.
 \end{itemize}
+
+\figureintro{\Cref{background:fig:iteration} shows the iterates of a contraction
+of $\R$.}
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=2.2cm, y=2.2cm, >={Stealth}]
+  \draw[->] (-0.3,0) -- (2.7,0) node[below] {$x$};
+  \draw[->] (0,-0.3) -- (0,2.5);
+  \draw[black!60] (-0.2,-0.2) -- (2.4,2.4);
+  \draw[very thick, bookaccent] (-0.3,0.85) -- (2.5,2.25);
+  \draw[thick, bookpitfall] (0,0) -- (0,1) -- (1,1) -- (1,1.5) -- (1.5,1.5)
+    -- (1.5,1.75) -- (1.75,1.75) -- (1.75,1.875) -- (1.875,1.875);
+  \fill (2,2) circle (1.6pt);
+  \draw[densely dotted] (2,0) -- (2,2);
+  \draw[densely dotted] (1,0) -- (1,1) (1.5,0) -- (1.5,1.5);
+  \foreach \x/\l in {1/1,1.5/{\frac32},2/2}
+    \draw (\x,0.03) -- (\x,-0.03) node[below] {\small$\l$};
+  \draw (0.03,1) -- (-0.03,1) node[above left] {\small$1$};
+  \node[bookaccent, right] at (0.05,1.72) {$f(x)=1+\frac x2$};
+  \node[black!70, right] at (0.38,0.25) {$y=x$};
+\end{tikzpicture}
+\captionof{figure}{The iterates $0,1,\frac32,\frac74,\dots$ of the contraction
+$f(x)=1+\frac x2$ (blue) from $0$, read on the staircase (red) between the graph
+of $f$ and the line $y=x$ (grey). They tend to the fixed point $2$ (black dot);
+the distance to $2$ is halved at each step.}
+\label{background:fig:iteration}
+\end{minipage}\medskip
 
 % =====================================================================
 \section{Compactness}
 \label{background:sec:compactness}
 % =====================================================================
 
-From \topobook{}, Chapters~6, 11, 14, 20 and 22.
+From \topobook{}, Chapters~6, 11, 14, 20 and 22. A space is \emph{compact} if
+every cover of it by open sets contains a finite cover; it is \emph{sequentially
+compact} if every sequence in it has a subsequence that converges in it.
+Relatively compact and totally bounded sets are defined, with examples, in
+\cref{compact-operators:def:totally-bounded}.
 \begin{itemize}
   \item A metric space is compact if and only if it is sequentially compact, and
         if and only if it is complete and totally bounded (Theorem~11.3).
   \item \emph{Relatively compact sets.} A subset $A$ of a metric space has
         compact closure if and only if every sequence in $A$ has a subsequence
-        that converges in the space (Proposition~22.6). In a complete metric
-        space, $A$ has compact closure if and only if it is totally bounded: the
-        closure of a totally bounded set is totally bounded
+        that converges in the space (Proposition~22.6).
+
+        In a complete metric space, $A$ has compact closure if and only if it is
+        totally bounded: the closure of a totally bounded set is totally bounded
         (Proposition~6.22) and complete, and a subset of a compact set is
         totally bounded.
   \item \emph{Finite dimension.} All norms on a finite-dimensional
@@ -129,15 +203,20 @@ From \topobook{}, Chapters~6, 11, 14, 20 and 22.
         closed subspace of a normed space $V$, $W\ne V$,
         and $0<\theta<1$, there is a unit
         vector at distance at least $\theta$ from $W$.
+
         Consequently the closed unit ball
         of a normed space is compact if and only if the space
-        is finite-dimensional (Theorem~11.24).
+        is finite-dimensional (Theorem~11.24). In $\ell^2$ one sees this on the
+        unit vectors $e_n$: $\norm{e_n-e_m}_2=\sqrt2$ for $n\ne m$, so no
+        subsequence of $(e_n)$ is Cauchy.
   \item A continuous real function on a non-empty compact space is bounded and
         attains its maximum and its minimum (Corollary~11.9, and
         Proposition~20.5 for topological spaces). A
         continuous map from a compact metric space to a metric space is
         uniformly
-        continuous (Corollary~11.10).
+        continuous (Corollary~11.10). Compactness is needed: on $(0,1]$ the
+        continuous function $x\mapsto\frac1x$ is neither bounded nor uniformly
+        continuous.
   \item A subset of a separable metric space is separable (by
         Theorem~14.17 the space is second countable, a property that passes to
         subsets). A compact metric
@@ -159,14 +238,38 @@ From \topobook{}, Chapters~6, 11, 14, 20 and 22.
 \label{background:sec:topological}
 % =====================================================================
 
-From \topobook{}, Chapters~5, 14, 16 and 17.
+From \topobook{}, Chapters~5, 14, 15, 16 and 17.
 \begin{itemize}
+  \item \emph{Nets} (Definition~15.9). A \emph{directed set} is a non-empty set
+        $D$ with a reflexive and transitive relation $\le$ such that any two
+        elements $i,j\in D$ have an upper bound: there is $k\in D$ with $i\le k$
+        and $j\le k$. A \emph{net} in a topological space $X$ is a family
+        $(x_j)_{j\in D}$ of points of $X$ indexed by a directed set. It
+        \emph{converges} to $x$ if for every neighbourhood $U$ of $x$ there is
+        $j_0\in D$ with $x_j\in U$ for all $j\ge j_0$.
+
+        A sequence is a net with $D=\N$. Here is another net. Let $D$ be the set
+        of the finite subsets of $\N$, with $F\le G$ if $F\subseteq G$; the
+        union $F\cup G$ is an upper bound of $F$ and $G$. Let
+        $x_F=\sum_{n\in F}2^{-n}$, for instance $x_{\{1,3\}}=\frac58$. This net
+        converges to $1$. Indeed, let $\eps>0$, and $F_0=\{1,\dots,N\}$ with
+        $2^{-N}<\eps$. For every $F\supseteq F_0$,
+        \[
+          1-2^{-N}=x_{F_0}\le x_F\le1 ,\qquad\text{so}\qquad
+          \abs{x_F-1}\le2^{-N}<\eps .
+        \]
   \item \emph{Initial topologies} (Section~16.5). Let $X$ be a set and
         $f_i\colon X\to Y_i$, $i\in I$, maps into topological spaces. The
         \emph{initial topology} of the $f_i$ is the
         coarsest topology on $X$ making all $f_i$ continuous. The finite
         intersections of sets $f_i^{-1}(V)$, $V$ open in $Y_i$ and containing
-        $f_i(x)$, form a base of neighbourhoods of $x$.
+        $f_i(x)$, form a base of neighbourhoods of $x$: every neighbourhood of
+        $x$ contains one of them.
+
+        For example the usual topology of $\R^2$ is the initial topology of the
+        two coordinate maps $f_1(x)=x_1$ and $f_2(x)=x_2$. The finite
+        intersections contain the open squares
+        $\{y:\abs{y_1-x_1}<\eps,\ \abs{y_2-x_2}<\eps\}$.
 
         A map $g\colon Z\to X$ from a topological space $Z$ is continuous if and
         only if all $f_i\circ g$ are (Theorem~16.21). A net $(x_j)$ converges to
@@ -179,8 +282,12 @@ From \topobook{}, Chapters~5, 14, 16 and 17.
         each of the product metrics (Proposition~17.8); a sequence converges in
         the product if and only if each of its components converges
         (Theorem~5.20).
-  \item A second countable space is separable; for metric spaces the converse
-        holds (Proposition~14.16, Theorem~14.17).
+  \item A space is \emph{separable} if it has a countable dense subset, and
+        \emph{second countable} if there are countably many open sets such that
+        every open set is a union of some of them; in $\R$, take the open
+        intervals with rational endpoints. A second countable space is
+        separable; for metric spaces the converse holds (Proposition~14.16,
+        Theorem~14.17).
 \end{itemize}
 
 % =====================================================================
@@ -191,12 +298,36 @@ From \topobook{}, Chapters~5, 14, 16 and 17.
 From \topobook{}, Chapter~22, except Dini's theorem. Here $K$ is a non-empty
 compact space, and $\Cont(K)$ has the supremum norm.
 \begin{itemize}
-  \item \emph{Arzelà--Ascoli} (Theorem~22.7). If $K$ is a compact
-        metric space, a subset of $\Cont(K)$ has
-        compact closure if and only if it is bounded and equicontinuous.
-  \item \emph{Stone--Weierstrass} (Theorem~22.19). Let $K$ be Hausdorff. A
-        subalgebra of $\Cont(K,\R)$ that contains the
+  \item \emph{Arzelà--Ascoli} (Theorem~22.7). Let $K$ be a compact metric space
+        with the distance $d$. A set $\mathcal F\subseteq\Cont(K)$ is
+        \emph{equicontinuous} if for every $s\in K$ and every $\eps>0$ there is
+        $\delta>0$ such that
+        \[
+          d(s,t)<\delta\ \Longrightarrow\ \abs{f(s)-f(t)}<\eps
+          \qquad\text{for all }t\in K\text{ and all }f\in\mathcal F :
+        \]
+        the same $\delta$ serves for all the functions of $\mathcal F$. A subset
+        of $\Cont(K)$ has compact closure if and only if it is bounded and
+        equicontinuous.
+
+        For example, the functions $f\colon[0,1]\to\R$ with
+        $\abs{f(s)-f(t)}\le\abs{s-t}$ for all $s$, $t$ form an equicontinuous
+        set ($\delta=\eps$). The set of the powers $f_n(t)=t^n$ on $[0,1]$ is
+        bounded but not equicontinuous at $s=1$ (\cref{background:fig:powers}):
+        for every $t<1$, $f_n(1)-f_n(t)=1-t^n\to1$. And no subsequence converges
+        uniformly, since the pointwise limit is not continuous at $1$.
+  \item \emph{Stone--Weierstrass} (Theorem~22.19). A \emph{subalgebra} of
+        $\Cont(K)$ is a linear subspace that contains the product of any two of
+        its elements. It \emph{separates points} if for $x\ne y$ in $K$ it
+        contains a function $f$ with $f(x)\ne f(y)$.
+
+        Let $K$ be Hausdorff. A subalgebra of $\Cont(K,\R)$ that contains the
         constants and separates points is dense in $\Cont(K,\R)$.
+
+        The even polynomials on $[-1,1]$ form a subalgebra that contains the
+        constants, but does not separate $x$ and $-x$. It is not dense: a
+        uniform limit of even functions is even, so $f(x)=x$ is not such a
+        limit.
 
         A subalgebra $\mathcal A$ of $\Cont(K,\C)$ must
         also be closed under conjugation: then the real and imaginary
@@ -204,6 +335,17 @@ compact space, and $\Cont(K)$ has the supremum norm.
         $f\in\mathcal A$ are in $\mathcal A$, the real-valued functions of
         $\mathcal A$ satisfy the hypotheses of the real theorem, and
         $\mathcal A$ is dense in $\Cont(K,\C)$.
+
+        Without conjugation the conclusion fails. On the circle
+        $K=\{z\in\C:\abs z=1\}$ the polynomials $p(z)$ separate points and
+        contain the constants, but $\overline z$ is not a uniform limit of
+        polynomials. For $p(z)=\sum_{k=0}^Nc_kz^k$,
+        \[
+          \int_0^{2\pi}p(e^{it})e^{it}\,dt
+          =\sum_{k=0}^Nc_k\int_0^{2\pi}e^{i(k+1)t}\,dt=0 ,
+        \]
+        and this would remain true for a uniform limit; but
+        $\int_0^{2\pi}\overline{e^{it}}\,e^{it}\,dt=2\pi$.
 
         In particular polynomials are dense in
         $\Cont[a,b]$ (Weierstrass), and trigonometric polynomials in
@@ -217,6 +359,11 @@ compact space, and $\Cont(K)$ has the supremum norm.
         let $(f_n(x))_n$ be increasing for every $x$, or decreasing for every
         $x$.
         Then $f_n\to f$ uniformly on $K$.
+
+        The powers show two hypotheses at work. On $[0,1]$, $f_n(t)=t^n$
+        decreases for every $t$ to a limit that is not continuous, and the
+        convergence is not uniform. On $[0,1)$ the limit $0$ is continuous, but
+        the space is not compact, and $\sup_{t<1}t^n=1$ for every $n$.
 
         \emph{Proof for a compact space $K$.} The functions $g_n=\abs{f-f_n}$
         are
@@ -232,6 +379,35 @@ compact space, and $\Cont(K)$ has the supremum norm.
         (\cref{spectral-theorem:thm:mercer}).
 \end{itemize}
 
+\figureintro{\Cref{background:fig:powers} shows some of the powers used in these
+examples.}
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=8cm, height=5.2cm, axis lines=left, xmin=0, xmax=1.12,
+  ymin=0, ymax=1.15, xtick={0,0.5,1}, ytick={0,0.5,1}, samples=121,
+  domain=0:1, xlabel={$t$}, tick label style={font=\small}]
+  \addplot[thick, bookaccent] {x};
+  \addplot[thick, bookexample] {x^2};
+  \addplot[thick, bookdef] {x^5};
+  \addplot[thick, bookpitfall] {x^20};
+  \node[bookaccent, font=\small, anchor=south east] at (axis cs:0.42,0.42)
+    {$t$};
+  \node[bookexample, font=\small, anchor=south east] at (axis cs:0.63,0.37)
+    {$t^2$};
+  \node[bookdef, font=\small, anchor=south east] at (axis cs:0.74,0.2)
+    {$t^5$};
+  \node[bookpitfall, font=\small, anchor=south east] at (axis cs:0.89,0.06)
+    {$t^{20}$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The powers $t$ (blue), $t^2$ (orange), $t^5$ (green) and
+$t^{20}$ (red) on $[0,1]$. They decrease to $0$ at every $t<1$ and remain $1$ at
+$t=1$. Near $t=1$ the graphs become steeper and steeper: no $\delta$ serves for
+all of them.}
+\label{background:fig:powers}
+\end{minipage}\medskip
+
+\bookroom{10\baselineskip}
 % =====================================================================
 \section{Set theory}
 \label{background:sec:sets}
@@ -239,11 +415,25 @@ compact space, and $\Cont(K)$ has the supremum norm.
 
 From \topobook{}, Appendix~A.
 \begin{itemize}
-  \item \emph{Zorn's lemma} (Theorem~A.7). A non-empty
-        partially ordered set in which every chain
-        has an upper bound has a maximal element. This statement is equivalent
-        to
-        the axiom of choice. Used for Hamel bases
+  \item \emph{Zorn's lemma} (Theorem~A.7). In a partially ordered set, a
+        \emph{chain} is a subset in which any two elements $x$, $y$ are
+        comparable ($x\le y$ or $y\le x$); an \emph{upper bound} of a chain is
+        an element of the set which is $\ge$ every element of the chain; an
+        element $m$ is \emph{maximal} if $m\le x$ only for $x=m$.
+
+        A non-empty partially ordered set in which every chain has an upper
+        bound has a maximal element. This statement is equivalent to the axiom
+        of choice. It gives the existence of a maximal element, and no way to
+        compute one.
+
+        For example, order the linearly independent subsets of a vector space by
+        inclusion. The union of a non-empty chain of such subsets is linearly
+        independent, because finitely many of its vectors lie in one member of
+        the chain; so this union is an upper bound. A maximal linearly
+        independent set $B$ is a basis: if $v$ were not in $\spn B$, then
+        $B\cup\{v\}$ would be a larger linearly independent set.
+
+        Zorn's lemma is used for Hamel bases
         (\cref{operators:exr:unbounded-functional}), the Hahn--Banach theorem,
         orthonormal bases and maximal ideals.
   \item Every vector space has a basis (a Hamel basis); more precisely, every
@@ -271,7 +461,12 @@ and in
   are
         measurable, then $\int\lim_nf_n=\lim_n\int f_n$. Consequently sums and
         integrals of non-negative measurable functions may be exchanged
-        (Corollary~6.9).
+        (Corollary~6.9). For example
+        \[
+          \int_0^1\sum_{n=0}^\infty\frac{x^n}{n+1}\,dx
+          =\sum_{n=0}^\infty\frac1{(n+1)^2}=\frac{\pi^2}6
+        \]
+        (the last sum is in \cref{orthonormal-bases:ex:basel}).
   \item \emph{Fatou's lemma} (Theorem~6.14). If the $f_n\ge0$ are measurable,
   then
         $\int\liminf_nf_n\le\liminf_n\int f_n$.
@@ -280,6 +475,14 @@ and in
         $\abs{f_n}\le g$ almost everywhere for every $n$, with $g$ integrable,
         then
         $f$ is integrable and $\int f_n\to\int f$.
+
+        \emph{The dominating function is needed.} On $(0,1)$ let
+        $f_n=n\,\ind_{(0,1/n)}$. For every $x$, $f_n(x)=0$ as soon as
+        $n\ge\frac1x$; so $f_n\to0$ pointwise, but $\int f_n=1$ for every $n$.
+        Here Fatou's inequality is strict: $0<1$. A function $g\ge f_n$ for all
+        $n$ would be at least $n$ on
+        $[\frac1{n+1},\frac1n)$, an interval of length $\frac1{n(n+1)}$; its
+        integral would be at least $\sum_n\frac1{n+1}=\infty$.
   \item \emph{Differentiation under the integral sign} (Theorem~6.25). Let $I$
   be an
         open interval, $f(\cdot,t)$ integrable for each $t\in I$, and
@@ -292,6 +495,16 @@ and in
         series.
         In particular a double series of non-negative terms may be summed in
         either order.
+
+        With terms of both signs the order may matter. Let $a_{mm}=1$,
+        $a_{m,m+1}=-1$ and $a_{mn}=0$ otherwise ($m,n\ge1$). Every row has the
+        sum $1-1=0$, so $\sum_m\sum_na_{mn}=0$. The first column has the sum
+        $1$, the other ones $-1+1=0$; so $\sum_n\sum_ma_{mn}=1$. This does not
+        contradict the next theorem, since $\sum_{m,n}\abs{a_{mn}}=\infty$.
+  \item A measure $\mu$ on $X$ is \emph{$\sigma$-finite} if $X$ is the union of
+        countably many measurable sets of finite measure. Lebesgue measure on
+        $\R$ is, since $\R=\bigcup_n[-n,n]$; the counting measure on $\R$ is
+        not, since a countable union of finite sets is countable.
   \item \emph{Fubini--Tonelli} (Lemma~8.2, Theorems~8.8 and~8.9). Let $\mu$,
   $\nu$ be
         $\sigma$-finite, and $f$ measurable on the product for the product
@@ -310,23 +523,50 @@ and in
   on
         $[a,b]$ is Lebesgue integrable, with the same integral.
   \item \emph{Lebesgue's differentiation theorem} (Theorem~10.8). If
-        $f\in L^1_{\mathrm{loc}}(\R^d)$, then for almost every $x$ the average
+        $f\in L^1_{\mathrm{loc}}(\R^d)$, that is, if $f$ is measurable and
+        integrable on every bounded ball, then for almost every $x$ the average
         of
-        $f$ over the ball $\ball xr$ tends to $f(x)$ as $r\to0$.
-  \item \emph{Absolutely continuous functions} (Theorem~10.31). A function
-        $F\colon[a,b]\to\K$ is absolutely continuous if and only if there is
-        $f\in L^1[a,b]$ with $F(x)=F(a)+\int_a^xf$ for all $x$; then $F$ is
-        differentiable almost everywhere, with $F'=f$ almost everywhere. For
-        instance a continuous and piecewise $\Cont^1$ function is absolutely
-        continuous.
+        $f$ over the ball $\ball xr$ tends to $f(x)$ as $r\to0$. For
+        $f=\ind_{[0,\infty)}$ on $\R$ the averages tend to $f(x)$ at every
+        $x\ne0$; at $x=0$ they are all $\frac12$, whereas $f(0)=1$.
+  \item \emph{Absolutely continuous functions} (Definition~10.27,
+        Theorem~10.31). A function $F\colon[a,b]\to\K$ is \emph{absolutely
+        continuous} if for every $\eps>0$ there is $\delta>0$ such that, for any
+        finitely many disjoint intervals $(x_k,y_k)\subseteq[a,b]$,
+        \[
+          \sum_k(y_k-x_k)<\delta\ \Longrightarrow\
+          \sum_k\abs{F(y_k)-F(x_k)}<\eps .
+        \]
+        A Lipschitz function with constant $L>0$ has this property, with
+        $\delta=\eps/L$.
+
+        A function $F\colon[a,b]\to\K$ is absolutely continuous if and only if
+        there is $f\in L^1[a,b]$ with $F(x)=F(a)+\int_a^xf$ for all $x$; then
+        $F$ is differentiable almost everywhere, with $F'=f$ almost everywhere.
+        For instance a continuous and piecewise $\Cont^1$ function is absolutely
+        continuous, and so is $F(x)=\sqrt x=\int_0^x\frac{dt}{2\sqrt t}$ on
+        $[0,1]$, which is not Lipschitz.
+
+        A continuous function that is differentiable almost everywhere need not
+        be absolutely continuous. The Cantor function (Section~3.7) is
+        continuous on $[0,1]$ and increases from $0$ to $1$, and its derivative
+        is $0$ almost everywhere; so it is not the integral of its derivative.
 
         \emph{Integration by parts} (Exercise~10.6). If $F$ and $G$ are
         absolutely continuous on $[a,b]$, then
         $\int_a^bFG'=F(b)G(b)-F(a)G(a)-\int_a^bF'G$.
-  \item \emph{Radon--Nikodym} (Corollary~11.20). A finite
-        signed measure $\nu$ absolutely continuous with
+  \item \emph{Radon--Nikodym} (Definitions~11.5 and~11.16, Corollary~11.20). A
+        \emph{finite signed measure} is a countably additive function $\nu$ of
+        the measurable sets with values in $\R$. It is \emph{absolutely
+        continuous} with respect to a measure $\mu$ if $\nu(A)=0$ whenever
+        $\mu(A)=0$.
+
+        A finite signed measure $\nu$ absolutely continuous with
         respect to a $\sigma$-finite measure $\mu$
-        has a density $h\in L^1(\mu)$: $\nu(A)=\int_Ah\,d\mu$ for every $A$.
+        has a density $h\in L^1(\mu)$: $\nu(A)=\int_Ah\,d\mu$ for every
+        measurable $A$. The Dirac mass $\delta_0$ on $\R$ has no density with
+        respect to Lebesgue measure: $\{0\}$ has Lebesgue measure $0$, and
+        $\delta_0(\{0\})=1$.
   \item \emph{$L^p$ spaces.} Hölder's and
         Minkowski's inequalities (Theorems~12.7 and~12.9). For
         $1\le p\le\infty$, $L^p(\mu)$ is
@@ -355,6 +595,11 @@ and in
         projection of $Y$ onto the closed subspace of the $\mathcal
         G$-measurable
         elements of $L^2$.
+
+        For example, let $Y$ be the result of a fair die, and let $\mathcal G$
+        contain the information ``odd or even''. The conditional expectation is
+        the average of $Y$ on each of the two events: $\frac{1+3+5}3=3$ on the
+        odd results, $\frac{2+4+6}3=4$ on the even ones.
   \item \emph{Independence and characteristic functions.} If $X$ and $Y$ are
         independent and
         $g(X)$, $h(Y)$ are integrable, then $\mathbb E[g(X)h(Y)]=\mathbb
@@ -387,15 +632,16 @@ The following standard facts are quoted without proof.
         The mean value theorem (Theorem~7.14): a real function $g$
         continuous on $[a,b]$ and differentiable on $(a,b)$ has
         $g(b)-g(a)=g'(\tau)(b-a)$ for some $\tau\in(a,b)$. It fails for
-        complex-valued and vector-valued functions; its replacement is
-        \cref{differentiation:thm:mean-value}.
+        complex-valued and vector-valued functions: for $g(t)=e^{it}$ on
+        $[0,2\pi]$, $g(2\pi)-g(0)=0$, but $\abs{g'(t)}=1$ for every $t$. Its
+        replacement is \cref{differentiation:thm:mean-value}.
 
         Taylor's formula with Lagrange remainder (Theorem~7.27), used at order
         two: if $g$ is a twice differentiable real function on $[0,1]$, then
-        $g(1)=g(0)+g'(0)+\frac12g''(\tau)$ for some $\tau\in(0,1)$. With
-        integral
-        remainder (Theorem~10.35), at order two: if $g$ is $\Cont^2$ on $[a,b]$
-        and
+        $g(1)=g(0)+g'(0)+\frac12g''(\tau)$ for some $\tau\in(0,1)$.
+
+        With integral remainder (Theorem~10.35), at order two: if $g$ is
+        $\Cont^2$ on $[a,b]$ and
         $x\in[a,b]$, then
         $g(x)=g(a)+g'(a)(x-a)+\int_a^x(x-t)g''(t)\,dt$ (the theorem is stated on
         an open interval; extend $g$ beyond $a$ and $b$ by polynomials of degree
@@ -427,7 +673,41 @@ The following standard facts are quoted without proof.
         non-zero entire function are isolated (Theorem~6.14). Used in
         \cref{spectrum:thm:spectrum,spectrum:thm:radius} and
         \cref{distributions:sec:fourier}.
+
+        The function $\sin$ illustrates the last two statements: its zeros
+        $k\pi$ are isolated, and it is bounded on $\R$; as an entire function it
+        cannot be bounded on $\C$, and indeed
+        $\abs{\sin(iy)}=\frac12\abs{e^{-y}-e^y}\to\infty$ as $y\to\infty$.
 \end{itemize}
+
+\begin{example*}[One matrix for the theorems of linear algebra]
+\pagelabel{background:ex:matrix}
+Let
+\[
+  A=\begin{bmatrix}2&1\\1&2\end{bmatrix} .
+\]
+\emph{Spectral theorem.} The vectors $v_1=\frac1{\sqrt2}(1,1)$ and
+$v_2=\frac1{\sqrt2}(1,-1)$ form an orthonormal basis of $\R^2$, with $Av_1=3v_1$
+and $Av_2=v_2$. The eigenvalues $3$ and $1$ are positive: $A$ is positive
+definite.
+
+\emph{Cholesky factorisation.} $A=B^*B$ with the upper triangular matrix $B$:
+\[
+  \begin{bmatrix}\sqrt2&0\\\frac1{\sqrt2}&\sqrt{\frac32}\end{bmatrix}
+  \begin{bmatrix}\sqrt2&\frac1{\sqrt2}\\0&\sqrt{\frac32}\end{bmatrix}
+  =\begin{bmatrix}2&1\\1&\frac12+\frac32\end{bmatrix}=A .
+\]
+\emph{Singular values.} Since $A$ is positive, they are its eigenvalues $3$ and
+$1$; so the norm of $A$ for the Euclidean norm is $3$.
+
+\emph{Cayley--Hamilton.} The characteristic polynomial is
+$(\lambda-3)(\lambda-1)=\lambda^2-4\lambda+3$, and
+\[
+  A^2-4A+3I=\begin{bmatrix}5&4\\4&5\end{bmatrix}
+  -\begin{bmatrix}8&4\\4&8\end{bmatrix}
+  +\begin{bmatrix}3&0\\0&3\end{bmatrix}=0 .
+\]
+\end{example*}
 
 \begin{sources}
 \textbf{Sasane} recalls the Lebesgue integral in an appendix. \textbf{Bowers \&
@@ -445,15 +725,18 @@ contain the background.
 \label{background:exr:complete}
 Show directly that a subspace of a Banach space is complete for the induced
 norm if and only if it is closed.
+\hint{in both directions start from a sequence in the subspace that converges in
+the Banach space, or is Cauchy.}
 \end{exercise}
 
 \begin{exercise}[A compact set of functions]
 \label{background:exr:lipschitz}
 Show that $\{f\in\Cont[0,1]:f(0)=0,\ \abs{f(s)-f(t)}\le\abs{s-t}\}$
 is compact in
-$\Cont[0,1]$. Show in the same way that the inclusion of $\Cont^1[0,1]$, with the
-norm $\norm f_\infty+\norm{f'}_\infty$, into $\Cont[0,1]$ is a compact operator
-(\cref{ch:compact-operators}).
+$\Cont[0,1]$. Show in the same way that the inclusion of $\Cont^1[0,1]$, with
+the norm $\norm f_\infty+\norm{f'}_\infty$, into $\Cont[0,1]$ is a compact
+operator (\cref{ch:compact-operators}).
+\hint{Arzelà--Ascoli; for the first set, show also that it is closed.}
 \end{exercise}
 
 \begin{exercise}[Exponential polynomials]
@@ -461,10 +744,13 @@ norm $\norm f_\infty+\norm{f'}_\infty$, into $\Cont[0,1]$ is a compact operator
 Show that the linear combinations of the
 functions $t\mapsto e^{nt}$, $n=0,1,2,\dots$, are
 dense in $\Cont[0,1]$.
+\hint{Stone--Weierstrass: what is the product of two of these functions?}
 \end{exercise}
 
 \begin{exercise}[Density in $L^2$]
 \label{background:exr:density}
 Show that the polynomials are dense in $L^2[a,b]$, and that the subspace of
 continuous functions vanishing near $a$ and $b$ is dense in $L^2[a,b]$.
+\hint{$\norm f_2\le(b-a)^{1/2}\norm f_\infty$; for the second part, multiply a
+continuous function by a function equal to $1$ except near $a$ and $b$.}
 \end{exercise}
