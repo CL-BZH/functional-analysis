@@ -8,18 +8,23 @@ Functional analysis grew to a large extent out of integral equations, and one
 of its first applications was to boundary value problems for differential
 equations.
 
-The mechanism is simple. A second-order differential operator $L$ on a bounded
-interval, with boundary conditions, is unbounded; but if $Lu=0$ has only the
-solution $u=0$ under these conditions, then $L$ has an inverse, which is an
-integral operator with a continuous kernel, the \emph{Green's function}, hence
-compact. The spectral theorem for that compact operator then gives the
-eigenvalues and eigenfunctions of $L$, an orthonormal basis of $L^2$
-(Sturm--Liouville theory), and solves the equations by eigenfunction
-expansions.
+The mechanism is simple. Take a second-order differential operator $L$ on a
+bounded interval, with boundary conditions. It is not bounded for the norm of
+$L^2$. But if $Lu=0$ has
+only the solution $u=0$ under these conditions, then $L$ has an inverse, which
+is an integral operator with a continuous kernel, the \emph{Green's function};
+so this inverse is compact.
 
-We also see the weak formulation of boundary value problems, in which the
-Lax--Milgram theorem gives existence directly, and Picard's criterion for
-equations of the first kind, which quantifies their ill-posedness.
+The spectral theorem for that compact operator then gives the
+eigenvalues and eigenfunctions of $L$: an orthonormal basis of $L^2$
+(Sturm--Liouville theory). In this basis the differential equation becomes one
+scalar equation per eigenfunction.
+
+We also see the \emph{weak formulation} of boundary value problems, in which the
+equation is tested against functions and only one derivative of the unknown is
+needed; there the Lax--Milgram theorem gives existence directly. And we study
+equations of the first kind, $Kf=g$ with a compact $K$: Picard's criterion says
+for which $g$ they have a solution, and why small errors in $g$ are dangerous.
 
 In machine learning, Green's functions appear as reproducing kernels: the
 square of the RKHS norm is then an energy such as $\int(f')^2$, and
@@ -37,9 +42,15 @@ You will learn:
   \item initial value problems as Volterra equations
         (\cref{integral-equations:exr:ivp}).
 \end{itemize}
-\prerequisites{\cref{ch:inner-products,ch:compact-operators,ch:spectral-theorem};
-existence and uniqueness for linear ordinary differential equations
-(\topobook{}, Chapter~10).}
+\prerequisites{the Lax--Milgram theorem (\cref{ch:inner-products}), orthonormal
+bases (\cref{ch:orthonormal-bases}), integral operators and the spectral theorem
+for compact self-adjoint operators
+(\cref{ch:compact-operators,ch:spectral-theorem}); for the box on machine
+learning and \cref{integral-equations:exr:energy-norm}, reproducing kernels
+(\cref{ch:rkhs}). From the companion books: existence and uniqueness for linear
+ordinary differential equations (\topobook{}, Chapter~10) and absolutely
+continuous functions (\measurebook{}, Chapter~10); both are recalled in
+\cref{ch:background}.}
 \end{chapterintro}
 
 % =====================================================================
@@ -47,9 +58,40 @@ existence and uniqueness for linear ordinary differential equations
 \label{integral-equations:sec:symmetric}
 % =====================================================================
 
-Let $k\in L^2([a,b]^2)$ with $k(s,t)=\overline{k(t,s)}$ for almost all
-$(s,t)$, so that $K=T_k$ is a compact self-adjoint operator on $L^2[a,b]$
-(\cref{spectral-theorem:thm:integral}). By the spectral theorem
+For a matrix, a basis of eigenvectors turns a linear system into independent
+scalar equations. We first recall this in $\R^2$, and then do the same for
+integral equations.
+
+\begin{example*}[The model: a symmetric matrix]
+\pagelabel{integral-equations:ex:matrix-model}
+Let $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ and consider the system
+$x-\mu Ax=y$ with $y=(4,2)$. The vectors $(1,1)$ and $(1,-1)$ are orthogonal
+eigenvectors of $A$, with eigenvalues $3$ and $1$, and
+\[
+  (4,2)=3\,(1,1)+1\,(1,-1) .
+\]
+Write $x=\alpha(1,1)+\beta(1,-1)$. Then
+$x-\mu Ax=(1-3\mu)\alpha\,(1,1)+(1-\mu)\beta\,(1,-1)$, and the system becomes
+the two scalar equations
+\[
+  (1-3\mu)\alpha=3,\qquad(1-\mu)\beta=1 .
+\]
+
+\emph{For $\mu=2$:} $\alpha=-\frac35$ and $\beta=-1$, so
+$x=-\frac35(1,1)-(1,-1)=(-\frac85,\frac25)$. Check: $Ax=(-\frac{14}5,-\frac45)$
+and $x-2Ax=(-\frac85+\frac{28}5,\frac25+\frac85)=(4,2)$.
+
+\emph{For $\mu=1$:} the second equation reads $0=1$, and there is no solution.
+With $y=(3,3)$ instead, it reads $0=0$: then $\beta$ is free, and the system has
+infinitely many solutions.
+\end{example*}
+
+Now let $k\in L^2([a,b]^2)$ with $k(s,t)=\overline{k(t,s)}$ for almost all
+$(s,t)$, and let $K=T_k$ be the integral operator
+$(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$. It is a compact self-adjoint operator on
+$L^2[a,b]$ (\cref{spectral-theorem:thm:integral}).
+
+By the spectral theorem
 (\cref{spectral-theorem:thm:spectral}) there are a finite or infinite sequence
 of non-zero real eigenvalues $\lambda_n$, with $\lambda_n\to0$ if there are
 infinitely many, and orthonormal eigenfunctions $e_n$ with
@@ -58,8 +100,11 @@ infinitely many, and orthonormal eigenfunctions $e_n$ with
   f=f_0+\sum_n\inner f{e_n}e_n\quad\text{with }f_0\in\Ker K,
 \]
 for every $f\in L^2[a,b]$. An eigenvalue is repeated according to its
-multiplicity. In these coordinates an integral equation becomes one scalar
-equation per eigenfunction, and one equation in $\Ker K$.
+multiplicity.
+
+The function $f$ is thus described by its component $f_0$ in $\Ker K$ and by the
+coefficients $\inner f{e_n}$. In these coordinates an integral equation becomes
+one scalar equation per eigenfunction, and one equation in $\Ker K$.
 
 \begin{proposition}[Equations of the second kind]
 \label{integral-equations:prop:second-kind}
@@ -79,15 +124,18 @@ Let $K$, $\lambda_n$ and $e_n$ be as above, and $\mu\in\K$.
 \end{proposition}
 
 \begin{proof}
+We write the equation in the coordinates above, as for the matrix.
+
 \emph{Step 1: the equation in coordinates.} Write
 $g=g_0+\sum_n\inner g{e_n}e_n$ and $f=f_0+\sum_n\inner f{e_n}e_n$ with
-$g_0,f_0\in\Ker K$. Then
+$g_0,f_0\in\Ker K$. As $Kf=\sum_n\lambda_n\inner f{e_n}e_n$,
 \[
   f-\mu Kf=f_0+\sum_n(1-\mu\lambda_n)\inner f{e_n}e_n .
 \]
-Since $L^2[a,b]$ is the orthogonal sum of $\Ker K$ and $\cspan\{e_n\}$, two
-functions are equal if and only if their components in $\Ker K$ and their
-coefficients on each $e_n$ agree. So $f-\mu Kf=g$ is equivalent to
+The space $L^2[a,b]$ is the orthogonal sum of $\Ker K$ and $\cspan\{e_n\}$. So
+two functions are equal if and only if they have the same component in
+$\Ker K$ and the same coefficient on each $e_n$. Therefore $f-\mu Kf=g$ is
+equivalent to
 \[
   f_0=g_0\qquad\text{and}\qquad(1-\mu\lambda_n)\inner f{e_n}=\inner g{e_n}
   \quad\text{for all }n .
@@ -95,18 +143,23 @@ coefficients on each $e_n$ agree. So $f-\mu Kf=g$ is equivalent to
 
 \emph{Step 2: the case $\mu\lambda_n\ne1$ for all $n$.} The equations of
 Step~1 force $\inner f{e_n}=\inner g{e_n}/(1-\mu\lambda_n)$ and $f_0=g_0$,
-which gives uniqueness. For existence we must check that these
-coefficients define an element of $L^2$. The numbers $1-\mu\lambda_n$ are
+which gives uniqueness.
+
+For existence we must check that these
+coefficients define an element of $L^2[a,b]$. The numbers $1-\mu\lambda_n$ are
 non-zero, and if there are infinitely many, they tend to $1$, because
-$\lambda_n\to0$; so $\delta=\inf_n\abs{1-\mu\lambda_n}>0$, and
+$\lambda_n\to0$. So $\delta=\inf_n\abs{1-\mu\lambda_n}>0$, and by Bessel's
+inequality
 \[
   \sum_n\Bigl|\frac{\inner g{e_n}}{1-\mu\lambda_n}\Bigr|^2
-  \le\frac1{\delta^2}\sum_n\abs{\inner g{e_n}}^2\le\frac{\norm g^2}{\delta^2}
+  \le\frac1{\delta^2}\sum_n\abs{\inner g{e_n}}^2\le\frac{\norm g^2}{\delta^2} .
 \]
-by Bessel's inequality. Hence the series
-$\sum_n\frac{\inner g{e_n}}{1-\mu\lambda_n}e_n$ converges in $L^2$
+Hence the series
+$\sum_n\frac{\inner g{e_n}}{1-\mu\lambda_n}e_n$ converges in $L^2[a,b]$
 (\cref{orthonormal-bases:prop:series}), and its sum plus $g_0$ satisfies the
-equations of Step~1, so it is the solution. To put it in the stated form, write
+equations of Step~1, so it is the solution.
+
+To put the solution in the stated form, write
 $\frac1{1-\mu\lambda_n}=1+\frac{\mu\lambda_n}{1-\mu\lambda_n}$:
 \[
   f=g_0+\sum_n\inner g{e_n}e_n+\sum_n\frac{\mu\lambda_n}{1-\mu\lambda_n}
@@ -115,14 +168,20 @@ $\frac1{1-\mu\lambda_n}=1+\frac{\mu\lambda_n}{1-\mu\lambda_n}$:
 \]
 
 \emph{Step 3: the case $\mu\lambda_m=1$.} Let $J$ be the set of $n$ with
-$\lambda_n=\lambda_m$; it is finite, since $\lambda_m\ne0$ and, if there are
-infinitely many eigenvalues, $\lambda_n\to0$. For $n\in J$ the equation of Step~1 reads
-$0=\inner g{e_n}$: this is the solvability condition. When the condition
-holds, $\inner f{e_n}$ is arbitrary for $n\in J$, and the other
+$\lambda_n=\lambda_m$. This set is finite: $\lambda_m\ne0$ and, if there are
+infinitely many eigenvalues, $\lambda_n\to0$.
+
+For $n\in J$ the equation of Step~1 reads
+$0=\inner g{e_n}$. If one of these numbers is not $0$, there is no solution:
+this
+is the solvability condition.
+
+Suppose that the condition holds. Then
+$\inner f{e_n}$ is arbitrary for $n\in J$, and the other
 coefficients are determined as in Step~2 (the numbers $1-\mu\lambda_n$,
 $n\notin J$, are again bounded away from $0$). So the solutions are the
 functions $f+e$, where $f$ is one of them and $e$ is any combination of the
-$e_n$, $n\in J$; these combinations are the solutions of $Ke=\lambda_me$.
+$e_n$, $n\in J$. These combinations are the solutions of $Ke=\lambda_me$.
 \end{proof}
 
 This is the Fredholm alternative of \cref{compact-operators:sec:integral} made
@@ -133,7 +192,40 @@ and the formula shows how the solution depends on $g$.
 The factor $\frac1{1-\mu\lambda_n}$ multiplies the $n$-th coefficient of $g$.
 For a fixed $\mu$ and infinitely many eigenvalues it is close to $1$ for large
 $n$; for a fixed $n$ it becomes large when $\mu$ approaches $1/\lambda_n$
-(resonance).
+(\emph{resonance}).
+
+\begin{example*}[A kernel with two eigenvalues]
+\pagelabel{integral-equations:ex:two-eigenvalues}
+Let $k(s,t)=1+st$ on $[-1,1]^2$, so that
+\[
+  (Kf)(s)=\int_{-1}^1f(t)\,dt+s\int_{-1}^1tf(t)\,dt .
+\]
+\emph{Eigenvalues.} The range of $K$ consists of the functions
+$s\mapsto\alpha+\beta s$. For $f=\ind$ we find $K\ind=2\cdot\ind$; for $f(s)=s$,
+$(Kf)(s)=\frac23s$. So the non-zero eigenvalues are $\lambda_1=2$ and
+$\lambda_2=\frac23$, with the orthogonal eigenfunctions $\ind$ and $s\mapsto s$.
+The kernel $\Ker K$ consists of the $f$ with $\int_{-1}^1f=\int_{-1}^1tf=0$, for
+instance $s\mapsto s^2-\frac13$.
+
+\emph{The equation $f-\mu Kf=g$ for $g(s)=s^2$.} We decompose
+\[
+  s^2=\bigl(s^2-\tfrac13\bigr)+\tfrac13\cdot1+0\cdot s .
+\]
+The component in $\Ker K$ is unchanged, and the coefficient on $\ind$ is divided
+by $1-2\mu$. So, for $\mu\ne\frac12$ and $\mu\ne\frac32$,
+\[
+  f(s)=s^2-\frac13+\frac{1}{3(1-2\mu)} .
+\]
+For $\mu=1$ this is $f(s)=s^2-\frac23$. Check:
+$(Kf)(s)=\int_{-1}^1(t^2-\frac23)\,dt+0=\frac23-\frac43=-\frac23$ and
+$f(s)-(Kf)(s)=s^2$.
+
+\emph{The exceptional values.} For $\mu=\frac12=\frac1{\lambda_1}$ there is no
+solution, because $\inner g{\ind}=\frac23\ne0$. For
+$\mu=\frac32=\frac1{\lambda_2}$ there are infinitely many, because $g$ is
+orthogonal to $s\mapsto s$: the functions
+$f(s)=s^2-\frac13-\frac16+\beta s=s^2-\frac12+\beta s$, $\beta\in\K$.
+\end{example*}
 
 \begin{example*}[The second-kind equation with the kernel $st$]
 \pagelabel{integral-equations:ex:second-kind-numbers}
@@ -144,19 +236,30 @@ eigenvalue is $\lambda_1=\frac13$, with $e_1(s)=\sqrt3\,s$
   f=g+\frac{\mu/3}{1-\mu/3}\inner g{e_1}e_1
   =g+\frac{\mu}{3-\mu}\cdot3\Bigl(\int_0^1tg(t)\,dt\Bigr)s ,
 \]
-which is the solution $f=g+\mu cs$, $c=\frac3{3-\mu}\int_0^1tg$, found by
-hand in \cref{compact-operators:ex:degenerate}. For $g(s)=s$ and
+which is the solution $f(s)=g(s)+\mu cs$, $c=\frac3{3-\mu}\int_0^1tg(t)\,dt$,
+found by hand in \cref{compact-operators:ex:degenerate}.
+
+For $g(s)=s$ and
 $\mu=2.9$: $f(s)=\frac{3s}{3-2.9}=30s$, thirty times the data, because
 $\mu$ is close to $1/\lambda_1=3$.
 \end{example*}
 
-Equations of the \emph{first kind}, $Kf=g$, behave differently. For a
-compact $K$ with singular value decomposition $(\sigma_n,v_n,w_n)$
-(\cref{spectral-theorem:thm:svd}; no symmetry is needed),
-$Kf=\sum_n\sigma_n\inner f{v_n}w_n$, so the coefficients of a solution
-must be $\inner f{v_n}=\inner g{w_n}/\sigma_n$. If $K$ has infinite rank, we now
-\emph{divide} by numbers tending to $0$.
+\paragraph{Equations of the first kind.} In the equation $f-\mu Kf=g$, called
+\emph{of the second kind}, the unknown $f$ also stands outside the integral. In
+an equation of the \emph{first kind}, $Kf=g$, it stands only under the integral,
+and the behaviour is different.
 
+Let $K$ be compact with singular value decomposition $(\sigma_n,v_n,w_n)$
+(\cref{spectral-theorem:thm:svd}; no symmetry is needed). Since
+$Kf=\sum_n\sigma_n\inner f{v_n}w_n$, the coefficients of a solution must be
+\[
+  \inner f{v_n}=\frac{\inner g{w_n}}{\sigma_n} .
+\]
+If $K$ has infinite rank, we now \emph{divide} by numbers tending to $0$. The
+quotients may fail to be the coefficients of a vector: their squares must have a
+finite sum.
+
+\bookroom{11\baselineskip}
 \begin{proposition}[Picard's criterion]
 \label{integral-equations:prop:picard}
 Let $K\colon H\to G$ be a compact operator between Hilbert spaces, with
@@ -174,17 +277,22 @@ $\sum_n\sigma_n^{-1}\inner g{w_n}v_n$.
 \emph{Step 1: the spans.} From the singular value decomposition,
 $w_n=Kv_n/\sigma_n\in\Ran K$, and every $Kf=\sum_n\sigma_n\inner f{v_n}w_n$
 lies in $\cspan\{w_n\}$. So
-$\spn\{w_n\}\subseteq\Ran K\subseteq\cspan\{w_n\}$, and taking closures,
-$\cspan\{w_n\}=\cl{\Ran K}=(\Ker K^*)^\perp$
+\[
+  \spn\{w_n\}\subseteq\Ran K\subseteq\cspan\{w_n\} .
+\]
+Taking closures, $\cspan\{w_n\}=\cl{\Ran K}=(\Ker K^*)^\perp$
 (\cref{hilbert-operators:prop:ker-ran}).
 
 By the same proposition $v_n=K^*w_n/\sigma_n\in\Ran K^*\subseteq
 (\Ker K)^\perp$. As $(\Ker K)^\perp$ is a closed subspace,
 $\cspan\{v_n\}\subseteq(\Ker K)^\perp$.
 
-\emph{Step 2: necessity.} If $g=Kf$, then $g\in\Ran K\subseteq(\Ker K^*)^
-\perp$, and $\inner g{w_n}=\inner{Kf}{w_n}=\inner f{K^*w_n}
-=\sigma_n\inner f{v_n}$. So, by Bessel's inequality,
+\emph{Step 2: necessity.} If $g=Kf$, then $g\in\Ran K\subseteq(\Ker K^*)^\perp$,
+and
+\[
+  \inner g{w_n}=\inner{Kf}{w_n}=\inner f{K^*w_n}=\sigma_n\inner f{v_n} .
+\]
+So, by Bessel's inequality,
 \[
   \sum_n\frac{\abs{\inner g{w_n}}^2}{\sigma_n^2}
   =\sum_n\abs{\inner f{v_n}}^2\le\norm f^2<\infty .
@@ -202,7 +310,8 @@ the orthogonal projection of $g$ onto $\cspan\{w_n\}=(\Ker K^*)^\perp$
 As $g\perp\Ker K^*$, this projection is $g$; hence $Kf_\star=g$.
 
 \emph{Step 4: minimal norm.} The solutions of $Kf=g$ are the vectors
-$f_\star+z$ with $z\in\Ker K$. By Step~1, $f_\star\in\cspan\{v_n\}\subseteq
+$f_\star+z$ with $z\in\Ker K$, because $Kf=Kf_\star$ means $f-f_\star\in\Ker K$.
+By Step~1, $f_\star\in\cspan\{v_n\}\subseteq
 (\Ker K)^\perp$, so by Pythagoras
 \[
   \norm{f_\star+z}^2=\norm{f_\star}^2+\norm z^2\ge\norm{f_\star}^2 ,
@@ -211,19 +320,43 @@ with equality only for $z=0$; thus $f_\star$ is the only solution of minimal
 norm.
 \end{proof}
 
+\begin{example*}[Picard's criterion for a diagonal operator]
+\pagelabel{integral-equations:ex:picard-diagonal}
+On $\ell^2$ let $D(x_1,x_2,x_3,\dots)=(x_1,\frac{x_2}2,\frac{x_3}3,\dots)$. Here
+$\sigma_n=\frac1n$, $v_n=w_n$ is the $n$th unit vector $u_n$, and
+$\Ker D^*=\{0\}$. The equation $Dx=y$ forces $x_n=ny_n$, and Picard's criterion
+says: $y\in\Ran D$ if and only if $\sum_nn^2\abs{y_n}^2<\infty$.
+\begin{itemize}
+  \item $y=(\frac1{n^2})_n$:
+  $\sum_nn^2\cdot\frac1{n^4}=\sum_n\frac1{n^2}<\infty$,
+        and the solution is $x=(\frac1n)_n$.
+  \item $y=(\frac1n)_n$ belongs to $\ell^2$, but $n^2\abs{y_n}^2=1$ for all $n$:
+        there is no solution in $\ell^2$. The only candidate,
+        $x=(1,1,1,\dots)$, is not in $\ell^2$.
+  \item The perturbation $0.01\,u_{1000}$ of $y$ changes the solution by
+  $10\,u_{1000}$.
+\end{itemize}
+\end{example*}
+
 \begin{intuition}
 Let $K$ have infinite rank, so that $\sigma_n\to0$. The condition demands that
 the coefficients of $g$ decay faster than the singular values, by enough for
 the squares of the quotients $\abs{\inner g{w_n}}/\sigma_n$ to have a finite
-sum. So $\Ran K$ is not closed (\cref{compact-operators:exr:closed-range}):
+sum.
+
+So $\Ran K$ is not closed (\cref{compact-operators:exr:closed-range}):
 arbitrarily close to every $g\in\Ran K$ there are elements of $\cl{\Ran K}$ for
 which the equation has no solution.
 
 Worse, the solution does not depend continuously on $g$. A perturbation of $g$
 by $\eps w_n$, of norm $\eps$, changes the solution of minimal norm by
 $\eps\sigma_n^{-1}v_n$, of norm $\eps/\sigma_n$, which is arbitrarily large for
-large $n$. This is the ill-posedness of first-kind equations, which
-regularisation (\cref{spectral-theorem:exr:filters}) tames.
+large $n$.
+
+A problem is called \emph{well-posed} if it has exactly one solution for
+all data and the solution depends continuously on the data, and \emph{ill-posed}
+otherwise. So equations of the first kind are ill-posed, and regularisation
+(\cref{spectral-theorem:exr:filters}) tames them.
 
 For second-kind equations with $\mu\lambda_n\ne1$ for all $n$, the
 corresponding factors $\frac1{1-\mu\lambda_n}$ are bounded: these equations
@@ -240,30 +373,89 @@ value decomposition of $V$ is
   \sigma_n=\frac1{\omega_n},\qquad v_n(t)=\sqrt2\cos(\omega_nt),\qquad
   w_n(s)=\sqrt2\sin(\omega_ns)
 \]
-(\cref{spectral-theorem:exr:volterra}; indeed
-$(Vv_n)(s)=\sqrt2\sin(\omega_ns)/\omega_n=\sigma_nw_n(s)$).
+(\cref{spectral-theorem:exr:volterra}). Let us check the relation
+$Vv_n=\sigma_nw_n$:
+\[
+  (Vv_n)(s)=\int_0^s\sqrt2\cos(\omega_nt)\,dt
+  =\frac{\sqrt2\sin(\omega_ns)}{\omega_n}=\sigma_nw_n(s) .
+\]
 
-The adjoint is $(V^*h)(s)=\int_s^1h(t)\,dt$; if $V^*h=0$, then $h=0$ almost
-everywhere, so $\Ker V^*=\{0\}$ and the first condition of Picard's criterion always
-holds. The criterion says: $g$ is of the form $Vf$ with $f\in L^2[0,1]$ if and
+The adjoint is $(V^*h)(s)=\int_s^1h(t)\,dt$. If $V^*h=0$, then $h=0$ almost
+everywhere; so $\Ker V^*=\{0\}$, and the first condition of Picard's criterion
+always holds. The criterion says: $g$ is of the form $Vf$ with $f\in L^2[0,1]$
+if and
 only if $\sum_n\omega_n^2\abs{\inner g{w_n}}^2<\infty$.
 
-\emph{Exact data.} For $g(s)=s$, that is $g=V\ind$: integrating by parts
-and using $\cos\omega_n=0$, $\sin\omega_n=(-1)^{n+1}$,
-$\inner g{w_n}=\sqrt2\int_0^1s\sin(\omega_ns)\,ds
-=\sqrt2\,(-1)^{n+1}/\omega_n^2$. So
-$\abs{\inner g{w_n}}/\sigma_n=\sqrt2/\omega_n$, and
-$\sum_n2/\omega_n^2=\sum_n\frac8{(2n-1)^2\pi^2}=1=\norm\ind_2^2$, as it
-must be.
+\emph{Exact data.} Let $g(s)=s$, that is $g=V\ind$. We integrate by parts, with
+$\cos\omega_n=0$ and $\sin\omega_n=(-1)^{n+1}$:
+\[
+  \int_0^1s\sin(\omega_ns)\,ds
+  =-\frac{\cos\omega_n}{\omega_n}
+  +\int_0^1\frac{\cos(\omega_ns)}{\omega_n}\,ds
+  =\frac{\sin\omega_n}{\omega_n^2}=\frac{(-1)^{n+1}}{\omega_n^2},
+\]
+and therefore
+\[
+  \inner g{w_n}=\sqrt2\,\frac{(-1)^{n+1}}{\omega_n^2} .
+\]
+So $\abs{\inner g{w_n}}/\sigma_n=\sqrt2/\omega_n$, and
+\[
+  \sum_n\frac2{\omega_n^2}=\sum_n\frac8{(2n-1)^2\pi^2}
+  =\frac8{\pi^2}\cdot\frac{\pi^2}8=1=\norm\ind_2^2 ,
+\]
+as it must be, since the solution is $f=\ind$ (For the sum of the odd terms:
+$\sum_n\frac1{(2n-1)^2}=\sum_n\frac1{n^2}-\sum_n\frac1{(2n)^2}
+=\frac34\cdot\frac{\pi^2}6=\frac{\pi^2}8$,
+\cref{orthonormal-bases:ex:basel}.)
 
-\begin{keeptogether}
 \emph{Noisy data.} Add to $g$ the perturbation $\eps w_n$ with
 $\eps=10^{-2}$ and $n=100$, a rapidly oscillating function of norm
 $0.01$. The solution changes by $\eps\omega_nv_n$, of norm
-$\eps\omega_{100}=0.01\times99.5\pi\approx3.1$. So an error of less than $2\%$
-in the data ($\norm g_2=1/\sqrt3\approx0.577$ and $0.01/0.577\approx0.017$)
-produces an error three times as large as the solution $f=\ind$ itself, whose
-norm is $1$. \Cref{integral-equations:fig:picard} shows the coefficients.
+$\eps\omega_{100}=0.01\times99.5\pi\approx3.1$.
+
+Compare the relative sizes. The data have norm
+$\norm g_2=1/\sqrt3\approx0.577$, so the error in the data is
+$0.01/0.577\approx1.7\%$. The solution $f=\ind$ has norm $1$, so the
+error in the solution is about three times as large as the solution itself.
+
+\begin{keeptogether}
+\Cref{integral-equations:fig:noisy-derivative} shows the effect for a smaller
+frequency, $n=10$, with $\eps=0.02$: the data change by at most
+$0.02\sqrt2\approx0.028$, and the solution by
+$\eps\omega_{10}\sqrt2\cos(\omega_{10}s)$, whose amplitude is
+$0.02\times9.5\pi\times\sqrt2\approx0.84$.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[baseline=(L.south)]
+\begin{axis}[name=L, width=7.4cm, height=5.2cm, axis lines=left, xmin=0,
+  xmax=1.05, ymin=0, ymax=1.1, xtick={0,0.5,1}, ytick={0,0.5,1},
+  xlabel={$s$}, title={data}]
+  \addplot[bookaccent, very thick, domain=0:1, samples=2] {x};
+  \addplot[bookpitfall, domain=0:1, samples=400]
+    {x+0.02*sqrt(2)*sin(deg(9.5*pi*x))};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(R.south)]
+\begin{axis}[name=R, width=7.4cm, height=5.2cm, axis lines=left, xmin=0,
+  xmax=1.05, ymin=0, ymax=2.1, xtick={0,0.5,1}, ytick={0,1,2},
+  xlabel={$s$}, title={solution}]
+  \addplot[bookaccent, very thick, domain=0:1, samples=2] {1};
+  \addplot[bookpitfall, domain=0:1, samples=400]
+    {1+0.02*sqrt(2)*9.5*pi*cos(deg(9.5*pi*x))};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Differentiating noisy data. Left: $g(s)=s$ (blue) and
+$g+0.02\,w_{10}$ (red), nearly equal. Right: the solutions of $Vf=g$, that is
+the derivatives: $f=\ind$ for the exact data (blue) and
+$f=\ind+0.02\,\omega_{10}v_{10}$ for the perturbed data (red).}
+\label{integral-equations:fig:noisy-derivative}
+\end{minipage}\par\medskip
+\end{keeptogether}
+
+\begin{keeptogether}
+\emph{In coefficients.} \Cref{integral-equations:fig:picard} compares the
+coefficients of $g$ with the singular values, and with errors of a fixed size.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \centering
@@ -302,13 +494,25 @@ $\sigma_n$ amplifies this error.}
 \label{integral-equations:sec:green}
 % =====================================================================
 
-Let $p\in\Cont^1[a,b]$ with $p>0$, $q\in\Cont[a,b]$ real, and
+An elastic string is fixed at its two ends and carries a load $f$. Its
+displacement $u$ solves, in suitable units, $-u''=f$ with $u=0$ at both ends. We
+look for a formula that gives $u$ from $f$, for this equation and for the
+following more general ones.
+
+Let $p\in\Cont^1[a,b]$ with $p>0$, and let $q\in\Cont[a,b]$ be real. The
+operator
 \[
   Lu=-(pu')'+qu ,
 \]
-a \emph{Sturm--Liouville operator}, acting on functions $u\in\Cont^2[a,b]$ with
-values in $\K$; we impose the \emph{Dirichlet conditions} $u(a)=u(b)=0$. The
+defined for the functions $u\in\Cont^2[a,b]$ with
+values in $\K$, is called a \emph{Sturm--Liouville operator}. We impose the
+\emph{Dirichlet conditions} $u(a)=u(b)=0$. The
 inner product is that of $L^2[a,b]$.
+
+For $p=1$ and $q=0$, $Lu=-u''$. For $p(s)=1+s$ and $q=0$ on $[0,1]$,
+$Lu=-(1+s)u''-u'$: the string is stiffer on the right than on the left. For
+instance $u(s)=s(1-s)$ has $(1+s)u'(s)=(1+s)(1-2s)=1-s-2s^2$, so that
+$(Lu)(s)=1+4s$.
 
 \begin{proposition}[Integration by parts and symmetry]
 \label{integral-equations:prop:symmetry}
@@ -340,22 +544,32 @@ $\inner{Lu}v=\overline{\inner{Lv}u}=\inner u{Lv}$.
 (iii) Take $v=u$ in (i), and use $p\abs{u'}^2\ge0$ and $q\ge\min q$.
 
 (iv) By (iii), $0=\inner{Lu}u\ge\int_a^bp\abs{u'}^2\ge0$. The function
-$p\abs{u'}^2$ is continuous and non-negative with integral $0$, so it is $0$;
-as $p>0$, $u'=0$. Therefore $u$ is constant, and $u=0$ since $u(a)=0$.
+$p\abs{u'}^2$ is continuous and non-negative with integral $0$, so it is $0$.
+As $p>0$, we get $u'=0$. Therefore $u$ is constant, and since $u(a)=0$, $u=0$.
 \end{proof}
 
+For $p(s)=1+s$, $q=0$ and $u(s)=s(1-s)$, where $(Lu)(s)=1+4s$, both sides of
+(iii) can be computed:
+\[
+  \inner{Lu}u=\int_0^1(1+4s)(s-s^2)\,ds=\frac16+\frac13=\frac12,\qquad
+  \int_0^1(1+s)(1-2s)^2\,ds=\frac13+\frac16=\frac12 .
+\]
+
+\paragraph{When does $Lu=f$ have at most one solution?}
+
 Without the condition $q\ge0$, part (iv) may fail: for $Lu=-u''-u$ on $[0,\pi]$
-the function $u=\sin$ satisfies $Lu=0$ and $u(0)=u(\pi)=0$. In this section we
+the function $u=\sin$ satisfies $Lu=0$ and $u(0)=u(\pi)=0$.
+
+If a function $u_0\ne0$ satisfies $Lu_0=0$ and $u_0(a)=u_0(b)=0$, then $u$ and
+$u+u_0$ solve the same problem $Lu=f$, and no formula can give
+\emph{the} solution. So in this section we
 assume that
 \begin{equation}
 \label{integral-equations:eq:homogeneous}
   u\in\Cont^2[a,b],\quad Lu=0,\quad u(a)=u(b)=0\qquad\text{only for }u=0 ,
 \end{equation}
 that is, $0$ is not an eigenvalue of $L$ with the Dirichlet conditions. By
-part~(iv) this holds whenever $q\ge0$. The assumption cannot be avoided: if a
-function $u_0\ne0$ satisfies $Lu_0=0$ and $u_0(a)=u_0(b)=0$, then $u$ and
-$u+u_0$ solve the same problem $Lu=f$, and no formula can give
-\emph{the} solution.
+part~(iv) this holds whenever $q\ge0$.
 
 For eigenvalue problems the assumption is no restriction: $L$ and $L+c$,
 $c\in\R$, have the same eigenfunctions, with eigenvalues shifted by $c$, and
@@ -366,17 +580,24 @@ The problem $Lu=f$, $u(a)=u(b)=0$, is a linear system with infinitely
 many unknowns, the values $u(s)$. For a matrix equation $Au=f$ the
 solution is $u_i=\sum_j(A^{-1})_{ij}f_j$. The Green's function $G(s,t)$
 is the continuous analogue of the inverse matrix:
-$u(s)=\int_a^bG(s,t)f(t)\,dt$. The function $s\mapsto G(s,t)$ is the
+\[
+  u(s)=\int_a^bG(s,t)f(t)\,dt .
+\]
+The function $s\mapsto G(s,t)$ is the
 response of the system to a unit load concentrated at the point $t$, and
 the solution for a general load $f$ is the superposition of these
-responses. Although $L$ is not bounded for the norm of $L^2$ (it
+responses.
+
+Although $L$ is not bounded for the norm of $L^2$ (it
 differentiates twice), its inverse is an integral operator with a
 continuous kernel, hence compact.
 \end{intuition}
 
-The Green's function is built from two solutions of the homogeneous equation
-$Lu=0$, each satisfying one of the two boundary conditions. They exist by the
-following lemma, which we state for $Lu=\lambda u$, as we need it for the
+\paragraph{Two solutions of the homogeneous equation.}
+The Green's function is built from two solutions of $Lu=0$: one satisfies the
+boundary condition at $a$, the other the boundary condition at $b$. They exist
+by
+the following lemma. We state it for $Lu=\lambda u$, as we need it for the
 eigenfunctions too.
 
 \begin{lemma}[Initial value problems for $L$]
@@ -417,10 +638,28 @@ solve it, with the real and imaginary parts of $\alpha$ and $\beta$ as initial
 values. So Steps~2 and~3 apply to each of them.
 \end{proof}
 
-Let $\varphi$ be the solution of $L\varphi=0$ with $\varphi(a)=0$,
-$\varphi'(a)=1$, and $\psi$ the solution of $L\psi=0$ with $\psi(b)=0$,
-$\psi'(b)=-1$. Both are real. So $\varphi$ satisfies the boundary condition at
-the left end, and $\psi$ the boundary condition at the right end.
+Let $\varphi$ be the solution of $L\varphi=0$ with $\varphi(a)=0$ and
+$\varphi'(a)=1$: it satisfies the boundary condition at the left end. Let $\psi$
+be the solution of $L\psi=0$ with $\psi(b)=0$ and $\psi'(b)=-1$: it satisfies
+the
+boundary condition at the right end. Both are real.
+
+Here are two examples, with $q=0$. For $p=1$ on $[0,1]$, $L\varphi=0$ means
+$\varphi''=0$; so $\varphi(s)=s$ and $\psi(s)=1-s$. For $p(s)=1+s$ on $[0,1]$,
+$L\varphi=0$ means that $(1+s)\varphi'(s)$ is constant, equal to its value $1$
+at
+$s=0$. For $\psi$ the constant is the value of $(1+s)\psi'(s)$ at $s=1$, that is
+$-2$. Integrating $\varphi'(s)=\frac1{1+s}$ and $\psi'(s)=-\frac2{1+s}$,
+\[
+  \varphi(s)=\log(1+s),\qquad\psi(s)=2\log\frac2{1+s} .
+\]
+
+A solution of $Lu=f$ with a load concentrated at $t$ should satisfy $Lu=0$ on
+each side of $t$ and both boundary conditions. So it should be a multiple of
+$\varphi$ on the left of $t$ and a multiple of $\psi$ on the right of $t$. This
+is
+what the next theorem says: in the formula, $\min(s,t)=s$ for $s\le t$ and
+$\max(s,t)=s$ for $s\ge t$.
 
 \begin{theorem}[Green's function]
 \label{integral-equations:thm:green}
@@ -430,12 +669,17 @@ $W=p(\varphi'\psi-\varphi\psi')$ is a non-zero constant. Let
 \[
   G(s,t)=\frac1W\varphi(\min(s,t))\,\psi(\max(s,t)),\qquad s,t\in[a,b].
 \]
-Then $G$ is real, continuous and symmetric, and for every $f\in\Cont[a,b]$ the function
+Then $G$ is real, continuous and symmetric, and for every $f\in\Cont[a,b]$ the
+function
 $u(s)=\int_a^bG(s,t)f(t)\,dt$ is the unique $u\in\Cont^2[a,b]$ with $Lu=f$ and
 $u(a)=u(b)=0$.
 \end{theorem}
 
 \begin{proof}
+Steps 1 and 2 show that the formula for $G$ makes sense. In Step 3 we
+differentiate $u$ twice. Steps 4 and 5 give the uniqueness and the properties of
+$G$.
+
 \emph{Step 1: $W$ is constant.} The equations $L\varphi=0$ and $L\psi=0$
 read $(p\varphi')'=q\varphi$ and $(p\psi')'=q\psi$. Writing
 $W=(p\varphi')\psi-\varphi(p\psi')$ and differentiating,
@@ -462,16 +706,18 @@ Differentiating (product rule and fundamental theorem of calculus),
   +\varphi'(s)\int_s^b\psi f-\varphi(s)\psi(s)f(s)\\
   &=\psi'(s)\int_a^s\varphi f+\varphi'(s)\int_s^b\psi f .
 \end{align*}
-Multiplying by $p$ and differentiating once more, using
-$(p\psi')'=q\psi$ and $(p\varphi')'=q\varphi$,
+The two terms with $f(s)$ cancel. Multiplying by $p$ and differentiating once
+more, using $(p\psi')'=q\psi$ and $(p\varphi')'=q\varphi$,
 \begin{align*}
   W(pu')'&=q\psi\int_a^s\varphi f+p\psi'\varphi f
   +q\varphi\int_s^b\psi f-p\varphi'\psi f\\
   &=q\Bigl(\psi\int_a^s\varphi f+\varphi\int_s^b\psi f\Bigr)
   -p(\varphi'\psi-\varphi\psi')f=Wqu-Wf .
 \end{align*}
-Dividing by $W$: $(pu')'=qu-f$, that is $Lu=f$. The formula for $Wu'$
-shows that $pu'$ is $\Cont^1$; as $p\in\Cont^1$ and $p>0$,
+Dividing by $W$: $(pu')'=qu-f$, that is $Lu=f$.
+
+\emph{Regularity and boundary values.} The formula for $Wu'$
+shows that $pu'$ is $\Cont^1$. As $p\in\Cont^1$ and $p>0$,
 $u'=(pu')/p$ is $\Cont^1$, so $u\in\Cont^2$. Finally
 $Wu(a)=\varphi(a)\int_a^b\psi f=0$ and $Wu(b)=\psi(b)\int_a^b\varphi f=0$.
 
@@ -485,16 +731,23 @@ $G(s,t)=G(t,s)$ because $\min(s,t)=\min(t,s)$ and $\max(s,t)=\max(t,s)$.
 
 \begin{example}[The simplest Green's function]
 \label{integral-equations:ex:green}
-For $Lu=-u''$ on $[0,1]$ ($p=1$, $q=0$): $\varphi(s)=s$, $\psi(s)=1-s$,
+For $Lu=-u''$ on $[0,1]$ ($p=1$, $q=0$) we have $\varphi(s)=s$ and
+$\psi(s)=1-s$. So
 $W=\varphi'\psi-\varphi\psi'=(1-s)+s=1$, and
 \[
   G(s,t)=\min(s,t)\bigl(1-\max(s,t)\bigr)=\min(s,t)-st ,
 \]
 the Brownian bridge kernel of \cref{rkhs:ex:bridge}. (For $s\le t$ both
 expressions are $s(1-t)$, and for $s\ge t$ both are $t(1-s)$.) So
-$u(s)=\int_0^1G(s,t)f(t)
-\,dt$ solves $-u''=f$, $u(0)=u(1)=0$ (\cref{integral-equations:exr:green}).
-\Cref{integral-equations:fig:green} shows $G$ and the solution for $f=1$.
+$u(s)=\int_0^1G(s,t)f(t)\,dt$ solves $-u''=f$, $u(0)=u(1)=0$.
+
+For the constant load $f=1$ we cut the integral at $t=s$:
+\[
+  u(s)=(1-s)\int_0^st\,dt+s\int_s^1(1-t)\,dt
+  =(1-s)\frac{s^2}2+s\,\frac{(1-s)^2}2=\frac{s(1-s)}2 ,
+\]
+and indeed $-u''=1$. \Cref{integral-equations:fig:green} shows $G$ and this
+solution.
 \end{example}
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
@@ -525,15 +778,46 @@ $u(s)=\int_0^1G(s,t)f(t)
 \captionof{figure}{The Green's function of $-u''$ with $u(0)=u(1)=0$
 (\cref{integral-equations:ex:green}), plotted from the formulas. Left:
 $s\mapsto G(s,t)$ for $t=0.25$ (blue), $t=0.5$ (red) and $t=0.8$ (green) is the
-solution for a unit point load at $t$: linear on each side of $t$, with a kink of slope jump $-1$ there, and peak value
+solution for a unit point load at $t$: linear on each side of $t$, where the
+slope drops by $1$, with peak value
 $t(1-t)$. Right: superposing these responses with the constant load $f=1$
 gives $u(s)=\int_0^1G(s,t)\,dt=\frac{s(1-s)}2$, which satisfies $-u''=1$.}
 \label{integral-equations:fig:green}
 \end{minipage}\par\medskip
 
+\begin{example*}[The Green's function as an inverse matrix]
+\pagelabel{integral-equations:ex:inverse-matrix}
+Replace $[0,1]$ by the grid $0,\frac14,\frac12,\frac34,1$ with step
+$h=\frac14$, and $-u''$ by the second difference quotient. With
+$u_0=u_4=0$ the equation $-u''=f$ becomes, for $i=1,2,3$,
+\[
+  \frac{-u_{i-1}+2u_i-u_{i+1}}{h^2}=f_i ,
+\]
+the system $Au=f$ for the three unknowns $u_1$, $u_2$, $u_3$, with
+\[
+  A=16\begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix},\qquad
+  A^{-1}=\frac1{64}\begin{bmatrix}3&2&1\\2&4&2\\1&2&3\end{bmatrix} .
+\]
+(The product of the two matrices is the identity: for the first row of $A$ and
+the first column of $A^{-1}$, $\frac{16}{64}(6-2)=1$.)
+
+Now compare with $G(s,t)=\min(s,t)-st$ at the grid points:
+$h\,G(\frac14,\frac14)=\frac14\cdot\frac3{16}=\frac3{64}$ and
+$h\,G(\frac14,\frac12)=\frac14\cdot\frac18=\frac2{64}$. For all $i$ and $j$,
+\[
+  (A^{-1})_{ij}=h\,G(ih,jh) .
+\]
+So $u_i=\sum_j(A^{-1})_{ij}f_j=\sum_jG(ih,jh)f_j\,h$, which is a Riemann sum for
+$\int_0^1G(ih,t)f(t)\,dt$. For $f=1$ it gives
+$(u_1,u_2,u_3)=(\frac3{32},\frac18,\frac3{32})$, the values of
+$\frac{s(1-s)}2$ at the grid points.
+\end{example*}
+
 \paragraph{How to recognise a Green's function.}
 \label{integral-equations:par:recognise}
-In practice one finds $G$ from four conditions, which characterise it. Below,
+In practice one finds $G$ from four conditions, which characterise this
+function.
+Below,
 $g'(t^-)$ and $g'(t^+)$ are the left and right derivatives of $g$ at $t$.
 
 \begin{proposition}[Characterisation of the Green's function]
@@ -561,20 +845,53 @@ gives (i), (ii) and (iii), and
 \]
 
 \emph{Step 2: there is no other one.} Let $d$ be the difference of two
-functions with the four properties. Then $d$ is continuous, and
-$d'(t^+)=d'(t^-)$ by (iv) and $p(t)>0$; so $d$ is $\Cont^1$ on $[a,b]$. On each
-side of $t$, $(pd')'=qd$, and $qd$ is continuous at $t$; so $pd'$ is $\Cont^1$ on
-$[a,b]$, and hence so is $d'=(pd')/p$. Therefore $d\in\Cont^2[a,b]$ satisfies
-$Ld=0$ and $d(a)=d(b)=0$, and $d=0$ by the assumption.
+functions with the four properties. By (iii), $d$ is continuous. By (iv) and
+$p(t)>0$, $d'(t^+)=d'(t^-)$; so $d$ is
+$\Cont^1$ on $[a,b]$.
+
+On each side of $t$, (i) gives $(pd')'=qd$, and $qd$ is continuous at $t$; so
+$pd'$ is $\Cont^1$ on $[a,b]$, and hence so is $d'=(pd')/p$. Therefore
+$d\in\Cont^2[a,b]$ satisfies $Ld=0$ and, by (ii), $d(a)=d(b)=0$. By the
+assumption, $d=0$.
 \end{proof}
 
 So one solves the homogeneous equation on each side of $t$ with the boundary
 condition of that side, and fixes the two free constants by continuity and by
-the jump condition. In \cref{integral-equations:fig:green} (left) the four
-properties are visible: straight lines on each side of $t$, zero at both
-ends, continuous, with a kink where the slope drops by $1$.
+the jump condition.
 
-The jump is what makes $g$ the response to a unit point load: $Lg$ is zero away
+\begin{example*}[Green's functions from the four properties]
+\pagelabel{integral-equations:ex:four-properties}
+\emph{(a) $Lu=-u''$ on $[0,1]$.} On $[0,t]$, $g''=0$ and $g(0)=0$ give
+$g(s)=\alpha s$. On $[t,1]$, $g''=0$ and $g(1)=0$ give $g(s)=\beta(1-s)$. The
+two
+remaining conditions are
+\[
+  \alpha t=\beta(1-t)\quad\text{(continuity)},\qquad
+  -\beta-\alpha=-1\quad\text{(jump)} .
+\]
+Hence $\alpha=1-t$ and $\beta=t$: again $g(s)=s(1-t)$ for $s\le t$ and
+$g(s)=t(1-s)$ for $s\ge t$. In \cref{integral-equations:fig:green} (left) the
+four properties are visible.
+
+\emph{(b) $Lu=-((1+s)u')'$ on $[0,1]$.} With
+$\varphi(s)=\log(1+s)$ and $\psi(s)=2\log\frac2{1+s}$ found above, take
+$g=\alpha\varphi$ on $[0,t]$ and $g=\beta\psi$ on $[t,1]$. As
+$(1+s)\varphi'(s)=1$ and $(1+s)\psi'(s)=-2$, the conditions are
+\[
+  \alpha\log(1+t)=2\beta\log\frac2{1+t},\qquad-2\beta-\alpha=-1 .
+\]
+Since $\log(1+t)+\log\frac2{1+t}=\log2$, the solution is
+$\alpha=\frac1{\log2}\log\frac2{1+t}$, $2\beta=\frac1{\log2}\log(1+t)$. So
+\[
+  G(s,t)=\frac1{\log2}\log\bigl(1+\min(s,t)\bigr)\,
+  \log\frac2{1+\max(s,t)} .
+\]
+At the midpoint, $G(\frac12,\frac12)=\frac{\log\frac32\,\log\frac43}{\log2}
+\approx0.168$, less than the value $0.25$ for $-u''$: the string is stiffer.
+\end{example*}
+
+The jump is what makes $g=G(\cdot,t)$ the response to a unit point load: $Lg$ is
+zero away
 from $t$, and formally $-(pg')'$ has the mass $-[pg']_{t^-}^{t^+}=1$ at $t$
 (this is made precise with distributions in \cref{ch:distributions}).
 
@@ -589,8 +906,9 @@ $\psi(s)=\sinh(1-s)$ has $\psi(1)=0$, $\psi'(1)=-1$. Then
   \approx1.175,\\
   G(s,t)&=\frac{\sinh(\min(s,t))\sinh(1-\max(s,t))}{\sinh1} .
 \end{align*}
-At the midpoint, $G(\frac12,\frac12)=\sinh^2(\frac12)/\sinh1\approx
-0.2715/1.1752\approx0.231$, a little less than the value
+At the midpoint,
+$G(\frac12,\frac12)=\sinh^2(\frac12)/\sinh1\approx0.2715/1.1752\approx0.231$, a
+little less than the value
 $\frac12\cdot\frac12=0.25$ for $-u''$: the extra term $qu$ makes the
 system stiffer, and the same load produces a smaller response.
 \end{example*}
@@ -600,6 +918,23 @@ system stiffer, and the same load produces a smaller response.
 \label{integral-equations:sec:sturm-liouville}
 % =====================================================================
 
+For a symmetric matrix there is an orthonormal basis of eigenvectors. Is there
+one for the operator $L$, in $L^2[a,b]$? We cannot apply the spectral theorem
+for
+compact operators to $L$, which is not even defined on all of $L^2[a,b]$. But
+the
+inverse of $L$ is the integral operator $T$ whose kernel is the Green's
+function,
+and this operator is compact and self-adjoint. If $Te=\mu e$ with $\mu\ne0$,
+then
+$e=\mu Le$: the two operators have the same eigenfunctions, and their
+eigenvalues
+are inverse to each other.
+
+To get all of $L^2[a,b]$ from the eigenfunctions with $\mu\ne0$, we need
+$\Ker T=\{0\}$. For this we shall test against functions of the form $T(Lh)=h$,
+and the next lemma says that there are enough of them.
+
 \begin{lemma}[A dense set of test functions]
 \label{integral-equations:lem:dense}
 The functions $h\in\Cont^2[a,b]$ with $h(a)=h(b)=0$ are dense in $L^2[a,b]$.
@@ -608,23 +943,35 @@ The functions $h\in\Cont^2[a,b]$ with $h(a)=h(b)=0$ are dense in $L^2[a,b]$.
 \begin{proof}
 \emph{Step 1: reduction to continuous functions vanishing at the
 endpoints.} Continuous functions are dense in $L^2[a,b]$
-(\cref{inner-products:ex:spaces}). For continuous $g$ and $0<\delta<\frac{b-a}2$, let
+(\cref{inner-products:ex:spaces}).
+
+For continuous $g$ and $0<\delta<\frac{b-a}2$, let
 $\chi_\delta$ be the piecewise linear function equal to $0$ at $a$ and
-$b$ and to $1$ on $[a+\delta,b-\delta]$. The functions $g$ and
-$g\chi_\delta$ differ only on two intervals of length $\delta$, where
-$\abs{g-g\chi_\delta}\le\abs g$; so $\norm{g-g\chi_\delta}_2^2\le2\delta\norm
-g_\infty^2$, which is small for small $\delta$, and $g\chi_\delta$ is
-continuous and vanishes at $a$ and $b$.
+$b$ and to $1$ on $[a+\delta,b-\delta]$. The function $g\chi_\delta$ is
+continuous and vanishes at $a$ and $b$. It differs from $g$ only on two
+intervals of length $\delta$, where
+$\abs{g-g\chi_\delta}\le\abs g$; so
+\[
+  \norm{g-g\chi_\delta}_2^2\le2\delta\norm g_\infty^2 ,
+\]
+which is small for small $\delta$.
 
 \emph{Step 2: approximation by polynomials.} Let $g$ be continuous with
 $g(a)=g(b)=0$ and $\eps>0$. The Weierstrass theorem (\topobook{},
-Corollary~22.21~(i)), applied to the real and imaginary parts of $g$, gives a polynomial $P$ with $\norm{g-P}_\infty<\eps$; in
-particular $\abs{P(a)}<\eps$ and $\abs{P(b)}<\eps$. Let $\ell$ be the
-affine function with $\ell(a)=P(a)$, $\ell(b)=P(b)$; each of its values is a
+Corollary~22.21~(i)), applied to the real and imaginary parts of $g$, gives a
+polynomial $P$ with
+$\norm{g-P}_\infty<\eps$. In
+particular $\abs{P(a)}<\eps$ and $\abs{P(b)}<\eps$.
+
+The polynomial $P$ need not vanish at the endpoints, and we correct it. Let
+$\ell$ be the
+affine function with $\ell(a)=P(a)$ and $\ell(b)=P(b)$. Each of its values is a
 convex combination of $P(a)$ and $P(b)$, so $\norm\ell_\infty<\eps$. Then
-$h=P-\ell\in\Cont^2$ vanishes at $a$ and $b$, and
-$\norm{g-h}_\infty\le\norm{g-P}_\infty+\norm\ell_\infty<2\eps$; hence
-$\norm{g-h}_2<2\eps(b-a)^{1/2}$.
+$h=P-\ell\in\Cont^2[a,b]$ vanishes at $a$ and $b$, and
+\[
+  \norm{g-h}_\infty\le\norm{g-P}_\infty+\norm\ell_\infty<2\eps ;
+\]
+hence $\norm{g-h}_2<2\eps(b-a)^{1/2}$.
 \end{proof}
 
 \bookroom{11\baselineskip}
@@ -637,29 +984,43 @@ eigenvalue problem
 \]
 has real eigenvalues $\lambda_1<\lambda_2<\dots$ with $\lambda_n\to\infty$,
 each eigenspace is one-dimensional, and the normalised eigenfunctions $e_n$
-form an orthonormal basis of $L^2[a,b]$.
-For $f\in L^2$, $f=\sum_n\inner f{e_n}e_n$
-in $L^2$.
+form an orthonormal basis of $L^2[a,b]$. So
+\[
+  f=\sum_n\inner f{e_n}e_n\quad\text{in }L^2[a,b],\qquad
+  \text{for every }f\in L^2[a,b] .
+\]
 \end{theorem}
 
 \begin{proof}
+We study the inverse $T$ of $L$: it is positive (Step 1) and injective (Step 2),
+and it has continuous values (Step 3). So the spectral theorem gives a basis of
+eigenfunctions of $T$, which are eigenfunctions of $L$ (Step 4). Step 5 uses the
+differential equation to show that the eigenspaces are one-dimensional, and
+Step 6 collects the results.
+
 \emph{Step 0: reduction to $q>0$, and the operator $T$.}
-Choose $c$ with $q+c>0$; the eigenfunctions of $L$ and of $L+c$ are the same,
-and the eigenvalues are shifted by $c$, so we may assume $q>0$. Let $G$ be the
+Choose $c$ with $q+c>0$. The eigenfunctions of $L$ and of $L+c$ are the same,
+and the eigenvalues are shifted by $c$; so we may assume $q>0$.
+
+Let $G$ be the
 Green's function of $L$ and $T=T_G$ the integral operator with kernel $G$
 on $L^2[a,b]$. As $G$ is continuous, real and symmetric, $T$ is compact
-and self-adjoint (\cref{spectral-theorem:thm:integral}).
-
-By \cref{integral-equations:thm:green}, for continuous $f$ the function $u=Tf$
-is the solution of $Lu=f$ with Dirichlet conditions; and for $h\in\Cont^2$
-vanishing at $a$ and $b$, $T(Lh)=h$ (both $h$ and $T(Lh)$ solve
-$Lu=Lh$ with Dirichlet conditions, and the solution is unique). In this sense
-$T$ is the inverse of $L$.
+and self-adjoint (\cref{spectral-theorem:thm:integral}). The operator $T$ is the
+inverse of $L$ in the following sense.
+\begin{itemize}
+  \item For continuous $f$, the function $u=Tf$
+        is the solution of $Lu=f$ with Dirichlet conditions
+        (\cref{integral-equations:thm:green}).
+  \item For $h\in\Cont^2[a,b]$ vanishing at $a$ and $b$, $T(Lh)=h$: both $h$ and
+        $T(Lh)$ solve $Lu=Lh$ with Dirichlet conditions, and the solution is
+        unique.
+\end{itemize}
 
 \emph{Step 1: $T$ is positive.} For continuous $f$, with $u=Tf$,
 \cref{integral-equations:prop:symmetry}~(ii) and~(iii) give
 \[
-  \inner{Tf}f=\inner u{Lu}=\inner{Lu}u=\int_a^b\bigl(p\abs{u'}^2+q\abs u^2\bigr)\ge0 .
+  \inner{Tf}f=\inner u{Lu}=\inner{Lu}u=\int_a^b\bigl(p\abs{u'}^2+q\abs
+  u^2\bigr)\ge0 .
 \]
 Continuous functions are dense in $L^2$ and $f\mapsto\inner{Tf}f$ is
 continuous; hence $\inner{Tf}f\ge0$ for all $f\in L^2$.
@@ -708,9 +1069,11 @@ $u(a)=u'(a)=0$ and $u=0$ by the same lemma. So
 $v=\frac{v'(a)}{u'(a)}u$: $u$ and $v$ are linearly dependent.
 
 \emph{Step 6: conclusion.} The eigenspaces are one-dimensional and
-together span the infinite-dimensional space $L^2[a,b]$, so there are
-infinitely many eigenvalues $\mu_n$ of $T$. Each of them occurs once in the
-orthonormal basis of Step~4, and $\mu_n\to0$ by the spectral theorem; hence
+their span is dense in the infinite-dimensional space $L^2[a,b]$; so there are
+infinitely many eigenvalues $\mu_n$ of $T$, and each of them occurs once in the
+orthonormal basis of Step~4.
+
+By the spectral theorem $\mu_n\to0$; hence
 $\lambda_n=1/\mu_n\to\infty$. Listing the $\mu_n$ in decreasing order lists
 the $\lambda_n$ in increasing order: $\lambda_1<\lambda_2<\cdots$. (After
 undoing the shift of Step~0 the eigenvalues of $L$ are still real, but need
@@ -737,25 +1100,119 @@ theorem to $T$, and coming back.
 \begin{example}[Fourier sine series]
 \label{integral-equations:ex:sine}
 For $Lu=-u''$ on $[0,\pi]$ the eigenvalues are $n^2$ with eigenfunctions
-$\sqrt{2/\pi}\sin(nx)$, $n\ge1$. Indeed, for an eigenfunction $u$ with
-eigenvalue $\lambda$, \cref{integral-equations:prop:symmetry}~(iii) gives
-$\lambda\int\abs u^2=\int\abs{u'}^2$. This is positive: if $u'=0$, then $u$ is
+\[
+  e_n(x)=\sqrt{\tfrac2\pi}\,\sin(nx),\qquad n\ge1 .
+\]
+\emph{The computation.} Let $u$ be an eigenfunction with
+eigenvalue $\lambda$. \Cref{integral-equations:prop:symmetry}~(iii) gives
+$\lambda\int_0^\pi\abs u^2=\int_0^\pi\abs{u'}^2$. The right side is positive: if
+$u'=0$, then $u$ is
 constant, and $u=0$ as $u(0)=0$. So $\lambda=\omega^2$
-with $\omega>0$; then $u(0)=0$ gives $u=c\sin(\omega x)$, and $u(\pi)=0$ with
-$c\ne0$ gives $\omega=n\in\N$.
+with $\omega>0$, and $u''=-\omega^2u$ gives
+$u(x)=c\sin(\omega x)+d\cos(\omega x)$.
+
+The condition $u(0)=0$ gives $d=0$. Then $u(\pi)=0$ with
+$c\ne0$ gives $\sin(\omega\pi)=0$, that is $\omega=n\in\N$. Finally
+$\int_0^\pi\sin^2(nx)\,dx=\frac\pi2$, which gives the factor $\sqrt{2/\pi}$.
 
 The theorem shows that these sines form an
 orthonormal basis of $L^2[0,\pi]$, without Fejér's theorem. Other boundary
 conditions give other bases: the Neumann conditions $u'(0)=u'(\pi)=0$ give the
 cosines (\cref{integral-equations:exr:neumann}).
 
-Here is an operator that the theorem does not cover. The Legendre polynomial
+\end{example}
+
+\begin{example*}[A basis that is not trigonometric]
+\pagelabel{integral-equations:ex:variable-p}
+Let $Lu=-(s^2u')'$ on $[1,e]$, where $e=\exp(1)$ ($p(s)=s^2$, $q=0$). For a
+power
+$u(s)=s^r$,
+\[
+  Lu=-(s^2\,rs^{r-1})'=-(r\,s^{r+1})'=-r(r+1)\,s^r ,
+\]
+so $s^r$ solves $Lu=\lambda u$ with $\lambda=-r(r+1)$. For
+$r=-\frac12+i\omega$ we have $r+1=\frac12+i\omega$ and
+$\lambda=-(i\omega-\frac12)(i\omega+\frac12)=\omega^2+\frac14$. As $\lambda$ is
+real, the imaginary part of $s^r=s^{-1/2}e^{i\omega\log s}$ is also a solution:
+\[
+  u(s)=s^{-1/2}\sin(\omega\log s) .
+\]
+It vanishes at $s=1$; by \cref{integral-equations:lem:ivp} the solutions that
+vanish at $s=1$ are its multiples. It also vanishes at $s=e$, where $\log s=1$,
+if and only if $\omega=n\pi$. So the eigenvalues $\lambda>\frac14$ are the
+numbers
+$\lambda_n=n^2\pi^2+\frac14$:
+$\lambda_1\approx10.12$, $\lambda_2\approx39.73$, $\lambda_3\approx89.08$.
+
+There are no others. By \cref{integral-equations:prop:symmetry}~(iii) an
+eigenvalue is positive. For $\lambda=\frac14$ the solutions are the
+combinations of $s^{-1/2}$ and $s^{-1/2}\log s$, and for
+$0<\lambda<\frac14$ those of two distinct real powers $s^r$; if such a
+combination vanishes at $1$ and at $e$, it is $0$.
+
+With $x=\log s$, $\int_1^es^{-1}\sin^2(n\pi\log s)\,ds
+=\int_0^1\sin^2(n\pi x)\,dx=\frac12$. So, by
+\cref{integral-equations:thm:sturm-liouville}, the functions
+\[
+  e_n(s)=\sqrt{\tfrac2s}\,\sin(n\pi\log s),\qquad n\ge1,
+\]
+form an orthonormal basis of $L^2[1,e]$.
+\end{example*}
+
+\figureintro{\Cref{integral-equations:fig:eigenfunctions} shows the first
+eigenfunctions of the last two examples.}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[baseline=(L.south)]
+\begin{axis}[name=L, width=7.6cm, height=5.6cm, axis x line=middle,
+  axis y line=left, xmin=0, xmax=3.4, ymin=-1.1, ymax=1.35,
+  xtick={1.5708}, xticklabels={$\frac\pi2$}, extra x ticks={3.1416},
+  extra x tick labels={$\pi$}, ytick={-0.8,0,0.8}, xlabel={$x$},
+  xlabel style={anchor=west}, clip=false, domain=0:pi, samples=100,
+  title={$-u''$ on $[0,\pi]$}]
+  \addplot[thick, bookaccent] {sqrt(2/pi)*sin(deg(x))};
+  \addplot[thick, bookexample] {sqrt(2/pi)*sin(deg(2*x))};
+  \addplot[thick, bookdef, dashed] {sqrt(2/pi)*sin(deg(3*x))};
+  \node[bookaccent, font=\small, above] at (axis cs:1.5708,0.8) {$e_1$};
+  \node[bookexample, font=\small, above] at (axis cs:0.95,0.8) {$e_2$};
+  \node[bookdef, font=\small, above] at (axis cs:0.42,0.8) {$e_3$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(R.south)]
+\begin{axis}[name=R, width=7.6cm, height=5.6cm, axis x line=middle,
+  axis y line=left, xmin=1, xmax=2.88, ymin=-1.3, ymax=1.55,
+  xtick={1.5,2}, extra x ticks={2.71828}, extra x tick labels={$e$},
+  ytick={-1,0,1}, xlabel={$s$},
+  xlabel style={anchor=west}, clip=false, domain=1:2.71828, samples=150,
+  title={$-(s^2u')'$ on $[1,e]$}]
+  \addplot[thick, bookaccent] {sqrt(2/x)*sin(deg(pi*ln(x)))};
+  \addplot[thick, bookexample] {sqrt(2/x)*sin(deg(2*pi*ln(x)))};
+  \addplot[thick, bookdef, dashed] {sqrt(2/x)*sin(deg(3*pi*ln(x)))};
+  \node[bookaccent, font=\small, above right, inner sep=1pt]
+    at (axis cs:1.66,1.11) {$e_1$};
+  \node[bookexample, font=\small, above, inner sep=2pt]
+    at (axis cs:1.29,1.25) {$e_2$};
+  \node[bookdef, font=\small, above, inner sep=2pt]
+    at (axis cs:1.14,1.3) {$e_3$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The first three eigenfunctions $e_1$ (blue), $e_2$ (orange)
+and $e_3$ (green, dashed) of two Sturm--Liouville operators with Dirichlet
+conditions, plotted from the formulas. Left: \cref{integral-equations:ex:sine},
+eigenvalues $1$, $4$, $9$. Right: the example ``A basis that is not
+trigonometric'' (p.~\pageref{integral-equations:ex:variable-p}), eigenvalues
+$n^2\pi^2+\frac14$. In both cases $e_n$ vanishes at the endpoints and has $n-1$
+zeros between them.}
+\label{integral-equations:fig:eigenfunctions}
+\end{minipage}\par\medskip
+
+\paragraph{An operator that the theorem does not cover.} The Legendre polynomial
 $P_n$ of \cref{inner-products:ex:legendre} satisfies $-((1-x^2)P_n')'=n(n+1)P_n$
 on $[-1,1]$ (quoted: P.~G.~Ciarlet, \emph{Linear and Nonlinear Functional
-Analysis with Applications}, Problem~4.8-2); for instance $P_1=x$ gives
+Analysis with Applications}, Problem~4.8-2); for instance $P_1(x)=x$ gives
 $-(1-x^2)'=2x$. This operator is \emph{singular}: $p(x)=1-x^2$ vanishes at the
 endpoints.
-\end{example}
 
 \begin{example*}[The Green's function as a series]
 \pagelabel{integral-equations:ex:green-series}
@@ -768,9 +1225,14 @@ definite (it is a reproducing kernel, \cref{rkhs:ex:bridge}). Mercer's
 theorem (\cref{spectral-theorem:thm:mercer}) therefore gives, uniformly
 on $[0,1]^2$,
 \[
-  \min(s,t)-st=\sum_{n\ge1}\frac{2\sin(n\pi s)\sin(n\pi t)}{n^2\pi^2},
+  \min(s,t)-st=\sum_{n\ge1}\frac{2\sin(n\pi s)\sin(n\pi t)}{n^2\pi^2} .
 \]
-and its trace formula reads
+At $s=t=\frac12$ the left side is $0.25$. On the right only the odd $n$
+contribute, with the terms $\frac2{n^2\pi^2}$; the first term is $0.2026$, and
+the
+sum of the terms $n=1,3,5$ is $0.2333$.
+
+The trace formula of the same theorem reads
 \[
   \sum_{n\ge1}\frac1{n^2\pi^2}=\int_0^1G(s,s)\,ds=\int_0^1s(1-s)\,ds
   =\frac16 ;
@@ -789,7 +1251,8 @@ $(\beta_1,\beta_2)\ne(0,0)$. The proof is the same, with $\varphi$ and $\psi$
 adapted to these conditions, once one shows that $L+c$ is positive for large
 $c$. We do not need this case; see Jacob \& Evans, Proposition~18.2 (a lower
 bound for $\inner{Lu}u$) and Theorem~18.10 (the orthonormal basis, when $0$ is
-not an eigenvalue). Bowers \& Kalton, Theorem~7.41, treat the Dirichlet case with $p=1$.
+not an eigenvalue). Bowers \& Kalton, Theorem~7.41, treat the Dirichlet case
+with $p=1$.
 
 \paragraph{Solving $Lu-\mu u=f$ by eigenfunction expansion.}
 \label{integral-equations:par:expansion}
@@ -822,33 +1285,94 @@ is
 \[
   u-\mu Tu=Tf .
 \]
-If $u\in\Cont^2$ solves the problem, then $Lu=f+\mu u$ is
+If $u\in\Cont^2[a,b]$ solves the problem, then $Lu=f+\mu u$ is
 continuous, and $u=T(f+\mu u)$ by \cref{integral-equations:thm:green}.
 
-Conversely, if $u\in L^2$ satisfies $u=T(f+\mu u)$, then $u$ is
+Conversely, suppose that $u\in L^2[a,b]$ satisfies $u=T(f+\mu u)$. Then $u$ is
 continuous (Step~3 of the proof of
 \cref{integral-equations:thm:sturm-liouville}), so $f+\mu u$ is
-continuous, and by \cref{integral-equations:thm:green} $u=T(f+\mu u)$ is
+continuous. By \cref{integral-equations:thm:green} $u=T(f+\mu u)$ is
 $\Cont^2$, vanishes at $a$ and $b$, and satisfies $Lu=f+\mu u$.
 
 \emph{Step 2: solving the integral equation.} This is an equation of the
-second kind for the compact self-adjoint operator $T$, whose eigenvalues
-are $\lambda_n^{-1}$; and $\mu\lambda_n^{-1}\ne1$ for all $n$, since
-$\mu$ is not an eigenvalue of $L$. By
-\cref{integral-equations:prop:second-kind}~(i) it has a unique solution in
-$L^2$, whose coefficients are those of the right side $Tf$ divided by
-$1-\mu\lambda_n^{-1}$:
+second kind for the compact self-adjoint operator $T$. Its eigenvalues
+are the numbers $\lambda_n^{-1}$, and $\mu\lambda_n^{-1}\ne1$ for all $n$, since
+$\mu$ is not an eigenvalue of $L$.
+
+By \cref{integral-equations:prop:second-kind}~(i) the equation has a unique
+solution in $L^2[a,b]$. The coefficients of this solution are those of the right
+side $Tf$ divided by $1-\mu\lambda_n^{-1}$:
 \[
   \inner u{e_n}=\frac{\inner{Tf}{e_n}}{1-\mu/\lambda_n}
   =\frac{\lambda_n^{-1}\inner f{e_n}}{1-\mu/\lambda_n}
   =\frac{\inner f{e_n}}{\lambda_n-\mu} ,
 \]
-where $\inner{Tf}{e_n}=\inner f{Te_n}=\lambda_n^{-1}\inner f{e_n}$. As $(e_n)$
+where $\inner{Tf}{e_n}=\inner f{Te_n}=\lambda_n^{-1}\inner f{e_n}$.
+
+As $(e_n)$
 is an orthonormal basis of $L^2[a,b]$, $u=\sum_n\inner u{e_n}e_n$, which is the
 formula of the statement.
 \end{proof}
 
-\Cref{integral-equations:exr:expansion} works this out for $-u''$. The same
+\begin{example*}[Resonance]
+\pagelabel{integral-equations:ex:resonance}
+Consider $-u''-\mu u=1$ on $[0,1]$ with $u(0)=u(1)=0$. Here
+$\lambda_n=n^2\pi^2$, $e_n(s)=\sqrt2\sin(n\pi s)$, and the smallest eigenvalue
+is
+$\lambda_1=\pi^2\approx9.87$. For $0<\mu<\pi^2$ the solution is
+\[
+  u(s)=\frac1\mu\Bigl(\frac{\cos(\sqrt\mu\,(s-\frac12))}{\cos(\frac12\sqrt\mu)}
+  -1\Bigr),
+\]
+as one checks by differentiating twice; for $\mu=0$ it is $\frac{s(1-s)}2$.
+
+The value at the midpoint grows when $\mu$ approaches $\lambda_1$: it is
+$0.125$ for $\mu=0$, $0.257$ for $\mu=5$ and $0.677$ for $\mu=8$.
+
+The expansion explains why. Only the first term has a small denominator, and
+since $\inner\ind{e_1}=\sqrt2\int_0^1\sin(\pi s)\,ds=\frac{2\sqrt2}\pi$, this
+term
+is
+\[
+  \frac{\inner\ind{e_1}}{\lambda_1-\mu}\,e_1(s)
+  =\frac4{\pi(\pi^2-\mu)}\sin(\pi s) .
+\]
+For $\mu=8$ it equals $0.681$ at $s=\frac12$, close to the exact value $0.677$:
+near
+the resonance the solution is almost a multiple of the first eigenfunction
+(\cref{integral-equations:fig:resonance}).
+
+\begin{keeptogether}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm, height=5.4cm, axis lines=left, xmin=0, xmax=1.05,
+  ymin=0, ymax=0.78, xtick={0,0.5,1}, ytick={0,0.125,0.257,0.677},
+  yticklabels={$0$,$0.125$,$0.257$,$0.677$},
+  xlabel={$s$}, domain=0:1, samples=100, clip=false]
+  \addplot[thick, bookaccent] {x*(1-x)/2};
+  \addplot[thick, bookexample]
+    {(cos(deg(sqrt(5)*(x-0.5)))/cos(deg(sqrt(5)/2))-1)/5};
+  \addplot[thick, bookpitfall]
+    {(cos(deg(sqrt(8)*(x-0.5)))/cos(deg(sqrt(8)/2))-1)/8};
+  \addplot[black, dashed] {4/(pi*(pi^2-8))*sin(deg(pi*x))};
+  \node[bookaccent, font=\small, above, inner sep=2pt] at (axis cs:0.5,0.125)
+    {$\mu=0$};
+  \node[bookexample, font=\small, above, inner sep=2pt] at (axis cs:0.5,0.257)
+    {$\mu=5$};
+  \node[bookpitfall, font=\small, below, inner sep=4pt] at (axis cs:0.5,0.677)
+    {$\mu=8$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The solution of $-u''-\mu u=1$, $u(0)=u(1)=0$, for $\mu=0$
+(blue), $\mu=5$ (orange) and $\mu=8$ (red). Black, dashed: the first term of the
+expansion for $\mu=8$, nearly equal to the red curve.}
+\label{integral-equations:fig:resonance}
+\end{minipage}\par\medskip
+\end{keeptogether}
+\end{example*}
+
+\Cref{integral-equations:exr:expansion} gives another example. The same
 bases serve in the method of separation of variables for the heat and wave
 equations, where the coefficients on the $e_n$ depend on time.
 
@@ -858,43 +1382,86 @@ equations, where the coefficients on the $e_n$ depend on time.
 % =====================================================================
 
 The Green's function method rests on the theory of ordinary differential
-equations, and gives $\Cont^2$ solutions for a continuous right side $f$. The
-weak formulation rests on Hilbert space theory, works for every $f\in L^2$, and
-extends to functions of several variables. Let
+equations, and gives $\Cont^2$ solutions for a continuous right side $f$. But a
+load may be discontinuous: half of the string is loaded, the other half is not.
+Then $-u''=f$ has no solution in $\Cont^2$.
+
+The idea of the weak formulation is the following. Multiply $-u''=f$ on $[0,1]$
+by a function $v$ with $v(0)=v(1)=0$ and integrate by parts:
 \[
-  H^1_0(a,b)=\{u\colon[a,b]\to\K\text{ absolutely continuous}:u'\in L^2,\
-  u(a)=u(b)=0\},
+  \int_0^1u'v'=\int_0^1fv .
 \]
-with $\inner uv_{H^1_0}=\int_a^bu'\overline{v'}$. (An absolutely
-continuous function is differentiable almost everywhere and is the
-integral of its derivative, \measurebook{}, Theorem~10.31; every
+This identity contains only one derivative of $u$, and it makes sense for every
+$f\in L^2$. We take it, for all $v$, as the new meaning of the equation. This
+formulation rests on Hilbert space theory, and it
+extends to functions of several variables. First we need the space in which $u$
+and $v$ live.
+
+\begin{definition}[The space $H^1_0(a,b)$]
+\label{integral-equations:def:h10}
+$H^1_0(a,b)$ is the space of the absolutely continuous functions
+$u\colon[a,b]\to\K$ with $u'\in L^2[a,b]$ and $u(a)=u(b)=0$. For
+$u,v\in H^1_0(a,b)$,
+\[
+  \inner uv_{H^1_0}=\int_a^bu'\overline{v'},\qquad
+  \norm u_{H^1_0}=\norm{u'}_2 .
+\]
+\end{definition}
+
+That this form is an inner product is part of
+\cref{integral-equations:lem:h10}.
+
+An absolutely continuous function is differentiable almost everywhere and is the
+integral of its derivative (\measurebook{}, Theorem~10.31). Every
 $\Cont^1$ function is absolutely continuous, and so is every continuous
-piecewise $\Cont^1$ function, such as $s\mapsto G(s,t)$.)
+piecewise $\Cont^1$ function, such as $s\mapsto G(s,t)$.
+
+\begin{example*}[In and out of $H^1_0(0,1)$]
+\pagelabel{integral-equations:ex:h10}
+\begin{enumerate}[label=(\alph*)]
+  \item The tent $u(s)=\min(s,\frac12)-\frac s2$ has height $\frac14$ at
+        $s=\frac12$, and $u'=\frac12$ on $(0,\frac12)$, $u'=-\frac12$ on
+        $(\frac12,1)$. So $u\in H^1_0(0,1)$ and
+        $\norm u_{H^1_0}^2=\int_0^1\frac14\,ds=\frac14$. It is not $\Cont^1$.
+  \item $u(s)=s(1-s)$ belongs to $H^1_0(0,1)$, with
+        $\norm u_{H^1_0}^2=\int_0^1(1-2s)^2\,ds=\frac13$.
+  \item $u(s)=\sqrt s\,(1-s)$ vanishes at $0$ and $1$ and is absolutely
+        continuous, but it is not in $H^1_0(0,1)$: near $0$,
+        $u'(s)=\frac1{2\sqrt s}-\frac32\sqrt s$ behaves like
+        $\frac1{2\sqrt s}$, whose square $\frac1{4s}$ is not integrable.
+\end{enumerate}
+\end{example*}
 
 \begin{lemma}[$H^1_0$ is a Hilbert space]
 \label{integral-equations:lem:h10}
+The form $\inner\cdot\cdot_{H^1_0}$ is an inner product on $H^1_0(a,b)$, and
 $u\mapsto u'$ is a linear isometry of $H^1_0(a,b)$ onto the closed subspace
-$L_0=\{g\in L^2[a,b]:\int_a^bg=0\}$; so $H^1_0(a,b)$ is a Hilbert space.
+$L_0=\{g\in L^2[a,b]:\int_a^bg=0\}$ of $L^2[a,b]$. So $H^1_0(a,b)$ is a Hilbert
+space.
 \end{lemma}
 
 \begin{proof}
 An absolutely continuous $u$ with $u(a)=0$ satisfies $u(t)=\int_a^tu'$
-for all $t$ (\measurebook{}, Theorem~10.31). There are two consequences. The
-condition $u(b)=0$ means $\int_a^bu'=0$, that is $u'\in L_0$; and
-$u'=0$ almost everywhere forces $u=0$. So
-$\inner uu_{H^1_0}=\norm{u'}_2^2$ vanishes only for $u=0$: the form is
-an inner product, and $u\mapsto u'$ is a linear isometry of $H^1_0$ into
-$L_0$.
+for all $t$ (\measurebook{}, Theorem~10.31). This has two consequences.
+\begin{itemize}
+  \item The condition $u(b)=0$ means $\int_a^bu'=0$, that is $u'\in L_0$.
+  \item If $u'=0$ almost everywhere, then $u=0$.
+\end{itemize}
+By the second one, $\inner uu_{H^1_0}=\norm{u'}_2^2$ vanishes only for $u=0$. So
+the form is an inner product, and by the first one $u\mapsto u'$ is a linear
+isometry of $H^1_0(a,b)$ into $L_0$.
 
-It is onto: for $g\in L_0$ the function $u(t)=\int_a^tg$ is
+The isometry is onto: for $g\in L_0$ the function $u(t)=\int_a^tg$ is
 absolutely continuous with $u'=g$ almost everywhere (\measurebook{},
 Theorem~10.31), $u(a)=0$ and $u(b)=\int_a^bg=0$; so $u\in H^1_0$.
 Finally $L_0=\{\ind\}^\perp$ is a closed subspace of $L^2[a,b]$, hence
 complete; therefore $H^1_0$, isometric to $L_0$, is complete.
 \end{proof}
 
-As in \cref{rkhs:ex:bridge}, $H^1_0(a,b)$ is in fact an RKHS: the next
-lemma shows that the evaluations $u\mapsto u(s)$ are bounded.
+A function of $H^1_0(a,b)$ starts at $0$; if its derivative is small, the
+function cannot become large. The next lemma makes this precise. By its first
+inequality the evaluations $u\mapsto u(s)$ are bounded: $H^1_0(a,b)$ is an RKHS,
+as in \cref{rkhs:ex:bridge}.
 
 \begin{lemma}[Poincaré inequality]
 \label{integral-equations:lem:poincare}
@@ -916,7 +1483,8 @@ This is the first inequality. Squaring the first bound and integrating,
 \]
 \end{proof}
 
-Many books give $H^1_0(a,b)$ the norm $(\norm u_2^2+\norm{u'}_2^2)^{1/2}$. By the
+Many books give $H^1_0(a,b)$ the norm $(\norm u_2^2+\norm{u'}_2^2)^{1/2}$. By
+the
 second inequality the two norms are equivalent:
 \[
   \norm{u'}_2^2\le\norm u_2^2+\norm{u'}_2^2
@@ -955,7 +1523,8 @@ Integrating by parts (\measurebook{}, Exercise~10.6), with $u(a)=u(b)=0$,
 \[
   \inner{u'}{c_n}=-\int_a^bu\,c_n'=\omega_n\inner u{e_n} .
 \]
-For $u=e_m$ this reads $\omega_m\inner{c_m}{c_n}=\omega_n\inner{e_m}{e_n}$; hence
+For $u=e_m$ this reads $\omega_m\inner{c_m}{c_n}=\omega_n\inner{e_m}{e_n}$;
+hence
 $(c_n)$ is an orthonormal family.
 
 \emph{Step 2: the inequality.} As $\omega_n\ge\omega_1=\frac\pi\ell$, Parseval's
@@ -968,29 +1537,46 @@ identity for $u$ and Bessel's inequality for $u'$ give
 \]
 
 \emph{Step 3: equality.} For $u=e_1$, $u'=\omega_1c_1$; so $\norm u_2=1$ and
-$\norm{u'}_2=\omega_1$, and there is equality. The function of the statement is a
+$\norm{u'}_2=\omega_1$, and there is equality. The function of the statement is
+a
 multiple of $e_1$.
 \end{proof}
 
 For example, on $[0,1]$ the function $u(s)=s(1-s)$ has
-$\norm u_2^2=\int_0^1s^2(1-s)^2\,ds=\frac1{30}$ and
-$\norm{u'}_2^2=\int_0^1(1-2s)^2\,ds=\frac13$; the quotient
-$\norm u_2/\norm{u'}_2=\frac1{\sqrt{10}}\approx0.316$ is just below
+\[
+  \norm u_2^2=\int_0^1s^2(1-s)^2\,ds=\frac1{30},\qquad
+  \norm{u'}_2^2=\int_0^1(1-2s)^2\,ds=\frac13 .
+\]
+The quotient $\norm u_2/\norm{u'}_2=\frac1{\sqrt{10}}\approx0.316$ is just below
 $\frac1\pi\approx0.318$.
 
-Let $L$ be a Sturm--Liouville operator as in \cref{integral-equations:sec:green},
-with $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real.
-Multiplying $Lu=f$ by $\overline v$ with $v\in H^1_0$ and integrating by parts
-leads to the \emph{weak formulation}: for a given $f\in L^2[a,b]$, find $u\in H^1_0(a,b)$ with
+\paragraph{Weak solutions.} For a general Sturm--Liouville operator, we
+multiply $Lu=f$ by $\overline v$ with $v\in H^1_0(a,b)$ and integrate by parts.
+This leads to the following definition.
+
+\bookroom{13\baselineskip}
+\begin{definition}[Weak and classical solutions]
+\label{integral-equations:def:weak}
+Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real,
+and
+for $u,v\in H^1_0(a,b)$ let
 \[
-  a(u,v)=\int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr)=\int_a^bf\overline v
-  \qquad\text{for all }v\in H^1_0(a,b).
+  a(u,v)=\int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr) .
 \]
-Such a $u$ is a \emph{weak solution} of $Lu=f$, $u(a)=u(b)=0$; a
-\emph{classical solution} is a $u\in\Cont^2[a,b]$ with $Lu=f$ on $[a,b]$ and
-$u(a)=u(b)=0$. (In this section the letter $a$ denotes both the left endpoint and the
-form $a(\cdot,\cdot)$; the form always appears with its two arguments.)
-Only one derivative of $u$ appears, and $f$ need only be in $L^2$.
+\begin{enumerate}
+  \item Let $f\in L^2[a,b]$. A \emph{weak solution} of $Lu=f$, $u(a)=u(b)=0$, is
+        a function $u\in H^1_0(a,b)$ with
+        \[
+          a(u,v)=\int_a^bf\overline v\qquad\text{for all }v\in H^1_0(a,b).
+        \]
+        This condition is the \emph{weak formulation} of the problem.
+  \item Let $f\in\Cont[a,b]$. A \emph{classical solution} is a function
+        $u\in\Cont^2[a,b]$ with $Lu=f$ on $[a,b]$ and $u(a)=u(b)=0$.
+\end{enumerate}
+\end{definition}
+
+In this section the letter $a$ denotes both the left endpoint and the
+form $a(\cdot,\cdot)$; the form always appears with its two arguments.
 
 \bookroom{6\baselineskip}
 \begin{proposition}[Classical and weak solutions]
@@ -1028,9 +1614,11 @@ $\norm{u'}_2\le\frac{b-a}{\min p}\norm f_2$.
 \end{theorem}
 
 \begin{proof}
-We check the hypotheses of the Lax--Milgram theorem
-(\cref{inner-products:thm:lax-milgram}) in the Hilbert space $H^1_0$,
-whose norm is $\norm{u'}_2$.
+We apply the Lax--Milgram theorem
+(\cref{inner-products:thm:lax-milgram}) in the Hilbert space $H^1_0(a,b)$,
+whose norm is $\norm{u'}_2$. We check its hypotheses: the form is
+sesquilinear, bounded and coercive, and the right side is given by a vector
+of the space.
 
 \emph{The form is sesquilinear and bounded.} It is linear in $u$ and
 conjugate-linear in $v$. By Cauchy--Schwarz in $L^2$
@@ -1044,21 +1632,30 @@ and the Poincaré inequality $\norm u_2\le(b-a)\norm{u'}_2$,
 $a(u,u)=\int_a^b\bigl(p\abs{u'}^2+q\abs u^2\bigr)\ge(\min p)\norm{u'}_2^2$.
 
 \emph{The right side.} The functional $v\mapsto\int_a^bf\overline
-v$ is conjugate-linear, and bounded on $H^1_0$:
-$\bigl|\int_a^bf\overline v\bigr|\le\norm f_2\norm v_2
-\le(b-a)\norm f_2\norm{v'}_2$. Its complex conjugate
+v$ is conjugate-linear, and bounded on $H^1_0(a,b)$ by the Poincaré inequality:
+\[
+  \Bigl|\int_a^bf\overline v\Bigr|\le\norm f_2\norm v_2
+  \le(b-a)\norm f_2\norm{v'}_2 .
+\]
+Its complex conjugate
 $v\mapsto\int_a^bv\overline f$ is a bounded linear functional, of norm at most
-$(b-a)\norm f_2$. So by
-Riesz--Fréchet (\cref{inner-products:thm:riesz}) there is
-$\tilde f\in H^1_0$ with $\int_a^bv\overline f=\inner v{\tilde f}_{H^1_0}$, that
-is $\int_a^bf\overline v=\inner{\tilde f}v_{H^1_0}$
-for all $v$, and $\norm{\tilde f}_{H^1_0}\le(b-a)\norm f_2$.
+$(b-a)\norm f_2$. By the
+Riesz--Fréchet theorem (\cref{inner-products:thm:riesz}) there is
+$\tilde f\in H^1_0(a,b)$ with
+$\int_a^bv\overline f=\inner v{\tilde f}_{H^1_0}$ for all $v$, and
+$\norm{\tilde f}_{H^1_0}\le(b-a)\norm f_2$. Taking complex conjugates,
+\[
+  \int_a^bf\overline v=\inner{\tilde f}v_{H^1_0}\qquad\text{for all }v .
+\]
 
 \emph{Conclusion.} The
-Lax--Milgram theorem gives a unique $u\in H^1_0$
+Lax--Milgram theorem gives a unique $u\in H^1_0(a,b)$
 with $a(u,v)=\inner{\tilde f}v_{H^1_0}=\int_a^bf\overline v$ for all $v$,
-and $\norm{u'}_2\le\norm{\tilde f}_{H^1_0}/\min p\le\frac{b-a}{\min p}
-\norm f_2$.
+and
+\[
+  \norm{u'}_2\le\frac1{\min p}\norm{\tilde f}_{H^1_0}
+  \le\frac{b-a}{\min p}\norm f_2 .\qedhere
+\]
 \end{proof}
 
 For a continuous $f$ the theorem gives nothing new: the classical solution
@@ -1071,8 +1668,19 @@ solution need not be $\Cont^2$.
 \begin{example*}[A weak solution that is not classical]
 \pagelabel{integral-equations:ex:weak-numbers}
 Take $-u''=f$ on $[0,1]$ ($p=1$, $q=0$) with the discontinuous load
-$f=\ind_{[0,\frac12]}$. A classical solution cannot exist, since $u''$
-would have to jump. The weak solution is
+$f=\ind_{[0,\frac12]}$: the left half of the string is loaded. There is no
+$u\in\Cont^2[0,1]$ with $-u''=f$, since $u''$ would have to jump.
+
+\emph{The solution.} We look for a function that is a parabola with $u''=-1$ on
+$[0,\frac12]$ and affine on $[\frac12,1]$, vanishes at $0$ and $1$, and is
+$\Cont^1$ at $\frac12$:
+\[
+  u(s)=\alpha s-\tfrac12s^2\ \ (s\le\tfrac12),\qquad
+  u(s)=\beta(1-s)\ \ (s\ge\tfrac12) .
+\]
+The conditions at $\frac12$ are $\frac\alpha2-\frac18=\frac\beta2$ for $u$ and
+$\alpha-\frac12=-\beta$ for $u'$; they give $\alpha=\frac38$ and
+$\beta=\frac18$. The weak solution is
 \[
   u(s)=\begin{cases}\frac38s-\frac12s^2,&0\le s\le\frac12,\\[2pt]
   \frac18(1-s),&\frac12\le s\le1,\end{cases}
@@ -1080,18 +1688,29 @@ would have to jump. The weak solution is
   u'(s)=\begin{cases}\frac38-s,&0\le s\le\frac12,\\[2pt]
   -\frac18,&\frac12\le s\le1.\end{cases}
 \]
-Indeed $u(0)=u(1)=0$; the two formulas agree at $s=\frac12$
-($\frac3{16}-\frac18=\frac1{16}$ for $u$, and $\frac38-\frac12=-\frac18$
-for $u'$), so $u$ is $\Cont^1$, and $u'$ is absolutely continuous with
-$u''=-f$ almost everywhere. For $v\in H^1_0$, integrating by parts,
-$\int_0^1u'\overline{v'}=[u'\overline v]_0^1-\int_0^1u''\overline v
-=\int_0^1f\overline v$: this is the weak formulation. The function $u$
-is $\Cont^1$ but not $\Cont^2$: $u''$ jumps from $-1$ to $0$ at
-$s=\frac12$ (\cref{integral-equations:fig:weak}). The bound of the
-theorem holds with room to spare:
-$\norm{u'}_2^2=\int_0^{1/2}(\frac38-s)^2\,ds+\frac12\cdot\frac1{64}
-=\frac7{384}+\frac3{384}=\frac5{192}$, so $\norm{u'}_2\approx0.161$, while
+\emph{Check.} The function $u$ vanishes at $0$ and $1$, $u$ is $\Cont^1$, and
+$u'$
+is absolutely continuous with $u''=-f$ almost everywhere. For $v\in H^1_0(0,1)$,
+integrating by parts,
+\[
+  \int_0^1u'\overline{v'}=\bigl[u'\overline v\bigr]_0^1-\int_0^1u''\overline v
+  =\int_0^1f\overline v :
+\]
+this is the weak formulation.
+
+\emph{The bound of the theorem} holds with room to spare:
+\[
+  \norm{u'}_2^2=\int_0^{1/2}\bigl(\tfrac38-s\bigr)^2\,ds
+  +\frac12\cdot\frac1{64}
+  =\frac7{384}+\frac3{384}=\frac5{192},
+\]
+so $\norm{u'}_2\approx0.161$, while
 $\frac{b-a}{\min p}\norm f_2=\frac1{\sqrt2}\approx0.707$.
+
+\begin{keeptogether}
+\emph{Not classical.} The function $u$
+is $\Cont^1$ but not $\Cont^2$: $u''$ jumps from $-1$ to $0$ at
+$s=\frac12$ (\cref{integral-equations:fig:weak}).
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent
@@ -1126,15 +1745,42 @@ continuous, with a corner at $s=\frac12$: the slope of $u'$, that is
 $u''$, jumps from $-1$ to $0$ there, so $u$ is not $\Cont^2$.}
 \label{integral-equations:fig:weak}
 \end{minipage}\par\medskip
+\end{keeptogether}
 \end{example*}
 
-For $\K=\R$ and $q\ge0$ the weak formulation is equivalent to the
-\emph{Dirichlet principle}: the weak solution is the unique minimiser over
-$v\in H^1_0(a,b)$ of the energy
+\paragraph{The Dirichlet principle.}
+For $\K=\R$ and $q\ge0$ the weak formulation is equivalent to a minimisation
+problem, the \emph{Dirichlet principle}: the weak solution is the unique
+minimiser over $v\in H^1_0(a,b)$ of the energy
 \[
-  \tfrac12\int_a^b\bigl(pv'^2+qv^2\bigr)-\int_a^bfv
+  E(v)=\tfrac12\int_a^b\bigl(pv'^2+qv^2\bigr)-\int_a^bfv
 \]
 (\cref{inner-products:exr:energy}).
+
+\begin{example*}[One tent function]
+\pagelabel{integral-equations:ex:tent}
+For $-u''=1$ on $[0,1]$ the solution is $u(s)=\frac{s(1-s)}2$, and its energy is
+\[
+  E(u)=\tfrac12\int_0^1\bigl(\tfrac12-s\bigr)^2\,ds-\int_0^1\frac{s(1-s)}2\,ds
+  =\frac1{24}-\frac1{12}=-\frac1{24}\approx-0.0417 .
+\]
+Suppose that we only allow the multiples $c\tau$ of the tent $\tau$ with
+$\tau(0)=\tau(1)=0$ and $\tau(\frac12)=1$. As $\tau'=\pm2$ and
+$\int_0^1\tau=\frac12$,
+\[
+  E(c\tau)=\tfrac12\cdot4c^2-\tfrac12c=2c^2-\tfrac c2 .
+\]
+This is smallest for $4c=\frac12$, that is $c=\frac18$, with the energy
+$-\frac1{32}\approx-0.0313$, larger than $E(u)$ as it must be. The equation
+$4c=\frac12$ is the weak formulation $a(c\tau,\tau)=\int_0^1\tau$ with the
+single
+test function $\tau$. The
+approximation $\frac18\tau$ has the exact value $u(\frac12)=\frac18$ at the
+midpoint.
+
+With more tents, on a finer grid, this is the \emph{finite element method}: it
+solves the weak formulation in a finite-dimensional subspace of $H^1_0(0,1)$.
+\end{example*}
 
 The same method solves elliptic partial
 differential equations in several variables, with Sobolev spaces defined
@@ -1202,8 +1848,8 @@ Sobolev space approach.
         eigenfunctions form an orthonormal basis of $L^2$.
   \item For $q\ge0$, weak solutions in $H^1_0$ exist and are unique by
         Lax--Milgram, thanks to the Poincaré inequality.
-  \item For $q\ge0$, the Green's function is the reproducing kernel of $H^1_0$
-        with the energy inner product.
+  \item For $q\ge0$, $G$ is the reproducing kernel of $H^1_0$ for the energy
+  inner product.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1214,15 +1860,24 @@ Sobolev space approach.
 \label{integral-equations:exr:green}
 Verify directly that $u(s)=\int_0^1(\min(s,t)-st)f(t)\,dt$
 satisfies $-u''=f$ and
-$u(0)=u(1)=0$ for $f\in\Cont[0,1]$, and compute $u$ for $f=1$.
+$u(0)=u(1)=0$ for $f\in\Cont[0,1]$, and compute $u$ for $f(t)=t$.
+\hint{write $u(s)$ as the sum of an integral over $[0,s]$ and an integral over
+$[s,1]$, and differentiate each as a product.}
 \end{exercise}
 
 \begin{exercise}[Expansion in eigenfunctions]
 \label{integral-equations:exr:expansion}
-Let $f\in\Cont[0,\pi]$ and $\mu\ne n^2$ for all $n\ge1$. Show that
-$-u''-\mu u=f$, $u(0)=u(\pi)=0$, has a
-unique solution $u\in\Cont^2[0,\pi]$, given
-in $L^2$ by a sine series. For $\mu=2$ and $f=1$, write its first terms.
+Consider the problem $-u''-\mu u=f$, $u(0)=u(\pi)=0$, with $f\in\Cont[0,\pi]$.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $\mu\ne n^2$ for all $n\ge1$. Show that there is a unique solution
+        $u\in\Cont^2[0,\pi]$, and write it as a sine series.
+  \item For $\mu=2$ and $f=1$, write the first three non-zero terms. Find $u$
+        also in closed form, and compare the two at $x=\frac\pi2$.
+  \item For $\mu=4$, show that there is no solution for $f(x)=x$, and infinitely
+        many for $f=1$.
+\end{enumerate}
+\hint{for (c), multiply the equation by $\sin(2x)$ and integrate by parts
+twice.}
 \end{exercise}
 
 \begin{exercise}[Neumann conditions]
@@ -1230,6 +1885,9 @@ in $L^2$ by a sine series. For $\mu=2$ and $f=1$, write its first terms.
 Find the eigenvalues and eigenfunctions of $-u''=\lambda u$ with
 $u'(0)=u'(\pi)=0$. Why can the Green's function of $-u''$ with these conditions
 not exist, and how does shifting to $-u''+u$ fix this?
+\hint{first find the functions $u$ with $u''=0$ that satisfy the conditions. For
+$-u''+u$, look for $\varphi$ and $\psi$ among the combinations of $\cosh$ and
+$\sinh$.}
 \end{exercise}
 
 \begin{exercise}[The energy norm]
@@ -1238,13 +1896,43 @@ Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$,
 $q\ge0$. Show that $u\mapsto a(u,u)^{1/2}$ is a norm on $H^1_0(a,b)$ equivalent
 to $\norm{u'}_2$, and that the Green's function of $L$ is the reproducing kernel
 of $H^1_0(a,b)$ with the inner product $a$.
+\hint{the two bounds are in the proof of \cref{integral-equations:thm:weak}. For
+$a(u,G(s,\cdot))=u(s)$, integrate by parts on $[a,s]$ and on $[s,b]$ and use
+\cref{integral-equations:prop:recognise}.}
 \end{exercise}
 
 \begin{exercise}[Initial value problems]
 \label{integral-equations:exr:ivp}
-Let $q,f\in\Cont[0,1]$. Show that $u\in\Cont^2[0,1]$ solves $u''=qu+f$,
-$u(0)=u_0$, $u'(0)=u_1$, if and only if $u$ is continuous and
-$u(s)=u_0+u_1s+\int_0^s(s-t)\bigl(q(t)u(t)+f(t)\bigr)\,dt$. Deduce existence and
-uniqueness from \cref{operators:ex:volterra}-type estimates on the powers of
-the Volterra operator with kernel $(s-t)q(t)\ind_{t\le s}$.
+Let $q,f\in\Cont[0,1]$ and $u_0,u_1\in\K$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $u\in\Cont^2[0,1]$ solves $u''=qu+f$, $u(0)=u_0$, $u'(0)=u_1$,
+        if and only if $u$ is continuous and
+        \[
+          u(s)=u_0+u_1s+\int_0^s(s-t)\bigl(q(t)u(t)+f(t)\bigr)\,dt ,
+          \qquad s\in[0,1] .
+        \]
+  \item Let $(Ku)(s)=\int_0^s(s-t)q(t)u(t)\,dt$ on $\Cont[0,1]$. Bound
+        $\abs{(K^nu)(s)}$ by induction, as in \cref{operators:ex:volterra}, and
+        deduce that the initial value problem has exactly one solution.
+  \item For $q=1$, $f=0$, $u_0=1$ and $u_1=0$, compute the series
+        $\sum_nK^nh$ with $h=\ind$.
+\end{enumerate}
+\hint{for (a), use Taylor's formula with integral remainder in one direction,
+and
+differentiate the integral equation twice in the other.}
+\end{exercise}
+
+\begin{exercise}[Picard's criterion for a Green's operator]
+\label{integral-equations:exr:picard}
+Let $T$ be the integral operator on $L^2[0,1]$ with the kernel
+$\min(s,t)-st$.
+\begin{enumerate}[label=(\alph*)]
+  \item Give a singular value decomposition of $T$, and write Picard's criterion
+        for the equation $Tf=g$.
+  \item Apply the criterion to $g(s)=s(1-s)$ and to the tent
+        $g(s)=\min(s,\frac12)-\frac s2$. Explain the two answers with the
+        differential equation $-g''=f$.
+\end{enumerate}
+\hint{use the eigenfunctions of the example ``The Green's function as a series''
+(p.~\pageref{integral-equations:ex:green-series}).}
 \end{exercise}

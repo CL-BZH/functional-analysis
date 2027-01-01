@@ -3,81 +3,134 @@
 
 % ---------------------------------------------------------------------
 \solution{integral-equations:exr:green}
-For $t\le s$, $\min(s,t)-st=t(1-s)$, and for $t\ge s$,
-$\min(s,t)-st=s(1-t)$. So
-$u(s)=(1-s)\int_0^stf(t)\,dt+s\int_s^1(1-t)f(t)\,dt$. Differentiating
+\emph{The equation.} For $t\le s$, $\min(s,t)-st=t(1-s)$, and for $t\ge s$,
+$\min(s,t)-st=s(1-t)$. Cutting the integral at $t=s$,
+\[
+  u(s)=(1-s)\int_0^stf(t)\,dt+s\int_s^1(1-t)f(t)\,dt .
+\]
+Differentiating
 with the product rule and the fundamental theorem of calculus,
 \begin{align*}
   u'(s)&=-\int_0^stf(t)\,dt+(1-s)sf(s)+\int_s^1(1-t)f(t)\,dt-s(1-s)f(s)\\
-  &=-\int_0^stf(t)\,dt+\int_s^1(1-t)f(t)\,dt ,
+  &=-\int_0^stf(t)\,dt+\int_s^1(1-t)f(t)\,dt .
 \end{align*}
-and then
-$u''(s)=-sf(s)-(1-s)f(s)=-f(s)$. At $s=0$ the first term of $u$ is an
-integral over an empty interval and the second has the factor $s=0$; at
+Differentiating once more, $u''(s)=-sf(s)-(1-s)f(s)=-f(s)$.
+
+\emph{The boundary values.} At $s=0$ the first term of $u$ is an
+integral over an interval of length $0$ and the second has the factor $s=0$. At
 $s=1$ the first has the factor $1-s=0$ and the second is an integral
-over an empty interval. So $u(0)=u(1)=0$. For $f=1$,
-$u(s)=(1-s)\frac{s^2}2+s\frac{(1-s)^2}2=\frac{s(1-s)}2\bigl(s+(1-s)\bigr)
-=\frac{s(1-s)}2$, and indeed
-$-u''=1$.
+over an interval of length $0$. So $u(0)=u(1)=0$.
+
+\emph{The case $f(t)=t$.}
+\begin{align*}
+  u(s)&=(1-s)\int_0^st^2\,dt+s\int_s^1(t-t^2)\,dt
+  =(1-s)\frac{s^3}3+s\Bigl(\frac16-\frac{s^2}2+\frac{s^3}3\Bigr)\\
+  &=\frac{s^3}3-\frac{s^4}3+\frac s6-\frac{s^3}2+\frac{s^4}3
+  =\frac{s-s^3}6 .
+\end{align*}
+Check: $u(0)=u(1)=0$ and $u''(s)=-s$, so $-u''(s)=s=f(s)$.
 
 % ---------------------------------------------------------------------
 \solution{integral-equations:exr:expansion}
-$L=-\frac{d^2}{dx^2}$ with Dirichlet conditions on $[0,\pi]$ has eigenvalues
-$n^2$ and orthonormal eigenfunctions $e_n(x)=\sqrt{2/\pi}\sin(nx)$
-(Example~\ref*{book-integral-equations:ex:sine}). Let $T$ be the integral
-operator whose kernel is its Green's function
-(Theorem~\ref*{book-integral-equations:thm:green}, with $p=1$, $q=0$), so
-$Te_n=n^{-2}e_n$.
+The operator $Lu=-u''$ with Dirichlet conditions on $[0,\pi]$ has the
+eigenvalues $n^2$ and the orthonormal eigenfunctions
+$e_n(x)=\sqrt{2/\pi}\sin(nx)$, $n\ge1$
+(Example~\ref*{book-integral-equations:ex:sine}).
 
-Define
-$u=\sum_n\frac{\inner f{e_n}}{n^2-\mu}e_n\in L^2[0,\pi]$; the coefficients are
-well defined as $\mu\ne n^2$, and square summable because
-$\abs{n^2-\mu}\ge1$ for all large $n$ and $\sum_n\abs{\inner f{e_n}}^2<\infty$.
-Then $f+\mu u$ has coefficients
-$\inner f{e_n}\frac{n^2}{n^2-\mu}$, so $T(f+\mu u)$ has coefficients
-$\frac{\inner f{e_n}}{n^2-\mu}$, that is $T(f+\mu u)=u$. Hence $u$ is continuous
-(the integral operator $T$ maps $L^2[0,\pi]$ into the continuous functions),
-then $f+\mu u$ is continuous and
-$u=T(f+\mu u)\in\Cont^2$ with $-u''=f+\mu u$
-and Dirichlet conditions.
+\emph{(a)} As $\mu$ is none of the eigenvalues $n^2$,
+Proposition~\ref*{book-integral-equations:prop:expansion} applies with $p=1$,
+$q=0$: there is exactly one solution $u\in\Cont^2[0,\pi]$, and
+\[
+  u=\sum_{n\ge1}\frac{\inner f{e_n}}{n^2-\mu}\,e_n\quad\text{in }L^2[0,\pi],
+  \qquad\text{that is}\qquad
+  u(x)=\sum_{n\ge1}\frac{b_n}{n^2-\mu}\sin(nx)
+\]
+with $b_n=\frac2\pi\int_0^\pi f(x)\sin(nx)\,dx$, because
+$\inner f{e_n}e_n(x)=b_n\sin(nx)$.
 
-Uniqueness: the difference $d$ of two solutions satisfies $-d''=\mu d$ and
-$d(0)=d(\pi)=0$. If $d\ne0$, then $d$ would be an eigenfunction with eigenvalue
-$\mu$, and $\mu$ is not an eigenvalue; so $d=0$.
-
-For $\mu=2$ and $f=1$, the coefficient of $\sin(nx)$ in
-$\inner f{e_n}e_n$ is
-$\frac2\pi\int_0^\pi\sin(nx)\,dx=\frac{2(1-(-1)^n)}{\pi n}$,
-which is $\frac4{\pi n}$ for odd $n$ and $0$ for even $n$. So
+\emph{(b)} For $f=1$,
+\[
+  b_n=\frac2\pi\int_0^\pi\sin(nx)\,dx=\frac{2(1-(-1)^n)}{\pi n},
+\]
+which is $\frac4{\pi n}$ for odd $n$ and $0$ for even $n$. With $\mu=2$ the
+denominators $n^2-2$ are $-1$, $7$, $23$ for $n=1,3,5$, so
 \[
   u(x)=\sum_{n\text{ odd}}\frac{4}{\pi n(n^2-2)}\sin(nx)
   =-\frac4\pi\sin x+\frac4{21\pi}\sin3x+\frac4{115\pi}\sin5x+\cdots .
 \]
-(Directly: $u=-\frac12+A\cos(\sqrt2x)+B\sin(\sqrt2x)$, where $u(0)=0$ gives
-$A=\frac12$ and $u(\pi)=0$ determines $B$, as $\sin(\sqrt2\pi)\ne0$.)
+
+\emph{Closed form.} The constant $-\frac12$ satisfies $-u''-2u=1$, and the
+solutions of $-u''-2u=0$ are the combinations of $\cos(\sqrt2x)$ and
+$\sin(\sqrt2x)$. So
+\[
+  u(x)=-\tfrac12+A\cos(\sqrt2x)+B\sin(\sqrt2x) .
+\]
+The condition $u(0)=0$ gives $A=\frac12$. The condition $u(\pi)=0$ gives
+$B=\frac{1-\cos(\sqrt2\pi)}{2\sin(\sqrt2\pi)}\approx-0.657$, where
+$\sin(\sqrt2\pi)\ne0$.
+
+\emph{Comparison at $x=\frac\pi2$.} The closed form gives
+$u(\frac\pi2)\approx-1.3255$. In the series $\sin\frac\pi2=1$,
+$\sin\frac{3\pi}2=-1$ and $\sin\frac{5\pi}2=1$, so the three terms give
+$-1.2732-0.0606+0.0111=-1.3228$.
+
+\emph{(c)} Let $u$ be a solution for $\mu=4$. Multiply $-u''-4u=f$ by
+$\sin(2x)$ and integrate. Integrating by parts twice,
+with $u(0)=u(\pi)=0$ and $\sin0=\sin2\pi=0$,
+\[
+  -\int_0^\pi u''(x)\sin(2x)\,dx=\int_0^\pi2u'(x)\cos(2x)\,dx
+  =\int_0^\pi4u(x)\sin(2x)\,dx .
+\]
+So $\int_0^\pi f(x)\sin(2x)\,dx=0$ is necessary for a solution to exist.
+
+For $f(x)=x$ this integral is
+\[
+  \int_0^\pi x\sin(2x)\,dx=\Bigl[-\frac{x\cos(2x)}2\Bigr]_0^\pi
+  +\int_0^\pi\frac{\cos(2x)}2\,dx=-\frac\pi2\ne0 :
+\]
+there is no solution.
+
+For $f=1$, the function $-\frac14+\frac14\cos(2x)$ vanishes at $0$ and $\pi$ and
+satisfies the equation:
+$-u''-4u=\cos(2x)+1-\cos(2x)=1$. Adding
+any multiple of $\sin(2x)$, which solves the homogeneous problem, gives
+infinitely many solutions.
 
 % ---------------------------------------------------------------------
 \solution{integral-equations:exr:neumann}
-If $-u''=\lambda u$ with $u'(0)=u'(\pi)=0$, then integrating by parts,
-$\lambda\int\abs u^2=\int\abs{u'}^2\ge0$, so $\lambda\ge0$. For $\lambda=0$, $u$ is affine with
-$u'=0$: the constants. For $\lambda=\omega^2>0$,
-$u=A\cos\omega x+B\sin\omega x$;
-$u'(0)=B\omega=0$ and $u'(\pi)=-A\omega\sin(\omega\pi)=0$
-force $\omega=n\in\N$. So
+\emph{Eigenvalues and eigenfunctions.} If $-u''=\lambda u$ with
+$u'(0)=u'(\pi)=0$,
+then integrating by parts,
+\[
+  \lambda\int_0^\pi\abs u^2=-\int_0^\pi u''\overline u
+  =-\bigl[u'\overline u\bigr]_0^\pi+\int_0^\pi\abs{u'}^2
+  =\int_0^\pi\abs{u'}^2\ge0 ,
+\]
+so $\lambda\ge0$ for an eigenvalue.
+
+For $\lambda=0$, $u$ is affine with
+$u'=0$: the eigenfunctions are the constants.
+
+For $\lambda=\omega^2$ with $\omega>0$,
+$u(x)=A\cos(\omega x)+B\sin(\omega x)$. The condition
+$u'(0)=B\omega=0$ gives $B=0$; then $u'(\pi)=-A\omega\sin(\omega\pi)=0$ with
+$A\ne0$ gives $\omega=n\in\N$.
+
+So
 the eigenvalues are $n^2$, $n\ge0$, with eigenfunctions $\cos(nx)$ (normalised:
 $\frac1{\sqrt\pi}$ for $n=0$ and $\sqrt{2/\pi}\cos(nx)$ for $n\ge1$).
 
-A Green's function would give an inverse of $-u''$ with these conditions,
-but this operator is not injective (constants are in its kernel), and
-$-u''=f$ is only solvable when $\int_0^\pi f=0$ (integrate the equation: the
-left side gives $u'(0)-u'(\pi)=0$).
+\emph{No Green's function for $-u''$.} A Green's function would give an inverse
+of $-u''$ with these conditions. But this operator is not injective: it sends
+the
+constants to $0$. It is not onto either: if $-u''=f$, then integrating the
+equation, $\int_0^\pi f=u'(0)-u'(\pi)=0$; so for $f=1$ there is no solution.
 
-The
-operator $-u''+u$ with the same conditions has eigenvalues $n^2+1\ge1$; it is
-injective, and the construction of
-Theorem~\ref*{book-integral-equations:thm:green},
-with $\varphi$ and $\psi$ now satisfying the Neumann condition at $0$ and at
-$\pi$ respectively, gives its Green's function. We can take
+\emph{The operator $-u''+u$.} With the same conditions it has the eigenvalues
+$n^2+1\ge1$; so it is injective. The construction of
+Theorem~\ref*{book-integral-equations:thm:green} gives its Green's function if
+$\varphi$ and $\psi$ now satisfy the Neumann condition at $0$ and at
+$\pi$ respectively. We can take
 $\varphi(s)=\cosh s$ and $\psi(s)=\cosh(\pi-s)$, which solve $u''=u$ with
 $\varphi'(0)=0$ and $\psi'(\pi)=0$. Then
 \[
@@ -95,12 +148,19 @@ $Wu'(\pi)=\psi'(\pi)\int_0^\pi\varphi f=0$.
 
 % ---------------------------------------------------------------------
 \solution{integral-equations:exr:energy-norm}
-From the proof of Theorem~\ref*{book-integral-equations:thm:weak},
-$(\min p)\norm{u'}_2^2\le a(u,u)\le(\max p+(b-a)^2\max q)\norm{u'}_2^2$, so
-$a(u,u)^{1/2}$ is a norm (it is the norm of the inner product $a$, which is
-positive definite) equivalent to $\norm{u'}_2$; $H^1_0$ is complete for it.
+\emph{The norm.} The proof of
+Theorem~\ref*{book-integral-equations:thm:weak} gives, for $u\in H^1_0(a,b)$,
+\[
+  (\min p)\norm{u'}_2^2\le a(u,u)\le
+  \bigl(\max p+(b-a)^2\max q\bigr)\norm{u'}_2^2 .
+\]
+The form $a$ is linear in $u$, conjugate-linear in $v$ and satisfies
+$a(v,u)=\overline{a(u,v)}$; by the lower bound $a(u,u)=0$ only for $u=0$. So $a$
+is an inner product, and $a(u,u)^{1/2}$ is a norm equivalent to $\norm{u'}_2$.
+As
+$H^1_0(a,b)$ is complete for $\norm{u'}_2$, it is complete for this norm.
 
-The Green's function exists, since $q\ge0$
+\emph{The reproducing kernel.} The Green's function exists, since $q\ge0$
 (Proposition~\ref*{book-integral-equations:prop:symmetry}~(iv)). Let
 $G_s=G(s,\cdot)$; as $G$ is symmetric, $G_s=G(\cdot,s)$. We show that
 $G_s\in H^1_0(a,b)$ and $a(u,G_s)=u(s)$ for all $u\in H^1_0(a,b)$.
@@ -108,42 +168,118 @@ $G_s\in H^1_0(a,b)$ and $a(u,G_s)=u(s)$ for all $u\in H^1_0(a,b)$.
 For $s=a$ or $s=b$, $G_s=0$ and $u(s)=0$, so there is nothing to prove. For
 $s\in(a,b)$, $G_s$ is continuous, vanishes at $a$ and $b$, and is
 $\Cont^2$ on $[a,s]$ and on $[s,b]$ with $LG_s=0$ there; so $G_s\in H^1_0$.
-Integrating by parts on each piece, for $u\in H^1_0$ (with $G$ real),
+Let $u\in H^1_0(a,b)$. We integrate by parts on each piece ($G$ is real):
 \[
   \int_a^bpu'G_s'=\bigl[pG_s'u\bigr]_a^{s^-}+\bigl[pG_s'u\bigr]_{s^+}^b
-  -\int_a^b(pG_s')'u
-  =p(s)\bigl(G_s'(s^-)-G_s'(s^+)\bigr)u(s)-\int_a^bqG_su ,
+  -\int_a^b(pG_s')'u .
 \]
-the boundary terms at $a$ and $b$ vanishing as $u(a)=u(b)=0$.
-Here $G_s(t)=\varphi(t)\psi(s)/W$ for $t<s$
-and $\varphi(s)\psi(t)/W$ for $t>s$, so
-$p(s)(G_s'(s^-)-G_s'(s^+))=p(s)(\varphi'(s)\psi(s)-\varphi(s)\psi'(s))/W=1$.
-Hence
-$a(u,G_s)=u(s)$: $G$ is the reproducing kernel of $(H^1_0,a)$.
+The boundary terms at $a$ and $b$ vanish because $u(a)=u(b)=0$, and
+$(pG_s')'=qG_s$ on each side of $s$. So
+\[
+  \int_a^bpu'G_s'
+  =p(s)\bigl(G_s'(s^-)-G_s'(s^+)\bigr)u(s)-\int_a^bqG_su .
+\]
+By Proposition~\ref*{book-integral-equations:prop:recognise}~(iv), applied to
+$G_s=G(\cdot,s)$, $p(s)(G_s'(s^-)-G_s'(s^+))=1$. Hence
+\[
+  a(u,G_s)=\int_a^b\bigl(pu'G_s'+quG_s\bigr)=u(s) :
+\]
+$G$ is the reproducing kernel of $H^1_0(a,b)$ with the inner product $a$.
 
 % ---------------------------------------------------------------------
 \solution{integral-equations:exr:ivp}
-If $u\in\Cont^2$ solves the problem, Taylor's formula with integral remainder
-gives $u(s)=u_0+u_1s+\int_0^s(s-t)u''(t)\,dt$, which is the integral equation.
-
-Conversely, let a continuous $u$ satisfy the integral equation. Its right side is
+\emph{(a)} If $u\in\Cont^2[0,1]$ solves the problem, Taylor's formula with
+integral remainder gives
 \[
-  u_0+u_1s+s\int_0^s(qu+f)-\int_0^st\bigl(q(t)u(t)+f(t)\bigr)\,dt ,
+  u(s)=u(0)+u'(0)s+\int_0^s(s-t)u''(t)\,dt
+  =u_0+u_1s+\int_0^s(s-t)\bigl(q(t)u(t)+f(t)\bigr)\,dt .
 \]
-which is $\Cont^1$ with derivative
-$u_1+\int_0^s(qu+f)+s(qu+f)(s)-s(qu+f)(s)=u_1+\int_0^s(qu+f)$. This derivative
-is $\Cont^1$ with derivative $q(s)u(s)+f(s)$. So $u\in\Cont^2[0,1]$ and
-$u''=qu+f$, and at $s=0$ the two formulas give $u(0)=u_0$, $u'(0)=u_1$.
 
-Write the equation as $u-Ku=h$ on $\Cont[0,1]$, with
-$h(s)=u_0+u_1s+\int_0^s(s-t)f(t)\,dt$ and $(Ku)(s)=\int_0^sk(s,t)u(t)\,dt$,
-$k(s,t)=(s-t)q(t)$. With $M=\norm q_\infty$, $\abs{k}\le M$ on $t\le s$, and by
-induction as in Example~\ref*{book-operators:ex:volterra},
-$\abs{(K^nu)(s)}\le\frac{M^ns^n}{n!}\norm u_\infty$: it holds for $n=0$, and
-if it holds for $n$, then
-$\abs{(K^{n+1}u)(s)}\le\int_0^sM\frac{M^nt^n}{n!}\norm u_\infty\,dt
-=\frac{M^{n+1}s^{n+1}}{(n+1)!}\norm u_\infty$.
+Conversely, let a continuous $u$ satisfy the integral equation, and put
+$w=qu+f$, a continuous function. Then
+\[
+  u(s)=u_0+u_1s+s\int_0^sw(t)\,dt-\int_0^stw(t)\,dt .
+\]
+The right side is $\Cont^1$, with
+\[
+  u'(s)=u_1+\int_0^sw(t)\,dt+sw(s)-sw(s)=u_1+\int_0^sw(t)\,dt .
+\]
+This is again $\Cont^1$, with $u''(s)=w(s)=q(s)u(s)+f(s)$. So
+$u\in\Cont^2[0,1]$ and $u''=qu+f$. At $s=0$ the two formulas give $u(0)=u_0$ and
+$u'(0)=u_1$.
+
+\emph{(b)} The integral equation reads $u-Ku=h$ in $\Cont[0,1]$, with
+$h(s)=u_0+u_1s+\int_0^s(s-t)f(t)\,dt$. Let $M=\norm q_\infty$. For
+$0\le t\le s\le1$, $\abs{(s-t)q(t)}\le M$. We show by induction that
+\[
+  \abs{(K^nu)(s)}\le\frac{M^ns^n}{n!}\norm u_\infty ,
+\]
+as in Example~\ref*{book-operators:ex:volterra}. For $n=0$ this is
+$\abs{u(s)}\le\norm u_\infty$. If it holds for $n$, then
+\[
+  \abs{(K^{n+1}u)(s)}\le\int_0^sM\,\frac{M^nt^n}{n!}\norm u_\infty\,dt
+  =\frac{M^{n+1}s^{n+1}}{(n+1)!}\norm u_\infty .
+\]
 So $\norm{K^n}\le\frac{M^n}{n!}$ and $\sum_n\norm{K^n}\le e^M$. As
-$\Cont[0,1]$ is a Banach space, $I-K$ is invertible by the Neumann series
-(Theorem~\ref*{book-operators:thm:neumann}): the integral equation, hence the
-initial value problem, has exactly one solution.
+$\Cont[0,1]$ is a Banach space, $I-K$ is invertible, with inverse
+$\sum_nK^n$ (Theorem~\ref*{book-operators:thm:neumann}). So the integral
+equation has exactly one continuous solution and, by (a), the
+initial value problem has exactly one solution.
+
+\emph{(c)} Here $(Ku)(s)=\int_0^s(s-t)u(t)\,dt$ and $h=\ind$. By induction,
+$(K^nh)(s)=\frac{s^{2n}}{(2n)!}$: this is $1$ for $n=0$, and
+\[
+  \int_0^s(s-t)\frac{t^{2n}}{(2n)!}\,dt
+  =\frac1{(2n)!}\Bigl(\frac{s^{2n+2}}{2n+1}-\frac{s^{2n+2}}{2n+2}\Bigr)
+  =\frac{s^{2n+2}}{(2n+2)!} .
+\]
+So $u(s)=\sum_{n\ge0}\frac{s^{2n}}{(2n)!}=\cosh s$, which indeed satisfies
+$u''=u$, $u(0)=1$ and $u'(0)=0$.
+
+% ---------------------------------------------------------------------
+\solution{integral-equations:exr:picard}
+\emph{(a)} By Example~\ref*{book-integral-equations:ex:green}, $T$ is the
+inverse
+of $-u''$ with Dirichlet conditions on $[0,1]$. So
+$Te_n=\frac1{n^2\pi^2}e_n$ with $e_n(s)=\sqrt2\sin(n\pi s)$, and $(e_n)$ is an
+orthonormal basis of $L^2[0,1]$. As $T$ is self-adjoint with positive
+eigenvalues,
+$\sigma_n=\frac1{n^2\pi^2}$ and $v_n=w_n=e_n$ is a singular value decomposition,
+and $\Ker T^*=\Ker T=\{0\}$.
+
+Picard's criterion (Proposition~\ref*{book-integral-equations:prop:picard})
+says: $Tf=g$ has a solution $f\in L^2[0,1]$ if and only if
+\[
+  \sum_{n\ge1}n^4\pi^4\abs{\inner g{e_n}}^2<\infty .
+\]
+
+\emph{(b) The function $g(s)=s(1-s)$.} Since $-g''=2$ and $g$ vanishes at $0$
+and
+$1$, $g=T(2\cdot\ind)$, and
+\[
+  n^2\pi^2\inner g{e_n}=\inner{2\cdot\ind}{e_n}
+  =2\sqrt2\int_0^1\sin(n\pi s)\,ds=\frac{2\sqrt2\,(1-(-1)^n)}{n\pi} ,
+\]
+which is $\frac{4\sqrt2}{n\pi}$ for odd $n$ and $0$ for even $n$. So the sum of
+the criterion is
+\[
+  \sum_{n\text{ odd}}\frac{32}{n^2\pi^2}=\frac{32}{\pi^2}\cdot\frac{\pi^2}8=4
+  =\norm{2\cdot\ind}_2^2 ,
+\]
+and the equation has the solution $f=2\cdot\ind$.
+
+\emph{The tent $g(s)=\min(s,\frac12)-\frac s2$.} This is $G(s,\frac12)$, where
+$G(s,t)=\min(s,t)-st$ is the kernel of $T$. As $G$ is symmetric,
+\[
+  \inner g{e_n}=\int_0^1G(\tfrac12,s)e_n(s)\,ds=(Te_n)(\tfrac12)
+  =\frac{\sqrt2\sin(n\pi/2)}{n^2\pi^2} .
+\]
+So $n^4\pi^4\abs{\inner g{e_n}}^2=2\sin^2(n\pi/2)$, which is $2$ for every odd
+$n$. The series diverges, and there is no solution in $L^2[0,1]$.
+
+\emph{The differential equation.} A solution of $Tf=g$ must be $f=-g''$ where $g$ is
+twice differentiable. For
+$g(s)=s(1-s)$ this is the constant $2$. The tent has $g''=0$ on both sides of
+$\frac12$ and a slope that drops by $1$ at $\frac12$: it is the response to a
+unit
+load concentrated at $\frac12$, and such a load is not a function of $L^2[0,1]$.
