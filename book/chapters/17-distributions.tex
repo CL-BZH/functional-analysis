@@ -224,7 +224,7 @@ $(a,b)$ and zero outside. Hence
   \theta_1(x)=\frac{\int_{-\infty}^x\eta(y)\,dy}{\int_{-\infty}^\infty
   \eta(y)\,dy}
 \]
-is $\Cont^\infty$ (its derivative is a multiple of $\eta$), non-decreasing,
+is $\Cont^\infty$ (its derivative is a multiple of $\eta$), increasing,
 equal to $0$ for $x\le a$ and to $1$ for $x\ge b$.
 
 The function $x\mapsto g(x-c)g(d-x)$ gives in this way a $\Cont^\infty$ function
@@ -881,8 +881,8 @@ jump gives a Dirac mass.
 \end{enumerate}
 \end{example}
 
-\figureintro{\Cref{distributions:fig:jump} shows the function of part (b) and its
-derivative.}
+\figureintro{\Cref{distributions:fig:jump} shows the function of part (b) and
+its derivative.}
 \medskip\noindent\begin{minipage}{\linewidth}
 \noindent
 \begin{tikzpicture}[x=1.35cm, y=0.85cm, >={Stealth}]
@@ -1507,8 +1507,14 @@ distributional derivatives agree
         (\cref{distributions:fig:transport}). If $f$ is $\Cont^1$, this is the
         chain rule, $-cf'(x-ct)+cf'(x-ct)=0$. We show it for every $f$.
 
-        Let $\varphi\in\mathcal D(\R^2)$. Substituting $x=y+ct$ for fixed $t$,
-        and then using Fubini's theorem,
+        The function $u$ is locally integrable: for $R>0$, substituting
+        $x=y+ct$ for fixed $t$,
+        \[
+          \int_{-R}^R\int_{-R}^R\abs{f(x-ct)}\,dx\,dt
+          \le2R\int_{-(1+\abs c)R}^{(1+\abs c)R}\abs{f(y)}\,dy<\infty .
+        \]
+        Let $\varphi\in\mathcal D(\R^2)$. With the same substitution, and then
+        Fubini's theorem,
         \begin{align*}
           \pair{\partial_tu+c\,\partial_xu}\varphi
           &=-\iint f(x-ct)\bigl(\partial_t\varphi+c\,\partial_x\varphi\bigr)
@@ -1549,7 +1555,7 @@ distributional derivatives agree
   \draw[densely dashed] (0,1) -- (3,1);
   \draw (0.04,1) -- (-0.04,1) node[left] {$1$};
   \foreach \x in {1,2,3} \draw (\x,0.04) -- (\x,-0.04) node[below] {$\x$};
-  \node[font=\small] at (1.5,0.5) {$u=1$};
+  \node[font=\footnotesize] at (1.5,0.5) {$u=1$};
   \node[font=\small] at (0.55,0.72) {$u=0$};
   \node[font=\small] at (2.9,0.5) {$u=0$};
 \end{tikzpicture}
@@ -1604,6 +1610,7 @@ The function $g$ is unique almost everywhere, by
 \end{enumerate}
 \end{example}
 
+\bookroom{13\baselineskip}
 \begin{theorem}[The Sobolev space $H^1(a,b)$]
 \label{distributions:thm:h1}
 Let $a<b$ be real numbers.
@@ -1685,7 +1692,7 @@ Proposition~12.12), and let $u_n(x)=u(a)+\int_a^xg_n$, which is $\Cont^1$ with
 $u_n'=g_n$. Then $\norm{u_n'-u'}_2\to0$, and for every $x$, by the
 Cauchy--Schwarz inequality,
 \[
-  \abs{u_n(x)-u(x)}=\abs{\int_a^x(g_n-u')}\le(b-a)^{1/2}\norm{g_n-u'}_2 ,
+  \abs{u_n(x)-u(x)}=\abs{\int_a^x(g_n-u')}\le(b-a)^{1/2}\norm{g_n-u'}_2 .
 \]
 Hence
 \[
@@ -1990,6 +1997,12 @@ $\mathcal D(\R)$ is dense in $L^2(\R)$; hence so is $\mathcal S(\R)$.
 \end{lemma}
 
 \begin{proof}
+The space $\mathcal S(\R)$ contains $\mathcal D(\R)$, and it is contained in
+$L^2(\R)$: its elements are bounded and integrable
+(\cref{distributions:prop:tempered}~(i)), and
+$\int\abs\varphi^2\le\sup\abs\varphi\int\abs\varphi$. So the second statement
+follows from the first one.
+
 Continuous functions with compact support are dense in $L^2(\R)$
 (\measurebook{}, Proposition~12.12). So it is enough to approximate such a
 function $f$, supported in $[-R,R]$, by test functions.
