@@ -121,9 +121,10 @@ be strict.
 
 \begin{essdef}[1]{Fourier coefficients, partial sums, Dirichlet
 kernel}{completeness-consequences:sec:fourier}
-Let $L^1(\mathbb T)$ be the space of the integrable $2\pi$-periodic functions
-$f\colon\R\to\C$, with $\norm f_1=\frac1{2\pi}\int_{-\pi}^\pi\abs f$. The
-Fourier coefficients of $f$ and the partial sums of its Fourier series are
+Let $L^1(\mathbb T)$ be the space of the $2\pi$-periodic functions
+$f\colon\R\to\C$ that are integrable on $[-\pi,\pi]$, with
+$\norm f_1=\frac1{2\pi}\int_{-\pi}^\pi\abs f$. The Fourier coefficients of $f$
+and the partial sums of its Fourier series are
 \[
   \hat f(n)=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt\quad(n\in\Z),\qquad
   S_Nf(x)=\sum_{n=-N}^N\hat f(n)e^{inx} .
@@ -131,8 +132,10 @@ Fourier coefficients of $f$ and the partial sums of its Fourier series are
 With the \emph{Dirichlet kernel} $D_N$,
 \[
   S_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(t)D_N(x-t)\,dt,\qquad
-  D_N(t)=\sum_{n=-N}^Ne^{int}=\frac{\sin\bigl((N+\frac12)t\bigr)}{\sin(t/2)} .
+  D_N(t)=\sum_{n=-N}^Ne^{int}=\frac{\sin\bigl((N+\frac12)t\bigr)}{\sin(t/2)} ;
 \]
+the quotient is for $t\notin2\pi\Z$, and $D_N(t)=2N+1$ for $t\in2\pi\Z$.
+
 \emph{Lebesgue constants} (\bk{completeness-consequences:lem:lebesgue}): for
 $N\ge1$,
 \[
@@ -177,8 +180,9 @@ $\sup_N\abs{\phi_N(f)}=\infty$.
 \begin{essthm}[2]%
   {Riemann--Lebesgue lemma; the Fourier transform on $L^1(\mathbb T)$}%
   {completeness-consequences:lem:riemann-lebesgue}
-Let $L^1(\mathbb T)$ be the space of the integrable $2\pi$-periodic functions,
-with $\norm f_1=\frac1{2\pi}\int_{-\pi}^\pi\abs f$, and let
+Let $L^1(\mathbb T)$ be the space of the $2\pi$-periodic functions
+$f\colon\R\to\C$ that are integrable on $[-\pi,\pi]$, with
+$\norm f_1=\frac1{2\pi}\int_{-\pi}^\pi\abs f$, and let
 $\hat f(n)=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt$ for $n\in\Z$. For every
 $f\in L^1(\mathbb T)$,
 \[
@@ -186,7 +190,7 @@ $f\in L^1(\mathbb T)$,
   \hat f(n)\to0\quad(\abs n\to\infty).
 \]
 So $f\mapsto\hat f$ is a bounded operator from $L^1(\mathbb T)$ to the space
-$c_0(\Z)$ of the two-sided sequences that tend to $0$.
+$c_0(\Z)$ of the two-sided sequences that tend to $0$, with the supremum norm.
 \begin{itemize}
   \item It is injective: if $\hat f(n)=0$ for all $n$, then $f=0$ almost
         everywhere (\bk{completeness-consequences:lem:fourier-injective}).
@@ -384,13 +388,16 @@ Let $X$ be a normed space.
         $\phi_1,\dots,\phi_n\in\dual X$ with $\phi_i(e_j)=1$ for $i=j$ and
         $\phi_i(e_j)=0$ for $i\ne j$.
   \item Every finite-dimensional subspace $M$ of $X$ is complemented. If
-        $e_1,\dots,e_n$ is a basis of $M$, then $Px=\sum_i\phi_i(x)e_i$ is a
-        bounded projection onto $M$.
+        $e_1,\dots,e_n$ is a basis of $M$, then $Px=\sum_i\phi_i(x)e_i$, with
+        the functionals $\phi_i$ of the first item, is a bounded projection onto
+        $M$.
   \item Every closed subspace $M$ with $\dim X/M<\infty$ is complemented.
 \end{itemize}
-\emph{Example.} On real $\Cont[0,1]$, linear interpolation
-$(Pf)(t)=(1-t)f(0)+tf(1)$ is a projection of norm $1$ onto the span of $1$ and
-$t$. A complement is $\Ker P=\{f:f(0)=f(1)=0\}$.
+
+\emph{Example.} On real $\Cont[0,1]$ with $\norm\cdot_\infty$, linear
+interpolation $(Pf)(t)=(1-t)f(0)+tf(1)$ is a projection of norm $1$ onto the
+space of the affine functions $t\mapsto a+bt$. A complement is
+$\Ker P=\{f:f(0)=f(1)=0\}$.
 \end{essthm}
 
 \begin{essthm}[2]{Closed range}{completeness-consequences:thm:closed-range}
@@ -448,9 +455,10 @@ $\frac1{\sqrt2}(1,1)$ to $(\sqrt2,0)$.
         $\norm{\phi_n}=\sqrt n$. Convergence on a dense set needs a bound on the
         norms (\stars{2}).
   \item \exr{completeness-consequences:exr:quadrature}: quadrature rules
-        $Q_n(f)=\sum_jw_{n,j}f(t_{n,j})$ with nodes in $[a,b]$ and real weights
-        have $\norm{Q_n}=\sum_j\abs{w_{n,j}}$. They converge to $\int_a^bf$ for
-        every $f\in\Cont[a,b]$ if and only if they do for every polynomial and
+        $Q_n(f)=\sum_jw_{n,j}f(t_{n,j})$ with distinct nodes $t_{n,j}$ in
+        $[a,b]$ and real weights $w_{n,j}$ have
+        $\norm{Q_n}=\sum_j\abs{w_{n,j}}$. They converge to $\int_a^bf$ for every
+        $f\in\Cont[a,b]$ if and only if they do for every polynomial and
         $\sup_n\sum_j\abs{w_{n,j}}<\infty$ (\stars{2}).
   \item \exr{completeness-consequences:exr:weakly-continuous}: if $T\colon X\to
         Y$ is linear and $\psi\circ T$ is continuous for every $\psi\in\dual Y$,

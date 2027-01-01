@@ -54,9 +54,14 @@ For $p=1$, $\abs{y_k}\le\norm\phi\norm{e_k}_1=\norm\phi$ for every $k$.
 
 For $p>1$, test $\phi$ on the vector $x$ with
 $x_k=\abs{y_k}^{q-2}\overline{y_k}$ for $k\le n$ ($x_k=0$ if $y_k=0$) and
-$x_k=0$ for $k>n$. With $S_n=\sum_{k\le n}\abs{y_k}^q$, we get $\phi(x)=S_n$ and
-$\norm x_p=S_n^{1/p}$. Hence $S_n\le\norm\phi S_n^{1/p}$, that is
-$S_n^{1/q}\le\norm\phi$. Let $n\to\infty$.
+$x_k=0$ for $k>n$. Let $S_n=\sum_{k\le n}\abs{y_k}^q$. For $k\le n$,
+$x_ky_k=\abs{y_k}^q$, and $\abs{x_k}^p=\abs{y_k}^{(q-1)p}=\abs{y_k}^q$; so
+$\phi(x)=S_n$ and $\norm x_p=S_n^{1/p}$. Hence
+\[
+  S_n\le\norm\phi S_n^{1/p},\qquad\text{that is}\qquad
+  S_n^{1/q}\le\norm\phi .
+\]
+Let $n\to\infty$.
 
 \emph{Step 3: $\phi=\phi_y$.} The continuous functionals $\phi$ and $\phi_y$
 agree on every $e_k$, hence on the span $c_{00}$ of the $e_k$. This span is
@@ -125,9 +130,11 @@ $\phi(f)=f(1)-f(0)$ has the norm $2$, attained at $f(t)=2t-1$
 \emph{The dual of $\ell^\infty$ is larger than $\ell^1$.} For $y\in\ell^1$,
 $\phi_y(x)=\sum_kx_ky_k$ defines a functional on $\ell^\infty$ with
 $\norm{\phi_y}=\norm y_1$. But not every element of $\dual{(\ell^\infty)}$ is of
-this form. In the real case, an example is a \emph{Banach limit}, a functional
-that extends $x\mapsto\lim_kx_k$ from the convergent sequences to $\ell^\infty$
-(\exr{hahn-banach:exr:banach-limit}).
+this form. In the real case, an example is a \emph{Banach limit} $\Lambda$, a
+continuous functional that extends $x\mapsto\lim_kx_k$ from the convergent
+sequences to $\ell^\infty$ (\exr{hahn-banach:exr:banach-limit}). If $\Lambda$
+were $\phi_y$, then $y_k=\Lambda(e_k)=0$ for every $k$; but
+$\Lambda(1,1,1,\dots)=1$.
 
 \emph{The norm of a functional need not be attained.} On $c_0$ let
 $\phi(x)=\sum_k(-1)^{k+1}2^{-k}x_k$. Then $\norm\phi=\sum_k2^{-k}=1$. The value
@@ -230,8 +237,8 @@ $\norm\cdot_2$, only $c=0$ gives the norm $1$
 \emph{The theorem is about functionals, not operators.} A bounded operator from
 a subspace $M$ of $X$ to another normed space need not have a bounded linear
 extension to $X$. The identity of the dense subspace $c_{00}$ of $c_0$ has no
-bounded extension $c_0\to c_{00}$: such an extension would be the identity on
-$c_0$.
+bounded extension $P\colon c_0\to c_{00}$: by continuity $P$ would satisfy
+$Px=x$ for every $x\in c_0$, also for $x\notin c_{00}$.
 \end{esspitfall}
 
 \esssection{Consequences of the Hahn--Banach theorem}
@@ -251,6 +258,7 @@ Two consequences:
         $\phi(x)\ne\phi(y)$ for some $\phi\in\dual X$. So, if $\phi(x)=0$ for
         every $\phi\in\dual X$, then $x=0$.
 \end{itemize}
+
 \emph{Example.} For $x_0=(3,4)$ in $(\R^2,\norm\cdot_2)$,
 $\phi(x)=\frac35x_1+\frac45x_2$ has the norm $1$, and
 $\phi(x_0)=5=\norm{x_0}_2$.
@@ -277,6 +285,7 @@ $d=\dist(x_0,M)>0$. There is $\phi\in\dual X$ with
 \[
   \norm\phi=1,\qquad\phi=0\ \text{on }M,\qquad\phi(x_0)=d .
 \]
+
 \emph{Example.} In the Euclidean plane let $M$ be the line $3x_1+4x_2=0$ and
 $x_0=(1,3)$. The functional is $\phi(x)=\frac{3x_1+4x_2}5$, and the distance
 from $x_0$ to $M$ is $\phi(x_0)=\frac{15}5=3$.
@@ -485,8 +494,8 @@ In particular, $T$ has a dense range if and only if $T\tp$ is injective.
 \begin{essex}[1]{A solvability test with a
 matrix}{hahn-banach:box:four-subspaces}
 Let $T$ be the operator on $\R^2$ with the matrix
-$A=\begin{bmatrix}1&2\\3&6\end{bmatrix}$, and write a functional as the vector of
-its coefficients. Then
+$A=\begin{bmatrix}1&2\\3&6\end{bmatrix}$, and write a functional as the vector
+of its coefficients. Then
 \[
   \Ran T=\R\,(1,3),\quad\Ker T\tp=\R\,(3,-1),\quad
   \Ker T=\R\,(2,-1),\quad\Ran T\tp=\R\,(1,2) .
@@ -506,7 +515,8 @@ so $\Ran D$ is dense, but $b=(\frac1k)_k$ is not in $\Ran D$.
 \emph{$\cl{\Ran T\tp}=(\Ker T)^\perp$ is false in general.} Let
 $T\colon\ell^1\to\ell^2$, $Tx=x$. As $T$ is injective,
 $(\Ker T)^\perp=\dual{(\ell^1)}\cong\ell^\infty$. But $T\tp$ is the inclusion of
-$\ell^2$ in $\ell^\infty$, and the closure of its range is contained in $c_0$.
+$\ell^2$ in $\ell^\infty$, and the closure of its range is contained in $c_0$,
+which is not all of $\ell^\infty$.
 
 For Banach spaces $X$ and $Y$ and $T\in\Lin(X,Y)$ with a closed range,
 $\Ran T\tp=(\Ker T)^\perp$ is true
@@ -545,8 +555,9 @@ quotient is a subspace of $\dual X$.
         $\R e_1$ has infinitely many extensions of norm $1$ to real $\ell^1$,
         and only one to real $\ell^2$ (\stars{2}).
   \item \exr{hahn-banach:exr:transpose}: the adjoint of a matrix is its
-        transpose; so $\norm A_{1\to1}=\norm{A\tp}_{\infty\to\infty}$: the
-        largest column sum of $A$ is the largest row sum of $A\tp$ (\stars{2}).
+        transpose. So the norm of $A$ for $\norm\cdot_1$, the largest column sum
+        of $A$, is the norm of $A\tp$ for $\norm\cdot_\infty$, the largest row
+        sum of $A\tp$ (\stars{2}).
   \item \exr{hahn-banach:exr:banach-limit}: on real $\ell^\infty$ there is a
         Banach limit: a functional $\Lambda\in\dual{(\ell^\infty)}$ with
         $\Lambda(x)=\lim_nx_n$ for convergent $x$,

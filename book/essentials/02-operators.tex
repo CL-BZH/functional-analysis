@@ -14,6 +14,7 @@ Let $X$ and $Y$ be normed spaces. A linear map $T\colon X\to Y$, also called an
 \[
   \norm{Tx}\le M\norm x\qquad\text{for all }x\in X .
 \]
+
 \emph{Example.} On $\Cont[0,1]$ with $\norm\cdot_\infty$, the evaluation
 $f\mapsto f(0)$ and the integral $f\mapsto\int_0^1f(t)\,dt$ are bounded, both
 with $M=1$ (\bk{operators:ex:first}).
@@ -152,15 +153,16 @@ $\R^2$:
 
 \begin{essex}[2]{Norms of a matrix}{operators:ex:matrices}
 Let $A=[a_{ij}]\in\K^{m\times n}$. As an operator from $(\K^n,\norm\cdot_p)$ to
-$(\K^m,\norm\cdot_p)$, $A$ has the norm
+$(\K^m,\norm\cdot_p)$, $A$ has the following norm:
 \begin{itemize}
   \item for $p=1$, the largest column sum $\max_j\sum_i\abs{a_{ij}}$;
   \item for $p=\infty$, the largest row sum $\max_i\sum_j\abs{a_{ij}}$;
   \item for $p=2$, the largest singular value of $A$.
 \end{itemize}
-\emph{Example.} For $A=\begin{bmatrix}1&-2\\3&4\end{bmatrix}$ the three norms are
-$2+4=6$ for $p=1$, $3+4=7$ for $p=\infty$, and $\sqrt{15+5\sqrt5}\approx5.12$
-for $p=2$.
+
+\emph{Example.} For $A=\begin{bmatrix}1&-2\\3&4\end{bmatrix}$ the three norms
+are $2+4=6$ for $p=1$, $3+4=7$ for $p=\infty$, and
+$\sqrt{15+5\sqrt5}\approx5.12$ for $p=2$.
 \end{essex}
 
 \begin{essex}[2]{Diagonal operators}{operators:ex:diagonal}
@@ -193,7 +195,7 @@ not injective. This cannot happen for square matrices.
 \end{essex}
 
 \begin{essex}[2]{Integral operators}{operators:ex:integral}
-Let $k$ be continuous on $[a,b]\times[a,b]$. On $\Cont[a,b]$ with
+Let $k\colon[a,b]\times[a,b]\to\K$ be continuous. On $\Cont[a,b]$ with
 $\norm\cdot_\infty$, the operator
 \[
   (Kf)(s)=\int_a^bk(s,t)f(t)\,dt
@@ -310,16 +312,16 @@ continuous on $\Lin(X)$; hence $(I-A)S=S(I-A)=I$.
 
 \begin{essex}[2]{Two Neumann series of matrices}{operators:ex:neumann-matrices}
 \emph{Small norm.} On $(\R^2,\norm\cdot_\infty)$,
-$A=\begin{bmatrix}0&\frac12\\\frac14&0\end{bmatrix}$ has the norm $\frac12<1$, and
-$A^2=\frac18I$. Therefore
+$A=\begin{bmatrix}0&\frac12\\\frac14&0\end{bmatrix}$ has the norm $\frac12<1$,
+and $A^2=\frac18I$. Therefore
 \[
   (I-A)^{-1}=\sum_{n\ge0}A^n=\Bigl(\sum_{j\ge0}8^{-j}\Bigr)(I+A)
   =\frac87(I+A)=\begin{bmatrix}\frac87&\frac47\\\frac27&\frac87\end{bmatrix} .
 \]
 
-\emph{Large norm.} $B=\begin{bmatrix}0&5\\0&0\end{bmatrix}$ has the norm $5$, but
-$B^2=0$. So the series is $I+B$, and $(I-B)^{-1}=I+B$: the condition $\norm B<1$
-is sufficient, not necessary.
+\emph{Large norm.} $B=\begin{bmatrix}0&5\\0&0\end{bmatrix}$ has the norm $5$,
+but $B^2=0$. So the series is $I+B$, and $(I-B)^{-1}=I+B$: the condition
+$\norm B<1$ is sufficient, not necessary.
 \end{essex}
 
 \begin{essex}[2]{A Volterra integral equation}{operators:ex:volterra}
@@ -439,6 +441,7 @@ isomorphism if and only if there are constants $0<c\le C$ with
 \[
   c\norm x\le\norm{Tx}\le C\norm x\qquad\text{for all }x\in X .
 \]
+
 \emph{Example.} $T(x_1,x_2)=(2x_1,\frac12x_2)$ on $(\R^2,\norm\cdot_2)$ has
 $\frac12\norm x_2\le\norm{Tx}_2\le2\norm x_2$: an isomorphism, not an isometry.
 \end{essthm}
@@ -491,8 +494,9 @@ continuity}{operators:prop:functional-kernel}
 Let $X$ be a normed space. A linear functional $\phi\colon X\to\K$ is continuous
 if and only if its kernel is closed.
 
-The same holds for every linear map from $X$ to a normed space whose range is
-finite-dimensional (\bk{operators:cor:finite-range-kernel}).
+More generally, a linear map $T$ from $X$ to a normed space $Y$ with $\dim\Ran
+T<\infty$ is continuous if and only if $\Ker T$ is closed
+(\bk{operators:cor:finite-range-kernel}).
 \end{essthm}
 
 \begin{esspitfall}
@@ -536,11 +540,13 @@ $LR=I$ and $RL\ne I$.
         $(x_k)_k\mapsto(\lambda_kx_k)_k$ on $\ell^p$, with a bounded sequence
         $(\lambda_k)$, is invertible if and only if $\inf_k\abs{\lambda_k}>0$;
         the norm of its inverse is then $1/\inf_k\abs{\lambda_k}$ (\stars{2}).
-  \item \exr{operators:exr:exp}: for $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ and
+  \item \exr{operators:exr:exp}: for
+        $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ and
         $B=\begin{bmatrix}0&0\\1&0\end{bmatrix}$, $e^{A+B}\ne e^Ae^B$: the
         top-left entries are $\cosh1\approx1.54$ and $2$ (\stars{1}).
   \item \exr{operators:exr:unbounded-functional}: every infinite-dimensional
-        normed space has a linear functional that is not continuous (\stars{1}).
+        normed space has a linear functional that is not continuous; the proof
+        takes a basis of the vector space, hence Zorn's lemma (\stars{1}).
   \item \exr{operators:exr:dense-kernel}: the kernel of a linear functional that
         is not continuous is dense (\stars{1}).
 \end{itemize}

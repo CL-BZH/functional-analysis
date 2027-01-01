@@ -31,9 +31,9 @@ For the vector $x=(4,3)$ of $\R^2$,
   \norm x_1=4+3=7,\qquad\norm x_2=\sqrt{16+9}=5,\qquad
   \norm x_\infty=\max\{4,3\}=4 .
 \]
-The number $\norm x_1$ is the length of the way from $0$ to $x$ along the axes,
-$\norm x_2$ that of the straight way, and $\norm x_\infty$ that of the longer
-side.
+The number $\norm x_1$ is the length of the way from $0$ to $(4,0)$ and then to
+$x$, parallel to the axes; $\norm x_2$ is the length of the straight way, and
+$\norm x_\infty$ that of the longer of the two parts of the first way.
 \end{essex}
 
 \begin{essex}[2]{First examples of norms}{normed-spaces:ex:first}
@@ -52,7 +52,7 @@ side.
 
 \begin{essthm}[2]{The metric of a norm}{normed-spaces:prop:metric}
 In a normed space $X$, $d(x,y)=\norm{x-y}$ is a metric; so $x_n\to x$ means
-$\norm{x_n-x}\to0$.
+$\norm{x_n-x}\to0$. For $x,y,z\in X$, $\lambda\in\K$ and $r>0$:
 \begin{enumerate}
   \item The metric is translation invariant, $d(x+z,y+z)=d(x,y)$, and
         homogeneous, $d(\lambda x,\lambda y)=\abs\lambda d(x,y)$.
@@ -99,7 +99,8 @@ For $x\in\K^n$,
   \le n\norm x_\infty .
 \]
 So the three norms are equivalent on $\K^n$. The constants are the best ones:
-for $x=(1,\dots,1)$, $\norm x_1=n$, $\norm x_2=n^{1/2}$ and $\norm x_\infty=1$.
+the three norms of $e_1$ are $1$, and for $x=(1,\dots,1)$, $\norm x_1=n$,
+$\norm x_2=n^{1/2}$ and $\norm x_\infty=1$.
 
 These constants grow with $n$, and in infinite dimension the equivalence is
 lost. On the space $c_{00}$ of the sequences with finitely many non-zero terms,
@@ -162,10 +163,12 @@ $\norm\cdot_p$.
 Minkowski}{normed-spaces:thm:minkowski}
 Let $1<p<\infty$ and $q=\frac p{p-1}$. We prove the inequalities of H\"older,
 $\sum_k\abs{x_ky_k}\le\norm x_p\norm y_q$, and of Minkowski,
-$\norm{x+y}_p\le\norm x_p+\norm y_p$, for sequences of scalars.
+$\norm{x+y}_p\le\norm x_p+\norm y_p$, for sequences of scalars for which the
+norms on the right are finite.
 
-\emph{Step 1: Young.} For $a,b>0$ write $a=e^{s/p}$ and $b=e^{t/q}$. The
-exponential function is convex and $\frac1p+\frac1q=1$; therefore
+\emph{Step 1: Young.} If $a=0$ or $b=0$, then $ab=0$. For $a,b>0$ write
+$a=e^{s/p}$ and $b=e^{t/q}$. The exponential function is convex and
+$\frac1p+\frac1q=1$; therefore
 \[
   ab=e^{\frac1ps+\frac1qt}\le\tfrac1pe^s+\tfrac1qe^t
   =\tfrac1pa^p+\tfrac1qb^q .
@@ -182,12 +185,13 @@ Multiply by $\norm x_p\norm y_q$.
 
 \emph{Step 3: Minkowski.} Let $S=\sum_{k\le n}\abs{x_k+y_k}^p$. Split off one
 factor: $\abs{x_k+y_k}^p\le(\abs{x_k}+\abs{y_k})\abs{x_k+y_k}^{p-1}$. Apply
-H\"older's inequality to the two sums; as $(p-1)q=p$,
+H\"older's inequality to the sums of $\abs{x_k}\abs{x_k+y_k}^{p-1}$ and of
+$\abs{y_k}\abs{x_k+y_k}^{p-1}$; as $(p-1)q=p$,
 \[
   S\le(\norm x_p+\norm y_p)\,S^{1/q} .
 \]
-If $S>0$, divide by $S^{1/q}$: $S^{1/p}\le\norm x_p+\norm y_p$, which also holds
-for $S=0$. Let $n\to\infty$.
+If $S>0$, divide by $S^{1/q}$; as $1-\frac1q=\frac1p$, this gives
+$S^{1/p}\le\norm x_p+\norm y_p$, which also holds for $S=0$. Let $n\to\infty$.
 \end{essproof}
 
 \begin{essdef}[3]{The sequence spaces $\ell^p$, $c_0$, $c$,
@@ -251,8 +255,9 @@ $\norm f_\infty=\esssup\abs f$.
 Let $1\le p\le\infty$, with conjugate exponent $q$. For real and for complex
 functions:
 \begin{itemize}
-  \item H\"older: $\int\abs{fg}\,d\mu\le\norm f_p\norm g_q$;
-  \item Minkowski: $\norm{f+g}_p\le\norm f_p+\norm g_p$;
+  \item H\"older: $\int\abs{fg}\,d\mu\le\norm f_p\norm g_q$ for $f\in
+        L^p(\mu)$ and $g\in L^q(\mu)$;
+  \item Minkowski: $\norm{f+g}_p\le\norm f_p+\norm g_p$ for $f,g\in L^p(\mu)$;
   \item $L^p(\mu)$ is complete;
   \item for $p<\infty$, a sequence that converges to $f$ in $L^p(\mu)$ has a
         subsequence that converges to $f$ almost everywhere.
@@ -271,7 +276,8 @@ $\ell^1\subseteq\ell^2$. For functions, $L^2[0,1]\subseteq L^1[0,1]$: if
 $1\le p<q<\infty$, then $\norm f_p\le\norm f_q$ for $f\in L^q[0,1]$. The
 function $f(t)=t^{-1/2}$ is in $L^1[0,1]$ and not in $L^2[0,1]$.
 
-On $\R$, for $p\ne q$ neither of $L^p(\R)$ and $L^q(\R)$ contains the other.
+On $\R$, if $1\le p<q<\infty$, neither of $L^p(\R)$ and $L^q(\R)$ contains the
+other.
 \end{esspitfall}
 
 \esssection{Banach spaces}
@@ -546,9 +552,10 @@ sequences that tend to $0$, with $\norm\cdot_\infty$, let
 $M=\{z\in c_0:\sum_k2^{-k}z_k=0\}$, a closed subspace, and $x=(2,0,0,\dots)$.
 
 Then $\norm{x+M}=1$, but no element of the coset $x+M$ has the norm $1$
-(p.~\pageref*{book-normed-spaces:ex:quotient-not-attained}): such a $z$ would
-have $\abs{z_k}=1$ for every $k$, and would not tend to $0$. So $x$ has no
-nearest point in $M$.
+(p.~\pageref*{book-normed-spaces:ex:quotient-not-attained}). Every $z\in x+M$
+satisfies $\sum_k2^{-k}z_k=1=\sum_k2^{-k}$. If $\abs{z_k}\le1$ for all $k$, this
+is possible only with $\abs{z_k}=1$ for every $k$, and then $z$ does not tend to
+$0$. So $x$ has no nearest point in $M$.
 \end{esspitfall}
 
 \esssection{Finite dimension and separability}
@@ -639,9 +646,9 @@ $\norm{x-x^{(n)}}_\infty=1$ for every $n$.
 
 \begin{essexercises}
 \begin{itemize}
-  \item \exr{normed-spaces:exr:c1}: $\Cont^1[0,1]$ is a Banach space for
-        $\norm f_\infty+\norm{f'}_\infty$; for $\norm f_\infty$ alone it is not
-        complete (\stars{3}).
+  \item \exr{normed-spaces:exr:c1}: $\Cont^1[0,1]$ is complete for
+        $\norm f_\infty+\norm{f'}_\infty$, and not for $\norm f_\infty$
+        (\stars{3}).
   \item \exr{normed-spaces:exr:c00-dense}: the closure of $c_{00}$ in
         $\ell^\infty$ is $c_0$. To approximate $(\frac1k)_k$ by a truncation
         with an error at most $\frac1{10}$, $9$ terms are needed in
@@ -652,9 +659,8 @@ $\norm{x-x^{(n)}}_\infty=1$ for every $n$.
         $p_0<\infty$, then $\norm x_p\to\norm x_\infty$ as $p\to\infty$
         (\stars{2}).
   \item \exr{normed-spaces:exr:metric-from-norm}: a metric $d$ on a vector space
-        is $d(x,y)=\norm{x-y}$ for some norm if and only if $d$ is translation
-        invariant and homogeneous. The discrete metric on $\R$ does not come
-        from a norm (\stars{1}).
+        comes from a norm if and only if $d$ is translation invariant and
+        homogeneous. The discrete metric on $\R$ does not (\stars{1}).
   \item \exr{normed-spaces:exr:p-less-one}: for $0<p<1$, the set
         $\{x\in\R^2:\abs{x_1}^p+\abs{x_2}^p\le1\}$ is not convex, but
         $d_p(x,y)=\abs{x_1-y_1}^p+\abs{x_2-y_2}^p$ is a metric on $\R^2$,
