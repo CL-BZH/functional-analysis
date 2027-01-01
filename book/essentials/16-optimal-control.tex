@@ -8,13 +8,14 @@ the linear--quadratic regulator is solved by a Riccati equation.}
 
 \esssection{Linear systems and controllability}
 
-\begin{essdef}[3]{Linear control system; controllability}{optimal-control:def:controllable}
-A linear control system is $x'=Ax+Bu$, $x(0)=x_0$, with $A\in\R^{n\times n}$,
-$B\in\R^{n\times m}$, state $x(t)\in\R^n$ and control $u(t)\in\R^m$; its
-solution is given by the variation of constants formula
-$x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu(s)\,ds$. It is controllable on $[0,T]$ if
-for all $x_0,x_f\in\R^n$ some $u\in L^2([0,T],\R^m)$ gives $x(T)=x_f$. The
-controllability Gramian is $W_T=\int_0^Te^{(T-s)A}BB\tp e^{(T-s) A\tp}ds$.
+\begin{essdef}[3]{Linear control system;
+controllability}{optimal-control:def:controllable} A linear control system is
+$x'=Ax+Bu$, $x(0)=x_0$, with $A\in\R^{n\times n}$, $B\in\R^{n\times m}$, state
+$x(t)\in\R^n$ and control $u(t)\in\R^m$; its solution is given by the variation
+of constants formula $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu(s)\,ds$. It is
+controllable on $[0,T]$ if for all $x_0,x_f\in\R^n$ some $u\in L^2([0,T],\R^m)$
+gives $x(T)=x_f$. The controllability Gramian is $W_T=\int_0^Te^{(T-s)A}BB\tp
+e^{(T-s) A\tp}ds$.
 \end{essdef}
 
 \begin{essthm}[3]{Kalman's criterion}{optimal-control:thm:kalman}
@@ -39,9 +40,10 @@ $L_Tu=\int_0^Te^{(T-s)A}Bu(s)\,ds$ and $W_T=L_TL_T^*$.)
 \begin{essex}[3]{The double integrator}{optimal-control:ex:double-integrator}
 For $x_1'=x_2$, $x_2'=u$ (a mass pushed by a force), that is $x'=Ax+Bu$
 with $A=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$,
-$B=\begin{bsmallmatrix}0\\1\end{bsmallmatrix}$, the matrix $[B\ AB]$ has rank $2$ and the controllability
-Gramian is $W_T=\begin{bsmallmatrix}T^3/3&T^2/2\\T^2/2&T\end{bsmallmatrix}$. Moving
-from rest at $0$ to rest at $1$ in time $T$ costs least with the linear force
+$B=\begin{bsmallmatrix}0\\1\end{bsmallmatrix}$, the matrix $[B\ AB]$ has rank
+$2$ and the controllability Gramian is
+$W_T=\begin{bsmallmatrix}T^3/3&T^2/2\\T^2/2&T\end{bsmallmatrix}$. Moving from
+rest at $0$ to rest at $1$ in time $T$ costs least with the linear force
 $u(s)=6(T-2s)/T^3$, of energy $12/T^3$: halving the time multiplies the energy
 by $8$.
 \end{essex}
@@ -58,33 +60,34 @@ the direction $v$ solves the linearised equation $\delta
 x'=f_x(x_u,u)\delta x+f_u(x_u,u)v$, $\delta x(0)=0$.
 \end{essthm}
 
-\begin{essthm}[3]{Adjoint method and Pontryagin's conditions}{optimal-control:thm:pontryagin}
-Consider $x'=f(x,u)$, $x(0)=x_0$, with $f\colon\R^n\times\R^m\to\R^n$ of class
-$\Cont^1$ and $\sup\norm{f_x}<\infty$, continuous controls
-$u\colon[0,T]\to\R^m$ with states $x_u$, and $I(u)=\int_0^TF(x_u,u,t)\,dt$
-with $F$ real, continuous with continuous partial derivatives $F_x$, $F_u$, to
-be minimised over continuous controls. The Hamiltonian is
-$H(x,u,p,t)=F(x,u,t)+p\tp f(x,u)$.
+\begin{essthm}[3]{Adjoint method and Pontryagin's
+conditions}{optimal-control:thm:pontryagin} Consider $x'=f(x,u)$, $x(0)=x_0$,
+with $f\colon\R^n\times\R^m\to\R^n$ of class $\Cont^1$ and
+$\sup\norm{f_x}<\infty$, continuous controls $u\colon[0,T]\to\R^m$ with states
+$x_u$, and $I(u)=\int_0^TF(x_u,u,t)\,dt$ with $F$ real, continuous with
+continuous partial derivatives $F_x$, $F_u$, to be minimised over continuous
+controls. The Hamiltonian is $H(x,u,p,t)=F(x,u,t)+p\tp f(x,u)$.
 
 For a control $u$
 with state $x$, let $p$ solve the adjoint equation $p'=-\partial_xH$,
 $p(T)=0$, backwards in time. Then $I'(u)v=\int_0^T\partial_uH\,v\,dt$: the
-$L^2$ gradient of $I$ is $\partial_uH(x,u,p,t)\tp$.
+$L^2$-gradient of $I$ is $\partial_uH(x,u,p,t)\tp$.
 
 If $u_\star$ is optimal (a minimiser of $I$ over the continuous controls),
-with state $x_\star$ and costate $p_\star$, then $x_\star'=\partial_pH$, $p_\star'=
--\partial_xH$, and $\partial_uH(x_\star,u_\star,p_\star,t)=0$ on $[0,T]$.
+with state $x_\star$ and costate $p_\star$, then $x_\star'=\partial_pH$,
+$p_\star'= -\partial_xH$, and $\partial_uH(x_\star,u_\star,p_\star,t)=0$ on
+$[0,T]$.
 \end{essthm}
 
-\begin{essthm}[2]{Hamilton--Jacobi--Bellman, verification}{optimal-control:thm:hjb}
-Consider the system $x'=f(x,u)$ with $f\colon\R^n\times\R^m\to\R^n$ of
-class $\Cont^1$ and $\sup\norm{f_x}<\infty$, and the cost
-$\int_\tau^TF(x,u,t)\,dt$ with $F$ continuous with continuous partial
-derivatives $F_x$, $F_u$
+\begin{essthm}[2]{Hamilton--Jacobi--Bellman,
+verification}{optimal-control:thm:hjb} Consider the system $x'=f(x,u)$ with
+$f\colon\R^n\times\R^m\to\R^n$ of class $\Cont^1$ and $\sup\norm{f_x}<\infty$,
+and the cost $\int_\tau^TF(x,u,t)\,dt$ with $F$ continuous with continuous
+partial derivatives $F_x$, $F_u$
 (\bk{optimal-control:thm:pontryagin}). Let $W\colon\R^n\times[0,T]\to\R$
 be continuous, $\Cont^1$ on $\R^n\times(0,T)$, with $W(\xi,T)=0$ for all
 $\xi$ and, on $\R^n\times(0,T)$,
-$\partial_tW+\min_{v\in\R^m}(\nabla_\xi W\tp f(\xi,v)+ F(\xi,v,t))=0$,
+$\partial_tW+\min_{\nu\in\R^m}(\nabla_\xi W\tp f(\xi,\nu)+F(\xi,\nu,t))=0$,
 the minimum attained everywhere. Then $\int_\tau^TF(x,u,t) \,dt\ge
 W(x(\tau),\tau)$ for every continuous control $u$ on $[\tau,T]$ with state
 $x$, with equality if $u(t)$ attains the minimum at $(x(t),t)$ for every
@@ -122,7 +125,8 @@ the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi\tp P(\tau)\xi$.
 \begin{esspitfall}
 \begin{tight}
   \item Not every linear system $x'=Ax+Bu$ is controllable: with
-        $A=\operatorname{diag} (1,2)$, $B=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$, from $0$ only the first
+        $A=\operatorname{diag} (1,2)$,
+        $B=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$, from $0$ only the first
         axis is reachable (\exr{optimal-control:exr:uncontrollable}).
   \item The adjoint equation $p'=-\partial_xH$ is solved backwards in time,
         from the final condition $p(T)=0$; imposing $p(0)=0$ instead gives
@@ -146,11 +150,12 @@ the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi\tp P(\tau)\xi$.
         $x(0)=1$ is minimised by $x=\cosh(1-t)/\cosh1$, with cost $\tanh1$,
         as in the free endpoint problem (\stars{3}).
   \item \exr{optimal-control:exr:uncontrollable}: $x'=Ax+Bu$ with
-        $A=\operatorname{diag}(1,2)$, $B=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$ is not controllable,
-        with $B=\begin{bsmallmatrix}1\\1\end{bsmallmatrix}$ it is (\stars{2}).
+        $A=\operatorname{diag}(1,2)$,
+        $B=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$ is not controllable, with
+        $B=\begin{bsmallmatrix}1\\1\end{bsmallmatrix}$ it is (\stars{2}).
   \item \exr{optimal-control:exr:gradient}: for $x'=-x+u$, $x(0)=0$ and
         $I(u)=\frac12\int_0^1(x-1)^2$, the adjoint equation is
-        $p'=p-(x-1)$, $p(1)=0$, and the $L^2$ gradient at $u=0$ is
+        $p'=p-(x-1)$, $p(1)=0$, and the $L^2$-gradient at $u=0$ is
         $\nabla I(0)(t)=e^{t-1}-1$ (\stars{2}).
   \item \exr{optimal-control:exr:riccati}: in the linear--quadratic
         regulator, if $P$ solves the Riccati equation and
