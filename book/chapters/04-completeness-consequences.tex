@@ -40,9 +40,9 @@ You will learn:
 \end{itemize}
 \prerequisites{\cref{ch:normed-spaces,ch:operators,ch:hahn-banach};
 Baire's theorem (\topobook{}, Chapter~10) and the density of polynomials and of
-trigonometric polynomials (Chapter~22 there); for the Fourier series, convergence
-in $L^p$ and the density of continuous functions (\measurebook{}, Theorem~12.11
-and Proposition~12.12). The statements used are listed in
+trigonometric polynomials (Chapter~22 there); for the Fourier series,
+convergence in $L^p$ and the density of continuous functions (\measurebook{},
+Theorem~12.11 and Proposition~12.12). The statements used are listed in
 \cref{ch:background}.}
 \end{chapterintro}
 
@@ -56,9 +56,9 @@ Theorem~10.23.
 
 \begin{theorem}[Uniform boundedness principle]
 \label{completeness-consequences:thm:ubp}
-Let $X$ be a Banach space, $Y$ a normed space, and $\mathcal T\subseteq
-\Lin(X,Y)$ a non-empty family such that $\sup_{T\in\mathcal T}\norm{Tx}<\infty$ for every $x\in
-X$. Then $\sup_{T\in\mathcal T}\norm T<\infty$.
+Let $X$ be a Banach space, $Y$ a normed space, and $\mathcal T\subset
+\Lin(X,Y)$ a non-empty family such that $\sup_{T\in\mathcal T}\norm{Tx}<\infty$
+for every $x\in X$. Then $\sup_{T\in\mathcal T}\norm T<\infty$.
 \end{theorem}
 
 \begin{intuition}
@@ -75,8 +75,8 @@ The proof is short, and its idea comes back in
 \cref{completeness-consequences:exr:residual}. Let
 $F_n=\{x\in X:\norm{Tx}\le n\text{ for all }T\in\mathcal T\}$. Each $F_n$ is
 closed, and the hypothesis says that the $F_n$ cover $X$. By Baire's theorem one
-of them contains a ball $\ball{x_0}r$. For $\norm x<r$ both $x_0+x$ and $x_0$ are
-in this ball; therefore, for every $T\in\mathcal T$,
+of them contains a ball $\ball{x_0}r$. For $\norm x<r$ both $x_0+x$ and $x_0$
+are in this ball; therefore, for every $T\in\mathcal T$,
 \[
   \norm{Tx}=\norm{T(x_0+x)-Tx_0}\le n+n=2n ,
 \]
@@ -98,14 +98,15 @@ functionals are not pointwise bounded: for $x=(k^{-1/2})_k\in c_0$,
 $\phi_n(x)=n^{1/2}\to\infty$, as the principle predicts.
 \end{pitfall}
 
-The first application is to the vectors of a normed space, seen as functionals on
-the dual. A subset $A$ of a normed space $X$ is called \emph{weakly bounded} if
-every $\phi\in\dual X$ is bounded on $A$. A bounded set is weakly bounded, since
-$\abs{\phi(a)}\le\norm\phi\norm a$; the converse is the following corollary.
+The first application is to the vectors of a normed space, seen as functionals
+on the dual. A subset $A$ of a normed space $X$ is called \emph{weakly bounded}
+if every $\phi\in\dual X$ is bounded on $A$. A bounded set is weakly bounded,
+since $\abs{\phi(a)}\le\norm\phi\norm a$; the converse is the following
+corollary.
 
 \begin{corollary}[Weakly bounded sets are bounded]
 \label{completeness-consequences:cor:weakly-bounded}
-Let $X$ be a normed space and $A\subseteq X$ such that $\sup_{a\in A}
+Let $X$ be a normed space and $A\subset X$ such that $\sup_{a\in A}
 \abs{\phi(a)}<\infty$ for every $\phi\in\dual X$. Then $A$ is bounded.
 \end{corollary}
 
@@ -129,7 +130,7 @@ $\dual X$, which is always complete.
 In the other direction, a subset $B$ of $\dual X$ with $\sup_{\phi\in B}
 \abs{\phi(x)}<\infty$ for all $x\in X$ is bounded when $X$ is a Banach
 space: this is \cref{completeness-consequences:thm:ubp} itself, for the
-family $\mathcal T=B\subseteq\Lin(X,\K)$. In this statement the completeness of
+family $\mathcal T=B\subset\Lin(X,\K)$. In this statement the completeness of
 $X$ is needed, as the pitfall ``Completeness of $X$ is essential''
 (p.~\pageref{completeness-consequences:box:completeness}) shows.
 
@@ -166,16 +167,16 @@ $\norm T\le\liminf_n\norm{T_n}$.
 Let $(a_k)$ be a sequence of scalars such that the series $\sum_ka_kx_k$
 converges for every $x\in c_0$. Then $a\in\ell^1$.
 
-To see this, let $T_n(x)=\sum_{k\le n}a_kx_k$, a functional on $c_0$. Its norm is
-$\norm{T_n}=\sum_{k\le n}\abs{a_k}$ (\cref{hahn-banach:thm:c0-dual}, for the
+To see this, let $T_n(x)=\sum_{k\le n}a_kx_k$, a functional on $c_0$. Its norm
+is $\norm{T_n}=\sum_{k\le n}\abs{a_k}$ (\cref{hahn-banach:thm:c0-dual}, for the
 sequence $(a_1,\dots,a_n,0,0,\dots)$). By hypothesis $(T_n(x))_n$ converges for
 every $x$ in the Banach space $c_0$; therefore, by
 \cref{completeness-consequences:thm:banach-steinhaus},
 $\sum_k\abs{a_k}=\sup_n\norm{T_n}<\infty$.
 
-Consequently, for the sequence $a_k=\frac1k$, which is not in $\ell^1$, there must
-be an $x\in c_0$ for which $\sum_k\frac{x_k}k$ diverges. Here one can be written
-down: $x_k=\frac1{\log(k+1)}$ tends to $0$, and
+Consequently, for the sequence $a_k=\frac1k$, which is not in $\ell^1$, there
+must be an $x\in c_0$ for which $\sum_k\frac{x_k}k$ diverges. Here one can be
+written down: $x_k=\frac1{\log(k+1)}$ tends to $0$, and
 $\sum_k\frac1{k\log(k+1)}=\infty$ by comparison with
 $\int_2^\infty\frac{dt}{t\log t}=\infty$.
 \end{example*}
@@ -229,8 +230,8 @@ For instance, let $L$ be the left shift on $\ell^p$, $1\le p<\infty$. We have
 $\norm{L^n}\le1$ for all $n$. If $x\in c_{00}$ has $x_k=0$ for $k>m$, then
 $L^nx=0$ for $n\ge m$; so $(L^nx)$ converges for every $x$ in the dense subspace
 $c_{00}$, and hence for every $x\in\ell^p$. The proof also gives the limit: with
-$d\in c_{00}$, $\norm{L^nx}\le\norm{L^n(x-d)}+\norm{L^nd}\le\norm{x-d}$ for large
-$n$, and $\norm{x-d}$ is as small as we like; so $L^nx\to0$.
+$d\in c_{00}$, $\norm{L^nx}\le\norm{L^n(x-d)}+\norm{L^nd}\le\norm{x-d}$ for
+large $n$, and $\norm{x-d}$ is as small as we like; so $L^nx\to0$.
 
 Together, the last two results give the criterion that is used in practice.
 
@@ -436,9 +437,9 @@ average the partial sums (\cref{ch:orthonormal-bases}), or to measure
 convergence in $L^2$ rather than pointwise.
 
 The second negative result is about the coefficients: they tend to $0$, but not
-every sequence that tends to $0$ is a sequence of Fourier coefficients. Its proof
-uses a consequence of the open mapping theorem, which is proved in the next
-section without any use of Fourier series.
+every sequence that tends to $0$ is a sequence of Fourier coefficients. Its
+proof uses a consequence of the open mapping theorem, which is proved in the
+next section without any use of Fourier series.
 
 Let $\ell^\infty(\Z)$ be the space of bounded two-sided sequences
 $(a_n)_{n\in\Z}$ with the supremum norm, and $c_0(\Z)$ the subspace of those
@@ -496,18 +497,18 @@ polynomial $\sum_{\abs n\le N}c_ne^{int}$ has the Fourier coefficients $c_n$ for
 $\abs n\le N$ and $0$ for $\abs n>N$. So $\mathcal F$ maps the trigonometric
 polynomials into $c_0(\Z)$.
 
-\emph{Density.} The trigonometric polynomials are dense in $\Cont(\mathbb T)$ for
-the supremum norm: by \topobook{}, Corollary~22.21~(ii), applied to the
+\emph{Density.} The trigonometric polynomials are dense in $\Cont(\mathbb T)$
+for the supremum norm: by \topobook{}, Corollary~22.21~(ii), applied to the
 real and imaginary parts of $f\in\Cont(\mathbb T)$, since a real
 trigonometric polynomial $\sum_{\abs k\le N}(a_k\cos kt+b_k\sin kt)$ is of
 the form $\sum_{\abs n\le N}c_ne^{int}$. Continuous periodic functions are dense
 in $L^1(\mathbb T)$ (\cref{completeness-consequences:lem:periodic-dense}), and
-$\norm\cdot_1\le\norm\cdot_\infty$ on $\Cont(\mathbb T)$; hence the trigonometric
-polynomials are dense in $L^1(\mathbb T)$.
+$\norm\cdot_1\le\norm\cdot_\infty$ on $\Cont(\mathbb T)$; hence the
+trigonometric polynomials are dense in $L^1(\mathbb T)$.
 
 \emph{Conclusion.} A continuous map sends the closure of a set into the closure
-of its image, so $\mathcal F$ maps $L^1(\mathbb T)$ into the closure of $c_0(\Z)$ in
-$\ell^\infty(\Z)$, which is $c_0(\Z)$.
+of its image, so $\mathcal F$ maps $L^1(\mathbb T)$ into the closure of
+$c_0(\Z)$ in $\ell^\infty(\Z)$, which is $c_0(\Z)$.
 \end{proof}
 
 For example, let $f(t)=t$ on $(-\pi,\pi)$, extended periodically. Then
@@ -516,8 +517,8 @@ $\hat f(0)=0$, and for $n\ne0$, since $t\cos nt$ is odd and $t\sin nt$ is even,
   \hat f(n)=\frac{-i}{2\pi}\int_{-\pi}^\pi t\sin(nt)\,dt
   =\frac{-i}{2\pi}\Bigl(-\frac{2\pi\cos(n\pi)}n\Bigr)=\frac{(-1)^ni}n ,
 \]
-by an integration by parts. So $\abs{\hat f(n)}=\frac1{\abs n}\to0$, as the lemma
-says, although $\sum_n\abs{\hat f(n)}=\infty$.
+by an integration by parts. So $\abs{\hat f(n)}=\frac1{\abs n}\to0$, as the
+lemma says, although $\sum_n\abs{\hat f(n)}=\infty$.
 
 \begin{lemma}[Injectivity of the Fourier transform]
 \label{completeness-consequences:lem:fourier-injective}
@@ -541,7 +542,8 @@ $\abs{\int f(g-p_k)}\le2\pi\norm f_1\norm{g-p_k}_\infty\to0$, so $\int fg=0$.
 
 \emph{Step 2: $\int\abs f=0$.} Let $s=\overline f/\abs f$ where $f\ne0$ and
 $s=0$ elsewhere, a bounded measurable function with $fs=\abs f$ and
-$\abs s\le1$. We approximate $s$ by continuous functions that are bounded by $1$.
+$\abs s\le1$. We approximate $s$ by continuous functions that are bounded by
+$1$.
 
 Choose
 continuous periodic $h_k$ with $\norm{h_k-s}_1\to0$
@@ -604,7 +606,7 @@ $Y$. For a linear map it is enough to look at the image of $B_X$.
 \begin{lemma}[Open linear maps]
 \label{completeness-consequences:lem:open-linear}
 Let $T\colon X\to Y$ be a linear map between normed spaces. Then $T$ is open if
-and only if $T(B_X)\supseteq\delta B_Y$ for some $\delta>0$. An open linear map
+and only if $T(B_X)\supset\delta B_Y$ for some $\delta>0$. An open linear map
 is onto.
 \end{lemma}
 
@@ -612,15 +614,15 @@ is onto.
 If $T$ is open, $T(B_X)$ is an open set containing $T0=0$, so $T(B_X)$ contains
 some ball $\delta B_Y$.
 
-Conversely, let $T(B_X)\supseteq\delta B_Y$, let $U\subseteq X$ be open and
-$x\in U$. Choose $\eps>0$ with $\ball x\eps\subseteq U$. As
+Conversely, let $T(B_X)\supset\delta B_Y$, let $U\subset X$ be open and
+$x\in U$. Choose $\eps>0$ with $\ball x\eps\subset U$. As
 $\ball x\eps=x+\eps B_X$, linearity gives
 \[
-  T(U)\supseteq Tx+\eps T(B_X)\supseteq Tx+\eps\delta B_Y=\ball{Tx}{\eps\delta} .
+  T(U)\supset Tx+\eps T(B_X)\supset Tx+\eps\delta B_Y=\ball{Tx}{\eps\delta} .
 \]
 Hence every point $Tx$ of $T(U)$ is interior to $T(U)$: the set $T(U)$ is open.
 
-Finally, let $T(B_X)\supseteq\delta B_Y$ and $y\in Y$, $y\ne0$. The vector
+Finally, let $T(B_X)\supset\delta B_Y$ and $y\in Y$, $y\ne0$. The vector
 $\frac{\delta y}{2\norm y}$ has norm $\frac\delta2$, so it is $Tx$ for some
 $x\in B_X$; therefore $y=T\bigl(\frac{2\norm y}\delta x\bigr)$, and $T$ is onto.
 \end{proof}
@@ -671,10 +673,11 @@ Let $X$, $Y$ be Banach spaces and $T\in\Lin(X,Y)$ onto. Then $T$ is open.
 \end{theorem}
 
 \begin{proof}
-By \cref{completeness-consequences:lem:open-linear} we must find a ball about $0$
-in $T(B_X)$. Baire's theorem gives some ball in the \emph{closure} of $T(nB_X)$
-for some $n$ (Step~1). By symmetry and convexity there is then a ball about $0$ in
-$\cl{T(B_X)}$ (Step~2). Successive approximation removes the closure (Step~3).
+By \cref{completeness-consequences:lem:open-linear} we must find a ball about
+$0$ in $T(B_X)$. Baire's theorem gives some ball in the \emph{closure} of
+$T(nB_X)$ for some $n$ (Step~1). By symmetry and convexity there is then a ball
+about $0$ in $\cl{T(B_X)}$ (Step~2). Successive approximation removes the
+closure (Step~3).
 
 \emph{Step 1: $C=\cl{T(B_X)}$ contains a ball.} Every $x\in X$ lies
 in $nB_X$ for $n>\norm x$, and $T$ is onto; so
@@ -686,22 +689,22 @@ sets. By Baire's theorem (\topobook{}, Chapter~10), applied in the
 complete space $Y$, one of these sets has non-empty interior. This set is
 $\cl{T(nB_X)}=\cl{n\,T(B_X)}=nC$, and multiplication by $\frac1n$ is a
 homeomorphism of $Y$; so $C$ has non-empty interior too. Let
-$\ball{y_0}r\subseteq C$ with $r>0$.
+$\ball{y_0}r\subset C$ with $r>0$.
 
-\emph{Step 2: $C$ contains the ball $rB_Y$ about $0$.} The set $T(B_X)$ is convex
-and symmetric, as the
+\emph{Step 2: $C$ contains the ball $rB_Y$ about $0$.} The set $T(B_X)$ is
+convex and symmetric, as the
 linear image of the convex symmetric set $B_X$; therefore, by
 \cref{normed-spaces:prop:metric}~(v), its closure $C$ is convex and
 symmetric.
 
 \begin{keeptogether}
 Let $\norm y<r$. The points $y_0+y$ and $y_0-y$ are in
-$\ball{y_0}r\subseteq C$. By symmetry $-y_0+y=-(y_0-y)$ is in $C$ too. By
+$\ball{y_0}r\subset C$. By symmetry $-y_0+y=-(y_0-y)$ is in $C$ too. By
 convexity, the midpoint of $y_0+y$ and $-y_0+y$ is in $C$:
 \[
   y=\tfrac12(y_0+y)+\tfrac12(-y_0+y)\in C .
 \]
-So $rB_Y\subseteq C$ (\cref{completeness-consequences:fig:midpoint}).
+So $rB_Y\subset C$ (\cref{completeness-consequences:fig:midpoint}).
 
 \medskip
 \centering
@@ -726,21 +729,21 @@ So $rB_Y\subseteq C$ (\cref{completeness-consequences:fig:midpoint}).
 \end{tikzpicture}
 \captionof{figure}{Step~2 in the plane. The symmetric convex set $C$ (blue)
 contains the ball $\ball{y_0}r$ (orange), hence also $\ball{-y_0}r$ (orange,
-dashed). If $\norm y<r$, the point $y$ is the midpoint of $y_0+y$ and $-y_0+y$; so
-$C$ contains the ball $rB_Y$ about $0$ (red).}
+dashed). If $\norm y<r$, the point $y$ is the midpoint of $y_0+y$ and $-y_0+y$;
+so $C$ contains the ball $rB_Y$ about $0$ (red).}
 \label{completeness-consequences:fig:midpoint}
 \end{keeptogether}
 
 Multiplying by $s>0$, we get the scaled form that Step~3 uses:
 \[
-  srB_Y\subseteq sC=\cl{T(sB_X)}\qquad\text{for every }s>0 .
+  srB_Y\subset sC=\cl{T(sB_X)}\qquad\text{for every }s>0 .
 \]
 In words: every $y$ with $\norm y<sr$ can be approximated, as closely as
 we like, by some $Tx$ with $\norm x<s$.
 
 \emph{Step 3: removing the closure.} Let $\delta=r/2$ and $\norm y<\delta$.
-We build a solution $x$ of $Tx=y$ by successive corrections: first $Tx_1$ is near
-$y$, then $Tx_2$ is near the error $y-Tx_1$, and so on.
+We build a solution $x$ of $Tx=y$ by successive corrections: first $Tx_1$ is
+near $y$, then $Tx_2$ is near the error $y-Tx_1$, and so on.
 \begin{itemize}
   \item $\norm y<\frac r2$. By Step~2 with $s=\frac12$ there is $x_1$ with
         $\norm{x_1}<\frac12$ and $\norm{y-Tx_1}<\frac r4$.
@@ -748,19 +751,19 @@ $y$, then $Tx_2$ is near the error $y-Tx_1$, and so on.
         error $y-Tx_1$, there is $x_2$ with
         $\norm{x_2}<\frac14$ and $\norm{y-Tx_1-Tx_2}<\frac r8$.
   \item In general, let $x_1,\dots,x_{k-1}$ be found with
-        $\norm{y-T(x_1+\dots+x_{k-1})}<r2^{-k}$. By Step~2 with $s=2^{-k}$ there is
-        $x_k$ with $\norm{x_k}<2^{-k}$ and
+        $\norm{y-T(x_1+\dots+x_{k-1})}<r2^{-k}$. By Step~2 with $s=2^{-k}$ there
+        is $x_k$ with $\norm{x_k}<2^{-k}$ and
         $\norm{y-T(x_1+\dots+x_k)}<r2^{-k-1}$.
 \end{itemize}
-The series $\sum_kx_k$ converges absolutely, because $\norm{x_k}<2^{-k}$; hence it
-converges in the Banach space $X$
+The series $\sum_kx_k$ converges absolutely, because $\norm{x_k}<2^{-k}$; hence
+it converges in the Banach space $X$
 (\cref{normed-spaces:thm:series}). Its sum $x$ has $\norm x\le\sum_k
 \norm{x_k}<\sum_k2^{-k}=1$.
 
 By continuity of $T$,
 $Tx=\lim_kT(x_1+\dots+x_k)=y$, since the error after $k$ steps is less than
 $r2^{-k-1}$. So $y\in T(B_X)$. We have shown that
-$\delta B_Y\subseteq T(B_X)$; therefore, by
+$\delta B_Y\subset T(B_X)$; therefore, by
 \cref{completeness-consequences:lem:open-linear}, $T$ is open.
 \end{proof}
 
@@ -781,18 +784,18 @@ theorem; therefore $T^{-1}$ is continuous.
 
 Quantitatively, for the $\delta$ of
 \cref{completeness-consequences:lem:open-linear}, the inclusion
-$\delta B_Y\subseteq T(B_X)$ says that $\norm y<\delta$ implies
+$\delta B_Y\subset T(B_X)$ says that $\norm y<\delta$ implies
 $\norm{T^{-1}y}<1$; by homogeneity $\norm{T^{-1}y}\le\frac1\delta\norm y$
 for all $y$, that is $\norm{T^{-1}}\le\frac1\delta$.
 \end{proof}
 
 We check this on the matrix $T=\begin{bsmallmatrix}1.4&0.6\\0.2&0.8
-\end{bsmallmatrix}$ of \cref{completeness-consequences:fig:open}. Its determinant
-is $1.12-0.12=1$, so $T^{-1}=\begin{bsmallmatrix}0.8&-0.6\\-0.2&1.4
+\end{bsmallmatrix}$ of \cref{completeness-consequences:fig:open}. Its
+determinant is $1.12-0.12=1$, so $T^{-1}=\begin{bsmallmatrix}0.8&-0.6\\-0.2&1.4
 \end{bsmallmatrix}$. The singular values of $T$ have the product $1$ and the sum
 of squares $1.96+0.36+0.04+0.64=3$; they are $\frac{\sqrt5+1}2\approx1.618$ and
-$\frac{\sqrt5-1}2\approx0.618$. So the largest ball about $0$ in $T(B_X)$ has the
-radius $0.618$, slightly more than the $\delta=0.6$ of the figure, and
+$\frac{\sqrt5-1}2\approx0.618$. So the largest ball about $0$ in $T(B_X)$ has
+the radius $0.618$, slightly more than the $\delta=0.6$ of the figure, and
 $\norm{T^{-1}}=\frac1{0.618}\approx1.618$, in agreement with
 $\norm{T^{-1}}\le\frac1{0.6}\approx1.667$.
 
@@ -827,7 +830,8 @@ If $x+\Ker T=z+\Ker T$,
 then $x-z\in\Ker T$ and $Tx=Tz$; so $\tilde T$ is well defined, and
 $\tilde T$ is linear because $T$ is. If $\tilde T(x+\Ker T)=0$, then
 $x\in\Ker T$, that is,
-$x+\Ker T=0$; so $\tilde T$ is injective. The range of $\tilde T$ is that of $T$.
+$x+\Ker T=0$; so $\tilde T$ is injective. The range of $\tilde T$ is that of
+$T$.
 
 Finally, $\norm{\tilde T(x+\Ker T)}=\norm{T(x-m)}\le\norm T\norm{x-m}$ for
 every $m\in\Ker T$; taking the infimum over $m$ gives $\norm{\tilde T(x+\Ker
@@ -837,8 +841,8 @@ T)}\le\norm T\norm{x+\Ker T}$.
 For example, let $T\colon\R^2\to\R$, $Tx=x_1+x_2$, with the Euclidean norm on
 $\R^2$. Then $\Ker T=\R\,(1,-1)$, and the coset $x+\Ker T$ is the line of slope
 $-1$ through $x$, whose distance to $0$ is
-$\norm{x+\Ker T}=\frac{\abs{x_1+x_2}}{\sqrt2}$. The induced map sends this line to
-the number $x_1+x_2$. So $\norm{\tilde T}=\sqrt2=\norm T$, and the inverse of
+$\norm{x+\Ker T}=\frac{\abs{x_1+x_2}}{\sqrt2}$. The induced map sends this line
+to the number $x_1+x_2$. So $\norm{\tilde T}=\sqrt2=\norm T$, and the inverse of
 $\tilde T$ has the norm $\frac1{\sqrt2}$.
 
 \begin{corollary}[Quotients]
@@ -866,8 +870,9 @@ $\phi$ a discontinuous linear functional on $Y$
 (\cref{operators:exr:unbounded-functional}). Let $X$ be the vector space $Y$
 with the norm $\norm x_X=\norm x+\abs{\phi(x)}$. The identity from $X$ to $Y$ is
 a bounded bijection, since $\norm x\le\norm x_X$. Its inverse is not bounded: if
-$\norm x_X\le C\norm x$ for all $x$, then $\abs{\phi(x)}\le C\norm x$, and $\phi$
-would be continuous. In this example the target is complete, and the domain is not.
+$\norm x_X\le C\norm x$ for all $x$, then $\abs{\phi(x)}\le C\norm x$, and
+$\phi$ would be continuous. In this example the target is complete, and the
+domain is not.
 \end{pitfall}
 
 % =====================================================================
@@ -875,7 +880,7 @@ would be continuous. In this example the target is complete, and the domain is n
 \label{completeness-consequences:sec:closed-graph}
 % =====================================================================
 
-The \emph{graph} of a map $T\colon X\to Y$ is $G(T)=\{(x,Tx):x\in X\}\subseteq
+The \emph{graph} of a map $T\colon X\to Y$ is $G(T)=\{(x,Tx):x\in X\}\subset
 X\times Y$. For a linear map the graph is a subspace of $X\times Y$.
 
 When is the graph closed? A sequence of points of $G(T)$ is $(x_n,Tx_n)_n$, and
@@ -902,11 +907,11 @@ To prove that a graph is closed, one may therefore \emph{assume} that
 $(Tx_n)$ converges, which is the hard part of a continuity proof; the
 theorem says that, for linear maps between Banach spaces, this costs nothing.
 
-For maps that are not linear a closed graph says much less. Let $h\colon\R\to\R$,
-$h(t)=\frac1t$ for $t\ne0$ and $h(0)=0$. The graph of $h$ is the union of the
-hyperbola $\{(t,u):tu=1\}$ and of the point $(0,0)$, two closed sets, and $h$ is
-not continuous at $0$. For $t_n=\frac1n\to0$ the values $h(t_n)=n$ do not
-converge, so that the condition above asks nothing.
+For maps that are not linear a closed graph says much less. Let
+$h\colon\R\to\R$, $h(t)=\frac1t$ for $t\ne0$ and $h(0)=0$. The graph of $h$ is
+the union of the hyperbola $\{(t,u):tu=1\}$ and of the point $(0,0)$, two closed
+sets, and $h$ is not continuous at $0$. For $t_n=\frac1n\to0$ the values
+$h(t_n)=n$ do not converge, so that the condition above asks nothing.
 
 \begin{theorem}[Closed graph theorem]
 \label{completeness-consequences:thm:closed-graph}
@@ -933,10 +938,10 @@ such that $(a_kx_k)_k\in\ell^2$ for every $x\in\ell^2$. Then $(a_k)$ is
 bounded.
 
 To see this, note that $Dx=(a_kx_k)_k$ is a linear map from $\ell^2$ to
-$\ell^2$, defined everywhere by hypothesis. The graph of $D$ is closed: if $x^{(n)}\to x$
-and $Dx^{(n)}\to y$ in $\ell^2$, then for each $k$ the coordinates
-converge (\cref{normed-spaces:prop:inclusions}): $x^{(n)}_k\to x_k$, so
-$a_kx^{(n)}_k\to a_kx_k$, and also $a_kx^{(n)}_k=(Dx^{(n)})_k\to y_k$;
+$\ell^2$, defined everywhere by hypothesis. The graph of $D$ is closed: if
+$x^{(n)}\to x$ and $Dx^{(n)}\to y$ in $\ell^2$, then for each $k$ the
+coordinates converge (\cref{normed-spaces:prop:inclusions}): $x^{(n)}_k\to x_k$,
+so $a_kx^{(n)}_k\to a_kx_k$, and also $a_kx^{(n)}_k=(Dx^{(n)})_k\to y_k$;
 hence $y_k=a_kx_k$ for all $k$, that is $y=Dx$.
 
 By the closed graph
@@ -947,7 +952,7 @@ fact that $D$ is defined on all of the Banach space $\ell^2$.
 
 \begin{example}[Differentiation again]
 \label{completeness-consequences:ex:differentiation}
-$D\colon f\mapsto f'$ from $\Cont^1[0,1]\subseteq\Cont[0,1]$ to $\Cont[0,1]$,
+$D\colon f\mapsto f'$ from $\Cont^1[0,1]\subset\Cont[0,1]$ to $\Cont[0,1]$,
 with the supremum norm on both, has closed graph: if $f_n\to f$ and
 $f_n'\to g$ uniformly, then $f(s)-f(0)=\lim(f_n(s)-f_n(0))=\lim\int_0^s
 f_n'=\int_0^sg$, so $f\in\Cont^1$ and $f'=g$.
@@ -997,14 +1002,15 @@ $1$ (\cref{completeness-consequences:exr:projections}).}
 \end{minipage}\medskip
 
 In \cref{completeness-consequences:fig:projection} the lines are
-$M=\R\,(5,1)$ and $N=\R\,(2,5)$, and $x=(2.6,1.9)$ is the sum of $m=(2,0.4)\in M$
-and $n=(0.6,1.5)\in N$. For a general $x=(x_1,x_2)$ we look for
+$M=\R\,(5,1)$ and $N=\R\,(2,5)$, and $x=(2.6,1.9)$ is the sum of $m=(2,0.4)\in
+M$ and $n=(0.6,1.5)\in N$. For a general $x=(x_1,x_2)$ we look for
 $m=a\,(5,1)$ and $n=b\,(2,5)$ with $5a+2b=x_1$ and $a+5b=x_2$; this gives
 $a=\frac{5x_1-2x_2}{23}$, and
 \[
   P_Mx=\frac{5x_1-2x_2}{23}\,(5,1) .
 \]
-For $x=(2.6,1.9)$, $a=\frac{13-3.8}{23}=0.4$ and $P_Mx=(2,0.4)$, as in the figure.
+For $x=(2.6,1.9)$, $a=\frac{13-3.8}{23}=0.4$ and $P_Mx=(2,0.4)$, as in the
+figure.
 
 How large is $P_M$? By the Cauchy--Schwarz inequality,
 $\abs{5x_1-2x_2}\le\norm{(5,-2)}_2\norm x_2$, with equality for $x=(5,-2)$. So,
@@ -1070,8 +1076,8 @@ kernels of bounded operators, hence closed.
 \begin{example*}[A sum of two closed subspaces that is not closed]
 \pagelabel{completeness-consequences:ex:sum-not-closed}
 Let $D(x_k)_k=(\frac1kx_k)_k$ on $\ell^2$, a bounded injective operator whose
-range is dense and not closed (\cref{operators:ex:range-not-closed}). In the Banach
-space $\ell^2\times\ell^2$, with the norm $\norm x_2+\norm y_2$, let
+range is dense and not closed (\cref{operators:ex:range-not-closed}). In the
+Banach space $\ell^2\times\ell^2$, with the norm $\norm x_2+\norm y_2$, let
 \[
   M=\ell^2\times\{0\},\qquad N=G(D)=\{(x,Dx):x\in\ell^2\} .
 \]
@@ -1100,9 +1106,9 @@ $e_1,\dots,e_n$ are linearly independent, there are $\phi_1,\dots,\phi_n\in
 
 \begin{proof}
 \emph{Step 1: the functionals $\phi_i$.}
-Let $e_1,\dots,e_n$ be linearly independent and let $M$ be their span; for a given
-finite-dimensional subspace $M$, take a basis of $M$. The coordinate functionals
-of $M$ are
+Let $e_1,\dots,e_n$ be linearly independent and let $M$ be their span; for a
+given finite-dimensional subspace $M$, take a basis of $M$. The coordinate
+functionals of $M$ are
 $f_i(\sum_ja_je_j)=a_i$; they are continuous on $M$ by
 \cref{operators:prop:finite-dim}. Extend them to $\phi_i\in\dual X$ by
 Hahn--Banach (\cref{hahn-banach:cor:normed}); then
@@ -1143,12 +1149,13 @@ affine functions. The functionals
   \phi_1(f)=f(0),\qquad \phi_2(f)=f(1)-f(0)
 \]
 are continuous and satisfy $\phi_i(e_j)=\delta_{ij}$: $\phi_1(e_1)=1$,
-$\phi_1(e_2)=0$, $\phi_2(e_1)=1-1=0$ and $\phi_2(e_2)=1-0=1$. The projection of the proof is
+$\phi_1(e_2)=0$, $\phi_2(e_1)=1-1=0$ and $\phi_2(e_2)=1-0=1$. The projection of
+the proof is
 \[
   (Pf)(t)=f(0)+\bigl(f(1)-f(0)\bigr)t=(1-t)f(0)+tf(1),
 \]
-the affine function with the same values as $f$ at $0$ and $1$. The norm of $P$ is
-$1$, since
+the affine function with the same values as $f$ at $0$ and $1$. The norm of $P$
+is $1$, since
 $\abs{(Pf)(t)}\le(1-t)\norm f_\infty+t\norm f_\infty=\norm f_\infty$ and
 $Pe_1=e_1$.
 
@@ -1171,15 +1178,15 @@ $f(t)=\frac12+t+\sin(\pi t)$.
   \node[anchor=west, bookexample] at (axis cs:0.97,0.28) {$f-Pf$};
 \end{axis}
 \end{tikzpicture}
-\captionof{figure}{The function $f(t)=\frac12+t+\sin(\pi t)$ (black) is the sum of
-$Pf(t)=\frac12+t$ (blue), the affine function with the same values at $0$ and $1$,
-and of $f-Pf=\sin(\pi t)$ (orange), which vanishes at $0$ and $1$.}
+\captionof{figure}{The function $f(t)=\frac12+t+\sin(\pi t)$ (black) is the sum
+of $Pf(t)=\frac12+t$ (blue), the affine function with the same values at $0$ and
+$1$, and of $f-Pf=\sin(\pi t)$ (orange), which vanishes at $0$ and $1$.}
 \label{completeness-consequences:fig:interpolation}
 \end{keeptogether}
 \end{example*}
 
-Not every closed subspace is complemented. The subspace $c_0$ is not complemented
-in
+Not every closed subspace is complemented. The subspace $c_0$ is not
+complemented in
 $\ell^\infty$ (R.~S. Phillips, \emph{Trans.\ Amer.\ Math.\ Soc.}~48, 1940),
 and by a theorem of Lindenstrauss and Tzafriri (\emph{Israel J.\ Math.}~9,
 1971), a Banach space in which every closed subspace is complemented is
@@ -1193,9 +1200,9 @@ of a closed subspace is always a complement (\cref{ch:inner-products}).
 
 When is the range of $T$ closed? For an injective operator on a Banach space we
 know a sufficient condition: $T$ is bounded below,
-$\norm x\le c\norm{Tx}$ (\cref{operators:prop:kernel-range}). In general a vector
-of $\Ker T$ can be added to $x$ without changing $Tx$; so the norm of $x$ is
-replaced by its distance to the kernel.
+$\norm x\le c\norm{Tx}$ (\cref{operators:prop:kernel-range}). In general a
+vector of $\Ker T$ can be added to $x$ without changing $Tx$; so the norm of $x$
+is replaced by its distance to the kernel.
 
 \bookroom{9\baselineskip}
 \begin{theorem}[Closed range]
@@ -1217,8 +1224,8 @@ T}=\dist(x,\Ker T)$. So the inequality is
 $\norm\xi\le c\norm{\tilde T\xi}$ for all $\xi\in X/\Ker T$: it says that
 $\tilde T$ is bounded below.
 
-\emph{Closed range implies the inequality.} If $\Ran T$ is closed, it is a Banach
-space, and $\tilde T\colon X/\Ker T\to
+\emph{Closed range implies the inequality.} If $\Ran T$ is closed, it is a
+Banach space, and $\tilde T\colon X/\Ker T\to
 \Ran T$ is a bounded bijection between Banach spaces. By
 \cref{completeness-consequences:cor:inverse} its inverse is
 bounded, which is the
@@ -1236,9 +1243,9 @@ $\norm{Tx}\ge\frac1c\norm x$.
 
 For example, the left shift $L$ on $\ell^2$ is not injective, and
 $\Ker L=\K e_1$. The distance from $x$ to $\Ker L$ is
-$\norm{(0,x_2,x_3,\dots)}_2=\norm{Lx}_2$; so the inequality holds with $c=1$, and
-the range is closed: it is all of $\ell^2$. For the next operator no constant $c$
-exists.
+$\norm{(0,x_2,x_3,\dots)}_2=\norm{Lx}_2$; so the inequality holds with $c=1$,
+and the range is closed: it is all of $\ell^2$. For the next operator no
+constant $c$ exists.
 
 \begin{example}[An ill-posed problem]
 \label{completeness-consequences:ex:ill-posed}
@@ -1357,8 +1364,8 @@ $x=(k^{-1/4})_k$, and compute $\norm{\phi_n}$.
 \begin{exercise}[Quadrature rules]
 \label{completeness-consequences:exr:quadrature}
 Let $a<b$. For each $n$, let $a\le t_{n,1}<\dots<t_{n,k_n}\le b$ be nodes and
-$w_{n,1},\dots,w_{n,k_n}\in\R$ weights, and let $Q_n(f)=\sum_jw_{n,j}f(t_{n,j})$ for
-$f\in\Cont[a,b]$.
+$w_{n,1},\dots,w_{n,k_n}\in\R$ weights, and let $Q_n(f)=\sum_jw_{n,j}f(t_{n,j})$
+for $f\in\Cont[a,b]$.
 \begin{enumerate}[label=(\alph*)]
   \item Show that $\norm{Q_n}=\sum_j\abs{w_{n,j}}$ in $\dual{\Cont[a,b]}$.
   \item Show that $Q_n(f)\to\int_a^bf$ for every $f\in\Cont[a,b]$ if and only
@@ -1376,8 +1383,8 @@ $f\in\Cont[a,b]$.
 Let $X$, $Y$ be Banach spaces and $T\colon X\to Y$ linear such that
 $\psi\circ T$ is continuous for every $\psi\in\dual Y$. Show that $T$ is
 bounded. Is the completeness of $X$ and $Y$ needed?
-\hint{show that the graph of $T$ is closed; for the question, look at the image of
-the unit ball and use \cref{completeness-consequences:cor:weakly-bounded}.}
+\hint{show that the graph of $T$ is closed; for the question, look at the image
+of the unit ball and use \cref{completeness-consequences:cor:weakly-bounded}.}
 \end{exercise}
 
 \begin{exercise}[Projections]
@@ -1385,8 +1392,8 @@ the unit ball and use \cref{completeness-consequences:cor:weakly-bounded}.}
 Let $P$ be a bounded projection on a normed space $X$, $P\ne0$. Show that
 $\norm P\ge1$, that $I-P$ is a bounded projection with range $\Ker P$, and
 that $\norm P=1$ when $P$ is the operator on $\ell^p$, $1\le p\le\infty$, that
-sets to $0$ the coordinates outside a fixed non-empty set $A\subseteq\N$. Give a projection on
-$\R^2$ with $\norm\cdot_2$ whose norm is larger than $1$.
+sets to $0$ the coordinates outside a fixed non-empty set $A\subset\N$. Give a
+projection on $\R^2$ with $\norm\cdot_2$ whose norm is larger than $1$.
 \end{exercise}
 
 \begin{exercise}[Divergence is generic]
@@ -1394,8 +1401,8 @@ $\R^2$ with $\norm\cdot_2$ whose norm is larger than $1$.
 Show that $\{f\in\Cont(\mathbb T):\sup_N\abs{S_Nf(0)}=\infty\}$ is a dense
 $G_\delta$ subset of $\Cont(\mathbb T)$.
 \hint{write the complement as $\bigcup_nF_n$ with
-$F_n=\{f:\abs{S_Nf(0)}\le n\text{ for all }N\}$, and show that no $F_n$ contains a
-ball.}
+$F_n=\{f:\abs{S_Nf(0)}\le n\text{ for all }N\}$, and show that no $F_n$ contains
+a ball.}
 \end{exercise}
 
 \begin{exercise}[Separable spaces are quotients of $\ell^1$]

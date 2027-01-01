@@ -25,8 +25,10 @@ convex sets are convex, and closures of symmetric sets ($-A=A$) are
 symmetric.
 \end{essthm}
 
-\begin{essex}[2]{One vector, one function, several norms}{normed-spaces:ex:three-norms}
-For $x=(4,3)\in\R^2$: $\norm x_1=7$, $\norm x_2=5$, $\norm x_\infty=4$.
+\begin{essex}[2]%
+  {One vector, one function, several norms}{normed-spaces:ex:three-norms}
+For $x=(4,3)\in\R^2$: $\norm x_1=7$, $\norm
+x_2=5$, $\norm x_\infty=4$.
 
 For $f(t)=t$ and $g(t)=t^2$ on $[0,1]$: $\norm{f-g}_\infty=\frac14$ is the
 largest gap between the graphs, and $\norm{f-g}_1=\int_0^1\abs{f-g}=\frac16$
@@ -69,11 +71,13 @@ $c_0$ (sequences tending to $0$), $c$ (convergent sequences) and $c_{00}$
 $c_{00}\subset c_0\subset c\subset\ell^\infty$.
 \end{essdef}
 
-\begin{essthm}[2]{Inclusions; comparing norms on $\K^n$}{normed-spaces:prop:inclusions}
-If $1\le p<q\le\infty$, then $\ell^p\subset\ell^q$, strictly, with $\norm
-x_q\le\norm x_p$. On $\K^n$ the inequalities reverse up to constants:
-$\norm x_1\le n^{1/2}\norm x_2$ and $\norm x_2\le n^{1/2}\norm x_\infty$,
-with equality for $x=(1,\dots,1)$ (\bk{normed-spaces:ex:compare}).
+\begin{essthm}[2]%
+  {Inclusions; comparing norms on $\K^n$}{normed-spaces:prop:inclusions}
+If $1\le p<q\le\infty$, then
+$\ell^p\subset\ell^q$, strictly, with $\norm x_q\le\norm x_p$. On $\K^n$ the
+inequalities reverse up to constants: $\norm x_1\le n^{1/2}\norm x_2$ and $\norm
+x_2\le n^{1/2}\norm x_\infty$, with equality for $x=(1,\dots,1)$
+(\bk{normed-spaces:ex:compare}).
 \end{essthm}
 
 \esssection{Banach spaces}
@@ -86,19 +90,22 @@ norm.
 \begin{essthm}[3]{Complete spaces and subspaces}{normed-spaces:thm:lp-complete}
 For $1\le p\le\infty$, $\ell^p$ is a Banach space. A subspace of a Banach
 space is a Banach space if and only if it is closed; in every normed space,
-the closure of a subspace is a subspace (\bk{normed-spaces:prop:closed-subspace}); so
-$c_0$ and $c$, closed in $\ell^\infty$, are Banach spaces. Further Banach
-spaces: $\Bnd(S)$ for a non-empty set $S$ and $\Cont(K)$ for a non-empty
-compact space $K$, with the supremum norm, $\K^n$ with any norm, and $L^p(\mu)$
-for a measure $\mu$ and $1\le p\le\infty$ (\bk{normed-spaces:ex:banach}).
+the closure of a subspace is a subspace
+(\bk{normed-spaces:prop:closed-subspace}); so $c_0$ and $c$, closed in
+$\ell^\infty$, are Banach spaces. Further Banach spaces: $\Bnd(S)$ for a
+non-empty set $S$ and $\Cont(K)$ for a non-empty compact space $K$, with the
+supremum norm, $\K^n$ with any norm, and $L^p(\mu)$ for a measure $\mu$ and
+$1\le p\le\infty$ (\bk{normed-spaces:ex:banach}).
 \end{essthm}
 
-\begin{essex}[3]{Normed spaces that are not complete}{normed-spaces:ex:incomplete}
-$(c_{00},\norm\cdot_\infty)$ is not closed in $\ell^\infty$: $(1,\frac12,\dots,\frac1n,0,\dots)$
-tends to $(\frac1k)_k\notin c_{00}$. $\Cont[0,1]$ with $\norm\cdot_1$ is not
-complete: the functions equal to $0$ on $[0,\frac12]$, $1$ on
-$[\frac12+\frac1n,1]$ and linear in between form a Cauchy sequence whose
-limit would have to jump at $\frac12$; its completion is $L^1[0,1]$.
+\begin{essex}[3]%
+  {Normed spaces that are not complete}{normed-spaces:ex:incomplete}
+$(c_{00},\norm\cdot_\infty)$ is not
+closed in $\ell^\infty$: $(1,\frac12,\dots,\frac1n,0,\dots)$ tends to
+$(\frac1k)_k\notin c_{00}$. $\Cont[0,1]$ with $\norm\cdot_1$ is not complete:
+the functions equal to $0$ on $[0,\frac12]$, $1$ on $[\frac12+\frac1n,1]$ and
+linear in between form a Cauchy sequence whose limit would have to jump at
+$\frac12$; its completion is $L^1[0,1]$.
 
 Cauchy in one norm, not in another: the sequences
 $(1,\frac12,\dots,\frac1n,0,\dots)$ tend to $(\frac1k)_k$ in $\ell^2$, and do
@@ -119,14 +126,15 @@ $\sum_k\frac1ke_k$ converges in $\ell^2$, but
 $\sum_k\norm{\frac1ke_k}_2=\infty$ (\bk{normed-spaces:ex:not-absolutely}).
 \end{essthm}
 
-\begin{essproof}[3]{Series converge $\Rightarrow$ complete}{normed-spaces:thm:series}
-Let $X$ be a normed space in which every absolutely convergent series
-converges. Given a Cauchy sequence $(y_n)$ in $X$, choose $n_1<n_2<\cdots$
-with $\norm{y_m-y_n}<2^{-j}$ for $m,n\ge n_j$. The series with terms
-$x_1=y_{n_1}$ and $x_{j+1}=y_{n_{j+1}}-y_{n_j}$ is absolutely convergent; its
-partial sums are $y_{n_j}$, so this subsequence converges, and a Cauchy
-sequence with a convergent subsequence converges. (Conversely, in any normed
-space the partial sums of an absolutely convergent series are Cauchy.)
+\begin{essproof}[3]%
+  {Series converge $\Rightarrow$ complete}{normed-spaces:thm:series}
+Let $X$ be a normed space in which every
+absolutely convergent series converges. Given a Cauchy sequence $(y_n)$ in $X$,
+choose $n_1<n_2<\cdots$ with $\norm{y_m-y_n}<2^{-j}$ for $m,n\ge n_j$. The
+series with terms $x_1=y_{n_1}$ and $x_{j+1}=y_{n_{j+1}}-y_{n_j}$ is absolutely
+convergent; its partial sums are $y_{n_j}$, so this subsequence converges, and a
+Cauchy sequence with a convergent subsequence converges. (Conversely, in any
+normed space the partial sums of an absolutely convergent series are Cauchy.)
 \end{essproof}
 
 \begin{essthm}[2]{Products}{normed-spaces:prop:products}
@@ -145,8 +153,9 @@ open unit ball of $X$ onto that of $X/M$. If $X$ is Banach and $M$ closed,
 $X/M$ is Banach.
 
 Examples: in the real space $\Cont[0,1]$ modulo the constants $M$,
-$\norm{f+M}=\frac12(\max f-\min f)$ (\bk{normed-spaces:ex:constants}); in $\ell^\infty/c_0$, $\norm{x+c_0}=\limsup_k
-\abs{x_k}$ (\exr{normed-spaces:exr:quotient}).
+$\norm{f+M}=\frac12(\max f-\min f)$ (\bk{normed-spaces:ex:constants}); in
+$\ell^\infty/c_0$, $\norm{x+c_0}=\limsup_k \abs{x_k}$
+(\exr{normed-spaces:exr:quotient}).
 \end{essthm}
 
 \bookroom{9\baselineskip}

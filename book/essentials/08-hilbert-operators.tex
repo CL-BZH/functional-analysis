@@ -4,8 +4,8 @@ bounded operator between Hilbert spaces has an adjoint with
 $\norm{T^*T}=\norm T^2$; kernels and ranges are orthogonal complements of
 each other. On a complex space, self-adjoint and positive operators are
 recognised by their quadratic forms, normal ones by $\norm{Tx}=\norm{T^*x}$;
-unitary operators are the isometries that are onto. Tikhonov regularisation solves ill-posed least
-squares problems stably.}
+unitary operators are the isometries that are onto. Tikhonov regularisation
+solves ill-posed least squares problems stably.}
 
 \esssection{The adjoint}
 
@@ -43,11 +43,12 @@ and then $(T^*)^{-1}= (T^{-1})^*$.
 
 \esssection{Classes of operators}
 
-\begin{essdef}[3]{Self-adjoint, normal, unitary, positive}{hilbert-operators:def:classes}
-Let $H$, $K$ be Hilbert spaces. An operator $T\in\Lin(H)$ is self-adjoint
-(Hermitian) if $T^*=T$; normal if $TT^*=T^*T$; positive, $T\ge0$, if $T^*=T$ and
-$\inner {Tx}x\ge0$ for all $x$ (when $\K=\C$, the first condition follows from
-the second).
+\begin{essdef}[3]%
+  {Self-adjoint, normal, unitary, positive}{hilbert-operators:def:classes}
+Let $H$, $K$ be Hilbert spaces. An
+operator $T\in\Lin(H)$ is self-adjoint (Hermitian) if $T^*=T$; normal if
+$TT^*=T^*T$; positive, $T\ge0$, if $T^*=T$ and $\inner {Tx}x\ge0$ for all $x$
+(when $\K=\C$, the first condition follows from the second).
 
 $V\in\Lin(H,K)$ is an isometry if $V^*V=I_H$, and unitary if $V^*V=I_H$ and
 $VV^*=I_K$.
@@ -57,13 +58,14 @@ $VV^*=I_K$.
 Let $T\in\Lin(H)$, $H$ a complex Hilbert space. By polarisation, if
 $\inner{Tx}x=0$ for all $x$, then $T=0$. $T$ is self-adjoint if and only if
 $\inner{Tx}x\in\R$ for all $x$; so $T$ is positive as soon as $\inner{Tx}x\ge0$
-for all $x$. $T$ is normal if and only if $\norm{Tx}=\norm{T^*x}$ for all $x$, and then
-$\Ker T=\Ker T^*$.
+for all $x$. $T$ is normal if and only if $\norm{Tx}=\norm{T^*x}$ for all $x$,
+and then $\Ker T=\Ker T^*$.
 \end{essthm}
 
-\begin{essthm}[3]{Norm of a self-adjoint operator}{hilbert-operators:thm:sa-norm}
-If $T\in\Lin(H)$ is self-adjoint, $H\ne\{0\}$ a Hilbert space, $\norm
-T=\sup_{\norm
+\begin{essthm}[3]%
+  {Norm of a self-adjoint operator}{hilbert-operators:thm:sa-norm}
+If $T\in\Lin(H)$ is self-adjoint,
+$H\ne\{0\}$ a Hilbert space, $\norm T=\sup_{\norm
 x=1}\abs{\inner {Tx}x}$. Its eigenvalues are real, and eigenvectors for
 distinct eigenvalues are orthogonal.
 \end{essthm}
@@ -79,11 +81,13 @@ shift on $\ell^2(\Z)$, translations on $L^2(\R)$ and $L^2(\mathbb T)$
 (\bk{hilbert-operators:ex:unitary}).
 \end{essthm}
 
-\begin{essthm}[3]{Cauchy--Schwarz for positive operators}{hilbert-operators:prop:positive-cs}
-Let $H\ne\{0\}$ be a Hilbert space and $A\in\Lin(H)$ positive ($A^*=A$ and
-$\inner{Ax}x\ge0$ for all $x$). Then $\abs{\inner
-{Ax}y}^2\le\inner{Ax}x\inner{Ay}y$ for all $x,y\in H$. Consequently $\norm
-A=\sup_{\norm x=1} \inner{Ax}x$, and $Ax=0$ if and only if $\inner{Ax}x=0$.
+\begin{essthm}[3]%
+  {Cauchy--Schwarz for positive operators}{hilbert-operators:prop:positive-cs}
+Let $H\ne\{0\}$ be a Hilbert
+space and $A\in\Lin(H)$ positive ($A^*=A$ and $\inner{Ax}x\ge0$ for all $x$).
+Then $\abs{\inner {Ax}y}^2\le\inner{Ax}x\inner{Ay}y$ for all $x,y\in H$.
+Consequently $\norm A=\sup_{\norm x=1} \inner{Ax}x$, and $Ax=0$ if and only if
+$\inner{Ax}x=0$.
 \end{essthm}
 
 \begin{essthm}[2]{Square roots}{hilbert-operators:thm:sqrt}
@@ -102,13 +106,14 @@ unique minimiser of $\norm{Tx-y}^2+\alpha\norm x^2$ over $x\in H$, with
 $\norm{x_\alpha}\le\frac1{2\sqrt \alpha}\norm y$.
 \end{essthm}
 
-\begin{essproof}[2]{Bounded below and dense range}{hilbert-operators:prop:tikhonov}
-Let $H$, $K$ be Hilbert spaces, $T\in\Lin(H,K)$ and $\alpha>0$.
-$S=T^*T+\alpha I$ is self-adjoint with $\inner{Sx}x=\norm{Tx}^2+\alpha
-\norm x^2\ge\alpha\norm x^2$, so $\norm{Sx}\ge\alpha\norm x$: $S$ is
-injective with closed range, and its range is dense since $(\Ran
-S)^\perp=\Ker S=\{0\}$. So $S$ is invertible with $\norm{S^{-1}}\le
-\frac1\alpha$.
+\begin{essproof}[2]%
+  {Bounded below and dense range}{hilbert-operators:prop:tikhonov}
+Let $H$, $K$ be Hilbert spaces,
+$T\in\Lin(H,K)$ and $\alpha>0$. $S=T^*T+\alpha I$ is self-adjoint with
+$\inner{Sx}x=\norm{Tx}^2+\alpha \norm x^2\ge\alpha\norm x^2$, so
+$\norm{Sx}\ge\alpha\norm x$: $S$ is injective with closed range, and its range
+is dense since $(\Ran S)^\perp=\Ker S=\{0\}$. So $S$ is invertible with
+$\norm{S^{-1}}\le \frac1\alpha$.
 \end{essproof}
 
 \begin{essthm}[1]{Uncertainty principle}{hilbert-operators:thm:uncertainty}
@@ -167,7 +172,7 @@ $\operatorname{Var}_\psi(A)\operatorname{Var}_\psi(B)\ge\frac14\abs{\inner
         $A$, $B$ on a normed space $X\ne\{0\}$ satisfy $AB-BA=I$.
   \item \exr{hilbert-operators:exr:projections}: for orthogonal
         projections $P$, $Q$ on a Hilbert space, $P\le Q$ (that is,
-        $Q-P\ge0$) $\iff$ $\Ran P\subseteq\Ran Q$ $\iff$ $QP=P$ $\iff$
+        $Q-P\ge0$) $\iff$ $\Ran P\subset\Ran Q$ $\iff$ $QP=P$ $\iff$
         $PQ=P$.
   \item \exr{hilbert-operators:exr:pauli}: the Pauli matrices
         $\sigma_x,\sigma_y,\sigma_z$ are self-adjoint and unitary,

@@ -539,7 +539,7 @@ For $x=(5,3,2,0,0,\dots)$:
 In general $LR=I$, but $RL\ne I$, since $RL$ replaces $x_1$ by $0$.
 
 So $R$ has a left inverse but is not onto, and $L$ has a right inverse but is
-not one-to-one. This cannot happen for square matrices.
+not injective. This cannot happen for square matrices.
 \end{example}
 
 \begin{example}[Integral operators]
@@ -973,8 +973,8 @@ dashed).}
 \end{figure}
 
 Here $\norm{\lambda V}=3>1$, yet the series converges, because
-$\norm{(\lambda V)^n}\le\frac{3^n}{n!}$. The partial sum for $N=8$ would hardly be
-distinguishable from $e^{3s}$ at this scale: the gap at $s=1$ is
+$\norm{(\lambda V)^n}\le\frac{3^n}{n!}$. The partial sum for $N=8$ would hardly
+be distinguishable from $e^{3s}$ at this scale: the gap at $s=1$ is
 $e^3-\sum_{n\le8}\frac{3^n}{n!}\approx\volterragap$ (computed by
 \texttt{tools/volterra\_gap.py}).
 
@@ -1314,8 +1314,8 @@ below, which can also be seen on $\norm{De_k}_2=\frac1k\norm{e_k}_2$.
 
 \begin{pitfall}[Bounded below without completeness]
 In \cref{operators:prop:kernel-range}~(ii) the completeness of $X$ cannot
-be dropped. The inclusion $J\colon c_{00}\to\ell^\infty$, $Jx=x$, both
-spaces with $\norm\cdot_\infty$, is an isometry, so $J$ is bounded below
+be dropped. The inclusion $\iota\colon c_{00}\to\ell^\infty$, $\iota(x)=x$, both
+spaces with $\norm\cdot_\infty$, is an isometry, so $\iota$ is bounded below
 with $c=1$; but its range $c_{00}$ is not closed in $\ell^\infty$
 (\cref{normed-spaces:ex:incomplete}~(a)). In the proof, the Cauchy
 sequence $(x_n)$ has no reason to converge in $X$ when $X$ is not
@@ -1392,18 +1392,18 @@ finite-dimensional. Then $T$ is continuous if and only if $\Ker T$ is closed.
 If $T$ is continuous, its kernel is closed by
 \cref{operators:prop:kernel-range}.
 
-Conversely, let $N=\Ker T$ be closed. The idea is to factor $T$ through the
-quotient $X/N$, which is finite-dimensional. First,
-$X/N$ with the quotient norm is a normed space
+Conversely, let $M=\Ker T$ be closed. The idea is to factor $T$ through the
+quotient $X/M$, which is finite-dimensional. First,
+$X/M$ with the quotient norm is a normed space
 (\cref{normed-spaces:thm:quotient}~(i)).
 
-The map $T_0\colon X/N\to Y$, $T_0(x+N)=Tx$, is well defined and injective,
-because $x+N=z+N$ if and only if $x-z\in N$, that is, if and only if $Tx=Tz$. It
-is linear and has the same range as $T$. So $X/N$ is isomorphic, as a vector
+The map $T_0\colon X/M\to Y$, $T_0(x+M)=Tx$, is well defined and injective,
+because $x+M=z+M$ if and only if $x-z\in M$, that is, if and only if $Tx=Tz$. It
+is linear and has the same range as $T$. So $X/M$ is isomorphic, as a vector
 space, to $\Ran T$, and is finite-dimensional. Therefore, by
 \cref{operators:prop:finite-dim}, $T_0$ is bounded, and
 \[
-  \norm{Tx}=\norm{T_0(x+N)}\le\norm{T_0}\norm{x+N}\le\norm{T_0}\norm x
+  \norm{Tx}=\norm{T_0(x+M)}\le\norm{T_0}\norm{x+M}\le\norm{T_0}\norm x
   \qquad(x\in X) .
 \]
 Hence $T$ is bounded.
@@ -1523,8 +1523,8 @@ For $A\in\K^{m\times n}$, show that the norm of $A$ from
 $(\K^n,\norm\cdot_1)$ to $(\K^m,\norm\cdot_\infty)$ is
 $\max_{i,j}\abs{a_{ij}}$, the largest absolute value of an entry. Compute this
 norm, $\norm A_{1\to1}$ and $\norm A_{\infty\to\infty}$ for
-$A=\begin{bmatrix}2&-1&0\\1&3&-5\end{bmatrix}$, and for each of the three a vector
-$x$ at which the norm is attained.
+$A=\begin{bmatrix}2&-1&0\\1&3&-5\end{bmatrix}$, and for each of the three a
+vector $x$ at which the norm is attained.
 \hint{follow the two steps of \cref{operators:ex:matrices}; for the lower bound,
 use a basis vector.}
 \end{exercise}
