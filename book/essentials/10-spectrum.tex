@@ -1,9 +1,9 @@
 % Essentials of Chapter 10: Banach Algebras and the Spectrum
 \esschapter{ch:spectrum}{Spectrum and Banach Algebras}{The spectrum of
-an element of a complex Banach algebra is a non-empty compact set, whose
-radius is $\lim\norm{a^n}^{1/n}$. For operators, the spectrum splits into
-eigenvalues, approximate eigenvalues and failures of dense range; normal
-operators have $r(T)=\norm T$ and self-adjoint ones a real spectrum.}
+an element $a$ of a complex unital Banach algebra is a non-empty compact set,
+whose largest modulus is $\lim\norm{a^n}^{1/n}$. For operators, the spectrum
+consists of the approximate eigenvalues, the eigenvalues among them, and of the
+failures of dense range; normal operators have $r(T)=\norm T$ and self-adjoint ones a real spectrum.}
 
 \esssection{Banach algebras}
 
@@ -18,8 +18,9 @@ $ab=ba=1$ for some $b=a^{-1}$.
 \begin{essex}[3]{Banach algebras}{spectrum:ex:algebras}
 $\Lin(X)$ for a Banach space $X\ne\{0\}$, with composition (not commutative if
 $\dim X\ge2$), in particular $\C^{n\times n}$ with an operator norm;
-$\Cont(K)$ for a compact space $K$, $\ell^\infty$ and $L^\infty(\mu)$ for a
-measure $\mu$, with pointwise multiplication and the supremum norm; the Wiener
+$\Cont(K)$ for a non-empty compact space $K$, $\ell^\infty$ and $L^\infty(\mu)$
+for a measure $\mu\ne0$, with pointwise multiplication and the supremum norm;
+the Wiener
 algebra $\ell^1(\Z)$ with convolution $(a*b)_n=\sum_ka_kb_{n-k}$, which
 $a\mapsto\sum_na_ne^{int}$ maps injectively onto the algebra of functions with
 absolutely convergent Fourier series, products going to products
@@ -49,26 +50,32 @@ for $\abs\lambda>\norm a$ (\bk{spectrum:lem:resolvent}).
 \end{essdef}
 
 \begin{essthm}[3]{The spectrum is non-empty and compact}{spectrum:thm:spectrum}
-For every $a$ in a complex unital Banach algebra $\mathcal A\ne\{0\}$, the
+For every $a$ in a complex unital Banach algebra $\mathcal A$, the
 spectrum $\sigma(a)$ is a non-empty compact subset of
-$\{\lambda\in\C:\abs\lambda\le\norm a\}$. Consequently (Gelfand--Mazur) a
+$\{\lambda\in\C:\abs\lambda\le\norm a\}$.
+
+Consequently (Gelfand--Mazur) a
 complex unital Banach algebra in which every non-zero element is invertible is
 $\C1$ (\bk{spectrum:cor:gelfand-mazur}).
 \end{essthm}
 
 \begin{essproof}[3]{Liouville}{spectrum:thm:spectrum}
-Let $a$ be an element of a complex unital Banach algebra $\mathcal
-A\ne\{0\}$, with resolvent $R(\lambda)=(\lambda1-a)^{-1}$. That
+Let $a$ be an element of a complex unital Banach algebra $\mathcal A$, with
+resolvent $R(\lambda)=(\lambda1-a)^{-1}$. That
 $\sigma(a)$ is closed and bounded follows from the Neumann series. If
-$\sigma(a)$ were empty, $\phi(R(\lambda))$ would be entire and tend to $0$
+$\sigma(a)$ were empty, $\lambda\mapsto\phi(R(\lambda))$ would be an entire
+function that tends to $0$
 at infinity, hence $0$ by Liouville, for every $\phi\in\dual{\mathcal A}$;
-by Hahn--Banach $R(\lambda)=0$, which is impossible for an inverse.
+by Hahn--Banach $R(\lambda)=0$ for every $\lambda$, which is impossible for an
+inverse.
 \end{essproof}
 
 \begin{essthm}[2]{Spectral radius formula}{spectrum:thm:radius}
-For every $a$ in a complex unital Banach algebra $\mathcal A\ne\{0\}$,
+For every $a$ in a complex unital Banach algebra $\mathcal A$,
 with spectral radius $r(a)=\sup\{\abs\lambda:\lambda\in\sigma(a)\}$,
-$r(a)=\lim_n\norm{a^n}^{1/n}=\inf_n\norm{a^n}^{1/n}$. In particular
+$r(a)=\lim_n\norm{a^n}^{1/n}=\inf_{n\ge1}\norm{a^n}^{1/n}$.
+
+In particular
 $r(a)\le\norm a$, possibly strictly: $N=\begin{bsmallmatrix}0&1\\0&0
 \end{bsmallmatrix}$ has $\norm N=1$, $r(N)=0$; the Volterra operator
 $(Vf)(s)=\int_0^sf$ on $\Cont[0,1]$ has $\norm{V^n}\le\frac1{n!}$, so
@@ -76,15 +83,16 @@ $r(V)=0$ (it is quasinilpotent).
 \end{essthm}
 
 \begin{essthm}[2]{Polynomials and inverses}{spectrum:prop:polynomial}
-Let $a$ be an element of a complex unital Banach algebra $\mathcal A\ne\{0\}$.
+Let $a$ be an element of a complex unital Banach algebra $\mathcal A$.
 For a polynomial $p$, $\sigma(p(a))=p(\sigma(a))$. If $a$ is invertible,
 $\sigma(a^{-1})=\{\lambda^{-1}:\lambda\in\sigma(a)\}$.
 \end{essthm}
 
 \esssection{Spectra of operators}
 
-\begin{essdef}[2]{Point, approximate point and compression spectra}{}
-For $T\in\Lin(X)$, $X$ a complex Banach space: the point spectrum
+\begin{essdef}[2]{Point, approximate point and compression
+spectra}{spectrum:def:parts}
+For $T\in\Lin(X)$, $X\ne\{0\}$ a complex Banach space: the point spectrum
 $\sigma_p(T)$ consists of the eigenvalues ($\lambda-T$ not injective); the
 approximate point spectrum $\sigma_{ap}(T)$ of the $\lambda$ with unit vectors
 $x_n$, $\norm{(\lambda-T)x_n}\to0$ ($\lambda-T$ not bounded below); the
@@ -92,13 +100,18 @@ compression spectrum of the $\lambda$ for which $\lambda-T$ does not have
 dense range.
 \end{essdef}
 
-\begin{essthm}[2]{How the spectrum splits}{spectrum:prop:boundary}
-Let $X$ be a complex Banach space and $T\in\Lin(X)$, with point spectrum
+\begin{essthm}[2]{The parts cover the spectrum}{spectrum:prop:parts}
+Let $X\ne\{0\}$ be a complex Banach space and $T\in\Lin(X)$, with point spectrum
 $\sigma_p(T)$ (the eigenvalues) and approximate point spectrum
 $\sigma_{ap}(T)$ (the $\lambda$ for which $\lambda-T$ is not bounded below).
 Then $\lambda\in\sigma(T)$ if and only if $\lambda\in\sigma_{ap}(T)$ or
-$\lambda-T$ does not have dense range; $\sigma_p(T)\subseteq\sigma_{ap}(T)$,
-and every boundary point of $\sigma(T)$ is in $\sigma_{ap}(T)$.
+$\lambda-T$ does not have dense range; and $\sigma_p(T)\subseteq
+\sigma_{ap}(T)$. The parts may overlap.
+
+Every boundary point of $\sigma(T)$ is in $\sigma_{ap}(T)$
+(\bk{spectrum:prop:boundary}). For the Banach adjoint, $\sigma(T')=\sigma(T)$;
+for the Hilbert adjoint, $\sigma(T^*)=\{\overline\lambda:\lambda\in\sigma(T)\}$
+(\bk{spectrum:prop:adjoint}).
 \end{essthm}
 
 \begin{essex}[3]{Spectra of operators}{spectrum:ex:operators}
@@ -119,12 +132,20 @@ All spaces are over $\C$.
 \end{essex}
 
 \begin{essthm}[3]{Spectra of Hilbert space operators}{spectrum:thm:hilbert}
-Let $H$ be a complex Hilbert space and $T\in\Lin(H)$. If $T$ is normal,
+Let $H\ne\{0\}$ be a complex Hilbert space and $T\in\Lin(H)$.
+
+If $T$ is normal,
 $r(T)=\norm T$ and $\sigma(T)=\sigma_{ap}(T)$, the approximate point spectrum
-(the $\lambda$ for which $\lambda-T$ is not bounded below). If $T$ is
+(the $\lambda$ for which $\lambda-T$ is not bounded below); and
+$\norm{(\lambda-T)^{-1}}=1/\dist(\lambda,\sigma(T))$ for $\lambda\in\rho(T)$
+(\bk{spectrum:prop:normal-resolvent}).
+
+If $T$ is
 self-adjoint, $\sigma(T)\subseteq[m,M]$ with $m=\inf_{\norm x=1}\inner{Tx}x$,
-$M= \sup_{\norm x=1}\inner{Tx}x$, and $m,M\in\sigma(T)$; so $T\ge0$ if and
-only if $\sigma(T)\subseteq[0,\infty)$. If $T$ is unitary, $\sigma(T)$ lies in
+$M= \sup_{\norm x=1}\inner{Tx}x$, and $m,M\in\sigma(T)$; so a self-adjoint $T$
+satisfies $T\ge0$ if and only if $\sigma(T)\subseteq[0,\infty)$.
+
+If $T$ is unitary, $\sigma(T)$ lies in
 the unit circle.
 \end{essthm}
 
@@ -138,7 +159,8 @@ a non-zero linear $\chi\colon\mathcal A\to\C$ with
 $\chi(ab)=\chi(a)\chi(b)$ (\bk{spectrum:def:character}). For every
 $a\in\mathcal A$, $\sigma(a)=\{\chi(a):\chi\text{ a character}\}$: $a$ is
 invertible if and only if no character vanishes on it. The characters of
-$\Cont(K)$, $K$ compact metric, are the evaluations $f\mapsto f(x)$, $x\in
+$\Cont(K)$, $K$ non-empty compact metric, are the evaluations $f\mapsto f(x)$,
+$x\in
 K$, and $\sigma(f)=f(K)$ (\bk{spectrum:ex:characters}).
 \end{essthm}
 
@@ -183,11 +205,12 @@ $1/f(t)=\sum_{n\in\Z}b_ne^{int}$ with $\sum_n\abs{b_n}<\infty$.
 \begin{tight}
   \item \exr{spectrum:exr:iteration}: for $A\in\Lin(X)$, $X$ a complex
         Banach space, with $r(A)<1$, and $b\in X$, the iteration
-        $x_{k+1}=Ax_k+b$ converges to $(I-A)^{-1}b$ from every $x_0$
-        (\stars{3}).
+        $x_{k+1}=Ax_k+b$ converges to $(I-A)^{-1}b$ from every $x_0$. In
+        $\C^n$ the condition $r(A)<1$ is also necessary; in infinite dimension
+        it is not (\stars{3}).
   \item \exr{spectrum:exr:multiplication}: on $\Cont[0,1]$,
         $\sigma(M_\varphi)=\varphi([0,1])$, and $\lambda$ is an eigenvalue
-        iff $\varphi=\lambda$ on a non-trivial interval (\stars{2}).
+        if and only if $\varphi=\lambda$ on a non-trivial interval (\stars{2}).
   \item \exr{spectrum:exr:jacobson}: for $a$, $b$ in a complex unital
         Banach algebra, $\sigma(ab)\cup\{0\}=\sigma(ba)\cup \{0\}$
         (\stars{2}).

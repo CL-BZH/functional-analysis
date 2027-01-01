@@ -28,11 +28,31 @@ If $X=\C^n$ and $r(A)\ge1$, the spectrum of $A$ is its set of
 eigenvalues, so there is an eigenvalue $\lambda$ with $\abs\lambda=r(A)
 \ge1$; let $v\ne0$ be an eigenvector. If $\lambda=1$, take $x_0=0$ and
 $b=v$: then $x_1=v$, $x_2=Av+v=2v$, and by induction
-$x_k=kv$, which diverges. Otherwise take $b=0$ and $x_0=v$: then $x_k=\lambda^kv$, and
+$x_k=kv$, which diverges. Otherwise take $b=0$ and $x_0=v$: then
+$x_k=\lambda^kv$, and
 $(\lambda^k)$ does not converge when $\abs\lambda\ge1$, $\lambda\ne1$ (if
 $\lambda^k\to c$ then $c=\lambda c$, so
 $c=0$, impossible as $\abs{\lambda^k}\ge1$).
 
+\emph{The example in infinite dimension.} For $\lambda_j=-1+\frac1j$,
+$\sigma(D)$ is the closure of $\{\lambda_j:j\ge1\}$
+(Example~\ref*{book-spectrum:ex:operators}~(a)), that is
+$\{\lambda_j:j\ge1\}\cup\{-1\}$; since $\abs{\lambda_j}=1-\frac1j<1$, we get
+$r(D)=1$.
+
+Let $x_0,b\in\ell^2$, with coordinates $x_0(j)$ and $b(j)$. By the formula for
+$x_k$ and the geometric sum, the coordinate $j$ of $x_k$ is
+\[
+  x_k(j)=\lambda_j^kx_0(j)+\frac{1-\lambda_j^k}{1-\lambda_j}\,b(j) .
+\]
+Let $x(j)=b(j)/(1-\lambda_j)$. As $1-\lambda_j=2-\frac1j\ge1$, the sequence $x$
+is in $\ell^2$, and
+\[
+  \norm{x_k-x}^2=\sum_j\abs{\lambda_j}^{2k}\abs{x_0(j)-x(j)}^2 .
+\]
+Each term tends to $0$ as $k\to\infty$ and is at most $\abs{x_0(j)-x(j)}^2$,
+which has a finite sum; therefore, by dominated convergence for series,
+$x_k\to x$.
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:multiplication}
 If $\lambda\notin\varphi([0,1])$, then $1/(\lambda-\varphi)$ is continuous and
@@ -58,15 +78,16 @@ so that $(1-ab)c=c(1-ab)=1$. Then
 \[
   (1-ba)(1+bca)=1-ba+bca-babca=1-ba+b(1-ab)ca=1-ba+ba=1,
 \]
-and similarly
+and, in the other order,
 \[
   (1+bca)(1-ba)=1-ba+bca-bcaba=1-ba+bc(1-ab)a=1-ba+ba=1 .
 \]
-Exchanging the roles of $a$ and $b$, $1-ab$ is invertible iff $1-ba$ is.
+Exchanging the roles of $a$ and $b$, $1-ab$ is invertible if and only if $1-ba$
+is.
 For $\lambda\ne0$, apply this to $\lambda^{-1}a$ and $b$:
-$\lambda-ab=\lambda(1-(\lambda^{-1}a)b)$ is invertible iff
+$\lambda-ab=\lambda(1-(\lambda^{-1}a)b)$ is invertible if and only if
 $\lambda-ba=\lambda(1-b(\lambda^{-1}a))$ is. So a non-zero $\lambda$
-belongs to $\sigma(ab)$ iff it belongs to $\sigma(ba)$, that is
+belongs to $\sigma(ab)$ if and only if it belongs to $\sigma(ba)$, that is
 $\sigma(ab)\cup\{0\}=\sigma(ba)\cup\{0\}$.
 
 On $\ell^2$, $LR=I$ has spectrum $\{1\}$, while $RL$ is the orthogonal
@@ -109,12 +130,13 @@ the smallest $\lambda$, which is $m$.
 
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:CK}
-Suppose that for every $x\in K$ there is $f$ with $\chi(f)\ne f(x)$. Then
+Suppose, for contradiction, that for every $x\in K$ there is
+$f\in\Cont(K)$ with $\chi(f)\ne f(x)$. Then
 $f_x=f-\chi(f)\ind$ satisfies $\chi(f_x)=0$ and $f_x(x)\ne0$. The open sets
 $\{f_x\ne0\}$ cover $K$; choose a finite subcover indexed by $x_1,\dots,x_m$
 and let $g=\sum_jf_{x_j}\overline{f_{x_j}}=\sum_j\abs{f_{x_j}}^2$.
 Every $y\in K$ lies in some $\{f_{x_j}\ne0\}$, so $g(y)>0$.
 Then $g>0$ on $K$, so $1/g\in\Cont(K)$
 and $g$ is invertible, whence $\chi(g)\ne0$. But
-$\chi(g)=\sum_j\chi(f_{x_j})\chi(\overline{f_{x_j}})=0$. So there is $x$ with
-$\chi(f)=f(x)$ for all $f$.
+$\chi(g)=\sum_j\chi(f_{x_j})\chi(\overline{f_{x_j}})=0$, a contradiction.
+Therefore there is $x\in K$ with $\chi(f)=f(x)$ for all $f\in\Cont(K)$.
