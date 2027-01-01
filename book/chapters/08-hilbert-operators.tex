@@ -69,7 +69,7 @@ call $T^*y$, with $\inner{Tx}y=\inner x{T^*y}$ for all $x\in H$.
 All the other statements are proved in the same way: move $T$ across the
 inner product, then use that two vectors $u,v$ with
 $\inner xu=\inner xv$ for all $x$ are equal (testing against all vectors,
-\cref{inner-products:sec:inner}).
+\cref{inner-products:prop:consequences}~(iii)).
 
 \emph{Linearity.} For $y,z\in K$, $\lambda\in\K$ and all $x\in H$,
 \[
@@ -249,8 +249,8 @@ holds for every $y$ and does not make $Dx=y$ solvable.
         is bounded on $L^2[a,b]$. For almost every $s$, $k(s,\cdot)$ is
         measurable and $k(s,\cdot)f$ is integrable
         (a bounded function times $f\in L^2\subseteq L^1$), and $Kf$ is a
-        measurable function by Fubini's theorem (\measurebook{}, Chapter~8) applied to $k(s,t)f(t)$, integrable on the
-        square since $\abs{k(s,t)f(t)}\le\norm k_\infty\abs{f(t)}$. By
+        measurable function by Fubini's theorem (\measurebook{}, Theorem~8.9)
+        applied to $k(s,t)f(t)$, integrable on the square since $\abs{k(s,t)f(t)}\le\norm k_\infty\abs{f(t)}$. By
         Cauchy--Schwarz, $\abs{(Kf)(s)}^2\le
         \int_a^b\abs{k(s,t)}^2\,dt\,\norm f_2^2$, and integrating in $s$,
         $\norm K\le(\int\!\!\int\abs k^2)^{1/2}$. Its adjoint is the integral
@@ -289,7 +289,7 @@ be required.
 
 Since $\inner{V^*Vx}y=\inner{Vx}{Vy}$, the equality $V^*V=I_H$ holds if and only
 if $\inner{Vx}{Vy}=\inner xy$ for all $x$, $y$ (testing against all vectors),
-and by polarisation (\cref{inner-products:sec:inner}) this holds if and only if
+and by \cref{inner-products:cor:isometry} this holds if and only if
 $\norm{Vx}=\norm x$ for all $x$: the definition agrees with the earlier
 meaning of the word isometry.
 
@@ -919,15 +919,17 @@ Unitary and
 orthogonal operators preserve norms. In recurrent networks, a recurrence matrix
 is applied at every time step; an orthogonal or unitary one causes by itself no
 exponential growth or decay of signals and gradients (the activation functions
-may still cause decay). Orthogonal layers make
-normalising flows easy to invert, since $U^{-1}=U^*$.
+may still cause decay). Recurrent networks with unitary matrices are studied by
+M.~Arjovsky, A.~Shah and Y.~Bengio (ICML 2016). In normalising flows, whose
+layers have to be inverted, an orthogonal layer is easy to invert, since
+$U^{-1}=U^*$.
 \end{mlthread}
 
 % =====================================================================
 \begin{sources}
 \textbf{Sasane.} His Section~4.6: adjoints (Theorem~4.11, matrices in
 Example~4.14, shifts in Example~4.15, properties in Theorems~4.12, 4.13 and
-Corollary~4.2), orthogonal projections (Theorem~4.14, Exercise~4.35),
+Corollary~4.2), orthogonal projections (Theorem~4.14, Exercises~4.35, 4.48),
 self-adjoint operators: real spectrum and
 orthogonal eigenvectors (Theorems~4.15,
 4.16; the norm formula is his Lemma~5.1), unitary
@@ -940,8 +942,10 @@ uncertainty principle (Theorem~4.17, Example~4.18) and unitary groups
 (Lemma~7.17), Hermitian operators (Definitions~7.18, 7.19) and an integral
 operator (Example~7.20).
 
-\textbf{Jacob \& Evans.} Their Chapter~8, and Chapter~9 for unbounded
-operators.
+\textbf{Jacob \& Evans.} Their Chapter~8: the adjoint (Theorem~8.23), orthogonal
+projections (Proposition~8.31), eigenvalues and norm of a self-adjoint operator
+(Propositions~8.38, 8.41) and unitary operators (Definition~8.51); Chapter~9
+for unbounded operators.
 \end{sources}
 
 \begin{chaptersummary}
@@ -968,7 +972,7 @@ operators.
 \label{hilbert-operators:exr:integral}
 Let $k$ be continuous on $[a,b]^2$ and $K$ the integral operator of
 \cref{hilbert-operators:ex:adjoints}~(d). When is $K$ self-adjoint? Compute
-$V^*$ for the Volterra operator.
+$V^*$ for the Volterra operator $(Vf)(s)=\int_a^sf(t)\,dt$ on $L^2[a,b]$.
 \end{exercise}
 
 \begin{exercise}[Multiplication operators]
@@ -989,7 +993,8 @@ Let $T\colon H\to H$ be linear (not assumed bounded) with $\inner{Tx}y=
 \begin{exercise}[No bounded canonical pair]
 \label{hilbert-operators:exr:commutator}
 Let $A$, $B$ be bounded operators on a normed space $X\ne\{0\}$ with
-$AB-BA=I$. Show by induction that $AB^n-B^nA=nB^{n-1}$, deduce
+$AB-BA=I$. Show by induction that $AB^n-B^nA=nB^{n-1}$ for $n\ge1$ (with
+$B^0=I$), deduce
 $n\norm{B^{n-1}}\le2\norm A\norm B\norm{B^{n-1}}$, and conclude that this is
 impossible.
 \end{exercise}
@@ -1004,8 +1009,8 @@ $\ell^2(\Z)$.
 
 \begin{exercise}[Ordering projections]
 \label{hilbert-operators:exr:projections}
-For orthogonal projections $P$, $Q$, show that the following are
-equivalent: $P\le Q$; $\norm{Px}\le\norm{Qx}$ for all $x$;
+For orthogonal projections $P$, $Q$ on a Hilbert space $H$, show that the
+following are equivalent: $P\le Q$; $\norm{Px}\le\norm{Qx}$ for all $x$;
 $\Ran P\subseteq\Ran Q$; $QP=P$; $PQ=P$.
 \end{exercise}
 
