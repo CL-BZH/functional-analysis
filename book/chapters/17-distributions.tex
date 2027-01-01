@@ -112,7 +112,7 @@ $\theta$.}
 \begin{tikzpicture}
 \begin{axis}[width=5.2cm, height=4.2cm, axis lines=left, xmin=-1, xmax=3.2,
   ymin=0, ymax=0.85, xtick={0,1,2,3}, ytick={0,0.5}, samples=120,
-  tick label style={font=\small}, title={\small$g(t)=e^{-1/t}$},
+  tick label style={font=\small}, title={\small$g(t)$},
   title style={yshift=-4pt}]
   \addplot[very thick, bookaccent, domain=-1:0] {0};
   \addplot[very thick, bookaccent, domain=0.01:3.2] {exp(-1/x)};
@@ -130,7 +130,7 @@ $\theta$.}
 \end{axis}
 \end{tikzpicture}\hfill
 \begin{tikzpicture}[x=0.82cm, y=2.25cm, >={Stealth}]
-  \node[font=\small] at (2.5,1.42) {$\theta$};
+  \node[font=\small] at (2.5,1.34) {$\theta(x)$};
   \draw[->] (-0.3,0) -- (5.5,0);
   \draw[->] (-0.1,0) -- (-0.1,1.25);
   \draw[very thick, bookpitfall] (-0.3,0) -- (0.6,0) .. controls (1.1,0) and
@@ -141,15 +141,16 @@ $\theta$.}
   \draw (-0.05,1) -- (-0.15,1) node[left] {\small$1$};
 \end{tikzpicture}
 \captionof{figure}{The functions of \cref{distributions:lem:bump}. Left:
-$g$ (blue) vanishes for $t\le0$ and leaves $0$ so flatly that all its
-derivatives at $0$ are $0$. Middle: the bump $\rho$ on $\R$ (orange), a
-test function with support $[-1,1]$, plotted from the formula. Right: a
-plateau function $\theta$ (red, schematic), equal to $1$ on $[b,c]$ and
-to $0$ outside $[a,d]$.}
+the function
+$g$ (blue) is $0$ for $t\le0$ and $e^{-1/t}$ for $t>0$; its graph leaves $0$
+so flatly that all its derivatives at $0$ are $0$. Middle: the bump $\rho$ on
+$\R$ (orange), a test function with support $[-1,1]$, plotted from the
+formula. Right: a plateau function $\theta$ (red, schematic), equal to $1$ on
+$[b,c]$ and to $0$ outside $[a,d]$.}
 \label{distributions:fig:bump}
 \end{minipage}\medskip
 
-\begin{proof}
+\begin{proof}[Proof of \cref{distributions:lem:bump}]
 (i) \emph{Derivatives for $t>0$.} We show by induction on $k$ that
 $g^{(k)}(t)=P_k(1/t)e^{-1/t}$ for $t>0$, with $P_k$ a polynomial. For $k=0$,
 $P_0=1$. If the formula holds for $k$, then, with $s=1/t$ and
@@ -893,6 +894,8 @@ slope drops by $1$ at $t=s$, and $-\partial_t^2G(s,\cdot)=\delta_s$
   \draw (-0.012,-0.3) -- (0.012,-0.3);
   \node[left] at (0,0.7) {$0.7$};
   \node[left] at (0,-0.3) {$-0.3$};
+  \node[above right] at (0.3,0) {$s=0.3$};
+  \draw (1,-0.03) -- (1,0.03) node[above] {$1$};
   \node[bookexample, above] at (0.68,0.72) {$\partial_tG(s,t)$: jump $-1$
     at $t=s$};
 \end{tikzpicture}
@@ -1394,19 +1397,23 @@ Distributional derivatives make sense of non-smooth models:
 a one-dimensional ReLU network $\sum_jc_jr(w_jx+b_j)$ has second derivative
 $\sum_jc_j\abs{w_j}\delta_{-b_j/w_j}$ (for $w_j\ne0$, by the jump rule:
 $r(w_jx+b_j)$ is piecewise linear with a slope jump of $\abs{w_j}$ at
-$-b_j/w_j$), a sum of point masses at its breakpoints, and when these are
-distinct the total mass $\sum_j\abs{c_jw_j}$ of this measure is a natural
-measure of complexity in the analysis of wide shallow networks.
+$-b_j/w_j$), a sum of point masses at its breakpoints. When these are
+distinct, the total variation of this measure is $\sum_j\abs{c_jw_j}$; this
+number measures the complexity of the function in the analysis of wide networks
+with one hidden layer (P.~Savarese, I.~Evron, D.~Soudry and N.~Srebro, COLT
+2019).
 
 On the Fourier side, Bochner's theorem (\cref{rkhs:thm:bochner})
 identifies continuous translation-invariant kernels on $\R^d$ with finite
 measures in frequency, and the squared MMD of such a
 kernel is the integral, with respect to that measure, of the squared distance
-between the characteristic functions of the two probability distributions.
+between the characteristic functions of the two probability distributions:
+insert Bochner's formula into \cref{rkhs:prop:mmd} and use Fubini's theorem.
 
 Diffusion models add Gaussian noise to the data step by step, and learn to
-reverse this. In the simplest case the density of the noisy data solves the heat
-equation, whose fundamental solution is the Gaussian kernel.
+reverse this (Y.~Song et al., ICLR 2021). If nothing but noise is added, at a
+constant rate, the density of the noisy data solves a heat equation, whose
+fundamental solution is the Gaussian kernel.
 \end{mlthread}
 
 % =====================================================================
@@ -1424,12 +1431,15 @@ weak solutions (6.3); multiplication by
 smooth functions and the product rule (6.4, Propositions~6.2, 6.3, Theorems~6.2,
 6.3, Exercise~6.19); tempered distributions and the Fourier transform (6.5,
 Proposition~6.4, Examples~6.13--6.17). He defines distributions by sequential
-continuity.
+continuity, and his Fourier transform is
+$\hat f(\xi)=\int f(x)e^{-2\pi i\xi x}\,dx$: with this convention $\hat\delta=1$
+as here, but $\hat1=\delta$ and $\widehat{T'}=2\pi i\xi\hat T$.
 
 \textbf{Jacob \& Evans.} Their Chapters~22--25
 (Fréchet spaces of test functions,
 distributions, their properties, tempered distributions and the Fourier
-transform) develop the theory with the locally convex topologies omitted here.
+transform) develop the theory with the locally convex topologies omitted here;
+Chapter~19 is a first encounter with Sobolev spaces.
 
 \textbf{Bowers \& Kalton} do not treat distributions.
 \end{sources}
