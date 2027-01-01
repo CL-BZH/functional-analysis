@@ -3,21 +3,31 @@
 
 % ---------------------------------------------------------------------
 \solution{optimal-control:exr:uncontrollable}
-$AB=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$, so $[B\ AB]=\begin{bsmallmatrix}1&1\\0&0
-\end{bsmallmatrix}$ has rank $1<2$: by Kalman's criterion
+\emph{Not controllable.} Here
+$AB=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$, so the matrix
+$[B\ AB]=\begin{bsmallmatrix}1&1\\0&0
+\end{bsmallmatrix}$ has rank $1<2$. By Kalman's criterion
 (Theorem~\ref*{book-optimal-control:thm:kalman}) the system is not
-controllable. Here $e^{tA}=\operatorname{diag}(e^t,e^{2t})$ and
-$e^{(T-s)A}B=\begin{bsmallmatrix}e^{T-s}\\0\end{bsmallmatrix}$, so from $x_0=0$ the variation of constants
-formula gives
-$x(T)=\bigl(\int_0^Te^{T-s}u(s)\,ds,\ 0\bigr)$. The second coordinate
-never moves; and every value $a$ of the first is reached, for instance by
-the constant control $u=c$, for which
-$\int_0^Te^{T-s}c\,ds=c(e^T-1)$, with $c=a/(e^T-1)$. So the set of states
-reachable from $0$ is the axis $\R\times\{0\}$. With $B=\begin{bsmallmatrix}1\\1\end{bsmallmatrix}$,
-$AB=\begin{bsmallmatrix}1\\2\end{bsmallmatrix}$ and
-$\det\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}=1$,
-so the system is
 controllable.
+
+\emph{The states reachable from $0$.} The matrix $e^{tA}$ is
+$\operatorname{diag}(e^t,e^{2t})$, and
+$e^{(T-s)A}B=\begin{bsmallmatrix}e^{T-s}\\0\end{bsmallmatrix}$. So from
+$x_0=(0,0)$ the variation of constants formula gives
+\[
+  x(T)=\Bigl(\int_0^Te^{T-s}u(s)\,ds,\ 0\Bigr) .
+\]
+The second coordinate stays $0$. Every value $a\in\R$ of the first coordinate is
+reached: for a constant control $u=c$ we have
+$\int_0^Te^{T-s}c\,ds=c(e^T-1)$, which is $a$ for $c=a/(e^T-1)$. Therefore the set
+of the states reachable from $0$ is the axis $\R\times\{0\}$.
+
+\emph{The other matrix $B$.} With
+$B=\begin{bsmallmatrix}1\\1\end{bsmallmatrix}$,
+$AB=\begin{bsmallmatrix}1\\2\end{bsmallmatrix}$ and
+$\det[B\ AB]=\det\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}=1\ne0$;
+the rank is $2$, and the system is controllable. Every state can then be reached
+from $0$.
 
 % ---------------------------------------------------------------------
 \solution{optimal-control:exr:scalar}
@@ -40,7 +50,10 @@ with state $x$ and costate $p$, satisfies
 
 \emph{Solving them.} The third condition gives $u=-\frac p2$. Then
 $x'=u=-\frac p2$, and differentiating once more,
-$x''=-\frac{p'}2=-\frac{-2x}2=x$. The boundary conditions are $x(0)=1$ and
+\[
+  x''=-\frac{p'}2=-\frac{-2x}2=x .
+\]
+The boundary conditions are $x(0)=1$ and
 $x'(1)=-\frac{p(1)}2=0$. The solutions of $x''=x$ are
 $x(t)=a\cosh t+b\sinh t$, with $x(0)=a$ and
 $x'(1)=a\sinh1+b\cosh1$; so $a=1$ and $b=-\frac{\sinh1}{\cosh1}=-\tanh1$.
@@ -115,39 +128,51 @@ time, $p(T)=P(T)x(T)=0$.
   \item $Ru+B^\top p=-B^\top p+B^\top p=0$, that is,
         $\partial_uH=(Ru+B^\top p)^\top=0$.
 \end{itemize}
-These are the three conditions written in the paragraph on the
-linear--quadratic regulator. By
+These are the three conditions written in
+Section~\ref*{book-optimal-control:sec:regulator}. By
 Theorem~\ref*{book-optimal-control:thm:pontryagin},
 $I'(u)v=\int_0^T\partial_uH\,v\,dt=0$ for all $v$; as the cost is a convex
-function of $u$ (same paragraph), Proposition~\ref*{book-optimisation:prop:convex} shows
+function of $u$ (same section), Proposition~\ref*{book-optimisation:prop:convex} shows
 that $u$ is an optimal control.
 
-\emph{The scalar case.} For $n=m=1$, $A=0$ and $B=Q=R=1$, the Riccati
+\emph{The scalar case.} For $n=m=1$, $A=0$, $B=R=1$ and $Q=4$, the Riccati
 equation reads
 \[
-  P'=-0-0+P\cdot1\cdot1\cdot1\cdot P-1=P^2-1,\qquad P(T)=0 .
+  P'=-0-0+P\cdot1\cdot1\cdot1\cdot P-4=P^2-4,\qquad P(T)=0 .
 \]
-To solve it, separate the variables: while $\abs P<1$,
-$\frac{P'}{1-P^2}=-1$, and $\frac{P'}{1-P^2}$ is the derivative of
-$\operatorname{artanh}P$; so $\operatorname{artanh}P(t)=c-t$, and
+To solve it, separate the variables. While $\abs P<2$,
+\[
+  \frac{P'}{4-P^2}=-1 ,\qquad\text{and}\quad
+  \frac d{dt}\Bigl(\frac12\operatorname{artanh}\frac{P}2\Bigr)
+  =\frac12\cdot\frac{P'/2}{1-P^2/4}=\frac{P'}{4-P^2} ;
+\]
+so $\frac12\operatorname{artanh}\frac{P(t)}2=c-t$, and
 $P(T)=0$ gives $c=T$. Hence
 \[
-  P(t)=\tanh(T-t) .
+  P(t)=2\tanh\bigl(2(T-t)\bigr) .
 \]
-Check: $\frac d{dt}\tanh(T-t)=-\bigl(1-\tanh^2(T-t)\bigr)=P(t)^2-1$, and
-$P(T)=\tanh0=0$. By
+Check: $P'(t)=-4\bigl(1-\tanh^2(2(T-t))\bigr)=P(t)^2-4$, and
+$P(T)=2\tanh0=0$. By
 Proposition~\ref*{book-optimal-control:prop:lqr} this is the only
-solution. The feedback law is
+solution.
+
+\emph{The feedback law and the state.} The feedback law is
 \[
-  u(t)=-R^{-1}B^\top P(t)x(t)=-\tanh(T-t)\,x(t) :
+  u(t)=-R^{-1}B^\top P(t)x(t)=-2\tanh\bigl(2(T-t)\bigr)\,x(t) .
 \]
-the gain $\tanh(T-t)$ is close to $1$ far from the final time and
-decreases to $0$ at $t=T$, where correcting the state no longer pays. The
-closed-loop equation $x'=-\tanh(T-t)x$, $x(0)=x_0$, has the solution
-$x(t)=x_0\frac{\cosh(T-t)}{\cosh T}$ (its derivative is
-$-x_0\frac{\sinh(T-t)}{\cosh T}=-\tanh(T-t)x(t)$); this is the example
-``The scalar regulator''
-(p.~\pageref*{book-optimal-control:ex:scalar-lqr} of the book).
+The closed-loop equation $x'=-2\tanh(2(T-t))\,x$, $x(0)=x_0$, has the solution
+\[
+  x(t)=x_0\,\frac{\cosh(2(T-t))}{\cosh(2T)} ,
+\]
+since the derivative of this function is
+$-2x_0\frac{\sinh(2(T-t))}{\cosh(2T)}=-2\tanh(2(T-t))\,x(t)$.
+
+\emph{Comparison with $Q=1$.} In the example ``The scalar regulator''
+(p.~\pageref*{book-optimal-control:ex:scalar-lqr} of the book) the gain is
+$\tanh(T-t)$, which is close to $1$ far from the final time. Here the
+deviation of the state costs four times as much, the gain is close to $2$, and the
+state decreases about like $e^{-2t}$ instead of $e^{-t}$. In both cases the gain
+decreases to $0$ at $t=T$, where correcting the state no longer pays.
 
 % ---------------------------------------------------------------------
 \solution{optimal-control:exr:gradient}
@@ -240,11 +265,15 @@ $u_k=-\frac{p_{k+1}}{1+p_{k+1}}\,x_k$.
 
 \emph{The limit.} Let $g(p)=1+\frac p{1+p}=2-\frac1{1+p}$, so that
 $p_k=g(p_{k+1})$ and $p_{N-j}=g^j(1)$ ($g$ applied $j$ times to
-$p_N=1$). The function $g$ is increasing, with $g(1)=\frac32$ and
+$p_N=1$).
+
+The function $g$ is increasing, with $g(1)=\frac32$ and
 $g(2)=\frac53$, so it maps $[1,2]$ into $[1,2]$; and
 $g'(p)=\frac1{(1+p)^2}\le\frac14$ on $[1,2]$, so by the mean value theorem
 $\abs{g(p)-g(q)}\le\frac14\abs{p-q}$ there: $g$ is a contraction of
-$[1,2]$. Its fixed point solves $p=1+\frac p{1+p}$, that is
+$[1,2]$.
+
+Its fixed point solves $p=1+\frac p{1+p}$, that is
 $p(1+p)=1+2p$, or $p^2-p-1=0$; the positive root is the golden ratio
 $\phi_0=\frac{1+\sqrt5}2\approx1.618\in[1,2]$. Hence
 \[
