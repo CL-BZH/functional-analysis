@@ -49,7 +49,8 @@ You will learn:
 \end{itemize}
 \prerequisites{\cref{ch:operators,ch:hahn-banach,ch:completeness-consequences,%
 ch:orthonormal-bases,ch:hilbert-operators}; Liouville's theorem and power series
-from complex analysis.}
+(\complexanbook{}, Chapters~3 and~6); Zorn's lemma (\topobook{},
+Theorem~A.7).}
 \end{chapterintro}
 
 In this chapter the scalars are complex. Over $\R$ the spectrum can be
@@ -385,7 +386,10 @@ It is a real number, since $\sigma(a)$ is non-empty and bounded
 (\cref{spectrum:thm:spectrum}).
 \end{definition}
 
-We write $\lambda-a$ for $\lambda1-a$. The spectrum $\sigma(T)$ of an operator
+We write $\lambda-a$ for $\lambda1-a$. The resolvent $R(\lambda)$ is always
+written with its argument; the letter $R$ alone is the right shift.
+
+The spectrum $\sigma(T)$ of an operator
 $T\in\Lin(X)$, where $X\ne\{0\}$ is a complex Banach space, is its spectrum in
 the algebra $\Lin(X)$. (For $X=\{0\}$ the only operator is invertible, with
 $\norm I=0$: this space is excluded.)
@@ -478,7 +482,8 @@ The same formulas hold in an algebra.
 \label{spectrum:lem:resolvent}
 Let $a$ be an element of a complex unital Banach algebra $\mathcal A$.
 \begin{enumerate}
-  \item The resolvent set $\rho(a)$ is open, and $R$ is continuous on $\rho(a)$.
+  \item The resolvent set $\rho(a)$ is open, and $\lambda\mapsto R(\lambda)$ is
+        continuous on $\rho(a)$.
   \item \emph{(Resolvent identity)} For $\lambda,\mu\in\rho(a)$,
         $R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)R(\mu)$.
   \item For every
@@ -500,9 +505,10 @@ $h\colon\C\to\mathcal A$ is continuous, since
 $\norm{h(\lambda)-h(\mu)}=\abs{\lambda-\mu}$. The resolvent set is
 $\rho(a)=h^{-1}(G)$, the preimage of the open set $G$
 (\cref{spectrum:lem:neumann}~(ii)); therefore $\rho(a)$ is open. On
-$\rho(a)$, $R$ is the composition of $h$ with the inversion
-$b\mapsto b^{-1}$, which is continuous on $G$
-(\cref{spectrum:lem:neumann}~(iii)); thus $R$ is continuous.
+$\rho(a)$, the map $\lambda\mapsto R(\lambda)$ is the composition of $h$ with
+the inversion $b\mapsto b^{-1}$, which is continuous on $G$
+(\cref{spectrum:lem:neumann}~(iii)); thus $\lambda\mapsto R(\lambda)$ is
+continuous.
 
 (ii) Since $(\mu-a)-(\lambda-a)=(\mu-\lambda)1$,
 \begin{align*}
@@ -519,7 +525,7 @@ $\mu\ne\lambda$, the resolvent identity and the linearity of $\phi$ give
   \frac{\phi(R(\mu))-\phi(R(\lambda))}{\mu-\lambda}
   =-\phi\bigl(R(\lambda)R(\mu)\bigr).
 \]
-As $\mu\to\lambda$, $R(\mu)\to R(\lambda)$ by continuity of $R$, so
+As $\mu\to\lambda$, $R(\mu)\to R(\lambda)$ by (i), so
 $R(\lambda)R(\mu)\to R(\lambda)^2$ by continuity of the multiplication,
 and $\phi(R(\lambda)R(\mu))\to\phi(R(\lambda)^2)$ by continuity of $\phi$.
 Hence $\lambda\mapsto\phi(R(\lambda))$ is complex differentiable at every
@@ -568,10 +574,10 @@ $\abs\lambda>\norm a$ is in $\rho(a)$, so $\sigma(a)$ is contained in the
 disc $\{\abs\lambda\le\norm a\}$. A closed bounded subset of $\C$ is
 compact; therefore $\sigma(a)$ is compact.
 
-\emph{Step 2: if $\sigma(a)$ were empty, every $\phi\circ R$ would be a
-bounded entire function.} Suppose $\sigma(a)=\varnothing$, that is
-$\rho(a)=\C$. Fix $\phi\in\dual{\mathcal A}$ and let
-$f(\lambda)=\phi(R(\lambda))$. By \cref{spectrum:lem:resolvent}, $f$ is
+\emph{Step 2: if $\sigma(a)$ were empty, every function
+$\lambda\mapsto\phi(R(\lambda))$ would be a bounded entire function.} Suppose
+$\sigma(a)=\varnothing$, that is $\rho(a)=\C$. Fix $\phi\in\dual{\mathcal A}$
+and let $f(\lambda)=\phi(R(\lambda))$. By \cref{spectrum:lem:resolvent}, $f$ is
 holomorphic on all of $\C$. For $\abs\lambda\ge\norm a+1$,
 \[
   \abs{f(\lambda)}\le\norm\phi\norm{R(\lambda)}
@@ -581,7 +587,7 @@ and on the compact disc $\{\abs\lambda\le\norm a+1\}$ the continuous
 function $f$ is bounded.
 
 So $f$ is a bounded entire function; therefore,
-by Liouville's theorem (\complexanbook{}, Chapter~6), $f$ is
+by Liouville's theorem (\complexanbook{}, Theorem~6.8), $f$ is
 constant. The displayed bound also shows $f(\lambda)\to0$ as
 $\abs\lambda\to\infty$; hence the constant is $0$.
 
@@ -636,9 +642,9 @@ $1=(-a)R(0)=(-a)0=0$, which contradicts $\norm1=1$.
         closed.
   \item \emph{Why the functionals $\phi$?} Liouville's theorem is a
         statement about complex-valued functions; composing the
-        $\mathcal A$-valued function $R$ with $\phi$ brings us back to
-        that case, and Hahn--Banach recovers $R(0)$ from the numbers
-        $\phi(R(0))$.
+        $\mathcal A$-valued function $\lambda\mapsto R(\lambda)$ with $\phi$
+        brings us back to that case, and Hahn--Banach recovers $R(0)$ from the
+        numbers $\phi(R(0))$.
 \end{itemize}
 \end{pitfall}
 
@@ -713,9 +719,9 @@ we have $\abs{1/z}>r(a)$, so $1/z\in\rho(a)$, and we may define
 \]
 \emph{$g$ is holomorphic on $D$.}
 On $D\setminus\{0\}$, $g$ is the composition of
-$z\mapsto1/z$ with the holomorphic function $\phi\circ R$
-(\cref{spectrum:lem:resolvent}~(iii)); so $g$ is holomorphic there. On the
-smaller disc $\abs z<1/\norm a$
+$z\mapsto1/z$ with the holomorphic function
+$\lambda\mapsto\phi(R(\lambda))$ (\cref{spectrum:lem:resolvent}~(iii)); so $g$
+is holomorphic there. On the smaller disc $\abs z<1/\norm a$
 (all of $\C$ if $a=0$),
 the series of \cref{spectrum:lem:resolvent}~(iv) with $\lambda=1/z$, and the
 continuity and linearity of $\phi$, give
@@ -729,7 +735,7 @@ holomorphic on the whole disc $D$.
 
 \emph{The series converges on $D$.} A function holomorphic on a disc
 about $0$ is the sum of its Taylor series at $0$ on the \emph{whole}
-disc (\complexanbook{}, Chapter~6), and its Taylor coefficients
+disc (\complexanbook{}, Theorem~6.4), and its Taylor coefficients
 are those of any power series that represents it near $0$. Thus
 $\sum_n\phi(a^n)z^{n+1}$ converges for every $z\in D$, not only for
 $\abs z<1/\norm a$.
@@ -820,14 +826,14 @@ $20n\,2^{-n}\le\norm{A^n}\le(20n+2)2^{-n}$, and
 as the formula predicts ($(20n)^{1/n}=e^{\log(20n)/n}\to1$). The convergence is
 slow: $\norm{A^n}^{1/n}\approx1.26$ for $n=5$ and $0.67$ for $n=20$.
 
-\emph{The exact norm.} Let $\sigma\ge\tau$ be the singular values of $A^n$, with
-$\sigma=\norm{A^n}$. The sum of their squares is the sum of the squares of the
-entries, and their product is $\det A^n=4^{-n}$; hence
+\emph{The exact norm.} Let $\sigma_1\ge\sigma_2$ be the singular values of
+$A^n$, with $\sigma_1=\norm{A^n}$. The sum of their squares is the sum of the
+squares of the entries, and their product is $\det A^n=4^{-n}$; hence
 \[
-  (\sigma-\tau)^2=(20n\,2^{-n})^2,\qquad
-  (\sigma+\tau)^2=(20n\,2^{-n})^2+4\cdot4^{-n},
+  (\sigma_1-\sigma_2)^2=(20n\,2^{-n})^2,\qquad
+  (\sigma_1+\sigma_2)^2=(20n\,2^{-n})^2+4\cdot4^{-n},
 \]
-and $\norm{A^n}=\sigma=2^{-n}\bigl(10n+\sqrt{100n^2+1}\bigr)$.
+and $\norm{A^n}=\sigma_1=2^{-n}\bigl(10n+\sqrt{100n^2+1}\bigr)$.
 \end{example*}
 
 \bookroom{9cm}
@@ -863,10 +869,10 @@ and $\norm{A^n}=\sigma=2^{-n}\bigl(10n+\sqrt{100n^2+1}\bigr)$.
 \end{axis}
 \end{tikzpicture}
 \caption{The matrix $A$ of the example ``Norm large, spectral radius small''.
-Left, with a logarithmic vertical scale: the norms $\norm{A^n}$ (blue) start near
-$10$, far above the numbers $r(A)^n=2^{-n}$ (red squares), and then decrease at
-almost the same rate. Right: the roots $\norm{A^n}^{1/n}$ (blue) decrease to
-$r(A)=\frac12$ (dashed red line).}
+Left, with a logarithmic vertical scale: the norms $\norm{A^n}$ (blue) start
+near $10$, far above the numbers $r(A)^n=2^{-n}$ (red squares), and then
+decrease at almost the same rate. Right: the roots $\norm{A^n}^{1/n}$ (blue)
+decrease to $r(A)=\frac12$ (dashed red line).}
 \label{spectrum:fig:transient}
 \end{figure}
 
@@ -943,8 +949,8 @@ of the spectrum.
 \label{spectrum:prop:polynomial}
 Let $a$ be an element of a complex unital Banach algebra $\mathcal A$.
 \begin{enumerate}[label=(\roman*)]
-  \item For a polynomial $p(z)=\sum_{k=0}^dc_kz^k$, let
-        $p(a)=\sum_{k=0}^dc_ka^k$ (with $a^0=1$). Then
+  \item For a polynomial $p(z)=\sum_{k=0}^nc_kz^k$, let
+        $p(a)=\sum_{k=0}^nc_ka^k$ (with $a^0=1$). Then
         $\sigma(p(a))=p(\sigma(a))=\{p(\lambda):\lambda\in\sigma(a)\}$.
   \item If $a$ is invertible, $\sigma(a^{-1})=\{\lambda^{-1}:\lambda\in
         \sigma(a)\}$.
@@ -978,11 +984,11 @@ Otherwise let
 $d\ge1$ be the degree of $p$, fix $\mu\in\C$, and factor the polynomial
 $p(z)-\mu$ over $\C$:
 \[
-  p(z)-\mu=c\prod_{j=1}^d(z-z_j),\qquad c\ne0 .
+  p(z)-\mu=c_d\prod_{j=1}^d(z-z_j),\qquad c_d\ne0 .
 \]
 The same identity holds with $a$ in place of $z$, since expanding the
 product only uses the rules of a commutative algebra, and the powers of
-$a$ commute: $p(a)-\mu=c\prod_j(a-z_j)$.
+$a$ commute: $p(a)-\mu=c_d\prod_j(a-z_j)$.
 
 By Step~1, $p(a)-\mu$ is
 \emph{not} invertible if and only if some $a-z_j$ is not invertible, that is
@@ -1257,8 +1263,8 @@ instance a point of largest modulus).
 \begin{proposition}[The spectrum of the adjoint]
 \label{spectrum:prop:adjoint}\pagelabel{spectrum:par:adjoint}
 \begin{enumerate}[label=(\roman*)]
-  \item For $T\in\Lin(X)$ and its Banach adjoint $T\tp\in\Lin(\dual X)$,
-        $\sigma(T\tp)=\sigma(T)$.
+  \item For $T\in\Lin(X)$ and its adjoint $T\tp\in\Lin(\dual X)$
+        (\cref{hahn-banach:def:adjoint}), $\sigma(T\tp)=\sigma(T)$.
   \item For $T\in\Lin(H)$, $H\ne\{0\}$ a complex Hilbert space, and its
         Hilbert adjoint $T^*$, $\sigma(T^*)=\{\overline\lambda:\lambda\in
         \sigma(T)\}$.
@@ -1303,13 +1309,13 @@ statement.
 
 We do not write the set $\{\overline\lambda:\lambda\in\sigma(T)\}$ as
 $\overline{\sigma(T)}$, to avoid confusion with a closure. Why conjugates in
-(ii) and none in (i)? The Banach adjoint is linear in $T$, whereas
+(ii) and none in (i)? The adjoint $T\tp$ is linear in $T$, whereas
 $(\lambda T)^*=\overline\lambda T^*$.
 
 For instance, on $\C^2$ let $Tx=(ix_1,2x_2)$, so $\sigma(T)=\{i,2\}$. From
 $\inner{Tx}y=ix_1\overline{y_1}+2x_2\overline{y_2}
 =x_1\overline{(-iy_1)}+x_2\overline{2y_2}$ we get $T^*y=(-iy_1,2y_2)$, so
-$\sigma(T^*)=\{-i,2\}$. The Banach adjoint sends the functional
+$\sigma(T^*)=\{-i,2\}$. The adjoint $T\tp$ sends the functional
 $\psi(x)=c_1x_1+c_2x_2$ to $\psi\circ T$, that is $x\mapsto ic_1x_1+2c_2x_2$: it
 multiplies the coefficients by $i$ and $2$, and $\sigma(T\tp)=\{i,2\}$.
 
@@ -1322,21 +1328,21 @@ multiplies the coefficients by $i$ and $2$, and $\sigma(T\tp)=\{i,2\}$.
         $\sigma(D)$ is the closure of $\{\lambda_k:k\ge1\}$. To see
         this, fix $\lambda\in\C$; $\lambda-D$ is the diagonal operator
         with entries $\lambda-\lambda_k$. Let
-        $m=\inf_k\abs{\lambda-\lambda_k}$, the distance from $\lambda$ to
+        $\delta=\inf_k\abs{\lambda-\lambda_k}$, the distance from $\lambda$ to
         the set $\{\lambda_k\}$.
 
-        If $m>0$, the numbers $\frac1{\lambda-\lambda_k}$ are bounded by
-        $\frac1m$, so the diagonal operator with these entries is
+        If $\delta>0$, the numbers $\frac1{\lambda-\lambda_k}$ are bounded by
+        $\frac1\delta$, so the diagonal operator with these entries is
         bounded (\cref{operators:ex:diagonal}), and it is the inverse of
         $\lambda-D$: $\lambda\in\rho(D)$.
 
-        If $m=0$, then $\norm{(\lambda-D)e_k}=\abs{\lambda-\lambda_k}$
+        If $\delta=0$, then $\norm{(\lambda-D)e_k}=\abs{\lambda-\lambda_k}$
         takes arbitrarily small values on the unit vectors $e_k$, so
         $\lambda-D$ is not bounded below, hence not invertible:
         $\lambda\in\sigma_{ap}(D)\subseteq\sigma(D)$
         (\cref{spectrum:prop:parts}).
 
-        Finally, $m=0$ if and only if $\lambda$ is in the closure of
+        Finally, $\delta=0$ if and only if $\lambda$ is in the closure of
         $\{\lambda_k\}$; therefore $\sigma(D)$ is this closure.
 
         \emph{The eigenvalues} are exactly the $\lambda_k$
@@ -1848,14 +1854,14 @@ $\norm\chi\ge\abs{\chi(1)}/\norm1=1$.
         For $a=(2,-1,2)$, the element $\lambda-a$ has an inverse if and only if
         none of its coordinates is $0$; so $\sigma(a)=\{2,-1\}$, the set of the
         values of the three characters at $a$.
-  \item \emph{The algebra $\mathcal B=\{\alpha I+\beta N:\alpha,\beta\in\C\}$}
+  \item \emph{The algebra $\mathcal U=\{\alpha I+\beta N:\alpha,\beta\in\C\}$}
         of $2\times2$ matrices, with the operator norm and
         $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$. Since $N^2=0$,
         \[
           (\alpha I+\beta N)(\gamma I+\delta N)
           =\alpha\gamma I+(\alpha\delta+\beta\gamma)N ;
         \]
-        so $\mathcal B$ is a commutative algebra, and $\alpha
+        so $\mathcal U$ is a commutative algebra, and $\alpha
         I+\beta N\mapsto\alpha$ is a character. It is the only one: every
         character $\chi$ satisfies $\chi(N)^2=\chi(N^2)=0$, so
         $\chi(N)=0$.
