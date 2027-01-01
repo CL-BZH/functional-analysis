@@ -7,27 +7,32 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.42\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Sasane & Topic & The book \\
 \midrule
 3.1 & the (Fréchet) derivative; linear maps and the functional $\int x^2$; uniqueness
       of the derivative (Theorem~3.1); continuity (Exercise~3.2); chain rule
       (Exercise~3.4) &
+  Lemma~\bookref{differentiation:lem:unique},
   Definition~\bookref{differentiation:def:frechet},
   Example~\bookref{differentiation:ex:derivatives},
-  Proposition~\bookref{differentiation:prop:integral-functional},
+  Propositions~\bookref{differentiation:prop:first},
+  \bookref{differentiation:prop:integral-functional},
   Theorem~\bookref{differentiation:thm:chain} \\
 3.2 & vanishing derivative at a minimum (Theorem~3.2); convex functions;
       sufficiency in the convex case (Theorem~3.4) &
-  Theorem~\bookref{optimisation:thm:conditions},
+  Theorem~\bookref{optimisation:thm:conditions}~(i),
+  Definition~\bookref{optimisation:def:convex},
   Proposition~\bookref{optimisation:prop:convex} \\
 3.3 & the Euler--Lagrange equation (Theorem~3.5, Corollary~3.1); several
       unknowns and several variables (Exercises~3.16, 3.17) &
-  Theorem~\bookref{optimisation:thm:euler-lagrange} \\
+  Theorem~\bookref{optimisation:thm:euler-lagrange} (one unknown, one variable) \\
 3.4 & classical mechanics: Lagrangians, the falling stone, the harmonic
-      oscillator, a particle in a potential well, Hamilton's equations &
-  --- (see \bookch{ch:optimal-control} for Hamiltonians in control) \\
+      oscillator, a particle in a potential well, Hamilton's equations, Poisson
+      brackets &
+  --- (Hamiltonians in control:
+  Section~\bookref{optimal-control:sec:pontryagin}) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -38,11 +43,14 @@ Sasane & Topic & The book \\
 
 \paragraph{Optimisation is the goal.} Sasane introduces the derivative only to
 derive necessary and sufficient conditions for extrema, and reaches the
-Euler--Lagrange equation within the chapter. The book separates calculus
+Euler--Lagrange equation within the chapter.
+
+The book separates calculus
 (\bookch{ch:differentiation}: chain rule, backpropagation, mean value inequality,
 inverse function theorem) from optimisation (\bookch{ch:optimisation}: second-order
-conditions, existence of minimisers, Lagrange multipliers, gradient descent),
-which Sasane does not treat.
+conditions, existence of minimisers, Lagrange multipliers, gradient descent). Of the
+topics in these two brackets, Sasane treats only the chain rule, along a line (his
+Exercise~3.4).
 
 \paragraph{Euler--Lagrange through a lemma on $\Cont[a,b]$.} His proof of
 Theorem~3.5 rests on his Lemma~3.1, which is the du Bois-Reymond lemma of the book
@@ -50,27 +58,78 @@ Theorem~3.5 rests on his Lemma~3.1, which is the du Bois-Reymond lemma of the bo
 
 \paragraph{Mechanics.} His Section~3.4 derives Newton's law from the principle of
 stationary action and introduces the Hamiltonian formulation and Poisson brackets,
-which prepare his Section~4.7 on quantum mechanics. The book has no counterpart,
-but its \bookch{ch:optimal-control} uses the same Hamiltonian
-$H=F+p\tp f$ formalism for control problems.
+which prepare his Section~4.7 on quantum mechanics. The book has no counterpart.
+
+Its \bookch{ch:optimal-control} uses the Hamiltonian $H=F+p\tp f$ of control theory,
+which has another sign. For the state equation $x'=u$ and the integrand
+$F=L(x,u)$, it is $L+pu$, with $p=-\partial_uL$ at an optimal control. In mechanics
+the momentum is $\partial_uL=-p$ and the Hamiltonian is
+\[
+  (-p)u-L=-(L+pu) .
+\]
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
 \begin{pitfall}[Domains with constraints]
-The functionals of the calculus of variations are defined on affine sets such as
-$\{x\in\Cont^1:x(a)=y_a,\ x(b)=y_b\}$, not on vector spaces; derivatives are taken in
-the directions of the subspace $\Cont^1_0$ (functions vanishing at both ends). Sasane
-handles this by working with $h\mapsto f(x_*+h)$ on that subspace (his Theorem~3.5 and
-Corollary~3.1).
+The functionals of the calculus of variations are defined on sets such as
+\[
+  S=\{x\in\Cont^1[a,b]:x(a)=y_a,\ x(b)=y_b\},
+\]
+which are affine subspaces, not vector spaces. The derivative is taken only in the
+directions of the subspace $\Cont^1_0$ of the functions that vanish at $a$ and $b$.
+
+Sasane does this by working with the map $h\mapsto f(x_\star+h)$ on that subspace (his
+Theorem~3.5 and Corollary~3.1).
+\end{pitfall}
+
+\begin{pitfall}[The integrand must be smooth]
+The statements of his Theorem~3.5 and Corollary~3.1 put no condition on the integrand
+$F$. The proof uses Taylor's formula with continuous second partial derivatives, as
+in Exercise~3.16. The book assumes only that $F$ and its first partial derivatives in
+$\xi$ and $\eta$ are continuous
+(Theorem~\bookref{optimisation:thm:euler-lagrange}).
 \end{pitfall}
 
 \begin{pitfall}[Stationary is not minimal]
-The Euler--Lagrange equation is necessary, not sufficient. Sasane's examples are
-convex, where it is also sufficient (his Theorem~3.4, the book's
-Theorem~\bookref{optimisation:thm:euler-lagrange}); in mechanics the action is only
-stationary in general.
+The Euler--Lagrange equation is necessary for a minimum, not sufficient. It is
+sufficient when the functional is convex (his Corollary~3.1~(b)).
+
+In Exercise~3.15 the length $\int_a^b\sqrt{1-x'(t)^2}\,dt$ is concave, and the solution
+of the equation is a \emph{maximiser}. In mechanics, and for the wave equation of
+Exercise~3.17, the functional is in general neither convex nor concave; the solutions
+of the equation are then only stationary.
+\end{pitfall}
+
+\begin{pitfall}[Convex functional, convex integrand]
+The book's Theorem~\bookref{optimisation:thm:euler-lagrange} asks that the
+\emph{integrand} be convex in $(\xi,\eta)$. Sasane asks that the \emph{functional} be
+convex on $S$, which is weaker.
+
+The mining problem shows the difference. Its integrand $F(\xi,\eta)=(a\xi+b\eta)\eta$,
+with $a,b>0$, is not convex: $F(0,0)=0$ and, for small $s>0$,
+\[
+  F(s,-s^2)=-as^3+bs^4<0,\qquad F(-s,s^2)=-as^3+bs^4<0 ,
+\]
+although $(0,0)$ is the midpoint of $(s,-s^2)$ and $(-s,s^2)$.
+
+But on the set $S$ of the $x\in\Cont^1[0,T]$ with $x(0)=0$ and $x(T)=Q$,
+\[
+  \int_0^T\bigl(ax+bx'\bigr)x'\,dt=\frac{aQ^2}2+b\int_0^Tx'(t)^2\,dt ,
+\]
+and this is a convex function of $x\in S$.
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Exercise~3.5: for a functional on $\Cont[a,b]$ the integral is over $[a,b]$
+        (printed: from $0$ to $1$), as in the derivative given just after it.
+  \item Exercise~3.15, footnote: the admissible variations are the
+        $h\in\Cont^1_0$ with $\abs{x_\star'(t)+h'(t)}<1$ for all $t$ (printed: with
+        $\abs{h'(t)}<1$). They form an open set that contains $0$. The book treats such
+        integrands in Remark~\bookref{optimisation:rem:domain}.
+\end{itemize}
 \end{pitfall}
 
 % =====================================================================
@@ -78,30 +137,58 @@ stationary in general.
 % =====================================================================
 
 {\small
-\begin{longtable}{@{}lp{0.47\linewidth}p{0.32\linewidth}@{}}
+\begin{longtable}{@{}lP{0.47\linewidth}P{0.36\linewidth}@{}}
 \toprule
 No. & What is asked & In the book \\
 \midrule
 \endhead
-3.1 & derivative of $x\mapsto\int_0^1x(t^2)\,dt$ & Example~\bookref{differentiation:ex:derivatives} \\
-3.2 & differentiable maps are continuous & Section~\bookref{differentiation:sec:derivative} \\
-3.3 & derivative of $x\mapsto x'(1)^2$ on $\Cont^1[0,1]$ & Theorem~\bookref{differentiation:thm:chain} \\
-3.4 & chain rule along a segment & Theorem~\bookref{differentiation:thm:chain} \\
-3.5 & derivative of $\int x(t)^2\,dt$, and where it vanishes &
-  Exercise~\bookref{differentiation:exr:integral} \\
-3.6 & the set of functions with fixed end values is convex &
+3.1 & the derivative of $x\mapsto\int_0^1x(t^2)\,dt$ on $\Cont[0,1]$, a bounded linear
+  functional &
+  Example~\bookref{differentiation:ex:derivatives}~(a) \\
+3.2 & a map is continuous at the points where it is differentiable &
+  Proposition~\bookref{differentiation:prop:first}~(i) \\
+3.3 & the derivative of $x\mapsto x'(1)^2$ on $\Cont^1[0,1]$ &
+  Theorem~\bookref{differentiation:thm:chain} \\
+3.4 & (1) the derivative of $t\mapsto f((1-t)x_1+tx_2)$; (2) $f$ is constant if $f'=0$
+  everywhere & Theorem~\bookref{differentiation:thm:chain},
+  Corollary~\bookref{differentiation:cor:constant} \\
+\addlinespace
+3.5 & where the derivative of $x\mapsto\int_a^bx(t)^2\,dt$ vanishes, and what this says
+  about a minimiser &
+  Proposition~\bookref{differentiation:prop:integral-functional},
+  Theorem~\bookref{optimisation:thm:conditions}~(i) \\
+3.6 & the set $S$ of the functions with prescribed end values is convex &
   Section~\bookref{optimisation:sec:euler-lagrange} \\
-3.7 & norms are convex & --- \\
-3.8 & a function is convex iff its epigraph is convex & --- \\
-3.9 & Jensen's inequality for finitely many points & --- \\
-3.10 & $\sqrt{1+x^2}$ is convex & Exercise~\bookref{optimisation:exr:shortest} \\
-3.11 & the arc length functional is convex & Exercise~\bookref{optimisation:exr:shortest} \\
-3.12 & convexity of $\int x^2$ and its minimum & Proposition~\bookref{optimisation:prop:convex} \\
-3.13--3.15 & extremal curves for the Euclidean, Galilean and Minkowski
-  ``lengths'' & Example~\bookref{optimisation:ex:classical} \\
-3.16--3.17 & Euler--Lagrange for vector-valued unknowns and for several
-  variables & Theorem~\bookref{optimisation:thm:euler-lagrange} \\
-3.18 & identities for Poisson brackets & --- \\
-3.19 & the Poisson bracket of position and momentum & --- \\
+3.7 & norms are convex functions &
+  Example~\bookref{optimisation:ex:convex-functions}~(b) \\
+3.8 & a function is convex if and only if its epigraph, the set of the points on or
+  above its graph, is convex & ---
+  (on $\R^n$: \convexbook{}, Proposition~3.6) \\
+3.9 & $f\bigl(\frac1n(x_1+\dots+x_n)\bigr)\le\frac1n(f(x_1)+\dots+f(x_n))$ for a convex $f$
+  (Jensen's inequality) & --- (on $\R^n$: \convexbook{}, Proposition~3.8) \\
+\addlinespace
+3.10 & $x\mapsto\sqrt{1+x^2}$ is convex on $\R$ & Exercise~\bookref{optimisation:exr:shortest} \\
+3.11 & the arc length $\int_0^1\sqrt{1+x'(t)^2}\,dt$ is a convex functional on
+  $\Cont^1[0,1]$ & Exercise~\bookref{optimisation:exr:shortest} \\
+3.12 & the derivative of $x\mapsto\int_0^1x(t)^2\,dt$ is $0$ only at $x=0$; all the
+  minimisers & Proposition~\bookref{optimisation:prop:convex} \\
+\addlinespace
+3.13 & the straight line is the shortest graph between two points of the
+  Euclidean plane &
+  Example~\bookref{optimisation:ex:classical}~(a) \\
+3.14 & with the ``length'' $\int_a^b1\,dt$ of Galilean spacetime all the graphs between two
+  points are equally long & --- \\
+3.15 & with the ``length'' $\int_a^b\sqrt{1-x'(t)^2}\,dt$ of Minkowski spacetime,
+  $\abs{x'}<1$, the straight line is the longest &
+  Remark~\bookref{optimisation:rem:domain} \\
+3.16 & the Euler--Lagrange equations for several unknown functions; application: a
+  planet around the sun, in polar coordinates & --- \\
+3.17 & the Euler--Lagrange equation for functions of several variables; applications:
+  (1) minimal surfaces, the plane and the helicoid, (2) the vibrating string and the wave
+  equation & --- \\
+\addlinespace
+3.18 & the Poisson bracket is antisymmetric, linear in its first argument, and satisfies the
+  Jacobi identity & --- \\
+3.19 & $\{Q,P\}=1$ for the position $Q$ and the momentum $P$ & --- \\
 \bottomrule
 \end{longtable}}
