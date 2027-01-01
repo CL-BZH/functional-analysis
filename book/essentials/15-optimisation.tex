@@ -1,10 +1,10 @@
-% Essentials of Chapter 15: Optimisation in Normed Spaces
+% Essentials of Chapter 15: Optimisation in Function Spaces
 \esschapter{ch:optimisation}{Optimisation in Function Spaces}{At a minimum
-the derivative vanishes; for convex functions this is also sufficient. The
+in an open set the derivative vanishes; for convex functions this is also sufficient. The
 calculus of variations writes $I'(x)=0$ as the Euler--Lagrange equation;
 constraints bring Lagrange multipliers; and gradient descent on a smooth
-convex function converges at rate $1/k$, linearly if it is strongly
-convex.}
+convex function with a minimiser brings the values to the minimum at rate $1/k$, and converges
+linearly if the function is strongly convex.}
 
 \esssection{Conditions for a minimum}
 
@@ -12,26 +12,33 @@ convex.}
 Let $X$ be a real normed space, $U\subseteq X$ open and $f\colon U\to\R$.
 If $x_0\in U$ is a local minimum of $f$ and $f$ is Gateaux differentiable
 at $x_0$, then $f'(x_0)=0$; if $f$ is $\Cont^2$ near $x_0$, also
-$f''(x_0)(h,h)\ge0$ for all $h\in X$. Conversely, if $f$ is $\Cont^2$ near
-$x_0$, $f'(x_0)=0$ and $f''(x_0)(h,h)\ge c\norm h^2$ for some $c>0$, then
-$x_0$ is a strict local minimum. $f''(x_0)(h,h)>0$ for all $h\ne0$ is not
-enough in infinite dimension (\exr{optimisation:exr:second-order}).
+$f''(x_0)(h,h)\ge0$ for all $h\in X$. 
+
+Conversely, if $x_0\in U$, $f$ is $\Cont^2$ near
+$x_0$, $f'(x_0)=0$ and there is $c>0$ with $f''(x_0)(h,h)\ge c\norm h^2$ for
+all $h\in X$, then $x_0$ is a strict local minimum.
+
+The condition $f''(x_0)(h,h)>0$ for all $h\ne0$ is enough in finite dimension
+(\bk{optimisation:cor:finite-dimension}), but not in infinite dimension
+(\exr{optimisation:exr:second-order}).
 \end{essthm}
 
 \begin{essthm}[3]{Convexity and the derivative}{optimisation:prop:convex}
 Let $K$ be a convex open subset of a real normed space $X$ and $f\colon
-K\to\R$ Gateaux differentiable, with Gateaux derivative $f'(x)$. $f$ is
+K\to\R$ Gateaux differentiable, with Gateaux derivative $f'(x)$. Then $f$ is
 convex if and only if $f(y)\ge f(x)+f'(x)(y-x)$ for
-all $x,y\in K$. Then every point with $f'(x_0)=0$ is a global minimum, and a
-strictly convex $f$ has at most one minimum.
+all $x,y\in K$. For convex $f$ every point with $f'(x_0)=0$ is a global
+minimum, and a strictly convex $f$ has at most one global minimum.
 \end{essthm}
 
 \begin{essthm}[3]{Minimisation over a convex set}{optimisation:prop:variational-inequality}
 Let $X$ be a real normed space, $U\subseteq X$ open, $C\subseteq U$ convex
-and $f\colon U\to\R$ Gateaux differentiable and convex on $C$. $x_0\in C$
-minimises $f$ on $C$ if and only if $f'(x_0)(y-x_0)\ge0$ for all $y\in C$.
-If $X$ is a Hilbert space and $C$ is closed, this says
-$x_0=P_C(x_0-\eta\nabla f(x_0))$ for every $\eta>0$, where $P_C$ is the
+and $f\colon U\to\R$ Gateaux differentiable and convex on $C$. A point
+$x_0\in C$ minimises $f$ on $C$ if and only if $f'(x_0)(y-x_0)\ge0$ for all $y\in C$.
+
+If $X$ is a Hilbert space and $C$ is closed, this is equivalent, for each
+$\eta>0$, to
+$x_0=P_C(x_0-\eta\nabla f(x_0))$, where $P_C$ is the
 projection onto $C$ (\bk{inner-products:thm:closest}).
 \end{essthm}
 
@@ -88,7 +95,7 @@ $x\in\Cont^1[a,b]$ with fixed end values, as in
 \end{essex}
 
 \begin{essthm}[3]{Lagrange multiplier}{optimisation:thm:lagrange}
-Let $X$ be a real Banach space, $U\subseteq X$ open, $f,g\colon U\to\R$ of
+Let $X$ be a real normed space, $U\subseteq X$ open, $f,g\colon U\to\R$ of
 class $\Cont^1$, and $x_0\in U$ a local minimum of $f$ on $\{x\in
 U:g(x)=g(x_0)\}$ with $g'(x_0)\ne0$. Then $f'(x_0)=\lambda g'(x_0)$ for some
 $\lambda\in\R$.
@@ -96,27 +103,33 @@ $\lambda\in\R$.
 
 \esssection{Gradient descent}
 
-\begin{essdef}[3]{Strongly convex, $L$-smooth}{}
+\begin{essdef}[3]{Strongly convex, $L$-smooth}{optimisation:def:strong}
 A differentiable $f\colon H\to\R$ on a real Hilbert space $H$ is
 $\mu$-strongly convex ($\mu>0$) if $f(y)\ge f(x)+\inner{\nabla
 f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x,y\in H$, and $L$-smooth
-($L>0$) if $\nabla f$ is $L$-Lipschitz. A convex $L$-smooth $f$ satisfies
+($L>0$) if $\nabla f$ is $L$-Lipschitz.
+
+An $L$-smooth $f$, convex or not, satisfies
 the descent lemma (\bk{optimisation:lem:descent}) $f(y)\le
 f(x)+\inner{\nabla f(x)}{y-x}+ \frac L2\norm{y-x}^2$ for all $x,y\in H$.
+
+A $\mu$-strongly convex $f$ is strictly convex, has exactly one minimiser
+$x^*$, and satisfies $f(y)-f(x^*)\ge\frac\mu2\norm{y-x^*}^2$ for all $y\in H$
+(\bk{optimisation:prop:strong}).
 \end{essdef}
 
 \begin{essthm}[3]{Gradient descent}{optimisation:thm:gradient-descent}
-Let $H$ be a real Hilbert space and $f\colon H\to\R$ differentiable, convex
-and $L$-smooth ($\nabla f$ is $L$-Lipschitz), with a minimiser $x^*$ and
+Let $H\ne\{0\}$ be a real Hilbert space and $f\colon H\to\R$ differentiable,
+convex and $L$-smooth ($\nabla f$ is $L$-Lipschitz), with a minimiser $x^*$ and
 minimum $f^*$. Let $x_0\in H$ and $x_{k+1}=x_k-\frac1L\nabla f(x_k)$. Then
 $f(x_k)-f^*\le\frac{L\norm{x_0-x^*}^2}{2k}$ for $k\ge1$. If $f$ is also
 $\mu$-strongly convex ($f(y)\ge f(x)+\inner{\nabla
-f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x$, $y$), $\norm{x_k-x^*}\le
+f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x$, $y$), then $\norm{x_k-x^*}\le
 (1-\frac\mu L)^{k/2}\norm{x_0-x^*}$.
 \end{essthm}
 
 \begin{essthm}[2]{Projected gradient descent}{optimisation:prop:projected}
-Let $H$ be a real Hilbert space, $C\subseteq H$ non-empty, closed and convex,
+Let $H\ne\{0\}$ be a real Hilbert space, $C\subseteq H$ non-empty, closed and convex,
 and $f\colon H\to\R$ convex and $L$-smooth. Then $\inner{\nabla f(x)-\nabla
 f(y)}{x-y}\ge\frac1L\norm{\nabla f(x)-\nabla f(y)}^2$ (co-coercivity). A
 minimiser $x^*$ of $f$ on $C$ is a fixed point of
@@ -143,11 +156,12 @@ $k$ (telescoping) and use that $f(x_k)$ decreases.
         fixed).
   \item Integrate by parts to get the Euler--Lagrange equation
         $\frac d{dt}F_\eta=F_\xi$, and the natural boundary condition
-        $F_\eta=0$ at an end point where $x$ is free. If $F$ does not
+        $F_\eta=0$ at an endpoint where $x$ is free
+        (\bk{optimisation:prop:natural}). If $F$ does not
         depend on $t$, $\Cont^2$ solutions satisfy the Beltrami identity
-        $F-x'F_\eta=\text{const}$.
-  \item Solve it, then prove minimality: convexity of $F$, or a
-        second-order or direct argument.
+        $F-x'F_\eta=\text{const}$ (\bk{optimisation:prop:beltrami}).
+  \item Solve it, then prove minimality: convexity of $F(t,\cdot,\cdot)$
+        for each $t$, or a direct argument.
 \end{steps}
 \end{essmethod}
 
@@ -157,8 +171,8 @@ $k$ (telescoping) and use that $f(x_k)$ decreases.
         not give a minimum: $f(x)=\sum_k(x_k^2/k^2-x_k^4)$ on real $\ell^2$;
         one needs $f''(0)(h,h)\ge c\norm h^2$ with $c>0$.
   \item The Euler--Lagrange equation of $\int_a^bF(t,x,x')\,dt$
-        characterises critical points, not minima, unless
-        $F(t,\cdot,\cdot)$ is convex: for $\int_0^{2\pi}(x'^2-x^2)$ with
+        characterises critical points, not minima; it is sufficient for a
+        minimum when $F(t,\cdot,\cdot)$ is convex for each $t$. For $\int_0^{2\pi}(x'^2-x^2)$ with
         $x(0)=x(2\pi)=0$, $x=0$ solves it, but $x=\sin\frac t2$ gives
         $\frac\pi4-\pi<0$.
   \item The first-order condition $f'(x_0)=0$ is for interior points: on
@@ -184,7 +198,7 @@ $k$ (telescoping) and use that $f(x_k)$ decreases.
         $F(\xi,\eta)=\sqrt{(1+\eta^2)/\xi}$ (brachistochrone), the Beltrami
         identity gives $x(1+x'^2)=c$; the cycloid $t=r(\theta-\sin\theta)$,
         $x=r(1-\cos\theta)$ satisfies it with $c=2r$ (\stars{2}).
-  \item \exr{optimisation:exr:quadratic}: on a real Hilbert space, let
+  \item \exr{optimisation:exr:quadratic}: on a real Hilbert space $H\ne\{0\}$, let
         $f(x)=\frac12\inner{Ax}x-\inner bx$ with $A$ bounded self-adjoint,
         $\mu I\le A\le LI$, $\mu>0$. The minimiser is $x^*=A^{-1}b$, and
         gradient descent with step $\frac1L$ satisfies
@@ -195,6 +209,6 @@ $k$ (telescoping) and use that $f(x_k)$ decreases.
         not increase.
   \item \exr{optimisation:exr:wirtinger}: $\int_0^\pi x^2\le\int_0^\pi
         x'^2$ for $x\in\Cont^1[0,\pi]$ with $x(0)=x(\pi)=0$, with equality
-        for $x=\sin t$ (Wirtinger).
+        for $x(t)=\sin t$ (Wirtinger).
 \end{tight}
 \end{essexercises}

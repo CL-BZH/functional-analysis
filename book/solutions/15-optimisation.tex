@@ -40,11 +40,11 @@ $f''(0)(h,h)\ge c\norm h^2$ fails since $f''(0)(e_k,e_k)=2/k^2\to0$.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:shortest}
-$F''(\eta)=(1+\eta^2)^{-3/2}>0$, so $F$ is strictly convex. The Euler--Lagrange
+$F'(\eta)=\eta(1+\eta^2)^{-1/2}$ and $F''(\eta)=(1+\eta^2)^{-3/2}>0$, so $F$ is strictly convex. The Euler--Lagrange
 equation says $F_\eta=x'/\sqrt{1+x'^2}$ is
 constant; as $\eta\mapsto\eta/\sqrt{1+\eta^2}$
-is injective, $x'$ is constant and $x$ is the affine function through the end
-points. By convexity it is a minimum
+is injective, $x'$ is constant and $x$ is the affine function through the
+endpoints. By convexity it is a minimum
 (Theorem~\ref*{book-optimisation:thm:euler-lagrange}).
 \emph{Uniqueness.} Let $y\ne x$ be another admissible function with
 $I(y)=I(x)$. If $y'=x'$ everywhere, then $y-x$ would be constant, hence $0$
@@ -52,7 +52,7 @@ since $y(a)=x(a)$; so $y'(t_0)\ne x'(t_0)$ at some point $t_0$, and by
 continuity $y'\ne x'$ on an interval around $t_0$. On this interval strict
 convexity gives $F(\frac{x'+y'}2)<\frac12(F(x')+F(y'))$, and elsewhere
 convexity gives the same with $\le$. Integrating, the midpoint
-$\frac{x+y}2$, which is admissible, satisfies
+$\frac{x+y}2$, which is in $\Cont^1[a,b]$ with the same end values, satisfies
 $I(\frac{x+y}2)<\frac12(I(x)+I(y))=I(x)$, contradicting the minimality of
 $x$. So the line is the unique minimiser.
 
@@ -63,7 +63,8 @@ $F_\eta=\eta/\sqrt{\xi(1+\eta^2)}$, so
   F-x'F_\eta=\frac{1+x'^2}{\sqrt{x(1+x'^2)}}-\frac{x'^2}{\sqrt{x(1+x'^2)}}
   =\frac1{\sqrt{x(1+x'^2)}},
 \]
-and the Beltrami identity says $x(1+x'^2)=c$. For the cycloid,
+and the Beltrami identity says that this expression is a constant; therefore
+$x(1+x'^2)$ is a constant $c$. For the cycloid,
 $\frac{dx}{d\theta}=r\sin\theta$ and $\frac{dt}{d\theta}=r(1-\cos\theta)$, so
 $x'=\frac{\sin\theta}{1-\cos\theta}$ and
 \[
@@ -75,12 +76,14 @@ whence $x(1+x'^2)=2r$, a constant.
 \solution{optimisation:exr:free}
 $F=\eta^2+\xi^2$ is convex, with $F_\eta=2x'$
 and $F_\xi=2x$. A minimiser satisfies
-$x''=x$, $x(0)=1$, and the natural boundary condition $x'(1)=0$. So
+$x''=x$, $x(0)=1$, and the natural boundary condition $x'(1)=0$
+(Proposition~\ref*{book-optimisation:prop:natural}). So
 $x=\cosh t+B\sinh t$ with $\sinh1+B\cosh1=0$, that is
 \[
   x(t)=\cosh t-\tanh(1)\sinh t=\frac{\cosh(1-t)}{\cosh1}.
 \]
-Conversely, for this $x$ and any $h\in\Cont^1$ with $h(0)=0$,
+Conversely, this $x$ is a minimiser by part (ii) of the same proposition. We
+write the argument out. For this $x$ and any $h\in\Cont^1$ with $h(0)=0$,
 \[
   I'(x)h=\int_0^1(2xh+2x'h')=\int_0^1(2x-2x'')h+\bigl[2x'h\bigr]_0^1
   =0+2x'(1)h(1)-2x'(0)h(0)=0 ,
@@ -97,21 +100,31 @@ $(xx')'=x'^2+xx''=x'^2+x^2$, so
 \]
 using $x'(t)=-\sinh(1-t)/\cosh1$.
 
+\emph{Uniqueness.} Since $F$ is quadratic,
+$I(x+h)=I(x)+I'(x)h+\int_0^1(h'^2+h^2)=I(x)+\int_0^1(h'^2+h^2)$ for every $h$
+with $h(0)=0$, and the last integral is positive unless $h=0$. So $x$ is the
+only minimiser.
+
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:wirtinger}
-Work in $X=\{x\in\Cont^1[0,\pi]:x(0)=x(\pi)=0\}$, a Banach space, with
-$f(x)=\int x'^2$ and $g(x)=\int x^2$, so
-$g'(x)h=2\int xh\ne0$ when $g(x)=1$. At a
+Work in the normed space $X=\{x\in\Cont^1[0,\pi]:x(0)=x(\pi)=0\}$ with
+$f(x)=\int x'^2$ and $g(x)=\int x^2$, which are $\Cont^1$
+(Proposition~\ref*{book-optimisation:prop:derivative}). Here
+$g'(x)h=2\int xh$, and $g'(x)x=2\int x^2=2\ne0$ when $g(x)=1$. At a
 minimiser, Theorem~\ref*{book-optimisation:thm:lagrange} gives
 $\int x'h'=\lambda\int xh$ for all $h\in X$ (the factor $2$ cancels). Taking
 $h=x$ gives $\lambda=\lambda\int x^2=\int x'^2>0$, as $x$ is not constant. With
 $G(t)=\int_0^tx$, integration by parts gives $\int xh=-\int Gh'$, so
 $\int(x'+\lambda G)h'=0$ for all $h\in X$, and by the du Bois-Reymond lemma
 (Lemma~\ref*{book-optimisation:lem:dubois}) $x'+\lambda G$ is constant. So
-$x'$ is $\Cont^1$, and $-x''=\lambda x$. With
-$x(0)=x(\pi)=0$ and $x\ne0$, $\lambda=n^2$ and $x=c\sin nt$, $c=\pm\sqrt{2/\pi}$
+$x'$ is $\Cont^1$, and $-x''=\lambda x$.
+
+By $x(0)=0$ and $\lambda>0$, $x(t)=c\sin(\sqrt\lambda\,t)$; by $x(\pi)=0$ and
+$x\ne0$, $\sqrt\lambda=n\in\N$; and $c=\pm\sqrt{2/\pi}$
 from $\int x^2=1$. Then
-$f(x)=\int x'^2=\lambda\int x^2=n^2$, smallest for $n=1$.
+$f(x)=\int x'^2=\lambda\int x^2=n^2$. The function
+$t\mapsto\sqrt{2/\pi}\sin t$ is admissible, with value $1$; so a minimiser has
+$n^2\le1$, that is, $n=1$.
 
 Directly, let $b_n$ be the sine coefficients
 $b_n=\frac2\pi\int_0^\pi x(t)\sin(nt)\,dt$. Integrating by parts, with
@@ -124,11 +137,17 @@ $n\ge1$, an orthonormal family, so by Parseval and Bessel
   \int_0^\pi
   x^2=\frac\pi2\sum_nb_n^2\le\frac\pi2\sum_nn^2b_n^2\le\int_0^\pi x'^2 .
 \]
+For $\int_0^\pi x^2=1$ this is $\int_0^\pi x'^2\ge1$, with equality for
+$x(t)=\pm\sqrt{2/\pi}\sin t$: these two functions are minimisers.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:strong}
 $f$ is bounded below:
-$f(y)\ge f(0)-\norm{\nabla f(0)}\norm y+\frac\mu2\norm y^2$. Let
+\[
+  f(y)\ge f(0)-\norm{\nabla f(0)}\norm y+\frac\mu2\norm y^2
+  \ge f(0)-\frac{\norm{\nabla f(0)}^2}{2\mu} ,
+\]
+because $\frac\mu2s^2-as\ge-\frac{a^2}{2\mu}$ for all real $s$, $a$. Let
 $m=\inf f$. For $x,y$ with midpoint $z$,
 apply strong convexity at $z$ to $x$ and to
 $y$ and add; as $x-z=-(y-z)=\frac{x-y}2$, the gradient terms cancel:
@@ -151,11 +170,14 @@ Since $0\le\inner{Ax}x\le L\norm x^2$, $\norm A=\sup_{\norm x=1}\inner{Ax}x
 $\norm{\nabla f(x)-\nabla f(y)}\le\norm A\norm{x-y}\le L\norm{x-y}$. The
 space is real, so we argue without spectra. From
 $\mu\norm x^2\le\inner{Ax}x\le\norm{Ax}\norm x$, $A$ is bounded below, hence
-injective with closed range
+injective with closed range, because a Hilbert space is complete
 (Proposition~\ref*{book-operators:prop:kernel-range}), and
 $(\Ran A)^\perp=\Ker A^*=\Ker A=\{0\}$
 (Proposition~\ref*{book-hilbert-operators:prop:ker-ran}), so $A$ is onto and
-invertible; then $\nabla f(x^*)=0$ for $x^*=A^{-1}b$, and
+invertible. For $x^*=A^{-1}b$ we have $\nabla f(x^*)=0$, and $f$ is convex;
+therefore $x^*$ is the minimiser
+(Propositions~\ref*{book-optimisation:prop:convex}
+and~\ref*{book-optimisation:prop:strong}). Moreover
 $x_{k+1}-x^*=x_k-x^*-\frac1L(Ax_k-Ax^*)=(I-\frac AL)(x_k-x^*)$. The operator
 $B=I-A/L$ is self-adjoint with
 $0\le\inner{Bx}x=\norm x^2-\frac1L\inner{Ax}x\le(1-\frac\mu L)\norm x^2$, so
