@@ -6,113 +6,173 @@
 By Example~\ref*{book-hilbert-operators:ex:adjoints}~(d), $K^*$ has kernel
 $k^*(s,t)=\overline{k(t,s)}$.
 
-The operator $K$ is self-adjoint if and only if $k(s,t)=\overline{k(t,s)}$ for
-all $s$, $t$. The
-condition is sufficient by the formula. Conversely, if $K=K^*$, the
-continuous kernel $h=k-k^*$ defines the zero operator, so
-$\int\!\!\int h(s,t)f(t)\overline{g(s)}=0$ for all continuous $f$, $g$. Linear
-combinations of products $\overline{g(s)}f(t)$ are dense in $\Cont([a,b]^2)$ by
-Stone--Weierstrass (\topobook{}, Theorem~22.19; for complex scalars,
-Section~\ref*{book-background:sec:function-spaces}), so $\int\!\!\int h\varphi=0$
-for every continuous $\varphi$. For $\varphi=\overline h$ this reads
-$\int\!\!\int\abs h^2=0$; as $h$ is continuous, $h=0$.
+\emph{Answer: $K$ is self-adjoint if and only if $k(s,t)=\overline{k(t,s)}$ for
+all $s,t$.} The condition is sufficient by the formula for $k^*$.
 
-The example allows bounded measurable kernels, so it applies to the Volterra
-operator, with kernel $\ind_{t\le s}$:
-$(V^*g)(t)=\int_t^bg(s)\,ds$.
+\emph{The condition is necessary.} Let $K=K^*$. Then the
+continuous kernel $h=k-k^*$ defines the zero operator, so
+\[
+  \int_a^b\!\!\int_a^bh(s,t)f(t)\overline{g(s)}\,dt\,ds=0
+  \qquad\text{for all continuous }f,g .
+\]
+Linear combinations of products $\overline{g(s)}f(t)$ are dense in
+$\Cont([a,b]^2)$ by
+Stone--Weierstrass (\topobook{}, Theorem~22.19; for complex scalars,
+Section~\ref*{book-background:sec:function-spaces}). The integral
+$\int\!\!\int h\varphi$ depends linearly and continuously on
+$\varphi\in\Cont([a,b]^2)$; therefore $\int\!\!\int h\varphi=0$
+for every continuous $\varphi$. For $\varphi=\overline h$ this reads
+$\int\!\!\int\abs h^2=0$. As $h$ is continuous, $h=0$, that is, $k=k^*$.
+
+For instance $k(s,t)=st$ and $k(s,t)=i(s-t)$ give self-adjoint operators, and
+$k(s,t)=s$ does not (for $a<b$).
+
+\emph{The Volterra operator.} The example allows bounded measurable kernels, so
+it applies to $V$, which has the kernel $k(s,t)=\ind_{t\le s}$ (the value is $1$
+if $t\le s$ and $0$ otherwise). The adjoint has the kernel
+$k^*(s,t)=\overline{k(t,s)}=\ind_{s\le t}$; with the names of the variables
+exchanged,
+\[
+  (V^*g)(t)=\int_a^b\ind_{t\le s}\,g(s)\,ds=\int_t^bg(s)\,ds .
+\]
+So $V$ integrates from the left end and $V^*$ to the right end; $V$ is not
+self-adjoint.
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:multiplication}
+\emph{The norm, upper bound.}
 $\norm{\varphi f}_2^2=\int\abs\varphi^2\abs f^2\le\norm\varphi_\infty^2
-\norm f_2^2$, so $\norm{M_\varphi}\le\norm\varphi_\infty$. If
-$\norm\varphi_\infty=0$, this is an equality. Otherwise, for $0<\eps<\norm\varphi_\infty$, the set
-$E=\{\abs\varphi>\norm\varphi_\infty-\eps\}$ has positive measure; as $\mu$ is
-$\sigma$-finite, $E$ contains a set $F$ with $0<\mu(F)<\infty$. For
-$f=\ind_F$, $\norm{\varphi f}_2^2\ge(\norm\varphi_\infty-\eps)^2\norm f_2^2$.
-As $\norm f_2^2=\mu(F)>0$, this gives
+\norm f_2^2$, so $\norm{M_\varphi}\le\norm\varphi_\infty$.
+
+\emph{The norm, lower bound.} If
+$\norm\varphi_\infty=0$, there is nothing to prove. Otherwise let
+$0<\eps<\norm\varphi_\infty$. By the definition of the essential supremum, the
+set $E=\{\abs\varphi>\norm\varphi_\infty-\eps\}$ has positive measure; as $\mu$
+is $\sigma$-finite, $E$ contains a set $F$ with $0<\mu(F)<\infty$.
+
+For $f=\ind_F$ we have $\norm f_2^2=\mu(F)>0$ and
+$\norm{\varphi f}_2^2=\int_F\abs\varphi^2
+\ge(\norm\varphi_\infty-\eps)^2\norm f_2^2$. This gives
 $\norm{M_\varphi}\ge\norm\varphi_\infty-\eps$ for every such $\eps$; hence
 $\norm{M_\varphi}=\norm\varphi_\infty$.
 
-Since $M_\varphi^*=M_{\overline\varphi}$, $M_\varphi M_\psi=M_{\varphi\psi}$ and
-$\norm{M_\chi}=\norm\chi_\infty$:
+\emph{The classes.} We use $M_\varphi^*=M_{\overline\varphi}$,
+$M_\varphi M_\psi=M_{\varphi\psi}$, and the norm just computed: two
+multiplication
+operators $M_\varphi$ and $M_\psi$ are equal if and only if
+$\norm{M_{\varphi-\psi}}=\norm{\varphi-\psi}_\infty=0$, that is,
+$\varphi=\psi$ almost everywhere.
 \begin{itemize}
-  \item $M_\varphi=M_\varphi^*$ if and only if
-        $\norm{\varphi-\overline\varphi}_\infty=0$, that is, $\varphi$ is real
-        almost everywhere;
-  \item $M_\varphi^*M_\varphi=M_\varphi M_\varphi^*=M_{\abs\varphi^2}$, which is $I$ if and
-        only if $\norm{\abs\varphi^2-1}_\infty=0$, that is, $\abs\varphi=1$ almost
-        everywhere;
-  \item $\inner{M_\varphi f}f=\int\varphi\abs f^2$. If $\varphi\ge0$ almost
-        everywhere, then $M_\varphi$ is self-adjoint and this integral is
-        $\ge0$, so $M_\varphi\ge0$. Conversely, if $M_\varphi\ge0$, then
-        $\varphi$ is real almost everywhere (positive operators are
-        self-adjoint), and if for some $\eps>0$ the set $\{\varphi<-\eps\}$ had
-        positive measure, a subset $F$ of finite positive measure would give
-        $\inner{M_\varphi\ind_F}{\ind_F}\le-\eps\mu(F)<0$.
+  \item \emph{Self-adjoint.} $M_\varphi=M_\varphi^*=M_{\overline\varphi}$ if and
+        only if $\varphi=\overline\varphi$ almost everywhere, that is, $\varphi$
+        is real almost everywhere.
+  \item \emph{Unitary.}
+        $M_\varphi^*M_\varphi=M_\varphi M_\varphi^*=M_{\abs\varphi^2}$. This
+        operator is $I=M_1$ if and only if $\abs\varphi^2=1$ almost everywhere,
+        that is, $\abs\varphi=1$ almost everywhere.
+  \item \emph{Positive.} We have $\inner{M_\varphi f}f=\int\varphi\abs f^2$. If
+        $\varphi\ge0$ almost everywhere, then $M_\varphi$ is self-adjoint and
+        this integral is $\ge0$; so $M_\varphi\ge0$.
+
+        Conversely, let $M_\varphi\ge0$. Then $M_\varphi$ is self-adjoint, so
+        $\varphi$ is real almost everywhere. Suppose that
+        $\{\varphi<0\}=\bigcup_n\{\varphi<-\frac1n\}$ had positive measure. Then
+        for some $n$ the set $\{\varphi<-\frac1n\}$ would have positive measure
+        and contain a set $F$ with $0<\mu(F)<\infty$; and
+        $\inner{M_\varphi\ind_F}{\ind_F}=\int_F\varphi\le-\frac1n\mu(F)<0$, a
+        contradiction. Hence $\varphi\ge0$ almost everywhere.
 \end{itemize}
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:hellinger}
-We show that the graph is closed. Let $x_n\to x$ and $Tx_n\to z$. For every
-$y\in H$,
+We show that the graph of $T$ is closed. Let $x_n\to x$ and $Tx_n\to z$ in $H$;
+we have to show that $z=Tx$. For every $y\in H$, by the continuity of the inner
+product and the hypothesis on $T$,
 \[
   \inner zy=\lim_n\inner{Tx_n}y=\lim_n\inner{x_n}{Ty}=\inner x{Ty}=\inner{Tx}y .
 \]
-So $z=Tx$: the graph of $T$ is closed. Therefore, by the closed graph theorem
+So $z=Tx$ (testing against all vectors): the graph of $T$ is closed. Therefore,
+by the closed graph theorem
 (Theorem~\ref*{book-completeness-consequences:thm:closed-graph}) in the Hilbert
 space $H$, $T$ is bounded.
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:commutator}
-The case $n=1$ is the hypothesis. If $AB^n-B^nA=nB^{n-1}$, then
+\emph{The identity.} The case $n=1$ is the hypothesis, as $B^0=I$. If
+$AB^n-B^nA=nB^{n-1}$, then, subtracting and adding $B^nAB$,
 \[
   AB^{n+1}-B^{n+1}A=(AB^n-B^nA)B+B^n(AB-BA)=nB^n+B^n=(n+1)B^n .
 \]
-Taking norms, $n\norm{B^{n-1}}\le\norm A\norm{B^n}+\norm{B^n}\norm A\le2\norm A
-\norm B\norm{B^{n-1}}$. If $B^{n-1}\ne0$ for all $n$, then $n\le2\norm A\norm B$
-for all $n$, which is absurd. Otherwise let $m\ge1$ be the least integer with
-$B^m=0$ (note $B^0=I\ne0$, the space being non-zero); then
-$mB^{m-1}=AB^m-B^mA=0$, contradicting $B^{m-1}\ne0$.
+
+\emph{The inequality.} Taking norms in the identity,
+\[
+  n\norm{B^{n-1}}\le\norm A\norm{B^n}+\norm{B^n}\norm A
+  \le2\norm A\norm B\norm{B^{n-1}} .
+\]
+
+\emph{The contradiction.} If $B^{n-1}\ne0$ for all $n\ge1$, we can divide by
+$\norm{B^{n-1}}$, and $n\le2\norm A\norm B$ for all $n$, which is absurd.
+
+Otherwise some power of $B$ is $0$; let $m$ be the least integer with $B^m=0$.
+Then $m\ge1$, since $B^0=I\ne0$, the space being non-zero. The identity for
+$n=m$ gives $mB^{m-1}=AB^m-B^mA=0$, contradicting $B^{m-1}\ne0$.
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:translation}
-By periodicity and translation invariance of Lebesgue measure,
+\emph{$\tau_a$ is unitary.} By periodicity and translation invariance of
+Lebesgue measure,
 \[
   \int_{-\pi}^\pi\abs{f(t-a)}^2\,dt=\int_{-\pi}^\pi\abs{f(t)}^2\,dt,
 \]
 so $\tau_a$ is an isometry, and it is onto
-with inverse $\tau_{-a}$; hence it is unitary.
-Substituting $u=t-a$,
+with inverse $\tau_{-a}$; therefore, by
+Proposition~\ref*{book-hilbert-operators:prop:unitary}, $\tau_a$ is unitary.
+
+\emph{The coefficients.} Substituting $u=t-a$ (the integral of a
+$2\pi$-periodic function is the same over every interval of length $2\pi$),
 \[
   \widehat{\tau_af}(n)=\frac1{2\pi}\int_{-\pi}^\pi f(u)e^{-in(u+a)}\,du
   =e^{-ina}\hat f(n).
 \]
-With the unitary $\mathcal F\colon f\mapsto\hat f$ of
+\emph{A diagonal operator.} With the unitary $\mathcal F\colon f\mapsto\hat f$ of
 Theorem~\ref*{book-orthonormal-bases:thm:trig}, this says
 $\mathcal F\tau_a\mathcal F^{-1}=D$, the diagonal operator on $\ell^2(\Z)$
-with entries $e^{-ina}$.
+with entries $e^{-ina}$: $\tau_a$ and $D$ are unitarily equivalent.
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:projections}
-Since $\inner{Px}x=\norm{Px}^2$ and $\inner{Qx}x=\norm{Qx}^2$, $P\le Q$ is
-equivalent to $\norm{Px}\le\norm{Qx}$ for all $x$. The other conditions follow
-in a circle.
+Name the conditions: (1) $P\le Q$; (2) $\norm{Px}\le\norm{Qx}$ for all $x$;
+(3) $\Ran P\subseteq\Ran Q$; (4) $QP=P$; (5) $PQ=P$.
 
-If this holds and $x\in\Ran P$, then $\norm x=
-\norm{Px}\le\norm{Qx}\le\norm x$, so $\norm{x-Qx}^2=\norm x^2-\norm{Qx}^2=0$ and
-$x\in\Ran Q$. If $\Ran P\subseteq\Ran Q$, then $QPx=Px$ for all $x$. If $QP=P$,
-taking adjoints gives $PQ=P$. If $PQ=P$,
-then $\norm{Px}=\norm{PQx}\le\norm{Qx}$, since $\norm P\le1$.
+(1)$\Leftrightarrow$(2). Since $\inner{Px}x=\norm{Px}^2$ and
+$\inner{Qx}x=\norm{Qx}^2$, $P\le Q$ means that $\norm{Px}^2\le\norm{Qx}^2$ for
+all $x$.
+
+(2)$\Rightarrow$(3). Let $x\in\Ran P$, so that $Px=x$. Then
+$\norm x=\norm{Px}\le\norm{Qx}\le\norm x$, so $\norm{Qx}=\norm x$. As $Qx$ and
+$x-Qx$ are orthogonal, $\norm{x-Qx}^2=\norm x^2-\norm{Qx}^2=0$; hence
+$x=Qx\in\Ran Q$.
+
+(3)$\Rightarrow$(4). For every $x$, $Px\in\Ran P\subseteq\Ran Q$, and $Q$ leaves
+the vectors of $\Ran Q$ unchanged; so $QPx=Px$.
+
+(4)$\Rightarrow$(5). Taking adjoints in $QP=P$ gives $P^*Q^*=P^*$, that is
+$PQ=P$.
+
+(5)$\Rightarrow$(2). $\norm{Px}=\norm{PQx}\le\norm{Qx}$, since $\norm P\le1$.
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:pauli}
 Each matrix equals its conjugate transpose and has square $I$, so it is
-self-adjoint and unitary. Multiplying,
+self-adjoint and unitary: $U^*U=UU^*=U^2=I$. Multiplying,
 \[
   \sigma_x\sigma_y=\begin{bmatrix}i&0\\0&-i\end{bmatrix}=i\sigma_z,\qquad
   \sigma_y\sigma_x=\begin{bmatrix}-i&0\\0&i\end{bmatrix}=-i\sigma_z,
 \]
-so $[\sigma_x,\sigma_y]=2i\sigma_z$. For $\psi=e_1$: $\sigma_xe_1=e_2$ and
-$\sigma_ye_1=ie_2$ are orthogonal to $e_1$, so both expectations vanish and
-both variances equal $\norm{e_2}^2=1$. The right side is
+so $[\sigma_x,\sigma_y]=2i\sigma_z$.
+
+\emph{The state $\psi=e_1$.} The vectors $\sigma_xe_1=e_2$ and
+$\sigma_ye_1=ie_2$ are orthogonal to $e_1$, so both expected values are $0$. The
+variances are $\norm{e_2}^2=1$ and $\norm{ie_2}^2=1$, with product $1$. The right
+side of the uncertainty principle is
 $\frac14\abs{\inner{2i\sigma_ze_1}{e_1}}^2=\frac14\abs{2i}^2=1$: equality.
