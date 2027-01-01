@@ -1,220 +1,638 @@
 % Essentials of Chapter 5: Weak Topologies and Convexity
-\esschapter{ch:weak-topologies}{Weak Topologies and Convexity}{Convex
-sets can be separated by continuous functionals. The weak topology is the
-coarsest one keeping functionals continuous: closed convex sets are weakly
-closed, and in reflexive spaces bounded sequences have weakly convergent
-subsequences, which gives minimisers of convex functions. Dual unit balls
-are weak$^*$ compact.}
+\esschapter{ch:weak-topologies}{Weak Topologies and Convexity}{In an
+infinite-dimensional normed space the closed unit ball is not compact for the
+norm. The weak topology has fewer open sets: a sequence converges weakly if
+every continuous linear functional converges along it. In a reflexive space,
+bounded sequences then have convergent subsequences again. Closed convex sets
+stay closed for the weak topology, because they can be separated from the points
+outside them by continuous functionals. Together, these facts give minimisers of
+convex functions. On a dual space, the weak$^*$ topology makes the closed unit
+ball compact in every case.}
 
 \esssection{Separation of convex sets}
 
-\begin{essthm}[2]{Minkowski functional}{weak-topologies:lem:minkowski}
-Let $X$ be a real normed space and $C\subseteq X$ open and convex with $0\in
-C$, and $p(x)=\inf\{t>0: x/t\in C\}$. Then $p$ is sublinear, $0\le p(x)\le
-M\norm x$ for some $M$, and $C=\{x:p(x)<1\}$.
+\begin{essdef}[2]{Convex sets, hyperplanes and
+half-spaces}{weak-topologies:sec:separation}
+Let $X$ be a real vector space.
+\begin{itemize}
+  \item A set $C\subseteq X$ is \emph{convex} if $tx+(1-t)y\in C$ for all
+        $x,y\in C$ and $t\in[0,1]$.
+  \item A \emph{convex combination} of $x_1,\dots,x_m$ is a sum
+        $\sum_{k=1}^mt_kx_k$ with $t_k\ge0$ and $\sum_{k=1}^mt_k=1$. The
+        \emph{convex hull} of a set $S$ is the set of all convex combinations of
+        points of $S$.
+  \item For a linear functional $\phi\ne0$ on $X$ and $\gamma\in\R$, the set
+        $\{\phi=\gamma\}$ is a \emph{hyperplane}, and its two sides
+        $\{\phi\le\gamma\}$ and $\{\phi\ge\gamma\}$ are \emph{half-spaces}.
+\end{itemize}
+In a normed space, the hyperplane and the two half-spaces are closed if $\phi$
+is continuous.
+\end{essdef}
+
+\begin{essthm}[1]{Minkowski functional}{weak-topologies:lem:minkowski}
+Let $X$ be a real normed space and $C\subseteq X$ an open convex set with
+$0\in C$. The Minkowski functional of $C$ is
+\[
+  p(x)=\inf\Bigl\{t>0:\frac xt\in C\Bigr\}\qquad(x\in X) .
+\]
+It tells by which factor $C$ must be enlarged to reach $x$.
+\begin{enumerate}
+  \item $p$ is sublinear: $p(x+y)\le p(x)+p(y)$ and $p(sx)=sp(x)$ for
+        $x,y\in X$ and $s\ge0$.
+  \item There is a constant $M$ with $0\le p(x)\le M\norm x$ for all $x\in X$.
+  \item $C=\{x:p(x)<1\}$.
+\end{enumerate}
 \end{essthm}
+
+\begin{essex}[1]{Three Minkowski functionals}{weak-topologies:par:interval}
+\begin{itemize}
+  \item For the open unit ball $C=\ball01$ of a normed space, $p(x)=\norm x$.
+  \item For the interval $C=(-1,2)$ of $\R$, $p(x)=\frac x2$ if $x\ge0$ and
+        $p(x)=-x$ if $x<0$. So $p(3)=\frac32$ and $p(-1)=1\ne p(1)=\frac12$: $p$
+        is not a norm.
+  \item For the half-space $C=\{x:\phi(x)<1\}$ of a continuous linear
+        functional $\phi\ne0$, $p(x)=\max\{\phi(x),0\}$. Here $p(x)=0$ also for
+        points $x\ne0$.
+\end{itemize}
+\end{essex}
 
 \begin{essthm}[3]{Separation theorems}{weak-topologies:thm:separation}
-Let $A$, $B$ be disjoint non-empty convex subsets of a real normed space
-$X$.
-
-If $A$ is open, some $\phi\in\dual X$ and $\gamma\in\R$ have
-$\phi(a)<\gamma\le\phi(b)$ for all $a\in A$, $b\in B$.
-
-If $A$ is compact and
-$B$ closed, some $\phi\in\dual X$ and $\gamma_1<\gamma_2$ have
-$\phi(a)\le\gamma_1<\gamma_2\le\phi(b)$ for all $a\in A$, $b\in B$: a point
-outside a non-empty closed convex set is strictly separated from that set.
-
-For complex scalars the same holds with $\operatorname{Re}\phi$ in place of
-$\phi$ in the inequalities (\bk{weak-topologies:cor:separation-complex}).
-
-Hence, over $\R$ or $\C$, a non-empty closed convex set $K\ne X$ is the
-intersection of the closed half-spaces $\{\operatorname{Re}\phi\le\gamma\}$
-($\phi\in\dual X$, $\phi\ne0$, $\gamma\in\R$) containing $K$
-(\bk{weak-topologies:cor:half-spaces}).
+Let $A$, $B$ be disjoint non-empty convex subsets of a real normed space $X$.
+\begin{enumerate}
+  \item If $A$ is open, there are $\phi\in\dual X$ and $\gamma\in\R$ with
+        \[
+          \phi(a)<\gamma\le\phi(b)\qquad\text{for all }a\in A,\ b\in B .
+        \]
+  \item If $A$ is compact and $B$ is closed, there are $\phi\in\dual X$ and real
+        numbers $\gamma_1<\gamma_2$ with
+        \[
+          \phi(a)\le\gamma_1<\gamma_2\le\phi(b)
+          \qquad\text{for all }a\in A,\ b\in B .
+        \]
+\end{enumerate}
+In (ii) the sets are \emph{strictly separated}. In particular, a point outside a
+non-empty closed convex set is strictly separated from this set.
 \end{essthm}
+
+\begin{essproof}[2]{Hahn--Banach applied to a Minkowski
+functional}{weak-topologies:thm:separation}
+Let $A$, $B$ be disjoint non-empty convex subsets of a real normed space $X$.
+
+\emph{$A$ open. Step 1: one open convex set.} Fix $a_0\in A$, $b_0\in B$ and put
+$x_0=b_0-a_0$. The set $C=\{a-b+x_0:a\in A,\,b\in B\}$ is open and convex and
+contains $0$. It does not contain $x_0$, because $A$ and $B$ are disjoint.
+
+\emph{Step 2: a functional on a line.} Let $p$ be the Minkowski functional
+of $C$, $p(x)=\inf\{t>0:x/t\in C\}$. As $x_0\notin C=\{p<1\}$, $p(x_0)\ge1$. So
+the functional $f(tx_0)=t$ satisfies $f\le p$ on the line $\R x_0$.
+
+\emph{Step 3: extension.} By the Hahn--Banach theorem, $f$ extends to a linear
+functional $\phi\le p$ on $X$. Since $p(x)\le M\norm x$ for some constant $M$,
+$\phi$ is continuous.
+
+\emph{Step 4: separation.} For $a\in A$ and $b\in B$,
+$\phi(a)-\phi(b)+1=\phi(a-b+x_0)\le p(a-b+x_0)<1$; hence $\phi(a)<\phi(b)$. Take
+$\gamma=\sup_A\phi$. This supremum is not attained, because $A$ is open and
+$\phi(x_0)=1$.
+
+\emph{$A$ compact, $B$ closed.} The distance to $B$ has a positive minimum
+on $A$, say $2r$. The set of the points $a+u$ with $a\in A$ and $\norm u<r$ is
+open, convex and disjoint from $B$. So the first part gives $\phi$ and
+$\gamma_2$ with $\phi(a+u)<\gamma_2\le\phi(b)$. Taking the supremum over $u$,
+$\phi(a)+r\norm\phi\le\gamma_2$; put $\gamma_1=\gamma_2-r\norm\phi$.
+\end{essproof}
+
+\begin{essthm}[2]{Separation with complex
+scalars}{weak-topologies:cor:separation-complex}
+Let $A$, $B$ be disjoint non-empty convex subsets of a complex normed space $X$.
+The separation theorems hold for the real part of a complex linear functional
+$\phi\in\dual X$:
+\begin{enumerate}
+  \item if $A$ is open, then $\operatorname{Re}\phi(a)<\gamma\le
+        \operatorname{Re}\phi(b)$ for some $\phi\in\dual X$, $\gamma\in\R$ and
+        all $a\in A$, $b\in B$;
+  \item if $A$ is compact and $B$ is closed, then
+        $\operatorname{Re}\phi(a)\le\gamma_1<\gamma_2
+        \le\operatorname{Re}\phi(b)$
+        for some $\phi\in\dual X$, real $\gamma_1<\gamma_2$ and all $a\in A$,
+        $b\in B$.
+\end{enumerate}
+\end{essthm}
+
+\begin{essex}[2]{Two separating functionals}{weak-topologies:par:separating}
+\emph{In the plane.} In $\R^2$ with the Euclidean norm, let $A$ be the closed
+unit disc and $B=\{(s,t):s+t\ge3\}$. The functional $\phi(s,t)=s+t$ separates
+them strictly: $\phi\le\sqrt2$ on $A$ by the Cauchy--Schwarz inequality, and
+$\phi\ge3$ on $B$.
+
+\emph{In a space of functions.} In real $\Cont[0,1]$ with the supremum norm, let
+$K$ be the closed convex set of the functions $f\ge0$, and let
+$g(t)=t-\frac12$, which is not in $K$. The evaluation $\phi(f)=f(0)$ is a
+continuous linear functional, and $\phi(g)=-\frac12<0\le\phi(f)$ for all
+$f\in K$.
+\end{essex}
+
+\begin{essthm}[1]{Closed convex sets are intersections of
+half-spaces}{weak-topologies:cor:half-spaces}
+Let $X$ be a normed space over $\R$ or $\C$ and $K\subseteq X$ non-empty, closed
+and convex, $K\ne X$. Then $K$ is the intersection of the closed half-spaces
+\[
+  \{x:\operatorname{Re}\phi(x)\le\gamma\},\qquad
+  \phi\in\dual X,\ \phi\ne0,\ \gamma\in\R,
+\]
+that contain $K$.
+
+For example, in the Euclidean plane the closed unit disc is the intersection of
+the half-planes $\{(s,t):s\cos\theta+t\sin\theta\le1\}$, $\theta\in\R$, which
+are bounded by its tangents.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{itemize}
+  \item \emph{Strict separation needs a compact set.} In $\R^2$, the closed
+        convex sets $A=\{(s,t):t\le0\}$ and $B=\{(s,t):s>0,\ t\ge\frac1s\}$ are
+        disjoint. The points $(s,0)$ and $(s,\frac1s)$ are at distance
+        $\frac1s\to0$ as $s\to\infty$, so $A$ and $B$ are not strictly
+        separated.
+  \item \emph{In infinite dimension, two disjoint convex sets need not be
+        separated at all.} Let $\psi$ be a discontinuous linear functional on an
+        infinite-dimensional normed space and $\psi(x_0)=1$. The kernel
+        $\Ker\psi$ is convex and dense, and does not contain $x_0$. No
+        continuous linear functional $\phi\ne0$ separates $\Ker\psi$ from $x_0$:
+        bounded above or below on the subspace $\Ker\psi$, $\phi$ would vanish
+        there, hence everywhere.
+\end{itemize}
+\end{esspitfall}
 
 \esssection{The weak topology}
 
 \begin{essdef}[3]{Weak topology, weak convergence}{weak-topologies:def:weak}
-The weak topology on a normed space $X$ is the coarsest topology making every
-$\phi\in\dual X$ continuous. A sequence (or net) $x_n$ converges weakly to
-$x$, $x_n\rightharpoonup x$, if $\phi(x_n)\to\phi(x)$ for every $\phi\in\dual
-X$.
+The \emph{weak topology} on a normed space $X$ is the coarsest topology that
+makes every $\phi\in\dual X$ continuous. A sequence $(x_n)$ in $X$
+\emph{converges weakly} to $x\in X$, written $x_n\rightharpoonup x$, if
+\[
+  \phi(x_n)\longrightarrow\phi(x)\qquad\text{for every }\phi\in\dual X .
+\]
+The definition is the same for nets, that is, families $(x_j)_{j\in D}$ indexed
+by a directed set $D$.
+
+The sets
+\[
+  U(x_0;\phi_1,\dots,\phi_m;\eps)
+  =\{x\in X:\abs{\phi_i(x)-\phi_i(x_0)}<\eps,\ i=1,\dots,m\} ,
+\]
+with $\phi_1,\dots,\phi_m\in\dual X$ and $\eps>0$, form a base of weak
+neighbourhoods of $x_0\in X$.
+
+\inwords{a weak neighbourhood tests $x$ with finitely many functionals, each up
+to an error $\eps$.}
 \end{essdef}
 
+\begin{essthm}[2]{First properties of weak
+convergence}{weak-topologies:par:weak-norm}
+Let $X$ be a normed space.
+\begin{itemize}
+  \item Norm convergence implies weak convergence, since
+        $\abs{\phi(x_n)-\phi(x)}\le\norm\phi\norm{x_n-x}$ for $\phi\in\dual X$.
+  \item A weak limit is unique: if $\phi(x)=\phi(y)$ for every $\phi\in\dual X$,
+        then $x=y$, because $\dual X$ separates the points of $X$
+        (Hahn--Banach).
+  \item Bounded operators preserve weak convergence: if $T\in\Lin(X,Y)$, where
+        $Y$ is a normed space, and $x_n\rightharpoonup x$ in $X$, then
+        $Tx_n\rightharpoonup Tx$ in $Y$
+        (\exr{weak-topologies:exr:weak-continuity}).
+\end{itemize}
+\end{essthm}
+
 \begin{essthm}[2]{Weak versus norm topology}{weak-topologies:prop:weak-vs-norm}
-Let $X$ be a normed space. If $X$ is infinite-dimensional, every weak
-neighbourhood of $0$ contains a non-zero subspace, so it is unbounded, and the
-weak topology is strictly coarser than the norm topology. In finite dimension
-the two coincide.
+Let $X$ be a normed space.
+
+If $X$ is infinite-dimensional, every weak neighbourhood of $0$ contains a
+non-zero subspace; so it is unbounded. Thus the open unit ball is not weakly
+open, and the weak topology is strictly coarser than the norm topology.
+
+If $X$ is finite-dimensional, the two topologies coincide.
+
+For example, in $\ell^2$ the weak neighbourhood
+$\{x:\abs{x_1}<\frac1{10},\ \abs{x_2}<\frac1{10}\}$ of $0$ contains the
+whole line of the multiples of the unit vector $e_3$.
 \end{essthm}
 
-\begin{essthm}[3]%
-  {Weakly convergent sequences}{weak-topologies:prop:weak-sequences}
-If $x_n\rightharpoonup x$ in a
-normed space $X$ ($\phi(x_n)\to\phi(x)$ for every $\phi\in\dual X$), then
-$(x_n)$ is bounded and $\norm x\le \liminf_n\norm{x_n}$.
+\begin{essthm}[3]{Weakly convergent
+sequences}{weak-topologies:prop:weak-sequences}
+Let $(x_n)$ be a sequence in a normed space $X$ with $x_n\rightharpoonup x$,
+that is, $\phi(x_n)\to\phi(x)$ for every $\phi\in\dual X$. Then $(x_n)$ is
+bounded, and
+\[
+  \norm x\le\liminf_{n\to\infty}\norm{x_n} .
+\]
+
+\emph{Reasons.} Each scalar sequence $(\phi(x_n))$ converges, hence is bounded;
+by the uniform boundedness principle, $(x_n)$ is bounded.
+
+For the inequality, let $x\ne0$ and take $\phi$ with $\norm\phi=1$ and
+$\phi(x)=\norm x$ (Hahn--Banach). Then
+$\norm x=\lim_n\abs{\phi(x_n)}\le\liminf_n\norm{x_n}$.
+
+\inwords{in a weak limit, norm can be lost but not gained.}
 \end{essthm}
 
-\begin{essex}[3]{Weak but not norm convergence}{weak-topologies:ex:basis}
-\begin{tight}
-  \item In $\ell^p$, $1<p<\infty$, and in $c_0$, the unit vectors satisfy
-        $e_n\rightharpoonup0$ while $\norm{e_n}=1$; in $\ell^1$, $(e_n)$ does
-        not converge weakly (test against $(1,1,\dots)\in\ell^\infty$).
-  \item In $\ell^p$, $1<p<\infty$, $x_n\rightharpoonup x$ if and only if $(x_n)$
-        is bounded and each coordinate of $x_n$ converges to that of $x$
-        (\bk{weak-topologies:prop:coordinates}).
-  \item In $L^2[0,2\pi]$, $\sin(nt)\rightharpoonup0$ (Riemann--Lebesgue)
-        with $\norm{\sin(nt)}_2=\sqrt\pi$; but $\sin^2(nt)\rightharpoonup
-        \frac12\ne0^2$: weak limits keep averages and lose oscillations,
-        and the weak limit of the squares need not be the square of the weak
-        limit
-        (\bk{weak-topologies:ex:oscillation}).
-\end{tight}
+\begin{essex}[2]{The unit vectors: weak but not norm
+convergence}{weak-topologies:ex:basis}
+Let $e_n$ be the sequence with $1$ at the place $n$ and $0$ elsewhere.
+
+\emph{In $\ell^p$, $1<p<\infty$, and in $c_0$, $e_n\rightharpoonup0$.} Every
+continuous linear functional is $x\mapsto\sum_kx_ky_k$ with $y\in\ell^q$,
+$\frac1p+\frac1q=1$ (with $y\in\ell^1$ for $c_0$), and its value at $e_n$ is
+$y_n\to0$. But $\norm{e_n}=1$, so $(e_n)$ does not converge to $0$ in norm.
+
+\emph{In $\ell^1$, $(e_n)$ does not converge weakly.} The coordinates of a weak
+limit would all be $0$, but the functional $x\mapsto\sum_kx_k$, given by
+$(1,1,\dots)\in\ell^\infty$, has the value $1$ at every $e_n$.
+\end{essex}
+
+\begin{essthm}[2]{Weak convergence in $\ell^p$ by
+coordinates}{weak-topologies:prop:coordinates}
+Let $1<p<\infty$, $x=(x_k)_k\in\ell^p$ and $x_n=(x_{n,k})_k\in\ell^p$ for
+$n\ge1$. Then $x_n\rightharpoonup x$ if and only if
+\begin{itemize}
+  \item the sequence $(x_n)$ is bounded, and
+  \item $x_{n,k}\to x_k$ as $n\to\infty$, for every $k$.
+\end{itemize}
+For example, in $\ell^2$, $x_n=e_1+\frac1ne_2+3e_n\rightharpoonup e_1$, although
+$\norm{x_n-e_1}_2\ge3$ for $n\ge3$.
+
+Neither boundedness nor $p>1$ can be left out. The coordinates of $n\,e_n$ tend
+to $0$, but $(n\,e_n)$ is unbounded, hence not weakly convergent. And $(e_n)$ is
+bounded in $\ell^1$, with coordinates tending to $0$, and does not converge
+weakly there.
+\end{essthm}
+
+\begin{essex}[2]{Oscillation}{weak-topologies:ex:oscillation}
+In $L^2[0,2\pi]$ let $f_n(t)=\sin(nt)$. By the Riemann--Lebesgue lemma,
+$\int_0^{2\pi}g(t)\sin(nt)\,dt\to0$ for every $g\in L^2[0,2\pi]$; hence
+\[
+  f_n\rightharpoonup0,\qquad\text{although}\qquad
+  \norm{f_n}_2=\sqrt\pi\quad\text{for all }n\ge1 .
+\]
+The squares are $f_n^2(t)=\frac12-\frac12\cos(2nt)$, and
+\[
+  f_n^2\rightharpoonup\tfrac12\ne0^2 .
+\]
+
+\inwords{a weak limit keeps averages and loses oscillations; the weak limit of
+the squares need not be the square of the weak limit.}
+\end{essex}
+
+\begin{essex}[1]{Sequences do not describe the weak
+topology}{weak-topologies:par:sequences}
+In $\ell^2$ let $A=\{\sqrt n\,e_n:n\ge1\}$, where $e_n$ are the unit vectors.
+
+Every weak neighbourhood of $0$ meets $A$, so $0$ is in the weak closure of $A$.
+
+But no sequence in $A$ converges weakly to $0$. A weakly convergent sequence is
+bounded, and $\norm{\sqrt n\,e_n}_2=\sqrt n$; so a weakly convergent sequence in
+$A$ takes only finitely many values, and its limit is one of them.
 \end{essex}
 
 \begin{essthm}[3]{Mazur}{weak-topologies:thm:mazur}
-A convex subset of a normed space is closed if and only if it is weakly
-closed. Consequently, if $x_n\rightharpoonup x$ in a normed space, some
-convex combinations of the $x_n$ converge to $x$ in norm.
+Let $X$ be a normed space.
+\begin{enumerate}
+  \item A convex subset of $X$ is closed if and only if it is weakly closed.
+  \item If $x_n\rightharpoonup x$ in $X$, there are convex combinations of the
+        $x_n$ that converge to $x$ in norm.
+\end{enumerate}
+For example, in $\ell^2$ the unit vectors satisfy $e_n\rightharpoonup0$ and
+$\norm{e_n}_2=1$. Their averages converge in norm:
+\[
+  \Bigl\|\frac1n(e_1+\dots+e_n)\Bigr\|_2=\frac1{\sqrt n}\longrightarrow0 .
+\]
+For another sequence, averages need not be the right convex combinations.
 \end{essthm}
 
-\begin{essthm}[3]%
-  {Convex functions are weakly lower semicontinuous}{weak-topologies:cor:wlsc}
-Let $K$ be a closed convex subset of a
-normed space and $f\colon K\to\R$ convex and continuous. Then $f$ is weakly
-lower semicontinuous: if $x_n\rightharpoonup x$ with $x_n,x\in K$, then
-$f(x)\le\liminf_nf(x_n)$.
+\begin{essproof}[2]{Mazur's theorem from
+separation}{weak-topologies:thm:mazur}
+Let $K$ be a convex subset of a normed space $X$.
 
-The reason: the sublevel sets of $f$ are closed and convex, hence weakly
-closed. In particular the norm is weakly lower semicontinuous.
-\end{essthm}
+\emph{Weakly closed implies closed.} The complement of $K$ is weakly open, and
+every weakly open set is open for the norm.
 
-\esssection{Weak$^*$ topology and compactness}
+\emph{Closed implies weakly closed.} Let $K$ be closed and non-empty and
+$x_0\notin K$. By the separation theorem, there are $\phi\in\dual X$ and
+$\gamma\in\R$ with
+$\operatorname{Re}\phi(x_0)<\gamma\le\operatorname{Re}\phi(k)$ for all $k\in K$.
+The set $\{x:\operatorname{Re}\phi(x)<\gamma\}$ is a weakly open set that
+contains $x_0$ and does not meet $K$. So the complement of $K$ is weakly open.
 
-\begin{essdef}[2]{Weak$^*$ topology}{weak-topologies:def:weak-star}
-The weak$^*$ topology on the dual $\dual X$ of a normed space $X$ is the
-coarsest topology making the evaluations $\phi\mapsto\phi(x)$, $x\in X$,
-continuous; $\phi_i \overset{*}{\rightharpoonup}\phi$ means
-$\phi_i(x)\to\phi(x)$ for every $x\in X$.
+\emph{Convex combinations.} Let $x_n\rightharpoonup x$. The norm closure of the
+convex hull of $\{x_n:n\ge1\}$ is closed and convex, hence weakly closed. So
+this closure contains the weak limit $x$; therefore $x$ is a norm limit of
+convex combinations of the $x_n$.
+\end{essproof}
+
+\begin{essdef}[2]{Convex and weakly lower semicontinuous
+functions}{weak-topologies:def:wlsc}
+Let $K$ be a subset of a normed space and $f\colon K\to\R$.
+\begin{itemize}
+  \item If $K$ is convex, $f$ is \emph{convex} if
+        $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in K$ and $t\in[0,1]$.
+  \item $f$ is \emph{weakly lower semicontinuous} if
+        \[
+          x_n\rightharpoonup x\text{ with }x_n,x\in K\qquad\text{implies}\qquad
+          f(x)\le\liminf_{n\to\infty}f(x_n) .
+        \]
+\end{itemize}
+\inwords{the value at a weak limit can be smaller than the values along the
+sequence, but it cannot jump up.}
 \end{essdef}
 
-\begin{essex}[2]{Point masses}{weak-topologies:ex:dirac}
-In $\dual{\Cont[0,1]}$, the point evaluations $\delta_s(f)=f(s)$ satisfy
-$\delta_{1/n}\overset{*}{\rightharpoonup}\delta_0$ since $f(1/n)\to f(0)$,
-but $\norm{\delta_{1/n}-\delta_0}=2$. For probability measures on a
-compact metric space $K$, weak$^*$ convergence in $\dual{\Cont(K)}$ is
-convergence in distribution.
-\end{essex}
+\begin{essthm}[2]{Convex functions are weakly lower
+semicontinuous}{weak-topologies:cor:wlsc}
+Let $K$ be a closed convex subset of a normed space and $f\colon K\to\R$ convex
+and continuous. Then $f$ is weakly lower semicontinuous: if
+$x_n\rightharpoonup x$ with $x_n,x\in K$, then
+\[
+  f(x)\le\liminf_{n\to\infty}f(x_n) .
+\]
+In particular, the norm is weakly lower semicontinuous.
 
-\begin{essthm}[2]{Banach--Alaoglu}{weak-topologies:thm:alaoglu}
-The closed unit ball of the dual $\dual X$ of a normed space $X$ is weak$^*$
-compact. If $X$ is separable, every bounded sequence in $\dual X$ has a
-weak$^*$ convergent subsequence (\bk{weak-topologies:prop:alaoglu-seq}).
+\emph{Reason.} The sets $\{y\in K:f(y)\le c\}$, $c\in\R$, are closed and
+convex. By Mazur's theorem they are weakly closed, so they contain the weak
+limits of their sequences.
 \end{essthm}
 
-\begin{essthm}[3]%
-  {Weak compactness in reflexive spaces}{weak-topologies:thm:reflexive-compact}
-Let $X$ be a reflexive Banach
-space. Its closed unit ball, and every bounded, closed and convex subset of $X$,
-is weakly compact; the closed subspaces of $X$ are reflexive; every bounded
-sequence in $X$ has a weakly convergent subsequence.
+\begin{esspitfall}
+The unit vectors $e_n$ of $\ell^2$ satisfy $e_n\rightharpoonup0$ and
+$\norm{e_n}_2=1$. They show three things.
+\begin{itemize}
+  \item \emph{The norm is not weakly continuous}, only weakly lower
+        semicontinuous: $\norm{e_n}_2=1$ does not tend to $\norm0_2=0$.
+  \item \emph{Mazur's theorem needs convexity.} The unit sphere
+        $\{x:\norm x_2=1\}$ is closed for the norm but not weakly closed: it
+        contains every $e_n$ and not the weak limit $0$.
+  \item \emph{Continuous functions that are not convex need not be weakly lower
+        semicontinuous}: for $f(x)=-\norm x_2$, $f(0)=0$, but $f(e_n)=-1$ for
+        every $n$.
+\end{itemize}
+\end{esspitfall}
+
+\bookroom{14\baselineskip}
+\esssection{The weak$^*$ topology and the Banach--Alaoglu theorem}
+
+\begin{essdef}[2]{Weak$^*$ topology}{weak-topologies:def:weak-star}
+Let $X$ be a normed space. The \emph{weak$^*$ topology} on the dual $\dual X$ is
+the coarsest topology that makes all the evaluations $\phi\mapsto\phi(x)$,
+$x\in X$, continuous. A sequence (or a net) converges in this topology, written
+$\phi_n\overset{*}{\rightharpoonup}\phi$, if and only if
+\[
+  \phi_n(x)\longrightarrow\phi(x)\qquad\text{for every }x\in X .
+\]
+\inwords{weak$^*$ convergence is pointwise convergence on $X$.}
+\end{essdef}
+
+\begin{essthm}[2]{Three kinds of convergence in a dual
+space}{weak-topologies:par:three-convergences}
+Let $X$ be a normed space and $\phi_n,\phi\in\dual X$.
+\begin{itemize}
+  \item In norm: $\norm{\phi_n-\phi}\to0$.
+  \item Weakly: $\Phi(\phi_n)\to\Phi(\phi)$ for every $\Phi$ in the bidual
+        $X^{**}$.
+  \item Weak$^*$: $\phi_n(x)\to\phi(x)$ for every $x\in X$.
+\end{itemize}
+Each of them implies the next. If $X$ is reflexive, that is, if every element of
+$X^{**}$ is an evaluation $\phi\mapsto\phi(x)$ at some $x\in X$, the last two
+are the same.
+
+In general none of the implications can be reversed. In
+$\ell^2\cong\dual{(\ell^2)}$ the unit vectors $e_n$ converge weakly to $0$, but
+not in norm. In $\ell^1\cong\dual{(c_0)}$ they converge weak$^*$ to $0$, because
+$x_n\to0$ for every $x\in c_0$, but they do not converge weakly.
+\end{essthm}
+
+\begin{essex}[2]{Point masses}{weak-topologies:ex:dirac}
+In $\dual{\Cont[0,1]}$ let $\delta_t(f)=f(t)$ be the evaluation at $t$. Then
+\[
+  \delta_{1/n}\overset{*}{\rightharpoonup}\delta_0,\qquad\text{but}\qquad
+  \norm{\delta_{1/n}-\delta_0}=2\quad\text{for all }n\ge1 .
+\]
+The first holds because $f(\frac1n)\to f(0)$ for every continuous $f$. For the
+second, take $f$ continuous with $f(0)=-1$, $f=1$ on $[\frac1n,1]$ and linear in
+between.
+
+\emph{Probability.} For probability measures $\mu_n$, $\mu$ on a compact metric
+space $K$, weak$^*$ convergence in $\dual{\Cont(K)}$ means
+$\int f\,d\mu_n\to\int f\,d\mu$ for every continuous $f$: this is convergence in
+distribution.
+\end{essex}
+
+\begin{essthm}[3]{Banach--Alaoglu}{weak-topologies:thm:alaoglu}
+Let $X$ be a normed space. The closed unit ball of its dual,
+\[
+  \{\phi\in\dual X:\norm\phi\le1\} ,
+\]
+is weak$^*$ compact.
+\end{essthm}
+
+\begin{essproof}[1]{A closed subset of a product of
+discs}{weak-topologies:thm:alaoglu}
+Let $B^*$ be the closed unit ball of the dual of a normed space $X$.
+
+\emph{Step 1: a compact product.} For $x\in X$ let
+$D_x=\{\lambda\in\K:\abs\lambda\le\norm x\}$. By Tychonoff's theorem, the
+product $P=\prod_{x\in X}D_x$ is compact.
+
+\emph{Step 2: $B^*$ inside $P$.} The map $\phi\mapsto(\phi(x))_{x\in X}$ is a
+homeomorphism of $B^*$, with the weak$^*$ topology, onto a subset of $P$: both
+topologies are those of pointwise convergence on $X$.
+
+\emph{Step 3: the image is closed.} The image is the set of the families
+$(\lambda_x)_{x\in X}$ in $P$ with $\lambda_{x+y}=\lambda_x+\lambda_y$ and
+$\lambda_{cx}=c\lambda_x$ for all $x,y\in X$ and $c\in\K$. Each of these
+equations defines a closed subset of $P$, because the coordinates are
+continuous. So the image is a closed subset of a compact space; therefore $B^*$
+is weak$^*$ compact.
+\end{essproof}
+
+\begin{essthm}[2]{Sequential
+Banach--Alaoglu}{weak-topologies:prop:alaoglu-seq}
+Let $X$ be a separable normed space. Every bounded sequence in $\dual X$ has a
+weak$^*$ convergent subsequence.
+
+\emph{Idea.} A diagonal argument gives a subsequence that converges at every
+point of a countable dense subset of $X$. Since the sequence is bounded, this
+subsequence then converges at every point of $X$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Weak$^*$ compact does not mean that bounded sequences have weak$^*$
+convergent subsequences.} In the dual of $\ell^\infty$, which is not separable,
+let $\delta_n(x)=x_n$; then $\norm{\delta_n}=1$. Given a subsequence
+$(\delta_{n_k})_k$, let $x\in\ell^\infty$ have $x_{n_k}=(-1)^k$ and all other
+coordinates $0$. The values $\delta_{n_k}(x)=(-1)^k$ do not converge. So
+$(\delta_n)$ has no weak$^*$ convergent subsequence.
+\end{esspitfall}
+
+\esssection{Reflexive spaces and minimisation}
+
+\begin{essthm}[3]{Weak compactness in reflexive
+spaces}{weak-topologies:thm:reflexive-compact}
+Let $X$ be a reflexive Banach space: every element of $X^{**}$ is
+$\phi\mapsto\phi(x)$ for some $x\in X$.
+\begin{enumerate}
+  \item The closed unit ball of $X$ is weakly compact, and so is every bounded,
+        closed and convex subset of $X$.
+  \item Every closed subspace of $X$ is reflexive.
+  \item Every bounded sequence in $X$ has a weakly convergent subsequence.
+\end{enumerate}
+The spaces $\ell^p$, and $L^p(\mu)$ for $\sigma$-finite $\mu$, with
+$1<p<\infty$, and all Hilbert spaces are reflexive.
+
+Without reflexivity (iii) can fail. In $c_0$ let $x_n=(1,\dots,1,0,0,\dots)$,
+with $n$ ones. A weak limit of a subsequence would have all its coordinates
+equal to $1$, and $(1,1,\dots)\notin c_0$.
 \end{essthm}
 
 \begin{essthm}[3]{Existence of minimisers}{weak-topologies:thm:minimiser}
 Let $X$ be a reflexive Banach space, $K\subseteq X$ non-empty, closed and
-convex, and $f\colon K\to\R$ convex and continuous. If $K$ is bounded, or
-if $f$ is coercive ($f(x)\to\infty$ as $\norm x\to\infty$ in $K$), then $f$
-attains its minimum on $K$.
+convex, and $f\colon K\to\R$ convex and continuous. Suppose that
+\begin{itemize}
+  \item $K$ is bounded, or
+  \item $f$ is \emph{coercive}: $f(x)\to\infty$ as $\norm x\to\infty$ in $K$.
+\end{itemize}
+Then $f$ attains its minimum on $K$: there is $x_\star\in K$ with
+$f(x_\star)\le f(x)$ for all $x\in K$.
 \end{essthm}
 
-\begin{essproof}[3]{The direct method}{weak-topologies:thm:minimiser}
-In the setting of \bk{weak-topologies:thm:minimiser} ($X$ reflexive, $K$
-non-empty, closed and convex, $f\colon K\to\R$ convex and continuous),
-take $x_n\in K$ with $f(x_n)\to\inf_Kf$. The sequence is bounded ($K$
-bounded, or $f$ coercive), so a subsequence converges weakly to some $x$;
-$x\in K$ by Mazur, and $f(x)\le\liminf f(x_{n_k})=\inf_Kf$ by weak lower
-semicontinuity.
+\begin{essproof}[2]{The direct method}{weak-topologies:thm:minimiser}
+Let $X$ be a reflexive Banach space, $K\subseteq X$ non-empty, closed and
+convex, and $f\colon K\to\R$ convex and continuous; let $K$ be bounded or $f$
+coercive. Take a minimising sequence: $x_n\in K$ with $f(x_n)\to\inf_Kf$.
+
+\emph{Step 1: it is bounded.} This is the boundedness of $K$, or the
+coercivity of $f$: on an unbounded sequence the values $f(x_n)$ would not stay
+bounded above.
+
+\emph{Step 2: a weak limit.} As $X$ is reflexive, a subsequence converges
+weakly, $x_{n_k}\rightharpoonup x$.
+
+\emph{Step 3: the limit is in $K$.} By Mazur's theorem, the closed convex set
+$K$ is weakly closed; so $x\in K$.
+
+\emph{Step 4: the value at the limit.} A convex continuous function is weakly
+lower semicontinuous. Hence $f(x)\le\liminf_kf(x_{n_k})=\inf_Kf$, and $f$
+attains its minimum at $x$.
 \end{essproof}
 
-\begin{essdef}[2]{Extreme point; Krein--Milman}{weak-topologies:def:extreme}
-A point $x$ of a convex set $K$ in a vector space is extreme if
-$x=ty+(1-t)z$ with $y,z\in K$ and $0<t<1$ implies $y=z=x$. (Krein--Milman)
-For a normed space $X$, a non-empty weak$^*$ compact convex subset of
-$\dual X$ (or compact convex subset of $X$) has extreme points and is the
-weak$^*$ closure (the closure) of the convex hull of them
-(\bk{weak-topologies:thm:krein-milman}).
-\end{essdef}
+\begin{essex}[2]{A point of minimal norm}{weak-topologies:par:min-norm}
+In $\ell^2$ let $y=(2^{-k})_{k\ge1}$ and
+$K=\bigl\{x:\sum_k2^{-k}x_k=1\bigr\}$, a closed convex set. The norm is convex,
+continuous and coercive, so $K$ has a point of minimal norm.
 
-\begin{essmethod}[3]{prove that a minimum exists}
-\begin{steps}
-  \item Check the space is reflexive ($\ell^p$, and $L^p(\mu)$ with $\mu$
-        $\sigma$-finite, for $1<p<\infty$; Hilbert spaces).
-  \item Check the constraint set is non-empty, closed and convex, and the
-        function convex and continuous.
-  \item Get boundedness of a minimising sequence from a bounded set or
-        coercivity, then extract a weakly convergent subsequence.
-\end{steps}
-\end{essmethod}
+It can be computed. By the Cauchy--Schwarz inequality, $1\le\norm y_2\norm x_2$
+for every $x\in K$, and $\norm y_2^2=\sum_k4^{-k}=\frac13$; so
+$\norm x_2\ge\sqrt3$. There is equality for
+\[
+  x=3y=\bigl(\tfrac32,\tfrac34,\tfrac38,\dots\bigr)\in K .
+\]
+\end{essex}
 
 \begin{esspitfall}
-\begin{tight}
-  \item Reflexivity cannot be dropped: in $c_0$, the closed convex set
-        $\{x:\sum_k2^{-k}x_k=1\}$ has no point of minimal norm
-        (\exr{weak-topologies:exr:no-nearest}).
-  \item The norm is not weakly continuous, only weakly lower
-        semicontinuous: in $\ell^p$, $1<p<\infty$, the unit vectors have
-        $e_n\rightharpoonup0$ with $\norm{e_n}=1$.
-  \item Weak$^*$ convergence is not norm convergence: in
-        $\dual{\Cont[0,1]}$, the point evaluations $\delta_{1/n}$ and
-        $\delta_0$ stay at distance $2$.
-  \item Mazur needs convexity: the unit sphere of $\ell^2$ is norm closed
-        but not weakly closed ($e_n\rightharpoonup0$).
-  \item Sequences do not describe the weak topology: in $\ell^2$, $0$ is in
-        the weak closure of $\{\sqrt n\,e_n:n\ge1\}$, but no sequence in this
-        set converges weakly to $0$
-        (p.~\pageref*{book-weak-topologies:ex:sequences}).
-  \item Strict separation needs a compact set: in $\R^2$, the closed
-        convex sets $\{t\le0\}$ and $\{s>0,\ t\ge\frac1s\}$ are disjoint,
-        at distance $0$, and not strictly separated.
-  \item Weak$^*$ compact is not weak$^*$ sequentially compact: in
-        $\dual{(\ell^\infty)}$ the functionals $x\mapsto x_n$ have no
-        weak$^*$ convergent subsequence ($\ell^\infty$ is not separable).
-  \item Weak$^*$ convergence is weaker than weak convergence: in
-        $\ell^1\cong\dual{(c_0)}$, $e_n\overset{*}{\rightharpoonup}0$, but
-        $(e_n)$ does not converge weakly.
-\end{tight}
+In each of these cases one hypothesis of the theorem on minimisers ($X$
+reflexive, $K$ non-empty, closed and convex, $f$ convex and continuous, $K$
+bounded or $f$ coercive) is missing, and there is no minimiser.
+\begin{itemize}
+  \item \emph{$X$ not reflexive.} In $c_0$, the closed convex set
+        $\{x:\sum_k2^{-k}x_k=1\}$ has no point of minimal norm: the infimum of
+        the norms is $1$, and $\norm x_\infty>1$ for every $x$ in the set.
+  \item \emph{$K$ not closed.} $f(s)=s$ on $(0,1]\subseteq\R$.
+  \item \emph{$K$ not bounded and $f$ not coercive.} $f(s)=e^{-s}$ on $\R$.
+  \item \emph{$f$ not convex.} On the closed ball of radius $2$ about $0$ in
+        $\ell^2$, let
+        $f(x)=(1-\norm x_2^2)^2+\sum_k\frac1k\abs{x_k}^2$. For the unit vectors,
+        $f(e_n)=\frac1n\to0$, but $f(x)>0$ for all $x$.
+\end{itemize}
 \end{esspitfall}
 
-\bookroom{20\baselineskip}
+\bookroom{14\baselineskip}
+\esssection{Extreme points}
+
+\begin{essdef}[2]{Extreme point}{weak-topologies:def:extreme}
+A point $x$ of a convex set $K$ is \emph{extreme} if $x=ty+(1-t)z$ with
+$y,z\in K$ and $0<t<1$ implies $y=z=x$: no segment of $K$ has $x$ strictly
+between its endpoints.
+
+\emph{Examples.} The extreme points of a closed triangle are its three
+vertices; those of a closed disc are all the points of its boundary circle;
+those of the closed unit ball of $\norm\cdot_1$ in $\R^2$ are $\pm e_1$,
+$\pm e_2$.
+
+The closed unit ball of $c_0$ has no extreme point. If $\norm x_\infty\le1$,
+some coordinate has $\abs{x_k}<\frac12$, and $x$ is the midpoint of the two
+points $x\pm\frac12e_k$ of the ball.
+\end{essdef}
+
+\begin{essthm}[2]{Krein--Milman
+(quoted)}{weak-topologies:thm:krein-milman}
+Let $X$ be a normed space.
+\begin{itemize}
+  \item A non-empty weak$^*$ compact convex subset of $\dual X$ has extreme
+        points, and it is the weak$^*$ closure of the convex hull of its extreme
+        points.
+  \item A non-empty compact convex subset of $X$ has extreme points, and it is
+        the closure of the convex hull of its extreme points.
+\end{itemize}
+
+\emph{Consequence.} The closed unit ball of the dual of a normed space is
+weak$^*$ compact (Banach--Alaoglu) and convex, so it has extreme points. The
+closed unit ball of $c_0$ has none. Therefore $c_0$ is not isometrically
+isomorphic to the dual of a normed space.
+\end{essthm}
+
 \begin{essexercises}
-\begin{tight}
-  \item \exr{weak-topologies:exr:radon-riesz}: in $\ell^2$, weak
-        convergence with convergence of norms gives norm convergence; not
-        in $c_0$ (\stars{3}).
-  \item \exr{weak-topologies:exr:sphere}: in an infinite-dimensional
-        normed space, the weak closure of the unit sphere is the closed
-        unit ball (\stars{2}).
-  \item \exr{weak-topologies:exr:no-nearest}: the closed convex set
-        $\{x\in c_0:\sum_k2^{-k}x_k=1\}$ of $c_0$ has no point of minimal
-        norm (the infimum of the norms is $1$) (\stars{2}).
-  \item \exr{weak-topologies:exr:extreme}: the extreme points of the
-        closed unit ball are: in $\ell^1$, the $\lambda e_k$ with
-        $\abs\lambda=1$; in $\ell^\infty$, the $x$ with $\abs{x_k}=1$ for
-        all $k$; in $\ell^2$, all unit vectors; in $c_0$ there are none.
+\begin{itemize}
+  \item \exr{weak-topologies:exr:sphere}: in an infinite-dimensional normed
+        space, the weak closure of the unit sphere is the closed unit ball
+        (\stars{2}).
+  \item \exr{weak-topologies:exr:radon-riesz}: in $\ell^2$, if
+        $x_n\rightharpoonup x$ and $\norm{x_n}_2\to\norm x_2$, then $x_n\to x$
+        in norm. In $c_0$ this fails: for the unit vectors,
+        $e_1+e_n\rightharpoonup e_1$, and both norms are $1$ for $n\ge2$, but
+        $\norm{(e_1+e_n)-e_1}_\infty=1$ (\stars{3}).
+  \item \exr{weak-topologies:exr:weak-continuity}: a linear functional on a
+        normed space is weakly continuous if and only if it is continuous; a
+        bounded operator $T\colon X\to Y$ is continuous for the weak topologies
+        of $X$ and $Y$ (\stars{2}).
+  \item \exr{weak-topologies:exr:no-nearest}: for $\phi\in\dual X$, $\phi\ne0$,
+        $\dist(x_0,\Ker\phi)=\abs{\phi(x_0)}/\norm\phi$; and the closed convex
+        set $\{x\in c_0:\sum_k2^{-k}x_k=1\}$ has no point of minimal norm
+        (\stars{2}).
+  \item \exr{weak-topologies:exr:extreme}: the extreme points of the closed unit
+        ball are, in $\ell^1$, the $\lambda e_k$ with $\abs\lambda=1$; in
+        $\ell^\infty$, the $x$ with $\abs{x_k}=1$ for all $k$; in $\ell^2$, all
+        unit vectors; in $c_0$ there are none (\stars{2}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
+  \item \exr{weak-topologies:exr:minkowski} (Minkowski's theorem): every point
+        of a compact convex set $K\subseteq\R^n$ is a convex combination of
+        extreme points of $K$ (\stars{2}).
+  \item \exr{weak-topologies:exr:probability}: for a compact metric space $K$,
+        the $\phi\in\dual{\Cont(K)}$ with $\phi(\ind)=1$ and $\phi(f)\ge0$ for
+        all $f\ge0$ form a weak$^*$ compact set. They are the integrals against
+        the Borel probability measures; so every sequence of Borel probability
+        measures on $K$ has a subsequence that converges in distribution
+        (\stars{2}).
   \item \exr{weak-topologies:exr:strict}: a norm is strictly convex if
-        $\norm x=\norm y=1$, $x\ne y$ imply $\norm{\frac12(x+y)}<1$. The
-        norm of $\ell^2$ is, $\norm\cdot_1$ and $\norm\cdot_\infty$ on
-        $\R^2$ are not; in a reflexive strictly convex space every
-        non-empty closed convex set has exactly one point of minimal
-        norm.
-  \item \exr{weak-topologies:exr:probability}: for a compact metric space
-        $K$, the $\phi\in\dual{\Cont(K)}$ with $\phi(\ind)=1$ and
-        $\phi(f)\ge0$ for $f\ge0$ (the integrals against Borel probability
-        measures) form a weak$^*$ compact set; so every sequence of Borel
-        probability measures on $K$ has a subsequence converging in
-        distribution.
-\end{tight}
+        $\norm x=\norm y=1$ and $x\ne y$ imply $\norm{\frac12(x+y)}<1$. The norm
+        of $\ell^2$ is strictly convex; $\norm\cdot_1$ and $\norm\cdot_\infty$
+        on $\R^2$ are not. In a reflexive strictly convex space, every non-empty
+        closed convex set has exactly one point of minimal norm (\stars{2}).
+  \item \exr{weak-topologies:exr:range-adjoint}: for $T\in\Lin(X,Y)$ with the
+        adjoint $T\tp\psi=\psi\circ T$, the weak$^*$ closure of $\Ran T\tp$ is
+        the annihilator
+        $(\Ker T)^\perp=\{\phi\in\dual X:\phi=0\text{ on }\Ker T\}$
+        (\stars{1}).
+\end{itemize}
 \end{essexercises}
