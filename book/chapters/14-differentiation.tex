@@ -143,7 +143,7 @@ $f'(x)h$ and the remainder for $X=Y=\R$.}
   \draw[<->] (1.5,-0.62) -- (3.5,-0.62) node[midway, below] {$h$};
   \node[above left] at (1.5,0.9625) {$f(x)$};
   \draw[very thick, bookpitfall] (3.5,2.4625) -- (3.5,3.4625);
-  \node[bookpitfall, right] at (3.53,3.02) {$r(h)$};
+  \node[bookpitfall, right, inner sep=2pt] at (3.53,3.22) {$r(h)$};
   \draw[decorate, decoration={brace, amplitude=4pt, mirror}]
     (3.58,0.9625) -- (3.58,2.4625);
   \node[right] at (3.68,1.71) {$f'(x)h$};
@@ -444,12 +444,14 @@ differentiable at the origin
   \draw[->] (-1.12,0) -- (1.16,0) node[below] {$x$};
   \draw[->] (0,-0.5) -- (0,1.36) node[left] {$y$};
   \fill (0,0) circle (1.6pt);
-  \node[below left] at (0,0) {$0$};
-  \node[bookexample!80!black, fill=white, inner sep=1.5pt] at (0.52,1.08)
+  \node[right, inner sep=2pt] at (0,-0.24) {$0$};
+  \node[bookexample!80!black, inner sep=1.5pt] (reg) at (0.5,1.08)
     {$f\ge\frac14$};
+  \draw[bookexample!80!black, thin, ->] (reg.east) -- (0.8,1.08);
   \node[bookexample!80!black, right] at (1.06,1.0) {$y=x^4$:\ $f=\frac12$};
   \node[bookaccent, right] at (1.06,0.37) {$y=0.35\,x$};
   \node[bookaccent, right] at (1.06,-0.37) {$y=-0.35\,x$};
+  \node[bookaccent, right, inner sep=2pt] at (0.39,-0.42) {$y=-1.2\,x$};
   \node[bookaccent, anchor=south] at (1.0,1.27) {$y=1.2\,x$};
 \end{tikzpicture}
 \captionof{figure}{Why $f(x,y)=x^4y/(x^8+y^2)$ is Gateaux but not Fréchet
@@ -873,8 +875,8 @@ the intermediate value $x_l$ (\cref{differentiation:fig:backprop}).
   \node[val] (x0) at (0,0) {$x_0$};
   \node[val] (x1) at (3.2,0) {$x_1$};
   \node (d) at (5.6,0) {$\cdots$};
-  \node[val] (xL) at (8.0,0) {$x_L$};
-  \node[val] (l) at (11.2,0) {$\ell(x_L)$};
+  \node[val] (xL) at (8.9,0) {$x_L$};
+  \node[val] (l) at (12.1,0) {$\ell(x_L)$};
   \draw[->, thick, bookaccent] (x0) -- node[above] {$f_1$} (x1);
   \draw[->, thick, bookaccent] (x1) -- (d);
   \draw[->, thick, bookaccent] (d) -- node[above] {$f_L$} (xL);
@@ -882,7 +884,7 @@ the intermediate value $x_l$ (\cref{differentiation:fig:backprop}).
   \node[val] (g0) at (0,-1.7) {$g_0$};
   \node[val] (g1) at (3.2,-1.7) {$g_1$};
   \node (e) at (5.6,-1.7) {$\cdots$};
-  \node[val] (gL) at (8.0,-1.7) {$g_L$};
+  \node[val] (gL) at (8.9,-1.7) {$g_L$};
   \draw[->, thick, bookpitfall] (g1) -- node[below] {$f_1'(x_0)^*$} (g0);
   \draw[->, thick, bookpitfall] (e) -- (g1);
   \draw[->, thick, bookpitfall] (gL) -- node[below] {$f_L'(x_{L-1})^*$} (e);
@@ -907,7 +909,9 @@ respect to the input.}
 Each backward step applies one adjoint (in coordinates, a transposed
 Jacobian matrix) to one vector. For the usual layers this costs about as much as
 evaluating the layer, so the whole gradient costs a small multiple of one
-evaluation of the network, whatever the dimension of $x$.
+evaluation of the network, whatever the dimension of $x$. (Nocedal and Wright,
+\emph{Numerical Optimization}, Section~8.2, count at most four or five times
+the arithmetic of one evaluation.)
 
 To find the gradient in \emph{forward mode}, that is, from the input to the
 output, one would instead propagate
@@ -1382,7 +1386,7 @@ A point $x$ is a fixed point of $\Phi_y$ exactly when $f(x)=y$. By
 So $\Phi_y$ maps $\cball0r$ into itself (even into the open ball $\ball0r$)
 and is a contraction with constant $\frac12$. The closed ball $\cball0r$ of
 the Banach space $X$ is a complete metric space; by Banach's fixed point
-theorem, $\Phi_y$ has exactly one fixed point in it. Thus, for every $y$
+theorem (\topobook{}, Theorem~10.1), $\Phi_y$ has exactly one fixed point in it. Thus, for every $y$
 with $\norm y<r/2$, the equation $f(x)=y$ has exactly one solution
 $x=g(y)$ in $\cball0r$, and $\norm{g(y)}<r$. Let
 \[
@@ -1478,7 +1482,7 @@ The exact solution in $[-\frac14,\frac14]$ is
 $g(0.1)=\frac{-1+\sqrt{1.4}}2\approx0.09161$. The formula of the theorem
 gives $g'(y)=1/f'(g(y))=1/(1+2g(y))$, for instance $g'(0)=1$. The other
 solution of $x+x^2=0.1$, about $-1.092$, lies outside $V$: the theorem is
-local.
+local (\cref{differentiation:fig:inverse}, left).
 \end{example*}
 
 \medskip\noindent\begin{minipage}{\linewidth}
@@ -1736,23 +1740,30 @@ not meet it: there the circle is not the graph of a function of $x$.}
 
 \begin{mlthread}[Automatic differentiation]
 The automatic differentiation of the deep learning frameworks is
-\cref{differentiation:thm:chain} evaluated in reverse mode: the forward pass records the intermediate values $x_l$, and the
+\cref{differentiation:thm:chain} evaluated in reverse mode: the forward pass
+records the intermediate values $x_l$, and the
 backward pass applies the adjoints $f_l'(x_{l-1})^*$, the
 ``vector--Jacobian products'', in reverse order.
 
 The adjoint formulation also
 handles layers that are not given by explicit formulas. A layer defined
-implicitly by an equation $F(x,y)=0$, such as an equilibrium (deep
-equilibrium models) or the solution of an optimisation problem (differentiable
-optimisation layers), has derivative $-(\partial_yF)^{-1}\partial_xF$ by the
+implicitly by an equation $F(x,y)=0$ has derivative
+$-(\partial_yF)^{-1}\partial_xF$ by the
 implicit function theorem, where $\partial_yF$ is invertible, and its
-vector--Jacobian product requires one linear solve with $(\partial_yF)^*$. For a layer defined by an ordinary
-differential equation (neural ODEs), the adjoint is computed by solving a
+vector--Jacobian product requires one linear solve with $(\partial_yF)^*$. The
+equation may describe an equilibrium (deep equilibrium models: S.~Bai,
+J.~Z.~Kolter and V.~Koltun, NeurIPS 2019) or the solution of an optimisation
+problem (A.~Agrawal et al., \emph{Differentiable convex optimization layers},
+NeurIPS 2019).
+
+For a layer defined by an ordinary differential equation (neural ODEs:
+R.~T.~Q.~Chen et al., NeurIPS 2018), the adjoint is computed by solving a
 second, ``adjoint'' differential equation backwards in time, which is the
 costate equation of optimal control (\cref{ch:optimal-control}).
 
-The choice of inner product hidden in a gradient is also a modelling choice: the natural
-gradient replaces the Euclidean inner product on parameters by the one of the
+The choice of inner product hidden in a gradient is also a modelling choice:
+the natural gradient (S.~Amari, \emph{Neural Comput.}~10, 1998)
+replaces the Euclidean inner product on parameters by the one of the
 Fisher information matrix $M$ at the current point. When $M$ is invertible, this
 amounts to preconditioning by $M^{-1}$
 (\cref{differentiation:prop:M-gradient}).
@@ -1762,14 +1773,16 @@ amounts to preconditioning by $M^{-1}$
 \begin{sources}
 \textbf{Sasane.} His Section~3.1: the derivative (Examples~3.1, 3.2 for linear
 maps and a quadratic integral functional), uniqueness of the derivative
-(Theorem~3.1), continuity of differentiable maps (Exercise~3.2)
-and the chain rule (Exercise~3.4). He uses only the first
+(Theorem~3.1), continuity of differentiable maps (Exercise~3.2), and the chain
+rule for the restriction to a line, with the consequence that a real function on
+$X$ with zero derivative is constant (Exercise~3.4). He uses only the first
 derivative; the mean value inequality, higher derivatives and the inverse
 function theorem are not in his book.
 
 \textbf{MA305 notes.} Chapter~1: normed spaces, continuity and $\Lin(X,Y)$
-(Sections~1.2--1.3, Theorems~1.3.1, 1.3.2) and the derivative (Section~1.4,
-Theorem~1.4.1, with the squaring map and integral functionals as examples).
+(Sections~1.2--1.3, Theorems~1.3.1, 1.3.2) and the derivative (Section~1.4.1:
+uniqueness is Theorem~1.4.1, the examples are the squaring map and bounded
+linear maps, and Exercise~2 is the functional $x\mapsto\int_a^bx(t)\,dt$).
 
 \textbf{Bowers \& Kalton} and \textbf{Jacob \& Evans} do not treat
 differentiation in normed spaces in these volumes.
