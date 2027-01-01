@@ -17,8 +17,9 @@ $\norm K$ or $-\norm K$ is an eigenvalue of $K$.
 
 \emph{Reason.} As $\norm K=\sup_{\norm x=1}\abs{\inner{Kx}x}$, there are unit
 vectors $x_n$ with $\inner{Kx_n}{x_n}\to\lambda$ and $\lambda=\pm\norm K$. Then
-$Kx_n-\lambda x_n\to0$. By compactness, $(Kx_n)$ converges along a subsequence;
-so $(x_n)$ does too, and the limit is an eigenvector.
+$Kx_n-\lambda x_n\to0$. By compactness, $(Kx_n)$ converges along a subsequence.
+As $\lambda\ne0$, $(x_n)$ converges along it too, and the limit, a unit vector,
+is an eigenvector for $\lambda$.
 
 \emph{Example.} For $Kx=(2x_1+x_2,\,x_1+2x_2)$ on $\R^2$ and
 $x=(\cos\theta,\sin\theta)$, $\inner{Kx}x=2+\sin2\theta$. The maximum $3$ is
@@ -234,8 +235,8 @@ this space.
 \emph{Example.} For the diagonal operator on $\ell^2$ with the entries
 $\frac1k$, rank $n$ gives the error $\frac1{n+1}$ and no better.
 
-\emph{For matrices} the truncation is also a best approximation in the Frobenius
-norm, with the error $(\sum_{k>n}\sigma_k^2)^{1/2}$
+\emph{For real matrices} the truncation is also a best approximation in the
+Frobenius norm, with the error $(\sum_{k>n}\sigma_k^2)^{1/2}$
 (\bk{spectral-theorem:prop:pca}).
 \end{essthm}
 
@@ -381,10 +382,12 @@ continuous and the support of $\mu$ is $E$, $k_N(s,s)\ge0$; hence
 \[
   \sum_{n\le N}\lambda_ne_n(s)^2\le k(s,s) .
 \]
-\emph{Step 3: one point $s$ fixed.} By the Cauchy--Schwarz inequality,
-$\sum_n\lambda_ne_n(s)e_n(t)$ converges uniformly in $t$. Its sum and $k(s,t)$
-are continuous in $t$ and have the same integral against every $f\in L^2(\mu)$;
-so they are equal for all $t$.
+\emph{Step 3: one point $s$ fixed.} By the Cauchy--Schwarz inequality and
+Step~2, $\sum_n\lambda_ne_n(s)e_n(t)$ converges uniformly in $t$. Its sum and
+$k(s,t)$ are continuous in $t$, and both have the integral
+$(T_kf)(s)=\sum_n\lambda_n\inner f{e_n}e_n(s)$ against every $f\in L^2(\mu)$. So
+they are equal for almost all $t$ and, as the support of $\mu$ is $E$, for all
+$t$.
 
 \emph{Step 4: uniformly in $(s,t)$.} For $t=s$ the series has continuous terms
 $\ge0$ and the continuous sum $k(s,s)$. By Dini's theorem it converges
@@ -425,8 +428,9 @@ $\sqrt{\lambda_n}\,e_n$ are an orthonormal basis of $H_k$.
 $\sqrt{\lambda_n}$; the norm penalises the eigenfunctions with small
 eigenvalues.}
 
-\emph{Example.} For $\min(s,t)$ on $[0,1]$, the function $s\mapsto s=k(s,1)$ has
-$\norm f_{H_k}^2=k(1,1)=1$. The constant $1$ is not in $H_k$: it has
+\emph{Example.} Let $k(s,t)=\min(s,t)$ on $[0,1]$ with Lebesgue measure. The
+function $f(s)=s=k(s,1)$ is in $H_k$, with $\norm f_{H_k}^2=k(1,1)=1$. The
+constant function $1$ is not in $H_k$: its coefficients satisfy
 $a_n^2/\lambda_n=2$ for all $n$.
 \end{essthm}
 
@@ -448,9 +452,10 @@ $(T_kf)(s)=\int_a^bk(s,t)f(t)\,dt$ on $L^2[a,b]$}
 \begin{steps}
   \item Check that $k\in L^2([a,b]^2)$, so that $T_k$ is compact, and that
         $k(s,t)=\overline{k(t,s)}$, so that $T_k$ is self-adjoint.
-  \item Differentiate the equation $T_kf=\lambda f$ until the integral
-        disappears. This gives a differential equation; the integral equation
-        and its first derivative give the boundary conditions.
+  \item If $k$ has a simple formula on each side of the diagonal $s=t$, as
+        $\min(s,t)$ has, differentiate the equation $T_kf=\lambda f$ until the
+        integral disappears. This gives a differential equation; the integral
+        equation and its first derivative give the boundary conditions.
   \item Solve this problem: it has non-zero solutions only for certain
         $\lambda$.
   \item Normalise the eigenfunctions in $L^2[a,b]$ and write the expansions.

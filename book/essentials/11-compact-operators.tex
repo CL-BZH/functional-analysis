@@ -69,9 +69,11 @@ operators}{compact-operators:prop:integral-hs}
         \emph{Hilbert--Schmidt} operator.
 \end{enumerate}
 \emph{Reasons.} (i) The image of the unit ball is bounded and equicontinuous
-(Arzelà--Ascoli). (ii) $T$ is the norm limit of the finite-rank operators
-$x\mapsto\sum_{k\le n}\inner x{e_k}Te_k$, because the error is at most
-$(\sum_{k>n}\norm{Te_k}^2)^{1/2}$.
+(Arzelà--Ascoli).
+
+(ii) Only countably many $Te_k$ are not $0$; number them. $T$ is the norm limit
+of the finite-rank operators $x\mapsto\sum_{k\le n}\inner x{e_k}Te_k$, because
+the error is at most $(\sum_{k>n}\norm{Te_k}^2)^{1/2}$.
 \end{essthm}
 
 \begin{essex}[2]{Compact and non-compact
@@ -101,8 +103,8 @@ $T\in\mathcal K(X,Y)$.
   \item If $X$ is a Hilbert space, $\norm{Te_n}\to0$ for every orthonormal
         sequence $(e_n)$ in $X$.
 \end{enumerate}
-\inwords{an equation $Tx=y$ with a compact $T$ is ill-posed: small changes of
-$y$ can change $x$ by a large amount.}
+\inwords{an equation $Tx=y$ with a compact $T$ on an infinite-dimensional space
+is ill-posed: small changes of $y$ can change $x$ by a large amount.}
 \end{essthm}
 
 \begin{essthm}[2]{Finite-rank approximation in Hilbert
@@ -160,6 +162,18 @@ Let $K$ be a compact operator on a Banach space $X$, and $S=I-K$.
 implies existence for every $y$.}
 \end{essthm}
 
+\begin{essex}[2]{Uniqueness gives existence}{compact-operators:par:uniqueness}
+The Volterra operator $(Vf)(s)=\int_0^sf(t)\,dt$ is compact on $\Cont[0,1]$. If
+$f=Vf$, then $f'=f$ and $f(0)=0$, so $f=0$: the operator $I-V$ is injective.
+
+Therefore, by the Fredholm alternative, the equation
+\[
+  f(s)-\int_0^sf(t)\,dt=g(s),\qquad s\in[0,1],
+\]
+has exactly one solution $f\in\Cont[0,1]$ for every $g\in\Cont[0,1]$. For $g=1$
+it is $f(s)=e^s$.
+\end{essex}
+
 \bookroom{20\baselineskip}
 \begin{essproof}[2]{Use $x=Sx+Kx$ and compactness}{compact-operators:thm:riesz}
 Let $K$ be a compact operator on a Banach space $X$, and $S=I-K$.
@@ -174,28 +188,21 @@ $x_n\in N$ with $Sx_n\to0$ and, after passing to a subsequence, $Kx_n\to y$.
 Then $x_n=Sx_n+Kx_n\to y$, so $y\in N$, $\norm y=1$ and $Sy=0$: impossible. So
 $S$ is bounded below on $N$, and its range is closed.
 
-\emph{(iii) Injective implies surjective.} Otherwise the closed subspaces
-$X_n=S^n(X)$ would decrease strictly. By Riesz's lemma there would be unit
-vectors $x_n\in X_n$ at distance at least $\frac12$ from $X_{n+1}$. For $m>n$,
+\emph{(iii) Injective implies surjective.} If $S$ were injective and not
+surjective, the closed subspaces $X_n=S^n(X)$ would decrease strictly. By
+Riesz's lemma there would be unit vectors $x_n\in X_n$ at distance at least
+$\frac12$ from $X_{n+1}$. For $m>n$,
 \[
   Kx_n-Kx_m=x_n-(Sx_n+x_m-Sx_m)\qquad\text{with}\qquad
   Sx_n+x_m-Sx_m\in X_{n+1} ,
 \]
-so $\norm{Kx_n-Kx_m}\ge\frac12$, against the compactness of $K$. For the
-converse one uses the increasing subspaces $\Ker S^n$ in the same way.
+so $\norm{Kx_n-Kx_m}\ge\frac12$, against the compactness of $K$.
+
+\emph{(iii) Surjective implies injective.} With the increasing subspaces
+$\Ker S^n$ in place of $X_n$, the same estimate shows that
+$\Ker S^n=\Ker S^{n+1}$ for some $n$. Let $Sx=0$. As $S^n$ is surjective,
+$x=S^ny$ for some $y$. Then $S^{n+1}y=Sx=0$, so $x=S^ny=0$.
 \end{essproof}
-
-\begin{essex}[2]{Uniqueness gives existence}{compact-operators:par:uniqueness}
-The Volterra operator $(Vf)(s)=\int_0^sf(t)\,dt$ is compact on $\Cont[0,1]$. If
-$f=Vf$, then $f'=f$ and $f(0)=0$, so $f=0$: the operator $I-V$ is injective.
-
-Therefore, by the Fredholm alternative, the equation
-\[
-  f(s)-\int_0^sf(t)\,dt=g(s),\qquad s\in[0,1],
-\]
-has exactly one solution $f\in\Cont[0,1]$ for every $g\in\Cont[0,1]$. For $g=1$
-it is $f(s)=e^s$.
-\end{essex}
 
 \begin{essthm}[3]{Rank--nullity for $I-K$}{compact-operators:thm:index}
 Let $K$ be a compact operator on a Banach space $X$, and $K\tp$ its adjoint on
@@ -351,9 +358,10 @@ $\mu\ne0$}
         finite-rank operators.
   \item Solve the homogeneous equation $f=\mu Kf$. If $f=0$ is its only
         solution, the equation has exactly one solution for every $g$.
-  \item Otherwise solve the adjoint homogeneous equation. The equation is
-        solvable if and only if $g$ is annihilated by its solutions; on
-        $L^2[a,b]$: if and only if $g$ is orthogonal to the solutions $h$ of
+  \item Otherwise solve the adjoint homogeneous equation $\phi=\mu K\tp\phi$.
+        The equation $f-\mu Kf=g$ is solvable if and only if $\phi(g)=0$ for all
+        its solutions $\phi$. On $L^2[a,b]$ this means: if and only if $g$ is
+        orthogonal to the solutions $h$ of
         $h(s)=\int_a^b\overline{\mu k(t,s)}\,h(t)\,dt$.
   \item Add to one solution all the solutions of the homogeneous equation.
 \end{steps}

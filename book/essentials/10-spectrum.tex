@@ -229,9 +229,14 @@ value $0$ at $0$. So the series converges on this disc, not only for
 $\abs z<1/\norm a$.
 
 \emph{Step 3: $\limsup_n\norm{a^n}^{1/n}\le r(a)$.} Let $\abs\mu>r(a)$. For
-every $\phi$ the numbers $\phi(a^n/\mu^{n+1})$ are bounded. Therefore, by the
-uniform boundedness principle, $\norm{a^n}\le C\abs\mu^{n+1}$ for some $C$ and
-all $n$, and $\limsup_n\norm{a^n}^{1/n}\le\abs\mu$.
+every $\phi$ the numbers $\phi(a^n/\mu^{n+1})$, the terms of a convergent
+series, are bounded. Therefore, by the uniform boundedness principle,
+$\norm{a^n}\le C\abs\mu^{n+1}$ for some $C$ and all $n$, and
+$\limsup_n\norm{a^n}^{1/n}\le\abs\mu$.
+
+\emph{Conclusion.} $\limsup_n\norm{a^n}^{1/n}\le r(a)
+\le\inf_n\norm{a^n}^{1/n}\le\liminf_n\norm{a^n}^{1/n}$. So the limit exists, and
+it is equal to $r(a)$ and to the infimum.
 \end{essproof}
 
 \bookroom{11\baselineskip}
@@ -403,7 +408,7 @@ $\sigma(T)=\sigma(T\tp)=\{i,2\}$ and $\sigma(T^*)=\{-i,2\}$.
 \end{essex}
 
 \bookroom{15\baselineskip}
-\begin{essex}[1]{Which part of the spectrum?}{spectrum:ex:operators}
+\begin{essex}[1]{Which part of the spectrum?}{spectrum:par:parts-table}
 Let $L$ and $R$ be the left and the right shift on $\ell^2$, $D$ the diagonal
 operator on $\ell^2$ with the entries $\frac1k$, and $(Vf)(s)=\int_0^sf(t)\,dt$
 on $\Cont[0,1]$. The table says how $\lambda I-T$ fails to be invertible.
@@ -483,11 +488,17 @@ invertible.
 
 \emph{Self-adjoint: $\sigma(T)\subseteq[m,M]$.} For $\lambda\notin[m,M]$ there
 is $c>0$ with $\norm{(\lambda I-T)x}\ge\abs{\lambda-\inner{Tx}x}\ge c$ for all
-unit vectors $x$. So $\lambda$ is not an approximate eigenvalue.
+unit vectors $x$. So $\lambda$ is not an approximate eigenvalue; as $T$ is
+normal, $\lambda\notin\sigma(T)$.
 
 \emph{Self-adjoint: $m\in\sigma(T)$.} The operator $A=T-mI$ is positive, and
-there are unit vectors $x_n$ with $\inner{Ax_n}{x_n}\to0$. By the
-Cauchy--Schwarz inequality for $A$, $Ax_n\to0$. For $M$ use $MI-T$.
+there are unit vectors $x_n$ with $\inner{Ax_n}{x_n}\to0$. The Cauchy--Schwarz
+inequality for the positive operator $A$ gives
+\[
+  \norm{Ax_n}^2\le\inner{Ax_n}{x_n}^{1/2}\,\inner{A(Ax_n)}{Ax_n}^{1/2}
+  \le\inner{Ax_n}{x_n}^{1/2}\,\norm A^{3/2}\to0 .
+\]
+So $m$ is an approximate eigenvalue of $T$. For $M$ use $MI-T$.
 
 \emph{Unitary.} $\norm T=\norm{T^{-1}}=1$. So every $\lambda\in\sigma(T)$ has
 $\abs\lambda\le1$ and $\abs{\lambda^{-1}}\le1$.
@@ -561,7 +572,11 @@ invertible exactly when it vanishes at no point.}
 \begin{essproof}[1]{Maximal ideals and
 Gelfand--Mazur}{spectrum:thm:characters}
 Let $\mathcal A$ be a complex commutative unital Banach algebra and
-$\lambda\in\sigma(a)$. We construct a character $\chi$ with $\chi(a)=\lambda$.
+$a\in\mathcal A$. For every character $\chi$, $\chi(a)\in\sigma(a)$: the element
+$\chi(a)1-a$ is in the kernel of $\chi$, which contains no invertible element.
+
+Conversely, let $\lambda\in\sigma(a)$. We construct a character $\chi$ with
+$\chi(a)=\lambda$.
 
 \emph{Step 1: a maximal ideal.} The multiples of $\lambda1-a$ form an ideal that
 does not contain $1$. By Zorn's lemma it is contained in a maximal ideal

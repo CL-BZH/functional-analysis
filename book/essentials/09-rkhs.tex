@@ -17,7 +17,8 @@ Let $E$ be a non-empty set. A function $k\colon E\times E\to\R$ is a
   \qquad\text{for all }n\in\N,\ x_1,\dots,x_n\in E,\ c_1,\dots,c_n\in\R .
 \]
 In other words, every \emph{Gram matrix} $K=[k(x_i,x_j)]_{i,j}$ is positive
-semidefinite. The value $0$ is allowed for coefficients that are not all $0$.
+semidefinite. The points $x_i$ need not be distinct, and the value $0$ is
+allowed for coefficients that are not all $0$.
 
 \emph{Example.} For $k(s,t)=\min(s,t)$ on $[0,\infty)$ and the points $1,2,3$,
 \[
@@ -261,7 +262,9 @@ $f=\sum_ia_ik_{x_i}$ and $g=\sum_jb_jk_{y_j}$ let
 \]
 The last two forms show that the number depends only on the functions $f$ and
 $g$, not on the way they are written. With $g=k_x$ we get $\inner f{k_x}=f(x)$.
-By the Cauchy--Schwarz inequality, $f(x)^2\le\inner ff\,k(x,x)$; so
+
+As $k$ is a positive definite kernel, $\inner ff\ge0$. So the Cauchy--Schwarz
+inequality holds: $f(x)^2=\inner f{k_x}^2\le\inner ff\,k(x,x)$. Hence
 $\inner ff=0$ only for $f=0$.
 
 \emph{Step 2: completion.} Let $F$ be the completion of $H_0$. The map that
@@ -271,8 +274,9 @@ of $F$, is a Hilbert space of functions with the reproducing kernel $k$.
 
 \emph{Step 3: uniqueness.} An RKHS $H$ with the kernel $k$ contains $H_0$ as a
 dense subspace, with the same inner product. An element of $H$ is the limit in
-$H$ of a sequence of $H_0$; the sequence converges also in $H_k$, and both
-limits are its pointwise limit. So $H\subseteq H_k$ with the same norm. The same
+$H$ of a sequence of $H_0$. This is a Cauchy sequence for the norm of $H_0$, so
+it converges also in the complete space $H_k$, and both limits are its pointwise
+limit. Therefore $H\subseteq H_k$ with the same norm. The same
 argument with $H$ and $H_k$ exchanged gives $H_k\subseteq H$; hence $H=H_k$.
 \end{essproof}
 
@@ -377,11 +381,11 @@ attains its minimum on $H$.
         $J(f)=-s+\frac s2=-\frac s2$. So $J$ is not bounded below, and there is
         no minimiser.
   \item \emph{``Every minimiser'' needs a strictly increasing penalty.} For
-        $\Omega$ constant, adding to a minimiser a function $g\ne0$ orthogonal
-        to $k_{x_1},\dots,k_{x_n}$ changes no value $f(x_i)$, and gives another
-        minimiser. For $\Omega$ increasing in the wide sense, one only knows
-        that \emph{some} minimiser is a combination of the $k_{x_i}$, if there
-        is a minimiser.
+        $\Omega$ constant, adding to a minimiser $f$ a function $g\ne0$
+        orthogonal to $k_{x_1},\dots,k_{x_n}$, if there is one, changes no value
+        $f(x_i)$ and gives another minimiser. For $\Omega$ increasing in the
+        wide sense, one only knows that \emph{some} minimiser is a combination
+        of the $k_{x_i}$, if there is a minimiser.
   \item \emph{The coefficients $\alpha_i$ need not be unique.} They are not when
         the functions $k_{x_i}$ are linearly dependent, for instance if
         $x_1=x_2$.
