@@ -68,47 +68,63 @@ impossible, since all $y_k=2^{-k}$ are non-zero.
 % ---------------------------------------------------------------------
 \solution{weak-topologies:exr:extreme}
 Write $B$ for the closed unit ball. In each case an extreme point $x$ has
-$\norm x=1$: if $\norm x<1$ and $u\ne0$ is small, $x=\frac12(x+u)+\frac12(x-u)$
-with $x\pm u\in B$. We also use that the extreme points of the closed unit
-disc of $\K$ are the $\lambda$ with $\abs\lambda=1$ (for $\K=\R$, the points
-$\pm1$).
+$\norm x=1$: if $\norm x<1$ and $u\ne0$ has $\norm u\le1-\norm x$, then
+$x=\frac12(x+u)+\frac12(x-u)$ with $x\pm u\in B$ and $x+u\ne x-u$.
+
+We also use that the numbers $\lambda\in\K$ with $\abs\lambda=1$ are extreme
+points of the closed unit disc of $\K$ (for $\K=\R$, of $[-1,1]$). Let
+$\lambda=ty+(1-t)z$ with $\abs y,\abs z\le1$ and $0<t<1$. Expanding the
+squares,
+\[
+  1=\abs{ty+(1-t)z}^2=t\abs y^2+(1-t)\abs z^2-t(1-t)\abs{y-z}^2
+  \le1-t(1-t)\abs{y-z}^2 ,
+\]
+so $y=z$, and then $\lambda=y=z$.
 
 \emph{$\ell^1$: the $\lambda e_k$ with $\abs\lambda=1$.} Let $\norm x_1=1$
 with at least two non-zero coordinates, one of them $x_j$. Then
 $s=\abs{x_j}\in(0,1)$; let $u=x_je_j/s$ and
 $v=(x-x_je_j)/(1-s)$. Both have norm $1$,
-$u\ne v$ and $x=su+(1-s)v$; so $x$ is not extreme. Conversely, if
+$u\ne v$ (the $j$-th coordinate of $v$ is $0$, that of $u$ is not) and
+$x=su+(1-s)v$; so $x$ is not extreme.
+
+Conversely, if
 $\lambda e_k=ty+(1-t)z$ with $y,z\in B$ and $0<t<1$, then $\lambda=ty_k+
 (1-t)z_k$ with $\abs{y_k},\abs{z_k}\le1$, so $y_k=z_k=\lambda$ by extremality
 in the disc; then $\norm y_1\le1$ forces $y_j=0$ for $j\ne k$, and similarly
 for $z$.
 
-\emph{$\ell^\infty$: the $x$ with $\abs{x_k}=1$ for every $k$.} If
-$\abs{x_k}<1$ for some $k$, then $x\pm\delta e_k\in B$ for small $\delta>0$.
-If $\abs{x_k}=1$ for all $k$ and $x=ty+(1-t)z$, each coordinate gives
-$y_k=z_k=x_k$.
+\emph{$\ell^\infty$: the $x$ with $\abs{x_k}=1$ for every $k$.} If $x\in B$
+and $\abs{x_k}<1$ for some $k$, then $x\pm\delta e_k\in B$ for
+$\delta=1-\abs{x_k}>0$, and $x$ is the midpoint of these two points.
+If $\abs{x_k}=1$ for all $k$ and $x=ty+(1-t)z$ with $y,z\in B$ and $0<t<1$,
+each coordinate is an extreme point of the disc, and gives $y_k=z_k=x_k$.
 
 \emph{$c_0$: none.} If $x\in B$, then $x_k\to0$, so some $\abs{x_k}<\frac12$,
 and $x\pm\frac12e_k\in B$.
 
 \emph{$\ell^2$: all unit vectors.} In $\ell^2$,
 $\norm{ty+(1-t)z}_2^2=t\norm y_2^2+(1-t)\norm z_2^2-t(1-t)\norm{y-z}_2^2$
-(expand both sides). If $\norm x=1$ and $x=ty+(1-t)z$ with $y,z\in B$, the
-right side is at most $1-t(1-t)\norm{y-z}^2$, so $y=z$.
+(expand both sides). If $\norm x_2=1$ and $x=ty+(1-t)z$ with $y,z\in B$ and
+$0<t<1$, the right side is at most $1-t(1-t)\norm{y-z}_2^2$, so $y=z$, and
+$x=y=z$.
 
 % ---------------------------------------------------------------------
 \solution{weak-topologies:exr:minkowski}
-We prove by induction on $n$ that every point of a compact convex
-$K\subseteq\R^n$ is a convex combination of extreme points of $K$. For
-$n=0$, $K$ is a point. For $n=1$, $K=[a,b]$, whose extreme points are $a$
+We prove by induction on $n$ that every point of a non-empty compact convex
+$K\subseteq\R^n$ is a convex combination of extreme points of $K$ (if $K$ is
+empty there is nothing to prove). For
+$n=1$, $K=[a,b]$ with $a\le b$, whose extreme points are $a$
 and $b$. Let $n\ge2$ and $x\in K$.
 
 \emph{Case 1: $x$ is a boundary point of $K$ in $\R^n$.} Choose $x_k\notin K$
 with $x_k\to x$. By Theorem~\ref*{book-weak-topologies:thm:separation}~(ii)
 there are $\phi_k\in\dual{(\R^n)}$, of norm $1$ for the Euclidean norm, with
 $\phi_k(x_k)>\max_K\phi_k$. A subsequence converges to some $\phi$ of norm
-$1$ (the unit sphere of $\R^n$ is compact), and in the limit
-$\phi(x)\ge\max_K\phi$. Let $H=\{y:\phi(y)=\phi(x)\}$, a hyperplane, so that
+$1$ (the unit sphere of $\dual{(\R^n)}$, a space of dimension $n$, is
+compact). For every $y\in K$, $\phi_k(x_k)>\phi_k(y)$ for all $k$; in the
+limit, $\phi(x)\ge\phi(y)$. So
+$\phi(x)=\max_K\phi$. Let $H=\{y:\phi(y)=\phi(x)\}$, a hyperplane, so that
 $K\cap H$ is a compact convex subset of a space isomorphic to $\R^{n-1}$ (by
 an affine map, which preserves convex combinations and extreme points). By
 induction, $x$ is a convex combination of extreme points of $K\cap H$. These
@@ -157,7 +173,9 @@ $1$.
 
 Let $K$ be convex with two distinct points $x\ne y$ of minimal norm $d$.
 Then $d>0$ (otherwise $x=y=0$), and $\frac12(x+y)\in K$ has norm
-$d\norm{\frac12(x/d+y/d)}<d$ by strict convexity, a contradiction. In a
+$d\norm{\frac12(x/d+y/d)}<d$ by strict convexity, a contradiction.
+
+In a
 reflexive space, $f=\norm\cdot$ is convex, continuous and coercive, so it
 attains its minimum on a non-empty closed convex set
 (Theorem~\ref*{book-weak-topologies:thm:minimiser}); with strict convexity the
