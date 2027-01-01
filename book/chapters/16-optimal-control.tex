@@ -30,9 +30,10 @@ You will learn:
   \item dynamic programming, the Hamilton--Jacobi--Bellman equation and its
         links with reinforcement learning.
 \end{itemize}
-\prerequisites{\cref{ch:operators,ch:inner-products,ch:differentiation,%
-ch:optimisation}; the Picard--Lindelöf theorem and the Bellman equation
-(\topobook{}, Chapter~10).}
+\prerequisites{\cref{ch:operators,ch:inner-products,ch:hilbert-operators,%
+ch:differentiation,ch:optimisation}; the Picard--Lindelöf theorem and the
+Bellman equation (\topobook{}, Theorems~10.11 and~10.9); the Cayley--Hamilton
+theorem (\linalgbook{}, Theorem~7.5).}
 \end{chapterintro}
 
 
@@ -100,7 +101,7 @@ $x(t)=e^{tA}y(t)$: the formula.
 For a control $u\in L^2([0,T],\R^m)$, which need not be continuous, we
 \emph{define} the solution by the formula. Then $y$ is absolutely
 continuous with $y'=e^{-tA}Bu$ almost everywhere (\measurebook{},
-Chapter~10), and the equation $x'=Ax+Bu$ holds almost everywhere.
+Theorem~10.31), and the equation $x'=Ax+Bu$ holds almost everywhere.
 
 \begin{example*}[Variation of constants in one dimension]
 \pagelabel{optimal-control:ex:scalar}
@@ -367,26 +368,41 @@ $x_1(\frac12)=\frac34-\frac14=\frac12$; the energy is $12$
 (\cref{optimal-control:fig:double-integrator}).
 \end{example}
 
-\medskip\noindent\begin{minipage}{\linewidth}\centering
-\begin{tikzpicture}
-\begin{axis}[width=9cm, height=5.2cm, axis lines=left, xmin=0, xmax=1.02,
-  ymin=-6.5, ymax=6.5, xtick={0,0.5,1}, ytick={-6,-3,0,3,6},
-  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
-  samples=100, domain=0:1, xlabel={$s$}, legend style={draw=none,
-  font=\small, at={(1.02,0.5)}, anchor=west}, legend cell align=left]
-  \addplot[thick, bookpitfall] {6*(1-2*x)};
-  \addplot[thick, bookexample] {6*x-6*x^2};
-  \addplot[thick, bookaccent] {3*x^2-2*x^3};
-  \legend{{force $u$},{velocity $x_2$},{position $x_1$}}
+\medskip\noindent\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[baseline=(current axis.south)]
+\begin{axis}[width=7.4cm, height=4.4cm, axis lines=left, xmin=0, xmax=1.06,
+  ymin=-6.5, ymax=6.9, xtick={0,0.5,1}, ytick={-6,-3,0,3,6},
+  samples=2, domain=0:1, xlabel={$s$}, tick label style={font=\small}]
+  \addplot[thin, black!50] coordinates {(0,0) (1.06,0)};
+  \addplot[very thick, bookpitfall] {6*(1-2*x)};
+  \node[bookpitfall, anchor=south west, font=\small] at (axis cs:0.26,3)
+    {force $u$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current axis.south)]
+\begin{axis}[width=7.4cm, height=4.4cm, axis lines=left, xmin=0, xmax=1.06,
+  ymin=0, ymax=1.72, xtick={0,0.5,1}, ytick={0,0.5,1,1.5},
+  samples=100, domain=0:1, xlabel={$s$}, tick label style={font=\small}]
+  \addplot[very thick, bookexample] {6*x-6*x^2};
+  \addplot[very thick, bookaccent] {3*x^2-2*x^3};
+  \draw[densely dotted] (axis cs:0.5,0) -- (axis cs:0.5,1.5);
+  \addplot[only marks, mark=*, mark size=1.5pt, bookexample]
+    coordinates {(0.5,1.5)};
+  \addplot[only marks, mark=*, mark size=1.5pt, bookaccent]
+    coordinates {(0.5,0.5)};
+  \node[bookexample, anchor=south west, font=\small] at (axis cs:0.67,1.31)
+    {velocity $x_2$};
+  \node[bookaccent, anchor=north west, font=\small] at (axis cs:0.53,0.48)
+    {position $x_1$};
 \end{axis}
 \end{tikzpicture}
-\captionof{figure}{The minimum-energy control of the double integrator
-(\cref{optimal-control:ex:double-integrator}) from rest at $0$ to rest at
-$1$ in time $T=1$, plotted from the formulas $u(s)=6(1-2s)$ (red),
-$x_2(s)=\int_0^su=6s-6s^2$ (orange) and $x_1(s)=\int_0^sx_2=3s^2-2s^3$
-(blue). The force pushes for the first half and brakes for the second; the
-velocity peaks at $\frac32$ halfway, and the energy is
-$\int_0^136(1-2s)^2\,ds=12$.}
+\captionof{figure}{\Cref{optimal-control:ex:double-integrator} with $T=1$,
+plotted from the formulas. Left: the force $u(s)=6(1-2s)$ (red) pushes, then
+brakes; its energy is $\int_0^136(1-2s)^2\,ds=12$. Right, on another vertical
+scale: the velocity $x_2(s)=6s-6s^2$ (orange) and the position
+$x_1(s)=3s^2-2s^3$ (blue); at $s=\frac12$ (dotted line) they are $\frac32$, the
+maximum, and $\frac12$.}
 \label{optimal-control:fig:double-integrator}
 \end{minipage}\medskip
 
@@ -406,7 +422,7 @@ continuous control $u\colon[0,T]\to\R^m$, the function
 $(t,\xi)\mapsto f(\xi,u(t))$ is continuous, and $M$-Lipschitz in $\xi$ by
 the mean value inequality (\cref{differentiation:thm:mean-value}); so there
 is a unique solution $x=x_u$ on $[0,T]$ (Picard--Lindelöf, \topobook{},
-Chapter~10). The \emph{cost} of the control $u$ is
+Theorem~10.11). The \emph{cost} of the control $u$ is
 \[
   I(u)=\int_0^TF\bigl(x_u(t),u(t),t\bigr)\,dt
 \]
@@ -1168,14 +1184,73 @@ $t$ approaches $T$, where $P(T)=0$.}
 \label{optimal-control:fig:scalar-lqr}
 \end{minipage}\medskip
 
-\paragraph{The costate is the gradient of the value function.} Along an
+\paragraph{The costate and the value function.} Along an
 optimal trajectory of the regulator, $p=Px=\nabla_\xi V(x,t)$ with
-$V(\xi,t)=\frac12\xi^\top P(t)\xi$. This holds more generally where the
-value function is $\Cont^2$ (a result we quote without proof: Fleming and
-Rishel, \emph{Deterministic and Stochastic Optimal Control}, on the
-relation between the maximum principle and dynamic programming), and it
-explains why the adjoint equation computes sensitivities of the optimal
-cost.
+$V(\xi,t)=\frac12\xi^\top P(t)\xi$: the costate is the gradient of the optimal
+cost with respect to the state. This holds more generally for a smooth solution
+of the Hamilton--Jacobi--Bellman equation.
+
+\begin{proposition}[The costate as a gradient]
+\label{optimal-control:prop:costate}
+Let $W$ satisfy the hypotheses of \cref{optimal-control:thm:hjb} and be
+$\Cont^2$ on $\R^n\times(0,T)$, and suppose that $\nabla_\xi W$, extended by the
+value $0$ for $t=T$, is continuous on $\R^n\times(0,T]$. Let $0\le\tau<T$, and let $u$ be a
+continuous control on $[\tau,T]$, with trajectory $x$, that attains the minimum
+at $(x(t),t)$ for every $t\in(\tau,T)$. Then the costate $p$ of $u$ (the
+solution of the adjoint equation on $[\tau,T]$ with $p(T)=0$) is
+\[
+  p(t)=\nabla_\xi W\bigl(x(t),t\bigr),\qquad t\in(\tau,T] .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $q(t)=\nabla_\xi W(x(t),t)$ for $t\in(\tau,T]$; so $q$ is continuous and
+$q(T)=0$. We show that $q$ solves the adjoint equation.
+
+\emph{Step 1: a function with a minimum at $x(t)$.} Fix $t\in(\tau,T)$ and let
+\[
+  g(\xi)=\partial_tW(\xi,t)+\nabla_\xi W(\xi,t)^\top f\bigl(\xi,u(t)\bigr)
+  +F\bigl(\xi,u(t),t\bigr),\qquad\xi\in\R^n .
+\]
+By the Hamilton--Jacobi--Bellman equation at $(\xi,t)$, with the control value
+$v=u(t)$, $g(\xi)\ge0$ for every $\xi$; and $g(x(t))=0$, because $u(t)$ attains the
+minimum at $(x(t),t)$. So $x(t)$ is a minimum of $g$. The function $g$ is
+$\Cont^1$; therefore, by \cref{optimisation:thm:conditions}, its gradient at
+$x(t)$ is $0$.
+
+With the symmetric matrix $S$ of the second partial
+derivatives of $W(\cdot,t)$ at $x(t)$, this gradient is
+\[
+  0=\nabla_\xi\partial_tW+S\,f\bigl(x(t),u(t)\bigr)+f_x^\top\,\nabla_\xi W
+  +F_x^\top ,
+\]
+where the derivatives of $W$ are taken at $(x(t),t)$, and those of $f$ and $F$
+at $(x(t),u(t))$ and $(x(t),u(t),t)$.
+
+\emph{Step 2: the derivative of $q$.} By the chain rule, by $x'=f(x,u)$, and
+because the second partial derivatives of the $\Cont^2$ function $W$ commute,
+\[
+  q'(t)=\partial_t\nabla_\xi W+S\,x'(t)
+  =\nabla_\xi\partial_tW+S\,f\bigl(x(t),u(t)\bigr)=-f_x^\top q(t)-F_x^\top ;
+\]
+the last equality is Step~1.
+
+\emph{Step 3: conclusion.} For $\tau<t<r<T$, integrating from $t$ to $r$ and
+letting $r\to T$,
+\[
+  q(t)=\int_t^T\bigl(f_x^\top q+F_x^\top\bigr)\,ds .
+\]
+The integrand is continuous on $(\tau,T]$; so $q$ is $\Cont^1$ on $(\tau,T]$ and
+solves the adjoint equation there, with $q(T)=0$. By the uniqueness of the
+solution of this linear equation, $q=p$ on $(\tau,T]$.
+\end{proof}
+
+When $W$ is the value function, $p(t)$ is thus the rate at which the optimal
+cost changes with the state at time $t$. In the example ``The scalar regulator''
+(p.~\pageref{optimal-control:ex:scalar-lqr}), with $T=3$ and $x_0=1$,
+$p(0)=P(0)x_0=\tanh3\approx0.995$. If $x_0$ is raised to $1.01$, the optimal cost
+increases by $\frac12\tanh3\,(1.01^2-1)\approx0.0100$, and the first-order
+estimate is $0.01\,p(0)\approx0.00995$.
 
 \paragraph{Discrete time.} For a Markov decision process with states $s$,
 actions $a$, rewards $r(s,a)$, transition probabilities $P(\sigma\mid s,a)$
@@ -1190,7 +1265,7 @@ the discrete counterpart of the Hamilton--Jacobi--Bellman equation (with
 rewards maximised instead of costs minimised). Its right-hand side, as a function of $V$, is a
 $\gamma$-contraction of the space of real functions of $s$ with the supremum
 norm; Banach's theorem gives existence, uniqueness and the convergence of
-value iteration (\topobook{}, Chapter~10). Over a finite horizon, the
+value iteration (\topobook{}, Theorem~10.9). Over a finite horizon, the
 same backward recursion computes the value exactly
 (\cref{optimal-control:exr:discrete}).
 
@@ -1200,12 +1275,14 @@ Optimal control and machine learning share two important algorithms.
 The
 adjoint method of \cref{optimal-control:thm:pontryagin} is backpropagation
 through time for continuous-time models: the gradients of a neural ODE can be computed by
-integrating the adjoint equation backwards, and backpropagation through time
+integrating the adjoint equation backwards (R.~T.~Q.~Chen et al., NeurIPS 2018),
+and backpropagation through time
 in a recurrent network is the discrete version of the same computation.
 
 Dynamic programming is the foundation of reinforcement learning:
 value iteration is the fixed point iteration for the Bellman
-operator, Q-learning is a stochastic approximation of such an iteration,
+operator, Q-learning is a stochastic approximation of such an iteration
+(J.~N.~Tsitsiklis, \emph{Machine Learning}~16, 1994),
 actor--critic methods learn the value function (the critic) and a
 policy (the actor) simultaneously, and policy gradient methods differentiate
 the expected return with respect to the policy parameters, as the adjoint method
@@ -1221,7 +1298,8 @@ policy is known through the Riccati equation.
 \textbf{MA305 notes.} Chapter~3: control systems, existence of solutions
 (Theorems~3.2.1, 3.2.2), the matrix
 exponential (3.3, Theorems~3.3.2--3.3.5), the
-variation of constants formula (Theorems~3.4.1, 3.4.2), controllability and the
+variation of constants formula (Theorem~3.4.1), the linearised equation for a
+perturbed control (Theorem~3.4.2), controllability and the
 Kalman criterion through the Cayley--Hamilton theorem (3.5, Theorems~3.5.2,
 3.5.3); Chapter~4: the simplest optimal control problem and its proof by
 variations (Theorem~4.1.1), the Hamiltonian (4.2), vector controls
