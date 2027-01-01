@@ -1,160 +1,413 @@
 % Essentials of Chapter 11: Compact Operators and Fredholm Theory
 \esschapter{ch:compact-operators}{Compact Operators and Fredholm
-Theory}{Compact operators map bounded sets into relatively compact ones.
-On a Banach space they form a closed ideal containing the limits of finite-rank
-operators; integral operators with continuous kernels are compact. For compact
-$K$ on a Banach space,
-$I-K$ behaves like a square matrix: injective if and only if surjective (the
-Fredholm alternative). If the scalars are complex, the non-zero spectrum of $K$
-consists of eigenvalues, which can accumulate only at $0$.}
+Theory}{Compact operators map bounded sequences to sequences with convergent
+subsequences. Integral operators with continuous kernels and norm limits of
+finite-rank operators into a Banach space are compact. For a compact operator
+$K$ on a Banach space, $I-K$ behaves like a square matrix: it is injective if
+and only if it is surjective (the Fredholm alternative). The non-zero points of
+the spectrum of $K$ are eigenvalues, which can accumulate only at $0$.}
 
 \esssection{Compact operators}
 
 \begin{essdef}[3]{Compact operator}{compact-operators:def:compact}
-A linear map $T\colon X\to Y$ between normed spaces is compact if $T(B_X)$,
-the image of the closed unit ball of $X$, has compact closure in $Y$;
-equivalently, every bounded sequence $(x_n)$ in $X$ has a subsequence along
-which $(Tx_n)$ converges (\bk{compact-operators:lem:sequential}). $\mathcal
-K(X,Y)$ is the set of compact operators.
+Let $X$, $Y$ be normed spaces, and $B_X=\{x\in X:\norm x\le1\}$. A linear map
+$T\colon X\to Y$ is \emph{compact} if the closure of $T(B_X)$ is compact in $Y$.
+
+\emph{Sequential form} (\bk{compact-operators:lem:sequential}): $T$ is compact
+if and only if every bounded sequence $(x_n)$ in $X$ has a subsequence along
+which $(Tx_n)$ converges in $Y$.
+
+The set of the compact operators from $X$ to $Y$ is $\mathcal K(X,Y)$, and
+$\mathcal K(X)=\mathcal K(X,X)$.
 \end{essdef}
 
-\begin{essex}[3]{Compact and non-compact
-operators}{compact-operators:ex:compact}
-\begin{tight}
-  \item A diagonal operator with bounded entries on $\ell^p$ ($1\le
-        p<\infty$) is compact if and only if its entries tend to $0$.
-  \item Integral operators $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$ with
-        continuous kernel $k$ on $\Cont[a,b]$, and the Volterra operator
-        $(Vf)(s)=\int_a^sf$, are compact.
-  \item On a Hilbert space, bounded operators $T$ with
-        $\sum_k\norm{Te_k}^2<\infty$ for an orthonormal basis $(e_k)$
-        (Hilbert--Schmidt operators) are compact.
-  \item The shifts on $\ell^p$, and multiplication by a non-zero
-        continuous function on $\Cont[0,1]$, are not compact.
-\end{tight}
-\end{essex}
+\begin{essthm}[2]{First consequences}{compact-operators:prop:first}
+Let $X$, $Y$ be normed spaces.
+\begin{enumerate}
+  \item A compact linear map $T\colon X\to Y$ is bounded.
+  \item A bounded operator with a finite-dimensional range (an operator of
+        \emph{finite rank}) is compact.
+  \item The identity of $X$ is compact if and only if $X$ is finite-dimensional.
+\end{enumerate}
+\emph{Example for (iii).} In $\ell^2$, $\norm{e_j-e_k}=\sqrt2$ for $j\ne k$. So
+the bounded sequence $(e_k)$ has no convergent subsequence, and $I$ is not
+compact.
+\end{essthm}
 
 \begin{essthm}[3]{Properties of compact
 operators}{compact-operators:thm:properties}
-Let $X$, $Y$, $Z$ be normed spaces and $\mathcal K(X,Y)$ the set of
-compact operators from $X$ to $Y$. $\mathcal K(X,Y)$ is a subspace of
-$\Lin(X,Y)$, closed if $Y$ is a Banach space; so norm limits of
-finite-rank operators into a Banach space are compact. If $T\in\Lin(X,Y)$,
-$S\in\Lin(Y,Z)$ and one of them is compact, $ST$ is compact. If
-$T\in\mathcal K(X,Y)$ and $x_n\rightharpoonup x$ weakly in $X$, then
-$Tx_n\to Tx$ in norm.
+Let $X$, $Y$, $Z$ be normed spaces, and $\mathcal K(X,Y)$ the set of the compact
+operators from $X$ to $Y$.
+\begin{enumerate}
+  \item $\mathcal K(X,Y)$ is a subspace of $\Lin(X,Y)$, closed if $Y$ is a
+        Banach space. In particular, norm limits of finite-rank operators into a
+        Banach space are compact.
+  \item If $T\in\Lin(X,Y)$ and $S\in\Lin(Y,Z)$, and one of them is compact, then
+        $ST$ is compact.
+  \item If $T\in\mathcal K(X,Y)$ and $x_n\rightharpoonup x$ in $X$, then
+        $Tx_n\to Tx$ in norm.
+\end{enumerate}
+\inwords{on a Banach space $X$, $\mathcal K(X)$ is a closed two-sided ideal of
+$\Lin(X)$; and a compact operator turns weak convergence into norm convergence.}
 \end{essthm}
 
-\begin{essthm}[3]{Integral and Hilbert--Schmidt
+\bookroom{19\baselineskip}
+\begin{essthm}[2]{Integral and Hilbert--Schmidt
 operators}{compact-operators:prop:integral-hs}
-An integral operator $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$ with continuous kernel
-$k$ on $[a,b]^2$ is compact on $\Cont[a,b]$ (Arzelà--Ascoli). If $(e_k)$ is an
-orthonormal basis of a Hilbert space $H$ and $T\in\Lin(H,G)$, $G$ a Hilbert
-space, has $\sum_k\norm{Te_k}^2<\infty$, then $T$ is compact.
+\begin{enumerate}
+  \item Let $k$ be a continuous function on $[a,b]^2$. The integral operator
+        \[
+          (Kf)(s)=\int_a^bk(s,t)f(t)\,dt
+        \]
+        is compact on $\Cont[a,b]$.
+  \item Let $H$, $G$ be Hilbert spaces, $T\in\Lin(H,G)$, and $(e_k)$ an
+        orthonormal basis of $H$ with
+        \[
+          \sum_k\norm{Te_k}^2<\infty .
+        \]
+        Then $T$ is compact. Such an operator is called a
+        \emph{Hilbert--Schmidt} operator.
+\end{enumerate}
+\emph{Reasons.} (i) The image of the unit ball is bounded and equicontinuous
+(Arzelà--Ascoli). (ii) $T$ is the norm limit of the finite-rank operators
+$x\mapsto\sum_{k\le n}\inner x{e_k}Te_k$, because the error is at most
+$(\sum_{k>n}\norm{Te_k}^2)^{1/2}$.
 \end{essthm}
 
-\begin{essthm}[2]{Finite rank and adjoints}{compact-operators:thm:finite-rank}
-For Hilbert spaces $H$, $G$, an operator $T\in\Lin(H,G)$ is compact if
-and only if it is a norm limit of finite-rank operators. For Banach spaces
-$X$, $Y$, an operator $T\in\Lin(X,Y)$ is compact if and only if its
-adjoint $T\tp\in\Lin(\dual Y,\dual X)$ is (Schauder,
-\bk{compact-operators:thm:schauder}).
-\end{essthm}
-
-\bookroom{9\baselineskip}
-\esssection{Riesz--Schauder theory}
-
-\begin{essthm}[3]{Riesz; the Fredholm alternative}{compact-operators:thm:riesz}
-Let $X$ be a Banach space, $K\in\Lin(X)$ compact and $S=I-K$. Then $\Ker S$ is
-finite-dimensional, $\Ran S$ is closed, and $S$ is injective if and only if it
-is surjective, in which case it is invertible.
-\end{essthm}
-
-\begin{essthm}[3]{Rank--nullity for $I-K$}{compact-operators:thm:index}
-Let $X$ be a Banach space and $K$ compact on $X$, with adjoint $K\tp$ on $\dual
-X$. Then $\dim\Ker(I-K)=\operatorname{codim}\Ran(I-K)=\dim \Ker(I-K\tp)$, and
-$\Ran(I-K)=\{y\in X:\phi(y)=0\text{ for all }\phi\in\Ker (I-K\tp)\}$: $(I-K)x=y$
-is solvable exactly when $y$ is annihilated by the solutions of the
-homogeneous adjoint equation. If $X$ is a Hilbert space,
-$\Ran(I-K)=\Ker(I-K^*)^\perp$ and $\dim\Ker(I-K)=\dim\Ker(I-K^*)$
-(\bk{compact-operators:cor:hilbert-alternative}).
-\end{essthm}
-
-\begin{essthm}[3]{Spectrum of a compact
-operator}{compact-operators:thm:spectrum}
-Let $K$ be compact on a complex Banach space $X$. Every non-zero $\lambda\in
-\sigma(K)$ is an eigenvalue with finite-dimensional eigenspace; for each
-$\eps>0$ only finitely many eigenvalues have $\abs\lambda\ge\eps$; so
-$\sigma(K)$ is finite or countable, with $0$ as only possible accumulation
-point. If
-$X$ is infinite-dimensional, $0\in\sigma(K)$.
-\end{essthm}
-
-\begin{essex}[3]{A degenerate kernel}{compact-operators:ex:degenerate}
-Let $K$ be the integral operator with kernel $k(s,t)=st$ on $\Cont[0,1]$. For
-$g\in\Cont[0,1]$ and $\mu\in\K$, a solution $f\in\Cont[0,1]$ of $f(s)-\mu
-s\int_0^1tf(t)\,dt= g(s)$ is $f(s)=g(s)+\mu cs$ with $c=\int_0^1tf(t)\,dt$,
-and $c=\int_0^1tg(t)\,dt+\frac\mu3c$. If $\mu\ne3$ the solution exists and is
-unique. If $\mu=3$ a solution
-exists if and only if $\int_0^1tg(t)\,dt=0$, and the solutions are the functions
-$s\mapsto g(s)+\alpha s$, $\alpha\in\K$. The only non-zero eigenvalue of $K$ is
-$\frac13$, with eigenfunction $s\mapsto s$.
+\begin{essex}[2]{Compact and non-compact
+operators}{compact-operators:ex:compact}
+\begin{itemize}
+  \item \emph{Diagonal operators.} A diagonal operator $D$ on $\ell^p$,
+        $1\le p<\infty$, with bounded entries $\lambda_k$ is compact if and only
+        if $\lambda_k\to0$. In that case it is the norm limit of its truncations
+        $D_n$, with $\norm{D-D_n}=\sup_{k>n}\abs{\lambda_k}$.
+  \item \emph{Volterra operator.} $(Vf)(s)=\int_a^sf(t)\,dt$ is compact on
+        $\Cont[a,b]$. On $[0,1]$, $f_n(t)=\cos(2\pi nt)$ has norm $1$ and no
+        convergent subsequence, while
+        $(Vf_n)(s)=\frac{\sin(2\pi ns)}{2\pi n}$ tends to $0$.
+  \item \emph{Not compact:} the right and the left shift on $\ell^p$,
+        $1\le p\le\infty$; the multiplication by a continuous function
+        $\varphi\ne0$ on $\Cont[0,1]$.
+\end{itemize}
 \end{essex}
 
-\begin{essmethod}[3]{solve $f-\mu Kf=g$ with a compact $K$}
-\begin{steps}
-  \item Work in a Banach space ($\Cont[a,b]$, $L^2[a,b]$) and check
-        compactness: continuous or square-integrable kernel, finite rank,
-        limit of finite-rank operators.
-  \item Solve the homogeneous equation $f=\mu Kf$; if only $f=0$, the
-        equation has a unique solution for every $g$.
-  \item Otherwise solve the adjoint homogeneous equation; the equation is
-        solvable exactly when $g$ is annihilated by its solutions, and the
-        solutions form an affine space of finite dimension.
-  \item For a degenerate kernel $\sum_ia_i(s)b_i(t)$, reduce to a linear
-        system for the numbers $\int b_if$.
-\end{steps}
-\end{essmethod}
+\begin{essthm}[2]{Compact operators are not bounded
+below}{compact-operators:prop:not-below}
+Let $X$ be an \emph{infinite-dimensional} normed space, $Y$ a normed space and
+$T\in\mathcal K(X,Y)$.
+\begin{enumerate}
+  \item There is no $c>0$ with $\norm{Tx}\ge c\norm x$ for all $x\in X$. So, if
+        $T$ is injective, its inverse $T^{-1}\colon\Ran T\to X$ is unbounded.
+  \item If $X$ is a Hilbert space, $\norm{Te_n}\to0$ for every orthonormal
+        sequence $(e_n)$ in $X$.
+\end{enumerate}
+\inwords{an equation $Tx=y$ with a compact $T$ is ill-posed: small changes of
+$y$ can change $x$ by a large amount.}
+\end{essthm}
+
+\begin{essthm}[2]{Finite-rank approximation in Hilbert
+spaces}{compact-operators:thm:finite-rank}
+Let $H$, $G$ be Hilbert spaces. An operator $T\in\Lin(H,G)$ is compact if and
+only if it is the norm limit of finite-rank operators.
+
+\emph{Reason for ``only if''.} Let $T$ be of infinite rank, $(e_k)$ an
+orthonormal basis of $\cl{\Ran T}$, and $P_n$ the orthogonal projection onto
+$\spn\{e_1,\dots,e_n\}$. Then $P_ny\to y$ for every $y\in\cl{\Ran T}$, and the
+convergence is uniform on the compact set $\cl{T(B_H)}$, where $B_H$ is the
+closed unit ball of $H$. So $\norm{T-P_nT}\to0$.
+\end{essthm}
+
+\bookroom{8\baselineskip}
+\begin{essthm}[2]{Schauder's theorem}{compact-operators:thm:schauder}
+Let $X$, $Y$ be Banach spaces, $T\in\Lin(X,Y)$, and
+$T\tp\in\Lin(\dual Y,\dual X)$ its adjoint, $T\tp\psi=\psi\circ T$. Then
+\[
+  T\text{ is compact}\quad\Longleftrightarrow\quad T\tp\text{ is compact} .
+\]
+\end{essthm}
 
 \begin{esspitfall}
-\begin{tight}
-  \item On an infinite-dimensional Banach space a compact operator $K$ is
-        never invertible: $0\in\sigma(K)$; and if its range is closed it
-        has finite rank (\exr{compact-operators:exr:closed-range}).
-  \item The Fredholm alternative is about $I-K$ with $K$ compact, not
-        about $K$: $Kf=g$ is in general ill-posed. The diagonal operator
-        with entries $2^{-k}$ on $\ell^2$ is compact and injective, with dense
-        range that is not closed (\exr{compact-operators:exr:diagonal}).
-  \item Bounded operators need not be compact: the shifts on $\ell^p$, the
-        identity on an infinite-dimensional normed space.
-\end{tight}
+\begin{itemize}
+  \item \emph{Limits of finite-rank operators need a complete target.} On the
+        space $E=c_{00}$ of the finitely supported sequences, with the norm
+        $\norm\cdot_2$, the diagonal operator $D$ with the entries $\frac1k$ is
+        the norm limit of its truncations. It is not compact: for
+        $x_n=\frac12\sum_{k\le n}\frac1ke_k$, $\norm{x_n}<1$, and
+        $(Dx_n)$ converges in $\ell^2$ to a sequence with infinitely many
+        non-zero terms, which is not in $E$.
+  \item \emph{``Weak to norm'' does not imply compact.} The identity of $\ell^1$
+        maps weakly convergent sequences to norm convergent ones (Schur's
+        theorem), and is not compact. On a reflexive space the implication is
+        true (\exr{compact-operators:exr:reflexive}).
+  \item \emph{A compact operator on $\ell^2$ need not be Hilbert--Schmidt.} The
+        diagonal operator with the entries $\frac1{\sqrt k}$ is compact, but
+        $\sum_k\norm{De_k}^2=\sum_k\frac1k=\infty$.
+\end{itemize}
 \end{esspitfall}
 
+\esssection{The Riesz--Schauder theory}
+
+\begin{essthm}[3]{Riesz's theorem and the Fredholm
+alternative}{compact-operators:thm:riesz}
+Let $K$ be a compact operator on a Banach space $X$, and $S=I-K$.
+\begin{enumerate}
+  \item $\Ker S$ is finite-dimensional.
+  \item $\Ran S$ is closed.
+  \item (\emph{Fredholm alternative}) $S$ is injective if and only if it is
+        surjective. In that case $S$ is invertible.
+\end{enumerate}
+\inwords{for $x-Kx=y$, as for a square linear system, uniqueness of the solution
+implies existence for every $y$.}
+\end{essthm}
+
 \bookroom{20\baselineskip}
+\begin{essproof}[2]{Use $x=Sx+Kx$ and compactness}{compact-operators:thm:riesz}
+Let $K$ be a compact operator on a Banach space $X$, and $S=I-K$.
+
+\emph{(i) The kernel.} On $\Ker S$, $Kx=x$. So the closed unit ball of $\Ker S$
+is a closed subset of the compact set $\cl{K(B_X)}$, with $B_X$ the closed unit
+ball of $X$. Therefore this ball is compact, and $\Ker S$ is finite-dimensional.
+
+\emph{(ii) The range.} Let $N$ be a closed complement of $\Ker S$; then
+$\Ran S=S(N)$. If $S$ were not bounded below on $N$, there would be unit vectors
+$x_n\in N$ with $Sx_n\to0$ and, after passing to a subsequence, $Kx_n\to y$.
+Then $x_n=Sx_n+Kx_n\to y$, so $y\in N$, $\norm y=1$ and $Sy=0$: impossible. So
+$S$ is bounded below on $N$, and its range is closed.
+
+\emph{(iii) Injective implies surjective.} Otherwise the closed subspaces
+$X_n=S^n(X)$ would decrease strictly. By Riesz's lemma there would be unit
+vectors $x_n\in X_n$ at distance at least $\frac12$ from $X_{n+1}$. For $m>n$,
+\[
+  Kx_n-Kx_m=x_n-(Sx_n+x_m-Sx_m)\qquad\text{with}\qquad
+  Sx_n+x_m-Sx_m\in X_{n+1} ,
+\]
+so $\norm{Kx_n-Kx_m}\ge\frac12$, against the compactness of $K$. For the
+converse one uses the increasing subspaces $\Ker S^n$ in the same way.
+\end{essproof}
+
+\begin{essex}[2]{Uniqueness gives existence}{compact-operators:par:uniqueness}
+The Volterra operator $(Vf)(s)=\int_0^sf(t)\,dt$ is compact on $\Cont[0,1]$. If
+$f=Vf$, then $f'=f$ and $f(0)=0$, so $f=0$: the operator $I-V$ is injective.
+
+Therefore, by the Fredholm alternative, the equation
+\[
+  f(s)-\int_0^sf(t)\,dt=g(s),\qquad s\in[0,1],
+\]
+has exactly one solution $f\in\Cont[0,1]$ for every $g\in\Cont[0,1]$. For $g=1$
+it is $f(s)=e^s$.
+\end{essex}
+
+\begin{essthm}[3]{Rank--nullity for $I-K$}{compact-operators:thm:index}
+Let $K$ be a compact operator on a Banach space $X$, and $K\tp$ its adjoint on
+$\dual X$, $K\tp\phi=\phi\circ K$. Then
+\[
+  \dim\Ker(I-K)=\operatorname{codim}\Ran(I-K)=\dim\Ker(I-K\tp)<\infty ,
+\]
+where the codimension of a subspace $M$ is $\dim X/M$. Moreover
+\[
+  \Ran(I-K)=\{y\in X:\phi(y)=0\text{ for all }\phi\in\Ker(I-K\tp)\} .
+\]
+\inwords{if $x-Kx=0$ has $n$ independent solutions, then $x-Kx=y$ is solvable
+exactly when $y$ satisfies $n$ independent linear conditions: $\phi(y)=0$ for
+the solutions $\phi$ of $\phi-K\tp\phi=0$.}
+\end{essthm}
+
+\bookroom{13\baselineskip}
+\begin{essex}[2]{A kernel and a solvability condition in the
+plane}{compact-operators:par:plane-condition}
+On $\R^2$ let $Kx=(x_1+x_2,\,0)$. Then $Sx=x-Kx=(-x_2,\,x_2)$.
+\begin{itemize}
+  \item The kernel of $S$ is $\spn\{(1,0)\}$, of dimension $1$.
+  \item The range of $S$ is the line $y_1+y_2=0$, of codimension $1$.
+  \item The condition $\phi(y)=y_1+y_2=0$ comes from the adjoint equation:
+        $\phi(Kx)=x_1+x_2=\phi(x)$, that is $\phi-K\tp\phi=0$.
+\end{itemize}
+For $y=(-1,1)$ the solutions of $Sx=y$ are the points $(t,1)$, $t\in\R$. For
+$y=(1,1)$ there is none.
+\end{essex}
+
+\begin{essthm}[2]{The Fredholm alternative in a Hilbert
+space}{compact-operators:cor:hilbert-alternative}
+Let $K$ be a compact operator on a Hilbert space $H$, with the Hilbert adjoint
+$K^*$. Then
+\[
+  \Ran(I-K)=\Ker(I-K^*)^\perp\qquad\text{and}\qquad
+  \dim\Ker(I-K)=\dim\Ker(I-K^*) .
+\]
+So $x-Kx=y$ has a solution if and only if $y$ is orthogonal to all the solutions
+$z$ of $z-K^*z=0$.
+\end{essthm}
+
+\begin{essex}[1]{Rank--nullity for a diagonal
+operator}{compact-operators:par:index-numbers}
+On $\ell^2$ let $K$ be the diagonal operator with the entries
+$1,\frac12,\frac13,\dots$, which is compact and self-adjoint. Then
+\[
+  (I-K)x=(0,\tfrac12x_2,\tfrac23x_3,\tfrac34x_4,\dots) .
+\]
+The kernel of $I-K$ is $\spn\{e_1\}$, of dimension $1$. The range is
+$\{y\in\ell^2:y_1=0\}$: it is closed, of codimension $1$, and equal to
+$\Ker(I-K^*)^\perp=\{e_1\}^\perp$.
+\end{essex}
+
+\begin{esspitfall}
+\begin{itemize}
+  \item \emph{The theorem is about $I-K$, not about $K$.} The diagonal operator
+        on $\ell^2$ with the entries $\frac1k$ is compact and injective; but it
+        is not surjective, and its range is not closed.
+  \item \emph{Without compactness the alternative fails.} On $\ell^2$ the right
+        shift $R=I-(I-R)$ is injective and not surjective, and the left shift is
+        surjective and not injective. So $I-R$ and $I-L$ are not compact.
+  \item \emph{A compact operator has closed range only if its rank is finite},
+        for operators between Banach spaces
+        (\exr{compact-operators:exr:closed-range}).
+\end{itemize}
+\end{esspitfall}
+
+\bookroom{16\baselineskip}
+\begin{essthm}[3]{Spectrum of a compact
+operator}{compact-operators:thm:spectrum}
+Let $K$ be a compact operator on a complex Banach space $X\ne\{0\}$.
+\begin{enumerate}
+  \item Every non-zero $\lambda\in\sigma(K)$ is an eigenvalue, and its
+        eigenspace is finite-dimensional.
+  \item For every $\eps>0$ only finitely many eigenvalues have
+        $\abs\lambda\ge\eps$. So $\sigma(K)$ is finite or countable, and its
+        only possible accumulation point is $0$.
+  \item If $X$ is infinite-dimensional, then $0\in\sigma(K)$.
+\end{enumerate}
+\emph{Real scalars} (\bk{compact-operators:prop:real}). On a real Banach space,
+too, the eigenspaces for eigenvalues $\lambda\ne0$ are finite-dimensional, and
+only finitely many eigenvalues have $\abs\lambda\ge\eps$.
+
+\emph{Use.} The shifts on complex $\ell^2$ have the closed unit disc as
+spectrum, which is not countable; so they are not compact.
+\end{essthm}
+
+\begin{essex}[1]{What can happen at $0$}{compact-operators:par:zero}
+For a compact operator on an infinite-dimensional complex Banach space, $0$ is
+always in the spectrum. The four cases below are on $\ell^2$ or $\Cont[0,1]$.
+\begin{itemize}
+  \item The diagonal operator with the entries $\frac1k$: $0$ is not an
+        eigenvalue, and the eigenvalues $\frac1k$ tend to $0$.
+  \item The diagonal operator with the entries
+        $1,0,\frac12,0,\frac13,0,\dots$: $0$ is an eigenvalue with an
+        infinite-dimensional eigenspace.
+  \item The Volterra operator: the spectrum is $\{0\}$, and there is no
+        eigenvalue at all.
+  \item An operator of finite rank has only finitely many eigenvalues.
+\end{itemize}
+\end{essex}
+
+\esssection{Fredholm integral equations}
+
+\begin{essthm}[2]{Fredholm alternative for integral
+equations}{compact-operators:cor:integral-alternative}
+Let $k$ be continuous on $[a,b]^2$, $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$ on
+$\Cont[a,b]$, and $\mu\in\K$. Exactly one of the following holds.
+\begin{enumerate}
+  \item The equation $f-\mu Kf=0$ has only the solution $f=0$. Then
+        \[
+          f(s)-\mu\int_a^bk(s,t)f(t)\,dt=g(s)
+        \]
+        has a unique solution $f$ for every $g\in\Cont[a,b]$, and $f$ depends
+        continuously on $g$.
+  \item The equation $f-\mu Kf=0$ has a finite number $n\ge1$ of linearly
+        independent solutions. Then $f-\mu Kf=g$ is solvable if and only if $g$
+        satisfies $n$ independent linear conditions, given by a basis of
+        $\Ker(I-\mu K\tp)$; and the solutions form an affine space of
+        dimension $n$.
+\end{enumerate}
+The second case occurs if and only if $\mu\ne0$ and $\frac1\mu$ is an eigenvalue
+of $K$. These exceptional $\mu$ form a finite set, possibly empty, or a sequence
+tending to infinity in absolute value.
+\end{essthm}
+
+\bookroom{17\baselineskip}
+\begin{essex}[2]{A degenerate kernel}{compact-operators:ex:degenerate}
+On $\Cont[0,1]$ consider, for the kernel $k(s,t)=st$, the equation
+\[
+  f(s)-\mu s\int_0^1tf(t)\,dt=g(s) .
+\]
+\emph{One unknown number.} A solution has the form $f(s)=g(s)+\mu cs$ with
+$c=\int_0^1tf(t)\,dt$. Multiplying by $s$ and integrating,
+$c=\int_0^1tg(t)\,dt+\frac\mu3c$.
+
+\emph{If $\mu\ne3$,} $c=\frac3{3-\mu}\int_0^1tg(t)\,dt$: there is exactly one
+solution. For $g(s)=s$ it is $f(s)=\frac{3s}{3-\mu}$; for $\mu=1$, $\frac32s$.
+
+\emph{If $\mu=3$,} there is a solution if and only if $\int_0^1tg(t)\,dt=0$.
+Then the solutions are the functions $s\mapsto g(s)+\alpha s$, $\alpha\in\K$.
+
+So the only non-zero eigenvalue of the integral operator is $\frac13$, with the
+eigenfunction $s\mapsto s$.
+\end{essex}
+
+\begin{essmethod}[2]{solve $f-\mu Kf=g$ with a compact operator $K$ and
+$\mu\ne0$}
+\begin{steps}
+  \item Choose a Banach space, $\Cont[a,b]$ or $L^2[a,b]$, and check that $K$ is
+        compact: continuous kernel, Hilbert--Schmidt operator, or norm limit of
+        finite-rank operators.
+  \item Solve the homogeneous equation $f=\mu Kf$. If $f=0$ is its only
+        solution, the equation has exactly one solution for every $g$.
+  \item Otherwise solve the adjoint homogeneous equation. The equation is
+        solvable if and only if $g$ is annihilated by its solutions; on
+        $L^2[a,b]$: if and only if $g$ is orthogonal to the solutions $h$ of
+        $h(s)=\int_a^b\overline{\mu k(t,s)}\,h(t)\,dt$.
+  \item Add to one solution all the solutions of the homogeneous equation.
+\end{steps}
+For a \emph{degenerate} kernel $k(s,t)=\sum_{i\le n}a_i(s)b_i(t)$ the unknown
+function is $f=g+\mu\sum_ic_ia_i$ with the numbers $c_i=\int_a^bb_i(t)f(t)\,dt$,
+which satisfy $n$ linear equations.
+\end{essmethod}
+
+\begin{essdef}[1]{Fredholm operator, index}{compact-operators:def:fredholm}
+Let $X$, $Y$ be Banach spaces. An operator $T\in\Lin(X,Y)$ is \emph{Fredholm} if
+$\Ker T$ is finite-dimensional and $\Ran T$ has finite codimension in $Y$. Its
+\emph{index} is
+\[
+  \operatorname{ind}T=\dim\Ker T-\operatorname{codim}\Ran T .
+\]
+The range of a Fredholm operator is closed
+(\bk{compact-operators:prop:fredholm-range}).
+
+\emph{Examples.} $I-K$ with $K$ compact on $X$ has index $0$. A linear map
+$\K^n\to\K^m$ has index $n-m$, whatever its rank is. On $\ell^2$ the right shift
+has index $-1$, and the left shift has index $1$.
+\end{essdef}
+
+\bookroom{13\baselineskip}
 \begin{essexercises}
-\begin{tight}
-  \item \exr{compact-operators:exr:diagonal}: the diagonal operator with
-        entries $2^{-k}$ on $\ell^2$ has $\norm{D-D_n}=2^{-n-1}$, and is
-        injective with dense, non-closed range (\stars{2}).
-  \item \exr{compact-operators:exr:degenerate}:
-        $f(s)-\mu\int_0^1(1+st)f(t)\,dt=g(s)$ on $\Cont[0,1]$ has a unique
-        solution except for $\mu=8\pm2\sqrt{13}$ (\stars{3}).
-  \item \exr{compact-operators:exr:not-compact}: the weighted shift
-        $T(x_k)_k=(0,\alpha_1x_1,\alpha_2x_2,\dots)$ on $\ell^p$,
-        $1\le p<\infty$, with bounded weights, is compact if and only if
-        $\alpha_k\to0$; multiplication by a continuous function $\varphi\ne0$ on
-        $\Cont[0,1]$ is not compact (\stars{2}).
-  \item \exr{compact-operators:exr:closed-range}: a compact operator
-        between Banach spaces with closed range has finite rank
-        (\stars{2}).
-  \item \exr{compact-operators:exr:hilbert-alternative}: for $K$ compact
-        on a Hilbert space and $\lambda\ne0$, $\lambda$ is an eigenvalue of
-        $K$ if and only if $\overline\lambda$ is one of $K^*$, with eigenspaces
-        of the
-        same dimension.
-  \item \exr{compact-operators:exr:reflexive}: for a reflexive Banach
-        space $X$ and a normed space $Y$, an operator in $\Lin(X,Y)$
-        mapping weakly convergent sequences to norm convergent ones is
-        compact.
-\end{tight}
+\begin{itemize}
+  \item \exr{compact-operators:exr:degenerate}: the equation
+        $f(s)-\mu\int_0^1(1+st)f(t)\,dt=g(s)$ on $\Cont[0,1]$ has exactly one
+        solution for every $g$, except for the two values $\mu=8\pm2\sqrt{13}$
+        (\stars{3}).
+  \item \exr{compact-operators:exr:diagonal}: the diagonal operator $D$ on
+        $\ell^2$ with the entries $2^{-k}$ and its truncations $D_n$ satisfy
+        $\norm{D-D_n}=2^{-n-1}$; $D$ is injective with dense range, and its
+        range is not closed (\stars{2}).
+  \item \exr{compact-operators:exr:not-compact}: for bounded weights $\alpha_k$
+        and $1\le p<\infty$, the weighted shift
+        $x\mapsto(0,\alpha_1x_1,\alpha_2x_2,\dots)$ on $\ell^p$ is compact if
+        and only if $\alpha_k\to0$. The multiplication by a continuous function
+        $\varphi$ on $\Cont[0,1]$ is compact only for $\varphi=0$ (\stars{2}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
+  \item \exr{compact-operators:exr:closed-range}: a compact operator between
+        Banach spaces whose range is closed has finite rank (\stars{2}).
+  \item \exr{compact-operators:exr:reflexive}: let $X$ be a reflexive Banach
+        space and $Y$ a normed space. If $T\in\Lin(X,Y)$ maps every weakly
+        convergent sequence to a norm convergent one, with $Tx_n\to Tx$ for
+        $x_n\rightharpoonup x$, then $T$ is compact (\stars{1}).
+  \item \exr{compact-operators:exr:hilbert-alternative}: let $K$ be compact on a
+        Hilbert space and $\lambda\ne0$. Then $\lambda$ is an eigenvalue of $K$
+        if and only if $\overline\lambda$ is an eigenvalue of $K^*$, with
+        eigenspaces of the same dimension; and $\lambda x-Kx=y$ is solvable if
+        and only if $y\perp\Ker(\overline\lambda I-K^*)$ (\stars{1}).
+\end{itemize}
 \end{essexercises}
