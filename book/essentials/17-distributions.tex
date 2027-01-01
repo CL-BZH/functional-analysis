@@ -2,7 +2,8 @@
 \esschapter{ch:distributions}{A First Look at Distributions}{Distributions
 are continuous linear functionals on test functions; locally integrable
 functions, measures and $\delta$ are examples. Every distribution can be
-differentiated ($H'=\delta$), convergence is weak$^*$, and weak solutions
+differentiated ($H'=\delta$), convergence is tested on each test function, and
+weak solutions
 of differential equations live in $\mathcal D'$. The Fourier transform
 extends to tempered distributions, turning constant-coefficient equations
 into algebraic ones.}
@@ -41,8 +42,8 @@ $\varphi\in\mathcal D(\Omega)$:
         gives $\pair f\varphi=\int_\Omega f \varphi$, of order $0$; $f$ is
         determined almost everywhere by it (\bk{distributions:prop:identify}).
   \item $\pair{\delta_a}\varphi=\varphi(a)$ for $a\in\Omega$, and
-        $\varphi\mapsto\int\varphi\,d\mu$ for every locally finite Borel
-        measure $\mu$; order $0$. We write $\delta=\delta_0$.
+        $\varphi\mapsto\int\varphi\,d\mu$ for every Borel measure $\mu$ which is
+        finite on compact sets; order $0$. We write $\delta=\delta_0$.
   \item On $\R$, $\varphi\mapsto-\varphi'(0)$, of order $1$ ($\delta'$); the
         distribution $\varphi\mapsto\sum_{n\ge1}\varphi^{(n)}(n)$ has no order
         (\bk{distributions:ex:order}).
@@ -73,10 +74,10 @@ In $\mathcal D'(\R)$, with $\pair\delta\varphi=\varphi(0)$:
   \item $\abs x'=\operatorname{sgn}x=2H-1$ and $\abs x''=2\delta$; the
         ReLU $r=\frac12(\abs x+x)$ has $r'=H$, $r''=\delta$.
   \item Jump rule (\bk{distributions:prop:jump}): if $f$ is defined on
-  $\R\setminus\{a\}$ and extends to a
-        $\Cont^1$ function on $(-\infty,a]$ and on $[a,\infty)$, with values
-        $f(a^-)$, $f(a^+)$ at $a$, then $f'=\{f'\}+(f(a^+)-f(a^-))\delta_a$,
-        with $\{f'\}$ the classical derivative off $a$.
+        $\R\setminus\{c\}$ and extends to a $\Cont^1$ function on
+        $(-\infty,c]$ and on $[c,\infty)$, with values $f(c^-)$, $f(c^+)$ at
+        $c$, then $f'=\{f'\}+(f(c^+)-f(c^-))\delta_c$, with $\{f'\}$ the
+        classical derivative off $c$.
 \end{tight}
 \end{essex}
 
@@ -95,7 +96,7 @@ $a\delta'=a(0)\delta'-a'(0) \delta$, so $x\delta'=-\delta$.
 identity}{distributions:ex:mollifier}
 For an open set $\Omega\subseteq\R^d$, $T_n\to T$ in $\mathcal D'(\Omega)$
 if $\pair{T_n}\varphi\to\pair T\varphi$ for every $\varphi\in\mathcal
-D(\Omega)$ (weak$^*$ convergence); then $\partial^\alpha T_n\to
+D(\Omega)$ (compare weak$^*$ convergence); then $\partial^\alpha T_n\to
 \partial^\alpha T$ for every multi-index $\alpha$
 (\bk{distributions:prop:continuity}). If $\rho\ge0$ is
 integrable on $\R^d$ with $\int\rho=1$ and $\rho_\eps(x)=

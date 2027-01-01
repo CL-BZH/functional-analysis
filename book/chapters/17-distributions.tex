@@ -41,9 +41,12 @@ You will learn:
 \prerequisites{the spaces $L^p$ (\cref{ch:normed-spaces}), weak$^*$ convergence
 (\cref{ch:weak-topologies}), Hilbert spaces and unitary operators
 (\cref{ch:inner-products,ch:hilbert-operators}), Green's functions and weak
-solutions (\cref{ch:integral-equations}); dominated convergence, Fubini's
-theorem, Lebesgue's differentiation theorem and absolutely continuous functions
-(\measurebook{}), recalled in \cref{background:sec:measure}.}
+solutions (\cref{ch:integral-equations}). From the companion books: dominated
+convergence, Fubini's theorem, Lebesgue's differentiation theorem and absolutely
+continuous functions (\measurebook{}, Chapters~6, 8 and~10), the extension of a
+map from a dense subset (\topobook{}, Chapter~9) and the isolated zeros of an
+entire function (\complexanbook{}, Chapter~6); they are recalled in
+\cref{ch:background}.}
 \end{chapterintro}
 
 
@@ -67,7 +70,8 @@ For this to work the test functions must be infinitely differentiable, and must
 vanish near the boundary, so that integration by parts leaves no boundary terms.
 We first say what ``vanish near the boundary'' means.
 
-Let $\Omega\subseteq\R^d$ be open, and $\N_0=\{0,1,2,\dots\}$. For a
+Let $\Omega\subseteq\R^d$ be open, and $\N_0=\{0,1,2,\dots\}$; in this chapter
+$\abs x$ is the Euclidean norm of $x\in\R^d$. For a
 \emph{multi-index} $\alpha=(\alpha_1,\dots,\alpha_d)\in\N_0^d$, write
 \[
   \partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_d^{\alpha_d},\qquad
@@ -406,6 +410,9 @@ distributions, but we shall not need it.
         the estimate holds with $N=0$ and $C=\int_K\abs f$, so $T_f$ is a
         distribution of order $0$. By \cref{distributions:prop:identify},
         $T_f$ determines $f$ almost everywhere, and we write $f$ for $T_f$.
+        There is no complex conjugate in $\pair f\varphi=\int f\varphi$: the
+        pairing is linear in $f$ and in $\varphi$, unlike the inner product of
+        $L^2$.
 
         For instance every continuous function is a distribution, and so is
         every $f\in L^p(\Omega)$, $1\le p\le\infty$: by Hölder's inequality,
@@ -1008,12 +1015,12 @@ $c_{\alpha\beta}$; so, for $\abs\alpha\le N$,
   C_a\sum_{\abs\beta\le N}\sup\abs{\partial^\beta\varphi},
 \]
 where $C_a$ depends only on $N$ and on the maxima over $K$ of the
-derivatives of $a$ of order $\le N$. Let $M$ be the number of multi-indices
+derivatives of $a$ of order $\le N$. Let $n$ be the number of multi-indices
 $\alpha$ with $\abs\alpha\le N$. Then
 \[
   \abs{\pair{aT}\varphi}=\abs{\pair T{a\varphi}}
   \le C\sum_{\abs\alpha\le N}\sup\abs{\partial^\alpha(a\varphi)}
-  \le CMC_a\sum_{\abs\beta\le N}\sup\abs{\partial^\beta\varphi} .
+  \le nCC_a\sum_{\abs\beta\le N}\sup\abs{\partial^\beta\varphi} .
 \]
 So $aT$ satisfies an estimate on $K$ with the same $N$.
 
@@ -1357,8 +1364,8 @@ Let $f\in\mathcal D(\R)$.
         \[
           u(x)=\int_0^\infty f(x-y)\,dy=\int_{-\infty}^xf(t)\,dt .
         \]
-        This is the primitive of $f$ that vanishes for very negative $x$. By
-        \cref{distributions:prop:constant}, all the fundamental solutions are
+        This is the antiderivative of $f$ that vanishes for very negative $x$.
+        By \cref{distributions:prop:constant}, all the fundamental solutions are
         the $H+c$, $c\in\C$.
   \item \emph{$P=\frac d{dx}+1$, $E=e^{-x}H$}
         (\cref{distributions:ex:first-order}). With $t=x-y$,
@@ -1628,9 +1635,9 @@ Let $a<b$ be real numbers.
 \end{theorem}
 
 \begin{proof}
-The absolutely continuous functions are the primitives of integrable functions;
-this is why they appear here. We use two facts about an absolutely continuous
-function $v$ on $[a,b]$.
+The absolutely continuous functions are the antiderivatives of integrable
+functions; this is why they appear here. We use two facts about an absolutely
+continuous function $v$ on $[a,b]$.
 
 First, $v$ is differentiable almost everywhere, $v'\in L^1(a,b)$, and
 $v(x)=v(a)+\int_a^xv'$ (\measurebook{}, Theorem~10.31).
@@ -1717,6 +1724,13 @@ $\int pu'\varphi'=-\pair{(pu')'}\varphi$; so
 \]
 that is, $-(pu')'+qu=f$ in $\mathcal D'(a,b)$.
 \end{proof}
+
+By (i) and (iii), $H^1(0,1)$ is the completion of $\Cont^1[0,1]$ announced in
+\cref{inner-products:ex:spaces}. By (ii), the space $H^1_0(a,b)$ of
+\cref{integral-equations:def:h10} consists of the $u\in H^1(a,b)$ with
+$u(a)=u(b)=0$; on it the norm $\norm{u'}_2$ used there is equivalent to
+$\norm u_{H^1}$, by the Poincaré inequality
+(\cref{integral-equations:lem:poincare}).
 
 \bookroom{10\baselineskip}
 \begin{example}[Smoothing a corner]
@@ -1912,9 +1926,9 @@ Let $\varphi\in\mathcal S(\R)$.
           \widehat{x\varphi}(\xi)=i\hat\varphi'(\xi) .
         \]
   \item $\hat\varphi\in\mathcal S(\R)$. For all $k,m\in\N_0$ there are $C\ge0$
-        and $M\in\N_0$, not depending on $\varphi$, with
+        and $N\in\N_0$, not depending on $\varphi$, with
         \[
-          p_{k,m}(\hat\varphi)\le C\sum_{j,l\le M}p_{j,l}(\varphi) .
+          p_{k,m}(\hat\varphi)\le C\sum_{j,l\le N}p_{j,l}(\varphi) .
         \]
 \end{enumerate}
 \end{proposition}
@@ -1963,7 +1977,7 @@ $0\le j\le\min(k,m)$, and
   p_{2,0}\bigl(x^{m-j}\varphi^{(k-j)}\bigr)=p_{m-j+2,k-j}(\varphi) .
 \]
 Therefore $p_{k,m}(\hat\varphi)$ is at most a constant times the sum of the
-$p_{j,l}(\varphi)$ with $j,l\le M=\max(k,m+2)$.
+$p_{j,l}(\varphi)$ with $j,l\le N=\max(k,m+2)$.
 \end{proof}
 
 The Fourier transform exchanges differentiation and multiplication by the
@@ -2128,10 +2142,10 @@ $\check\varphi(x)=\frac1{2\pi}\hat\varphi(-x)$,
 $p_{k,m}(\check\varphi)=\frac1{2\pi}p_{k,m}(\hat\varphi)$, and $\check T$ is
 tempered too. By \cref{distributions:thm:plancherel}, the transform of
 $\check\varphi$ is $\varphi$, and the inverse transform of $\hat\varphi$ is
-$\varphi$. Hence, if $S=\check T$ and $R=\hat T$,
+$\varphi$. Hence, if $T_1=\check T$ and $T_2=\hat T$,
 \[
-  \pair{\hat S}\varphi=\pair S{\hat\varphi}=\pair T\varphi ,\qquad
-  \pair{\check R}\varphi=\pair R{\check\varphi}=\pair T\varphi .
+  \pair{\widehat{T_1}}\varphi=\pair{T_1}{\hat\varphi}=\pair T\varphi ,\qquad
+  \pair{\check T_2}\varphi=\pair{T_2}{\check\varphi}=\pair T\varphi .
 \]
 So $T\mapsto\hat T$ and $T\mapsto\check T$ are inverse to each other.
 
@@ -2340,8 +2354,9 @@ Chapter~19 is a first encounter with Sobolev spaces.
         $\pair{T'}\varphi=-\pair T{\varphi'}$;
         $H'=\delta$, $\abs x''=2\delta$; jumps produce
         Dirac masses; on an interval, $T'=0$ only for constants.
-  \item Convergence in $\mathcal D'$ is weak$^*$ convergence; differentiation is
-        continuous for it, and approximations of the identity tend to $\delta$.
+  \item Convergence in $\mathcal D'$ is tested on each $\varphi$, as weak$^*$
+        convergence is; differentiation is continuous for it, and approximations
+        of the identity tend to $\delta$.
   \item Fundamental solutions solve
   $PE=\delta$; weak solutions solve equations in
         $\mathcal D'$; $H^1(a,b)$ is the
