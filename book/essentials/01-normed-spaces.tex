@@ -25,6 +25,14 @@ convex sets are convex, and closures of symmetric sets ($-A=A$) are
 symmetric.
 \end{essthm}
 
+\begin{essex}[2]{One vector, one function, several norms}{normed-spaces:ex:three-norms}
+For $x=(4,3)\in\R^2$: $\norm x_1=7$, $\norm x_2=5$, $\norm x_\infty=4$.
+
+For $f(t)=t$ and $g(t)=t^2$ on $[0,1]$: $\norm{f-g}_\infty=\frac14$ is the
+largest gap between the graphs, and $\norm{f-g}_1=\int_0^1\abs{f-g}=\frac16$
+the area between them (\bk{normed-spaces:ex:two-functions}).
+\end{essex}
+
 \begin{essex}[3]{First examples}{normed-spaces:ex:first}
 \begin{tight}
   \item On $\K^n$: $\norm x_p=(\sum_k\abs{x_k}^p)^{1/p}$ for $1\le p<\infty$
@@ -39,12 +47,18 @@ symmetric.
 \end{essex}
 
 \begin{essthm}[3]{Young, Hölder and Minkowski}{normed-spaces:thm:holder}
-For $1<p<\infty$, $\frac1p+\frac1q=1$ and $a,b\ge0$, $ab\le\frac{a^p}p+
-\frac{b^q}q$ (Young, \bk{normed-spaces:lem:young}). For $1\le p\le\infty$
-with conjugate exponent $q$ and sequences $x$, $y$:
-$\sum_k\abs{x_ky_k}\le\norm x_p\norm y_q$ whenever $\norm x_p$ and
-$\norm y_q$ are finite (Hölder), and $\norm{x+y}_p\le\norm x_p+\norm y_p$
-(Minkowski, \bk{normed-spaces:thm:minkowski}).
+The conjugate exponent of $p\in(1,\infty)$ is $q=\frac p{p-1}$, so that
+$\frac1p+\frac1q=1$; the exponents $1$ and $\infty$ are conjugate to each other
+(\bk{normed-spaces:def:conjugate}).
+
+Young (\bk{normed-spaces:lem:young}): for $1<p<\infty$ and $a,b\ge0$,
+$ab\le\frac{a^p}p+\frac{b^q}q$.
+
+H\"older: for $1\le p\le\infty$ and sequences $x$, $y$ with $\norm x_p$ and
+$\norm y_q$ finite, $\sum_k\abs{x_ky_k}\le\norm x_p\norm y_q$.
+
+Minkowski (\bk{normed-spaces:thm:minkowski}): for $1\le p\le\infty$,
+$\norm{x+y}_p\le\norm x_p+\norm y_p$.
 \end{essthm}
 
 \begin{essdef}[3]{Sequence spaces}{normed-spaces:def:lp}
@@ -85,14 +99,24 @@ tends to $(\frac1k)_k\notin c_{00}$. $\Cont[0,1]$ with $\norm\cdot_1$ is not
 complete: the functions equal to $0$ on $[0,\frac12]$, $1$ on
 $[\frac12+\frac1n,1]$ and linear in between form a Cauchy sequence whose
 limit would have to jump at $\frac12$; its completion is $L^1[0,1]$.
+
+Cauchy in one norm, not in another: the sequences
+$(1,\frac12,\dots,\frac1n,0,\dots)$ tend to $(\frac1k)_k$ in $\ell^2$, and do
+not form a Cauchy sequence in $\ell^1$ (\bk{normed-spaces:ex:truncations}).
 \end{essex}
 
 \begin{essthm}[3]{The series criterion}{normed-spaces:thm:series}
 A normed space $X$ is complete if and only if every absolutely convergent
 series ($\sum_k\norm{x_k}<\infty$) converges in $X$. In every normed space, an
 absolutely convergent series that converges satisfies $\norm{\sum_k
-x_k}\le\sum_k\norm{x_k}$. Example: $\sum_k\frac{\sin(k^2t)}{k^2}$ converges
+x_k}\le\sum_k\norm{x_k}$.
+
+Example: $\sum_k\frac{\sin(k^2t)}{k^2}$ converges
 in $\Cont[0,1]$ (\bk{normed-spaces:ex:series}).
+
+The converse of ``absolutely convergent implies convergent'' fails:
+$\sum_k\frac1ke_k$ converges in $\ell^2$, but
+$\sum_k\norm{\frac1ke_k}_2=\infty$ (\bk{normed-spaces:ex:not-absolutely}).
 \end{essthm}
 
 \begin{essproof}[3]{Series converge $\Rightarrow$ complete}{normed-spaces:thm:series}
@@ -118,7 +142,10 @@ Let $M$ be a subspace of a normed space $X$ and $\pi\colon X\to X/M$ the
 quotient map. $\norm{x+M}=\dist(x,M)$ defines a seminorm on $X/M$, and a norm
 if and only if $M$ is closed. $\norm{\pi(x)}\le\norm x$, and $\pi$ maps the
 open unit ball of $X$ onto that of $X/M$. If $X$ is Banach and $M$ closed,
-$X/M$ is Banach. Example: in $\ell^\infty/c_0$, $\norm{x+c_0}=\limsup_k
+$X/M$ is Banach.
+
+Examples: in the real space $\Cont[0,1]$ modulo the constants $M$,
+$\norm{f+M}=\frac12(\max f-\min f)$ (\bk{normed-spaces:ex:constants}); in $\ell^\infty/c_0$, $\norm{x+c_0}=\limsup_k
 \abs{x_k}$ (\exr{normed-spaces:exr:quotient}).
 \end{essthm}
 
@@ -183,8 +210,9 @@ $\Cont(K)$ is separable (\bk{normed-spaces:prop:separable-ck}).
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{normed-spaces:exr:c00-dense}: $c_{00}$ is dense in $\ell^p$
-        for $p<\infty$, and its closure in $\ell^\infty$ is $c_0$
+  \item \exr{normed-spaces:exr:c00-dense}: the closure of $c_{00}$ in
+        $\ell^\infty$ is $c_0$; truncating $(\frac1k)_k$ with an error at most
+        $\frac1{10}$ takes $9$ terms in $\ell^\infty$ and $100$ in $\ell^2$
         (\stars{3}).
   \item \exr{normed-spaces:exr:c1}: $\Cont^1[0,1]$ is a Banach space for
         $\norm f_\infty+\norm{f'}_\infty$, not for $\norm f_\infty$

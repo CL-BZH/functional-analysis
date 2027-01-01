@@ -4,8 +4,12 @@
 % ---------------------------------------------------------------------
 \solution{normed-spaces:exr:metric-from-norm}
 If $d(x,y)=\norm{x-y}$, $d$ is translation invariant and homogeneous by
-Proposition~\ref*{book-normed-spaces:prop:metric}~(i). Conversely, suppose
-$d$ has both properties and let $\norm x=d(x,0)$. Then:
+Proposition~\ref*{book-normed-spaces:prop:metric}~(i).
+
+Conversely, suppose that $d$ has both properties, that is,
+$d(x+z,y+z)=d(x,y)$ and $d(\lambda x,\lambda y)=\abs\lambda d(x,y)$. If $d$
+comes from a norm, this norm is $\norm x=\norm{x-0}=d(x,0)$; so let
+$\norm x=d(x,0)$. Then:
 \begin{itemize}
   \item $\norm x=0$ if and only if $x=0$, since $d$ is a metric;
   \item $\norm{\lambda x}=d(\lambda x,\lambda0)=\abs\lambda d(x,0)=\abs
@@ -14,14 +18,18 @@ $d$ has both properties and let $\norm x=d(x,0)$. Then:
         translation invariance ($d(x+y,y)=d(x,0)$, translating by $-y$).
 \end{itemize}
 So $\norm\cdot$ is a norm, and $d(x,y)=d(x-y,0)=\norm{x-y}$ by translation
-invariance. The discrete metric on $\R$ is not homogeneous:
-$d(\frac12\cdot1,\frac12\cdot0)=1\ne\frac12=\frac12d(1,0)$.
+invariance.
+
+The discrete metric on $\R$ is not homogeneous:
+$d(\frac12\cdot1,\frac12\cdot0)=1$, while $\frac12d(1,0)=\frac12$. Therefore
+this metric does not come from a norm.
 
 % ---------------------------------------------------------------------
 \solution{normed-spaces:exr:p-limit}
 If $x=0$ there is nothing to prove; let $x\ne0$. As $x\in\ell^{p_0}$,
-$x_k\to0$, so $\norm x_\infty=\abs{x_j}$ for some $j$ (the supremum of a
-sequence tending to $0$, not all of whose terms vanish, is attained).
+$x_k\to0$. So only finitely many $k$ have $\abs{x_k}>\frac12\norm x_\infty$,
+and the supremum is the largest of these finitely many numbers:
+$\norm x_\infty=\abs{x_j}$ for some $j$.
 
 \emph{Lower bound.} For every $p\ge p_0$, $\norm x_p\ge(\abs{x_j}^p)^{1/p}=
 \norm x_\infty$.
@@ -30,8 +38,11 @@ sequence tending to $0$, not all of whose terms vanish, is attained).
 $\abs{x_k}^p=\abs{x_k}^{p-p_0}\abs{x_k}^{p_0}\le\norm
 x_\infty^{p-p_0}\abs{x_k}^{p_0}$; summing over $k$,
 \[
+  \norm x_p^p\le\norm x_\infty^{p-p_0}\,\norm x_{p_0}^{p_0},
+  \qquad\text{that is,}\qquad
   \norm x_p\le\norm x_\infty^{1-p_0/p}\,\norm x_{p_0}^{p_0/p} .
 \]
+
 As $p\to\infty$, $p_0/p\to0$ and the right side tends to $\norm x_\infty$
 (both norms are positive numbers, and $a^{1-p_0/p}\to a$,
 $b^{p_0/p}\to1$ for $a,b>0$). Writing $r(p)$ for the right side, we have
@@ -47,43 +58,85 @@ $\norm x_\infty=1$.
 \emph{Not convex.} $(1,0)$ and $(0,1)$ are in the set, but their midpoint
 $(\frac12,\frac12)$ gives $2\cdot2^{-p}=2^{1-p}>1$, since $1-p>0$.
 
-\emph{A metric.} For $0<p<1$ and $s,t\ge0$, $(s+t)^p\le s^p+t^p$: if
-$s+t=0$, both sides are $0$; otherwise $\frac s{s+t},\frac t{s+t}\in[0,1]$ and
-$u^p\ge u$ on $[0,1]$, so $\bigl(\frac s{s+t}\bigr)^p+\bigl(\frac t{s+t}
-\bigr)^p\ge\frac s{s+t}+\frac t{s+t}=1$. With $\abs{a+b}\le\abs a+\abs b$
-and the monotonicity of $u\mapsto u^p$, this gives $\abs{a+b}^p\le\abs a^p
-+\abs b^p$. Applying it coordinatewise to $a=x_i-y_i$, $b=y_i-z_i$ and
-adding gives $d_p(x,z)\le d_p(x,y)+d_p(y,z)$. Moreover $d_p(x,y)\ge0$, with
+\emph{An inequality.} For $0<p<1$ and $s,t\ge0$ we show that
+$(s+t)^p\le s^p+t^p$. If $s+t=0$, both sides are $0$. Otherwise
+$\frac s{s+t}$ and $\frac t{s+t}$ are in $[0,1]$, and $u^p\ge u$ on $[0,1]$, so
+\[
+  \frac{s^p+t^p}{(s+t)^p}=\Bigl(\frac s{s+t}\Bigr)^p+\Bigl(\frac t{s+t}
+  \Bigr)^p\ge\frac s{s+t}+\frac t{s+t}=1 .
+\]
+For $a,b\in\R$, $\abs{a+b}\le\abs a+\abs b$ and $u\mapsto u^p$ is increasing on
+$[0,\infty)$; therefore
+$\abs{a+b}^p\le(\abs a+\abs b)^p\le\abs a^p+\abs b^p$.
+
+\emph{A metric.} Apply this inequality to $a=x_i-y_i$ and $b=y_i-z_i$, for
+which $a+b=x_i-z_i$, and add over $i=1,2$:
+$d_p(x,z)\le d_p(x,y)+d_p(y,z)$. Moreover $d_p(x,y)\ge0$, with
 equality only if $x_1=y_1$ and $x_2=y_2$, and $d_p(x,y)=d_p(y,x)$ because
 $\abs{x_i-y_i}=\abs{y_i-x_i}$. So $d_p$ is a metric.
 
 \emph{Translation invariant}: $d_p$ depends only on $x-y$.
+
 \emph{Not homogeneous}: $d_p(\lambda x,\lambda y)=\abs\lambda^pd_p(x,y)$,
 which differs from $\abs\lambda d_p(x,y)$ for $\abs\lambda\ne0,1$ when
 $x\ne y$.
 
 % ---------------------------------------------------------------------
 \solution{normed-spaces:exr:c00-dense}
-For $x\in\ell^p$, $p<\infty$, let $x^{(n)}=(x_1,\dots,x_n,0,\dots)\in
-c_{00}$. Then $\norm{x-x^{(n)}}_p^p=\sum_{k>n}\abs{x_k}^p\to0$, the tail of a
-convergent series. So $c_{00}$ is dense in $\ell^p$.
+(a) The sequence $x-x^{(n)}=(0,\dots,0,\frac1{n+1},\frac1{n+2},\dots)$ has the
+supremum $\frac1{n+1}$. For the norm of $\ell^2$,
+$\norm{x-x^{(n)}}_2^2=\sum_{k>n}\frac1{k^2}$. For $k\ge2$,
+\[
+  \frac1k-\frac1{k+1}=\frac1{k(k+1)}<\frac1{k^2}<\frac1{k(k-1)}
+  =\frac1{k-1}-\frac1k .
+\]
+Summing over $k>n$, both outer sums telescope:
+\[
+  \frac1{n+1}<\sum_{k>n}\frac1{k^2}<\frac1n .
+\]
 
-In $\ell^\infty$: $c_{00}\subset c_0$ and $c_0$ is closed
-(Example~\ref*{book-normed-spaces:ex:banach}~(c)), so $\cl{c_{00}}\subset c_0$.
-Conversely, for $x\in c_0$, $\norm{x-x^{(n)}}_\infty=\sup_{k>n}\abs{x_k}\to
-0$ because $x_k\to0$. So $\cl{c_{00}}=c_0$.
+\emph{Number of terms.} In $\ell^\infty$, $\frac1{n+1}\le\frac1{10}$ means
+$n\ge9$: $9$ terms are needed. In $\ell^2$ we need
+$\norm{x-x^{(n)}}_2^2\le\frac1{100}$. For $n=100$ this holds, as the left side
+is less than $\frac1{100}$. For $n=99$ the left side is greater than
+$\frac1{n+1}=\frac1{100}$, so $99$ terms do not suffice, and fewer terms do not
+either. So $100$ terms are needed.
+
+(b) \emph{$\cl{c_{00}}\subset c_0$.} We have $c_{00}\subset c_0$, and $c_0$ is
+closed in $\ell^\infty$ (Example~\ref*{book-normed-spaces:ex:banach}~(c));
+therefore $\cl{c_{00}}\subset c_0$.
+
+\emph{$c_0\subset\cl{c_{00}}$.} Every $x\in c_0$ is the limit of its
+truncations, which are in $c_{00}$
+(Corollary~\ref*{book-normed-spaces:cor:c00-dense}). So $\cl{c_{00}}=c_0$.
+
+\emph{The truncations.} They tend to $x$ when $x\in c_0$. Conversely, if
+$x^{(n)}\to x$ in $\ell^\infty$, then $x\in\cl{c_{00}}=c_0$. So the truncations
+of $x\in\ell^\infty$ tend to $x$ exactly when $x\in c_0$. For instance, for
+$x=(1,1,1,\dots)$, $\norm{x-x^{(n)}}_\infty=1$ for every $n$.
 
 % ---------------------------------------------------------------------
 \solution{normed-spaces:exr:c-closed}
-\emph{The map $T$.} Write $L=\lim_kx_k$. $T$ is linear because the limit
-is linear. $Tx\in c_0$, since its terms after the first are $x_k-L\to0$.
-Its inverse is $S(y_0,y_1,y_2,\dots)=(y_1+y_0,\ y_2+y_0,\dots)$: for
-$y\in c_0$, $Sy$ converges to $y_0$, so $TSy=(y_0,y_1,y_2,\dots)=y$; and
-$STx=(x_1-L+L,\ x_2-L+L,\dots)=x$, since $Tx=(L,x_1-L,x_2-L,\dots)$.
-\emph{Bounds.} $\abs L\le\norm x_\infty$ and $\abs{x_k-L}\le\abs{x_k}+\abs L
-\le2\norm x_\infty$, so $\norm{Tx}_\infty\le2\norm x_\infty$. Conversely
-$\abs{x_k}\le\abs{x_k-L}+\abs L\le2\norm{Tx}_\infty$, so $\norm x_\infty\le
-2\norm{Tx}_\infty$.
+\emph{The map $T$.} Write $L=\lim_kx_k$, so that
+$Tx=(L,x_1-L,x_2-L,\dots)$. $T$ is linear because the limit is linear, and
+$Tx\in c_0$, since its terms after the first are $x_k-L\to0$.
+
+\emph{The inverse.} To recover $x$ from $y=Tx$, add the first term of $y$ to
+the others. So let $S(y_0,y_1,y_2,\dots)=(y_1+y_0,\ y_2+y_0,\dots)$ for
+$y\in c_0$.
+
+As $y_k\to0$, the sequence $Sy$ converges to $y_0$, so $Sy\in c$ and
+$TSy=(y_0,\ y_1+y_0-y_0,\ y_2+y_0-y_0,\dots)=y$. For $x\in c$,
+$STx=(x_1-L+L,\ x_2-L+L,\dots)=x$. Therefore $T$ is a bijection from $c$ onto
+$c_0$, with inverse $S$.
+
+\emph{Bounds.} We have $\abs L\le\norm x_\infty$ and
+$\abs{x_k-L}\le\abs{x_k}+\abs L\le2\norm x_\infty$; therefore
+$\norm{Tx}_\infty\le2\norm x_\infty$.
+
+Conversely, $\abs{x_k-L}$ and $\abs L$ are the absolute values of two terms of
+$Tx$, so $\abs{x_k}\le\abs{x_k-L}+\abs L\le2\norm{Tx}_\infty$ for every $k$;
+therefore $\norm x_\infty\le2\norm{Tx}_\infty$.
 
 % ---------------------------------------------------------------------
 \solution{normed-spaces:exr:c1}
@@ -91,56 +144,88 @@ $\abs{x_k}\le\abs{x_k-L}+\abs L\le2\norm{Tx}_\infty$, so $\norm x_\infty\le
 $\norm{f_n-f_m}_\infty$ and $\norm{f_n'-f_m'}_\infty$ are both at most
 $\norm{f_n-f_m}_{1,\infty}$, the sequences $(f_n)$ and $(f_n')$ are Cauchy in
 $\Cont[0,1]$, which is complete; let $f_n\to f$ and $f_n'\to g$ uniformly.
-For $t\in[0,1]$, $f_n(t)=f_n(0)+\int_0^tf_n'$. Uniform convergence allows
-passing to the limit in the integral:
-$\abs{\int_0^tf_n'-\int_0^tg}\le t\norm{f_n'-g}_\infty\to0$. So
-$f(t)=f(0)+\int_0^tg$ with $g$ continuous; by the fundamental theorem of
-calculus, $f\in\Cont^1[0,1]$ and $f'=g$. Then $\norm{f_n-f}_{1,\infty}=
+
+\emph{The limits are related by $f'=g$.} For $t\in[0,1]$,
+$f_n(t)=f_n(0)+\int_0^tf_n'$. Uniform convergence allows passing to the limit
+in the integral:
+\[
+  \Bigl|\int_0^tf_n'-\int_0^tg\Bigr|\le\int_0^t\abs{f_n'-g}
+  \le t\,\norm{f_n'-g}_\infty\to0 .
+\]
+So $f(t)=f(0)+\int_0^tg$ with $g$ continuous; therefore, by the fundamental
+theorem of calculus, $f\in\Cont^1[0,1]$ and $f'=g$.
+
+\emph{Convergence.} $\norm{f_n-f}_{1,\infty}=
 \norm{f_n-f}_\infty+\norm{f_n'-g}_\infty\to0$.
 
 \emph{Not complete for $\norm\cdot_\infty$.} Let $f_n(t)=\sqrt{(t-\frac12)^2
-+\frac1n}$, which is in $\Cont^1[0,1]$. Using
-$\sqrt{a+b}-\sqrt a\le\sqrt b$ for $a,b\ge0$,
++\frac1n}$, which is in $\Cont^1[0,1]$, because the number under the root is
+positive. Using $\sqrt{a+b}\le\sqrt a+\sqrt b$ for $a,b\ge0$ (square both
+sides), with $a=(t-\frac12)^2$ and $b=\frac1n$,
 \[
   0\le f_n(t)-\abs{t-\tfrac12}\le\tfrac1{\sqrt n},
 \]
 so $f_n\to h$ uniformly, where $h(t)=\abs{t-\frac12}$; in particular $(f_n)$
-is Cauchy for $\norm\cdot_\infty$. If it converged in
+is Cauchy for $\norm\cdot_\infty$.
+
+If it converged in
 $(\Cont^1[0,1],\norm\cdot_\infty)$ to some $f$, then $f_n\to f$ uniformly, so
 $f=h$ by uniqueness of uniform limits; but $h$ is not differentiable at
 $\frac12$. So the space is not complete.
 
 % ---------------------------------------------------------------------
 \solution{normed-spaces:exr:quotient}
-Let $L=\limsup_k\abs{x_k}$. \emph{$\norm{x+c_0}\ge L$.} For $y\in c_0$,
-$\abs{x_k-y_k}\ge\abs{x_k}-\abs{y_k}$, and $\abs{y_k}\to0$, so
-$\norm{x-y}_\infty\ge\limsup_k\abs{x_k-y_k}\ge\limsup_k\abs{x_k}=L$. Take the
-infimum over $y$. \emph{$\norm{x+c_0}\le L$.} Let $\eps>0$. There is $n$
-with $\abs{x_k}<L+\eps$ for $k>n$ (definition of the limit superior). Let
-$y=(x_1,\dots,x_n,0,\dots)\in c_{00}\subset c_0$. Then $\norm{x-y}_\infty=
-\sup_{k>n}\abs{x_k}\le L+\eps$. As $\eps$ is arbitrary, $\norm{x+c_0}\le L$.
+Let $L=\limsup_k\abs{x_k}$.
+
+\emph{$\norm{x+c_0}\ge L$.} For $y\in c_0$,
+$\abs{x_k-y_k}\ge\abs{x_k}-\abs{y_k}$, and $\abs{y_k}\to0$; therefore
+\[
+  \norm{x-y}_\infty\ge\limsup_k\abs{x_k-y_k}
+  \ge\limsup_k\,(\abs{x_k}-\abs{y_k})=\limsup_k\abs{x_k}=L .
+\]
+Take the infimum over $y\in c_0$.
+
+\emph{$\norm{x+c_0}\le L$.} Let $\eps>0$. There is $n$ with
+$\abs{x_k}<L+\eps$ for $k>n$ (definition of the limit superior). Let
+$y=(x_1,\dots,x_n,0,\dots)\in c_{00}\subset c_0$. Then
+$\norm{x+c_0}\le\norm{x-y}_\infty=\sup_{k>n}\abs{x_k}\le L+\eps$. As $\eps$ is
+arbitrary, $\norm{x+c_0}\le L$.
 
 % ---------------------------------------------------------------------
 \solution{normed-spaces:exr:abs-fourier}
-In the Banach space of continuous $2\pi$-periodic functions with the
-supremum norm (by restriction to $[0,2\pi]$, the closed subspace
-$\{g\in\Cont[0,2\pi]:g(0)=g(2\pi)\}$ of $\Cont[0,2\pi]$), the functions
-$t\mapsto a_ke^{ikt}$ have norm $\abs{a_k}$. The series is absolutely convergent, so
-it converges uniformly to a continuous periodic $f$ with $\norm f_\infty\le
-\sum_k\abs{a_k}$ (Theorem~\ref*{book-normed-spaces:thm:series}).
+\emph{Convergence and bound.} The continuous $2\pi$-periodic functions form a
+Banach space for the supremum norm: by restriction to $[0,2\pi]$ they correspond
+to the subspace $\{g\in\Cont[0,2\pi]:g(0)=g(2\pi)\}$ of $\Cont[0,2\pi]$, which
+is closed, because a uniform limit keeps the equality $g(0)=g(2\pi)$.
 
-Let $s_n(t)=\sum_{k=1}^na_ke^{ikt}$. For integers $j\ne k$,
-$\int_0^{2\pi}e^{i(j-k)t}\,dt=\bigl[\frac{e^{i(j-k)t}}{i(j-k)}\bigr]_0^{2\pi}
-=0$, and the integral is $2\pi$ for $j=k$. Expanding
+In this space the functions $t\mapsto a_ke^{ikt}$ have norm $\abs{a_k}$, so the
+series is absolutely convergent. Therefore, by
+Theorem~\ref*{book-normed-spaces:thm:series}, it converges uniformly to a
+continuous periodic $f$ with $\norm f_\infty\le\sum_k\abs{a_k}$.
+
+\emph{The integral of a partial sum.} Let $s_n(t)=\sum_{k=1}^na_ke^{ikt}$. For
+integers $j\ne k$,
+\[
+  \int_0^{2\pi}e^{i(j-k)t}\,dt
+  =\Bigl[\frac{e^{i(j-k)t}}{i(j-k)}\Bigr]_0^{2\pi}=0 ,
+\]
+and the integral is $2\pi$ for $j=k$.
+Expanding
 $\abs{s_n(t)}^2=s_n(t)\overline{s_n(t)}
 =\sum_{j,k\le n}a_j\overline{a_k}e^{i(j-k)t}$
-and integrating term by term,
+and integrating term by term, only the terms with $j=k$ remain:
 \[
   \int_0^{2\pi}\abs{s_n}^2=2\pi\sum_{k=1}^n\abs{a_k}^2 .
 \]
-Finally, $\abs{\abs f^2-\abs{s_n}^2}=\abs{\abs f-\abs{s_n}}(\abs f+\abs{s_n})
-\le\norm{f-s_n}_\infty\cdot2\sum_k\abs{a_k}$ at every point, and the right
-side is a number that tends to $0$;
-so $\int_0^{2\pi}\abs{s_n}^2\to\int_0^{2\pi}\abs f^2$, and the series
-$\sum_k\abs{a_k}^2$ converges (it is bounded by $(\sum_k\abs{a_k})^2$) to
-$\frac1{2\pi}\int_0^{2\pi}\abs f^2$.
+
+\emph{The limit.} At every point, $\abs f$ and $\abs{s_n}$ are at most
+$\sum_k\abs{a_k}$, so
+\[
+  \bigl|\abs f^2-\abs{s_n}^2\bigr|
+  =\bigl|\abs f-\abs{s_n}\bigr|\,(\abs f+\abs{s_n})
+  \le\norm{f-s_n}_\infty\cdot2\sum_k\abs{a_k} .
+\]
+The right side is a number that tends to $0$; therefore
+$\int_0^{2\pi}\abs{s_n}^2\to\int_0^{2\pi}\abs f^2$. Letting $n\to\infty$ in the
+formula for $s_n$, the series $\sum_k\abs{a_k}^2$ converges, and
+$2\pi\sum_k\abs{a_k}^2=\int_0^{2\pi}\abs f^2$.
