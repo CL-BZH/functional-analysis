@@ -7,31 +7,52 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}P{0.09\linewidth}P{0.45\linewidth}P{0.38\linewidth}@{}}
 \toprule
 B\&K & Topic & The book \\
 \midrule
-3.1 & the axiom of choice and Zorn's lemma & \emph{Topology}, Appendix~A \\
-3.2 & sublinear functionals; the extension theorem (Theorem~3.4); real and complex
-      normed versions (Theorems~3.9, 3.15) &
+3.1 & the axiom of choice and Zorn's lemma & \emph{Topology}, Appendix~A \\ \addlinespace[3pt]
+3.2 & sublinear functionals; the extension theorem (Theorem~3.4) &
   Definition~\bookref{hahn-banach:def:sublinear},
-  Theorems~\bookref{hahn-banach:thm:extension}, \bookref{hahn-banach:thm:seminorm},
-  Corollary~\bookref{hahn-banach:cor:normed} \\
-3.3 & the invariant Hahn--Banach theorem (Theorem~3.16); Banach limits; operators
-      similar to orthogonal ones (Proposition~3.21) &
-  Exercise~\bookref{hahn-banach:exr:banach-limit} \\
-3.4 & Haar measure on compact abelian groups (Theorem~3.24) & --- \\
-3.5 & norming functionals (Proposition~3.29); biduals and reflexivity
-      (Theorem~3.32, Definition~3.33, Proposition~3.35) &
-  Corollary~\bookref{hahn-banach:cor:norming}, Section~\bookref{hahn-banach:sec:bidual},
-  Exercise~\bookref{hahn-banach:exr:l1-not-reflexive} \\
-3.6 & adjoints (Proposition~3.37, Corollary~3.38); the Volterra operator on $L_p$
-      & Section~\bookref{hahn-banach:sec:adjoint} \\
-3.7 & direct sums (Propositions~3.44, 3.45); quotients (Proposition~3.47) and the
-      induced injective operator (Proposition~3.49) &
+  Theorem~\bookref{hahn-banach:thm:extension} \\ \addlinespace[3pt]
+& extension with the same norm, real and complex (Theorems~3.9, 3.15) &
+  Theorem~\bookref{hahn-banach:thm:seminorm},
+  Corollary~\bookref{hahn-banach:cor:normed} \\ \addlinespace[3pt]
+& separable and non-separable spaces (Remark~3.14) &
+  Propositions~\bookref{normed-spaces:prop:separable},
+  \bookref{normed-spaces:prop:separable-ck} \\ \addlinespace[3pt]
+3.3 & Banach limits (Definition~3.18) &
+  Exercise~\bookref{hahn-banach:exr:banach-limit} \\ \addlinespace[3pt]
+& the invariant Hahn--Banach theorem (Theorem~3.16); operators similar to orthogonal
+  ones (Proposition~3.21) & not in the book \\ \addlinespace[3pt]
+& real inner product spaces (Definitions~3.19, 3.20) &
+  Definitions~\bookref{inner-products:def:inner},
+  \bookref{inner-products:def:hilbert} \\ \addlinespace[3pt]
+3.4 & Haar measure on compact abelian groups (Theorem~3.24) & not in the book \\ \addlinespace[3pt]
+3.5 & norming functionals (Proposition~3.29, Example~3.30) &
+  Corollary~\bookref{hahn-banach:cor:norming},
+  Exercises~\bookref{hahn-banach:exr:norming},
+  \bookref{hahn-banach:exr:non-unique} \\ \addlinespace[3pt]
+& biduals and reflexive spaces (Theorem~3.32, Example~3.34, Proposition~3.35) &
+  Theorem~\bookref{hahn-banach:thm:embedding},
+  Example~\bookref{hahn-banach:ex:reflexive},
+  Exercise~\bookref{hahn-banach:exr:l1-not-reflexive}~(a) \\ \addlinespace[3pt]
+3.6 & adjoints (Propositions~3.37, 3.39, 3.40) &
+  Proposition~\bookref{hahn-banach:prop:adjoint} \\ \addlinespace[3pt]
+& the adjoints of the Volterra operator and of integral operators
+  (Examples~3.41, 3.42) &
+  on $L^2$: Example~\bookref{hilbert-operators:ex:adjoints},
+  Exercise~\bookref{hilbert-operators:exr:integral} \\ \addlinespace[3pt]
+3.7 & direct sums (Propositions~3.44, 3.45) &
+  Proposition~\bookref{normed-spaces:prop:products},
+  Lemma~\bookref{completeness-consequences:lem:projections} \\ \addlinespace[3pt]
+& quotients (Proposition~3.47) and the induced injective operator
+  (Proposition~3.49) &
   Theorem~\bookref{normed-spaces:thm:quotient},
-  Corollary~\bookref{completeness-consequences:cor:quotient} \\
-3.8 & annihilators; duals of subspaces and quotients (Proposition~3.51) &
+  Lemma~\bookref{completeness-consequences:lem:induced} \\ \addlinespace[3pt]
+3.8 & annihilators (Definition~3.50); duals of subspaces and of quotients
+  (Proposition~3.51) &
+  Lemma~\bookref{hahn-banach:lem:annihilators},
   Theorem~\bookref{hahn-banach:thm:sub-quot} \\
 \bottomrule
 \end{tabular}
@@ -42,266 +63,571 @@ B\&K & Topic & The book \\
 % =====================================================================
 
 \paragraph{Minimal sublinear functionals.} Their proof of the extension theorem does not
-extend one dimension at a time. They apply Zorn's lemma to the sublinear functionals
-below a given one, show that a minimal sublinear functional is linear (Lemmas~3.5--3.8),
-and obtain the extension in one stroke. The book uses the classical one-step extension
-(Lemma~\bookref{hahn-banach:lem:one-step}); both rely on Zorn's lemma.
+extend the functional by one dimension at a time.
 
-\paragraph{An invariant version.} Their Theorem~3.16 produces a dominated functional
-invariant under a commuting family of linear maps. It gives Banach limits at once, and
-also the existence of Haar measure on compact abelian metric groups (Section~3.4), and
-the remarkable Proposition~3.21: an invertible operator $S$ on a real Hilbert space with
-$c\norm x\le\norm{S^nx}\le C\norm x$ for all $n\in\N$ is similar to an orthogonal
-operator (equivalently, it preserves an equivalent inner product).
-The book only constructs Banach limits, in an exercise.
+They apply Zorn's lemma to the sublinear functionals below a given one, and show that a
+minimal sublinear functional is linear (Lemmas~3.5--3.8). The extension follows in one
+stroke.
 
-\paragraph{Direct sums and quotients here.} Their Section~3.7 collects constructions
-(direct sums, quotients) that the book places in \bookch{ch:normed-spaces}, with
-complemented subspaces in \bookch{ch:completeness-consequences}.
+The book extends to one more dimension first
+(Lemma~\bookref{hahn-banach:lem:one-step}), and then applies Zorn's lemma to the
+extensions.
+
+\paragraph{An invariant version.} Their Theorem~3.16 gives a linear functional below $p$
+which is invariant under a commuting family of linear maps. They draw three things from it.
+\begin{itemize}
+  \item The existence of Banach limits.
+  \item The existence of Haar measure on a compact abelian metric group (Section~3.4).
+  \item Proposition~3.21. Let $S$ be an invertible operator on a real Hilbert space with
+        $c\norm x\le\norm{S^nx}\le C\norm x$ for all $x$ and all $n\in\N$, where $c,C>0$.
+        Then $S$ is \emph{similar to an orthogonal operator}: in their definition this
+        means that $S$ preserves an inner product whose norm is equivalent to the given
+        one.
+\end{itemize}
+The book constructs Banach limits only, in an exercise.
+
+\paragraph{Direct sums and quotients here.} Their Section~3.7 treats direct sums and
+quotients. The book has them in \bookch{ch:normed-spaces}, and the complemented subspaces in
+\bookch{ch:completeness-consequences}.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[``Orthogonal operator'']
-In their Section~3.3 an orthogonal operator is one with $(Sx,Sy)=(x,y)$: an isometry, not
-necessarily onto. The book calls such maps isometries and reserves ``unitary'' (or
-orthogonal, in the real case) for surjective ones
-(Proposition~\bookref{hilbert-operators:prop:unitary}).
+\begin{pitfall}[Orthogonal operators]
+In their Section~3.3 an orthogonal operator is a bounded linear $S$ with
+$(Sx,Sy)=(x,y)$ for all $x,y$. It need not be onto: the right shift on $\ell_2$ is one.
+
+The book calls such a map an isometry. A \emph{unitary} operator is an isometry that is
+onto (Proposition~\bookref{hilbert-operators:prop:unitary}).
 \end{pitfall}
 
-\begin{pitfall}[Exercise~3.6]
-As stated it needs $X\ne\{0\}$: if $X=\{0\}$, $\mathcal L(X,Y)=\{0\}$ is complete whatever $Y$ is.
+\begin{pitfall}[Dense, or with a dense span]
+Remark~3.14 says that the set $\{e_k:k\in\N\}$ is dense in $\ell_p$, and that the set of
+the powers $t^k$ is dense in $\Cont[0,1]$. It is the \emph{linear span} of each of these
+sets that is dense. The sets themselves are not: $\norm{2e_1-e_k}_p\ge1$ for every $k$,
+and the constant function $2$ has $\norm{2-t^k}_\infty\ge1$ for every $k\ge0$.
+
+The conclusion is right, with one more step: the combinations with rational coefficients
+(rational real and imaginary parts if $\K=\C$) form a countable dense set. The book gives
+the proof in Propositions~\bookref{normed-spaces:prop:separable}
+and~\bookref{normed-spaces:prop:separable-ck}.
 \end{pitfall}
 
-\begin{pitfall}[Adjoint notation]
-Their $T^*$ is the Banach space adjoint, written $T\tp$ in the book; on Hilbert spaces
-both use $T^*$ for the Hilbert adjoint, which differs from $T\tp$ by the conjugate-linear
-Riesz identification.
+\begin{pitfall}[A closed set or a closed subspace]
+Corollary~3.52, $E^{**}=E^{\perp\perp}$, is stated ``for any closed set $E$''. It is for a
+closed \emph{subspace} $E$, as in Proposition~3.51, from which it follows: $E^*$ and
+$E^{**}$ have no meaning for a set that is not a subspace.
+\end{pitfall}
+
+\begin{pitfall}[Exercise 3.6 and the zero space]
+Exercise~3.6 needs the hypothesis $X\ne\{0\}$. If $X=\{0\}$, then $\mathcal L(X,Y)=\{0\}$
+is complete, whatever $Y$ is.
+\end{pitfall}
+
+\begin{pitfall}[One star for two adjoints]
+Their $T^*$ of Section~3.6 is the adjoint between the dual spaces, which the book writes
+$T\tp$. The section opens with the conjugate transpose of a complex matrix. But for a
+matrix $A$ on $\C^n$, with functionals written $x\mapsto\sum_kx_ky_k$, the adjoint of
+Definition~3.36 is given by the transpose $A\tp$, \emph{without} conjugates
+(Exercise~\bookref{hahn-banach:exr:transpose} of the book).
+
+The conjugate transpose is the adjoint for an inner product. For operators on Hilbert
+spaces both texts write it $T^*$ (\bookch{ch:hilbert-operators}).
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
-In Exercises 3.9--3.14 the scalars are real.
+In Exercises 3.9 to 3.16 the scalars are real.
 
 \begin{bkexercise}{3.1}{Parallelogram law}
-In a real inner product space, $\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$.
+Let $X$ be a real inner product space with the norm $\norm x=\sqrt{(x,x)}$. Show that
+$\norm{x+y}^2+\norm{x-y}^2=2(\norm x^2+\norm y^2)$ for all $x,y\in X$.
 \end{bkexercise}
 \solutionhead
-Expand: $\norm{x\pm y}^2=\norm x^2\pm2(x,y)+\norm y^2$, and add.
+By bilinearity and symmetry,
+\[
+  \norm{x+y}^2=\norm x^2+2(x,y)+\norm y^2 ,\qquad
+  \norm{x-y}^2=\norm x^2-2(x,y)+\norm y^2 .
+\]
+The sum of the two lines is $2\norm x^2+2\norm y^2$.
 
 \begin{bkexercise}{3.2}{Polarisation}
-In a real inner product space, $(x,y)=\frac14(\norm{x+y}^2-\norm{x-y}^2)$.
+In a real inner product space, show that
+$(x,y)=\frac14\bigl(\norm{x+y}^2-\norm{x-y}^2\bigr)$.
 \end{bkexercise}
 \solutionhead
-Subtract the two expansions of Exercise~3.1: $\norm{x+y}^2-\norm{x-y}^2=4(x,y)$.
+Subtract the two lines of the solution of Exercise~3.1:
+$\norm{x+y}^2-\norm{x-y}^2=4(x,y)$.
 
-\begin{bkexercise}{3.3}{Isometries}
-A bounded linear $S$ on a real Hilbert space satisfies $(Sx,Sy)=(x,y)$ for all $x$, $y$ iff
-$\norm{S^nx}=\norm x$ for all $n$ and $x$.
+\begin{bkexercise}{3.3}{Orthogonal operators}
+Let $S$ be a bounded linear map of a real Hilbert space $H$ into itself. Show that
+$(Sx,Sy)=(x,y)$ for all $x,y\in H$ if and only if $\norm{S^nx}=\norm x$ for all $n\in\N$
+and $x\in H$.
 \end{bkexercise}
 \solutionhead
-If $S$ preserves inner products, $\norm{Sx}=\norm x$, and by induction
-$\norm{S^nx}=\norm{S(S^{n-1}x)}=\norm{S^{n-1}x}=\norm x$. Conversely, $n=1$ gives
-$\norm{Sz}=\norm z$ for all $z$, and by polarisation
-$(Sx,Sy)=\frac14(\norm{S(x+y)}^2-\norm{S(x-y)}^2)=\frac14(\norm{x+y}^2-\norm{x-y}^2)=(x,y)$.
+\emph{Inner products preserved: norms preserved.} With $y=x$ we get
+$\norm{Sx}^2=\norm x^2$, so $\norm{Sx}=\norm x$ for every $x$. If
+$\norm{S^{n-1}x}=\norm x$ for every $x$, then
+$\norm{S^nx}=\norm{S(S^{n-1}x)}=\norm{S^{n-1}x}=\norm x$. By induction this holds for
+every $n\in\N$.
+
+\emph{Norms preserved: inner products preserved.} Only $n=1$ is needed: $\norm{Sz}=\norm z$
+for every $z$. By Exercise~3.2, used twice, and the linearity of $S$,
+\begin{align*}
+  (Sx,Sy)&=\tfrac14\bigl(\norm{S(x+y)}^2-\norm{S(x-y)}^2\bigr)\\
+  &=\tfrac14\bigl(\norm{x+y}^2-\norm{x-y}^2\bigr)=(x,y) .
+\end{align*}
 
 \begin{bkexercise}{3.4}{Prescribing one value}
-If $x\ne0$ in $X$ and $y\in Y$, there is $T\in\mathcal L(X,Y)$ with $Tx=y$.
+Let $X$, $Y$ be normed spaces, $x\in X$, $x\ne0$, and $y\in Y$. Show that there is
+$T\in\mathcal L(X,Y)$ with $Tx=y$.
 \end{bkexercise}
 \solutionhead
-By Hahn--Banach there is $\phi\in X^*$ with $\phi(x)=\norm x$ and $\norm\phi=1$
-(Corollary~\bookref{hahn-banach:cor:norming}). Let $Tz=\phi(z)y/\norm x$; then $T$ is linear
-and bounded, $\norm T\le\norm y/\norm x$, and $Tx=y$.
+By the Hahn--Banach theorem there is $\phi\in X^*$ with $\norm\phi=1$ and $\phi(x)=\norm x$
+(Corollary~\bookref{hahn-banach:cor:norming} of the book, which does not ask for a complete
+$X$). Put
+\[
+  Tz=\frac{\phi(z)}{\norm x}\,y\qquad(z\in X) .
+\]
+$T$ is linear, and $\norm{Tz}\le\frac{\norm y}{\norm x}\norm z$, so $T$ is bounded. Finally
+$Tx=\frac{\norm x}{\norm x}y=y$.
 
-\begin{bkexercise}{3.5}{The canonical embedding}
-For a Banach space $X$, (a) $j\colon X\to X^{**}$ is an injective bounded linear map;
-(b) $j(X)$ is closed.
+\begin{bkexercise}{3.5}{The natural embedding}
+Let $X$ be a Banach space and $j\colon X\to X^{**}$ its natural embedding,
+$j(x)(x^*)=x^*(x)$.
+
+(a) Show that $j$ is an injective bounded linear map.
+
+(b) Show that $j(X)$ is a closed subset of $X^{**}$.
 \end{bkexercise}
 \solutionhead
-(a) $(jx)(\phi)=\phi(x)$ is linear in $\phi$ and $\abs{(jx)(\phi)}\le\norm\phi\norm x$, so
-$jx\in X^{**}$ with $\norm{jx}\le\norm x$; $j$ is linear in $x$. By
-Corollary~\bookref{hahn-banach:cor:norming}, there is $\phi$ of norm $1$ with
-$\phi(x)=\norm x$, so $\norm{jx}=\norm x$: $j$ is an isometry, hence injective.
-(b) If $jx_n\to\Phi$ in $X^{**}$, $(jx_n)$ is Cauchy, so $(x_n)$ is Cauchy ($j$ is
-isometric) and converges to some $x$; by continuity $jx_n\to jx$, so $\Phi=jx\in j(X)$
-(Exercise~1.10).
+\emph{(a)} For a fixed $x$, the map $x^*\mapsto x^*(x)$ is linear, and
+$\abs{x^*(x)}\le\norm x\norm{x^*}$. So $j(x)\in X^{**}$ and $\norm{j(x)}\le\norm x$.
+
+For $x,y\in X$ and scalars $\alpha,\beta$,
+$j(\alpha x+\beta y)(x^*)=\alpha x^*(x)+\beta x^*(y)=\bigl(\alpha j(x)+\beta j(y)\bigr)(x^*)$
+for every $x^*$; so $j$ is linear. It is bounded, with $\norm j\le1$.
+
+Let $x\ne0$. By Proposition~3.29 there is $x^*$ of norm $1$ with $x^*(x)=\norm x$. So
+$\norm{j(x)}\ge\abs{j(x)(x^*)}=\norm x$, and with the first inequality
+$\norm{j(x)}=\norm x$. Therefore $j$ is an isometry, and $j(x)=0$ only for $x=0$: $j$ is
+injective.
+
+\emph{(b)} Let $j(x_n)\to\Phi$ in $X^{**}$. The sequence $(j(x_n))$ is a Cauchy sequence,
+and $\norm{x_n-x_m}=\norm{j(x_n)-j(x_m)}$, so $(x_n)$ is a Cauchy sequence in $X$. As $X$ is
+complete, $x_n\to x$ for some $x\in X$. Since $j$ is continuous, $j(x_n)\to j(x)$; hence
+$\Phi=j(x)\in j(X)$. Therefore, by Exercise~1.10, $j(X)$ is closed.
 
 \begin{bkexercise}{3.6}{Completeness of the target}
-If $\mathcal L(X,Y)$ is a Banach space (and $X\ne\{0\}$), then $Y$ is a Banach space.
+Let $X$ and $Y$ be normed spaces, $X\ne\{0\}$. Show that if $\mathcal L(X,Y)$ is a Banach
+space, then $Y$ is a Banach space.
 \end{bkexercise}
 \solutionhead
-(If $X=\{0\}$, $\mathcal L(X,Y)=\{0\}$ is complete whatever $Y$ is, so the hypothesis
-$X\ne\{0\}$ is needed.) Choose a unit vector $x_0$ and $\phi\in X^*$ with $\phi(x_0)=1$,
-$\norm\phi=1$. For $y\in Y$ let $T_y=\phi(\cdot)y$; then $\norm{T_y}=\norm y$ and $T_yx_0=y$.
-If $(y_n)$ is Cauchy in $Y$, $(T_{y_n})$ is Cauchy in $\mathcal L(X,Y)$, converges to some $T$,
-and $y_n=T_{y_n}x_0\to Tx_0$. So $Y$ is complete.
+(The hypothesis $X\ne\{0\}$ is added: see the points to watch.) The idea is to place a copy
+of $Y$ in $\mathcal L(X,Y)$.
+
+Choose $x_0\in X$ with $\norm{x_0}=1$, and $\phi\in X^*$ with $\norm\phi=1$ and
+$\phi(x_0)=1$. For $y\in Y$ let $T_y\in\mathcal L(X,Y)$ be $T_yx=\phi(x)y$. Then
+$T_yx_0=y$, the map $y\mapsto T_y$ is linear, and
+$\norm{T_yx}=\abs{\phi(x)}\norm y\le\norm x\norm y$ gives $\norm{T_y}\le\norm y$.
+
+Let $(y_n)$ be a Cauchy sequence in $Y$. Since
+$\norm{T_{y_n}-T_{y_m}}=\norm{T_{y_n-y_m}}\le\norm{y_n-y_m}$, the sequence $(T_{y_n})$ is a
+Cauchy sequence in $\mathcal L(X,Y)$. By hypothesis it converges to some
+$T\in\mathcal L(X,Y)$. Then
+\[
+  \norm{y_n-Tx_0}=\norm{(T_{y_n}-T)x_0}\le\norm{T_{y_n}-T}\to0 .
+\]
+Therefore $(y_n)$ converges in $Y$, and $Y$ is complete.
 
 \begin{bkexercise}{3.7}{Open maps}
-$T\in\mathcal L(X,Z)$ is open iff the image of the open unit ball is open.
+Let $X$, $Z$ be Banach spaces and $T\in\mathcal L(X,Z)$. Show that $T$ is an open map if and
+only if $T$ maps the open unit ball of $X$ to an open set of $Z$.
 \end{bkexercise}
 \solutionhead
-One direction is the definition. Conversely, let $U$ be open and $x\in U$, with
-$B(x,r)\subseteq U$. Then $T(B(x,r))=Tx+rT(B(0,1))$ is open, as the image of an open set
-under the homeomorphism $z\mapsto Tx+rz$ of $Z$, and it contains $Tx$. So $T(U)$, the union of
-such sets, is open. (Completeness is not needed.)
+An open map sends every open set to an open set, in particular the open unit ball $U_X$.
+
+Conversely, let $T(U_X)$ be open, let $U\subseteq X$ be open and $x\in U$. Choose $r>0$ with
+$x+rU_X\subseteq U$. By linearity
+\[
+  T(x+rU_X)=Tx+r\,T(U_X) .
+\]
+The map $z\mapsto Tx+rz$ is a homeomorphism of $Z$, so this set is open. It contains $Tx$,
+because $0\in T(U_X)$, and it is contained in $T(U)$.
+
+So each point $Tx$ of $T(U)$ lies in an open set contained in $T(U)$. Therefore $T(U)$ is
+open. (The completeness of $X$ and $Z$ is not used.)
 
 \begin{bkexercise}{3.8}{Adjoint of a product}
-For $S\in\mathcal L(X,Y)$, $T\in\mathcal L(Y,Z)$, $(TS)^*=S^*T^*$.
+Prove their Proposition~3.40: for $S\in\mathcal L(X,Y)$ and $T\in\mathcal L(Y,Z)$,
+$(TS)^*=S^*T^*$.
 \end{bkexercise}
 \solutionhead
-For $\phi\in Z^*$ and $x\in X$, $((TS)^*\phi)(x)=\phi(TSx)=(T^*\phi)(Sx)=(S^*T^*\phi)(x)$.
+Both sides are maps of $Z^*$ into $X^*$. For $z^*\in Z^*$ and $x\in X$, the definition of
+the adjoint, used three times, gives
+\[
+  \bigl((TS)^*z^*\bigr)(x)=z^*(TSx)=(T^*z^*)(Sx)=\bigl(S^*(T^*z^*)\bigr)(x) .
+\]
+This is true for every $x$ and every $z^*$. Therefore $(TS)^*=S^*T^*$.
 
 \begin{bkexercise}{3.9}{Sublinear functionals as suprema}
-A sublinear $p$ is the maximum of the linear functionals below it; conversely a
-(finite) supremum of linear functionals is sublinear.
+Let $p$ be a sublinear functional on a real vector space $V$. Show that
+\[
+  p(x)=\max\{f(x):f\le p,\ f\text{ linear}\}\qquad\text{for all }x\in V .
+\]
+Conversely, show that a functional $q(x)=\sup_{f\in A}f(x)$, where $A$ is a family of linear
+functionals, is sublinear.
 \end{bkexercise}
 \solutionhead
-Fix $x_0$. On $\R x_0$ let $f(tx_0)=tp(x_0)$. Then $f\le p$ there: for $t\ge0$,
-$f(tx_0)=p(tx_0)$; for $t<0$, $tp(x_0)\le\abs tp(-x_0)=p(tx_0)$, because
-$0=p(0)\le p(x_0)+p(-x_0)$. By the extension theorem there is a linear $F\le p$ on $V$ with
-$F(x_0)=p(x_0)$; so the supremum is attained and equals $p(x_0)$. Conversely, if
-$q=\sup_{f\in A}f$ is finite, $q(tx)=tq(x)$ for $t\ge0$, and
-$f(x+y)=f(x)+f(y)\le q(x)+q(y)$ for each $f\in A$, so $q(x+y)\le q(x)+q(y)$.
+\emph{The formula for $p$.} Each $f$ in the set satisfies $f(x)\le p(x)$. So it is enough to
+find, for a given $x_0$, a linear $F\le p$ with $F(x_0)=p(x_0)$.
+
+On the line $\R x_0$ let $f(tx_0)=tp(x_0)$. (If $x_0=0$, this is $0$, and $p(0)=0$.) We
+show that $f\le p$ on this line. For $t\ge0$, $f(tx_0)=tp(x_0)=p(tx_0)$. For $t<0$, we use
+$0=p(0)\le p(x_0)+p(-x_0)$, that is $-p(x_0)\le p(-x_0)$:
+\[
+  f(tx_0)=\abs t\bigl(-p(x_0)\bigr)\le\abs tp(-x_0)=p(tx_0) .
+\]
+By the extension theorem (Theorem~3.4), $f$ extends to a linear $F$ on $V$ with $F\le p$.
+Therefore the maximum is attained at $F$, with the value $p(x_0)$.
+
+\emph{The converse.} Here $A$ is not empty, and the supremum is supposed to be finite for
+every $x$, so that $q$ has real values. For $t>0$,
+$q(tx)=\sup_{f\in A}tf(x)=tq(x)$, and $q(0)=0$. For $x,y\in V$ and $f\in A$,
+\[
+  f(x+y)=f(x)+f(y)\le q(x)+q(y) ;
+\]
+the supremum over $f\in A$ gives $q(x+y)\le q(x)+q(y)$. Therefore $q$ is sublinear.
 
 \begin{bkexercise}{3.10}{Fekete's lemma}
-If $a_{m+n}\le a_m+a_n$ and $(a_n/n)$ is bounded below, then $a_n/n\to\inf_na_n/n$.
+Let $(a_n)$ be a real sequence with $a_{m+n}\le a_m+a_n$ for all $m,n\in\N$. Show that if
+$(\frac{a_n}n)$ is bounded below, then
+$\lim_{n\to\infty}\frac{a_n}n=\inf_{n\in\N}\frac{a_n}n$.
 \end{bkexercise}
 \solutionhead
-Let $\alpha=\inf_na_n/n$, finite by hypothesis. Fix $m$ and write $n=km+r$ with
-$0\le r<m$. By subadditivity $a_n\le ka_m+a_r$ (with $a_0=0$, i.e.\ no term when $r=0$).
-Then $\frac{a_n}n\le\frac{km}n\cdot\frac{a_m}m+\frac{\max_{r<m}\abs{a_r}}n$, and as $n\to\infty$,
-$km/n\to1$; so $\limsup_na_n/n\le a_m/m$. Taking the infimum over $m$,
-$\limsup a_n/n\le\alpha\le\liminf a_n/n$.
+Let $\alpha=\inf_n\frac{a_n}n$, a finite number by hypothesis.
+
+\emph{For each $m$, $\limsup_n\frac{a_n}n\le\frac{a_m}m$.} Fix $m\in\N$, and put $a_0=0$. An
+integer $n\ge m$ is $n=km+r$ with $k\ge1$ and $0\le r\le m-1$. The hypothesis, used
+repeatedly, gives $a_{km}\le ka_m$ and $a_n\le ka_m+a_r$. Let
+$M=\max\{\abs{a_0},\dots,\abs{a_{m-1}}\}$. Then
+\[
+  \frac{a_n}n\le\frac{km}n\cdot\frac{a_m}m+\frac Mn .
+\]
+As $n\to\infty$ with $m$ fixed, $\frac{km}n=1-\frac rn\to1$ and $\frac Mn\to0$. So the
+right-hand side tends to $\frac{a_m}m$, which proves the claim.
+
+\emph{Conclusion.} Take the infimum over $m$:
+\[
+  \limsup_{n\to\infty}\frac{a_n}n\le\alpha\le\liminf_{n\to\infty}\frac{a_n}n .
+\]
+The second inequality holds because $\frac{a_n}n\ge\alpha$ for every $n$. Therefore
+$\frac{a_n}n\to\alpha$.
 
 \begin{bkexercise}{3.11}{Averaging a sublinear functional}
-Let $p$ be sublinear and $T$ linear with $p(Tx)=p(x)$. Then
-$q(x)=\lim_n\frac1np(x+Tx+\dots+T^{n-1}x)$ exists and is sublinear with $q\le p$; and a
-linear $f\le p$ is $T$-invariant iff $f\le q$.
+Let $p$ be a sublinear functional on a real vector space $V$, and $T\colon V\to V$ a linear
+map with $p(Tx)=p(x)$ for all $x$. Show, with Exercise~3.10, that
+\[
+  q(x)=\lim_{n\to\infty}\frac1n\,p(x+Tx+\dots+T^{n-1}x)
+\]
+defines a sublinear functional with $q\le p$. Show also that a linear functional $f\le p$ is
+$T$-invariant, that is $f(Tx)=f(x)$ for all $x$, if and only if $f\le q$.
 \end{bkexercise}
 \solutionhead
-Let $S_n=I+T+\dots+T^{n-1}$ and $a_n=p(S_nx)$. Since $S_{m+n}=S_m+T^mS_n$ and
-$p(T^my)=p(y)$, $a_{m+n}\le a_m+a_n$. Also $p(y)\ge-p(-y)$, so
-$a_n\ge-p(-S_nx)\ge-\sum_{k<n}p(-T^kx)=-np(-x)$. By Fekete, $q(x)=\lim a_n/n=\inf a_n/n$
-exists, and $q(x)\le a_1=p(x)$. Positive homogeneity is clear, and
-$p(S_n(x+y))\le p(S_nx)+p(S_ny)$ gives subadditivity.
+Write $S_n=I+T+\dots+T^{n-1}$. By induction on the hypothesis, $p(T^mx)=p(x)$ for all $m$
+and $x$.
 
-If $f\le p$ is $T$-invariant, $f(x)=\frac1nf(S_nx)\le\frac1np(S_nx)$, so $f\le q$. Conversely,
-if $f\le q$: $S_n(x-Tx)=x-T^nx$, so $q(x-Tx)=\lim\frac1np(x-T^nx)\le
-\lim\frac1n(p(x)+p(-x))=0$, using $p(-T^nx)=p(-x)$; similarly $q(Tx-x)\le0$. Hence
-$f(x-Tx)\le0$ and $f(Tx-x)\le0$, so $f(Tx)=f(x)$.
+\emph{The limit exists.} Fix $x$ and let $a_n=p(S_nx)$. Since $S_{m+n}=S_m+T^mS_n$,
+\[
+  a_{m+n}\le p(S_mx)+p(T^mS_nx)=p(S_mx)+p(S_nx)=a_m+a_n .
+\]
+For a lower bound we use $p(y)\ge-p(-y)$, which comes from $0=p(0)\le p(y)+p(-y)$, and
+subadditivity:
+\[
+  a_n\ge-p(-S_nx)\ge-\sum_{k=0}^{n-1}p\bigl(T^k(-x)\bigr)=-n\,p(-x) .
+\]
+So $\frac{a_n}n\ge-p(-x)$ for all $n$. Therefore, by Exercise~3.10, $q(x)$ exists, and
+\[
+  q(x)=\inf_n\frac{a_n}n\le a_1=p(x) .
+\]
 
-\begin{bkexercise}{3.12}{Characterising Banach limits}
-A linear functional $L$ on $\ell_\infty$ is a Banach limit iff $L(\xi)\le
-\limsup_{n\to\infty}\sup_k\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$ for all $\xi$. (B\&K write
-$\lim$: the limit exists, as the solution of Exercise~3.13 shows.)
+\emph{$q$ is sublinear.} For $t\ge0$, $p(S_n(tx))=tp(S_nx)$, so $q(tx)=tq(x)$. For
+$x,y\in V$, $p(S_n(x+y))\le p(S_nx)+p(S_ny)$; divide by $n$ and let $n\to\infty$:
+$q(x+y)\le q(x)+q(y)$.
+
+\emph{An invariant $f\le p$ satisfies $f\le q$.} If $f$ is $T$-invariant, then
+$f(S_nx)=nf(x)$. So $f(x)=\frac1nf(S_nx)\le\frac1np(S_nx)$ for every $n$, and in the limit
+$f(x)\le q(x)$.
+
+\emph{A linear $f\le q$ is invariant.} Let $x\in V$. The sum telescopes:
+$S_n(x-Tx)=x-T^nx$. Since $p(-T^nx)=p(T^n(-x))=p(-x)$,
+\[
+  q(x-Tx)=\lim_{n\to\infty}\frac1np(x-T^nx)
+  \le\lim_{n\to\infty}\frac{p(x)+p(-x)}n=0 .
+\]
+So $f(x-Tx)\le q(x-Tx)\le0$. This holds for $-x$ as well: $f(-x+Tx)\le0$. By linearity
+$f(x)-f(Tx)$ is both at most $0$ and at least $0$. Therefore $f(Tx)=f(x)$.
+
+\begin{bkexercise}{3.12}{Banach limits and averages}
+Show that a linear functional $L$ on $\ell_\infty$ is a Banach limit if and only if, for all
+$\xi=(\xi_j)\in\ell_\infty$,
+\[
+  L(\xi)\le\lim_{n\to\infty}\sup_{k\in\N}\frac{\xi_{k+1}+\dots+\xi_{k+n}}n .
+\]
 \end{bkexercise}
 \solutionhead
-Write $s_n(\xi)=\sup_k\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$ and $q(\xi)=\limsup_ns_n(\xi)$.
-Each $s_n$ is sublinear ($s_n(\xi+\eta)\le s_n(\xi)+s_n(\eta)$,
-$s_n(t\xi)=ts_n(\xi)$ for
-$t\ge0$), and both properties pass to the $\limsup$: $q$ is sublinear, with
-$\abs{q(\xi)}\le\norm\xi_\infty$.
+Recall that a Banach limit is a linear functional $L$ on $\ell_\infty$ which is
+shift-invariant, $L(T\xi)=L(\xi)$ with $T\xi=(\xi_2,\xi_3,\dots)$, which is equal to the
+limit on convergent sequences, and for which $\xi_j\ge0$ for all $j$ implies $L(\xi)\ge0$.
+Write
+\[
+  s_n(\xi)=\sup_{k\in\N}\frac{\xi_{k+1}+\dots+\xi_{k+n}}n ,\qquad
+  q(\xi)=\lim_{n\to\infty}s_n(\xi) .
+\]
 
-If $L$ is a Banach limit, it is positive with $L(\mathbf1)=1$, so $L(\eta)\le\sup_k\eta_k$
-(apply positivity to $\sup\eta\cdot\mathbf1-\eta$). By shift invariance,
-$L(\xi)=L(\frac1n\sum_{i=1}^nT^i\xi)$, and the $k$-th term of $\frac1n\sum_{i=1}^nT^i\xi$ is
-$\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$. So $L(\xi)\le s_n(\xi)$ for every $n$, and $L\le q$.
+\emph{The limit exists.} A block of $m+n$ consecutive terms is a block of $m$ terms followed
+by a block of $n$ terms. So $(m+n)s_{m+n}(\xi)\le m\,s_m(\xi)+n\,s_n(\xi)$: the sequence
+$a_n=n\,s_n(\xi)$ satisfies the hypothesis of Exercise~3.10, and
+$\frac{a_n}n=s_n(\xi)\ge-\norm\xi_\infty$. Therefore $q(\xi)$ exists, and
+$q(\xi)=\inf_ns_n(\xi)$.
 
-Conversely let $L\le q$. Let $M=\limsup_j\xi_j$,
-$\eps>0$, and $J$ with $\xi_j\le M+\eps$ for
-$j>J$. For $n>J$, a window starting at $k\ge J$
-has average at most $M+\eps$; one starting
-at $k<J$ has at most $J$ terms beyond the control, so its average is at most
-$\frac Jn\norm\xi_\infty+\frac{n-J}n(M+\eps)\le
-M+\eps+\frac Jn(2\norm\xi_\infty+\eps)$, as
-$\abs M\le\norm\xi_\infty$. So $q(\xi)\le M+\eps$ for every $\eps>0$:
-$q(\xi)\le\limsup_j\xi_j$. Hence $L(\xi)\le\limsup\xi_j$ and, applied to $-\xi$,
-$L(\xi)\ge\liminf\xi_j$: $L$ is positive and equals the limit on convergent sequences.
-Finally, the averages of $\xi-T\xi$ are $\frac1n(\xi_{k+1}-\xi_{k+n+1})$, at most
-$\frac2n\norm\xi_\infty$, so $q(\xi-T\xi)\le0$ and $q(T\xi-\xi)\le0$; hence $L(T\xi)=L(\xi)$.
+\emph{$q$ is sublinear.} Each $s_n$ satisfies $s_n(t\xi)=ts_n(\xi)$ for $t\ge0$ and
+$s_n(\xi+\eta)\le s_n(\xi)+s_n(\eta)$. Both pass to the limit. Moreover
+$q(\xi)\le\norm\xi_\infty$.
+
+\emph{A Banach limit satisfies $L\le q$.} Let $\mathbf1=(1,1,1,\dots)$; then
+$L(\mathbf1)=1$. For $\eta\in\ell_\infty$ and $M=\sup_k\eta_k$, the sequence
+$M\mathbf1-\eta$ has non-negative terms, so $0\le L(M\mathbf1-\eta)=M-L(\eta)$. Thus
+\[
+  L(\eta)\le\sup_k\eta_k\qquad\text{for all }\eta\in\ell_\infty .
+\]
+Apply this to $\eta=\frac1n(T\xi+T^2\xi+\dots+T^n\xi)$. By shift-invariance
+$L(\eta)=L(\xi)$. The $k$-th term of $\eta$ is $\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$, so
+$\sup_k\eta_k=s_n(\xi)$. Hence $L(\xi)\le s_n(\xi)$ for every $n$; therefore
+$L(\xi)\le q(\xi)$.
+
+\emph{A linear $L\le q$ is a Banach limit.} We verify the three properties.
+
+Positivity: if $\xi_j\ge0$ for all $j$, then $s_n(-\xi)\le0$ for all $n$, so
+$L(-\xi)\le q(-\xi)\le0$ and $L(\xi)\ge0$.
+
+Shift-invariance: the sum telescopes,
+\[
+  \sum_{j=k+1}^{k+n}(\xi-T\xi)_j=\sum_{j=k+1}^{k+n}(\xi_j-\xi_{j+1})=\xi_{k+1}-\xi_{k+n+1} ,
+\]
+so $s_n(\xi-T\xi)\le\frac2n\norm\xi_\infty$ and $L(\xi-T\xi)\le q(\xi-T\xi)\le0$. The same
+inequality for $-\xi$ gives $L(\xi-T\xi)\ge0$. Hence $L(T\xi)=L(\xi)$.
+
+Limits: for all $n$, $s_n(\mathbf1)=1$ and $s_n(-\mathbf1)=-1$, so $L(\mathbf1)\le1$ and
+$L(-\mathbf1)\le-1$; hence $L(\mathbf1)=1$. From $L(\pm\eta)\le q(\pm\eta)\le\norm\eta_\infty$
+we get $\abs{L(\eta)}\le\norm\eta_\infty$. Let $\xi_j\to\lambda$. For $m\in\N$, by
+shift-invariance,
+\[
+  \abs{L(\xi)-\lambda}=\abs{L(T^m\xi-\lambda\mathbf1)}
+  \le\norm{T^m\xi-\lambda\mathbf1}_\infty=\sup_{j>m}\abs{\xi_j-\lambda} ,
+\]
+which tends to $0$ as $m\to\infty$. Therefore $L(\xi)=\lambda$, and $L$ is a Banach limit.
 
 \begin{bkexercise}{3.13}{Almost convergence}
-(a) $\xi$ has $L(\xi)=\alpha$ for every Banach limit $L$ iff
-$\lim_n\sup_k\abs{\frac1n(\xi_{k+1}+\dots+\xi_{k+n})-\alpha}=0$. (b) $(\sin n\theta)_n$ is almost
-convergent to $0$.
+A sequence $\xi\in\ell_\infty$ is \emph{almost convergent} to $\alpha$ if $L(\xi)=\alpha$ for
+all Banach limits $L$.
+
+(a) Show that $\xi$ is almost convergent to $\alpha$ if and only if
+\[
+  \lim_{n\to\infty}\sup_{k\in\N}\Bigl|\frac{\xi_{k+1}+\dots+\xi_{k+n}}n-\alpha\Bigr|=0 .
+\]
+
+(b) Show that for every $\theta\in\R$ the sequence $(\sin(n\theta))_n$ is almost convergent
+to $0$.
 \end{bkexercise}
 \solutionhead
-(a) Let $s_n$, $q$ be as in Exercise~3.12 and $i_n(\xi)=-s_n(-\xi)=\inf_k(\text{averages})$.
-The sequence $ns_n(\xi)$ is subadditive (a window of length $m+n$ splits into windows of
-lengths $m$ and $n$) and $s_n\ge-\norm\xi_\infty$, so by Fekete $s_n(\xi)\to q(\xi)=\inf_ns_n(\xi)$;
-likewise $i_n(\xi)\to\underline q(\xi)=\sup_ni_n(\xi)=-q(-\xi)$.
-The set of values $L(\xi)$ over Banach limits $L$ is the interval $[\underline q(\xi),q(\xi)]$:
-every Banach limit satisfies $L\le q$, hence $L(\xi)\ge-q(-\xi)$; and for $c$ in the interval,
-$f(t\xi)=tc$ satisfies $f\le q$ on $\R\xi$ ($tc\le tq(\xi)$ for $t\ge0$, $tc\le\abs tq(-\xi)$
-for $t<0$), so its extension $F\le q$ is a Banach limit with $F(\xi)=c$ (Exercise~3.12). So all
-Banach limits take the value $\alpha$ iff $q(\xi)=\underline q(\xi)=\alpha$, iff $s_n(\xi)\to\alpha$
-and $i_n(\xi)\to\alpha$, iff $\sup_k\abs{\text{average}-\alpha}=\max(s_n-\alpha,\alpha-i_n)\to0$.
+\emph{(a)} We keep $s_n$ and $q$ from Exercise~3.12, where we saw that $q$ is sublinear and
+that the Banach limits are the linear functionals $L\le q$. By Exercise~3.9,
+\[
+  \max_LL(\xi)=q(\xi) ,\qquad
+  \min_LL(\xi)=-\max_LL(-\xi)=-q(-\xi) ,
+\]
+where $L$ runs over the Banach limits. Therefore $\xi$ is almost convergent to $\alpha$ if
+and only if $q(\xi)=\alpha$ and $-q(-\xi)=\alpha$.
 
-(b) If $\theta\in2\pi\Z$ the sequence is $0$. Otherwise, for all $k$,
-$\abs{\sum_{j=k+1}^{k+n}e^{ij\theta}}=\abs{\frac{e^{in\theta}-1}{e^{i\theta}-1}}\le
-\frac2{\abs{e^{i\theta}-1}}$, and the window sums of $\sin j\theta$ are the imaginary parts;
-so $\sup_k\abs{\text{average}}\le\frac2{n\abs{e^{i\theta}-1}}\to0$.
+Let $A_{n,k}=\frac1n(\xi_{k+1}+\dots+\xi_{k+n})$. By definition of $q$,
+\[
+  q(\xi)=\lim_{n\to\infty}\sup_kA_{n,k} ,\qquad
+  -q(-\xi)=\lim_{n\to\infty}\inf_kA_{n,k} .
+\]
+For every $n$,
+\[
+  \sup_k\abs{A_{n,k}-\alpha}
+  =\max\Bigl\{\sup_kA_{n,k}-\alpha,\ \alpha-\inf_kA_{n,k}\Bigr\} .
+\]
+If $q(\xi)=-q(-\xi)=\alpha$, both terms of the maximum tend to $0$, and the left-hand side
+tends to $0$. Conversely, if the left-hand side tends to $0$, then
+$\alpha-\sup_k\abs{A_{n,k}-\alpha}\le\inf_kA_{n,k}\le\sup_kA_{n,k}
+\le\alpha+\sup_k\abs{A_{n,k}-\alpha}$ shows that both limits are $\alpha$.
+
+\emph{(b)} If $\theta$ is a multiple of $2\pi$, all the terms are $0$. Otherwise
+$e^{i\theta}\ne1$, and for all $k$ and $n$ the geometric sum is
+\[
+  \sum_{j=k+1}^{k+n}e^{ij\theta}=e^{i(k+1)\theta}\,\frac{e^{in\theta}-1}{e^{i\theta}-1} ,
+  \qquad\text{so}\qquad
+  \Bigl|\sum_{j=k+1}^{k+n}e^{ij\theta}\Bigr|\le\frac2{\abs{e^{i\theta}-1}} .
+\]
+The sum of the numbers $\sin(j\theta)$ is the imaginary part, so
+\[
+  \sup_k\Bigl|\frac1n\sum_{j=k+1}^{k+n}\sin(j\theta)\Bigr|
+  \le\frac2{n\,\abs{e^{i\theta}-1}}\to0\qquad(n\to\infty) .
+\]
+Therefore, by (a) with $\alpha=0$, the sequence is almost convergent to $0$.
 
 \begin{bkexercise}{3.14}{Banach limits are not multiplicative}
-For every Banach limit $L$ there are $x,y\in\ell_\infty$ with $L(xy)\ne L(x)L(y)$.
+For $x,y\in\ell_\infty$ let $xy=(x_jy_j)_j$. Show that for every Banach limit $L$ there are
+$x,y\in\ell_\infty$ with $L(xy)\ne L(x)L(y)$.
 \end{bkexercise}
 \solutionhead
-Let $x=(1,0,1,0,\dots)$ and $y=Tx=(0,1,0,1,\dots)$. Then $xy=0$, so $L(xy)=0$; and
-$x+y=\mathbf1$ with $L(y)=L(Tx)=L(x)$, so $L(x)=L(y)=\frac12$ and $L(x)L(y)=\frac14$.
+Let $x=(1,0,1,0,\dots)$ and $y=Tx=(0,1,0,1,\dots)$.
+
+By shift-invariance $L(y)=L(Tx)=L(x)$. Since $x+y=(1,1,1,\dots)$, we have $L(x)+L(y)=1$.
+Therefore $L(x)=L(y)=\frac12$ and $L(x)L(y)=\frac14$.
+
+On the other hand $xy=(0,0,0,\dots)$, so $L(xy)=0$.
 
 \begin{bkexercise}{3.15}{The averaged inner product}
-In the proof of Proposition~3.21, $\langle x,y\rangle=L((S^nx,S^ny)_n)$ is an inner product.
+In the proof of Proposition~3.21, $S$ is an operator on a real Hilbert space $H$ with
+$c\norm x\le\norm{S^nx}\le C\norm x$ for all $n\in\N$ and $x\in H$, where $c,C>0$, and $L$ is
+a Banach limit. Show that
+\[
+  \langle x,y\rangle=L\bigl(((S^nx,S^ny))_{n\in\N}\bigr)
+\]
+is an inner product on $H$.
 \end{bkexercise}
 \solutionhead
-The sequence is bounded by $C^2\norm x\norm y$, so $L$ applies. Bilinearity and symmetry
-follow from those of $(\cdot,\cdot)$ and the linearity of $L$. For positivity,
-$\norm{S^nx}^2\ge c^2\norm x^2$ for all $n$, so by positivity of $L$ and $L(\mathbf1)=1$,
-$\langle x,x\rangle=L((\norm{S^nx}^2)_n)\ge c^2\norm x^2$, which is positive for $x\ne0$.
+\emph{It is defined.} By the Cauchy--Schwarz inequality
+$\abs{(S^nx,S^ny)}\le\norm{S^nx}\norm{S^ny}\le C^2\norm x\norm y$ for all $n$, so the
+sequence is in $\ell_\infty$.
+
+\emph{Symmetric.} $(S^nx,S^ny)=(S^ny,S^nx)$ for every $n$.
+
+\emph{Bilinear.} For $x,z,y\in H$ and $\alpha,\beta\in\R$, the linearity of $S^n$ and of
+the inner product in its first argument give
+\[
+  \bigl(S^n(\alpha x+\beta z),S^ny\bigr)=\alpha(S^nx,S^ny)+\beta(S^nz,S^ny)
+\]
+for every $n$. This is an equality between sequences; apply the linear functional $L$:
+$\langle\alpha x+\beta z,y\rangle=\alpha\langle x,y\rangle+\beta\langle z,y\rangle$.
+Linearity in the second argument follows by symmetry.
+
+\emph{Positive definite.} The terms of the sequence
+$\bigl(\norm{S^nx}^2-c^2\norm x^2\bigr)_n$ are non-negative. Since $L$ is positive and is
+equal to the limit on constant sequences,
+\[
+  \langle x,x\rangle-c^2\norm x^2=L\bigl((\norm{S^nx}^2-c^2\norm x^2)_n\bigr)\ge0 .
+\]
+So $\langle x,x\rangle\ge c^2\norm x^2$, which is positive for $x\ne0$.
 
 \begin{bkexercise}{3.16}{Extensions from $c_0$}
-A bounded linear functional on (real) $c_0$ has a unique norm-preserving extension to
-$\ell_\infty$.
+Show that a bounded linear functional $f\colon c_0\to\R$ has a unique Hahn--Banach
+extension (an extension with the same norm) to $\ell_\infty$.
 \end{bkexercise}
 \solutionhead
-Write $f(x)=\sum_kx_ky_k$ with $y\in\ell_1$, $\norm f=\norm y_1$ (Exercise~2.2), and let $F$ be
-a norm-preserving extension. Let $z\in\ell_\infty$ with $\norm z_\infty\le1$ and $z_k=0$ for
-$k\le N$, and let $u=\sum_{k\le N}\operatorname{sgn}(y_k)e_k\in c_0$. For $\abs t\le1$,
-$\norm{u+tz}_\infty\le1$, so
+By Exercise~2.2 there is $y\in\ell_1$ with $f(x)=\sum_kx_ky_k$ for $x\in c_0$, and
+$\norm f=\sum_k\abs{y_k}$. An extension $F$ with $\norm F=\norm f$ exists by the
+Hahn--Banach theorem. We show that $F$ must be given by the same formula.
+
+\emph{Step 1: $F$ is small on tails.} Let $N\in\N$, and let $z\in\ell_\infty$ with $z_k=0$
+for $k\le N$ and $\norm z_\infty\le1$. Let $u\in c_0$ have the terms $u_k=1$ if $k\le N$ and
+$y_k\ge0$, $u_k=-1$ if $k\le N$ and $y_k<0$, and $u_k=0$ for $k>N$. The non-zero terms of
+$u$ and $z$ are at different places, so $\norm{u\pm z}_\infty\le1$. Then
 \[
-  \sum_{k\le N}\abs{y_k}+tF(z)=F(u+tz)\le\norm F=\sum_k\abs{y_k},
+  \sum_{k\le N}\abs{y_k}\pm F(z)=F(u\pm z)\le\norm F=\sum_{k=1}^\infty\abs{y_k} ,
 \]
-whence $\abs{F(z)}\le\sum_{k>N}\abs{y_k}$. For any $x\in\ell_\infty$, splitting
-$x=\sum_{k\le N}x_ke_k+z$ with $z$ the tail, $\abs{F(x)-\sum_{k\le N}x_ky_k}\le\norm x_\infty
-\sum_{k>N}\abs{y_k}\to0$. So $F(x)=\sum_kx_ky_k$: the extension is unique.
+since $F(u)=f(u)=\sum_{k\le N}\abs{y_k}$. Therefore
+$\abs{F(z)}\le\sum_{k>N}\abs{y_k}$.
+
+\emph{Step 2: the formula.} Let $x\in\ell_\infty$ and $N\in\N$. Split
+$x=\sum_{k\le N}x_ke_k+w$, where $w$ has the terms $x_k$ for $k>N$ and $0$ before. By
+Step~1, applied to $w/\norm x_\infty$ if $x\ne0$,
+\[
+  \Bigl|F(x)-\sum_{k\le N}x_ky_k\Bigr|=\abs{F(w)}
+  \le\norm x_\infty\sum_{k>N}\abs{y_k} .
+\]
+The right-hand side tends to $0$ as $N\to\infty$. Therefore $F(x)=\sum_kx_ky_k$, and $F$ is
+unique.
 
 \begin{bkexercise}{3.17}{Many extensions in $\ell_1$}
-$E=\{x\in\ell_1:x_{2k-1}=0\ \forall k\}$ is closed in $\ell_1$, and every non-zero
-$g\in E^*$ has more than one norm-preserving extension to $\ell_1$.
+Let $E=\{x\in\ell_1:x_{2k-1}=0\text{ for all }k\in\N\}$. Show that $E$ is a closed subspace
+of $\ell_1$, and that every non-zero bounded linear functional on $E$ has more than one
+Hahn--Banach extension to $\ell_1$.
 \end{bkexercise}
 \solutionhead
-$E$ is the intersection of the kernels of the continuous coordinate functionals
-$x\mapsto x_{2k-1}$, hence closed. $E$ is isometric to $\ell_1$ through the even coordinates,
-so $g(x)=\sum_kx_{2k}b_k$ with $b\in\ell_\infty$ and $\norm g=\norm b_\infty=M>0$. A functional
-$z\in\ell_\infty=\ell_1^*$ extends $g$ iff $z_{2k}=b_k$ for all $k$, and has norm $M$ iff
-moreover $\abs{z_{2k-1}}\le M$ for all $k$. Choosing $z_1=0$ or $z_1=M$ (and the other odd
-coordinates $0$) gives two different norm-preserving extensions.
+\emph{Closed.} Each coordinate functional $x\mapsto x_{2k-1}$ is linear and continuous on
+$\ell_1$, because $\abs{x_{2k-1}}\le\norm x_1$. Its kernel is a closed subspace. Therefore
+$E$, the intersection of these kernels, is a closed subspace.
+
+\emph{The functionals on $E$.} Let $g\in E^*$, $g\ne0$, and $b_k=g(e_{2k})$. Every $x\in E$
+is the sum $x=\sum_kx_{2k}e_{2k}$, which converges in $\ell_1$; so
+$g(x)=\sum_kx_{2k}b_k$.
+
+Let $M=\sup_k\abs{b_k}$. From $\abs{b_k}\le\norm g\norm{e_{2k}}_1=\norm g$ we get
+$M\le\norm g$, and from $\abs{g(x)}\le M\sum_k\abs{x_{2k}}=M\norm x_1$ we get
+$\norm g\le M$. So $\norm g=M$, and $M>0$.
+
+\emph{Two extensions.} By Exercise~2.2 a sequence $z\in\ell_\infty$ gives the functional
+$\phi_z(x)=\sum_kx_kz_k$ on $\ell_1$, with $\norm{\phi_z}=\norm z_\infty$. Let $z_{2k}=b_k$
+for all $k$, and $z_{2k-1}=0$ for $k\ge2$. For $z_1=0$, and also for $z_1=M$, the functional
+$\phi_z$ extends $g$, and $\norm z_\infty=M=\norm g$.
+
+These are two Hahn--Banach extensions, with the values $0$ and $M\ne0$ at $e_1$. Therefore
+the extension is not unique.
 
 \begin{bkexercise}{3.18}{A unique extension in $L_2$}
-On $E=\{f\in L_2(0,1):\int_0^1xf(x)\,dx=0\}$, let $\Lambda(f)=\int_0^1x^2f(x)\,dx$. Find its
-norm-preserving extension to $L_2(0,1)$ and $\norm\Lambda$.
+Let $E=\bigl\{f\in L_2(0,1):\int_0^1xf(x)\,dx=0\bigr\}$, and let
+$\Lambda(f)=\int_0^1x^2f(x)\,dx$ for $f\in E$. Find the (unique) Hahn--Banach extension of
+$\Lambda$ to $L_2(0,1)$, and $\norm\Lambda$.
 \end{bkexercise}
 \solutionhead
-$E=\{x\}^\perp$ is closed, and for $f\in E$ and every $a$, $\Lambda(f)=\int(x^2+ax)f$. The
-extension $F_a(f)=\int(x^2+ax)f$ has norm $\norm{x^2+ax}_2$, smallest when $x^2+ax\perp x$,
-that is $\frac14+\frac a3=0$, $a=-\frac34$; then $g(x)=x^2-\frac34x$ is the projection of $x^2$ on
-$E$, and $\Lambda=\inner\cdot g$ on $E$ with $g\in E$, so $\norm\Lambda=\norm g_2$. By
-Corollary~\bookref{inner-products:cor:reflexive}~(iii) this is the unique norm-preserving
-extension: $F(f)=\int_0^1(x^2-\frac34x)f(x)\,dx$. Finally
+For every number $a$ and every $f\in E$,
 \[
-  \norm g_2^2=\int_0^1\Bigl(x^4-\frac32x^3+\frac9{16}x^2\Bigr)dx=\frac15-\frac38+\frac3{16}
-  =\frac1{80},
+  \Lambda(f)=\int_0^1(x^2+ax)f(x)\,dx .
 \]
-so $\norm\Lambda=\frac1{\sqrt{80}}=\frac1{4\sqrt5}$.
+Each of the functions $x^2+ax$ gives an extension of $\Lambda$. The idea is to choose $a$ so
+that $x^2+ax$ is itself in $E$.
+
+\emph{The choice of $a$.} The condition is
+$\int_0^1x(x^2+ax)\,dx=\frac14+\frac a3=0$, that is $a=-\frac34$. Let
+\[
+  g(x)=x^2-\tfrac34x\in E ,\qquad F(f)=\int_0^1g(x)f(x)\,dx\quad(f\in L_2(0,1)) .
+\]
+
+\emph{$F$ is a Hahn--Banach extension.} $F=\Lambda$ on $E$. By the Cauchy--Schwarz
+inequality $\norm F\le\norm g_2$. Since $g\in E$ and $\Lambda(g)=\int_0^1g^2=\norm g_2^2$,
+we have $\norm\Lambda\ge\norm g_2$. Finally $\norm\Lambda\le\norm F$, because $F$ extends
+$\Lambda$. Therefore $\norm\Lambda=\norm F=\norm g_2$.
+
+\emph{It is the only one.} Let $G$ be an extension with $\norm G=\norm g_2$. By the theorem
+on the dual of $L_2$, $G(f)=\int_0^1hf\,dx$ with $h\in L_2(0,1)$ and
+$\norm h_2=\norm G$. Write
+\[
+  h-g=bx+r ,\qquad b=3\int_0^1x\bigl(h(x)-g(x)\bigr)dx ,
+\]
+so that $\int_0^1xr(x)\,dx=\frac b3-b\int_0^1x^2\,dx=0$. Then $r$ and its complex conjugate
+$\overline r$ are in $E$. Since $G=F$ on $E$,
+\[
+  0=G(\overline r)-F(\overline r)=\int_0^1(bx+r)\,\overline r\,dx=\norm r_2^2 ,
+\]
+and $r=0$. So $h=g+bx$. Since $\int_0^1xg(x)\,dx=0$,
+\[
+  \norm h_2^2=\norm g_2^2+\abs b^2\int_0^1x^2\,dx=\norm g_2^2+\tfrac13\abs b^2 .
+\]
+But $\norm h_2=\norm g_2$, so $b=0$ and $h=g$. Therefore $G=F$. (For a general Hilbert space
+this is Corollary~\bookref{inner-products:cor:reflexive}~(iii) of the book.)
+
+\emph{The norm.}
+\[
+  \norm g_2^2=\int_0^1\Bigl(x^4-\frac32x^3+\frac9{16}x^2\Bigr)dx
+  =\frac15-\frac38+\frac3{16}=\frac{16-30+15}{80}=\frac1{80} .
+\]
+Therefore $\norm\Lambda=\frac1{\sqrt{80}}=\frac1{4\sqrt5}\approx0.112$, and the extension is
+$F(f)=\int_0^1\bigl(x^2-\frac34x\bigr)f(x)\,dx$.
