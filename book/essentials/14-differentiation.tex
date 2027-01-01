@@ -1,205 +1,660 @@
 % Essentials of Chapter 14: Differentiation in Normed Spaces
 \esschapter{ch:differentiation}{Differentiation in Normed Spaces}{The
-Fréchet derivative is the bounded linear map that approximates $f$ to first
-order. The chain rule, read backwards, is backpropagation; in a Hilbert
-space the derivative is represented by a gradient. The mean value
-inequality, Taylor's formula and the inverse and implicit function theorems
-hold in Banach spaces.}
+Fréchet derivative of $f$ at $x$ is the bounded linear map that approximates
+$f(x+h)-f(x)$ to first order. Derivatives are composed by the chain rule, which,
+read backwards with adjoints, is backpropagation. In a Hilbert space the
+derivative of a real function is represented by a vector, the gradient, which
+depends on the inner product. The mean value inequality, Taylor's formula and
+the inverse and implicit function theorems extend to normed or Banach spaces.}
 
-\esssection{Derivatives}
+\esssection{The derivative}
 
 \begin{essdef}[3]{Fréchet derivative}{differentiation:def:frechet}
 Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to Y$.
-The map $f$ is (Fréchet) differentiable at $x\in U$ if some $A\in\Lin(X,Y)$
-has $f(x+h)=f(x)+Ah+r(h)$ with $\norm{r(h)}/\norm h\to0$ as $h\to0$. Then
-$A=f'(x)$ is unique (\bk{differentiation:lem:unique}). $f$ is $\Cont^1$ if it
-is differentiable on $U$ and $x\mapsto f'(x)\in\Lin(X,Y)$ is continuous.
+The map $f$ is \emph{(Fréchet) differentiable} at $x\in U$ if there is a
+bounded linear map $A\in\Lin(X,Y)$ with
+\[
+  f(x+h)=f(x)+Ah+r(h),\qquad\frac{\norm{r(h)}}{\norm h}\to0\ \text{ as }h\to0 .
+\]
+There is at most one such $A$ (\bk{differentiation:lem:unique}). It is the
+\emph{derivative} $f'(x)=A$ of $f$ at $x$. The condition on the remainder is
+written $r(h)=o(\norm h)$.
+
+The map $f$ is $\Cont^1$ if it is differentiable at every point of $U$ and
+$x\mapsto f'(x)\in\Lin(X,Y)$ is continuous.
+
+\inwords{$f'(x)$ is not a number: it takes an increment $h$ of the variable and
+returns the first-order increment $f'(x)h$ of the value.}
 \end{essdef}
 
-\begin{essex}[3]{Derivatives}{differentiation:ex:derivatives}
-\begin{tight}
-  \item A bounded linear map between real normed spaces is its own
-        derivative everywhere.
-  \item For real normed spaces $X$, $Y$, $Z$, a bounded bilinear $B\colon
-        X\times Y\to Z$ has $B'(x,y)(h,k)=B(x,k)+B(h,y)$: products, inner
-        products, composition of operators.
-  \item On a real inner product space, $\norm x^2$ has derivative
-        $h\mapsto2\inner xh$; on a real Hilbert space, $\inner{Ax}x$ ($A$
-        bounded
-        self-adjoint) has $h\mapsto2\inner{Ax}h$.
-  \item On $\Cont[a,b]$, $x\mapsto x^2$ has derivative $h\mapsto2xh$, and
-        for $F\in\Cont^1(\R)$, $I(x)=\int_a^bF(x(t))\,dt$ has
-        $I'(x)h=\int_a^bF'(x(t))h(t)\,dt$
-        (\bk{differentiation:prop:integral-functional}).
-  \item Inversion $T\mapsto T^{-1}$ on the open set of invertible operators of
-        $\Lin(X)$, $X\ne\{0\}$ a Banach space, has derivative
-        $H\mapsto-T^{-1}HT^{-1}$
-        (Neumann series, \bk{differentiation:prop:inversion}).
-\end{tight}
-Here $\Cont[a,b]$ is the space of real continuous functions with the
-supremum norm.
+\begin{essex}[2]{A derivative in the plane}{differentiation:par:plane}
+Let $f(x_1,x_2)=(x_1x_2,\,x_1^2)$ from $\R^2$ to $\R^2$. At $x=(1,2)$, for
+$h=(h_1,h_2)$,
+\[
+  f(1+h_1,2+h_2)=(2,1)+(2h_1+h_2,\,2h_1)+(h_1h_2,\,h_1^2) .
+\]
+The last term has Euclidean norm $\abs{h_1}\norm h\le\norm h^2$, so it is
+$o(\norm h)$. Hence $f'(1,2)$ is the map $h\mapsto(2h_1+h_2,2h_1)$. Its matrix
+is the \emph{Jacobian matrix} of the partial derivatives
+$\frac{\partial f_i}{\partial x_j}(1,2)$:
+$\begin{bmatrix}2&1\\2&0\end{bmatrix}$.
+
+For $h=(0.1,0.1)$ the exact value is $(2.31,1.21)$, and $f(x)+f'(x)h=(2.3,1.2)$.
 \end{essex}
 
-\begin{essdef}[2]{Directional and Gateaux
-derivatives}{differentiation:def:gateaux}
+\begin{essthm}[2]{Continuity and change of
+norm}{differentiation:prop:first}
+Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open, and let
+$f\colon U\to Y$ be differentiable at $x\in U$.
+\begin{enumerate}
+  \item $f$ is continuous at $x$.
+  \item If the norms of $X$ and $Y$ are replaced by equivalent norms, $f$ is
+        still differentiable at $x$, with the same derivative.
+\end{enumerate}
+\end{essthm}
+
+\begin{essex}[3]{Linear, bilinear and quadratic
+maps}{differentiation:ex:derivatives}
+\begin{itemize}
+  \item \emph{Linear maps.} A bounded linear map $T$ between real normed spaces
+        is its own derivative: $T'(x)=T$ for every $x$.
+  \item \emph{Bilinear maps, the product rule.} Let $X$, $Y$, $Z$ be real normed
+        spaces and $B\colon X\times Y\to Z$ bilinear with
+        $\norm{B(x,y)}\le C\norm x\norm y$. Then
+        \[
+          B'(x,y)(h,k)=B(x,k)+B(h,y) .
+        \]
+        Examples of such $B$: products of functions of $\Cont[a,b]$, real inner
+        products, the composition $(S,T)\mapsto ST$ of operators.
+  \item \emph{Quadratic forms.} On a real inner product space,
+        $f(x)=\norm x^2$ has $f'(x)h=2\inner xh$. On a real Hilbert space, for
+        $A$ bounded and self-adjoint, $f(x)=\inner{Ax}x$ has
+        $f'(x)h=2\inner{Ax}h$.
+  \item \emph{The squaring map.} On the space $\Cont[a,b]$ of the real
+        continuous functions, with the supremum norm, $S(x)=x^2$ has
+        $S'(x)h=2xh$.
+\end{itemize}
+\end{essex}
+
+\begin{essthm}[2]{Integral functionals on
+$\Cont[a,b]$}{differentiation:prop:integral-functional}
+Let $F\colon\R\to\R$ be $\Cont^1$. On the space $\Cont[a,b]$ of the real
+continuous functions, with the supremum norm, the functional
+\[
+  I(x)=\int_a^bF(x(t))\,dt
+\]
+is differentiable at every $x$, and
+\[
+  I'(x)h=\int_a^bF'(x(t))\,h(t)\,dt\qquad\text{for all }h\in\Cont[a,b] .
+\]
+
+\emph{Example.} For $I(x)=\int_0^1x(t)^2\,dt$, $I'(x)h=2\int_0^1xh$. At $x(t)=t$
+and $h=0.1$, $I(x+h)-I(x)=0.11$, $I'(x)h=0.1$, and the remainder is $0.01$.
+\end{essthm}
+
+\begin{essthm}[2]{Derivative of the
+inversion}{differentiation:prop:inversion}
+Let $X\ne\{0\}$ be a real Banach space. On the open set of the invertible
+operators of $\Lin(X)$, the map $\operatorname{inv}(T)=T^{-1}$ is
+differentiable, and
+\[
+  \operatorname{inv}'(T)H=-T^{-1}HT^{-1}\qquad\text{for all }H\in\Lin(X) .
+\]
+For $X=\R$ this is $(1/t)'=-1/t^2$. In general $H$ stays between the two factors
+$T^{-1}$, because operators need not commute.
+\end{essthm}
+
+\begin{essmethod}[2]{compute a derivative in a function space}
+Let $f\colon U\to Y$ be a map on an open subset $U$ of a real normed space $X$,
+with values in a real normed space $Y$.
+\begin{steps}
+  \item Find the candidate $Ah$: expand $f(x+h)$ and collect the terms that are
+        linear in $h$, or compute $\frac d{dt}f(x+th)\big|_{t=0}$, the only
+        possible value of $f'(x)h$.
+  \item Check that $A$ is linear and bounded.
+  \item Bound the remainder $r(h)=f(x+h)-f(x)-Ah$ by a quantity that is
+        $o(\norm h)$ in the norm of the space, typically $C\norm h^2$.
+\end{steps}
+For sums, products and compositions of known maps, use the product rule and the
+chain rule instead.
+\end{essmethod}
+
+\begin{essdef}[2]{Gateaux derivative}{differentiation:def:gateaux}
 Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open, $f\colon U\to Y$,
-$x\in U$ and $h\in X$. $\partial_hf(x)=\lim_{t\to0}\frac{f(x+th)-f(x)}t$, when
-it exists, is the directional derivative; $f$ is Gateaux differentiable at $x$
-if all $\partial_hf(x)$ exist and $h\mapsto\partial_hf(x)$ is bounded linear.
-Gateaux is weaker than Fréchet: on $\R^2$, $x^4y/(x^8+y^2)$ (with value $0$ at
-the origin) has all directional derivatives $0$ at the origin and is not
-continuous there (book, p.~\pageref*{book-differentiation:ex:not-frechet}).
+$x\in U$ and $h\in X$. The \emph{directional derivative} of $f$ at $x$ in the
+direction $h$ is
+\[
+  \partial_hf(x)=\lim_{t\to0}\frac{f(x+th)-f(x)}t ,
+\]
+when this limit exists. The map $f$ is \emph{Gateaux differentiable} at $x$ if
+$\partial_hf(x)$ exists for every $h\in X$ and $h\mapsto\partial_hf(x)$ is a
+bounded linear map.
 \end{essdef}
 
+\begin{essthm}[2]{Fréchet and
+Gateaux}{differentiation:prop:frechet-gateaux}
+Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to Y$.
+
+\emph{Fréchet implies Gateaux.} If $f$ is Fréchet differentiable at $x\in U$,
+then $f$ is Gateaux differentiable at $x$, and $\partial_hf(x)=f'(x)h$ for every
+$h\in X$.
+
+\emph{A partial converse} (\exr{differentiation:exr:gateaux-frechet}). If $f$ is
+Gateaux differentiable at every point of $U$, and its Gateaux derivative is
+continuous from $U$ to $\Lin(X,Y)$, then this derivative is the Fréchet
+derivative.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Each step is strict.} Both functions are on $\R^2$, with the value $0$ at
+the origin.
+\begin{itemize}
+  \item \emph{All directional derivatives, but not Gateaux differentiable.} For
+        $f(x,y)=\frac{x^3}{x^2+y^2}$,
+        $\partial_{(h,k)}f(0,0)=\frac{h^3}{h^2+k^2}$. This is $1$ for $(1,0)$,
+        $0$ for $(0,1)$ and $\frac12\ne1+0$ for $(1,1)$: not linear in $(h,k)$.
+  \item \emph{Gateaux but not Fréchet differentiable.} For
+        $f(x,y)=\frac{x^4y}{x^8+y^2}$ all directional derivatives at the origin
+        are $0$. But $f(t,t^4)=\frac12$ for $t\ne0$: $f$ is not even continuous
+        at the origin.
+\end{itemize}
+\emph{A norm need not be differentiable.} For $N(x)=\norm x_\infty$ on
+$\Cont[0,1]$, $x=1$ and $h(s)=s$, $N(1+th)$ is $1+t$ for $t>0$ and $1$ for
+$-1\le t<0$. So $\partial_hN(1)$ does not exist.
+\end{esspitfall}
+
+\esssection{Chain rule, gradients, backpropagation}
+
 \begin{essthm}[3]{Chain rule}{differentiation:thm:chain}
-Let $X$, $Y$, $Z$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to
-Y$. A map differentiable at $x$ is continuous at $x$. If $f$ is differentiable
-at $x\in U$, $V\subseteq Y$ is open with $f(U)\subseteq V$, and $g\colon V\to
-Z$ is differentiable at $f(x)$, then $g\circ f$ is differentiable at $x$ and
-$(g\circ f)'(x)=g'(f(x))f'(x)$. For differentiable $f_l\colon X_{l-1}\to X_l$
-($l=1,\dots,L$) between real Hilbert spaces, a differentiable $\ell\colon
-X_L\to \R$, $x_0=x$ and $x_l=f_l(x_{l-1})$, the gradient of $\ell\circ
-f_L\circ \dots\circ f_1$ at $x$ is $f_1'(x_0)^*\cdots
-f_L'(x_{L-1})^*\nabla\ell(x_L)$, computed from right to left: backpropagation.
+Let $X$, $Y$, $Z$ be real normed spaces, $U\subseteq X$ and $V\subseteq Y$ open,
+$f\colon U\to Y$ with $f(U)\subseteq V$, and $g\colon V\to Z$. If $f$ is
+differentiable at $x\in U$ and $g$ is differentiable at $f(x)$, then $g\circ f$
+is differentiable at $x$, and
+\[
+  (g\circ f)'(x)=g'(f(x))\,f'(x) ,
+\]
+the composition of two bounded linear maps: first $f'(x)$, then $g'(f(x))$.
+
+\emph{Example.} For $f(x_1,x_2)=(x_1x_2,x_1^2)$ and $g(u,v)=uv$, at $x=(1,2)$
+with $f(x)=(2,1)$, the matrices are
+\[
+  \begin{bmatrix}1&2\end{bmatrix}\begin{bmatrix}2&1\\2&0\end{bmatrix}
+  =\begin{bmatrix}6&1\end{bmatrix} :
+\]
+the partial derivatives of $g(f(x))=x_1^3x_2$ at $(1,2)$.
 \end{essthm}
 
-\bookroom{8\baselineskip}
-\begin{essthm}[3]{Gradient}{differentiation:def:gradient}
-If $H$ is a real Hilbert space, $U\subseteq H$ is open and $f\colon
-U\to\R$ is differentiable at $x\in U$, the gradient $\nabla f(x)\in H$ is
-the vector with $f'(x)h=\inner {\nabla f(x)}h$ for all $h\in H$
-(Riesz--Fréchet); if it is not $0$, it points in the direction of steepest
-ascent. It
-depends on the inner product: for the inner product $\inner{Mx}y$, with
-$M\in\Lin(H)$ positive and invertible, it becomes $M^{-1}\nabla f(x)$
-(\bk{differentiation:prop:M-gradient}).
+\begin{essthm}[2]{Three uses of the chain
+rule}{differentiation:par:chain-uses}
+Let $X$, $Y$, $Z$ be real normed spaces, $U\subseteq X$ open and
+$f\colon U\to Y$ differentiable on $U$.
+\begin{itemize}
+  \item \emph{Restriction to a line.} For $x\in U$ and $h\in X$,
+        \[
+          \frac d{dt}f(x+th)=f'(x+th)h\qquad\text{for the real }t\text{ with }
+          x+th\in U .
+        \]
+  \item \emph{Composition with a bounded linear map.} For $T\in\Lin(Y,Z)$,
+        $(T\circ f)'(x)=Tf'(x)$. With a functional $\phi\in\dual Y$ in place of
+        $T$, questions on $f$ become questions on real functions.
+  \item \emph{Product rule.} If $Y_1$, $Y_2$ are real normed spaces,
+        $u\colon U\to Y_1$ and $v\colon U\to Y_2$ are differentiable at $x$, and
+        $B\colon Y_1\times Y_2\to Z$ is bounded bilinear, then
+        $p(x)=B(u(x),v(x))$ has
+        \[
+          p'(x)h=B\bigl(u(x),v'(x)h\bigr)+B\bigl(u'(x)h,v(x)\bigr) .
+        \]
+\end{itemize}
+For example, on a real inner product space $f(x)=e^{-\norm x^2}$ has
+$f'(x)h=-2e^{-\norm x^2}\inner xh$.
 \end{essthm}
 
-\esssection{Mean value inequality and higher derivatives}
+\begin{essdef}[3]{Gradient}{differentiation:def:gradient}
+Let $H$ be a real Hilbert space, $U\subseteq H$ open, and $f\colon U\to\R$
+differentiable at $x\in U$. The \emph{gradient} of $f$ at $x$ is the vector
+$\nabla f(x)\in H$ with
+\[
+  f'(x)h=\inner{\nabla f(x)}h\qquad\text{for all }h\in H .
+\]
+By the Riesz--Fréchet theorem there is exactly one such vector, and
+$\norm{\nabla f(x)}=\norm{f'(x)}$.
+
+\emph{Steepest ascent.} If $\nabla f(x)\ne0$, then among the unit vectors $h$
+the directional derivative $\partial_hf(x)$ is largest for
+$h=\nabla f(x)/\norm{\nabla f(x)}$, with the value $\norm{\nabla f(x)}$, and
+smallest in the opposite direction.
+\end{essdef}
+
+\begin{essex}[2]{Four gradients}{differentiation:par:gradients}
+\begin{itemize}
+  \item On $\R^n$ with the usual inner product, $\nabla f(x)$ has the
+        coordinates $\frac{\partial f}{\partial x_j}(x)$. For $f(x)=x_1^3x_2$,
+        $\nabla f(1,2)=(6,1)$.
+  \item On a real Hilbert space, the gradient of $x\mapsto\norm x^2$ at $x$ is
+        $2x$, and the one of $x\mapsto\inner{Ax}x$, $A$ bounded and
+        self-adjoint, is $2Ax$.
+  \item \emph{Least squares.} For real Hilbert spaces $H$, $G$, $T\in\Lin(H,G)$
+        and $y\in G$,
+        \[
+          f(x)=\tfrac12\norm{Tx-y}^2\qquad\text{has}\qquad
+          \nabla f(x)=T^*(Tx-y) .
+        \]
+  \item \emph{An evaluation.} In a real reproducing kernel Hilbert space with
+        kernel $k$, the functional $f\mapsto f(x_0)$ has at every $f$ the
+        gradient $k(x_0,\cdot)$.
+\end{itemize}
+\end{essex}
+
+\begin{essthm}[2]{Gradients for another inner
+product}{differentiation:prop:M-gradient}
+Let $H$ be a real Hilbert space and $M\in\Lin(H)$ positive and invertible. Then
+$\inner xy_M=\inner{Mx}y$ is an inner product on $H$, whose norm is equivalent
+to $\norm\cdot$. If $f$ is a real function on an open set $U\subseteq H$,
+differentiable at $x\in U$, with the gradient $\nabla f(x)$ for
+$\inner\cdot\cdot$, then its gradient for $\inner\cdot\cdot_M$ is
+\[
+  M^{-1}\nabla f(x) .
+\]
+
+\emph{Example.} On $\R^2$ let $f(x)=\frac12(x_1^2+4x_2^2)=\frac12\inner{Mx}x$
+with $M=\begin{bmatrix}1&0\\0&4\end{bmatrix}$. At $x=(2,1)$ the Euclidean
+gradient is $(2,4)$, and $-(2,4)$ does not point at the minimiser $0$. The
+gradient for $\inner\cdot\cdot_M$ is $(2,1)$, and $-(2,1)$ points at the
+minimiser. Replacing $\nabla f$ by $M^{-1}\nabla f$ is called
+\emph{preconditioning}.
+\end{essthm}
+
+\begin{essdef}[1]{Gradient in a larger Hilbert
+space}{differentiation:def:H-gradient}
+Let the normed space $X_0$ be a dense subspace of a real Hilbert space $H$, and
+let $f$ be a real function on an open subset of $X_0$, differentiable at $x$ for
+the norm of $X_0$. A vector $g\in H$ is the \emph{$H$-gradient} of $f$ at $x$ if
+\[
+  f'(x)h=\inner gh\qquad\text{for all }h\in X_0 .
+\]
+There is at most one such $g$, because $X_0$ is dense.
+
+\emph{Example.} For $F\in\Cont^1(\R)$, the functional
+$I(x)=\int_a^bF(x(t))\,dt$ on $\Cont[a,b]$ with the supremum norm has the
+$L^2[a,b]$-gradient $F'\circ x$.
+
+\emph{There may be none.} On $\Cont[0,1]$ the functional $\phi(x)=x(0)$ is its
+own derivative, and there is no $g\in L^2[0,1]$ with $h(0)=\int_0^1gh$ for all
+$h\in\Cont[0,1]$ (\exr{differentiation:exr:no-gradient}).
+\end{essdef}
+
+\begin{essthm}[1]{Integral functionals on
+$L^2$}{differentiation:prop:l2-functional}
+Let $F\colon\R\to\R$ be $\Cont^1$, and let $F'$ be Lipschitz. Then
+$I(x)=\int_a^bF(x(t))\,dt$ is defined for every $x$ in real $L^2[a,b]$, and $I$
+is Fréchet differentiable on $L^2[a,b]$ with the gradient
+\[
+  \nabla I(x)=F'\circ x .
+\]
+For example, $I(x)=\int_0^1\sin x(t)\,dt$ has the gradient $\cos\circ x$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Differentiability depends on the space, not only on the formula.} Let
+$I(x)=\int_0^1x(t)^3\,dt$.
+\begin{itemize}
+  \item On $\Cont[0,1]$ with the supremum norm, $I$ is Fréchet differentiable at
+        every point.
+  \item On $L^2[0,1]$, $I$ is not even defined everywhere: $x(t)=t^{-1/3}$ is in
+        $L^2[0,1]$, but $x(t)^3=t^{-1}$ is not integrable.
+\end{itemize}
+\emph{The gradient is not the derivative.} The derivative $f'(x)$ is a
+functional, and it does not change with an equivalent norm. The gradient is a
+vector, and it changes with the inner product.
+\end{esspitfall}
+
+\begin{essthm}[2]{Backpropagation}{differentiation:prop:backprop}
+Let $X_0,\dots,X_L$ be real Hilbert spaces, $f_l\colon X_{l-1}\to X_l$,
+$l=1,\dots,L$, and $\ell\colon X_L\to\R$ differentiable maps (the layers and the
+loss). For an input $x_0$ put $x_l=f_l(x_{l-1})$. Then
+\[
+  \nabla(\ell\circ f_L\circ\dots\circ f_1)(x_0)
+  =f_1'(x_0)^*\cdots f_L'(x_{L-1})^*\,\nabla\ell(x_L) .
+\]
+
+\emph{Reverse mode} computes this product from right to left:
+\[
+  g_L=\nabla\ell(x_L),\qquad g_{l-1}=f_l'(x_{l-1})^*g_l\quad(l=L,\dots,1) .
+\]
+The vector $g_l$ is the gradient of the loss with respect to $x_l$. Each step
+applies one adjoint to one vector; no product of two derivatives is computed.
+
+\emph{A linear layer.} For $f(x;W)=Wx$ with $W\in\R^{m\times n}$, if $g$ is the
+backpropagated vector at the output of the layer, then the gradient with respect
+to the input is $W\tp g$, and the gradient with respect to $W$, for the
+Frobenius inner product $\operatorname{tr}(P\tp Q)$, is the matrix $gx\tp$.
+\end{essthm}
+
+\begin{essex}[1]{Backpropagation with numbers}{differentiation:par:backprop-ex}
+Let $x_0=(1,2)$, $f_1(x)=Wx$ with $W=\begin{bmatrix}1&-1\\2&0\end{bmatrix}$,
+$f_2(u)=(u_1^2,u_2^2)$ and the loss $\ell(v)=\frac12\norm{v-(0,3)}^2$.
+
+\emph{Forward:} $x_1=(-1,2)$, $x_2=(1,4)$, $\ell(x_2)=1$.
+
+\emph{Backward:} $g_2=x_2-(0,3)=(1,1)$. The derivative of $f_2$ at $x_1$ is the
+diagonal matrix with the entries $-2$, $4$; so $g_1=(-2,4)$. Finally
+$g_0=W\tp g_1=(6,2)$, the gradient with respect to the input.
+
+\emph{The matrix.} The gradient with respect to $W$ is
+\[
+  g_1x_0\tp=\begin{bmatrix}-2\\4\end{bmatrix}\begin{bmatrix}1&2\end{bmatrix}
+  =\begin{bmatrix}-2&-4\\4&8\end{bmatrix} .
+\]
+\end{essex}
+
+\esssection{Mean value inequality and second derivatives}
 
 \begin{essthm}[3]{Mean value inequality}{differentiation:thm:mean-value}
-Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to Y$.
-If $f$ is differentiable on $U$ and the segment $[x,y]=\{x+t(y-x):t\in[0,1]\}$
-lies in $U$, then $\norm{f(y)-f(x)}\le\sup_{z\in[x,y]}\norm{f'(z)}\norm{y-x}$,
-and more generally
-$\norm{f(y)-f(x)-A(y-x)}\le\sup_{z\in[x,y]}\norm{f'(z)-A}\norm {y-x}$ for
-every $A\in\Lin(X,Y)$.
-
-If $U$ is non-empty and connected and $f'=0$ on $U$, then $f$ is constant
-(\bk{differentiation:cor:constant}). There is no mean value equality for
-vector-valued maps: $t\mapsto(\cos t,\sin t)$ from $\R$ to $\R^2$ takes the
-same value at $0$ and $2\pi$ with non-zero derivative.
-\end{essthm}
-
-\begin{essthm}[2]{Second derivatives and Taylor}{differentiation:prop:taylor}
 Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to Y$
-differentiable. The second derivative $f''(x)$, the derivative at $x$ of
-$f'\colon U\to\Lin(X,Y)$, is read as a bounded bilinear map
-$f''(x)(h,k)=(f''(x)h)k$ from $X\times X$ to $Y$; $f$ is $\Cont^2$ if $f''$
-exists and is continuous on $U$. If $f$ is $\Cont^2$ on $U$,
-$f''(x)(h,k)=f''(x)(k,h)$ for all $x\in U$ and $h,k\in X$
-(\bk{differentiation:prop:symmetric}).
-
-If $f\colon U\to\R$ is $\Cont^2$ and $x\in U$, then, as $h\to0$,
-$f(x+h)=f(x)+f'(x)h+\frac12f''(x)(h,h)+o(\norm h^2)$.
+differentiable on $U$. Let the segment $[x,y]=\{x+t(y-x):t\in[0,1]\}$ lie in
+$U$. Then
+\[
+  \norm{f(y)-f(x)}\le\sup_{z\in[x,y]}\norm{f'(z)}\,\norm{y-x} .
+\]
+More generally, for every $A\in\Lin(X,Y)$,
+\[
+  \norm{f(y)-f(x)-A(y-x)}\le\sup_{z\in[x,y]}\norm{f'(z)-A}\,\norm{y-x} .
+\]
 \end{essthm}
+
+\begin{essproof}[2]{A norming functional}{differentiation:thm:mean-value}
+Let $f\colon U\to Y$ be differentiable on an open subset $U$ of a real normed
+space, with values in a real normed space $Y$, and let $[x,y]\subseteq U$ with
+$f(y)\ne f(x)$.
+
+\emph{Reduction to a real function.} By the Hahn--Banach theorem there is
+$\phi\in\dual Y$ with $\norm\phi=1$ and
+$\phi(f(y)-f(x))=\norm{f(y)-f(x)}$. Put $g(t)=\phi\bigl(f(x+t(y-x))\bigr)$ for
+$t\in[0,1]$. By the chain rule,
+\[
+  g'(t)=\phi\bigl(f'(x+t(y-x))(y-x)\bigr) .
+\]
+
+\emph{The real theorem.} There is $\tau\in(0,1)$ with $g(1)-g(0)=g'(\tau)$. With
+$z=x+\tau(y-x)$,
+\[
+  \norm{f(y)-f(x)}=g(1)-g(0)=\phi\bigl(f'(z)(y-x)\bigr)
+  \le\norm{f'(z)}\,\norm{y-x} .
+\]
+
+\emph{General form.} Apply this inequality to $u\mapsto f(u)-Au$, whose
+derivative is $f'(u)-A$.
+\end{essproof}
+
+\begin{essthm}[2]{Consequences of the mean value
+inequality}{differentiation:par:mean-value-uses}
+Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to Y$
+differentiable on $U$.
+\begin{itemize}
+  \item \emph{Lipschitz maps.} If $C\subseteq U$ is convex and
+        $\norm{f'(z)}\le L$ for all $z\in C$, then
+        $\norm{f(y)-f(x)}\le L\norm{y-x}$ for all $x,y\in C$. If moreover $L<1$
+        and $f(C)\subseteq C$, $f$ is a contraction of $C$.
+  \item \emph{Error of the linear approximation.} If $[x,x+h]\subseteq U$, then
+        \[
+          \norm{f(x+h)-f(x)-f'(x)h}
+          \le\sup_{0\le t\le1}\norm{f'(x+th)-f'(x)}\,\norm h .
+        \]
+  \item \emph{Zero derivative} (\bk{differentiation:cor:constant}). If $U$ is
+        non-empty and connected and $f'=0$ on $U$, then $f$ is constant.
+\end{itemize}
+
+\emph{Example.} The map $f(x_1,x_2)=(\frac12\sin x_2,\frac12\cos x_1)$ of the
+Euclidean plane has $\norm{f'(x)}\le\frac12$ for all $x$. So it is a
+contraction, and the system $x_1=\frac12\sin x_2$, $x_2=\frac12\cos x_1$ has
+exactly one solution.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{itemize}
+  \item \emph{There is no mean value equality for vector-valued maps.}
+        $\gamma(t)=(\cos t,\sin t)$ from $\R$ to $\R^2$ has
+        $\gamma(2\pi)-\gamma(0)=0$, but $\norm{\gamma'(t)}=1$ for all $t$.
+  \item \emph{The segment must lie in $U$, and $U$ must be connected for the
+        constancy.} On $U=(0,1)\cup(2,3)$ the function equal to $0$ on $(0,1)$
+        and to $1$ on $(2,3)$ has derivative $0$ everywhere, and is not
+        constant.
+\end{itemize}
+\end{esspitfall}
+
+\begin{essdef}[2]{Second derivative}{differentiation:def:second}
+Let $X$, $Y$ be real normed spaces, $U\subseteq X$ open and $f\colon U\to Y$
+differentiable on $U$. The \emph{second derivative} $f''(x)$ is the derivative
+at $x$ of the map $f'\colon U\to\Lin(X,Y)$, when it exists. It is read as the
+bounded bilinear map
+\[
+  f''(x)(h,k)=\bigl(f''(x)h\bigr)k,\qquad h,k\in X .
+\]
+The map $f$ is $\Cont^2$ if $f''(x)$ exists for every $x\in U$ and
+$x\mapsto f''(x)$ is continuous.
+
+\emph{Symmetry} (\bk{differentiation:prop:symmetric}). If $f$ is $\Cont^2$ on
+$U$, then $f''(x)(h,k)=f''(x)(k,h)$ for all $x\in U$ and $h,k\in X$.
+
+\emph{Examples.}
+\begin{itemize}
+  \item On a real Hilbert space, for $A$ bounded and self-adjoint,
+        $f(x)=\inner{Ax}x$ has $f''(x)(h,k)=2\inner{Ah}k$ at every $x$.
+  \item On $\Cont[0,1]$ with the supremum norm, $I(x)=\int_0^1x^3$ has
+        $I''(x)(h,k)=6\int_0^1xhk$.
+\end{itemize}
+\end{essdef}
+
+\begin{essthm}[2]{The Hessian}{differentiation:prop:hessian}
+Let $H$ be a real Hilbert space, $U\subseteq H$ open, $f\colon U\to\R$ of class
+$\Cont^2$ and $x\in U$. There is a unique map $\nabla^2f(x)\colon H\to H$, the
+\emph{Hessian} of $f$ at $x$, with
+\[
+  f''(x)(h,k)=\inner{\nabla^2f(x)h}k\qquad\text{for all }h,k\in H .
+\]
+It is a bounded self-adjoint operator. In $\R^n$ its matrix is the matrix of the
+second partial derivatives. The Hessian of $x\mapsto\frac12\inner{Ax}x$, $A$
+bounded and self-adjoint, is $A$.
+\end{essthm}
+
+\begin{essthm}[2]{Taylor's formula of order
+two}{differentiation:prop:taylor}
+Let $X$ be a real normed space, $U\subseteq X$ open, $f\colon U\to\R$ of class
+$\Cont^2$ and $x\in U$. Then, as $h\to0$,
+\[
+  f(x+h)=f(x)+f'(x)h+\tfrac12f''(x)(h,h)+o(\norm h^2) .
+\]
+More precisely, whenever $[x,x+h]\subseteq U$ there is $\tau\in(0,1)$ with
+$f(x+h)=f(x)+f'(x)h+\frac12f''(x+\tau h)(h,h)$.
+
+\emph{Example.} Let $f(x_1,x_2)=x_1^2x_2$ at $x=(1,2)$: $f(x)=2$,
+$\nabla f(x)=(4,1)$, and the Hessian has the matrix
+$\begin{bmatrix}4&2\\2&0\end{bmatrix}$. For $h=(0.1,0.1)$ the three terms are
+$2$, $0.5$ and $0.04$, with the sum $2.54$; the exact value is $2.541$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Mixed derivatives can differ when $f$ is not $\Cont^2$.} Let
+$f(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}$ on $\R^2$, with $f(0,0)=0$. Then
+$\partial_xf(0,y)=-y$ and $\partial_yf(x,0)=x$. So
+$\partial_y\partial_xf(0,0)=-1$, while $\partial_x\partial_yf(0,0)=1$.
+\end{esspitfall}
 
 \esssection{Inverse and implicit functions}
 
 \begin{essthm}[3]{Inverse function theorem}{differentiation:thm:inverse}
-Let $X$, $Y$ be real Banach spaces, $U\subseteq X$ open, $f\colon U\to Y$
-of class $\Cont^1$, and $x_0\in U$ with $f'(x_0)$ invertible in
-$\Lin(X,Y)$. There are open sets $V\ni x_0$ in $U$ and $W\ni
-f(x_0)$ such that $f$ maps $V$ bijectively onto $W$, and the inverse
-$g\colon W\to V$ is $\Cont^1$ with $g'(y)=f'(g(y))^{-1}$.
+Let $X$, $Y$ be real Banach spaces, $U\subseteq X$ open, $f\colon U\to Y$ of
+class $\Cont^1$, and $x_0\in U$ with $f'(x_0)$ invertible in $\Lin(X,Y)$ (a
+bijection with bounded inverse).
+
+There are open sets $V\subseteq U$ with $x_0\in V$ and $W\subseteq Y$ with
+$f(x_0)\in W$ such that $f$ maps $V$ bijectively onto $W$. The inverse
+$g\colon W\to V$ is $\Cont^1$, and
+\[
+  g'(y)=f'(g(y))^{-1}\qquad\text{for all }y\in W .
+\]
+\inwords{if the linear approximation of $f$ at $x_0$ can be inverted, $f$ itself
+can be inverted near $x_0$.}
 \end{essthm}
 
-\begin{essproof}[3]{A contraction}{differentiation:thm:inverse}
-Let $f\colon U\to Y$ be $\Cont^1$ on an open subset $U$ of a Banach space $X$,
-with values in a Banach space $Y$, and $f'(x_0)$ invertible at $x_0\in U$.
-Reduce to $X=Y$, $x_0=0$, $f(0)=0$, $f'(0)=I$, and choose $r>0$ with
-$\norm{f'(x)-I}\le\frac12$ on $\cball0r$. For $\norm y<\frac r2$,
-$\Phi_y(x)=x-f(x)+y$ is a $\frac12$-contraction of $\cball0r$ into itself
-(mean value inequality), so $f(x)=y$ has a unique solution there (Banach's
-fixed point theorem). Then show the inverse is Lipschitz, then differentiable.
+\begin{essproof}[2]{A contraction}{differentiation:thm:inverse}
+Let $X$, $Y$ be real Banach spaces, $f\colon U\to Y$ of class $\Cont^1$ on an
+open $U\subseteq X$, and $f'(x_0)$ invertible.
+
+\emph{Step 0: normalisation.} Replace $f$ by
+$u\mapsto f'(x_0)^{-1}(f(x_0+u)-f(x_0))$. So let $X=Y$, $x_0=0$, $f(0)=0$ and
+$f'(0)=I$. By continuity of $f'$ there is $r>0$ with $\cball0r\subseteq U$ and
+$\norm{f'(x)-I}\le\frac12$ for $\norm x\le r$.
+
+\emph{Step 1: solving $f(x)=y$.} Let $\norm y<\frac r2$ and
+\[
+  \Phi_y(x)=x-f(x)+y ,\qquad x\in\cball0r .
+\]
+A fixed point of $\Phi_y$ is a solution of $f(x)=y$. By the mean value
+inequality, $\Phi_y$ is a contraction with constant $\frac12$, and it maps
+$\cball0r$ into itself. As $X$ is complete, Banach's fixed point theorem gives
+exactly one solution $x=g(y)$ in $\cball0r$.
+
+\emph{Step 2: $g$ is Lipschitz.} The same estimate gives
+$\norm{x_1-x_2}\le2\norm{f(x_1)-f(x_2)}$ on $\cball0r$.
+
+\emph{Step 3: $g$ is $\Cont^1$.} By the Neumann series $f'(x)$ is invertible
+with $\norm{f'(x)^{-1}}\le2$. For $x=g(y)$, $h=g(y+k)-g(y)$ and the remainder
+$\rho(h)=f(x+h)-f(x)-f'(x)h$,
+\[
+  g(y+k)-g(y)-f'(x)^{-1}k=-f'(x)^{-1}\rho(h) ,
+\]
+which is $o(\norm k)$ because $\norm h\le2\norm k$. So $g'(y)=f'(g(y))^{-1}$,
+and this is continuous in $y$.
+
+\emph{Step 4:} undo the normalisation.
 \end{essproof}
 
-\begin{essthm}[3]{Implicit function theorem}{differentiation:cor:implicit}
-Let $X$, $Y$, $Z$ be real Banach spaces, $F\colon U\to Z$ of class
-$\Cont^1$ on an open $U\subseteq X\times Y$, $(x_0,y_0)\in U$ with
-$F(x_0,y_0)=0$, and the partial derivative $\partial_yF(x_0,y_0)\in
-\Lin(Y,Z)$ invertible. There are open neighbourhoods $V$ of $x_0$, $W$ of $y_0$
-and a $\Cont^1$ map $\varphi\colon V\to W$ such that, for $(x,y)\in V\times W$,
-$F(x,y)=0$ if and only if $y=\varphi(x)$; and
-$\varphi'(x)=-\partial_yF(x,\varphi(x))^{-1}\partial_x
-F(x,\varphi(x))$.
-\end{essthm}
-
-\begin{essmethod}[3]{compute a derivative in a function space}
-\begin{steps}
-  \item For $f\colon U\to Y$ on an open subset $U$ of a normed space $X$,
-        expand $f(x+h)$ and collect the terms linear in $h$: the candidate
-        $Ah$.
-  \item Check $A$ is bounded, and bound the remainder by $o(\norm h)$ in
-        the norm of the space (uniform continuity of $F'$ on a compact
-        range, a bilinear bound $C\norm h^2$).
-  \item For a gradient of a real-valued $f$ on a real Hilbert space, write
-        $Ah=\inner gh$; for composites, apply the chain rule from the outside
-        in.
-\end{steps}
-\end{essmethod}
+\begin{essex}[1]{The iteration of the inverse function theorem, with
+numbers}{differentiation:par:iteration}
+On $\R$ let $f(x)=x+x^2$, with $f(0)=0$ and $f'(0)=1$. To solve $f(x)=0.1$ near
+$0$, iterate $x\mapsto x-f(x)+0.1=0.1-x^2$ from $0$:
+\[
+  0,\quad0.1,\quad0.09,\quad0.0919,\quad0.09155,\quad\dots
+\]
+The limit is $g(0.1)=\frac{-1+\sqrt{1.4}}2\approx0.09161$. The other solution of
+$x+x^2=0.1$, about $-1.092$, is not near $0$: the theorem is local.
+\end{essex}
 
 \begin{esspitfall}
-\begin{tight}
-  \item Gateaux differentiable does not imply Fréchet, nor even continuous:
-        $x^4y/(x^8+y^2)$ on $\R^2$, at the origin.
-  \item Norms need not be differentiable: $\norm x_\infty$ on $\Cont[0,1]$
-        is not Gateaux differentiable at the constant $1$, while the norm
-        of a real Hilbert space is Fréchet differentiable at $x\ne0$ with
-        gradient $x/\norm x$ (\exr{differentiation:exr:sup-norm}).
-  \item The gradient of a differentiable real function on a real Hilbert
-        space depends on the inner product, not only on the function: for
-        $\inner{Mx}y$, $M$ positive and invertible, it is $M^{-1}\nabla
-        f(x)$.
-  \item The inverse function theorem is local and needs $f'(x_0)$
-        invertible: on $\R$, $x^2$ has no local inverse at $0$, and $x^3$ is
-        a bijection whose inverse $y^{1/3}$ is not differentiable at $0$.
-  \item Differentiability depends on the space, not only on the formula:
-        $I(x)=\int_0^1x(t)^3\,dt$ is Fréchet differentiable on $\Cont[0,1]$
-        with the supremum norm, and is not even defined at
-        $x(t)=t^{-1/3}\in L^2[0,1]$.
-\end{tight}
+\emph{What each hypothesis of the inverse function theorem is for.}
+\begin{itemize}
+  \item \emph{$f'(x_0)$ invertible.} On $\R$, $x^2$ has no local inverse at $0$.
+        The function $x^3$ is a bijection of $\R$, but its inverse $y^{1/3}$ is
+        not differentiable at $0$.
+  \item \emph{Injective is not enough.} On $\ell^2$ the bounded linear map
+        $f(x)=(\frac{x_n}n)_n$ has $f'(0)=f$ injective. Its range contains no
+        ball about $0$: for every $\eps>0$, $(\frac\eps n)_n$ is not in the
+        range.
+  \item \emph{The conclusion is local.} On $\R^2$,
+        $f(x,y)=(e^x\cos y,e^x\sin y)$ has an invertible derivative at every
+        point, but $f(x,y+2\pi)=f(x,y)$.
+\end{itemize}
 \end{esspitfall}
 
+\begin{essthm}[2]{Partial derivatives}{differentiation:prop:partial}
+Let $X$, $Y$, $Z$ be real normed spaces and $F$ a map from an open subset of
+$X\times Y$ into $Z$. The \emph{partial derivatives}
+$\partial_xF(x,y)\in\Lin(X,Z)$ and $\partial_yF(x,y)\in\Lin(Y,Z)$ are the
+derivatives at $x$ of $\xi\mapsto F(\xi,y)$ and at $y$ of $\eta\mapsto
+F(x,\eta)$, when they exist.
+
+If $F$ is differentiable at $(x,y)$, both exist, and
+\[
+  F'(x,y)(h,k)=\partial_xF(x,y)h+\partial_yF(x,y)k
+  \qquad\text{for all }h\in X,\ k\in Y .
+\]
+The existence of the partial derivatives at a point does not imply that $F$ is
+differentiable there.
+\end{essthm}
+
+\begin{essthm}[3]{Implicit function theorem}{differentiation:cor:implicit}
+Let $X$, $Y$, $Z$ be real Banach spaces, $F\colon U\to Z$ of class $\Cont^1$ on
+an open $U\subseteq X\times Y$, and $(x_0,y_0)\in U$ with $F(x_0,y_0)=0$.
+Suppose that the partial derivative $\partial_yF(x_0,y_0)\in\Lin(Y,Z)$ is
+invertible.
+
+Then there are open neighbourhoods $V$ of $x_0$ and $W$ of $y_0$ with
+$V\times W\subseteq U$, and a $\Cont^1$ map $\varphi\colon V\to W$, such that
+for all $(x,y)\in V\times W$
+\[
+  F(x,y)=0\qquad\text{if and only if}\qquad y=\varphi(x) .
+\]
+Moreover $\partial_yF(x,\varphi(x))$ is invertible for every $x\in V$, and
+\[
+  \varphi'(x)=-\partial_yF(x,\varphi(x))^{-1}\,\partial_xF(x,\varphi(x)) .
+\]
+To remember the formula, differentiate $F(x,\varphi(x))=0$ with the chain rule.
+\end{essthm}
+
+\begin{essex}[2]{Two implicit functions}{differentiation:ex:circle}
+\emph{The circle.} Let $F(x,y)=x^2+y^2-1$ on $\R^2$. Near $(0,1)$, where
+$\partial_yF=2\ne0$, the circle is the graph of $\varphi(x)=\sqrt{1-x^2}$, and
+$\varphi'(x)=-\frac{2x}{2\varphi(x)}=-\frac x{\sqrt{1-x^2}}$. At $(1,0)$,
+$\partial_yF=0$, and near this point the circle is not the graph of a function
+of $x$.
+
+\emph{An output defined by an equation.} For $x\in\R$ let $y=\varphi(x)$ be the
+only solution of $y=\frac12\sin y+x$. With $F(x,y)=y-\frac12\sin y-x$,
+$\partial_yF=1-\frac12\cos y\ge\frac12$; so $\varphi$ is $\Cont^1$, and
+\[
+  \varphi'(x)=\frac1{1-\frac12\cos\varphi(x)} ,
+\]
+for example $\varphi(0)=0$ and $\varphi'(0)=2$. There is no formula for
+$\varphi$ in terms of elementary functions at hand, but its derivative is known
+as soon as the value $\varphi(x)$ is.
+\end{essex}
+
 \begin{essexercises}
-\begin{tight}
-  \item \exr{differentiation:exr:integral}: on $\Cont[0,1]$,
-        $I(x)=\int_0^1(x(t)^2+\sin x(t))\,dt$ has derivative
-        $I'(x)h=\int_0^1(2x(t)+\cos x(t))h(t)\,dt$ and $L^2$ gradient
+\begin{itemize}
+  \item \exr{differentiation:exr:integral}: on $\Cont[0,1]$ with the supremum
+        norm, $I(x)=\int_0^1(x(t)^2+\sin x(t))\,dt$ has the derivative
+        $I'(x)h=\int_0^1(2x(t)+\cos x(t))h(t)\,dt$ and the $L^2[0,1]$-gradient
         $2x+\cos\circ x$ (\stars{3}).
-  \item \exr{differentiation:exr:inverse}: on invertible matrices, for
-        fixed vectors $x,y$, $A\mapsto x\tp A^{-1}y$ has
-        derivative $H\mapsto-x\tp A^{-1}HA^{-1}y$ and Frobenius gradient
-        $-A^{-\mathsf T}xy\tp A^{-\mathsf T}$ (\stars{2}).
-  \item \exr{differentiation:exr:backprop}: for
-        $L(W_1,W_2)=\frac12(W_2\sigma(W_1x)-y)^2$ with $W_1\in\R^{m\times
-        d}$, $W_2\in\R^{1\times m}$, $x\in\R^d$, $y\in\R$, $\sigma$ applied
-        entrywise, and $a=\sigma(W_1x)$, $o=W_2a$: the Frobenius gradients
-        are $\nabla_{W_2}L=(o-y)a\tp$ and $\nabla_{W_1}L=
-        \bigl((o-y)\,\sigma'(W_1x)\odot W_2\tp\bigr)x\tp$, with $\odot$
-        the entrywise product (\stars{2}).
-  \item \exr{differentiation:exr:gateaux}: $x^2y/(x^2+y^2)$ on $\R^2$ (with
-  value $0$ at the origin) is continuous at the
-        origin and has the directional derivatives $\frac{h^2k}{h^2+k^2}$ there,
-        not linear in $(h,k)$; so it is not Gateaux differentiable there
+  \item \exr{differentiation:exr:gateaux}: $f(x,y)=\frac{x^2y}{x^2+y^2}$ on
+        $\R^2$, with $f(0,0)=0$, is continuous at the origin and has the
+        directional derivatives $\frac{h^2k}{h^2+k^2}$ there, which are not
+        linear in $(h,k)$; so $f$ is not Gateaux differentiable at the origin
         (\stars{2}).
-  \item \exr{differentiation:exr:gateaux-frechet}: for $f\colon U\to Y$ on
-        an open subset $U$ of a normed space $X$, a Gateaux derivative
-        that is continuous from $U$ to $\Lin(X,Y)$ is a Fréchet
-        derivative.
-  \item \exr{differentiation:exr:nonlinear}: the nonlinear integral
-        equation $u(s)-\int_0^1stu(t)^2\,dt=h(s)$ in $\Cont[0,1]$ has, for
-        small $h$, a unique solution near $0$, depending in a $\Cont^1$ way on
-        $h$ (inverse function theorem).
-\end{tight}
+  \item \exr{differentiation:exr:gateaux-frechet}: if $f\colon U\to Y$, on an
+        open subset $U$ of a normed space $X$, has a Gateaux derivative at every
+        point, and this derivative is continuous from $U$ to $\Lin(X,Y)$, then
+        $f$ is Fréchet differentiable with the same derivative (\stars{2}).
+  \item \exr{differentiation:exr:sup-norm}: on $\Cont[0,1]$ the supremum norm is
+        not Gateaux differentiable at the constant function $1$; the norm of a
+        real Hilbert space is Fréchet differentiable at every $x\ne0$, with the
+        gradient $x/\norm x$ (\stars{2}).
+  \item \exr{differentiation:exr:inverse}: on the invertible real $n\times n$
+        matrices, for fixed $x,y\in\R^n$, the map $A\mapsto x\tp A^{-1}y$ has
+        the derivative $H\mapsto-x\tp A^{-1}HA^{-1}y$ and the Frobenius gradient
+        $-A^{-\mathsf T}xy\tp A^{-\mathsf T}$ (\stars{2}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
+  \item \exr{differentiation:exr:backprop}: for
+        $L(W_1,W_2)=\frac12(W_2\sigma(W_1x)-y)^2$ with $W_1\in\R^{m\times d}$,
+        $W_2\in\R^{1\times m}$, $x\in\R^d$, $y\in\R$, and $\sigma$ applied
+        entrywise, put $z=W_1x$, $a=\sigma(z)$ and $o=W_2a$. The Frobenius
+        gradients are
+        \[
+          \nabla_{W_2}L=(o-y)\,a\tp,\qquad
+          \nabla_{W_1}L=(o-y)\,\bigl(\sigma'(z)\odot W_2\tp\bigr)x\tp ,
+        \]
+        where $\odot$ is the entrywise product (\stars{2}).
+  \item \exr{differentiation:exr:nonlinear}: for $h\in\Cont[0,1]$ of small norm,
+        $u(s)-\int_0^1stu(t)^2\,dt=h(s)$ has a unique solution near $0$ in
+        $\Cont[0,1]$, which depends in a $\Cont^1$ way on $h$, by the inverse
+        function theorem. It is not unique in all of $\Cont[0,1]$: for $h=0$
+        both $u=0$ and $u(s)=4s$ are solutions (\stars{2}).
+  \item \exr{differentiation:exr:no-gradient}: on $\Cont[0,1]$ with the supremum
+        norm, $\phi(x)=x(0)$ is differentiable with $\phi'(x)=\phi$, and has no
+        $L^2[0,1]$-gradient; test with $h_n(t)=\max(0,1-nt)$ (\stars{1}).
+\end{itemize}
 \end{essexercises}
