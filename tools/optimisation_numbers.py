@@ -4,8 +4,8 @@ optimisation:fig:gradient-descent.
 Writes book/figures/ch15-values.tex, which defines
   \\brachline     sqrt(pi^2 + 4), the time (in units of 1/sqrt g) along the
                  straight line from (0,0) to (pi,2), to two decimals;
-  \\gdbound       L ||x_0 - x^*||^2 / 2 for f(x) = (x_1^2 + 4 x_2^2)/2, L = 4,
-                 x^* = 0, x_0 = (4, 3/2);
+  \\gdbound       L ||x_0 - x_star||^2 / 2 for f(x) = (x_1^2 + 4 x_2^2)/2, L = 4,
+                 x_star = 0, x_0 = (4, 3/2);
   \\gdratio       the ratio 0.75^2 of f(x_k) = f(x_1) 0.75^(2(k-1)), and
   \\gdconst       the constant c with f(x_k) = c * ratio^k.
 The iterates of gradient descent with step 1/L are x_k = (4 * 0.75^k, 0) for

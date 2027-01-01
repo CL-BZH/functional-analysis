@@ -109,43 +109,48 @@ $\mu$-strongly convex ($\mu>0$) if $f(y)\ge f(x)+\inner{\nabla
 f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x,y\in H$, and $L$-smooth
 ($L>0$) if $\nabla f$ is $L$-Lipschitz.
 
+If $f$ is $\Cont^2$ and $0<\mu\le L$ are such that
+$\mu\norm h^2\le f''(x)(h,h)\le L\norm h^2$ for all $x,h\in H$, then $f$ is
+$\mu$-strongly convex and $L$-smooth
+(\bk{optimisation:prop:second-derivative}).
+
 An $L$-smooth $f$, convex or not, satisfies
 the descent lemma (\bk{optimisation:lem:descent}) $f(y)\le
 f(x)+\inner{\nabla f(x)}{y-x}+ \frac L2\norm{y-x}^2$ for all $x,y\in H$.
 
 A $\mu$-strongly convex $f$ is strictly convex, has exactly one minimiser
-$x^*$, and satisfies $f(y)-f(x^*)\ge\frac\mu2\norm{y-x^*}^2$ for all $y\in H$
+$x_\star$, and satisfies $f(y)-f(x_\star)\ge\frac\mu2\norm{y-x_\star}^2$ for all $y\in H$
 (\bk{optimisation:prop:strong}).
 \end{essdef}
 
 \begin{essthm}[3]{Gradient descent}{optimisation:thm:gradient-descent}
 Let $H\ne\{0\}$ be a real Hilbert space and $f\colon H\to\R$ differentiable,
-convex and $L$-smooth ($\nabla f$ is $L$-Lipschitz), with a minimiser $x^*$ and
-minimum $f^*$. Let $x_0\in H$ and $x_{k+1}=x_k-\frac1L\nabla f(x_k)$. Then
-$f(x_k)-f^*\le\frac{L\norm{x_0-x^*}^2}{2k}$ for $k\ge1$. If $f$ is also
+convex and $L$-smooth ($\nabla f$ is $L$-Lipschitz), with a minimiser $x_\star$ and
+minimum $f_\star$. Let $x_0\in H$ and $x_{k+1}=x_k-\frac1L\nabla f(x_k)$. Then
+$f(x_k)-f_\star\le\frac{L\norm{x_0-x_\star}^2}{2k}$ for $k\ge1$. If $f$ is also
 $\mu$-strongly convex ($f(y)\ge f(x)+\inner{\nabla
-f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x$, $y$), then $\norm{x_k-x^*}\le
-(1-\frac\mu L)^{k/2}\norm{x_0-x^*}$.
+f(x)}{y-x}+\frac\mu2\norm{y-x}^2$ for all $x$, $y$), then $\norm{x_k-x_\star}\le
+(1-\frac\mu L)^{k/2}\norm{x_0-x_\star}$.
 \end{essthm}
 
 \begin{essthm}[2]{Projected gradient descent}{optimisation:prop:projected}
 Let $H\ne\{0\}$ be a real Hilbert space, $C\subseteq H$ non-empty, closed and convex,
 and $f\colon H\to\R$ convex and $L$-smooth. Then $\inner{\nabla f(x)-\nabla
 f(y)}{x-y}\ge\frac1L\norm{\nabla f(x)-\nabla f(y)}^2$ (co-coercivity). A
-minimiser $x^*$ of $f$ on $C$ is a fixed point of
+minimiser $x_\star$ of $f$ on $C$ is a fixed point of
 $T(x)=P_C(x-\frac1L\nabla f(x))$, and if $f$ is $\mu$-strongly convex, $T$ is
-a contraction with constant $(1-\frac\mu L)^{1/2}$: the iterates
-$x_{k+1}=T(x_k)$ converge geometrically to $x^*$.
+a contraction with constant $(1-\frac\mu L)^{1/2}$; then the iterates
+$x_{k+1}=T(x_k)$ converge geometrically to $x_\star$.
 \end{essthm}
 
 \bookroom{9\baselineskip}
 \begin{essproof}[2]{Descent lemma plus convexity}{optimisation:thm:gradient-descent}
 In the setting of \bk{optimisation:thm:gradient-descent} ($f$ convex and
-$L$-smooth on a real Hilbert space, minimiser $x^*$, minimum $f^*$,
+$L$-smooth on a real Hilbert space, minimiser $x_\star$, minimum $f_\star$,
 $x_{k+1}=x_k-\frac1L\nabla f(x_k)$), with $g_k=\nabla f(x_k)$, the descent
 lemma gives $f(x_{k+1})\le f(x_k)- \frac1{2L}\norm{g_k}^2$, and convexity
-$f(x_k)\le f^*+\inner{g_k}{x_k-x^*}$. Adding and completing the square,
-$f(x_{k+1})-f^*\le\frac L2(\norm{x_k-x^*} ^2-\norm{x_{k+1}-x^*}^2)$; sum over
+$f(x_k)\le f_\star+\inner{g_k}{x_k-x_\star}$. Adding and completing the square,
+$f(x_{k+1})-f_\star\le\frac L2(\norm{x_k-x_\star} ^2-\norm{x_{k+1}-x_\star}^2)$; sum over
 $k$ (telescoping) and use that $f(x_k)$ decreases.
 \end{essproof}
 
@@ -200,9 +205,9 @@ $k$ (telescoping) and use that $f(x_k)$ decreases.
         $x=r(1-\cos\theta)$ satisfies it with $c=2r$ (\stars{2}).
   \item \exr{optimisation:exr:quadratic}: on a real Hilbert space $H\ne\{0\}$, let
         $f(x)=\frac12\inner{Ax}x-\inner bx$ with $A$ bounded self-adjoint,
-        $\mu I\le A\le LI$, $\mu>0$. The minimiser is $x^*=A^{-1}b$, and
+        $\mu I\le A\le LI$, $\mu>0$. The minimiser is $x_\star=A^{-1}b$, and
         gradient descent with step $\frac1L$ satisfies
-        $\norm{x_k-x^*}\le(1-\frac\mu L)^k\norm{x_0-x^*}$ (\stars{2}).
+        $\norm{x_k-x_\star}\le(1-\frac\mu L)^k\norm{x_0-x_\star}$ (\stars{2}).
   \item \exr{optimisation:exr:projected}: without strong convexity, the
         projected gradient map $T$ of \bk{optimisation:prop:projected} is
         non-expansive, and the distance of the iterates to a minimiser does

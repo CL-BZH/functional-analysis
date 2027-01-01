@@ -3,204 +3,345 @@
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:second-order}
-\emph{The quadratic part.} $q(x)=\sum_kx_k^2/k^2=\inner{Dx}x$ with $D$ the
-bounded self-adjoint diagonal operator with entries $k^{-2}$, so
-$q'(x)h=2\inner{Dx}h$ (Example~\ref*{book-differentiation:ex:derivatives}~(c));
-$x\mapsto q'(x)$ is linear and bounded, so $q''(x)(h,w)=2\inner{Dh}w$ for all
-$x$, and $q$ is $\Cont^2$.
+Write $f=q-r$ with $q(x)=\sum_kx_k^2/k^2$ and $r(x)=\sum_kx_k^4$. We
+differentiate the two parts separately.
 
-\emph{The quartic part.} Let $r(x)=\sum_kx_k^4$. We use
-$\norm x_\infty\le\norm x_2=\norm x$ throughout: every coordinate
-satisfies $\abs{x_k}\le\norm x$. Hence
-$\sum_kx_k^4\le\norm x_\infty^2\sum_kx_k^2\le\norm x^4$, so $r$ (and $f$)
-is well defined, and more generally, for $u,v,w,z\in\ell^2$,
-\[
+\emph{The quadratic part.} Here $q(x)=\inner{Dx}x$ with the
+bounded self-adjoint diagonal operator $D$ with entries $k^{-2}$. So
+$q'(x)h=2\inner{Dx}h$
+(Example~\ref*{book-differentiation:ex:derivatives}~(c)). The map
+$x\mapsto q'(x)$ is linear and bounded; hence $q''(x)(h,w)=2\inner{Dh}w$ for
+all $x$, and $q$ is $\Cont^2$.
+
+\emph{A bound for sums of products.} Every coordinate of $x\in\ell^2$
+satisfies $\abs{x_k}\le\norm x$, that is, $\norm x_\infty\le\norm x$.
+Therefore, for $u,v,w,z\in\ell^2$, by the Cauchy--Schwarz inequality,
+\begin{equation*}
   \sum_k\abs{u_kv_kw_kz_k}\le\norm u_\infty\norm v_\infty\sum_k\abs{w_kz_k}
-  \le\norm u\norm v\norm w\norm z
-\]
-by the Cauchy--Schwarz inequality. All the bounds below are instances of
-this one. Expanding $(x_k+h_k)^4$,
-$r(x+h)-r(x)-4\sum_kx_k^3h_k=\sum_k(6x_k^2h_k^2+4x_kh_k^3+h_k^4)$, of absolute
-value at most $6\norm x^2\norm h^2+4\norm x\norm h^3+\norm h^4=o(\norm h)$; and
-$\abs{\sum_kx_k^3h_k}\le\norm x_\infty^2\sum_k\abs{x_k}\abs{h_k}\le\norm
-x^3\norm h$. So $r'(x)h=4\sum_kx_k^3h_k$, a bounded functional. Next, for
-every $w$ with $\norm w=1$,
-$r'(x+h)w-r'(x)w-12\sum_kx_k^2h_kw_k=4\sum_k(3x_kh_k^2+h_k^3)w_k$,
-at most $4(3\norm x\norm h^2+\norm h^3)$ in absolute value, which is
-$o(\norm h)$; so $r''(x)(h,w)=12\sum_kx_k^2h_kw_k$. Finally
-$\abs{\sum_k(x_k^2-y_k^2)h_kw_k}\le\norm{x-y}\norm{x+y}\norm h\norm w$, so
-$x\mapsto r''(x)$ is continuous, and $r$ is $\Cont^2$.
+  \le\norm u\,\norm v\,\norm w\,\norm z .\tag{$*$}
+\end{equation*}
+In particular $r(x)\le\norm x^4$, so $r$ and $f$ are well defined.
 
-So $f=q-r$ is $\Cont^2$, $f'(0)=0$ and
-$f''(0)(h,h)=2\sum_kh_k^2/k^2>0$ for $h\ne0$. But
-$f(te_k)=\frac{t^2}{k^2}-t^4<0$ for $t>\frac1k$;
-the points $\frac2ke_k$ tend to $0$
-and have $f<0=f(0)$. So $0$ is not a local minimum. The uniform bound
-$f''(0)(h,h)\ge c\norm h^2$ fails since $f''(0)(e_k,e_k)=2/k^2\to0$.
+\emph{The first derivative of the quartic part.} Expand $(x_k+h_k)^4$ and
+apply $(*)$ to each of the three sums on the right:
+\[
+  r(x+h)-r(x)-4\sum_kx_k^3h_k=6\sum_kx_k^2h_k^2+4\sum_kx_kh_k^3+\sum_kh_k^4 ,
+\]
+\[
+  \Bigl|r(x+h)-r(x)-4\sum_kx_k^3h_k\Bigr|
+  \le6\norm x^2\norm h^2+4\norm x\norm h^3+\norm h^4=o(\norm h) .
+\]
+The map $h\mapsto4\sum_kx_k^3h_k$ is linear, and bounded by
+$4\norm x^3\norm h$. Therefore $r'(x)h=4\sum_kx_k^3h_k$.
+
+\emph{The second derivative of the quartic part.} For $w\in\ell^2$ with
+$\norm w=1$,
+\[
+  r'(x+h)w-r'(x)w-12\sum_kx_k^2h_kw_k=12\sum_kx_kh_k^2w_k+4\sum_kh_k^3w_k ,
+\]
+which is at most $12\norm x\norm h^2+4\norm h^3$ in absolute value, by $(*)$.
+This bound does not depend on $w$ and is $o(\norm h)$; therefore
+$r''(x)(h,w)=12\sum_kx_k^2h_kw_k$.
+
+\emph{Continuity of $r''$.} By $(*)$ and $x_k^2-y_k^2=(x_k-y_k)(x_k+y_k)$,
+\[
+  \abs{r''(x)(h,w)-r''(y)(h,w)}=12\,\Bigl|\sum_k(x_k-y_k)(x_k+y_k)h_kw_k\Bigr|
+  \le12\norm{x-y}\,\norm{x+y}\,\norm h\,\norm w .
+\]
+So $\norm{r''(x)-r''(y)}\le12\norm{x-y}\,\norm{x+y}$, which tends to $0$ as
+$y\to x$. Thus $r$ is $\Cont^2$, and so is $f=q-r$.
+
+\emph{At the point $0$.} The formulas give $f'(0)=0$ and, for $h\ne0$,
+\[
+  f''(0)(h,h)=2\inner{Dh}h-0=2\sum_k\frac{h_k^2}{k^2}>0 .
+\]
+
+\emph{The point $0$ is not a local minimum.} For $t>\frac1k$,
+$f(te_k)=t^2\bigl(\frac1{k^2}-t^2\bigr)<0$. The points $\frac2ke_k$ tend to $0$,
+and $f(\frac2ke_k)<0=f(0)$: every ball about $0$ contains points where $f$ is
+smaller than at $0$.
+
+The uniform bound $f''(0)(h,h)\ge c\norm h^2$ fails, since
+$f''(0)(e_k,e_k)=\frac2{k^2}\to0$.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:shortest}
-$F'(\eta)=\eta(1+\eta^2)^{-1/2}$ and $F''(\eta)=(1+\eta^2)^{-3/2}>0$, so $F$ is strictly convex. The Euler--Lagrange
-equation says $F_\eta=x'/\sqrt{1+x'^2}$ is
-constant; as $\eta\mapsto\eta/\sqrt{1+\eta^2}$
-is injective, $x'$ is constant and $x$ is the affine function through the
-endpoints. By convexity it is a minimum
-(Theorem~\ref*{book-optimisation:thm:euler-lagrange}).
-\emph{Uniqueness.} Let $y\ne x$ be another admissible function with
-$I(y)=I(x)$. If $y'=x'$ everywhere, then $y-x$ would be constant, hence $0$
-since $y(a)=x(a)$; so $y'(t_0)\ne x'(t_0)$ at some point $t_0$, and by
-continuity $y'\ne x'$ on an interval around $t_0$. On this interval strict
-convexity gives $F(\frac{x'+y'}2)<\frac12(F(x')+F(y'))$, and elsewhere
-convexity gives the same with $\le$. Integrating, the midpoint
-$\frac{x+y}2$, which is in $\Cont^1[a,b]$ with the same end values, satisfies
-$I(\frac{x+y}2)<\frac12(I(x)+I(y))=I(x)$, contradicting the minimality of
-$x$. So the line is the unique minimiser.
+\emph{Strict convexity of $F$.} $F'(\eta)=\eta(1+\eta^2)^{-1/2}$ and
+\[
+  F''(\eta)=(1+\eta^2)^{-1/2}-\eta^2(1+\eta^2)^{-3/2}=(1+\eta^2)^{-3/2}>0 ;
+\]
+so $F'$ is strictly increasing and $F$ is strictly convex.
+
+\emph{The line is a minimiser.} The Euler--Lagrange equation says that
+$F_\eta=F'(x')$ is constant. As $F'$ is injective, $x'$ is constant, and $x$ is
+the affine function through the two endpoints. The integrand is convex in
+$(\xi,\eta)$; therefore, by
+Theorem~\ref*{book-optimisation:thm:euler-lagrange}, this $x$ minimises the
+length $I$.
+
+\emph{Uniqueness.} Let $y\ne x$ be another admissible function, and suppose that
+$I(y)=I(x)$. We show that the mean of the two functions would be shorter.
+
+If $y'=x'$ everywhere, then $y-x$ would be constant, hence $0$,
+since $y(a)=x(a)$. So $y'(t_0)\ne x'(t_0)$ at some point $t_0$, and by
+continuity $y'\ne x'$ on an interval of positive length around $t_0$. On this
+interval strict convexity gives
+\[
+  F\Bigl(\frac{x'+y'}2\Bigr)<\frac12\bigl(F(x')+F(y')\bigr) ,
+\]
+and elsewhere convexity gives the same with $\le$. Both sides are continuous
+functions of $t$; so integration over $[a,b]$ gives the strict inequality
+\[
+  I\Bigl(\frac{x+y}2\Bigr)<\frac12\bigl(I(x)+I(y)\bigr)=I(x) .
+\]
+The function $\frac{x+y}2$ is in $\Cont^1[a,b]$ and has the same end values as
+$x$; this contradicts the minimality of $x$. Therefore the line is the unique
+minimiser.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:brachistochrone}
-$F_\eta=\eta/\sqrt{\xi(1+\eta^2)}$, so
+\emph{The Beltrami identity.} $F_\eta=\eta/\sqrt{\xi(1+\eta^2)}$, so
 \[
   F-x'F_\eta=\frac{1+x'^2}{\sqrt{x(1+x'^2)}}-\frac{x'^2}{\sqrt{x(1+x'^2)}}
-  =\frac1{\sqrt{x(1+x'^2)}},
+  =\frac1{\sqrt{x(1+x'^2)}} .
 \]
-and the Beltrami identity says that this expression is a constant; therefore
-$x(1+x'^2)$ is a constant $c$. For the cycloid and $0<\theta<2\pi$, where
-$1-\cos\theta>0$,
-$\frac{dx}{d\theta}=r\sin\theta$ and $\frac{dt}{d\theta}=r(1-\cos\theta)$, so
-$x'=\frac{\sin\theta}{1-\cos\theta}$ and
+By the Beltrami identity this expression is a constant; therefore
+$x(1+x'^2)$ is a constant $c$.
+
+\emph{The cycloid.} For $0<\theta<2\pi$ we have $1-\cos\theta>0$,
+$\frac{dx}{d\theta}=r\sin\theta$ and $\frac{dt}{d\theta}=r(1-\cos\theta)>0$. So
+$x'=\frac{dx}{d\theta}\big/\frac{dt}{d\theta}=\frac{\sin\theta}{1-\cos\theta}$,
+and, since $(1-\cos\theta)^2+\sin^2\theta=2-2\cos\theta$,
 \[
-  1+x'^2=\frac{(1-\cos\theta)^2+\sin^2\theta}{(1-\cos\theta)^2}=\frac2{1-\cos\theta},
+  1+x'^2=\frac{(1-\cos\theta)^2+\sin^2\theta}{(1-\cos\theta)^2}
+  =\frac{2(1-\cos\theta)}{(1-\cos\theta)^2}=\frac2{1-\cos\theta} .
 \]
-whence $x(1+x'^2)=2r$, a constant.
+Hence $x(1+x'^2)=r(1-\cos\theta)\cdot\frac2{1-\cos\theta}=2r$, a constant.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:free}
-$F=\eta^2+\xi^2$ is convex, with $F_\eta=2x'$
-and $F_\xi=2x$. A minimiser satisfies
-$x''=x$, $x(0)=1$, and the natural boundary condition $x'(1)=0$
-(Proposition~\ref*{book-optimisation:prop:natural}). So
-$x=\cosh t+B\sinh t$ with $\sinh1+B\cosh1=0$, that is
-\[
-  x(t)=\cosh t-\tanh(1)\sinh t=\frac{\cosh(1-t)}{\cosh1}.
-\]
-Conversely, this $x$ is a minimiser by part (ii) of the same proposition. We
-write the argument out. For this $x$ and any $h\in\Cont^1$ with $h(0)=0$,
-\[
-  I'(x)h=\int_0^1(2xh+2x'h')=\int_0^1(2x-2x'')h+\bigl[2x'h\bigr]_0^1
-  =0+2x'(1)h(1)-2x'(0)h(0)=0 ,
-\]
-by integration by parts, $x''=x$, $x'(1)=0$ and $h(0)=0$. The functional
-$h\mapsto I(x+h)$ is convex on the space of these $h$ (as in the proof of
-Theorem~\ref*{book-optimisation:thm:euler-lagrange}), with derivative $0$
-at $h=0$; so, by Proposition~\ref*{book-optimisation:prop:convex}, $x$ is
-a minimiser. \emph{The minimum value.} Since $x''=x$,
-$(xx')'=x'^2+xx''=x'^2+x^2$, so
-\[
-  I(x)=\bigl[xx'\bigr]_0^1=x(1)x'(1)-x(0)x'(0)=-x'(0)
-  =\frac{\sinh1}{\cosh1}=\tanh1\approx0.762 ,
-\]
-using $x'(t)=-\sinh(1-t)/\cosh1$.
+\emph{The candidate.} Here $F=\eta^2+\xi^2$, which is convex, with $F_\eta=2x'$
+and $F_\xi=2x$. A minimiser satisfies the Euler--Lagrange equation
+$x''=x$, the condition $x(0)=1$, and the natural boundary condition $x'(1)=0$
+(Proposition~\ref*{book-optimisation:prop:natural}~(i)).
 
-\emph{Uniqueness.} Since $F$ is quadratic,
-$I(x+h)=I(x)+I'(x)h+\int_0^1(h'^2+h^2)=I(x)+\int_0^1(h'^2+h^2)$ for every $h$
-with $h(0)=0$, and the last integral is positive unless $h=0$. So $x$ is the
-only minimiser.
+The solutions of $x''=x$ with $x(0)=1$ are $x=\cosh t+B\sinh t$. The condition
+$x'(1)=\sinh1+B\cosh1=0$ gives $B=-\tanh1$; so
+\[
+  x(t)=\cosh t-\tanh(1)\sinh t
+  =\frac{\cosh1\cosh t-\sinh1\sinh t}{\cosh1}=\frac{\cosh(1-t)}{\cosh1} .
+\]
+
+\emph{It is a minimiser}, by part (ii) of the same proposition, because $F$ is
+convex in $(\xi,\eta)$.
+
+\emph{It is the only one.} Let $h\in\Cont^1[0,1]$ with $h(0)=0$. Integrating by
+parts, with $x''=x$, $x'(1)=0$ and $h(0)=0$,
+\[
+  \int_0^1(2xh+2x'h')=\int_0^1(2x-2x'')h+\bigl[2x'h\bigr]_0^1=0 .
+\]
+Expanding the squares in $I(x+h)=\int_0^1\bigl((x'+h')^2+(x+h)^2\bigr)$, we get
+\[
+  I(x+h)=I(x)+\int_0^1(2xh+2x'h')+\int_0^1(h'^2+h^2)
+  =I(x)+\int_0^1(h'^2+h^2) ,
+\]
+and the last integral is positive unless $h=0$. (This computation proves again
+that $x$ is a minimiser.)
+
+\emph{The minimum value.} Since $x''=x$,
+$(xx')'=x'^2+xx''=x'^2+x^2$. With $x'(t)=-\sinh(1-t)/\cosh1$,
+\[
+  I(x)=\bigl[xx'\bigr]_0^1=x(1)x'(1)-x(0)x'(0)=0-x'(0)
+  =\frac{\sinh1}{\cosh1}=\tanh1\approx0.762 .
+\]
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:wirtinger}
-Work in the normed space $X=\{x\in\Cont^1[0,\pi]:x(0)=x(\pi)=0\}$ with
-$f(x)=\int x'^2$ and $g(x)=\int x^2$, which are $\Cont^1$
-(Proposition~\ref*{book-optimisation:prop:derivative}). Here
-$g'(x)h=2\int xh$, and $g'(x)x=2\int x^2=2\ne0$ when $g(x)=1$. At a
-minimiser, Theorem~\ref*{book-optimisation:thm:lagrange} gives
-$\int x'h'=\lambda\int xh$ for all $h\in X$ (the factor $2$ cancels). Taking
-$h=x$ gives $\lambda=\lambda\int x^2=\int x'^2>0$, as $x$ is not constant. With
-$G(t)=\int_0^tx$, integration by parts gives $\int xh=-\int Gh'$, so
-$\int(x'+\lambda G)h'=0$ for all $h\in X$, and by the du Bois-Reymond lemma
-(Lemma~\ref*{book-optimisation:lem:dubois}) $x'+\lambda G$ is constant. So
-$x'$ is $\Cont^1$, and $-x''=\lambda x$.
+\emph{Step 1: the equation of a minimiser.} Work in the normed space
+$X=\{x\in\Cont^1[0,\pi]:x(0)=x(\pi)=0\}$ with
+$f(x)=\int_0^\pi x'^2$ and $g(x)=\int_0^\pi x^2$, which are $\Cont^1$
+(Proposition~\ref*{book-optimisation:prop:derivative}):
+\[
+  f'(x)h=2\int_0^\pi x'h',\qquad g'(x)h=2\int_0^\pi xh .
+\]
+When $g(x)=1$, $g'(x)x=2\ne0$; so $g'(x)\ne0$. At a
+minimiser, Theorem~\ref*{book-optimisation:thm:lagrange} gives a number
+$\lambda$ with
+\[
+  \int_0^\pi x'h'=\lambda\int_0^\pi xh\qquad\text{for all }h\in X .
+\]
+For $h=x$ this is $\int_0^\pi x'^2=\lambda$. As $x$ is not constant,
+$\lambda>0$.
 
-By $x(0)=0$ and $\lambda>0$, $x(t)=c\sin(\sqrt\lambda\,t)$; by $x(\pi)=0$ and
-$x\ne0$, $\sqrt\lambda=n\in\N$; and $c=\pm\sqrt{2/\pi}$
-from $\int x^2=1$. Then
-$f(x)=\int x'^2=\lambda\int x^2=n^2$. The function
-$t\mapsto\sqrt{2/\pi}\sin t$ is admissible, with value $1$; so a minimiser has
-$n^2\le1$, that is, $n=1$.
+\emph{Step 2: the minimiser is $\Cont^2$.} Let $G(t)=\int_0^tx$. For $h\in X$,
+integration by parts gives $\int_0^\pi xh=-\int_0^\pi Gh'$; so
+\[
+  \int_0^\pi(x'+\lambda G)h'=0\qquad\text{for all }h\in X .
+\]
+By the du Bois-Reymond lemma
+(Lemma~\ref*{book-optimisation:lem:dubois}), $x'+\lambda G$ is a constant.
+Therefore $x'$ is $\Cont^1$, and $-x''=\lambda G'=\lambda x$.
 
-Directly, let $b_n$ be the sine coefficients
-$b_n=\frac2\pi\int_0^\pi x(t)\sin(nt)\,dt$. Integrating by parts, with
-$x(0)=x(\pi)=0$, we get $\frac2\pi\int_0^\pi x'(t)\cos(nt)\,dt=nb_n$
-for $n\ge1$. The functions
-$\sqrt{2/\pi}\sin nt$ form an orthonormal basis of $L^2[0,\pi]$
-(Example~\ref*{book-integral-equations:ex:sine}) and the $\sqrt{2/\pi}\cos nt$,
-$n\ge1$, an orthonormal family, so by Parseval and Bessel
+\emph{Step 3: the solutions.} By $x(0)=0$ and $\lambda>0$,
+$x(t)=c\sin(\sqrt\lambda\,t)$. By $x(\pi)=0$ and
+$x\ne0$, $\sqrt\lambda=n\in\N$. From $\int_0^\pi x^2=c^2\frac\pi2=1$,
+$c=\pm\sqrt{2/\pi}$. The value is $f(x)=\lambda=n^2$.
+
+The function
+$t\mapsto\sqrt{2/\pi}\sin t$ is admissible, with the value $1$; so a minimiser
+has $n^2\le1$, that is, $n=1$.
+
+\emph{Step 4: the inequality.} Now let $x\in X$ be arbitrary, and let
+\[
+  b_n=\frac2\pi\int_0^\pi x(t)\sin(nt)\,dt ,\qquad n\ge1,
+\]
+be its sine coefficients. Integrating by parts, with $x(0)=x(\pi)=0$,
+\[
+  \frac2\pi\int_0^\pi x'(t)\cos(nt)\,dt
+  =\frac2\pi\bigl[x(t)\cos(nt)\bigr]_0^\pi
+  +\frac{2n}\pi\int_0^\pi x(t)\sin(nt)\,dt=nb_n .
+\]
+The functions
+$\sqrt{2/\pi}\sin nt$, $n\ge1$, form an orthonormal basis of $L^2[0,\pi]$
+(Example~\ref*{book-integral-equations:ex:sine}), and the functions
+$\sqrt{2/\pi}\cos nt$, $n\ge1$, are an orthonormal family. The coefficient of
+$x$ for $\sqrt{2/\pi}\sin nt$ is $\sqrt{2/\pi}\cdot\frac\pi2b_n
+=\sqrt{\pi/2}\,b_n$, and that of $x'$ for
+$\sqrt{2/\pi}\cos nt$ is $\sqrt{\pi/2}\,nb_n$. Therefore, by Parseval's identity
+for $x$ and Bessel's inequality for $x'$,
 \[
   \int_0^\pi
   x^2=\frac\pi2\sum_nb_n^2\le\frac\pi2\sum_nn^2b_n^2\le\int_0^\pi x'^2 .
 \]
-For $\int_0^\pi x^2=1$ this is $\int_0^\pi x'^2\ge1$, with equality for
-$x(t)=\pm\sqrt{2/\pi}\sin t$: these two functions are minimisers.
+
+\emph{Conclusion.} If $\int_0^\pi x^2=1$, then $\int_0^\pi x'^2\ge1$, with
+equality for
+$x(t)=\pm\sqrt{2/\pi}\sin t$. So these two functions are minimisers, and by
+Step 3 there is no other.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:strong}
-$f$ is bounded below:
+\emph{The function $f$ is bounded below.} By strong convexity at the point $0$
+and the Cauchy--Schwarz inequality,
 \[
   f(y)\ge f(0)-\norm{\nabla f(0)}\norm y+\frac\mu2\norm y^2
   \ge f(0)-\frac{\norm{\nabla f(0)}^2}{2\mu} ,
 \]
-because $\frac\mu2s^2-as\ge-\frac{a^2}{2\mu}$ for all real $s$, $a$. Let
-$m=\inf f$. For $x,y$ with midpoint $z$,
-apply strong convexity at $z$ to $x$ and to
-$y$ and add; as $x-z=-(y-z)=\frac{x-y}2$, the gradient terms cancel:
+because $\frac\mu2s^2-as=\frac\mu2\bigl(s-\frac a\mu\bigr)^2-\frac{a^2}{2\mu}
+\ge-\frac{a^2}{2\mu}$ for all real $s$, $a$. Let $m=\inf f$, a real number.
+
+\emph{An inequality for two points.} Let $x$, $y$ have the midpoint $z$.
+Apply strong convexity at $z$ to $x$ and to
+$y$ and add. As $x-z=\frac{x-y}2=-(y-z)$, the gradient terms cancel:
 \[
-  f(x)+f(y)\ge2f(z)+\frac\mu4\norm{x-y}^2\ge2m+\frac\mu4\norm{x-y}^2 .
+  f(x)+f(y)\ge2f(z)+\frac\mu2\Bigl(\norm{x-z}^2+\norm{y-z}^2\Bigr)
+  =2f(z)+\frac\mu4\norm{x-y}^2\ge2m+\frac\mu4\norm{x-y}^2 .
 \]
-If $f(x_n)\to m$, then
-$\frac\mu4\norm{x_n-x_k}^2\le f(x_n)+f(x_k)-2m\to0$, so $(x_n)$ is
-Cauchy and converges to some $x^*$, with
-$f(x^*)=m$ by continuity. If $x^*$ and $y^*$
-are both minimisers, the inequality gives $\norm{x^*-y^*}=0$.
+
+\emph{Existence.} Let $f(x_n)\to m$. Then
+\[
+  \frac\mu4\norm{x_n-x_k}^2\le f(x_n)+f(x_k)-2m\longrightarrow0
+  \qquad\text{as }n,k\to\infty ,
+\]
+so $(x_n)$ is a Cauchy sequence. The space is complete; hence $x_n\to x_\star$
+for some $x_\star$. The function $f$ is differentiable, hence continuous;
+therefore $f(x_\star)=\lim f(x_n)=m$.
+
+\emph{Uniqueness.} If $x_\star$ and $y_\star$
+are both minimisers, the inequality for two points gives
+$2m\ge2m+\frac\mu4\norm{x_\star-y_\star}^2$; thus $x_\star=y_\star$.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:quadratic}
-$\nabla f(x)=Ax-b$, and
-$f(y)-f(x)-\inner{Ax-b}{y-x}=\frac12\inner{A(y-x)}{y-x}\ge
-\frac\mu2\norm{y-x}^2$: strong convexity.
-Since $0\le\inner{Ax}x\le L\norm x^2$, $\norm A=\sup_{\norm x=1}\inner{Ax}x
-\le L$ (Theorem~\ref*{book-hilbert-operators:thm:sa-norm}), so
-$\norm{\nabla f(x)-\nabla f(y)}\le\norm A\norm{x-y}\le L\norm{x-y}$. The
-space is real, so we argue without spectra. From
-$\mu\norm x^2\le\inner{Ax}x\le\norm{Ax}\norm x$, $A$ is bounded below, hence
-injective with closed range, because a Hilbert space is complete
-(Proposition~\ref*{book-operators:prop:kernel-range}), and
-$(\Ran A)^\perp=\Ker A^*=\Ker A=\{0\}$
-(Proposition~\ref*{book-hilbert-operators:prop:ker-ran}), so $A$ is onto and
-invertible. For $x^*=A^{-1}b$ we have $\nabla f(x^*)=0$, and $f$ is convex;
-therefore $x^*$ is the minimiser
-(Propositions~\ref*{book-optimisation:prop:convex}
-and~\ref*{book-optimisation:prop:strong}). Moreover
-$x_{k+1}-x^*=x_k-x^*-\frac1L(Ax_k-Ax^*)=(I-\frac AL)(x_k-x^*)$. The operator
-$B=I-A/L$ is self-adjoint with
-$0\le\inner{Bx}x=\norm x^2-\frac1L\inner{Ax}x\le(1-\frac\mu L)\norm x^2$, so
-$\norm B\le1-\frac\mu L$ by
-Theorem~\ref*{book-hilbert-operators:thm:sa-norm}, and
-$\norm{x_k-x^*}\le(1-\frac\mu L)^k\norm{x_0-x^*}$.
-(This is better than
-the general rate $(1-\frac\mu L)^{k/2}$.)
+\emph{Strong convexity.} By
+Example~\ref*{book-differentiation:ex:derivatives}~(a), (c),
+$\nabla f(x)=Ax-b$. Expanding $\inner{Ay}y$ with $y=x+(y-x)$, and using
+$A=A^*$,
+\[
+  f(y)-f(x)-\inner{Ax-b}{y-x}=\frac12\inner{A(y-x)}{y-x}\ge
+  \frac\mu2\norm{y-x}^2 .
+\]
+
+\emph{Smoothness.} Since $0\le\inner{Ax}x\le L\norm x^2$,
+\[
+  \norm A=\sup_{\norm x=1}\abs{\inner{Ax}x}\le L
+\]
+(Theorem~\ref*{book-hilbert-operators:thm:sa-norm}); so
+$\norm{\nabla f(x)-\nabla f(y)}=\norm{A(x-y)}\le L\norm{x-y}$.
+
+\emph{$A$ is invertible.} From
+$\mu\norm x^2\le\inner{Ax}x\le\norm{Ax}\norm x$ we get
+$\norm{Ax}\ge\mu\norm x$: $A$ is bounded below. A Hilbert space is complete;
+hence $A$ is injective with closed range
+(Proposition~\ref*{book-operators:prop:kernel-range}). Moreover
+\[
+  (\Ran A)^\perp=\Ker A^*=\Ker A=\{0\}
+\]
+(Proposition~\ref*{book-hilbert-operators:prop:ker-ran}); so the range is
+closed and dense, and $A$ is onto. Its inverse is bounded, because
+$\norm{A^{-1}y}\le\frac1\mu\norm y$.
+
+\emph{The minimiser.} For $x_\star=A^{-1}b$ we have $\nabla f(x_\star)=0$, and
+$f$ is convex; therefore $x_\star$ is a minimiser
+(Proposition~\ref*{book-optimisation:prop:convex}), and it is the only one
+(Proposition~\ref*{book-optimisation:prop:strong}).
+
+\emph{The iteration.} As $b=Ax_\star$,
+\[
+  x_{k+1}-x_\star=x_k-x_\star-\frac1L(Ax_k-Ax_\star)
+  =\Bigl(I-\frac AL\Bigr)(x_k-x_\star) .
+\]
+The operator
+$B=I-\frac1LA$ is self-adjoint with
+\[
+  0\le\inner{Bx}x=\norm x^2-\frac1L\inner{Ax}x
+  \le\Bigl(1-\frac\mu L\Bigr)\norm x^2 .
+\]
+Therefore $\norm B\le1-\frac\mu L$, by
+Theorem~\ref*{book-hilbert-operators:thm:sa-norm} again, and by induction
+$\norm{x_k-x_\star}\le(1-\frac\mu L)^k\norm{x_0-x_\star}$.
+This is better than
+the general rate $(1-\frac\mu L)^{k/2}$.
+
+\emph{The example.} The matrix
+$\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ has the eigenvectors $(1,1)$,
+with eigenvalue $3$, and $(1,-1)$, with eigenvalue $1$; so $\mu=1$ and $L=3$.
+The equation $Ax_\star=b$ reads $2u+v=3$, $u+2v=0$ for $x_\star=(u,v)$; hence
+$x_\star=(2,-1)$.
+
+From $x_0=(0,0)$, where $\nabla f(x_0)=-b$,
+\[
+  x_1=\frac13b=(1,0),\qquad
+  x_2=x_1-\frac13(Ax_1-b)=(1,0)-\frac13\bigl((2,1)-(3,0)\bigr)
+  =\Bigl(\frac43,-\frac13\Bigr) .
+\]
+The differences $x_k-x_\star$ are $(-2,1)$, $(-1,1)$, $(-\frac23,\frac23)$, of
+norms $\sqrt5\approx2.236$, $\sqrt2\approx1.414$ and
+$\frac23\sqrt2\approx0.943$. The bounds for $k=1$ and $k=2$ are
+$\frac23\sqrt5\approx1.491$ and $\frac49\sqrt5\approx0.994$.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:projected}
-Let $G(x)=x-\frac1L\nabla f(x)$, and for $x,y\in H$ let
-$\delta=\inner{\nabla f(x)-\nabla f(y)}{x-y}$. By the co-coercivity of
+Let $G(x)=x-\frac1L\nabla f(x)$, so that $T=P_C\circ G$. For $x,y\in H$ let
+$\delta=\inner{\nabla f(x)-\nabla f(y)}{x-y}$.
+
+\emph{The map $G$ is non-expansive.} By the co-coercivity of
 Proposition~\ref*{book-optimisation:prop:projected}~(i),
-$\frac1{L^2}\norm{\nabla f(x)-\nabla f(y)}^2\le\frac1L\delta$, so
+$\frac1L\norm{\nabla f(x)-\nabla f(y)}^2\le\delta$. In particular
+$\delta\ge0$, and
+\begin{align*}
+  \norm{G(x)-G(y)}^2&=\norm{x-y}^2-\frac2L\delta
+  +\frac1{L^2}\norm{\nabla f(x)-\nabla f(y)}^2\\
+  &\le\norm{x-y}^2-\frac2L\delta+\frac1L\delta
+  =\norm{x-y}^2-\frac1L\delta\le\norm{x-y}^2 .
+\end{align*}
+
+\emph{The map $T$ is non-expansive.} The projection $P_C$ is $1$-Lipschitz
+(Corollary~\ref*{book-inner-products:cor:metric-projection}); therefore
+$\norm{T(x)-T(y)}\le\norm{G(x)-G(y)}\le\norm{x-y}$.
+
+\emph{The distance to a minimiser.} We have $T(x_\star)=x_\star$ (Proposition
+\ref*{book-optimisation:prop:projected}~(ii)); thus
 \[
-  \norm{G(x)-G(y)}^2=\norm{x-y}^2-\frac2L\delta
-  +\frac1{L^2}\norm{\nabla f(x)-\nabla f(y)}^2\le\norm{x-y}^2-\frac1L\delta
-  \le\norm{x-y}^2,
+  \norm{x_{k+1}-x_\star}=\norm{T(x_k)-T(x_\star)}\le\norm{x_k-x_\star} .
 \]
-as $\delta\ge0$ by (i). As $P_C$ is $1$-Lipschitz
-(Corollary~\ref*{book-inner-products:cor:metric-projection}),
-$\norm{T(x)-T(y)}\le\norm{x-y}$. With $T(x^*)=x^*$ (Proposition
-\ref*{book-optimisation:prop:projected}~(ii)),
-$\norm{x_{k+1}-x^*}=\norm{T(x_k)-T(x^*)}\le\norm{x_k-x^*}$.
