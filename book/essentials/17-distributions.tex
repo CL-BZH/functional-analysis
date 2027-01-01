@@ -43,10 +43,12 @@ $\varphi\in\mathcal D(\Omega)$:
   \item $\pair{\delta_a}\varphi=\varphi(a)$ for $a\in\Omega$, and
         $\varphi\mapsto\int\varphi\,d\mu$ for every locally finite Borel
         measure $\mu$; order $0$. We write $\delta=\delta_0$.
-  \item On $\R$, $\varphi\mapsto-\varphi'(0)$, of order at most $1$ ($\delta'$).
+  \item On $\R$, $\varphi\mapsto-\varphi'(0)$, of order $1$ ($\delta'$); the
+        distribution $\varphi\mapsto\sum_{n\ge1}\varphi^{(n)}(n)$ has no order
+        (\bk{distributions:ex:order}).
   \item On $\R$, $\operatorname{pv}\frac1x$: $\lim_{\eps\to0}\int_{\abs
         x>\eps} \frac{\varphi(x)}x\,dx$, of order at most $1$, though
-        $1/x$ is not locally integrable.
+        $1/x$ is not locally integrable (\bk{distributions:ex:pv}).
 \end{tight}
 \end{essex}
 
@@ -98,28 +100,58 @@ D(\Omega)$ (weak$^*$ convergence); then $\partial^\alpha T_n\to
 (\bk{distributions:prop:continuity}). If $\rho\ge0$ is
 integrable on $\R^d$ with $\int\rho=1$ and $\rho_\eps(x)=
 \eps^{-d}\rho(x/\eps)$, then $\rho_\eps\to\delta$ in $\mathcal D'(\R^d)$
-as $\eps\to0$. $\sin(nx)\to0$ and even $n\sin(nx)\to0$ in $\mathcal
-D'(\R)$.
+as $\eps\to0$.
+
+Fast oscillations average out: $\cos(nx)\to0$ and even $n\sin(nx)\to0$ in
+$\mathcal D'(\R)$ (\bk{distributions:ex:oscillations}).
 \end{essex}
 
-\begin{essdef}[3]{Weak solution; Sobolev space $H^1$}{distributions:def:weak}
+\begin{essdef}[3]{Weak solution}{distributions:def:weak}
 Let $\Omega\subseteq\R^d$ be open, $P=\sum_{\abs\alpha\le
 m}a_\alpha\partial^\alpha$ with $a_\alpha\in\Cont^\infty(\Omega)$, and
 $f\in L^1_{\mathrm{loc}}(\Omega)$ or $f\in\mathcal D'(\Omega)$. A function
 $u\in L^1_{\mathrm{loc}}(\Omega)$ is a weak solution of $Pu=f$ if $Pu=f$
-in $\mathcal D'(\Omega)$. For a bounded interval $(a,b)$, $H^1(a,b)$ is
-the space of $u\in L^2(a,b)$ with distributional derivative in $L^2(a,b)$,
-with $\inner uv=\int_a^b(u\overline v+u' \overline{v'})$: a Hilbert space
-whose elements are the classes of the absolutely continuous functions on
-$[a,b]$ with derivative in $L^2$, in which $\Cont^1[a,b]$ is dense
-(\bk{distributions:thm:h1}). A fundamental solution of
-$P=\sum_{\abs\alpha\le m}c_\alpha\partial^\alpha$ with constant coefficients
-is a distribution $E$ on $\R^d$ with $PE=\delta$; then $u=E*f$,
-$u(x)=\pair E{f(x-\cdot)}$, solves $Pu=f$ for $f\in\mathcal D(\R^d)$
-(\bk{distributions:prop:fundamental}). On $\R$, $E=\frac12\abs x$ is one for
-$\frac{d^2}{dx^2}$.
+in $\mathcal D'(\Omega)$.
+
+Example: for $c\in\R$ and every $f\in L^1_{\mathrm{loc}}(\R)$,
+$u(x,t)=f(x-ct)$ is a weak solution of $\partial_tu+c\,\partial_xu=0$ on $\R^2$
+(\bk{distributions:ex:weak}).
 \end{essdef}
 
+\begin{essdef}[2]{Fundamental solution}{distributions:def:fundamental}
+Let $P=\sum_{\abs\alpha\le m}c_\alpha\partial^\alpha$ have constant coefficients
+$c_\alpha\in\C$. A fundamental solution of $P$ is a distribution $E$ on $\R^d$
+with $PE=\delta$.
+
+For $f\in\mathcal D(\R^d)$, the function
+\[
+  u(x)=(E*f)(x)=\pair E{f(x-\cdot)}
+\]
+is $\Cont^\infty$ and solves $Pu=f$ (\bk{distributions:prop:fundamental}).
+
+On $\R$: $E=H$ for $\frac d{dx}$, $E=e^{-x}H$ for $\frac d{dx}+1$, and
+$E=\frac12\abs x$ for $\frac{d^2}{dx^2}$ (\bk{distributions:ex:fundamental}).
+
+If $u=0$ is the only solution of the Sturm--Liouville problem $Lu=0$,
+$u(a)=u(b)=0$, its Green's function satisfies $LG(s,\cdot)=\delta_s$ in
+$\mathcal D'(a,b)$ (\bk{distributions:prop:green}).
+\end{essdef}
+
+\begin{essthm}[3]{The Sobolev space $H^1(a,b)$}{distributions:thm:h1}
+For real numbers $a<b$, $H^1(a,b)$ is the space of the $u\in L^2(a,b)$ whose
+distributional derivative is in $L^2(a,b)$, with
+\[
+  \inner uv_{H^1}=\int_a^b\bigl(u\overline v+u'\overline{v'}\bigr) .
+\]
+It is a Hilbert space. Its elements are the classes of the absolutely continuous
+functions on $[a,b]$ with derivative in $L^2$, and $\Cont^1[a,b]$ is dense in
+it.
+
+On $(-1,1)$, $\abs x$ belongs to $H^1$ and the Heaviside function does not
+(\bk{distributions:ex:h1}).
+\end{essthm}
+
+\bookroom{10\baselineskip}
 \esssection{Tempered distributions and the Fourier transform}
 
 \begin{essdef}[2]{Schwartz space, tempered
@@ -130,7 +162,11 @@ $p_{k,m}(\varphi)=\sup_x\abs{x^k\varphi^{(m)}(x)}<\infty$ for all
 $k,m\in\{0,1,2,\dots\}$.
 A tempered distribution is a linear $T\colon\mathcal S(\R)\to\C$ with
 $\abs{\pair T\varphi}\le C\sum_{k,m\le N}p_{k,m}(\varphi)$ for some $C$, $N$
-and all $\varphi$; they form $\mathcal S'(\R)$. Bounded measurable functions
+and all $\varphi$; they form $\mathcal S'(\R)$. The restriction of $T$ to
+$\mathcal D(\R)$ is a distribution and determines $T$
+(\bk{distributions:prop:tempered}).
+
+Bounded measurable functions
 are tempered; so are polynomials and functions in $L^p(\R)$, $1\le
 p\le\infty$, while $e^x$ is not (\exr{distributions:exr:tempered}).
 \end{essdef}
@@ -197,6 +233,9 @@ $1-\frac{d^2}{dx^2}$ (others, like $u+ce^x$ with $c\ne0$, are not tempered).
 
 \begin{essexercises}
 \begin{tight}
+  \item \exr{distributions:exr:corners}: $\abs{x^2-1}''=
+        2\operatorname{sgn}(x^2-1)+4\delta_{-1}+4\delta_1$ and
+        $\ind_{[-1,1]}'=\delta_{-1}-\delta_1$ (\stars{2}).
   \item \exr{distributions:exr:pv}: $x\operatorname{pv}\frac1x=1$, and
         $\operatorname{pv}\frac1x$ is the derivative of $\log\abs x$
         (\stars{3}).

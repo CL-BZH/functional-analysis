@@ -2,11 +2,50 @@
 \solchapter{ch:distributions}{A First Look at Distributions}
 
 % ---------------------------------------------------------------------
+\solution{distributions:exr:corners}
+We use the jump rule (Proposition~\ref*{book-distributions:prop:jump}): the
+distributional derivative is the classical derivative, away from the exceptional
+points, plus a Dirac mass for each jump, multiplied by its height. With several
+exceptional points the integral is cut at each of them, and the boundary terms
+add up.
+
+(a) The function is $f(x)=x^2-1$ for $\abs x\ge1$ and $f(x)=1-x^2$ for
+$\abs x\le1$. It is continuous, so $f$ has no jump, and $f'$ is the function
+\[
+  f'(x)=\begin{cases}2x,&\abs x>1,\\-2x,&\abs x<1.\end{cases}
+\]
+The function $f'$ jumps at the two points:
+\begin{itemize}
+  \item at $x=-1$, from $2\cdot(-1)=-2$ to $-2\cdot(-1)=2$, that is, by $4$;
+  \item at $x=1$, from $-2\cdot1=-2$ to $2\cdot1=2$, that is, by $4$.
+\end{itemize}
+The classical derivative of $f'$ is $2$ for $\abs x>1$ and $-2$ for $\abs x<1$.
+Therefore
+\[
+  f''=g+4\delta_{-1}+4\delta_1,\qquad
+  g(x)=\begin{cases}2,&\abs x>1,\\-2,&\abs x<1.\end{cases}
+\]
+
+(b) The function $f=\ind_{[-1,1]}$ has classical derivative $0$ away from
+$\pm1$. At $-1$ it jumps from $0$ to $1$, by $1$; at $1$ it jumps from $1$ to
+$0$, by $-1$. So
+\[
+  f'=\delta_{-1}-\delta_1 .
+\]
+We check this from the definition:
+$\pair{f'}\varphi=-\int_{-1}^1\varphi'=\varphi(-1)-\varphi(1)$.
+
+The second derivative is $f''=\delta_{-1}'-\delta_1'$, that is,
+\[
+  \pair{f''}\varphi=-\pair{f'}{\varphi'}=-\varphi'(-1)+\varphi'(1) .
+\]
+
+% ---------------------------------------------------------------------
 \solution{distributions:exr:sequential}
 We argue by contradiction. Suppose that the estimate of
 Definition~\ref*{book-distributions:def:distribution} fails for some
 compact $K\subseteq\Omega$: no pair $(C,N)$ works for this $K$. In particular,
-for each $n\ge1$ the pair $C=N=n$ does not work, so there is
+for each $n\ge1$ the pair $C=N=n$ does not work; so there is
 $\psi_n\in\mathcal D(\Omega)$ with $\supp\psi_n\subseteq K$ and
 \[
   \abs{\pair T{\psi_n}}>n\sum_{\abs\alpha\le n}
@@ -46,8 +85,8 @@ function and of the principal value,
 \]
 The integral over $\abs x>\eps$ differs from $\int_\R\varphi$ by
 $\int_{-\eps}^\eps\varphi$, which is at most $2\eps\sup\abs\varphi$ in
-absolute value. So the limit is $\int_\R\varphi=\pair1\varphi$, and
-$x\operatorname{pv}\frac1x=1$.
+absolute value and tends to $0$ with $\eps$. So the limit is
+$\int_\R\varphi=\pair1\varphi$, and $x\operatorname{pv}\frac1x=1$.
 
 \emph{$\log\abs x$ is a distribution.} It is locally integrable:
 $\int_{-1}^1\abs{\log\abs x}\,dx=2\int_0^1(-\log x)\,dx
@@ -164,9 +203,11 @@ $N=k+2$.
 
 \emph{$L^p$ functions.} Let $f\in L^p(\R)$ and let $q$ be the conjugate
 exponent, $\frac1p+\frac1q=1$. By Hölder's inequality,
-$\abs{\int f\varphi}\le\norm f_p\norm\varphi_q$, so it is enough to bound
-$\norm\varphi_q$ by seminorms. If $p=1$, then $q=\infty$ and
-$\norm\varphi_\infty=p_{0,0}(\varphi)$. If $p>1$, then $1\le q<\infty$ and
+$\abs{\int f\varphi}\le\norm f_p\norm\varphi_q$; so it is enough to bound
+$\norm\varphi_q$ by seminorms.
+
+If $p=1$, then $q=\infty$ and $\norm\varphi_\infty=p_{0,0}(\varphi)$. If $p>1$,
+then $1\le q<\infty$ and
 \[
   \norm\varphi_q^q=\int\frac{\bigl((1+x^2)\abs{\varphi(x)}\bigr)^q}
   {(1+x^2)^q}\,dx
@@ -195,14 +236,19 @@ $e^{x/2}\ge e^{n/2}$ on $[n,n+1]$,
   =\int\theta(x-n)e^{x/2}\,dx\ge e^{n/2}\int\theta .
 \]
 On the other hand, by Leibniz's rule
-$\varphi_n^{(m)}(x)=\sum_{j=0}^m\binom mj\theta^{(j)}(x-n)
-\bigl(-\tfrac12\bigr)^{m-j}e^{-x/2}$, so on $[n,n+1]$
+\[
+  \varphi_n^{(m)}(x)=\sum_{j=0}^m\binom mj\theta^{(j)}(x-n)
+  \bigl(-\tfrac12\bigr)^{m-j}e^{-x/2} .
+\]
+As $\bigl(\frac12\bigr)^{m-j}\le1$ and $e^{-x/2}\le e^{-n/2}$ on $[n,n+1]$,
 \[
   \abs{\varphi_n^{(m)}(x)}\le A_me^{-n/2},\qquad
   A_m=\sum_{j=0}^m\binom mj\sup\abs{\theta^{(j)}} ,
 \]
 and $\abs x^k\le(n+1)^k$ there; hence
-$p_{k,m}(\varphi_n)\le A_m(n+1)^ke^{-n/2}$. Suppose now that some
+$p_{k,m}(\varphi_n)\le A_m(n+1)^ke^{-n/2}$.
+
+Suppose now that some
 $T\in\mathcal S'(\R)$ agrees with $T_{e^x}$ on test functions, with the
 estimate $\abs{\pair T\varphi}\le C\sum_{k,m\le N}p_{k,m}(\varphi)$. Then
 \[
