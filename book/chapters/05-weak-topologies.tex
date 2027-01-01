@@ -68,16 +68,16 @@ points of the plane.}
   \fill[bookpitfall] (2.394,2.010) circle (1.3pt)
     node[right] {$x$, with $p(x)=1.5$};
   \fill[bookpitfall] (1.596,1.340) circle (1.3pt)
-    node[above left] {$x/p(x)$};
+    node[above left, yshift=3pt] {$x/p(x)$};
   \fill[bookexample] (-0.523,-0.190) circle (1.3pt)
     node[above] {$y$};
   \fill[bookexample] (-1.047,-0.381) circle (1.3pt)
-    node[left] {$y/p(y)$};
-  \node[bookexample] at (-2.5,0.25) {$p(y)=0.5$};
+    node[left, xshift=-2pt] {$y/p(y)$, with $p(y)=0.5$};
 \end{tikzpicture}
 \captionof{figure}{The Minkowski functional $p$ of an open convex set $C$
-(blue) containing $0$, in $\R^2$. On each ray from $0$, the point of the
-boundary of $C$ is $x/p(x)$. The point $x$ (red) is outside $C$, at $1.5$
+(blue) containing $0$, in $\R^2$. The ray from $0$ through $x$ meets the
+boundary of $C$ at $x/p(x)$, the ray through $y$ meets it at $y/p(y)$. The
+point $x$ (red) is outside $C$, at $1.5$
 times the distance from $0$ to the boundary along its ray, so $p(x)=1.5>1$;
 the point $y$ (orange) is inside $C$, halfway to the boundary, so
 $p(y)=0.5<1$.}
@@ -417,9 +417,10 @@ $x_0$, which is the content of the next proposition.
   \draw[thick, bookaccent, dashed] (-3.5,-0.875) -- (3.5,0.875);
   \draw[gray] (0,0) circle (1.6);
   \fill (0,0) circle (1.3pt);
-  \node[bookaccent] at (2.5,-0.3) {$\Ker\phi_1$};
+  \node[bookaccent] at (2.5,-0.4) {$\Ker\phi_1$};
+  \draw[bookaccent, thin] (2.4,-0.1) -- (2.4,0.56);
   \node[gray] at (-2.3,1.5) {$\ball01$};
-  \node[bookaccent] at (-2.3,-1.4) {$\abs{\phi_1}<\eps$};
+  \node[bookaccent] at (-2.0,-1.48) {$\abs{\phi_1}<\eps$};
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[scale=0.8]
@@ -440,7 +441,7 @@ $x_0$, which is the content of the next proposition.
   \draw[gray] (0,0) circle (1.6);
   \fill (0,0) circle (1.3pt);
   \node[gray] at (-2.3,1.5) {$\ball01$};
-  \node[bookaccent] at (-2.3,-1.4) {$\abs{\phi_1}<\eps$};
+  \node[bookaccent] at (-2.0,-1.48) {$\abs{\phi_1}<\eps$};
   \node[bookexample] at (2.2,1.5) {$\abs{\phi_2}<\eps$};
 \end{tikzpicture}
 \captionof{figure}{Weak neighbourhoods of $0$ in $\R^2$. Left:
@@ -572,7 +573,8 @@ sequences in $A$ are in $A$, and $0\notin A$.
 
 \begin{example}[Oscillation]
 \label{weak-topologies:ex:oscillation}
-In $L^2[0,2\pi]$, $f_n(t)=\sin(nt)\rightharpoonup0$. Indeed, every
+In $L^2[0,2\pi]$, the functions $f_n(t)=\sin(nt)$ satisfy
+$f_n\rightharpoonup0$. Indeed, every continuous linear
 functional on $L^2$ is $f\mapsto\int fg$ with $g\in L^2$
 (\cref{hahn-banach:thm:Lp-dual}), and $g\in L^1$ by the Cauchy--Schwarz
 inequality, as the interval is bounded. Viewing $g$ as a function on
@@ -589,29 +591,33 @@ need not be the square of the weak limit
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}
-\begin{axis}[name=L, width=7.2cm, height=5cm, axis lines=left, xmin=0,
+\noindent\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=5cm, axis lines=left, xmin=0,
   xmax=6.4, ymin=-1.15, ymax=1.15, xtick={0,3.14159,6.28319},
   xticklabels={$0$,$\pi$,$2\pi$}, ytick={-1,0,1}, extra y ticks={0},
-  extra y tick labels={}, extra y tick style={grid=major}, samples=400,
-  domain=0:6.28319, xlabel={$t$}, title={$f_n=\sin(nt)$}]
+  extra y tick labels={}, extra y tick style={grid=major}, samples=641,
+  domain=0:6.28319, xlabel={$t$}, title={$\sin(2t)$ and $\sin(8t)$}]
   \addplot[thick, bookaccent!45] {sin(deg(2*x))};
   \addplot[thick, bookaccent] {sin(deg(8*x))};
 \end{axis}
-\begin{axis}[at={(L.east)}, anchor=west, xshift=1cm, width=7.2cm,
-  height=5cm, axis lines=left, xmin=0, xmax=6.4, ymin=-0.05, ymax=1.15,
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=5cm, axis lines=left, xmin=0, xmax=6.4, ymin=-0.05, ymax=1.15,
   xtick={0,3.14159,6.28319}, xticklabels={$0$,$\pi$,$2\pi$},
-  ytick={0,0.5,1}, samples=400, domain=0:6.28319, xlabel={$t$},
-  title={$f_8^2=\sin^2(8t)$}]
+  ytick={0,0.5,1}, samples=641, domain=0:6.28319, xlabel={$t$},
+  title={$\sin^2(8t)$}]
   \addplot[thick, bookexample] {sin(deg(8*x))^2};
   \addplot[thick, bookpitfall, dashed] {0.5};
 \end{axis}
 \end{tikzpicture}
 \caption{\Cref{weak-topologies:ex:oscillation}, plotted from the formulas.
-Left: $\sin(2t)$ (light) and $\sin(8t)$; all have norm $\sqrt\pi$, but
-against a fixed $g$ the faster oscillations average out, and $f_n\rightharpoonup
-0$. Right: $f_8^2$ oscillates around its average $\frac12$ (dashed), its
-weak limit, which is not the square $0$ of the weak limit of $f_n$.}
+Left: the graphs of $f_2$ (light) and $f_8$. All $f_n$ have norm $\sqrt\pi$,
+but against a fixed $g$ the faster oscillations average out, and
+$f_n\rightharpoonup0$. Right: $f_8^2$ oscillates around its average $\frac12$
+(dashed). Every $f_n^2$ has this average, and the constant $\frac12$ is the
+weak limit of the sequence $(f_n^2)$; it is not the square $0^2$ of the weak
+limit of $(f_n)$.}
 \label{weak-topologies:fig:oscillation}
 \end{figure}
 
@@ -1072,7 +1078,7 @@ This $\mu$ can be taken with finite support, that is, $f_\mu$ can be taken to
 be a finite network: the point $(f_\mu(x_1),\dots,f_\mu(x_N))$ of $\R^N$ is in
 the convex hull of the compact set of the points
 $(\sigma(x_1;\theta),\dots,\sigma(x_N;\theta))$, $\theta\in\Theta$, and by
-Carathéodory's theorem it is a convex combination of at most $N+1$ of these.
+Carathéodory's theorem (\convexbook{}, Theorem~1.32) it is a convex combination of at most $N+1$ of these.
 
 \emph{Optimisation.} In an infinite-dimensional Hilbert space, the iterates of
 a method that minimises a convex function may converge weakly to a
@@ -1098,10 +1104,13 @@ characterisation of reflexivity (Theorem~5.41), Mazur's theorem
 (Theorem~5.45), convex functions (5.49, 5.50), extreme points and the
 Krein--Milman theorem (Definition~5.51, Theorem~5.53, Corollary~5.54), and
 Milman's converse (Theorem~5.59). We stay in normed spaces, and omit their
-Sections~5.3 ($L^p$ for $p<1$) and 5.9 (Haar measure).
+Sections~5.3 ($L^p$ for $p<1$), 5.9 (Haar measure) and 5.10 (the
+Banach--Stone theorem).
 
-\textbf{Jacob \& Evans.} Their Chapters~12 (topological vector spaces) and
-13 (convexity and integral representations).
+\textbf{Jacob \& Evans.} Their Chapters~5 (the dual space, with the weak and
+weak$^*$ topologies, Banach--Alaoglu and reflexive spaces), 12 (topological
+vector spaces, with the Minkowski functional and separation) and
+13 (convexity and integral representations, with Krein--Milman).
 \end{sources}
 
 \begin{chaptersummary}
@@ -1182,8 +1191,9 @@ Let $K$ be a compact metric space and $\Cont(K)$ the space of real
 continuous functions. Show that the set $\mathcal P$ of $\phi\in
 \dual{\Cont(K)}$ with $\phi(\ind)=1$ and $\phi(f)\ge0$ for $f\ge0$ is contained
 in the closed unit ball and is weak$^*$ closed, hence weak$^*$ compact. By the
-Riesz representation theorem (the representing measure of a positive functional
-is positive), $\mathcal P$ consists of the integrals against
+Riesz representation theorem (\cref{hahn-banach:thm:riesz-CK}; the measure that
+represents a positive functional is positive, Rudin, \emph{Real and Complex
+Analysis}, Theorem~2.14), $\mathcal P$ consists of the integrals against
 Borel probability measures. Deduce that every sequence of Borel probability
 measures on $K$ has a subsequence converging in distribution to a
 probability measure.
@@ -1202,8 +1212,8 @@ closed convex set has exactly one point of minimal norm.
 \begin{exercise}[The range of an adjoint]
 \label{weak-topologies:exr:range-adjoint}
 Let $T\in\Lin(X,Y)$, $X$, $Y$ normed spaces. Show that the weak$^*$ closure of
-$\Ran T'$ is $(\Ker T)^\perp$ (compare the norm-closure statement in
-\cref{hahn-banach:prop:ker-ran}).
+$\Ran T'$ is $(\Ker T)^\perp$ (compare the formula for the norm closure of
+$\Ran T$ in \cref{hahn-banach:prop:ker-ran}).
 \hint{if $\phi\in\dual X$ lies outside the
 weak$^*$ closure $C$ of $\Ran T'$, a basic
 weak$^*$ neighbourhood
