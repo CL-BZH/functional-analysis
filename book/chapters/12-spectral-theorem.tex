@@ -274,10 +274,12 @@ orthonormal basis in an eigenspace of dimension at least $2$.
         \cref{spectral-theorem:thm:integral} below.)
 
         And when eigenvectors exist
-        they need not span the space, nor be orthogonal: the matrix
+        they need not span the space: the matrix
         $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ has
         the single eigenvalue $0$, with eigenspace $\spn\{(1,0)\}$, so
-        there is no basis of eigenvectors.
+        there is no basis of eigenvectors. Nor need they be orthogonal: the
+        matrix $\begin{bsmallmatrix}1&1\\0&2\end{bsmallmatrix}$ has the
+        eigenvalues $1$ and $2$, with eigenvectors $(1,0)$ and $(1,1)$.
 \end{itemize}
 \end{pitfall}
 
@@ -837,8 +839,8 @@ Lebesgue measure on $[a,b]$. Let $k$ be a continuous, real, positive definite
 kernel on $E$ (\cref{rkhs:def:kernel}). Continuous functions are dense in
 $L^2(\mu)$: a finite Borel measure on a compact metric space is a Radon
 measure, and continuous functions are dense in $L^p$ of a Radon measure
-(Folland, \emph{Real Analysis}, 2nd edition, Theorem~7.8 and
-Proposition~7.9; for Lebesgue measure on $[a,b]$, \measurebook{},
+(Rudin, \emph{Real and Complex Analysis}, 3rd edition, Theorems~2.18
+and~3.14; for Lebesgue measure on $[a,b]$, \measurebook{},
 Chapter~12). Moreover $\Cont(E)$ is separable
 (\cref{normed-spaces:prop:separable-ck}), so $L^2(\mu)$ is separable, and the
 integral
@@ -1081,8 +1083,8 @@ $0.405/0.5=81\%$ of the trace.
   declare function={
     mt(\x,\n)=2*sin(deg((\n-0.5)*pi*0.5))*sin(deg((\n-0.5)*pi*\x))
       /((\n-0.5)*pi)^2;},
-  legend style={draw=none, font=\small, at={(1.02,0.5)}, anchor=west},
-  legend cell align=left]
+  legend style={draw=none, fill=none, font=\small, at={(1.02,0.5)},
+  anchor=west}, legend cell align=left]
   \addplot[very thick, black] {min(0.5,x)};
   \addplot[thick, bookexample, dashed] {mt(x,1)};
   \addplot[thick, bookpitfall] {mt(x,1)+mt(x,2)+mt(x,3)};
@@ -1170,10 +1172,57 @@ $\sum_na_n^2/\lambda_n<\infty$ is stronger, because $\lambda_n\to0$. For
 instance $e_n$ has norm $1$ in $L^2(\mu)$ and norm
 $\lambda_n^{-1/2}$ in $H_k$: for $k=\min$ on $[0,1]$,
 $\norm{e_n}_{H_k}=\omega_n=(n-\frac12)\pi$, which grows with the
-frequency of $e_n$. For
-smooth kernels such as the Gaussian kernel on an interval, the eigenvalues decay
-faster than every power of $n$, and $H_k$ consists of infinitely differentiable
-functions (quoted).
+frequency of $e_n$.
+
+For the kernel $\min$ the eigenvalues decay like $n^{-2}$. For the Gaussian
+kernel they decay much faster, and the functions of $H_k$ are much smoother.
+
+\begin{example*}[The Gaussian kernel on an interval]
+\pagelabel{spectral-theorem:ex:gaussian-decay}
+Let $k(s,t)=e^{-(s-t)^2/2}$ on $E=[-c,c]$, $c>0$, with Lebesgue measure. As
+$(s-t)^2=s^2-2st+t^2$, the exponential series gives
+\[
+  k(s,t)=e^{-s^2/2}e^{-t^2/2}\sum_{j\ge0}\frac{(st)^j}{j!}
+  =\sum_{j\ge0}\varphi_j(s)\varphi_j(t),\qquad
+  \varphi_j(s)=\frac{s^j}{\sqrt{j!}}\,e^{-s^2/2} .
+\]
+
+\emph{The functions of $H_k$.} For $s=t$ the sum is $k(s,s)=1$; so
+$s\mapsto(\varphi_j(s))_{j\ge0}$ is a feature map with values in $\ell^2$.
+Therefore, by \cref{rkhs:prop:feature-rkhs}, $H_k$ consists of the functions
+\[
+  f_w(s)=e^{-s^2/2}\sum_{j\ge0}\frac{w_j}{\sqrt{j!}}\,s^j,\qquad w\in\ell^2 .
+\]
+By Cauchy--Schwarz, $\sum_j\abs{w_j}\abs s^j/\sqrt{j!}\le\norm w\,e^{s^2/2}$ for
+every $s\in\R$: the power series converges on $\R$. Hence every function of
+$H_k$ is infinitely differentiable.
+
+If $f_w=0$ on $E$, all the coefficients of the power series are $0$, so $w=0$.
+Thus $w\mapsto f_w$ is injective and $H_k$ has infinite dimension; by
+\cref{spectral-theorem:cor:mercer-rkhs}, there are infinitely many eigenvalues
+$\lambda_n$.
+
+\emph{The eigenvalues.} Let $F_n$ be the integral operator with kernel
+$\sum_{j<n}\varphi_j(s)\varphi_j(t)$. Its range is contained in
+$\spn\{\varphi_0,\dots,\varphi_{n-1}\}$, so $F_n$ has rank at most $n$. For
+$s,t\in[-c,c]$ the kernel of $T_k-F_n$ satisfies
+\[
+  \Bigl|\sum_{j\ge n}\varphi_j(s)\varphi_j(t)\Bigr|\le
+  r_n=\sum_{j\ge n}\frac{c^{2j}}{j!} ,
+\]
+so its norm in $L^2([-c,c]^2)$ is at most $2c\,r_n$. As $T_k$ is positive, its
+singular values are its eigenvalues; therefore, by
+\cref{spectral-theorem:thm:eckart-young,spectral-theorem:thm:integral},
+\[
+  \lambda_{n+1}\le\norm{T_k-F_n}\le\norm{T_k-F_n}_{HS}\le2c\,r_n .
+\]
+For every $p\ge1$, $n^pr_n\le\sum_{j\ge n}j^pc^{2j}/j!\to0$, the tail of a
+convergent series. So the $\lambda_n$ decrease faster than every power of $n$.
+
+For $c=1$, $\lambda_9\le2\sum_{j\ge8}\frac1{j!}\approx5.6\cdot10^{-5}$, while
+the ninth eigenvalue for $\min(s,t)$ on $[0,1]$ is
+$(8.5\,\pi)^{-2}\approx1.4\cdot10^{-3}$.
+\end{example*}
 
 % =====================================================================
 \section{Principal components}
@@ -1473,13 +1522,13 @@ and truncations of the expansion of one sample path.}
   \addplot[thick, bookpitfall] {sqrt(2)*sin(deg(2.5*pi*x))};
   \legend{{$n=1$},{$n=2$},{$n=3$}}
 \end{axis}
-\begin{axis}[at={(L.east)}, anchor=west, xshift=1cm, width=7.2cm,
+\begin{axis}[at={(L.east)}, anchor=west, xshift=3.7cm, width=7.2cm,
   height=5.6cm, axis lines=left, xmin=0, xmax=1.02, ymin=-1.3, ymax=1.9,
   xtick={0,0.5,1}, ytick={-1,0,1}, extra y ticks={0},
   extra y tick labels={}, extra y tick style={grid=major}, xlabel={$t$},
   title={$\sum_{n\le N}\sqrt{\lambda_n}\xi_ne_n(t)$},
-  legend style={draw=none, font=\small, at={(0.03,0.97)}, anchor=north west},
-  legend cell align=left]
+  legend style={draw=none, font=\small, at={(0.5,-0.3)}, anchor=north},
+  legend columns=3, legend cell align=left]
   \addplot[thick, dashed, bookexample] coordinates {\klfive};
   \addplot[thick, bookaccent!70] coordinates {\kltwenty};
   \addplot[thin, bookaccent] coordinates {\kltwohundred};
@@ -1490,8 +1539,8 @@ and truncations of the expansion of one sample path.}
 the first three eigenfunctions $e_n(t)=\sqrt2\sin((n-\frac12)\pi t)$ of
 $T_k$ for $k(s,t)=\min(s,t)$, plotted from the formula. Right: truncations
 of one sample path, with the same independent standard Gaussian coefficients
-$\xi_n$ for $N=5$ (dashed), $20$ and $200$, computed by
-\texttt{tools/karhunen\_loeve.py}.
+$\xi_n$, for $N=5$ (orange, dashed), $N=20$ (thick, light blue) and $N=200$
+(thin, dark blue), computed by \texttt{tools/karhunen\_loeve.py}.
 The variances $\lambda_n$ decay like $n^{-2}$, so the first terms give the
 shape and the later ones add ever finer roughness.}
 \label{spectral-theorem:fig:brownian}
@@ -1542,8 +1591,11 @@ Propositions~7.37, 7.38) with the identity
 $\iint\abs K^2=\sum_n\abs{\lambda_n}^2$ for Hermitian
 kernels (Theorem~7.39).
 
-\textbf{Jacob \& Evans.} Their Chapters~8 and~11 (spectral theory of
-self-adjoint operators, beyond the compact case).
+\textbf{Jacob \& Evans.} Their Chapter~8 (an extreme eigenvalue, Theorem~8.44;
+the spectral theorem for compact self-adjoint operators on separable Hilbert
+spaces, Theorem~8.47), Chapter~11 (self-adjoint operators beyond the compact
+case) and Chapter~15 (Hilbert--Schmidt integral operators and their norm,
+Definitions~15.17, 15.19, Proposition~15.20).
 
 \textbf{Suzuki.} Section~2.6 (compact and Hilbert--Schmidt operators,
 Propositions~27--31), Section~3.3 (Mercer's theorem, Propositions~39--42, with
