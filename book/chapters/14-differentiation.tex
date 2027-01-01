@@ -6,19 +6,23 @@
 \begin{chapterintro}
 To optimise a functional such as an energy $\int_a^bF(t,x(t),x'(t))\,dt$, or a
 loss depending on millions of parameters, one needs derivatives of maps
-between normed spaces. The definition is the one of several-variable
+between normed spaces.
+
+The definition is the one of several-variable
 calculus: the derivative of $f$ at $x$ is the bounded linear map $f'(x)$ that
 approximates $f(x+h)-f(x)$ with an error small compared with $\norm h$. Linear
 maps can be composed, and so can derivatives: the chain rule
-$(g\circ f)'(x)=g'(f(x))f'(x)$ holds in any normed spaces. Evaluated from the
+$(g\circ f)'(x)=g'(f(x))f'(x)$ holds in all normed spaces. Evaluated from the
 output backwards, with adjoints, the chain
 rule becomes \emph{backpropagation}, the algorithm that computes gradients of
 neural networks.
 
 In a Hilbert space the derivative of a real function is
-represented by a vector, the gradient, through the Riesz--Fréchet theorem;
-the gradient depends on the inner product, a fact behind preconditioning and
-natural gradients. We also prove the mean value inequality, define higher
+represented by a vector, the gradient, through the Riesz--Fréchet theorem.
+The gradient depends on the inner product, a fact behind preconditioning and
+natural gradients.
+
+We also prove the mean value inequality, define higher
 derivatives, and prove the inverse function theorem with Banach's fixed point
 theorem.
 
@@ -32,14 +36,20 @@ You will learn:
   \item the mean value inequality and second derivatives;
   \item the inverse and implicit function theorems.
 \end{itemize}
-\prerequisites{\cref{ch:operators,ch:hahn-banach,ch:inner-products}; Banach's
-fixed point theorem (\topobook{}, Chapter~10).}
+\prerequisites{bounded operators and the Neumann series (\cref{ch:operators}),
+norming functionals (\cref{ch:hahn-banach}), the Riesz--Fréchet theorem
+(\cref{ch:inner-products}), and adjoints and positive operators
+(\cref{ch:hilbert-operators}). From the companion books: Banach's
+fixed point theorem (\topobook{}, Chapter~10) and connected sets (\topobook{},
+Chapter~19).}
 \end{chapterintro}
 
 In this chapter $X$, $Y$, $Z$ are normed spaces over $\R$ (complex spaces can
-be regarded as real ones), functions such as the elements of $\Cont[a,b]$ and
-$L^2[a,b]$ are real-valued, $U\subseteq X$ is open, and $f\colon U\to Y$. A
-product $X\times Y$ carries the norm $\norm{(x,y)}=\norm x+\norm y$.
+be regarded as real ones), and functions such as the elements of $\Cont[a,b]$
+and
+$L^2[a,b]$ are real-valued. The set $U\subseteq X$ is open, and $f\colon U\to
+Y$.
+A product $X\times Y$ carries the norm $\norm{(x,y)}=\norm x+\norm y$.
 
 
 Since $U$ is open, for each $x\in U$ there is $\rho>0$ with
@@ -52,12 +62,18 @@ $\norm h<\rho$. All statements ``as $h\to0$'' below concern such $h$.
 % =====================================================================
 
 For a real function of one real variable, $f'(x)$ is the slope of the
-tangent line, and the statement $\frac{f(x+h)-f(x)}h\to f'(x)$ can be
-rewritten without dividing the increment of $f$: $f(x+h)=f(x)+f'(x)h+r(h)$
-with a remainder $r(h)$ such that $r(h)/h\to0$ as $h\to0$. In a normed space
-one cannot divide by the vector $h$, but the
-rewritten form still makes sense, with the linear map $h\mapsto f'(x)h$ of
-$\R$ replaced by a bounded linear map from $X$ to $Y$.
+tangent line: $\frac{f(x+h)-f(x)}h\to f'(x)$ as $h\to0$. In a normed space
+one cannot divide by the vector $h$. But the same statement can be
+written without this division:
+\[
+  f(x+h)=f(x)+f'(x)h+r(h),\qquad\frac{r(h)}h\to0\text{ as }h\to0 .
+\]
+For instance $f(x)=x^2$ has $f(x+h)=x^2+2xh+h^2$, with the remainder $r(h)=h^2$.
+
+This form still makes sense in normed spaces: the linear map $h\mapsto f'(x)h$
+of
+$\R$ is replaced by a bounded linear map from $X$ to $Y$, and $r(h)/h$ by
+$\norm{r(h)}/\norm h$.
 
 \paragraph{Small remainders.} A map $r$ defined on a ball $\ball0\rho$ of
 $X$, with values in a normed space, is \emph{$o(\norm h^p)$} (read ``little
@@ -72,7 +88,10 @@ $r(h)=o(\norm h^p)$.
 For instance, a map with $\norm{r(h)}\le C\norm h^2$, $C>0$,
 is $o(\norm h)$: given $\eps$, take $\delta\le\eps/C$, so that
 $\norm{r(h)}\le C\norm h\cdot\norm h\le\eps\norm h$ for $\norm h\le\delta$.
-The sum of two maps that are $o(\norm h^p)$ is $o(\norm h^p)$, and so is
+On $\R$, $r(h)=\abs h^{3/2}$ is $o(\abs h)$, and $r(h)=3\abs h$ is not: the
+quotient $r(h)/\abs h$ is the constant $3$.
+
+The sum of two maps that are $o(\norm h^p)$ is $o(\norm h^p)$. So is
 $Tr$ for a bounded linear map $T$, because $\norm{Tr(h)}\le\norm T
 \norm{r(h)}$.
 
@@ -97,10 +116,12 @@ small, so that $\norm h=t$. By linearity $(A-B)(tu)=t(A-B)u$, hence
 \]
 The left-hand side does not depend on $t$, and the right-hand side tends
 to $0$ as $t\to0^+$, because $tu\to0$. Therefore $(A-B)u=0$ for every unit
-vector $u$; thus, by linearity, $(A-B)h=\norm h(A-B)(h/\norm h)=0$ for
-every $h\ne0$, and $A=B$.
+vector $u$.
+
+Let now $h\ne0$. By linearity $(A-B)h=\norm h\,(A-B)(h/\norm h)=0$; thus $A=B$.
 \end{proof}
 
+\bookroom{11\baselineskip}
 \begin{definition}[Fréchet derivative]
 \label{differentiation:def:frechet}
 $f$ is \emph{(Fréchet) differentiable} at $x\in U$ if there is
@@ -108,7 +129,9 @@ $A\in\Lin(X,Y)$ with
 \[
   f(x+h)=f(x)+Ah+r(h),\qquad\frac{\norm{r(h)}}{\norm h}\to0\text{ as }h\to0 .
 \]
-Then $f'(x)=A$ is the \emph{derivative} of $f$ at $x$, also written $Df(x)$. If
+Then $f'(x)=A$ is the \emph{derivative} of $f$ at $x$, also written $Df(x)$.
+
+If
 $f$ is differentiable at every point of $U$ and $x\mapsto f'(x)\in\Lin(X,Y)$ is
 continuous, $f$ is \emph{continuously differentiable}, or $\Cont^1$.
 \end{definition}
@@ -161,15 +184,20 @@ which is small compared with $\norm h$ when $h$ is small.}
 \begin{intuition}
 Near $x$, the map $f$ is the affine map $x+h\mapsto f(x)+f'(x)h$, up to an
 error that is small \emph{compared with} $\norm h$: dividing the error by
-$\norm h$ still gives something that tends to $0$. The derivative at $x$ is
-not a number, nor a vector of $X$ or of $Y$: it is a bounded linear map from $X$
-to $Y$, which eats an increment $h$ of the variable and returns the first-order
-increment $f'(x)h$ of the value. The function $f'$ therefore takes its
-values in the normed space $\Lin(X,Y)$, and ``$f$ is $\Cont^1$'' is
+$\norm h$ still gives something that tends to $0$.
+
+The derivative at $x$ is
+not a number, nor a vector of $X$ or of $Y$. It is a bounded linear map from $X$
+to $Y$: it takes an increment $h$ of the variable and returns the first-order
+increment $f'(x)h$ of the value.
+
+The map $x\mapsto f'(x)$ therefore takes its
+values in the normed space $\Lin(X,Y)$, and ``$f$ is $\Cont^1$'' means
 continuity for the operator norm: $\norm{f'(x_n)-f'(x)}\to0$ when
 $x_n\to x$.
 \end{intuition}
 
+\bookroom{8\baselineskip}
 \begin{proposition}[Continuity and change of norm]
 \label{differentiation:prop:first}
 Let $f$ be differentiable at $x\in U$.
@@ -181,9 +209,9 @@ Let $f$ be differentiable at $x\in U$.
 \end{proposition}
 
 \begin{proof}
-(i) We have $\norm{f(x+h)-f(x)}\le\norm{f'(x)}\norm h+\norm{r(h)}$. Both
-terms tend to $0$ as $h\to0$: the first because $f'(x)$ is
-bounded, the second because $\norm{r(h)}\le\norm h$ for small $h$
+(i) We have $\norm{f(x+h)-f(x)}\le\norm{f'(x)}\norm h+\norm{r(h)}$. The first
+term tends to $0$ as $h\to0$, because $f'(x)$ is
+bounded. So does the second, because $\norm{r(h)}\le\norm h$ for small $h$
 (take $\eps=1$ in the definition of $o(\norm h)$).
 
 (ii) Equivalent norms give the same open sets and the same bounded linear maps.
@@ -214,26 +242,51 @@ pitfall ``The same formula in two spaces''
         $r(t)=f(x+t)-f(x)-ty$ is $o(\abs t)$ and $f$ is differentiable at $x$.
         For $Y=\R$ this is the derivative of elementary calculus.
   \item \emph{The case $X=\R^n$, $Y=\R^m$.} A linear map $\R^n\to\R^m$ has an
-        $m\times n$ matrix in the standard bases. If $f=(f_1,\dots,f_m)$ is
-        differentiable at $x$, then
-        taking $h=te_j$, where $e_j$ is the $j$th vector of the standard
-        basis, and looking at the $i$th coordinate gives $\frac{f_i(x+te_j)
-        -f_i(x)}t\to(f'(x)e_j)_i$: the matrix of $f'(x)$ is the
-        \emph{Jacobian matrix} $\bigl[\frac{\partial f_i}{\partial x_j}(x)
-        \bigr]_{i,j}$.
+        $m\times n$ matrix in the standard bases. Let $f=(f_1,\dots,f_m)$ be
+        differentiable at $x$. Take $h=te_j$, where $e_j$ is the $j$th vector of
+        the standard basis, and look at the $i$th coordinate:
+        \[
+          \frac{f_i(x+te_j)-f_i(x)}t\to(f'(x)e_j)_i .
+        \]
+        So the matrix of $f'(x)$ is the \emph{Jacobian matrix}
+        $\bigl[\frac{\partial f_i}{\partial x_j}(x)\bigr]_{i,j}$.
 \end{itemize}
+
+\begin{example*}[A derivative in the plane]
+\pagelabel{differentiation:ex:plane}
+Let $f(x_1,x_2)=(x_1x_2,\,x_1^2)$ from $\R^2$ to $\R^2$, at the point $x=(1,2)$.
+For $h=(h_1,h_2)$,
+\[
+  f(1+h_1,2+h_2)=\underbrace{(2,1)}_{f(x)}
+  +\underbrace{(2h_1+h_2,\,2h_1)}_{f'(x)h}
+  +\underbrace{(h_1h_2,\,h_1^2)}_{r(h)} .
+\]
+The middle term is linear in $h$, and the last one has Euclidean norm
+$\abs{h_1}\norm h\le\norm h^2$, which is $o(\norm h)$. So $f'(1,2)$ is the
+linear
+map $h\mapsto(2h_1+h_2,2h_1)$, with the Jacobian matrix
+$\begin{bmatrix}2&1\\2&0\end{bmatrix}$.
+
+For $h=(0.1,0.1)$: the exact value is $f(1.1,2.1)=(2.31,1.21)$, the linear
+approximation is $(2,1)+(0.3,0.2)=(2.3,1.2)$, and the remainder is
+$(0.01,0.01)$.
+\end{example*}
 
 \paragraph{How to compute a derivative.} In a function space there are no
 partial derivatives to fall back on, and derivatives are computed from the
-definition, in three steps: expand $f(x+h)$ and collect the terms that are
-linear in $h$, which give the candidate $Ah$; check that $A$ is bounded;
-bound what is left, the remainder $r(h)=f(x+h)-f(x)-Ah$, by a quantity
-that is $o(\norm h)$ \emph{in the norm of the space}, typically a bound
-$C\norm h^2$. Every item of the next example follows this scheme.
+definition, in three steps:
+\begin{itemize}
+  \item expand $f(x+h)$ and collect the terms that are
+        linear in $h$, which give the candidate $Ah$;
+  \item check that $A$ is bounded;
+  \item bound what is left, the remainder $r(h)=f(x+h)-f(x)-Ah$, by a quantity
+        that is $o(\norm h)$ \emph{in the norm of the space}, typically
+        $C\norm h^2$.
+\end{itemize}
+The next example and the two propositions after it follow this scheme.
 
-\begin{example}[Derivatives]
+\begin{example}[Linear, bilinear and quadratic maps]
 \label{differentiation:ex:derivatives}
-\leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Linear maps.} A bounded linear map $T\in\Lin(X,Y)$ is its own
         derivative at every point: $T(x+h)=Tx+Th$, so the definition holds
@@ -255,12 +308,14 @@ $C\norm h^2$. Every item of the next example follows this scheme.
         \[
           B'(x,y)(h,k)=B(x,k)+B(h,y) ,
         \]
-        the \emph{product rule}. Examples of bounded bilinear maps: the
+        the \emph{product rule}.
+
+        Examples of bounded bilinear maps, all with $C=1$: the
         product $(s,t)\mapsto st$ of real numbers, with derivative
         $(h,k)\mapsto sk+ht$; the inner product of a real inner product
-        space ($C=1$, by Cauchy--Schwarz); the pointwise product $(x,y)
-        \mapsto xy$ on $\Cont[a,b]$ ($C=1$); the composition
-        $(S,T)\mapsto ST$ of operators ($C=1$).
+        space (by Cauchy--Schwarz); the pointwise product $(x,y)
+        \mapsto xy$ on $\Cont[a,b]$; the composition
+        $(S,T)\mapsto ST$ of operators.
   \item \emph{Quadratic forms.} On a real inner product space,
         $f(x)=\norm x^2$ has
         \[
@@ -270,17 +325,17 @@ $C\norm h^2$. Every item of the next example follows this scheme.
         $2\norm x\norm h$), and the remainder $\norm h^2$ is $o(\norm h)$;
         therefore $f'(x)h=2\inner xh$.
 
-        More generally, for a bounded
-        self-adjoint operator $A$ on a real Hilbert space, the function
-        $f(x)=\inner{Ax}x$ has
+        More generally, let $A$ be a bounded
+        self-adjoint operator on a real Hilbert space and
+        $f(x)=\inner{Ax}x$. As $\inner{Ah}x=\inner h{Ax}=\inner{Ax}h$
+        (self-adjointness, then symmetry of a real inner product),
         \begin{align*}
           \inner{A(x+h)}{x+h}&=\inner{Ax}x+\inner{Ax}h+\inner{Ah}x
-          +\inner{Ah}h\\
-          &=\inner{Ax}x+2\inner{Ax}h+\inner{Ah}h ,
+          +\inner{Ah}h\\*
+          &=\inner{Ax}x+2\inner{Ax}h+\inner{Ah}h .
         \end{align*}
-        because $\inner{Ah}x=\inner h{Ax}=\inner{Ax}h$ (self-adjointness,
-        then symmetry of a real inner product). As $\abs{\inner{Ah}h}\le
-        \norm A\norm h^2$, we get $f'(x)h=2\inner{Ax}h$.
+        The remainder satisfies $\abs{\inner{Ah}h}\le
+        \norm A\norm h^2$; therefore $f'(x)h=2\inner{Ax}h$.
 
         With numbers: on
         $\R^2$, $f(x)=x_1^2+x_2^2$ at $x=(3,4)$ has $f'(x)h=6h_1+8h_2$;
@@ -291,81 +346,210 @@ $C\norm h^2$. Every item of the next example follows this scheme.
         $S(x+h)=x^2+2xh+h^2$. The map $h\mapsto2xh$ is linear and bounded
         ($\norm{2xh}_\infty\le2\norm x_\infty\norm h_\infty$), and the
         remainder $h^2$ has $\norm{h^2}_\infty=\norm h_\infty^2$;
-        therefore $S'(x)h=2xh$. Here $S'(x)\in\Lin(\Cont[a,b])$ is the
-        operator of multiplication by the function $2x$. Since
-        $\norm{S'(x)-S'(y)}=\sup_{\norm h_\infty\le1}\norm{2(x-y)h}_\infty
-        \le2\norm{x-y}_\infty$, the map $x\mapsto S'(x)$ is continuous and
-        $S$ is $\Cont^1$.
-  \item \emph{Integral functionals.} Let $F\colon\R\to\R$ be $\Cont^1$ and
-        $I(x)=\int_a^bF(x(t))\,dt$ on $\Cont[a,b]$ with the supremum norm.
-        Then
+        therefore $S'(x)h=2xh$: the operator $S'(x)\in\Lin(\Cont[a,b])$ is the
+        multiplication by the function $2x$.
+
+        The map $S$ is $\Cont^1$, because
         \[
-          I'(x)h=\int_a^bF'(x(t))\,h(t)\,dt .
+          \norm{S'(x)-S'(y)}=\sup_{\norm h_\infty\le1}\norm{2(x-y)h}_\infty
+          \le2\norm{x-y}_\infty .
         \]
-        The right-hand side is linear in $h$, and bounded:
-        $\abs{\int_a^bF'(x(t))h(t)\,dt}\le\bigl(\int_a^b\abs{F'(x(t))}\,dt
-        \bigr)\norm h_\infty$. For the remainder, fix $x$, let
-        $R=\norm x_\infty$, and consider only $h$ with
-        $\norm h_\infty\le1$, so that $x(t)$ and $x(t)+h(t)$ lie in the
-        compact interval $J=[-R-1,R+1]$ for all $t$. By the mean value
-        theorem, for each $t$ there is $\xi_t$ between $x(t)$ and
-        $x(t)+h(t)$ with
-        \[
-          F(x(t)+h(t))-F(x(t))-F'(x(t))h(t)=
-          \bigl(F'(\xi_t)-F'(x(t))\bigr)h(t) .
-        \]
-        The continuous function $F'$ is uniformly continuous on $J$: given
-        $\eps>0$ there is $\delta\in(0,1]$ with $\abs{F'(u)-F'(v)}\le\eps$
-        whenever $u,v\in J$ and $\abs{u-v}\le\delta$. If
-        $\norm h_\infty\le\delta$, then $\abs{\xi_t-x(t)}\le\abs{h(t)}\le
-        \delta$, so the bracket is at most $\eps$ in absolute value for
-        every $t$, and integrating over $[a,b]$,
-        \[
-          \abs{I(x+h)-I(x)-\int_a^bF'(x(t))h(t)\,dt}\le\eps(b-a)\norm
-          h_\infty .
-        \]
-        Thus the remainder is $o(\norm h_\infty)$. For instance, for
-        $F(u)=u^2$, $I(x)=\int_a^bx^2$ has $I'(x)h=2\int_a^bxh$: one
-        ``differentiates under the integral sign''.
-  \item \emph{Inversion.} Let $X\ne\{0\}$ be a Banach space and
-        $\operatorname{inv}(T)=T^{-1}$ on the open set of invertible
-        operators of $\Lin(X)$ (\cref{operators:cor:open}). Then
-        \[
-          \operatorname{inv}'(T)H=-T^{-1}HT^{-1} .
-        \]
-        The map $H\mapsto-T^{-1}HT^{-1}$ is linear and bounded on
-        $\Lin(X)$, by $\norm{T^{-1}}^2\norm H$. For the remainder, let
-        $\norm H<\norm{T^{-1}}^{-1}$ and $N=-T^{-1}H$, so that
-        $\norm N\le\norm{T^{-1}}\norm H<1$ and $T+H=T(I-N)$. By the
-        Neumann series (\cref{operators:thm:neumann}),
-        $(T+H)^{-1}=(I-N)^{-1}T^{-1}=\sum_{n\ge0}N^nT^{-1}$. The terms
-        $n=0$ and $n=1$ are $T^{-1}$ and $NT^{-1}=-T^{-1}HT^{-1}$, so
-        \[
-          (T+H)^{-1}-T^{-1}+T^{-1}HT^{-1}=\sum_{n\ge2}N^nT^{-1},
-        \]
-        \[
-          \Bigl\|\sum_{n\ge2}N^nT^{-1}\Bigr\|\le\norm{T^{-1}}
-          \sum_{n\ge2}\norm N^n=\frac{\norm{T^{-1}}\norm N^2}{1-\norm N} .
-        \]
-        As $\norm N\le\norm{T^{-1}}\norm H$, the remainder has norm at
-        most $\frac{\norm{T^{-1}}^3\norm H^2}{1-\norm{T^{-1}}\norm H}$,
-        which is at most $2\norm{T^{-1}}^3\norm H^2$ once
-        $\norm{T^{-1}}\norm H\le\frac12$, and is therefore $o(\norm H)$.
-        For $X=\R$ this is the familiar $(1/t)'=-1/t^2$; the two factors
-        $T^{-1}$ stand on either side of $H$ because operators do not
-        commute.
 \end{enumerate}
 \end{example}
 
-A weaker notion looks at $f$ along one line through $x$ at a time.
+\begin{example*}[An increment is a function]
+\pagelabel{differentiation:ex:square-function}
+Take the squaring map $S$ of \cref{differentiation:ex:derivatives}~(d) on
+$\Cont[0,1]$, at the function $x(t)=t$, with the increment
+$h(t)=0.2\sin(2\pi t)$. Then
+\[
+  (S(x+h)-S(x))(t)=0.4\,t\sin(2\pi t)+0.04\sin^2(2\pi t) .
+\]
+The first term is $S'(x)h$; the second is the remainder $h^2$, whose supremum
+norm is $\norm h_\infty^2=0.04$. All four objects $x$, $h$, $S'(x)h$ and $h^2$
+are
+functions on $[0,1]$ (\cref{differentiation:fig:square-function}).
+
+\begin{keeptogether}
+\medskip\noindent\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[baseline=(L.south)]
+\begin{axis}[name=L, width=7.4cm, height=5.4cm, axis lines=left, xmin=0,
+  xmax=1.05, ymin=0, ymax=1.1, xtick={0,0.5,1}, ytick={0,0.5,1},
+  xlabel={$t$}, title={the variable}, domain=0:1, samples=100]
+  \addplot[thick, bookaccent] {x};
+  \addplot[thick, bookexample] {x+0.2*sin(deg(2*pi*x))};
+  \node[bookaccent, font=\small, below right, inner sep=1pt]
+    at (axis cs:0.3,0.29) {$x$};
+  \node[bookexample, font=\small, above left, inner sep=1pt]
+    at (axis cs:0.25,0.46) {$x+h$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(R.south)]
+\begin{axis}[name=R, width=7.4cm, height=5.4cm, axis x line=middle,
+  axis y line=left, xmin=0, xmax=1.12, ymin=-0.36, ymax=0.2,
+  xtick={1}, xticklabel style={above},
+  ytick={-0.3,0,0.1}, xlabel={$t$}, xlabel style={anchor=west},
+  title={the value}, domain=0:1, samples=100]
+  \addplot[thick, bookaccent] {0.4*x*sin(deg(2*pi*x))+0.04*sin(deg(2*pi*x))^2};
+  \addplot[thick, bookexample, dashed] {0.4*x*sin(deg(2*pi*x))};
+  \addplot[thick, bookpitfall] {0.04*sin(deg(2*pi*x))^2};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The derivative of the squaring map $S(x)=x^2$ on
+$\Cont[0,1]$.
+Left: $x(t)=t$ (blue) and $x+h$ (orange), $h(t)=0.2\sin(2\pi t)$. Right: the
+increment $S(x+h)-S(x)$ (blue), the linear part $S'(x)h=2xh$ (orange, dashed)
+and
+their difference, the remainder $h^2$ (red), at most $0.04$.}
+\label{differentiation:fig:square-function}
+\end{minipage}\medskip
+\end{keeptogether}
+\end{example*}
+
+\begin{proposition}[Integral functionals on {$\Cont[a,b]$}]
+\label{differentiation:prop:integral-functional}
+Let $F\colon\R\to\R$ be $\Cont^1$ and
+$I(x)=\int_a^bF(x(t))\,dt$ on $\Cont[a,b]$ with the supremum norm.
+Then $I$ is differentiable at every $x\in\Cont[a,b]$, and
+\[
+  I'(x)h=\int_a^bF'(x(t))\,h(t)\,dt\qquad\text{for all }h\in\Cont[a,b].
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the candidate is bounded.} The right-hand side is linear in $h$,
+and
+\[
+  \Bigl|\int_a^bF'(x(t))h(t)\,dt\Bigr|
+  \le\Bigl(\int_a^b\abs{F'(x(t))}\,dt\Bigr)\norm h_\infty .
+\]
+
+\emph{Step 2: the remainder at one point $t$.} Fix $x$, let
+$R=\norm x_\infty$, and consider only $h$ with
+$\norm h_\infty\le1$. Then $x(t)$ and $x(t)+h(t)$ lie in the
+compact interval $J=[-R-1,R+1]$ for all $t$. By the mean value
+theorem, for each $t$ there is $\xi_t$ between $x(t)$ and
+$x(t)+h(t)$ with
+\[
+  F(x(t)+h(t))-F(x(t))-F'(x(t))h(t)=
+  \bigl(F'(\xi_t)-F'(x(t))\bigr)h(t) .
+\]
+
+\emph{Step 3: a bound that does not depend on $t$.}
+The continuous function $F'$ is uniformly continuous on $J$: given
+$\eps>0$ there is $\delta\in(0,1]$ with $\abs{F'(u)-F'(v)}\le\eps$
+whenever $u,v\in J$ and $\abs{u-v}\le\delta$.
+
+Let $\norm h_\infty\le\delta$. Then $\abs{\xi_t-x(t)}\le\abs{h(t)}\le
+\delta$, so the bracket of Step~2 is at most $\eps$ in absolute value for
+every $t$. Integrating over $[a,b]$,
+\[
+  \Bigl|I(x+h)-I(x)-\int_a^bF'(x(t))h(t)\,dt\Bigr|\le\eps(b-a)\norm
+  h_\infty .
+\]
+Thus the remainder is $o(\norm h_\infty)$.
+\end{proof}
+
+So one ``differentiates under the integral sign''. For
+$F(u)=u^2$, $I(x)=\int_a^bx^2$ has $I'(x)h=2\int_a^bxh$.
+
+With numbers: on $[0,1]$, at $x(t)=t$ and with the constant increment $h=0.1$,
+\[
+  I(x+h)-I(x)=\int_0^1\bigl((t+0.1)^2-t^2\bigr)\,dt=0.11,\qquad
+  I'(x)h=2\int_0^10.1\,t\,dt=0.1,
+\]
+and the remainder is $\int_0^1h^2=0.01$.
+
+\begin{proposition}[Derivative of the inversion]
+\label{differentiation:prop:inversion}
+Let $X\ne\{0\}$ be a Banach space and
+$\operatorname{inv}(T)=T^{-1}$ on the set of invertible
+operators of $\Lin(X)$, which is open (\cref{operators:cor:open}). Then
+$\operatorname{inv}$ is differentiable at every invertible $T$, and
+\[
+  \operatorname{inv}'(T)H=-T^{-1}HT^{-1}\qquad\text{for all }H\in\Lin(X).
+\]
+\end{proposition}
+
+\begin{proof}
+The map $H\mapsto-T^{-1}HT^{-1}$ is linear, and bounded on
+$\Lin(X)$: $\norm{T^{-1}HT^{-1}}\le\norm{T^{-1}}^2\norm H$.
+
+\emph{Expansion.} Let
+$\norm H<\norm{T^{-1}}^{-1}$ and $N=-T^{-1}H$, so that
+$\norm N\le\norm{T^{-1}}\norm H<1$ and $T+H=T(I-N)$. By the
+Neumann series (\cref{operators:thm:neumann}),
+\[
+  (T+H)^{-1}=(I-N)^{-1}T^{-1}=\sum_{n\ge0}N^nT^{-1} .
+\]
+The terms
+$n=0$ and $n=1$ are $T^{-1}$ and $NT^{-1}=-T^{-1}HT^{-1}$.
+
+\emph{Remainder.} So the remainder is the sum of the terms with $n\ge2$:
+\[
+  \Bigl\|(T+H)^{-1}-T^{-1}+T^{-1}HT^{-1}\Bigr\|
+  =\Bigl\|\sum_{n\ge2}N^nT^{-1}\Bigr\|\le\norm{T^{-1}}
+  \sum_{n\ge2}\norm N^n=\frac{\norm{T^{-1}}\norm N^2}{1-\norm N} .
+\]
+If $\norm{T^{-1}}\norm H\le\frac12$, then $1-\norm N\ge\frac12$, and the
+remainder
+has norm at most $2\norm{T^{-1}}\norm N^2\le2\norm{T^{-1}}^3\norm H^2$. This is
+$o(\norm H)$.
+\end{proof}
+
+For $X=\R$ this is the familiar $(1/t)'=-1/t^2$. The two factors
+$T^{-1}$ stand on either side of $H$ because operators do not
+commute.
+
+\begin{example*}[Inverting a perturbed matrix]
+\pagelabel{differentiation:ex:inversion-matrix}
+Let $T=\begin{bmatrix}2&0\\0&1\end{bmatrix}$ and
+$H=\begin{bmatrix}0&0.1\\0.1&0\end{bmatrix}$. Then
+\[
+  T^{-1}HT^{-1}
+  =\begin{bmatrix}\frac12&0\\0&1\end{bmatrix}
+  \begin{bmatrix}0&0.1\\0.1&0\end{bmatrix}
+  \begin{bmatrix}\frac12&0\\0&1\end{bmatrix}
+  =\begin{bmatrix}0&0.05\\0.05&0\end{bmatrix} ,
+\]
+and the proposition approximates $(T+H)^{-1}$ by
+$T^{-1}-T^{-1}HT^{-1}$:
+\[
+  \begin{bmatrix}0.5&-0.05\\-0.05&1\end{bmatrix},\qquad\text{while}\qquad
+  (T+H)^{-1}=\frac1{1.99}\begin{bmatrix}1&-0.1\\-0.1&2\end{bmatrix}
+  \approx\begin{bmatrix}0.5025&-0.0503\\-0.0503&1.0050\end{bmatrix} .
+\]
+The largest error is about $0.005$; the bound of the proof is
+$2\norm{T^{-1}}^3\norm H^2=0.02$.
+\end{example*}
+
+\paragraph{Derivatives along lines.}
+The definition of $f'(x)$ compares $f(x+h)$ with a linear map for all small $h$
+at
+once. A weaker notion looks at $f$ along one line through $x$ at a time.
 
 \begin{definition}[Gateaux derivative]
 \label{differentiation:def:gateaux}
-The \emph{directional derivative} of $f$ at $x$ in the direction $h$ is
-$\partial_hf(x)=\lim_{t\to0}\frac{f(x+th)-f(x)}t$, when it exists. $f$ is
-\emph{Gateaux differentiable} at $x$ if $\partial_hf(x)$ exists for every $h$
-and $h\mapsto\partial_hf(x)$ is a bounded linear map.
+Let $x\in U$ and $h\in X$. The \emph{directional derivative} of $f$ at $x$ in
+the
+direction $h$ is
+\[
+  \partial_hf(x)=\lim_{t\to0}\frac{f(x+th)-f(x)}t ,
+\]
+when this limit exists. The map $f$ is
+\emph{Gateaux differentiable} at $x$ if $\partial_hf(x)$ exists for every
+$h\in X$ and $h\mapsto\partial_hf(x)$ is a bounded linear map.
 \end{definition}
+
+For $f(x_1,x_2)=(x_1x_2,x_1^2)$ at $x=(1,2)$ and $h=(1,1)$,
+\[
+  \frac{f(1+t,2+t)-f(1,2)}t=\frac{(3t+t^2,\,2t+t^2)}t=(3+t,2+t)\to(3,2) .
+\]
+This is the value at $h$ of the derivative $h\mapsto(2h_1+h_2,2h_1)$ found in
+the
+example ``A derivative in the plane'' (p.~\pageref{differentiation:ex:plane}).
+The next proposition says that this is always so.
 
 Books differ here: some call $f$ Gateaux differentiable at $x$ as soon as all
 directional derivatives exist.
@@ -378,7 +562,7 @@ $x$, and $\partial_hf(x)=f'(x)h$ for every $h\in X$.
 
 \begin{proof}
 For $h=0$ both sides are $0$. For $h\ne0$ and $t\ne0$
-small, the definition applied to the increment $th$ gives
+small, the definition of $f'(x)$ applied to the increment $th$ gives
 $f(x+th)=f(x)+tf'(x)h+r(th)$, so
 \[
   \Bigl\|\frac{f(x+th)-f(x)}t-f'(x)h\Bigr\|=\frac{\norm{r(th)}}{\abs t}
@@ -388,9 +572,15 @@ The map $h\mapsto f'(x)h$ is linear and bounded; therefore $f$ is Gateaux
 differentiable at $x$.
 \end{proof}
 
-This is the practical way to \emph{find} a derivative: compute the
-one-variable derivative $\frac{d}{dt}f(x+th)\big|_{t=0}$, which is the only
-possible value of $f'(x)h$, and then prove that the remainder is small.
+This is the practical way to \emph{find} a derivative. First compute the
+one-variable derivative $\frac{d}{dt}f(x+th)\big|_{t=0}$: it is the only
+possible value of $f'(x)h$. Then prove that the remainder is small.
+
+For the integral functional $I(x)=\int_a^bF(x(t))\,dt$, for instance, the
+derivative of $s\mapsto F(x(t)+sh(t))$ at $s=0$ is $F'(x(t))h(t)$, and this
+gives
+the candidate $\int_a^bF'(x(t))h(t)\,dt$ of
+\cref{differentiation:prop:integral-functional}.
 
 \paragraph{Gateaux does not imply Fréchet.} The difference between the two
 notions is one of uniformity. Gateaux differentiability says that for
@@ -470,14 +660,23 @@ the region sees values $\ge\frac14$, not values tending to $f(0,0)=0$.}
 either]
 Gateaux differentiability asks for more than the existence of all
 directional derivatives: the map $h\mapsto\partial_hf(x)$ must be linear
-and bounded. For any $f$, when $\partial_hf(x)$ exists, so does
-$\partial_{\lambda h}f(x)=\lambda\,\partial_hf(x)$ for each real $\lambda$
-(substitute $s=\lambda t$ in the limit), so homogeneity is automatic; it is
-additivity that can fail. For $f(x,y)=x^3/(x^2+y^2)$ on $\R^2$, with
-$f(0,0)=0$, every directional derivative at the origin exists and
-$\partial_{(h,k)}f(0,0)=h^3/(h^2+k^2)$, which is $1$ for $(1,0)$, $0$ for
-$(0,1)$ and $\frac12\ne1+0$ for $(1,1)$
-(\cref{differentiation:exr:gateaux}).
+and bounded.
+
+\emph{Homogeneity is automatic.} When $\partial_hf(x)$ exists, so does
+$\partial_{\lambda h}f(x)=\lambda\,\partial_hf(x)$ for each real $\lambda\ne0$
+(substitute $s=\lambda t$ in the limit); for $\lambda=0$ both sides are $0$.
+
+\emph{Additivity can fail.} Let $f(x,y)=x^3/(x^2+y^2)$ on $\R^2$, with
+$f(0,0)=0$. For $t\ne0$ and $(h,k)\ne(0,0)$,
+\[
+  \frac{f(th,tk)-f(0,0)}t=\frac{t^3h^3}{t\cdot t^2(h^2+k^2)}
+  =\frac{h^3}{h^2+k^2} .
+\]
+So every directional derivative at the origin exists, and
+$\partial_{(h,k)}f(0,0)=h^3/(h^2+k^2)$. This is $1$ for $(1,0)$, $0$ for
+$(0,1)$ and $\frac12\ne1+0$ for $(1,1)$. \Cref{differentiation:exr:gateaux}
+gives
+another example.
 \end{pitfall}
 
 To summarise, at a point $x$:
@@ -496,10 +695,13 @@ Fréchet & and the error is $o(\norm h)$ uniformly in the direction &
 \bottomrule
 \end{tabular}
 \end{center}
-Each line implies the previous ones. Gateaux derivatives are often the
-easiest to compute, and the proof of the mean value inequality below also shows
+Each line implies the previous ones.
+
+Gateaux derivatives are often the
+easiest to compute. The proof of the mean value inequality below also shows
 that a Gateaux derivative on $U$ which is continuous from $U$ to $\Lin(X,Y)$ is
-a Fréchet derivative (\cref{differentiation:exr:gateaux-frechet}); so in practice
+a Fréchet derivative (\cref{differentiation:exr:gateaux-frechet}). So in
+practice
 one often computes a Gateaux derivative and checks that it depends continuously
 on the point.
 
@@ -507,6 +709,12 @@ on the point.
 \section{The chain rule and backpropagation}
 \label{differentiation:sec:chain}
 % =====================================================================
+
+If $f$ sends the increment $h$ to about $f'(x)h$, and $g$ sends an increment $k$
+of
+$f(x)$ to about $g'(f(x))k$, then $g\circ f$ should send $h$ to about
+$g'(f(x))f'(x)h$. The chain rule says that the two errors add up to an error
+which is still small compared with $\norm h$.
 
 \begin{theorem}[Chain rule]
 \label{differentiation:thm:chain}
@@ -517,9 +725,13 @@ $g\circ f$ is differentiable at $x$ and $(g\circ f)'(x)=g'(f(x))f'(x)$.
 
 The right-hand side is the composition of the bounded linear maps
 $f'(x)\in\Lin(X,Y)$ and $g'(f(x))\in\Lin(Y,Z)$, in this order: first
-$f'(x)$, then $g'(f(x))$. It is a bounded linear map from $X$ to $Z$.
+$f'(x)$, then $g'(f(x))$. This composition is a bounded linear map from $X$ to
+$Z$.
 
 \begin{proof}
+We insert one expansion into the other, and show that the two remainders that
+appear are $o(\norm h)$.
+
 Let $A=f'(x)$ and $B=g'(f(x))$, and write
 \[
   f(x+h)=f(x)+Ah+r(h),\qquad g(f(x)+k)=g(f(x))+Bk+s(k),
@@ -548,11 +760,29 @@ $\norm{k(h)}\le\eta$, and therefore
 \[
   \norm{s(k(h))}\le\frac\eps{\norm A+1}\norm{k(h)}\le\eps\norm h .
 \]
-Together, for $\norm h\le\min\bigl(\delta_1,\delta_2,\frac\eta{\norm A+1}
+\emph{Conclusion.} For $\norm h\le\min\bigl(\delta_1,\delta_2,\frac\eta{\norm
+A+1}
 \bigr)$ the remainder has norm at most $2\eps\norm h$. As $\eps$ is
 arbitrary, the remainder is $o(\norm h)$; hence $g\circ f$ is
 differentiable at $x$ with derivative $BA$.
 \end{proof}
+
+\begin{example*}[The chain rule as a product of matrices]
+\pagelabel{differentiation:ex:chain-matrices}
+Let $f(x_1,x_2)=(x_1x_2,x_1^2)$ as above and $g(u,v)=uv$ on $\R^2$. At
+$x=(1,2)$,
+$f(x)=(2,1)$. The matrix of $g'(u,v)$ is $\begin{bmatrix}v&u\end{bmatrix}$, so
+at
+$(2,1)$ it is $\begin{bmatrix}1&2\end{bmatrix}$. The matrix of $(g\circ
+f)'(1,2)$
+is the product
+\[
+  \begin{bmatrix}1&2\end{bmatrix}\begin{bmatrix}2&1\\2&0\end{bmatrix}
+  =\begin{bmatrix}6&1\end{bmatrix} .
+\]
+Directly: $g(f(x))=x_1^3x_2$ has the partial derivatives $3x_1^2x_2=6$ and
+$x_1^3=1$ at $(1,2)$.
+\end{example*}
 
 \paragraph{How the chain rule is used.} Three special cases come back
 throughout this chapter and the next ones.
@@ -560,7 +790,7 @@ throughout this chapter and the next ones.
   \item \emph{Restriction to a line.} Let $f$ be differentiable on $U$,
         $x\in U$, $h\in X$, and $g(t)=f(x+th)$ for the real $t$ with
         $x+th\in U$. The map $t\mapsto x+th$ from $\R$ to $X$ is affine,
-        with derivative $s\mapsto sh$; so by the chain rule $g$ is
+        with derivative $s\mapsto sh$. So by the chain rule $g$ is
         differentiable, with $g'(t)s=f'(x+th)(sh)$, that is, as a vector
         of $Y$,
         \[
@@ -569,6 +799,7 @@ throughout this chapter and the next ones.
   \item \emph{Composition with a bounded linear map.} If
         $T\in\Lin(Y,Z)$, then $(T\circ f)'(x)=Tf'(x)$, because $T$ is its
         own derivative: bounded linear maps ``go through'' derivatives.
+
         In particular, for a functional $\phi\in\dual Y$, the real
         function $t\mapsto\phi(f(x+th))$ has derivative
         $\phi\bigl(f'(x+th)h\bigr)$. This is how statements about
@@ -579,7 +810,9 @@ throughout this chapter and the next ones.
         bilinear. The map $x\mapsto(u(x),v(x))$ is differentiable at $x$
         with derivative $h\mapsto(u'(x)h,v'(x)h)$, because the norm of
         its remainder $(r_u(h),r_v(h))$ is
-        $\norm{r_u(h)}+\norm{r_v(h)}=o(\norm h)$. By the chain rule and
+        $\norm{r_u(h)}+\norm{r_v(h)}=o(\norm h)$.
+
+        By the chain rule and
         \cref{differentiation:ex:derivatives}~(b), $p(x)=B(u(x),v(x))$
         is differentiable at $x$ with
         \[
@@ -596,29 +829,67 @@ $\gamma(s)=e^{-s}$ on $\R$, with $\gamma'(s)k=-e^{-s}k$. By the chain rule,
 \[
   f'(x)h=\gamma'(q(x))\bigl(q'(x)h\bigr)=-2e^{-\norm x^2}\inner xh .
 \]
-On $\Cont[0,1]$, let $J(x)=\int_0^1x(t)^4\,dt$. It is the composition of the
+
+\emph{On $\Cont[0,1]$,} let $J(x)=\int_0^1x(t)^4\,dt$. It is the composition of
+the
 squaring map $S$ of \cref{differentiation:ex:derivatives}~(d) and of
-$I(y)=\int_0^1y(t)^2\,dt$, with $I'(y)k=2\int_0^1yk$ (item (e) of that
-example). The chain rule gives
-$J'(x)h=I'(x^2)(2xh)=2\int_0^1x^2\cdot2xh=4\int_0^1x^3h$, which is also
-what item (e) gives directly with $F(u)=u^4$.
+$I(y)=\int_0^1y(t)^2\,dt$, with $I'(y)k=2\int_0^1yk$
+(\cref{differentiation:prop:integral-functional}). The chain rule gives
+\[
+  J'(x)h=I'(x^2)(2xh)=2\int_0^1x^2\cdot2xh=4\int_0^1x^3h .
+\]
+The proposition gives the same directly, with $F(u)=u^4$.
 \end{example*}
 
 \paragraph{Gradients.}
 \label{differentiation:sec:gradients}
+For a function $f\colon\R^n\to\R$ the numbers $\partial f/\partial x_j$ are
+usually
+collected into a vector, the gradient. In a Hilbert space there are no
+coordinates to differentiate with respect to, but there is the Riesz--Fréchet
+theorem.
+
+\begin{definition}[Gradient]
+\label{differentiation:def:gradient}
 Let $H$ be a real Hilbert space, $U\subseteq H$ open, and $f\colon U\to\R$
-differentiable at $x$. The derivative $f'(x)$ is a bounded linear
-functional on $H$. By the Riesz--Fréchet theorem
-(\cref{inner-products:thm:riesz}), there is a unique vector
-$\nabla f(x)\in H$, the \emph{gradient} of $f$ at $x$, with
+differentiable at $x\in U$. The \emph{gradient} of $f$ at $x$ is the vector
+$\nabla f(x)\in H$ with
 \[
-  f'(x)h=\inner{\nabla f(x)}h\quad\text{for all }h\in H,\qquad
-  \norm{\nabla f(x)}=\norm{f'(x)} .
+  f'(x)h=\inner{\nabla f(x)}h\quad\text{for all }h\in H .
 \]
-The derivative is a functional (it eats a direction and returns a number);
-the gradient is a vector of $H$ that represents this functional. For
-instance, by \cref{differentiation:ex:derivatives}~(c), $\nabla\norm x^2=2x$
-and $\nabla\inner{Ax}x=2Ax$ for a bounded self-adjoint $A$.
+\end{definition}
+
+The derivative $f'(x)$ is a bounded linear
+functional on $H$. So by the Riesz--Fréchet theorem
+(\cref{inner-products:thm:riesz}) there is exactly one such vector, and
+$\norm{\nabla f(x)}=\norm{f'(x)}$.
+
+The derivative is a functional: it takes a direction and returns a number.
+The gradient is a vector of $H$ that represents this functional.
+
+\begin{example*}[Four gradients]
+\pagelabel{differentiation:ex:gradients}
+\begin{enumerate}[label=(\alph*)]
+  \item On $\R^n$ with the usual inner product,
+        $f'(x)h=\sum_j\frac{\partial f}{\partial x_j}(x)h_j$, so
+        $\nabla f(x)$ is the vector with the coordinates
+        $\frac{\partial f}{\partial x_j}(x)$. For $f(x)=x_1^3x_2$ on $\R^2$,
+        $\nabla f(1,2)=(6,1)$.
+  \item By \cref{differentiation:ex:derivatives}~(c), the gradient of
+        $x\mapsto\norm x^2$ at $x$ is $2x$, and the one of
+        $x\mapsto\inner{Ax}x$, $A$ bounded and self-adjoint, is $2Ax$.
+  \item \emph{Least squares.} Let $T\in\Lin(H,G)$ with $G$ a real Hilbert space,
+        $y\in G$ and $f(x)=\frac12\norm{Tx-y}^2$. By the chain rule and the
+        definition of the adjoint,
+        \[
+          f'(x)h=\inner{Tx-y}{Th}=\inner{T^*(Tx-y)}h ,\qquad\text{so}\qquad
+          \nabla f(x)=T^*(Tx-y) .
+        \]
+  \item \emph{An evaluation.} In a real RKHS $H_k$ with the reproducing kernel
+        $k$ (\cref{ch:rkhs}), $f\mapsto f(x_0)=\inner f{k_{x_0}}$ is linear. So
+        its gradient at every $f$ is the function $k_{x_0}=k(x_0,\cdot)$.
+\end{enumerate}
+\end{example*}
 
 \emph{Steepest ascent.} Suppose $\nabla f(x)\ne0$. For a unit vector $h$,
 the Cauchy--Schwarz inequality gives
@@ -626,8 +897,9 @@ the Cauchy--Schwarz inequality gives
   \partial_hf(x)=\inner{\nabla f(x)}h\le\norm{\nabla f(x)} ,
 \]
 with equality for $h=\nabla f(x)/\norm{\nabla f(x)}$, since then
-$\inner{\nabla f(x)}h=\norm{\nabla f(x)}^2/\norm{\nabla f(x)}$. So among
-all unit directions, the directional derivative is largest in the
+$\inner{\nabla f(x)}h=\norm{\nabla f(x)}^2/\norm{\nabla f(x)}$.
+
+So among all unit directions, the directional derivative is largest in the
 direction of the gradient, and smallest (equal to $-\norm{\nabla f(x)}$)
 in the opposite direction: $-\nabla f(x)$ is the direction of steepest
 descent.
@@ -698,12 +970,14 @@ gradient is $M^{-1}\nabla f(x)=x$.
 
 \begin{keeptogether}
 At $x=(2,1)$ the Euclidean gradient is
-$(2,4)$ and the $M$-gradient is $(2,1)$. The steepest descent direction
+$(2,4)$ and the $M$-gradient is $(2,1)$.
+
+The steepest descent direction
 $-(2,4)$ for the Euclidean inner product is perpendicular to the level
 curve and misses the minimiser; the steepest descent direction $-(2,1)$
 for $\inner\cdot\cdot_M$ points exactly at the minimiser
-(\cref{differentiation:fig:two-gradients}). Choosing $M$ well is called
-\emph{preconditioning}.
+(\cref{differentiation:fig:two-gradients}). Replacing $\nabla f(x)$ by
+$M^{-1}\nabla f(x)$ with a well-chosen $M$ is called \emph{preconditioning}.
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.2cm, y=1.2cm, >={Stealth}]
@@ -740,23 +1014,30 @@ arrow: $-M^{-1}\nabla f(x)=-(2,1)$, which points at the minimiser $0$.}
 \paragraph{Gradients for a larger Hilbert space.} Functionals on function
 spaces are often differentiable for a strong norm (the supremum norm on
 $\Cont[a,b]$) while the natural inner product is the one of a larger
-Hilbert space ($L^2[a,b]$). Let $X_0$ be a normed space that is a dense
-subspace of a real Hilbert space $H$, and let $f$ be differentiable at
-$x\in X_0$ \emph{for the norm of $X_0$}. A vector $g\in H$ is the
-\emph{$H$-gradient} of $f$ at $x$ if
+Hilbert space ($L^2[a,b]$).
+
+\begin{definition}[Gradient in a larger Hilbert space]
+\label{differentiation:def:H-gradient}
+Let $X_0$ be a normed space that is a dense
+subspace of a real Hilbert space $H$, and let $f$ be a real function on an open
+subset of $X_0$, differentiable at $x$ \emph{for the norm of $X_0$}. A vector
+$g\in H$ is the \emph{$H$-gradient} of $f$ at $x$ if
 \[
   f'(x)h=\inner gh\quad\text{for all }h\in X_0 .
 \]
-There is at most one such $g$: if $g_1$ and $g_2$ both qualify, then
-$\inner{g_1-g_2}h=0$ for all $h$ in the dense subspace $X_0$, hence, by
-continuity of the inner product, for all $h\in H$, and $g_1=g_2$. An
-$H$-gradient need not exist (on $\Cont[0,1]$, the bounded linear functional
-$\phi(x)=x(0)$ is its own derivative, and it is not of the form $\inner
-g\cdot_{L^2}$: \cref{differentiation:exr:no-gradient}).
+\end{definition}
 
-For the integral functional $I(x)=\int_a^bF(x(t))\,dt$ of
-\cref{differentiation:ex:derivatives}~(e) on $\Cont[a,b]$, the formula
-$I'(x)h=\int_a^bF'(x(t))h(t)\,dt=\inner{F'\circ x}h_{L^2}$ shows that the
+There is at most one such $g$. If $g_1$ and $g_2$ both qualify, then
+$\inner{g_1-g_2}h=0$ for all $h$ in the dense subspace $X_0$, hence, by
+continuity of the inner product, for all $h\in H$; so $g_1=g_2$.
+
+An $H$-gradient need not exist. On $\Cont[0,1]$, the bounded linear functional
+$\phi(x)=x(0)$ is its own derivative, and it is not of the form $\inner
+g\cdot_{L^2}$ (\cref{differentiation:exr:no-gradient}).
+
+For the integral functional $I(x)=\int_a^bF(x(t))\,dt$ on $\Cont[a,b]$,
+\cref{differentiation:prop:integral-functional} gives
+$I'(x)h=\int_a^bF'(x(t))h(t)\,dt=\inner{F'\circ x}h_{L^2}$. So the
 $L^2$-gradient of $I$ at $x$ is the continuous function $F'\circ x$:
 \[
   \nabla I(x)=F'\circ x .
@@ -767,7 +1048,7 @@ $L^2$-gradient of $I$ at $x$ is the continuous function $F'\circ x$:
 Whether a functional is differentiable depends on the space and its norm,
 not only on the formula. Take $I(x)=\int_0^1x(t)^3\,dt$. On $\Cont[0,1]$
 with the supremum norm it is Fréchet differentiable at every point, by
-\cref{differentiation:ex:derivatives}~(e), with $L^2$-gradient $3x^2$. On
+\cref{differentiation:prop:integral-functional}, with $L^2$-gradient $3x^2$. On
 $L^2[0,1]$ it is not even defined everywhere: $x(t)=t^{-1/3}$ belongs to
 $L^2[0,1]$, since $\int_0^1t^{-2/3}\,dt=3$, but $x(t)^3=t^{-1}$ is not
 integrable on $[0,1]$.
@@ -818,19 +1099,28 @@ which is $o(\norm h_2)$. Therefore $I$ is Fréchet differentiable at $x$, with
 gradient $F'\circ x$.
 \end{proof}
 
+For example $F(u)=\sin u$ has $F'=\cos$, which is Lipschitz with constant $1$;
+so
+$I(x)=\int_0^1\sin x(t)\,dt$ is differentiable on $L^2[0,1]$, with the gradient
+$\cos\circ x$.
+
 For $F(u)=u^3$ of the pitfall, $F'(u)=3u^2$ is not Lipschitz, and the
 proposition does not apply.
 
 \paragraph{Backpropagation.}\pagelabel{differentiation:par:backprop}
+A neural network is a composition of many maps. Its training needs the gradient
+of a real function of a vector with very many coordinates. In which order
+should the chain rule be evaluated?
+
 Let a network compute $y=f_L(\cdots f_1(x))$
 through \emph{layers}
 $f_l\colon X_{l-1}\to X_l$, differentiable maps between real Hilbert
 spaces, with intermediate values
 \[
-  x_0=x,\qquad x_l=f_l(x_{l-1})\quad(l=1,\dots,L),
+  x_0=x,\qquad x_l=f_l(x_{l-1})\quad(l=1,\dots,L).
 \]
-followed by a differentiable \emph{loss} $\ell\colon X_L\to\R$; write
-$F=f_L\circ\dots\circ f_1$.
+A differentiable \emph{loss} $\ell\colon X_L\to\R$ measures the quality of the
+output. Write $F=f_L\circ\dots\circ f_1$.
 
 \begin{proposition}[Gradient of a composition]
 \label{differentiation:prop:backprop}
@@ -845,8 +1135,9 @@ Applying the chain rule $L$ times,
 \[
   (\ell\circ F)'(x)=\ell'(x_L)\,f_L'(x_{L-1})\cdots f_1'(x_0) ,
 \]
-a composition of bounded linear maps $X_0\to X_1\to\dots\to X_L\to\R$. Now
-move the operators to the other side of the inner
+a composition of bounded linear maps $X_0\to X_1\to\dots\to X_L\to\R$.
+
+Now move the operators to the other side of the inner
 product, one at a time, with the definition of the adjoint
 (\cref{hilbert-operators:thm:adjoint}): for $h\in X_0$,
 \begin{align*}
@@ -856,7 +1147,8 @@ product, one at a time, with the definition of the adjoint
     f_1'(x_0)h}\\
   &=\dots=\inner{f_1'(x_0)^*\cdots f_L'(x_{L-1})^*\nabla\ell(x_L)}h .
 \end{align*}
-As the vector that represents the functional $(\ell\circ F)'(x)$ is unique, it is
+As the vector that represents the functional $(\ell\circ F)'(x)$ is unique, it
+is
 the one on the left of the last inner product.
 \end{proof}
 
@@ -906,9 +1198,10 @@ respect to the input.}
 \label{differentiation:fig:backprop}
 \end{minipage}\medskip
 
-Each backward step applies one adjoint (in coordinates, a transposed
+\emph{The cost.} Each backward step applies one adjoint (in coordinates, a
+transposed
 Jacobian matrix) to one vector. For the usual layers this costs about as much as
-evaluating the layer, so the whole gradient costs a small multiple of one
+evaluating the layer. So the whole gradient costs a small multiple of one
 evaluation of the network, whatever the dimension of $x$. (Nocedal and Wright,
 \emph{Numerical Optimization}, Section~8.2, count at most four or five times
 the arithmetic of one evaluation.)
@@ -917,6 +1210,11 @@ To find the gradient in \emph{forward mode}, that is, from the input to the
 output, one would instead propagate
 the full derivative $f_l'(x_{l-1})\cdots f_1'(x_0)$, a linear map whose
 matrix has one column for each dimension of the input.
+
+For example, let every $X_l$ be $\R^{1000}$, with full Jacobian matrices. A
+backward step multiplies a $1000\times1000$ matrix by one vector: $10^6$
+multiplications. A forward step multiplies two such matrices: $10^9$
+multiplications with the usual algorithm.
 
 \emph{Parameters.} When a layer also depends on parameters,
 $x_l=f_l(x_{l-1};\theta_l)$ with $\theta_l$ in a Hilbert space, the same
@@ -929,14 +1227,18 @@ the way from the same vectors $g_l$: this is backpropagation.
 \emph{A linear layer.} For $f(x;W)=Wx$ with $W\in\R^{m\times n}$, put the
 Frobenius inner product $\inner PQ_F=\operatorname{tr}(P^\top Q)=
 \sum_{i,j}P_{ij}Q_{ij}$ on matrices. The map $W\mapsto Wx$ is linear, so its
-derivative is $H\mapsto Hx$, and for $g\in\R^m$ and every matrix $H$,
+derivative is $H\mapsto Hx$. We look for its adjoint. For $g\in\R^m$ and every
+matrix $H$,
 \[
   \inner g{Hx}=\sum_{i,j}g_iH_{ij}x_j=\sum_{i,j}(gx^\top)_{ij}H_{ij}
   =\inner{gx^\top}H_F .
 \]
 Here, as in every product with a matrix, the letters $g$ and $x$ stand for the
-columns of the vectors. Therefore the adjoint of $H\mapsto Hx$ sends $g$ to the
-$m\times n$ matrix $gx^\top$: the gradient with respect to $W$ is $g\,x^\top$, where $g$ is the
+columns of the vectors.
+
+Therefore the adjoint of $H\mapsto Hx$ sends $g$ to the
+$m\times n$ matrix $gx^\top$: the gradient with respect to $W$ is $g\,x^\top$,
+where $g$ is the
 backpropagated vector at the output of the layer and $x$ is the input of
 the layer.
 
@@ -976,13 +1278,19 @@ function.
 
 For a real function $g$, continuous on $[0,1]$ and differentiable on $(0,1)$,
 the mean value theorem
-gives a point $\tau\in(0,1)$ with $g(1)-g(0)=g'(\tau)$. There is no such
-mean value \emph{equality} for vector-valued maps: the curve
+gives a point $\tau\in(0,1)$ with $g(1)-g(0)=g'(\tau)$.
+
+There is no such
+mean value \emph{equality} for vector-valued maps. The curve
 $\gamma(t)=(\cos t,\sin t)$ in $\R^2$ has $\gamma(2\pi)-\gamma(0)=0$, but
-$\gamma'(t)=(-\sin t,\cos t)$ has norm $1$ for all $t$, so no $\tau$
-satisfies $\gamma(2\pi)-\gamma(0)=2\pi\gamma'(\tau)$. What the real theorem
+$\gamma'(t)=(-\sin t,\cos t)$ has norm $1$ for all $t$; so no $\tau$
+satisfies $\gamma(2\pi)-\gamma(0)=2\pi\gamma'(\tau)$.
+
+What the real theorem
 is used for, however, is almost always an \emph{estimate} of
-$g(1)-g(0)$ by a bound on $g'$, and this estimate survives.
+$g(1)-g(0)$ by a bound on $g'$. This estimate survives: a point that moves with
+speed at most $L$ during a time $T$ ends at a distance at most $LT$ from its
+start.
 
 \bookroom{6\baselineskip}
 \begin{theorem}[Mean value inequality]
@@ -999,6 +1307,9 @@ inequality says nothing; for $x=y$ both sides are $0$.)
 \end{theorem}
 
 \begin{proof}
+We reduce the first inequality to the real mean value theorem with a functional,
+and deduce the general form from it.
+
 \emph{First inequality.} If $f(y)=f(x)$ there is nothing to prove.
 Otherwise, by the Hahn--Banach theorem in the form of
 \cref{hahn-banach:cor:norming}, applied to the non-zero vector $f(y)-f(x)$
@@ -1027,11 +1338,14 @@ $\norm{f(y)-Ay-f(x)+Ax}\le\sup_{z\in[x,y]}\norm{f'(z)-A}\norm{y-x}$.
 \end{proof}
 
 \begin{intuition}
-The trick of the proof is the one announced after the chain rule: a norming
+The proof uses the method announced after the chain rule. A norming
 functional $\phi$ turns the vector $f(y)-f(x)$ into the real number
 $\norm{f(y)-f(x)}$, and the vector-valued map into a real function of
-$t\in[0,1]$, to which the ordinary mean value theorem applies. The point
-$z$ depends on $\phi$, which is why only an inequality comes out.
+$t\in[0,1]$, to which the ordinary mean value theorem applies.
+
+The point
+$z$ depends on $\phi$: another functional gives another point. This is why only
+an inequality comes out.
 \end{intuition}
 
 \paragraph{How the mean value inequality is used.} In three forms.
@@ -1060,9 +1374,34 @@ $z$ depends on $\phi$, which is why only an inequality comes out.
         sets.
 \end{itemize}
 
+\begin{example*}[A contraction of the plane]
+\pagelabel{differentiation:ex:contraction}
+Let $f(x_1,x_2)=(\frac12\sin x_2,\,\frac12\cos x_1)$ on $\R^2$ with the
+Euclidean
+norm. The Jacobian matrix is
+$\begin{bmatrix}0&\frac12\cos x_2\\-\frac12\sin x_1&0\end{bmatrix}$, and for
+every
+$h$
+\[
+  \norm{f'(x)h}^2=\tfrac14\cos^2(x_2)\,h_2^2+\tfrac14\sin^2(x_1)\,h_1^2
+  \le\tfrac14\norm h^2 .
+\]
+So $\norm{f'(x)}\le\frac12$ for all $x$. By the mean value inequality
+$\norm{f(x)-f(y)}\le\frac12\norm{x-y}$: $f$ is a contraction of $\R^2$.
+
+By Banach's fixed point theorem the system $x_1=\frac12\sin x_2$,
+$x_2=\frac12\cos x_1$ has exactly one solution. The iterates from $(0,0)$ are
+\[
+  (0,0),\quad(0,0.5),\quad(0.2397,0.5),\quad(0.2397,0.4857),\quad
+  (0.2334,0.4857),\quad\dots
+\]
+and they tend to the solution, $(0.2337,0.4864)$ to four decimals.
+\end{example*}
+
 \begin{corollary}[Zero derivative]
 \label{differentiation:cor:constant}
-If $U$ is non-empty, open and connected, and $f$ is differentiable with $f'=0$ on
+If $U$ is non-empty, open and connected, and $f$ is differentiable with $f'=0$
+on
 $U$, then $f$ is constant.
 \end{corollary}
 
@@ -1071,12 +1410,16 @@ Fix $x_0\in U$ and let $S=\{x\in U:f(x)=f(x_0)\}$. We show that $S$ is
 non-empty, closed in $U$ and open; as $U$ is connected, this forces $S=U$,
 which is the claim.
 
-$S$ contains $x_0$. $S$ is closed in $U$: it is the preimage of the closed
+\emph{$S$ is non-empty:} it contains $x_0$.
+
+\emph{$S$ is closed in $U$:} it is the preimage of the closed
 set $\{f(x_0)\}$ under $f$, which is continuous because it is
-differentiable. $S$ is open: let $x\in S$ and choose $r>0$ with
+differentiable.
+
+\emph{$S$ is open:} let $x\in S$ and choose $r>0$ with
 $\ball xr\subseteq U$. For $y\in\ball xr$ the segment $[x,y]$ lies in the
-ball, which is convex, so the mean value inequality gives
-$\norm{f(y)-f(x)}\le0\cdot\norm{y-x}=0$; therefore $f(y)=f(x)=f(x_0)$, and
+ball, which is convex. So the mean value inequality gives
+$\norm{f(y)-f(x)}\le0\cdot\norm{y-x}=0$. Therefore $f(y)=f(x)=f(x_0)$, and
 $\ball xr\subseteq S$.
 \end{proof}
 
@@ -1088,20 +1431,36 @@ $\abs{f(2.5)-f(0.5)}=1$ is not bounded by $\sup\abs{f'}\cdot2=0$.
 
 \paragraph{Second derivatives.} If $f$ is differentiable on $U$, then
 $f'\colon U\to\Lin(X,Y)$ is again a map from an open subset of a normed
-space to a normed space, and one can ask whether it is differentiable. Its
-derivative at $x$, if it exists, is the \emph{second derivative}
+space to a normed space, and one can ask whether it is differentiable.
+
+\begin{definition}[Second derivative]
+\label{differentiation:def:second}
+Let $f\colon U\to Y$ be differentiable on $U$. If $f'\colon U\to\Lin(X,Y)$ is
+differentiable at $x\in U$, its derivative at $x$ is the \emph{second
+derivative}
+of $f$ at $x$:
 \[
   f''(x)\in\Lin\bigl(X,\Lin(X,Y)\bigr) ,\qquad
   f'(x+h)=f'(x)+f''(x)h+o(\norm h)\ \text{ in }\Lin(X,Y) .
 \]
+We write $f''(x)(h,k)=\bigl(f''(x)h\bigr)k$ for $h,k\in X$.
+
+If $f''(x)$
+exists at every point of $U$ and $x\mapsto f''(x)$ is continuous, $f$ is
+\emph{twice continuously differentiable}, or $\Cont^2$.
+\end{definition}
+
 So $f''(x)$ takes an increment $h$ and returns a bounded linear map
 $f''(x)h\colon X\to Y$, which can in turn be applied to a second vector
-$k$. It is simpler to regard $f''(x)$ as a function of the two vectors:
-\[
-  f''(x)(h,k)=\bigl(f''(x)h\bigr)k ,
-\]
-which is linear in $h$ and in $k$ separately, that is, bilinear. Nothing is
-lost in this change of point of view.
+$k$. The result $f''(x)(h,k)$ is linear in $h$ and in $k$ separately, that is,
+bilinear.
+
+For $X=Y=\R$, $f''(x)(h,k)=f''(x)hk$, where $f''(x)$ on the right is the
+usual number. For $f(x)=x^3$: $f'(x)$ is the map $k\mapsto3x^2k$, and $f''(x)h$
+is
+the map $k\mapsto6xh\,k$.
+
+Nothing is lost when $f''(x)$ is regarded as a bilinear map.
 
 \begin{lemma}[Operators with values in $\Lin(X,Y)$ and bilinear maps]
 \label{differentiation:lem:bilinear}
@@ -1117,15 +1476,13 @@ The map $B_T$ is bilinear, and linear in $T$. Its norm is
   \norm{B_T}=\sup_{\norm h\le1}\Bigl(\sup_{\norm k\le1}\norm{(Th)k}\Bigr)
   =\sup_{\norm h\le1}\norm{Th}_{\Lin(X,Y)}=\norm T ,
 \]
-so $T\mapsto B_T$ is isometric, and in particular injective. It is onto: a
+so $T\mapsto B_T$ is isometric, and in particular injective.
+
+The map is onto: a
 bounded bilinear $B$ is $B_T$ for the map $T$ defined by
 $Th=B(h,\cdot)$, which is linear in $h$ with
 $\norm{Th}=\sup_{\norm k\le1}\norm{B(h,k)}\le\norm B\norm h$.
 \end{proof}
-
-If $f''$
-exists at every point of $U$ and $x\mapsto f''(x)$ is continuous, $f$ is
-\emph{twice continuously differentiable}, or $\Cont^2$.
 
 \begin{example*}[Three second derivatives]
 \pagelabel{differentiation:ex:second}
@@ -1142,8 +1499,9 @@ exists at every point of $U$ and $x\mapsto f''(x)$ is continuous, $f$ is
         for every $x$. The second derivative of a quadratic form is
         constant.
   \item On $\Cont[0,1]$, $I(x)=\int_0^1x(t)^3\,dt$ has
-        $I'(x)h=3\int_0^1x^2h$ (\cref{differentiation:ex:derivatives}~(e)).
-        For an increment $k$ of $x$,
+        $I'(x)h=3\int_0^1x^2h$
+        (\cref{differentiation:prop:integral-functional}).
+        For an increment $k$ of $x$ and every $h$,
         \[
           I'(x+k)h-I'(x)h=3\int_0^1\bigl((x+k)^2-x^2\bigr)h
           =6\int_0^1xkh+3\int_0^1k^2h .
@@ -1161,8 +1519,9 @@ exists at every point of $U$ and $x\mapsto f''(x)$ is continuous, $f$ is
 In both (b) and (c) of the example ``Three second derivatives''
 (p.~\pageref{differentiation:ex:second}) the bilinear map $f''(x)$ is
 symmetric: exchanging the
-two increments does not change the value. This holds for every $\Cont^2$ map, and
-is the analogue of the equality of mixed partial derivatives.
+two increments does not change the value. This holds for every $\Cont^2$ map,
+and
+is the analogue of the equality of mixed partial derivatives in $\R^2$.
 
 \begin{proposition}[Symmetry of the second derivative]
 \label{differentiation:prop:symmetric}
@@ -1171,6 +1530,12 @@ $h,k\in X$.
 \end{proposition}
 
 \begin{proof}
+We reduce the claim to a real function $g$ of two real variables, and compute
+one
+number $\Delta$, a combination of four values of $g$, in two ways. This gives
+the
+two mixed derivatives.
+
 Fix $x\in U$, $h,k\in X$ and $\phi\in\dual Y$. Choose $\delta>0$ such that
 $x+sh+tk\in U$ whenever $\abs s,\abs t<\delta$, and for such $(s,t)$ let
 \[
@@ -1185,12 +1550,14 @@ $x+sh+tk\in U$ whenever $\abs s,\abs t<\delta$, and for such $(s,t)$ let
 \]
 Now differentiate $\partial_sg$ with respect to $t$. The map
 $t\mapsto f'(x+sh+tk)\in\Lin(X,Y)$ has derivative $f''(z)k\in\Lin(X,Y)$
-(restriction of $f'$ to a line); evaluation at $h$, $T\mapsto Th$, and
+(restriction of $f'$ to a line). Evaluation at $h$, $T\mapsto Th$, and
 then $\phi$ are bounded linear maps, so they go through the derivative:
 \[
   \partial_t\partial_sg(s,t)=\phi\bigl((f''(z)k)h\bigr)
-  =\phi\bigl(f''(z)(k,h)\bigr),
-  \qquad\text{and likewise}\qquad
+  =\phi\bigl(f''(z)(k,h)\bigr) .
+\]
+Exchanging the roles of $(s,h)$ and $(t,k)$,
+\[
   \partial_s\partial_tg(s,t)=\phi\bigl(f''(z)(h,k)\bigr) .
 \]
 Both are continuous functions of $(s,t)$, because $f''$ is continuous.
@@ -1200,6 +1567,9 @@ $0<\abs s,\abs t<\delta$ let
 \[
   \Delta=g(s,t)-g(s,0)-g(0,t)+g(0,0) .
 \]
+
+
+\emph{First way.}
 Put $u(\sigma)=g(\sigma,t)-g(\sigma,0)$, so that $\Delta=u(s)-u(0)$. By the
 real mean value theorem there is $\sigma_1$ between $0$ and $s$ with
 \[
@@ -1212,13 +1582,45 @@ $t$ with
 \[
   \Delta=st\,\partial_t\partial_sg(\sigma_1,\tau_1) .
 \]
-Starting instead from $v(\tau)=g(s,\tau)-g(0,\tau)$, for which also
-$\Delta=v(t)-v(0)$, the same two steps with the roles of the variables
-exchanged give $\sigma_2$ between $0$ and $s$ and $\tau_2$ between $0$ and
-$t$ with
+\emph{Second way.}
+Start instead from $v(\tau)=g(s,\tau)-g(0,\tau)$, for which also
+$\Delta=v(t)-v(0)$. There is $\tau_2$ between $0$ and $t$ with
+$\Delta=t\,v'(\tau_2)=t\bigl(\partial_tg(s,\tau_2)-\partial_tg(0,\tau_2)\bigr)$,
+and then $\sigma_2$ between $0$ and $s$ with
 \[
   \Delta=st\,\partial_s\partial_tg(\sigma_2,\tau_2) .
 \]
+
+\begin{keeptogether}
+\Cref{differentiation:fig:second-difference} shows the signs in $\Delta$ and the
+two points.
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >={Stealth}]
+  \draw[->] (-0.6,0) -- (5.2,0) node[below] {$\sigma$};
+  \draw[->] (0,-0.5) -- (0,3.0) node[left] {$\tau$};
+  \fill[bookaccent!8] (0,0) rectangle (4,2);
+  \draw[thick] (0,0) rectangle (4,2);
+  \foreach \p/\l/\a in {(0,0)/$+$/above right,(4,0)/$-$/above left,
+    (0,2)/$-$/below right,(4,2)/$+$/below left}
+    {\fill \p circle (1.8pt); \node[\a] at \p {\l};}
+  \node[below] at (4,0) {$s$};
+  \node[left] at (0,2) {$t$};
+  \fill[bookpitfall] (1.2,1.3) circle (2pt);
+  \node[bookpitfall, right] at (1.2,1.3) {$(\sigma_1,\tau_1)$};
+  \fill[bookexample] (2.1,0.65) circle (2pt);
+  \node[bookexample, right] at (2.1,0.65) {$(\sigma_2,\tau_2)$};
+\end{tikzpicture}
+\captionof{figure}{The second difference $\Delta$: the values of $g$ at the four
+corners of a rectangle, with the signs shown. Both $\partial_t\partial_sg$ at
+the
+red point and $\partial_s\partial_tg$ at the orange point are equal to
+$\Delta/(st)$. When $s,t\to0$, the rectangle shrinks to the origin. (The
+positions
+of the two points inside the rectangle are only an example.)}
+\label{differentiation:fig:second-difference}
+\end{minipage}\medskip
+\end{keeptogether}
 
 \emph{Step 3: the limit.} Dividing the two expressions of $\Delta$ by
 $st\ne0$,
@@ -1235,7 +1637,25 @@ A vector of $Y$ on which every bounded functional vanishes is $0$
 (\cref{hahn-banach:cor:norming}); hence $f''(x)(k,h)=f''(x)(h,k)$.
 \end{proof}
 
-\paragraph{The Hessian.} On a real Hilbert space, the second derivative of a real
+\begin{example*}[Mixed derivatives that differ]
+\pagelabel{differentiation:ex:mixed}
+Without the hypothesis $\Cont^2$ the two mixed partial derivatives may exist and
+be different. On $\R^2$ let
+\[
+  f(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}\ \text{ for }(x,y)\ne(0,0),\qquad f(0,0)=0
+  .
+\]
+For $y\ne0$, $\frac{f(x,y)}x=\frac{y(x^2-y^2)}{x^2+y^2}\to-y$ as $x\to0$, so
+$\partial_xf(0,y)=-y$; this is also true for $y=0$. In the same way,
+$\frac{f(x,y)}y\to x$ as $y\to0$, so $\partial_yf(x,0)=x$. Therefore
+\[
+  \partial_y\partial_xf(0,0)=-1,\qquad\partial_x\partial_yf(0,0)=1 .
+\]
+By \cref{differentiation:prop:symmetric}, $f$ is not $\Cont^2$.
+\end{example*}
+
+\paragraph{The Hessian.} On a real Hilbert space, the second derivative of a
+real
 function is represented by an operator, as the first one is by a vector.
 
 \begin{proposition}[The Hessian]
@@ -1273,6 +1693,10 @@ p.~\pageref{differentiation:ex:second}, the Hessian
 of $x\mapsto\inner{Ax}x$ is $2A$, and the one of
 $x\mapsto\frac12\inner{Ax}x$ is $A$.
 
+With the second derivative we can improve the linear approximation of $f(x+h)$
+by
+a quadratic term.
+
 \begin{proposition}[Taylor's formula of order two]
 \label{differentiation:prop:taylor}
 Let $f\colon U\to\R$ be $\Cont^2$ and $x\in U$. Then, as $h\to0$,
@@ -1288,7 +1712,9 @@ Let $[x,x+h]\subseteq U$, which holds for all small $h$, and let
 $g(t)=f(x+th)$ for $t\in[0,1]$. By the chain rule (restriction to a
 line) $g'(t)=f'(x+th)h$; applying the same rule to $f'$, and then
 evaluating at $h$, $g''(t)=\bigl(f''(x+th)h\bigr)h=f''(x+th)(h,h)$, which
-is continuous in $t$. Taylor's formula with Lagrange remainder for the real
+is continuous in $t$.
+
+Taylor's formula with Lagrange remainder for the real
 function $g$ gives $\tau\in(0,1)$ with $g(1)=g(0)+g'(0)+\frac12g''(\tau)$,
 that is,
 \[
@@ -1305,19 +1731,43 @@ $\norm{f''(x+\tau h)-f''(x)}$ tends to $0$; therefore $\rho(h)=o(\norm
 h^2)$.
 \end{proof}
 
+\begin{example*}[Taylor's formula with numbers]
+\pagelabel{differentiation:ex:taylor-numbers}
+Let $f(x_1,x_2)=x_1^2x_2$ on $\R^2$, at $x=(1,2)$, where $f(x)=2$. The partial
+derivatives are $2x_1x_2=4$ and $x_1^2=1$, so $\nabla f(x)=(4,1)$. The second
+partial derivatives are $2x_2=4$, $2x_1=2$ (mixed) and $0$, so the Hessian has
+the
+matrix $\begin{bmatrix}4&2\\2&0\end{bmatrix}$. Hence
+\[
+  f(x+h)=2+(4h_1+h_2)+\tfrac12(4h_1^2+4h_1h_2)+o(\norm h^2) .
+\]
+For $h=(0.1,0.1)$ the three terms are $2$, $0.5$ and $0.04$, with the sum
+$2.54$. The exact value is $1.1^2\times2.1=2.541$. The linear approximation
+alone
+gives $2.5$.
+\end{example*}
+
 In a Hilbert space the formula reads
-$f(x+h)=f(x)+\inner{\nabla f(x)}h+\frac12\inner{\nabla^2f(x)h}h+o(\norm
-h^2)$. It is the basis of the second-order conditions for a minimum in
+\[
+  f(x+h)=f(x)+\inner{\nabla f(x)}h+\tfrac12\inner{\nabla^2f(x)h}h
+  +o(\norm h^2) .
+\]
+It is the basis of the second-order conditions for a minimum in
 \cref{ch:optimisation}: at a point where $\nabla f(x)=0$,
-$f(x+h)-f(x)=\frac12\inner{\nabla^2f(x)h}h+o(\norm h^2)$. If
-$\inner{\nabla^2f(x)h}h\ge c\norm h^2$ for all $h$, with a constant $c>0$, the
-quadratic form decides the sign for small $h$; otherwise the remainder may
-decide (as for $x^4$ and $-x^4$ at $0\in\R$).
+\[
+  f(x+h)-f(x)=\tfrac12\inner{\nabla^2f(x)h}h+o(\norm h^2) .
+\]
+If $\inner{\nabla^2f(x)h}h\ge c\norm h^2$ for all $h$, with a constant $c>0$,
+the
+quadratic form decides the sign for small $h$. Otherwise the remainder may
+decide, as for $x^4$ and $-x^4$ at $0\in\R$.
 
 For the functional $I(x)=\int_0^1x^3$ of computation (c)
 on p.~\pageref{differentiation:ex:second}, the formula can be checked by hand:
-$I(x+h)=\int_0^1x^3+3\int_0^1x^2h+3\int_0^1xh^2+\int_0^1h^3$, where the
-second term is $I'(x)h$, the third is $\frac12I''(x)(h,h)$, and the last
+\[
+  I(x+h)=\int_0^1x^3+3\int_0^1x^2h+3\int_0^1xh^2+\int_0^1h^3 .
+\]
+The second term is $I'(x)h$, the third is $\frac12I''(x)(h,h)$, and the last
 is at most $\norm h_\infty^3$ in absolute value, which is $o(\norm
 h_\infty^2)$.
 
@@ -1327,12 +1777,18 @@ h_\infty^2)$.
 % =====================================================================
 
 A bounded linear map $A$ between Banach spaces is invertible or not, and
-when it is, the equation $Ax=y$ has exactly one solution for each $y$. For
-a nonlinear $\Cont^1$ map $f$, the derivative $f'(x_0)$ is the linear map
+when it is, the equation $Ax=y$ has exactly one solution for each $y$. What can
+be
+said of a nonlinear equation $f(x)=y$?
+
+For
+a $\Cont^1$ map $f$, the derivative $f'(x_0)$ is the linear map
 that approximates $f$ near $x_0$. The inverse function theorem says that
 the invertibility of this linear approximation is inherited by $f$ itself,
 \emph{locally}: near $x_0$ and $f(x_0)$, the equation $f(x)=y$ has exactly
-one solution, depending in a $\Cont^1$ way on $y$. Here ``$f'(x_0)$
+one solution, depending in a $\Cont^1$ way on $y$.
+
+Here ``$f'(x_0)$
 invertible in $\Lin(X,Y)$'' means: bijective with bounded inverse.
 
 \begin{theorem}[Inverse function theorem]
@@ -1345,6 +1801,11 @@ with $g'(y)=f'(g(y))^{-1}$ for all $y\in W$.
 \end{theorem}
 
 \begin{proof}
+Step 0 reduces the theorem to the case $f(0)=0$, $f'(0)=I$. In Step 1 we write
+$f(x)=y$ as a fixed point equation for a contraction, which gives the inverse
+$g$. Step 2 shows that $g$ is continuous, Step 3 that it is $\Cont^1$. Step 4
+returns to the original map.
+
 If $X=\{0\}$, then $Y=\{0\}$ and $V=W=\{0\}$; so let $X\ne\{0\}$, and let
 $A=f'(x_0)$.
 
@@ -1352,7 +1813,9 @@ $A=f'(x_0)$.
 $\tilde f(u)=A^{-1}\bigl(f(x_0+u)-f(x_0)\bigr)$ on the open set
 $\tilde U=\{u\in X:x_0+u\in U\}$, with values in $X$. By the chain rule,
 $\tilde f$ is $\Cont^1$ with $\tilde f'(u)=A^{-1}f'(x_0+u)$; moreover
-$\tilde f(0)=0$ and $\tilde f'(0)=A^{-1}A=I$. In Steps 1 to 3 we prove the
+$\tilde f(0)=0$ and $\tilde f'(0)=A^{-1}A=I$.
+
+In Steps 1 to 3 we prove the
 theorem for $\tilde f$ at the point $0$, and to lighten the notation we
 write $f$ for $\tilde f$ there: so in Steps 1 to 3, $X=Y$, $x_0=0$,
 $f(0)=0$ and $f'(0)=I$. Step 4 returns to the original $f$.
@@ -1384,19 +1847,29 @@ A point $x$ is a fixed point of $\Phi_y$ exactly when $f(x)=y$. By
   <\tfrac r2+\tfrac r2=r .
 \]
 So $\Phi_y$ maps $\cball0r$ into itself (even into the open ball $\ball0r$)
-and is a contraction with constant $\frac12$. The closed ball $\cball0r$ of
-the Banach space $X$ is a complete metric space; by Banach's fixed point
-theorem (\topobook{}, Theorem~10.1), $\Phi_y$ has exactly one fixed point in it. Thus, for every $y$
+and is a contraction with constant $\frac12$.
+
+The closed ball $\cball0r$ of
+the Banach space $X$ is a complete metric space. By Banach's fixed point
+theorem (\topobook{}, Theorem~10.1), $\Phi_y$ has exactly one fixed point in
+this
+ball. Thus, for every $y$
 with $\norm y<r/2$, the equation $f(x)=y$ has exactly one solution
-$x=g(y)$ in $\cball0r$, and $\norm{g(y)}<r$. Let
+$x=g(y)$ in $\cball0r$, and $\norm{g(y)}<r$.
+
+\emph{The open sets.} Let
 \[
   W=\ball0{r/2},\qquad V=\ball0r\cap f^{-1}(W) .
 \]
-$V$ is open because $f$ is continuous, and $0\in V$. The map $f\colon V\to
-W$ is a bijection with inverse $g$: it maps $V$ into $W$ by definition of
-$V$; it is injective because a point of $W$ has only one preimage in
-$\cball0r$; and it is onto because, for $y\in W$, the point $g(y)$
-satisfies $\norm{g(y)}<r$ and $f(g(y))=y\in W$, so $g(y)\in V$.
+The set $V$ is open because $f$ is continuous, and $0\in V$. The map
+$f\colon V\to W$ is a bijection with inverse $g$:
+\begin{itemize}
+  \item it maps $V$ into $W$ by definition of $V$;
+  \item it is injective, because a point of $W$ has only one preimage in
+        $\cball0r$;
+  \item it is onto: for $y\in W$, the point $g(y)$
+        satisfies $\norm{g(y)}<r$ and $f(g(y))=y\in W$, so $g(y)\in V$.
+\end{itemize}
 
 \emph{Step 2: $g$ is Lipschitz.} For $x_1,x_2\in V$, write
 $x_1-x_2=\bigl(p(x_1)-p(x_2)\bigr)+\bigl(f(x_1)-f(x_2)\bigr)$. By
@@ -1409,9 +1882,12 @@ With $x_1=g(y_1)$, $x_2=g(y_2)$ this reads $\norm{g(y_1)-g(y_2)}\le2
 \norm{y_1-y_2}$ for $y_1,y_2\in W$. In particular $g$ is continuous.
 
 \emph{Step 3: $g$ is $\Cont^1$.} For $x\in V$,
-$\norm{I-f'(x)}\le\frac12<1$; so, by the Neumann series
+$\norm{I-f'(x)}\le\frac12<1$. So, by the Neumann series
 (\cref{operators:thm:neumann}), $f'(x)=I-(I-f'(x))$ is invertible, with
-$\norm{f'(x)^{-1}}\le\sum_{n\ge0}2^{-n}=2$. Let $y\in W$ and $k\ne0$ with
+$\norm{f'(x)^{-1}}\le\sum_{n\ge0}2^{-n}=2$.
+
+The candidate for $g'(y)$ is $f'(x)^{-1}$ with $x=g(y)$. Let $y\in W$ and
+$k\ne0$ with
 $y+k\in W$, and put
 \[
   x=g(y),\qquad h=g(y+k)-g(y),\qquad\text{so that}\quad f(x+h)-f(x)=k
@@ -1432,7 +1908,9 @@ and therefore
 \]
 As $k\to0$, $h\to0$ (because $\norm h\le2\norm k$), so the right-hand side
 tends to $0$. Hence $g$ is differentiable at $y$, with
-$g'(y)=f'(x)^{-1}=f'(g(y))^{-1}$. Finally $g'$ is continuous, as the
+$g'(y)=f'(x)^{-1}=f'(g(y))^{-1}$.
+
+Finally $g'$ is continuous, as the
 composition of the continuous maps $y\mapsto g(y)$, $x\mapsto f'(x)$ and
 $T\mapsto T^{-1}$ (\cref{operators:cor:open}).
 
@@ -1454,7 +1932,7 @@ is $\Cont^1$, and with $w=A^{-1}(y-f(x_0))$, so that
 $x_0+\tilde g(w)=g(y)$,
 \[
   g'(y)=\tilde g'(w)A^{-1}=\bigl(A^{-1}f'(x_0+\tilde g(w))\bigr)^{-1}A^{-1}
-  =f'(g(y))^{-1}AA^{-1}=f'(g(y))^{-1} .
+  =f'(g(y))^{-1}AA^{-1}=f'(g(y))^{-1} .\qedhere
 \]
 \end{proof}
 
@@ -1462,7 +1940,9 @@ $x_0+\tilde g(w)=g(y)$,
 To solve $f(x)=y$ near a point where $f$ is close to the identity, start
 from any guess $x$ and correct it by the error $y-f(x)$: the new guess is
 $x+(y-f(x))=\Phi_y(x)$. If $f$ were exactly the identity, one correction
-would give the solution. Because $f'$ stays within $\frac12$ of the
+would give the solution.
+
+Because $f'$ stays within $\frac12$ of the
 identity, each correction at least halves the distance to the solution,
 and the guesses converge. Completeness of $X$ is what guarantees that the
 limit exists.
@@ -1479,8 +1959,12 @@ $\Phi_y(x)=x-f(x)+y=y-x^2$. For $y=0.1$, starting from $0$:
   0.1-0.0919^2\approx0.09155,\quad\dots
 \]
 The exact solution in $[-\frac14,\frac14]$ is
-$g(0.1)=\frac{-1+\sqrt{1.4}}2\approx0.09161$. The formula of the theorem
-gives $g'(y)=1/f'(g(y))=1/(1+2g(y))$, for instance $g'(0)=1$. The other
+$g(0.1)=\frac{-1+\sqrt{1.4}}2\approx0.09161$.
+
+The formula of the theorem
+gives $g'(y)=1/f'(g(y))=1/(1+2g(y))$, for instance $g'(0)=1$.
+
+The other
 solution of $x+x^2=0.1$, about $-1.092$, lies outside $V$: the theorem is
 local (\cref{differentiation:fig:inverse}, left).
 \end{example*}
@@ -1532,7 +2016,8 @@ interval on the $y$-axis is $W=(-\frac18,\frac18)$; the red interval on the
 $x$-axis is $V=(-\frac14,\frac14)\cap f^{-1}(W)\approx(-0.146,0.112)$, and
 the blue graph maps $V$ bijectively onto $W$. Right: $f(x)=x^2$ at $x_0=0$,
 where $f'(0)=0$ is not invertible. A value $y>0$ (red point on the $y$-axis) has
-the two preimages $\pm\sqrt y$ (below the red points on the graph), and a value $y<0$ (orange point on
+the two preimages $\pm\sqrt y$ (below the red points on the graph), and a value
+$y<0$ (orange point on
 the $y$-axis) has none: $f$ is neither injective nor onto a neighbourhood
 of $f(0)$, on any neighbourhood of $0$.}
 \label{differentiation:fig:inverse}
@@ -1562,7 +2047,33 @@ of $f(0)$, on any neighbourhood of $0$.}
 \end{itemize}
 \end{pitfall}
 
-\paragraph{Partial derivatives.} Let $F$ be a map defined on an open subset of
+\begin{example*}[Square roots in {$\Cont[0,1]$}]
+\pagelabel{differentiation:ex:square-root}
+Let $S(x)=x^2$ on $\Cont[0,1]$; it is $\Cont^1$ with $S'(x)h=2xh$
+(\cref{differentiation:ex:derivatives}~(d)).
+
+\emph{At the constant function $x_0=\ind$,} $S'(x_0)h=2h$ is invertible. So
+every
+$y\in\Cont[0,1]$ close to $\ind$ has exactly one square root close to $\ind$,
+and
+the square root depends in a $\Cont^1$ way on $y$. This square root is
+$g(y)=\sqrt y$,
+and the formula of the theorem reads
+\[
+  g'(y)k=\frac k{2\sqrt y}\qquad\text{for }k\in\Cont[0,1].
+\]
+
+\emph{At the function $x_0(t)=t$,} $S'(x_0)h$ is the function $t\mapsto2th(t)$.
+This operator is injective, but it is not onto: $2th(t)=1$ has no solution in
+$\Cont[0,1]$. And $S$ is not invertible near $x_0$: the functions
+$y(t)=t^2-\eps$, $\eps>0$, are as close as we wish to $S(x_0)$ and have no
+square
+root, since $y(0)<0$.
+\end{example*}
+
+\paragraph{Partial derivatives.}
+An equation $F(x,y)=0$ contains two variables, and we shall need the derivatives
+with respect to each of them. Let $F$ be a map defined on an open subset of
 $X\times Y$ (with the norm $\norm{(x,y)}=\norm x+\norm y$), with values in
 $Z$. The \emph{partial derivatives} $\partial_xF(x,y)\in\Lin(X,Z)$ and
 $\partial_yF(x,y)\in\Lin(Y,Z)$ are the derivatives at $x$ of
@@ -1580,9 +2091,9 @@ If $F$ is $\Cont^1$, then $\partial_xF$ and $\partial_yF$ are continuous.
 \end{proposition}
 
 \begin{proof}
-The chain rule applied to the
+We apply the chain rule to the
 affine maps $\xi\mapsto(\xi,y)$ and $\eta\mapsto(x,\eta)$, whose
-derivatives are $h\mapsto(h,0)$ and $k\mapsto(0,k)$, gives
+derivatives are $h\mapsto(h,0)$ and $k\mapsto(0,k)$:
 \[
   \partial_xF(x,y)h=F'(x,y)(h,0),\qquad\partial_yF(x,y)k=F'(x,y)(0,k) .
 \]
@@ -1597,12 +2108,18 @@ $(x,y)$, because, the vector $(h,0)$ having the same norm as $h$,
 and the same holds for $\partial_yF$ with the vector $(0,k)$.
 \end{proof}
 
+On $\R\times\R$, for $F(x,y)=x^2y$: $\partial_xF(x,y)h=2xyh$ and
+$\partial_yF(x,y)k=x^2k$, and the proposition is the formula
+$F'(x,y)(h,k)=2xyh+x^2k$.
+
 The converse of the first statement is false: the function
-$f(x,y)=x^4y/(x^8+y^2)$ of the example ``Gateaux but not Fréchet differentiable''
-(p.~\pageref{differentiation:ex:not-frechet}) has both partial derivatives at the
+$f(x,y)=x^4y/(x^8+y^2)$ of the example ``Gateaux but not Fréchet
+differentiable''
+(p.~\pageref{differentiation:ex:not-frechet}) has both partial derivatives at
+the
 origin and is not even continuous there.
 
-The implicit function theorem answers the question: when does an equation
+\paragraph{Implicit functions.} When does an equation
 $F(x,y)=0$ determine $y$ as a function of $x$? For a linear equation
 $Ax+By=0$, with $A\in\Lin(X,Z)$ and $B\in\Lin(Y,Z)$, it does so whenever $B$ is
 invertible, and then $y=-B^{-1}Ax$.
@@ -1615,7 +2132,8 @@ Let $X$, $Y$, $Z$ be Banach spaces, $F\colon U\to Z$ of class $\Cont^1$ on an
 open $U\subseteq X\times Y$, $(x_0,y_0)\in U$ with $F(x_0,y_0)=0$, and suppose
 the partial derivative $\partial_yF(x_0,y_0)\in\Lin(Y,Z)$ is invertible. Then
 there are open neighbourhoods $V$ of $x_0$ and $W$ of $y_0$ with
-$V\times W\subseteq U$, and a $\Cont^1$ map $\varphi\colon V\to W$, such that for
+$V\times W\subseteq U$, and a $\Cont^1$ map $\varphi\colon V\to W$, such that
+for
 all $(x,y)\in V\times W$
 \[
   F(x,y)=0\quad\text{if and only if}\quad y=\varphi(x) .
@@ -1627,6 +2145,11 @@ Moreover $\partial_yF(x,\varphi(x))$ is invertible for every $x\in V$, and
 \end{corollary}
 
 \begin{proof}
+We add the variable $x$ to the equation, so that the inverse function theorem
+can
+be applied: the map $(x,y)\mapsto(x,F(x,y))$ is invertible near $(x_0,y_0)$, and
+the solutions of $F(x,y)=0$ are the preimages of the points $(x,0)$.
+
 The products $X\times Y$ and $X\times Z$, with the sum norms, are Banach
 spaces.
 
@@ -1639,10 +2162,14 @@ $P=\partial_xF(x_0,y_0)$ and $Q=\partial_yF(x_0,y_0)$,
 This bounded linear map from $X\times Y$ to $X\times Z$ is invertible:
 the equation $(h,Ph+Qk)=(a,c)$ has the unique solution $h=a$,
 $k=Q^{-1}(c-Pa)$, and the inverse $(a,c)\mapsto\bigl(a,Q^{-1}(c-Pa)\bigr)$
-is bounded because $Q^{-1}$ and $P$ are. Note that $G(x_0,y_0)=(x_0,0)$. By
+is bounded because $Q^{-1}$ and $P$ are.
+
+Note that $G(x_0,y_0)=(x_0,0)$. By
 the inverse function theorem there are open sets $V_1\ni(x_0,y_0)$ in $U$
 and $W_1\ni(x_0,0)$ in $X\times Z$ such that $G\colon V_1\to W_1$ is
-bijective with $\Cont^1$ inverse. The map $G$ does not change the first
+bijective with $\Cont^1$ inverse.
+
+The map $G$ does not change the first
 coordinate, so neither does its inverse: if $G^{-1}(x,z)=(a,b)$, then
 $(x,z)=G(a,b)=(a,F(a,b))$, so $a=x$. Hence
 \[
@@ -1657,10 +2184,11 @@ $x\in V_0$ such that
   (x,0)\in W_1,\qquad\psi(x,0)\in W,\qquad\partial_yF(x,\psi(x,0))
   \text{ is invertible} .
 \]
-$V$ is open: the three conditions define open sets, by continuity of
+\emph{$V$ is open:} the three conditions define open sets, by continuity of
 $x\mapsto(x,0)$, of $\psi$ and of $\partial_yF$, and because the invertible
-operators form an open set (\cref{operators:cor:open}). And $x_0\in V$:
-$(x_0,0)=G(x_0,y_0)\in W_1$, $\psi(x_0,0)=y_0\in W$, and
+operators form an open set (\cref{operators:cor:open}).
+
+\emph{$x_0\in V$:} $(x_0,0)=G(x_0,y_0)\in W_1$, $\psi(x_0,0)=y_0\in W$, and
 $\partial_yF(x_0,y_0)$ is invertible. Let
 \[
   \varphi(x)=\psi(x,0)\quad\text{for }x\in V ,
@@ -1669,7 +2197,9 @@ a $\Cont^1$ map from $V$ into $W$.
 
 \emph{Step 3: the equivalence.} Let $x\in V$. Then
 $(x,\varphi(x))=G^{-1}(x,0)$, so $G(x,\varphi(x))=(x,0)$, that is,
-$F(x,\varphi(x))=0$. Conversely, let $(x,y)\in V\times W$ with $F(x,y)=0$.
+$F(x,\varphi(x))=0$.
+
+Conversely, let $(x,y)\in V\times W$ with $F(x,y)=0$.
 Then $(x,y)\in V_1$ and $G(x,y)=(x,0)=G(x,\varphi(x))$, and both $(x,y)$
 and $(x,\varphi(x))$ lie in $V_1$, where $G$ is injective; so
 $y=\varphi(x)$.
@@ -1685,21 +2215,26 @@ As $\partial_yF(x,\varphi(x))$ is invertible for $x\in V$, applying its
 inverse gives the formula for $\varphi'(x)$.
 \end{proof}
 
-\bookroom{13cm}
 \begin{example}[The circle]
 \label{differentiation:ex:circle}
 Let $F(x,y)=x^2+y^2-1$ on $\R^2$, so that $F=0$ is the unit circle, with
-$\partial_xF=2x$ and $\partial_yF=2y$. At $(x_0,y_0)=(0,1)$,
+$\partial_xF=2x$ and $\partial_yF=2y$.
+
+\emph{At $(x_0,y_0)=(0,1)$,}
 $\partial_yF=2\ne0$: near this point the circle is the graph of
 $\varphi(x)=\sqrt{1-x^2}$, for instance with $V=(-\frac12,\frac12)$ and
-$W=(\frac12,\frac32)$, and the formula of the corollary gives
-$\varphi'(x)=-\frac{2x}{2\varphi(x)}=-\frac x{\sqrt{1-x^2}}$, as direct
-differentiation confirms. At $(1,0)$, $\partial_yF=0$ and the conclusion
-fails: in every rectangle $V\times W$ around $(1,0)$, the points $x<1$ of
+$W=(\frac12,\frac32)$. The formula of the corollary gives
+\[
+  \varphi'(x)=-\frac{2x}{2\varphi(x)}=-\frac x{\sqrt{1-x^2}} ,
+\]
+as direct differentiation confirms; for instance $\varphi'(0.3)\approx-0.314$.
+
+\begin{keeptogether}
+\emph{At $(1,0)$,} $\partial_yF=0$ and the conclusion
+fails. In every rectangle $V\times W$ around $(1,0)$, the points $x<1$ of
 $V$ close to $1$ have two solutions $y=\pm\sqrt{1-x^2}$ in $W$, and the
 points $x>1$ have none (\cref{differentiation:fig:circle}). There
 $\partial_xF=2\ne0$, and it is $x$ that is a function of $y$.
-\end{example}
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.85cm, y=1.85cm, >={Stealth}]
@@ -1736,7 +2271,30 @@ meets the circle twice (red points) and the right dotted line $x>1$ does
 not meet it: there the circle is not the graph of a function of $x$.}
 \label{differentiation:fig:circle}
 \end{minipage}\medskip
+\end{keeptogether}
+\end{example}
 
+\begin{example*}[An output defined by an equation]
+\pagelabel{differentiation:ex:implicit-layer}
+For $x\in\R$ let $y=\varphi(x)$ be the solution of
+\[
+  y=\tfrac12\sin y+x .
+\]
+For each $x$ the map $y\mapsto\frac12\sin y+x$ is a contraction of $\R$ with
+constant $\frac12$; so there is exactly one solution, although no formula for it
+in terms of elementary functions is at hand.
+
+Put $F(x,y)=y-\frac12\sin y-x$. Then $\partial_xF=-1$ and
+$\partial_yF=1-\frac12\cos y\ge\frac12$, which is never $0$. By the corollary,
+$\varphi$ is $\Cont^1$ near every point, and
+\[
+  \varphi'(x)=\frac1{1-\frac12\cos\varphi(x)} .
+\]
+At $x=0$: $\varphi(0)=0$ and $\varphi'(0)=2$. At $x=0.5$, iterating the
+contraction gives $\varphi(0.5)\approx0.8879$, and then
+$\varphi'(0.5)\approx1.461$. To compute this derivative we did not differentiate
+the iterations: we only needed the final value $\varphi(0.5)$.
+\end{example*}
 
 \begin{mlthread}[Automatic differentiation]
 The automatic differentiation of the deep learning frameworks is
@@ -1747,7 +2305,9 @@ backward pass applies the adjoints $f_l'(x_{l-1})^*$, the
 
 The adjoint formulation also
 handles layers that are not given by explicit formulas. A layer defined
-implicitly by an equation $F(x,y)=0$ has derivative
+implicitly by an equation $F(x,y)=0$, as in the example ``An output defined by
+an
+equation'' (p.~\pageref{differentiation:ex:implicit-layer}), has the derivative
 $-(\partial_yF)^{-1}\partial_xF$ by the
 implicit function theorem, where $\partial_yF$ is invertible, and its
 vector--Jacobian product requires one linear solve with $(\partial_yF)^*$. The
@@ -1814,13 +2374,20 @@ differentiation in normed spaces in these volumes.
 \label{differentiation:exr:integral}
 Let $I(x)=\int_0^1\bigl(x(t)^2+\sin x(t)\bigr)\,dt$ on $\Cont[0,1]$. Compute
 $I'(x)$, and the $L^2[0,1]$-gradient of $I$
-(\cref{differentiation:sec:gradients}).
+(\cref{differentiation:def:H-gradient}).
+\hint{\cref{differentiation:prop:integral-functional}.}
 \end{exercise}
 
-\begin{exercise}[Gateaux but not Fréchet]
+\begin{exercise}[Directional derivatives that are not additive]
 \label{differentiation:exr:gateaux}
-Show that $f(x,y)=x^3/(x^2+y^2)$, $f(0,0)=0$, has a directional derivative at
-the origin in every direction, but is not Gateaux differentiable there.
+Let $f(x,y)=\dfrac{x^2y}{x^2+y^2}$ for $(x,y)\ne(0,0)$ and $f(0,0)=0$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $f$ is continuous at the origin and has a directional
+  derivative
+        there in every direction.
+  \item Show that $f$ is not Gateaux differentiable at the origin.
+\end{enumerate}
+\hint{for (b), compare the directions $(1,0)$, $(0,1)$ and $(1,1)$.}
 \end{exercise}
 
 \begin{exercise}[Continuous Gateaux derivatives]
@@ -1838,14 +2405,19 @@ differentiable with $f'=A$.
 Show that $N(x)=\norm x_\infty$ on $\Cont[0,1]$ is not Gateaux differentiable at
 the constant function $1$, and that the norm of a real Hilbert space is
 Fréchet differentiable at every $x\ne0$, with gradient $x/\norm x$.
+\hint{for $N$, compute $N(1+th)$ for $h(s)=s$, with $t>0$ and with $t<0$. For
+the other norm, $\norm x=\sqrt{\norm x^2}$.}
 \end{exercise}
 
 \begin{exercise}[Derivative of the inverse]
 \label{differentiation:exr:inverse}
 For invertible real $n\times n$ matrices $A$ and fixed vectors $x,y\in\R^n$,
 compute the derivative
-of $A\mapsto x^\top A^{-1}y$ (\cref{differentiation:ex:derivatives}~(f)),
-and its gradient for the Frobenius inner product.
+of $A\mapsto x^\top A^{-1}y$ (\cref{differentiation:prop:inversion}),
+and its gradient for the Frobenius inner product. Check the result for
+$A=\begin{bmatrix}2&0\\0&1\end{bmatrix}$ and $x=y=(1,1)$, where
+$x^\top A^{-1}y$ is the sum of the entries of $A^{-1}$.
+\hint{$x^\top Pz=\operatorname{tr}(zx^\top P)$ for an $n\times n$ matrix $P$.}
 \end{exercise}
 
 \begin{exercise}[Backpropagation by hand]
@@ -1855,6 +2427,9 @@ activation $\sigma$ applied entrywise, and
 $L(W_1,W_2)=\frac12\bigl(W_2\sigma(W_1x)-y\bigr)^2$ with fixed $x\in\R^d$,
 $y\in\R$, compute the gradients of $L$ with respect to $W_2$ and $W_1$ for the
 Frobenius inner product, by the reverse-mode chain rule.
+\hint{name the intermediate values $z=W_1x$, $a=\sigma(z)$, $o=W_2a$, and
+compute
+the gradient of $L$ with respect to $o$, $a$, $z$ in this order.}
 \end{exercise}
 
 \begin{exercise}[A nonlinear integral equation]
@@ -1862,7 +2437,10 @@ Frobenius inner product, by the reverse-mode chain rule.
 Show that for $h\in\Cont[0,1]$ with small norm, the equation
 $u(s)-\int_0^1stu(t)^2\,dt=h(s)$ has a
 unique solution $u\in\Cont[0,1]$ near $0$,
-depending in a $\Cont^1$ way on $h$.
+depending in a $\Cont^1$ way on $h$. Is the solution unique in all of
+$\Cont[0,1]$?
+\hint{write the equation as $G(u)=h$ and compute $G'(0)$. For the question, look
+for solutions $u(s)=cs$ when $h=0$.}
 \end{exercise}
 
 \begin{exercise}[A derivative without an $L^2$-gradient]

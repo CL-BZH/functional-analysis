@@ -3,33 +3,59 @@
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:integral}
-With $F(u)=u^2+\sin u$, $F'(u)=2u+\cos u$, so by
-Example~\ref*{book-differentiation:ex:derivatives}~(e),
-$I'(x)h=\int_0^1\bigl(2x(t)+\cos x(t)\bigr)h(t)\,dt$. This is $\inner{2x+\cos x}
-h_{L^2}$, so the $L^2$-gradient is the
-function $\nabla I(x)=2x+\cos\circ x$. (As $\abs{F''}=\abs{2-\sin}\le3$, $F'$ is
-Lipschitz with constant $3$; so $I$ is also Fréchet differentiable on $L^2[0,1]$
-with this gradient, by
-Proposition~\ref*{book-differentiation:prop:l2-functional}, and the remainder is
-at most $\frac32\int_0^1h^2$.)
+\emph{The derivative.} Here $I(x)=\int_0^1F(x(t))\,dt$ with $F(u)=u^2+\sin u$,
+and
+$F'(u)=2u+\cos u$. By
+Proposition~\ref*{book-differentiation:prop:integral-functional},
+\[
+  I'(x)h=\int_0^1\bigl(2x(t)+\cos x(t)\bigr)h(t)\,dt\qquad
+  \text{for }h\in\Cont[0,1].
+\]
+
+\emph{The gradient.} The right-hand side is $\inner{2x+\cos\circ x}h_{L^2}$; so
+the
+$L^2$-gradient is the function $\nabla I(x)=2x+\cos\circ x$.
+
+\emph{On $L^2[0,1]$.} As $\abs{F''(u)}=\abs{2-\sin u}\le3$, $F'$ is
+Lipschitz with constant $3$. So, by
+Proposition~\ref*{book-differentiation:prop:l2-functional}, $I$ is also Fréchet
+differentiable on $L^2[0,1]$
+with this gradient, and the remainder is
+at most $\frac32\int_0^1h^2$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:gateaux}
-For a direction $(h,k)\ne(0,0)$ and $t\ne0$,
-$\frac{f(th,tk)}t=\frac{t^3h^3}{t\cdot t^2(h^2+k^2)}=\frac{h^3}{h^2+k^2}$, so
-$\partial_{(h,k)}f(0,0)=\frac{h^3}{h^2+k^2}$ exists (and it is $0$ for
-$(h,k)=(0,0)$).
-This is not linear in $(h,k)$: it is $1$ for $(1,0)$ and $0$ for $(0,1)$, but
-$\frac12$ for $(1,1)$, not $1+0$. So $f$ is not Gateaux differentiable at
-$(0,0)$.
+\emph{(a) Continuity.} As $x^2\le x^2+y^2$, $\abs{f(x,y)}\le\abs y$ for all
+$(x,y)$. So $f(x,y)\to0=f(0,0)$ as $(x,y)\to(0,0)$.
+
+\emph{Directional derivatives.} For a direction $(h,k)\ne(0,0)$ and $t\ne0$,
+\[
+  \frac{f(th,tk)-f(0,0)}t=\frac{t^2h^2\cdot tk}{t\cdot t^2(h^2+k^2)}
+  =\frac{h^2k}{h^2+k^2} .
+\]
+This does not depend on $t$. So
+$\partial_{(h,k)}f(0,0)=\frac{h^2k}{h^2+k^2}$ exists, and
+$\partial_{(0,0)}f(0,0)=0$.
+
+\emph{(b)} The map $(h,k)\mapsto\partial_{(h,k)}f(0,0)$ takes the value $0$ at
+$(1,0)$, $0$ at $(0,1)$ and $\frac12$ at $(1,1)=(1,0)+(0,1)$. So it is not
+additive, hence not linear, and $f$ is not Gateaux differentiable at $(0,0)$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:gateaux-frechet}
-Fix $x\in U$ and $h$ with $[x,x+h]\subseteq U$. If
+We bound the error $f(x+h)-f(x)-A(x)h$ with a functional and the real mean value
+theorem, as in the proof of the mean value inequality
+(Theorem~\ref*{book-differentiation:thm:mean-value}).
+
+\emph{Step 1: a real function.} Fix $x\in U$ and $h$ with $[x,x+h]\subseteq U$.
+If
 $f(x+h)-f(x)-A(x)h=0$ there is nothing to prove; otherwise choose
 $\phi\in\dual Y$ of norm $1$ with
-$\phi(f(x+h)-f(x)-A(x)h)=\norm{f(x+h)-f(x)-A(x)h}$, and let
-$g(t)=\phi(f(x+th)-tA(x)h)$ for $t\in[0,1]$. For $t\in[0,1]$ and
+$\phi(f(x+h)-f(x)-A(x)h)=\norm{f(x+h)-f(x)-A(x)h}$
+(Corollary~\ref*{book-hahn-banach:cor:norming}), and let
+$g(t)=\phi(f(x+th)-tA(x)h)$ for $t\in[0,1]$.
+
+\emph{Step 2: the derivative of $g$.} For $t\in[0,1]$ and
 $s\ne0$ small,
 \[
   \frac{g(t+s)-g(t)}s=\phi\Bigl(\frac{f(x+th+sh)-f(x+th)}s\Bigr)
@@ -39,8 +65,10 @@ As $s\to0$, the quotient inside $\phi$ tends to the directional derivative of
 $f$ at the point $x+th$ in the direction $h$, which is $A(x+th)h$ by
 hypothesis; and $\phi$ is continuous. So $g$ is differentiable (hence
 continuous) with $g'(t)=\phi\bigl(A(x+th)h-A(x)h\bigr)$, and
-$\abs{g'(t)}\le\norm\phi\norm{A(x+th)-A(x)}\norm h$ with $\norm\phi=1$. By
-the mean value theorem there is $\tau\in(0,1)$ with
+$\abs{g'(t)}\le\norm\phi\norm{A(x+th)-A(x)}\norm h$ with $\norm\phi=1$.
+
+\emph{Step 3: the estimate.} By the mean value theorem there is $\tau\in(0,1)$
+with
 \[
   \norm{f(x+h)-f(x)-A(x)h}=g(1)-g(0)=g'(\tau)\le\sup_{0\le t\le1}
   \norm{A(x+th)-A(x)}\norm h .
@@ -54,13 +82,19 @@ Fréchet differentiable at $x$ with $f'(x)=A(x)$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:sup-norm}
-Let $h\in\Cont[0,1]$ and $\abs t$ small enough that $1+th>0$. For $t>0$,
-$N(1+th)=\max(1+th)=1+t\max h$; for $t<0$, $N(1+th)=1+t\min h$. So
+\emph{The supremum norm.} Let $h\in\Cont[0,1]$ and $\abs t$ small enough that
+$1+th>0$ on $[0,1]$. Then
+\[
+  N(1+th)=\max_s\,(1+th(s))=\begin{cases}1+t\max h,&t>0,\\1+t\min h,&t<0.
+  \end{cases}
+\]
+So
 $(N(1+th)-N(1))/t$ tends to $\max h$ as $t\to0^+$ and to $\min h$ as $t\to0^-$.
-For $h(s)=s$ these are $1$ and $0$: the directional derivative does not exist,
-and $N$ is not Gateaux differentiable at $1$.
+For $h(s)=s$ these are $1$ and $0$. The directional derivative in this direction
+does not exist, and $N$ is not Gateaux differentiable at $1$.
 
-In a real Hilbert space, $\norm x=\sqrt{q(x)}$ with $q(x)=\norm x^2$,
+\emph{The norm of a Hilbert space.} We have $\norm x=\sqrt{q(x)}$ with
+$q(x)=\norm x^2$,
 differentiable with $q'(x)h=2\inner xh$
 (Example~\ref*{book-differentiation:ex:derivatives}~(c)), and the real
 function $s\mapsto\sqrt s$ is differentiable at $s=q(x)>0$, with derivative
@@ -71,11 +105,13 @@ vector.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:inverse}
-For $g(A)=x^\top A^{-1}y$, the chain rule, with the derivative
+\emph{The derivative.} For $g(A)=x^\top A^{-1}y$, the chain rule, with the
+derivative
 $H\mapsto-A^{-1}HA^{-1}$ of inversion
-(Example~\ref*{book-differentiation:ex:derivatives}~(f)) and the linear map
-$B\mapsto x^\top By$, gives
-$g'(A)H=-x^\top A^{-1}HA^{-1}y$. To read off the gradient, write this
+(Proposition~\ref*{book-differentiation:prop:inversion}) and the linear map
+$B\mapsto x^\top By$, gives $g'(A)H=-x^\top A^{-1}HA^{-1}y$.
+
+\emph{The gradient.} To read off the gradient, write this
 number as a trace: a number is the trace of the $1\times1$ matrix it forms,
 and $\operatorname{tr}(PQ)=\operatorname{tr}(QP)$, so
 \[
@@ -87,21 +123,56 @@ where $G^\top=A^{-1}yx^\top A^{-1}$.
 Transposing, $G=A^{-\top}xy^\top A^{-\top}$, where
 $A^{-\top}=(A^{-1})^\top$. So $g'(A)H=-\inner GH_F$ for the Frobenius inner
 product $\inner PQ_F=\operatorname{tr}(P^\top Q)$, and the gradient is
-$-A^{-\top}xy^\top A^{-\top}$.
+\[
+  \nabla g(A)=-A^{-\top}xy^\top A^{-\top} .
+\]
+
+\emph{Check.} Let $A=\begin{bmatrix}2&0\\0&1\end{bmatrix}$ and $x=y=(1,1)$. Then
+$A^{-\top}x=(\frac12,1)$ and $y^\top A^{-\top}$ is the row
+$\begin{bmatrix}\frac12&1\end{bmatrix}$, so
+\[
+  \nabla g(A)=-\begin{bmatrix}\frac12\\1\end{bmatrix}
+  \begin{bmatrix}\frac12&1\end{bmatrix}
+  =\begin{bmatrix}-\frac14&-\frac12\\-\frac12&-1\end{bmatrix} .
+\]
+Directly, for a matrix with the entries $a_{ij}$, the sum of the entries of the
+inverse is
+\[
+  g=\frac{a_{11}+a_{22}-a_{12}-a_{21}}{d},\qquad d=a_{11}a_{22}-a_{12}a_{21} .
+\]
+At $A$ the numerator is $3$ and $d=2$. So
+\[
+  \frac{\partial g}{\partial a_{11}}=\frac1d-\frac{3a_{22}}{d^2}
+  =\frac12-\frac34=-\frac14,\qquad
+  \frac{\partial g}{\partial a_{12}}=-\frac1d+\frac{3a_{21}}{d^2}=-\frac12 ,
+\]
+in agreement with the first row.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:backprop}
-Forward pass: $z=W_1x\in\R^m$, $a=\sigma(z)$, $o=W_2a\in\R$, $L=\frac12(o-y)^2$.
-Backward pass:
+\emph{Forward pass.} $z=W_1x\in\R^m$, $a=\sigma(z)$, $o=W_2a\in\R$ and
+$L=\frac12(o-y)^2$.
+
+\emph{Backward pass.} Let $g_o$, $g_a$, $g_z$ be the gradients of $L$ with
+respect
+to $o$, $a$ and $z$.
 \begin{itemize}
-  \item $g_o=\partial L/\partial o=o-y$;
-  \item $o=W_2a$ is linear in $W_2$ with
-  $\partial_{W_2}(W_2a)^*g_o=g_oa^\top$, so
-        $\nabla_{W_2}L=(o-y)a^\top$; and $g_a=W_2^\top g_o$;
-  \item $a=\sigma(z)$ entrywise has diagonal derivative, so
-        $g_z=\sigma'(z)\odot g_a$ (entrywise product);
-  \item $z=W_1x$ gives $\nabla_{W_1}L=g_zx^\top=\bigl((o-y)\,\sigma'(W_1x)\odot
-        W_2^\top\bigr)x^\top$.
+  \item The derivative of $\frac12(o-y)^2$ is $g_o=o-y$.
+  \item The map $a\mapsto W_2a$ has the adjoint $W_2^\top$, so
+        $g_a=W_2^\top g_o$. The map $W_2\mapsto W_2a$ has the adjoint
+        $g\mapsto ga^\top$ (the linear layer of the book), so
+        \[
+          \nabla_{W_2}L=g_oa^\top=(o-y)a^\top .
+        \]
+  \item The derivative of $z\mapsto\sigma(z)$, entry by entry, is the diagonal
+        matrix with the entries $\sigma'(z_i)$, which is equal to its transpose.
+        So
+        $g_z=\sigma'(z)\odot g_a$, where $\odot$ is the entrywise product.
+  \item The map $W_1\mapsto W_1x$ has the adjoint $g\mapsto gx^\top$, so
+        \[
+          \nabla_{W_1}L=g_zx^\top
+          =\bigl((o-y)\,\sigma'(W_1x)\odot W_2^\top\bigr)x^\top .
+        \]
 \end{itemize}
 Each step applies the adjoint of the derivative of one layer to the incoming
 vector, as in the paragraph ``Backpropagation''
@@ -109,9 +180,11 @@ vector, as in the paragraph ``Backpropagation''
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:nonlinear}
-Let $G(u)=u-K(u^2)$ on $\Cont[0,1]$, where
+\emph{The equation as $G(u)=h$.} Let $G(u)=u-K(u^2)$ on $\Cont[0,1]$, where
 $(Kv)(s)=s\int_0^1tv(t)\,dt$ is linear and bounded:
-$\abs{(Kv)(s)}\le\int_0^1t\,dt\,\norm v_\infty=\frac12\norm v_\infty$. The
+$\abs{(Kv)(s)}\le\int_0^1t\,dt\,\norm v_\infty=\frac12\norm v_\infty$.
+
+\emph{$G$ is $\Cont^1$.} The
 squaring map $S(u)=u^2$ is $\Cont^1$ with derivative $S'(u)w=2uw$
 (Example~\ref*{book-differentiation:ex:derivatives}~(d)). By the chain rule
 ($K$ is its own derivative), $G$ is differentiable with
@@ -119,7 +192,9 @@ squaring map $S(u)=u^2$ is $\Cont^1$ with derivative $S'(u)w=2uw$
   G'(u)w=w-2K(uw)\quad\text{for }w\in\Cont[0,1] ,
 \]
 and $\norm{G'(u)-G'(v)}=\sup_{\norm w_\infty\le1}\norm{2K((u-v)w)}_\infty\le
-\norm{u-v}_\infty$, so $G$ is $\Cont^1$. At $u=0$, $G(0)=0$ and $G'(0)=I$,
+\norm{u-v}_\infty$, so $G$ is $\Cont^1$.
+
+\emph{The inverse function theorem.} At $u=0$, $G(0)=0$ and $G'(0)=I$,
 which is invertible, and $\Cont[0,1]$ is a Banach space. By the inverse
 function theorem, there are open neighbourhoods $V$ of $0$ and $W$ of $G(0)=0$
 such that
@@ -127,8 +202,12 @@ $G\colon V\to W$ is a bijection with $\Cont^1$
 inverse. For $h\in W$, $u=G^{-1}(h)$
 is the unique solution in $V$ of $G(u)=h$, which is the given equation.
 
-Uniqueness holds only near $0$: for $h=0$ the equation has the solution $u=0$
-and also $u(s)=4s$, because $\int_0^1st(4t)^2\,dt=16s\int_0^1t^3\,dt=4s$.
+\emph{Uniqueness holds only near $0$.} For $h=0$ a function $u(s)=cs$ is a
+solution
+if and only if $c=c^2\int_0^1t^3\,dt=\frac{c^2}4$, that is $c=0$ or $c=4$. So
+for
+$h=0$ the equation has the solution $u=0$ and also $u(s)=4s$, because
+$\int_0^1st(4t)^2\,dt=16s\int_0^1t^3\,dt=4s$.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:no-gradient}
@@ -151,6 +230,8 @@ By the Cauchy--Schwarz inequality,
   1=h_n(0)=\int_0^1g(t)h_n(t)\,dt\le\norm g_2\norm{h_n}_2
   =\frac{\norm g_2}{\sqrt{3n}} ,
 \]
-which is false for $n>\norm g_2^2/3$. So no such $g$ exists. The reason is
+which is false for $n>\norm g_2^2/3$. So no such $g$ exists.
+
+The reason is
 that $\phi$, although bounded for the supremum norm, is not bounded for the
 norm of $L^2[0,1]$: $\phi(h_n)=1$ while $\norm{h_n}_2\to0$.
