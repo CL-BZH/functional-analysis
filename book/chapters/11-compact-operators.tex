@@ -13,12 +13,14 @@ kernel is finite-dimensional, the range is closed, and $I-K$ is injective if
 and only if it is surjective (the \emph{Fredholm alternative}); moreover the
 number of independent solutions of the homogeneous equation equals the
 number of conditions for solvability of the inhomogeneous one, a rank--nullity
-theorem. The spectrum of a compact operator consists of $0$ and a sequence of
-eigenvalues of finite multiplicity tending to $0$. These results are the
+theorem. On an infinite-dimensional complex Banach space, the spectrum of a
+compact operator consists of $0$ and of non-zero eigenvalues of finite
+multiplicity, finitely many (possibly none) or a sequence tending to $0$. These
+results are the
 foundation of the theory of integral equations (\cref{ch:integral-equations}).
 In machine learning, compactness explains both why kernel and covariance
-operators can be approximated by low-rank matrices and why inverting them is
-ill-posed.
+operators can be approximated by operators of finite rank and why inverting them
+is ill-posed.
 
 You will learn:
 \begin{itemize}
@@ -30,8 +32,10 @@ You will learn:
   \item the spectrum of a compact operator;
   \item Fredholm integral equations and Fredholm operators.
 \end{itemize}
-\prerequisites{\cref{ch:operators,ch:hahn-banach,ch:completeness-consequences,%
-ch:spectrum}; compactness in metric spaces, Riesz's lemma and the
+\prerequisites{\cref{ch:operators,ch:hahn-banach,ch:completeness-consequences};
+weakly convergent sequences (\cref{ch:weak-topologies}); for the results on
+Hilbert spaces, \cref{ch:orthonormal-bases,ch:hilbert-operators}; the spectrum
+(\cref{ch:spectrum}); compactness in metric spaces, Riesz's lemma and the
 Arzelà--Ascoli theorem (\topobook{}, Chapters~11 and~22).}
 \end{chapterintro}
 
@@ -43,12 +47,14 @@ Arzelà--Ascoli theorem (\topobook{}, Chapters~11 and~22).}
 Throughout, $B_X=\{x\in X:\norm x\le1\}$ denotes the closed unit ball of a
 normed space $X$. A subset of a metric space is \emph{relatively compact}
 if its closure is compact. We shall use two facts from \topobook{},
-Chapter~11 (\cref{background:sec:compactness}). First, a subset $A$ of a
-metric space is relatively compact iff every sequence in $A$ has a
+Chapters~11 and~22 (\cref{background:sec:compactness}). First, a subset $A$ of a
+metric space is relatively compact if and only if every sequence in $A$ has a
 subsequence that converges in the space. Second, in a \emph{complete}
-metric space, $A$ is relatively compact iff $A$ is \emph{totally bounded}:
-for every $\eps>0$ there are finitely many points $y_1,\dots,y_N$ (an
-\emph{$\eps$-net}) such that every point of $A$ is at distance less than
+metric space, $A$ is relatively compact if and only if $A$ is \emph{totally
+bounded}:
+for every $\eps>0$ there are finitely many points $y_1,\dots,y_N$ of the
+space (an \emph{$\eps$-net}) such that every point of $A$ is at distance less
+than
 $\eps$ from some $y_j$.
 
 \begin{definition}[Compact operator]
@@ -61,12 +67,14 @@ operators, and $\mathcal K(X)=\mathcal K(X,X)$.
 
 \begin{lemma}[Sequential form]
 \label{compact-operators:lem:sequential}
-A linear map $T\colon X\to Y$ is compact iff every bounded sequence $(x_n)$
+A linear map $T\colon X\to Y$ is compact if and only if every bounded sequence
+$(x_n)$
 has a subsequence along which $(Tx_n)$ converges.
 \end{lemma}
 
 \begin{proof}
-By the first fact recalled above, $T$ is compact iff every sequence in
+By the first fact recalled above, $T$ is compact if and only if every sequence
+in
 $T(B_X)$ has a subsequence converging in $Y$.
 
 Let $T$ be compact and $\norm{x_n}\le M$ for all $n$, with $M>0$. The
@@ -80,28 +88,45 @@ $x_n\in B_X$; the sequence $(x_n)$ is bounded, so $(Tx_n)$ has a
 convergent subsequence. Hence $T$ is compact.
 \end{proof}
 
-Three immediate consequences of the definition.
-\begin{itemize}
-  \item \emph{A compact operator is bounded.} A compact set is bounded,
-        so there is $M$ with $\norm{Tx}\le M$ for all $x\in B_X$, that
-        is $\norm T\le M$. Thus
+An operator has \emph{finite rank} if its range is finite-dimensional.
+
+\begin{proposition}[First consequences]
+\label{compact-operators:prop:first}
+Let $X$ and $Y$ be normed spaces.
+\begin{enumerate}
+  \item A compact linear map $T\colon X\to Y$ is bounded:
         $\mathcal K(X,Y)\subseteq\Lin(X,Y)$.
-  \item \emph{Bounded operators of finite rank are compact.} An operator
-        has \emph{finite rank} if its range is finite-dimensional. If
-        $T$ is bounded with finite rank, $T(B_X)$ is a bounded subset of
-        the finite-dimensional space $\Ran T$, and bounded subsets of a
-        finite-dimensional normed space are relatively compact
-        (Heine--Borel). In particular every linear map on a
-        finite-dimensional space is compact: compactness is a notion for
-        infinite dimension.
-  \item \emph{The identity of an infinite-dimensional normed space is not
-        compact:} $I(B_X)=B_X$ is closed, and by Riesz's theorem
-        (\cref{normed-spaces:thm:finite-dim}~(iii)) $B_X$ is compact only if
-        $X$ is finite-dimensional. On $\ell^2$ this is visible: the unit
-        vectors $e_k$ satisfy $\norm{e_j-e_k}_2=\sqrt2$ for $j\ne k$, so
-        the bounded sequence $(e_k)$ has no convergent subsequence
-        (\cref{compact-operators:fig:ball}, right).
-\end{itemize}
+  \item A bounded operator of finite rank is compact. In particular, if $X$ is
+        finite-dimensional, every linear map $T\colon X\to Y$ is compact.
+  \item The identity of $X$ is compact if and only if $X$ is
+        finite-dimensional.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The compact set $\cl{T(B_X)}$ is bounded, so there is $M$ with
+$\norm{Tx}\le M$ for all $x\in B_X$, that is $\norm T\le M$.
+
+(ii) Let $T$ be bounded with finite rank. The set $T(B_X)$ is a bounded subset
+of the finite-dimensional space $\Ran T$; therefore, by the Heine--Borel
+theorem, $T(B_X)$ is contained in a compact subset of $\Ran T$, and its closure
+is compact.
+
+If $X$ is finite-dimensional, a linear map $T\colon X\to Y$ is bounded
+(\cref{operators:prop:finite-dim}) and has finite rank, so it is compact.
+
+(iii) The set $I(B_X)=B_X$ is closed. So $I$ is compact if and only if $B_X$ is
+compact; by Riesz's theorem (\cref{normed-spaces:thm:finite-dim}~(iii)), this
+holds if and only if $X$ is finite-dimensional.
+\end{proof}
+
+Compactness is thus a notion for infinite dimension. In (ii) the word
+``bounded'' cannot be left out: a linear functional that is not bounded has
+rank $1$, and by (i) it is not compact.
+
+On $\ell^2$, part (iii) is visible: the unit vectors $e_k$ satisfy
+$\norm{e_j-e_k}_2=\sqrt2$ for $j\ne k$, so the bounded sequence $(e_k)$ has no
+convergent subsequence (\cref{compact-operators:fig:ball}, right).
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \centering
@@ -114,11 +139,11 @@ Three immediate consequences of the definition.
     node[right, font=\footnotesize] {coordinates $k>n$};
   \fill[bookaccent!20, draw=bookaccent, thick] (0,0) ellipse (2.8 and 0.35);
   \foreach \x in {-2.4,-1.6,-0.8,0,0.8,1.6,2.4}{
-    \draw[bookpitfall, thin] (\x,0) circle (0.62);
+    \draw[bookpitfall, thin] (\x,0) circle (0.7);
     \fill[bookpitfall] (\x,0) circle (1.2pt);
   }
   \draw[|-|] (3.3,0) -- (3.3,0.35);
-  \node[anchor=west, font=\footnotesize] at (3.35,0.3) {$\le\eps$};
+  \node[anchor=west, font=\footnotesize] at (3.35,0.3) {$\eps$};
   \node[font=\small] at (0,-1.75) {$D(B)$ for a diagonal $D$ with
     $\lambda_k\to0$};
 \end{tikzpicture}\hfill
@@ -134,15 +159,18 @@ Three immediate consequences of the definition.
     node[midway, right=-1pt, font=\footnotesize] {$1$};
   \node[font=\small] at (0.2,-1.75) {$I(B)=B$};
 \end{tikzpicture}
-\captionof{figure}{Why a diagonal operator $D$ on $\ell^2$ with $\lambda_k\to0$ is
+\captionof{figure}{Why a diagonal operator $D$ on $\ell^2$ with $\lambda_k\to0$
+is
 compact, and the identity is not. Each picture is a schematic section of
 $\ell^2$: the horizontal axis stands for the first $n$ coordinates, the
-vertical axis for all the others. Left: the image $D(B)$ of the unit ball
-(blue) is flat in the directions $k>n$, of height at most
-$\eps=\sup_{k>n}\abs{\lambda_k}$, so finitely many balls (red circles)
-centred at points of the finite-dimensional slice (red dots) cover it.
+vertical axis for all the others. Left: the image $D(B)$ (blue) of the closed
+unit ball $B$ is flat in the directions $k>n$, of height at most
+$\eps=\sup_{k>n}\abs{\lambda_k}$, so finitely many balls of radius $2\eps$ (red
+circles) centred at points of the finite-dimensional slice (red dots) cover it.
 Right: the unit ball itself has height $1$ in the directions $k>n$,
-however large $n$ is; no finite set of small balls covers it.}
+however large $n$ is. No finite set of balls of radius $\frac12$ covers it: each
+of them contains at most one of the $e_k$, which are at mutual distance
+$\sqrt2$.}
 \label{compact-operators:fig:ball}
 \end{minipage}\par\medskip
 
@@ -150,12 +178,16 @@ however large $n$ is; no finite set of small balls covers it.}
 A bounded operator maps the unit ball into a bounded set; a compact
 operator maps it into a set that is small in a much stronger sense:
 for every $\eps>0$, the image is within $\eps$ of a \emph{finite} set
-(when $Y$ is complete this is exactly the definition, by the second fact
-above). Equivalently, as the examples and
-\cref{compact-operators:thm:finite-rank} will show, the image of the ball
-is within $\eps$ of a bounded subset of a finite-dimensional subspace: up
-to an error $\eps$, a compact operator ``sees'' only finitely many
-directions (\cref{compact-operators:fig:ball}).
+(when $Y$ is complete this is equivalent to the definition, by the second fact
+above).
+
+One can also say: for every $\eps>0$, the image of the ball is within $\eps$
+of a bounded subset of a finite-dimensional subspace. Indeed a finite set is a
+bounded subset of its span; conversely, a bounded subset of a
+finite-dimensional space is totally bounded, so an image that is within $\eps$
+of it is within $2\eps$ of a finite set. Up to an error $\eps$, the image of
+the ball extends only in finitely many directions
+(\cref{compact-operators:fig:ball}).
 \end{intuition}
 
 
@@ -164,7 +196,7 @@ directions (\cref{compact-operators:fig:ball}).
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item A diagonal operator $D$ on $\ell^p$ ($1\le p<\infty$), with bounded
-        entries $\lambda_k$, is compact iff $\lambda_k\to0$.
+        entries $\lambda_k$, is compact if and only if $\lambda_k\to0$.
 
         If $\lambda_k\to0$, the diagonal operator $D_n$ with entries
         $\lambda_1,\dots,\lambda_n,0,0,\dots$ has finite rank (its range
@@ -199,18 +231,21 @@ directions (\cref{compact-operators:fig:ball}).
         so the set $V(B)$ is bounded and equicontinuous; therefore, by
         the Arzelà--Ascoli theorem (\topobook{}, Chapter~22), $V(B)$
         is relatively compact in $\Cont[a,b]$.
-  \item On a Hilbert space, an operator with $\sum_k\norm{Te_k}^2<\infty$ for
-        some orthonormal basis (a \emph{Hilbert--Schmidt} operator) is
+  \item On a Hilbert space, a bounded operator $T$ with
+        $\sum_k\norm{Te_k}^2<\infty$ for
+        some orthonormal basis $(e_k)$ (a \emph{Hilbert--Schmidt} operator) is
         compact (\cref{compact-operators:prop:integral-hs}). Integral
         operators on
         $L^2[a,b]$ with square-integrable kernels are of this kind
         (\cref{ch:spectral-theorem}).
-  \item The shifts on $\ell^p$ are not compact: $Re_k=e_{k+1}$ and
+  \item The right shift $R$ and the left shift $L$ on $\ell^p$
+        ($1\le p\le\infty$) are not compact: $Re_k=e_{k+1}$ and
         $Le_{k+1}=e_k$, so each shift maps a bounded sequence of unit
         vectors onto the sequence $(e_k)$ (up to one term), whose terms
-        are at mutual distance $\norm{e_j-e_k}_p=2^{1/p}$; no subsequence
-        converges. Neither is multiplication by a non-zero
-        function on $\Cont[0,1]$ (\cref{compact-operators:exr:not-compact}).
+        are at mutual distance $2^{1/p}$ ($1$ for $p=\infty$); no subsequence
+        converges. Neither is multiplication by a continuous function
+        $\varphi\ne0$ on $\Cont[0,1]$
+        (\cref{compact-operators:exr:not-compact}).
 \end{enumerate}
 \end{example}
 
@@ -223,7 +258,8 @@ Let $X$, $Y$, $Z$ be normed spaces.
         into a Banach space are compact.
   \item If $T\in\Lin(X,Y)$ and $S\in\Lin(Y,Z)$, and one of them is compact,
         then $ST$ is compact.
-  \item If $T$ is compact and $x_n\rightharpoonup x$, then $Tx_n\to Tx$ in norm.
+  \item If $T\in\mathcal K(X,Y)$ and $x_n\rightharpoonup x$ in $X$, then
+        $Tx_n\to Tx$ in norm.
 \end{enumerate}
 \end{theorem}
 
@@ -268,7 +304,8 @@ A weakly convergent sequence is bounded
 further subsequence satisfies $Tx_{n_{k_j}}\to y$ in norm, for some
 $y\in Y$. Norm convergence implies weak convergence, so
 $Tx_{n_{k_j}}\rightharpoonup y$; by Step~1,
-$Tx_{n_{k_j}}\rightharpoonup Tx$ as well; weak limits are unique, hence
+$Tx_{n_{k_j}}\rightharpoonup Tx$ as well. Weak limits are unique, because the
+functionals of $\dual Y$ separate the points of $Y$ (Hahn--Banach); hence
 $y=Tx$. But $\norm{Tx_{n_{k_j}}-Tx}\ge\eps$ for all $j$, which contradicts
 $Tx_{n_{k_j}}\to Tx$.
 \end{proof}
@@ -280,10 +317,37 @@ products with \emph{arbitrary} bounded operators stay compact. (iii) says
 that a compact operator improves convergence: weak convergence in, norm
 convergence out. A merely bounded operator does not: on $\ell^2$,
 $e_n\rightharpoonup0$ (\cref{weak-topologies:ex:basis}), and the identity
-maps $(e_n)$ to a sequence that does not converge in norm. In reflexive
-spaces, property (iii) characterises compact operators
-(\cref{compact-operators:exr:reflexive}).
+maps $(e_n)$ to a sequence that does not converge in norm.
+
+If $X$ is reflexive, property (iii) characterises the compact operators on $X$
+(\cref{compact-operators:exr:reflexive}). In general it does not: on $\ell^1$
+every weakly convergent sequence converges in norm (Schur's theorem, quoted in
+\cref{weak-topologies:ex:basis}), so the identity of $\ell^1$ has property
+(iii),
+and it is not compact.
 \end{intuition}
+
+\begin{example*}[A norm limit of finite-rank operators that is not compact]
+\pagelabel{compact-operators:ex:incomplete}
+In (i) the target must be complete. Let $E=c_{00}$, the finitely supported
+sequences, with the norm $\norm\cdot_2$; $E$ is not complete. Let
+$D\colon E\to E$ be the diagonal operator with entries $\frac1k$, and $D_n$ its
+truncation with entries $1,\dots,\frac1n,0,0,\dots$. The operators $D_n$ have
+finite rank, and $\norm{D-D_n}\le\frac1{n+1}\to0$. But $D$ is not compact.
+
+To see this, let $x_n=\frac12\sum_{k\le n}\frac1ke_k$. These vectors are in the
+unit ball of $E$, since
+$\norm{x_n}_2^2\le\frac14\sum_k\frac1{k^2}=\frac{\pi^2}{24}<1$
+(\cref{orthonormal-bases:ex:basel}). In $\ell^2$,
+\[
+  Dx_n=\frac12\sum_{k\le n}\frac1{k^2}e_k\longrightarrow
+  y=\tfrac12\bigl(1,\tfrac14,\tfrac19,\dots\bigr) .
+\]
+If a subsequence of $(Dx_n)$ converged in $E$, its limit would be $y$; but $y$
+has infinitely many non-zero terms, so $y\notin E$. Hence no subsequence of
+$(Dx_n)$ converges in $E$, and $D$ is not compact
+(\cref{compact-operators:lem:sequential}).
+\end{example*}
 
 \begin{proposition}[Integral and Hilbert--Schmidt operators]
 \label{compact-operators:prop:integral-hs}
@@ -291,7 +355,8 @@ spaces, property (iii) characterises compact operators
 \begin{enumerate}[label=(\roman*)]
   \item An integral operator $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$ with continuous
         kernel is compact on $\Cont[a,b]$.
-  \item Let $(e_k)$ be an orthonormal basis of a Hilbert space $H$ and
+  \item Let $(e_k)$ be an orthonormal basis of a Hilbert space $H$, countable
+        or not, and
         $T\in\Lin(H,G)$, $G$ a Hilbert space, with $\sum_k\norm{Te_k}^2<
         \infty$. Then $T$ is compact.
 \end{enumerate}
@@ -306,28 +371,34 @@ $\norm k_\infty=\max_{[a,b]^2}\abs k$. For $f\in B$ and $s,u\in[a,b]$,
   \abs{(Kf)(s)-(Kf)(u)}&\le\int_a^b\abs{k(s,t)-k(u,t)}\abs{f(t)}\,dt
   \le(b-a)\sup_{t\in[a,b]}\abs{k(s,t)-k(u,t)} .
 \end{align*}
-The first bound says that $K(B)$ is bounded. For the second, let
+The first bound says that the set $K(B)$ is bounded. For the second, let
 $\eps>0$. The kernel $k$ is uniformly continuous on the compact square
 $[a,b]^2$, so there is $\delta>0$ with
 $\abs{k(s,t)-k(u,t)}<\eps/(b-a)$ whenever $\abs{s-u}<\delta$, for all
 $t$. Then $\abs{(Kf)(s)-(Kf)(u)}\le\eps$ whenever $\abs{s-u}<\delta$,
-\emph{with the same $\delta$ for all $f\in B$}: the set $K(B)$ is
-equicontinuous. Therefore, by the Arzelà--Ascoli theorem
+\emph{with the same $\delta$ for all $f\in B$}: the functions $Kf$ are
+continuous, and the set $K(B)$ is equicontinuous. Therefore, by the
+Arzelà--Ascoli theorem
 (\topobook{}, Chapter~22), $K(B)$ is relatively compact in
 $\Cont[a,b]$.
 
 (ii) \emph{Step 1: reduction to a sequence.} For each $j\ge1$, only
 finitely many $k$ have $\norm{Te_k}\ge\frac1j$, since
 $\sum_k\norm{Te_k}^2<\infty$; so only countably many $Te_k$ are non-zero.
-If there are finitely many, $T$ has finite rank (Step~2 shows
-$Tx=\sum_k\inner x{e_k}Te_k$) and is compact. Otherwise list the basis
-vectors with $Te_k\ne0$ as $e_1,e_2,\dots$.
 
-\emph{Step 2: finite-rank approximations.} For $x\in H$,
-$x=\sum_k\inner x{e_k}e_k$ (\cref{orthonormal-bases:cor:uncountable}), and
-$T$ is continuous and linear, so
-$Tx=\sum_k\inner x{e_k}Te_k=\sum_{k\ge1}\inner x{e_k}Te_k$ (the basis
-vectors outside the list contribute $0$). Let
+For $x\in H$, $x=\sum_k\inner x{e_k}e_k$, where at most countably many terms are
+non-zero and may be taken in any order
+(\cref{orthonormal-bases:cor:uncountable}). As $T$ is continuous and linear,
+$Tx=\sum_k\inner x{e_k}Te_k$, and the basis vectors with $Te_k=0$ contribute
+$0$.
+
+If only finitely many $Te_k$ are non-zero, this formula shows that $T$ has
+finite
+rank; so $T$ is compact (\cref{compact-operators:prop:first}~(ii)). Otherwise
+list the basis vectors with $Te_k\ne0$ as $e_1,e_2,\dots$; then
+$Tx=\sum_{k\ge1}\inner x{e_k}Te_k$ for every $x\in H$.
+
+\emph{Step 2: finite-rank approximations.} Let
 $T_nx=\sum_{k\le n}\inner x{e_k}Te_k$, an operator whose range lies in
 $\spn\{Te_1,\dots,Te_n\}$. Then, by the triangle inequality, the
 Cauchy--Schwarz inequality in $\ell^2$, and Bessel's inequality
@@ -358,25 +429,47 @@ $\sum_k\norm{De_k}^2=\sum_k\frac1k=\infty$: a compact operator need not
 be Hilbert--Schmidt.
 \end{example*}
 
-\paragraph{Compact operators are never bounded below.}
+Diagonal operators with $\lambda_k\to0$ shrink some unit vectors as much as one
+wishes. Every compact operator on an infinite-dimensional space does so.
+
+\begin{proposition}[Compact operators are not bounded below]
+\label{compact-operators:prop:not-below}%
 \label{compact-operators:par:not-below}
-In a Hilbert space, an orthonormal sequence $(e_n)$ converges weakly to $0$:
-every functional is $\inner\cdot y$ (Riesz--Fréchet), and $\inner{e_n}y\to0$
-because $\sum_n\abs{\inner{e_n}y}^2\le\norm y^2$ (Bessel). By
-\cref{compact-operators:thm:properties}~(iii), a
-compact operator $T$ maps $(e_n)$ to a null
-sequence: $\norm{Te_n}\to0$, although $\norm{e_n}=1$. An
-infinite-dimensional Hilbert space contains an orthonormal sequence
-(Gram--Schmidt); so a compact operator on it is never bounded below, and
-its inverse, if it exists on the range, is unbounded:
-equations $Kx=y$ with $K$ compact are ill-posed
-(\cref{completeness-consequences:ex:ill-posed}). The same holds in every
-infinite-dimensional Banach space: if a compact $T\colon X\to Y$ were
-bounded below, $\norm{Tx}\ge c\norm x$, then unit vectors $x_n$ at
-mutual distances at least $\frac12$ (they exist by Riesz's lemma, applied
-to the spans of $x_1,\dots,x_{n-1}$) would have images with
-$\norm{Tx_n-Tx_m}\ge c\norm{x_n-x_m}\ge\frac c2$, and $(Tx_n)$ would have
-no convergent subsequence.
+Let $X$ be an infinite-dimensional normed space, $Y$ a normed space and
+$T\in\mathcal K(X,Y)$.
+\begin{enumerate}
+  \item $T$ is not bounded below. So, if $T$ is injective, its inverse
+        $T^{-1}\colon\Ran T\to X$ is unbounded.
+  \item If $X$ is a Hilbert space, $\norm{Te_n}\to0$ for every orthonormal
+        sequence $(e_n)$ in $X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) \emph{Step 1: unit vectors far from each other.} We choose unit vectors
+$x_1,x_2,\dots$ with $\norm{x_n-x_m}\ge\frac12$ for $n\ne m$, one after the
+other. When $x_1,\dots,x_{n-1}$ are chosen, their span is finite-dimensional,
+hence closed, and different from $X$; therefore, by Riesz's lemma, there is a
+unit vector $x_n$ at distance at least $\frac12$ from this span.
+
+\emph{Step 2: their images.} If $T$ were bounded below, $\norm{Tx}\ge c\norm x$
+with $c>0$, then
+$\norm{Tx_n-Tx_m}\ge c\norm{x_n-x_m}\ge\frac c2$ for $n\ne m$, and $(Tx_n)$
+would have no convergent subsequence. This contradicts
+\cref{compact-operators:lem:sequential}.
+
+If $T$ is injective and $T^{-1}$ were bounded on $\Ran T$, then
+$\norm x=\norm{T^{-1}Tx}\le\norm{T^{-1}}\norm{Tx}$, and $T$ would be bounded
+below.
+
+(ii) The sequence $(e_n)$ converges weakly to $0$: every functional on $X$ is
+$\inner\cdot y$ for some $y\in X$ (Riesz--Fréchet), and $\inner{e_n}y\to0$
+because $\sum_n\abs{\inner{e_n}y}^2\le\norm y^2$ (Bessel). Hence, by
+\cref{compact-operators:thm:properties}~(iii), $Te_n\to T0=0$ in norm.
+\end{proof}
+
+So an equation $Kx=y$ with $K$ compact on an infinite-dimensional space is
+ill-posed (\cref{completeness-consequences:ex:ill-posed}).
 
 \begin{theorem}[Finite-rank approximation in Hilbert spaces]
 \label{compact-operators:thm:finite-rank}
@@ -390,11 +483,13 @@ A norm limit of finite-rank operators is compact by
 compact.
 
 \emph{Step 1: an orthonormal basis of the closure of the range.}
-The compact set $C=\cl{T(B_H)}$ is totally bounded, hence separable (the
-union of finite $\frac1j$-nets, $j\ge1$, is a countable dense subset).
-Every vector of $\Ran T$ is a multiple of a vector of $C$, so the closed
-subspace $M=\cl{\Ran T}$ is separable too, and $M$ has a countable
-orthonormal basis $(e_k)$ (\cref{orthonormal-bases:thm:l2}). If this
+The compact set $C=\cl{T(B_H)}$ is separable
+(\cref{background:sec:compactness}); let $A$ be a countable dense subset of $C$.
+If $x\in H$ and $n\ge\norm x$, then $Tx=n\,T(x/n)$ with $T(x/n)\in C$; so the
+countable set $\{na:n\in\N,\ a\in A\}$ is dense in $\Ran T$, and the closed
+subspace $M=\cl{\Ran T}$ is separable. If $M=\{0\}$, then $T=0$ has finite rank.
+Otherwise $M$ has a countable
+orthonormal basis $(e_k)$ (\cref{orthonormal-bases:thm:existence}). If this
 basis is finite, $T$ has finite rank and there is nothing to prove.
 Otherwise let $P_n$ be the orthogonal projection onto
 $\spn\{e_1,\dots,e_n\}$. Then $P_nT$ has finite rank, and
@@ -421,10 +516,10 @@ Hence $P_nT\to T$ in norm.
 \end{proof}
 
 In general Banach spaces this ``approximation property'' can fail: Enflo
-(\emph{Acta Math.}~130, 1973) constructed a separable
-Banach space with a compact operator that is
-not a limit of finite-rank operators. The spaces of this book ($\ell^p$,
-$L^p$, $\Cont(K)$) all have it.
+(\emph{Acta Math.}~130, 1973) constructed a separable Banach space $Y$ without
+it: there are a Banach space $X$ and a compact operator from $X$ to $Y$ that is
+not a norm limit of finite-rank operators. The spaces $\ell^p$, $L^p(\mu)$ and
+$\Cont(K)$ have the approximation property (quoted).
 
 \begin{theorem}[Schauder]
 \label{compact-operators:thm:schauder}
@@ -434,8 +529,9 @@ $T'\in\Lin(\dual Y,\dual X)$ is compact.
 
 \begin{proof}
 \emph{Step 1: $T$ compact implies $T'$ compact.}
-Suppose $T$ compact and let $C=\cl{T(B_X)}$, a compact metric space;
-every $y\in C$ has $\norm y\le\norm T$. Let $(\psi_n)$ be a sequence in
+Suppose $T$ compact and let $C=\cl{T(B_X)}$, a compact metric space that
+contains $0$; every $y\in C$ has $\norm y\le\norm T$. Let $(\psi_n)$ be a
+sequence in
 $B_{\dual Y}$; we look for a subsequence along which $(T'\psi_n)$
 converges. The restrictions $\psi_n|_C$ are continuous functions on $C$,
 and they form a set that is
@@ -445,7 +541,8 @@ and they form a set that is
   \item equicontinuous: $\abs{\psi_n(y)-\psi_n(z)}\le\norm{y-z}$ for all
         $n$ and all $y,z\in C$.
 \end{itemize}
-Therefore, by the Arzelà--Ascoli theorem, a subsequence
+Therefore, by the Arzelà--Ascoli theorem (\topobook{}, Chapter~22), a
+subsequence
 $(\psi_{n_k}|_C)_k$ converges uniformly on $C$; in particular it is
 uniformly Cauchy. Since $Tx\in C$ for $x\in B_X$,
 \[
@@ -477,9 +574,15 @@ compact.
 
 For example, the adjoint of the diagonal operator $D$ on $\ell^p$ with
 entries $\lambda_k$ is the diagonal operator with the same entries on
-$\ell^q$ (\cref{hahn-banach:ex:adjoint-shift}); both are compact iff
+$\ell^q$ (\cref{hahn-banach:ex:adjoint-shift}); both are compact if and only if
 $\lambda_k\to0$, as Schauder's theorem requires (for $1<p<\infty$;
 \cref{compact-operators:ex:compact}~(a)).
+
+The completeness of $Y$ is needed in Step~2. For the operator $D$ of the example
+``A norm limit of finite-rank operators that is not compact''
+(p.~\pageref{compact-operators:ex:incomplete}), the space $E$ is dense in
+$\ell^2$, so $\dual E$ is $\dual{(\ell^2)}\cong\ell^2$, and $D'$ is the diagonal
+operator with entries $\frac1k$ on $\ell^2$: $D'$ is compact, and $D$ is not.
 
 % =====================================================================
 \section{The Riesz--Schauder theory}
@@ -487,7 +590,7 @@ $\lambda_k\to0$, as Schauder's theorem requires (for $1<p<\infty$;
 % =====================================================================
 
 For a square matrix $A$, the rank--nullity theorem gives
-$\dim\Ker A=n-\dim\Ran A$; in particular $A$ is injective iff it is
+$\dim\Ker A=n-\dim\Ran A$; in particular $A$ is injective if and only if it is
 surjective, and the equation $Ax=y$ is solvable exactly when $y$
 satisfies $\dim\Ker A$ independent linear conditions. In infinite
 dimension all of this fails for general bounded operators: on $\ell^2$
@@ -502,7 +605,7 @@ eigenvalue $1$.
 
 \begin{theorem}[Riesz]
 \label{compact-operators:thm:riesz}
-\leavevmode
+Let $K$ be a compact operator on a Banach space $X$, and $S=I-K$.
 \begin{enumerate}[label=(\roman*)]
   \item $\Ker S$ is finite-dimensional.
   \item $\Ran S$ is closed.
@@ -542,9 +645,8 @@ $N\cap\Ker S=\{0\}$, a contradiction.
 $S^n=(I-K)^n=I-K_n$ with
 $K_n=-\sum_{j=1}^n\binom nj(-K)^j$, and $K_n$ is compact, as a linear
 combination of the compact operators $K^j$
-(\cref{compact-operators:thm:properties}~(i), (ii)). So (i) and (ii)
-apply to every power: $\Ker S^n$ is finite-dimensional and $\Ran S^n$ is
-closed.
+(\cref{compact-operators:thm:properties}~(i), (ii)). So (ii)
+applies to every power: $\Ran S^n$ is closed.
 
 \emph{Injective implies surjective.} Suppose $S$ is injective but
 $X_1=S(X)\ne X$. Let $X_n=S^n(X)$, so that $X_{n+1}=S(X_n)\subseteq X_n$,
@@ -590,25 +692,31 @@ a bounded inverse (\cref{completeness-consequences:cor:inverse}).
   \item \emph{The theorem is about $I-K$, not about $K$.} For the compact
         diagonal operator $D$ on $\ell^2$ with entries $\frac1k$: $D$ is
         injective but not surjective, and $\Ran D$ is not closed
-        (\cref{completeness-consequences:ex:ill-posed}). All three
-        statements fail for $D$ itself.
+        (\cref{completeness-consequences:ex:ill-posed}). So (ii) and (iii)
+        fail for $D$ itself. Statement (i) fails for the compact operator $0$
+        on an infinite-dimensional space.
   \item \emph{Without compactness the alternative fails.} The right shift
-        is $R=I-K$ with $K=I-R$, which is not compact; $R$ is injective
-        and not surjective. Likewise $L=I-(I-L)$ is surjective and not
+        is $R=I-K$ with $K=I-R$; $R$ is injective
+        and not surjective, so by the theorem $I-R$ is not compact. Likewise
+        $L=I-(I-L)$ is surjective and not
         injective. And $0=I-I$ has an infinite-dimensional kernel when
         $\dim X=\infty$.
-  \item \emph{Where compactness enters.} Each time, a sequence of unit
-        vectors $x_n$ is produced whose images $Kx_n$ stay at mutual
-        distance at least $\frac12$; this is exactly what a compact
-        operator forbids.
+  \item \emph{Where compactness enters.} In (i) and (ii), a bounded sequence
+        has a subsequence whose images under $K$ converge. In (iii), the proof
+        by contradiction produces unit vectors $x_n$ whose images $Kx_n$ stay
+        at mutual distance at least $\frac12$, and a compact operator forbids
+        this.
 \end{itemize}
 \end{pitfall}
 
 \bookroom{7.2cm}
 \begin{theorem}[Rank--nullity for $I-K$]
 \label{compact-operators:thm:index}
-$\dim\Ker(I-K)=\operatorname{codim}\Ran(I-K)=\dim\Ker(I-K')$, and
-$\Ran(I-K)=\{y\in X:\phi(y)=0\text{ for all }\phi\in\Ker(I-K')\}$.
+Let $K$ be a compact operator on a Banach space $X$. Then
+\[
+  \dim\Ker(I-K)=\operatorname{codim}\Ran(I-K)=\dim\Ker(I-K')<\infty ,
+\]
+and $\Ran(I-K)=\{y\in X:\phi(y)=0\text{ for all }\phi\in\Ker(I-K')\}$.
 \end{theorem}
 
 \figureintro{\Cref{compact-operators:fig:structure} shows the structure of
@@ -655,7 +763,12 @@ solutions form an affine space of dimension $n$ (one solution plus
 $\Ker S$).
 \end{intuition}
 
-\begin{proof}
+\begin{proof}[Proof of \cref{compact-operators:thm:index}]
+The proof compares two numbers: Step~1 identifies the codimension of the range
+with $\dim\Ker S'$, Step~2 gives one inequality, and the same inequality for
+$K'$
+(with Step~3) gives the other.
+
 Let $S=I-K$, $n=\dim\Ker S$ and $m=\operatorname{codim}\Ran S$. By
 \cref{compact-operators:thm:riesz}, $n$ is finite and $\Ran S$ is closed.
 The adjoint is $S'=I-K'$, and $K'$ is compact
@@ -664,6 +777,7 @@ The adjoint is $S'=I-K'$, and $K'$ is compact
 space $\dual X$.
 
 \emph{Step 1: $m=\dim\Ker S'$, and $\Ran S$ is described by $\Ker S'$.}
+
 By \cref{hahn-banach:prop:ker-ran}, $\cl{\Ran S}={}^\perp(\Ker S')$ and
 $(\Ran S)^\perp=\Ker S'$. As $\Ran S$ is closed, the first identity is
 the last statement of the theorem:
@@ -674,17 +788,23 @@ the last statement of the theorem:
 For the dimensions, $\dual{(X/\Ran S)}$ is isomorphic to
 $(\Ran S)^\perp=\Ker S'$ (\cref{hahn-banach:thm:sub-quot}~(ii)). It
 remains to see that a normed space $E$ and its dual have the same
-dimension when one of them is finite-dimensional. If $\dim E=m<\infty$,
+dimension when one of them is finite-dimensional.
+
+If $\dim E=d<\infty$,
 the coordinate functionals of a basis form a basis of $\dual E$ (they
 are continuous by \cref{operators:prop:finite-dim}), so
-$\dim\dual E=m$. If $E$ is infinite-dimensional, then for each $k$ there
+$\dim\dual E=d$.
+
+If $E$ is infinite-dimensional, then for each $k$ there
 are $k$ linearly independent vectors $x_1,\dots,x_k$ in $E$ and
 functionals $\phi_1,\dots,\phi_k\in\dual E$ with
 $\phi_i(x_j)=\delta_{ij}$ (\cref{completeness-consequences:prop:finite});
 these functionals are linearly independent (apply
 $\sum_ic_i\phi_i=0$ to $x_j$ to get $c_j=0$), so $\dual E$ is
-infinite-dimensional. Applying this to $E=X/\Ran S$:
-$m=\dim\Ker S'$. Since $\Ker S'=\Ker(I-K')$ is finite-dimensional
+infinite-dimensional.
+
+Applying this to $E=X/\Ran S$, which is a normed space because $\Ran S$ is
+closed: $m=\dim\Ker S'$. Since $\Ker S'=\Ker(I-K')$ is finite-dimensional
 (\cref{compact-operators:thm:riesz}~(i) for $K'$), $m$ is finite.
 
 \emph{Step 2: $n\ge m$.} Suppose $n<m$. Choose a basis $x_1,\dots,x_n$ of
@@ -729,7 +849,9 @@ $(S'\psi)(x)=\psi(Sx)=0$.
 \emph{$\supseteq$.} Let $\phi\in(\Ker S)^\perp$. Define $\psi_0$ on
 $\Ran S$ by $\psi_0(Sx)=\phi(x)$; this is well defined, because
 $Sx=Sz$ implies $x-z\in\Ker S$ and so $\phi(x)=\phi(z)$, and $\psi_0$ is
-linear. It is bounded: by
+linear.
+
+The functional $\psi_0$ is bounded. As $\Ran S$ is closed, by
 \cref{completeness-consequences:thm:closed-range} there is $c>0$ with
 $\dist(x,\Ker S)\le c\norm{Sx}$ for all $x$. Given $x$, choose
 $z\in\Ker S$ with $\norm{x-z}\le2c\norm{Sx}$ (if $Sx=0$, take $z=x$;
@@ -780,7 +902,7 @@ $\Ran(I-K)$ is closed; hence $\Ran(I-K)=\Ker(I-K^*)^\perp$.
 \emph{The dimensions.} Let $\Phi\colon y\mapsto\inner\cdot y$ be the
 conjugate-linear isometry of $H$ onto $\dual H$ (Riesz--Fréchet). Then
 $\Phi K^*=K'\Phi$ (\cref{hilbert-operators:sec:adjoint}), so
-$\Phi(I-K^*)=(I-K')\Phi$. Consequently $(I-K^*)y=0$ iff
+$\Phi(I-K^*)=(I-K')\Phi$. Consequently $(I-K^*)y=0$ if and only if
 $(I-K')\Phi y=0$: the bijection $\Phi$ maps $\Ker(I-K^*)$ onto
 $\Ker(I-K')$. A conjugate-linear bijection maps linearly independent
 sets to linearly independent sets, so
@@ -793,8 +915,8 @@ $\dim\Ker(I-K^*)=\dim\Ker(I-K')$, which equals $\dim\Ker(I-K)$ by
 Let $K$ be a compact operator on a complex Banach space $X$. Every non-zero
 $\lambda\in\sigma(K)$ is an eigenvalue with finite-dimensional eigenspace; for
 each $\eps>0$ there are only finitely many eigenvalues with $\abs\lambda\ge
-\eps$; so $\sigma(K)$ is countable, and its only possible accumulation point
-is $0$. If $X$ is infinite-dimensional, $0\in\sigma(K)$.
+\eps$; so $\sigma(K)$ is finite or countable, and its only possible accumulation
+point is $0$. If $X$ is infinite-dimensional, $0\in\sigma(K)$.
 \end{theorem}
 
 \figureintro{\Cref{compact-operators:fig:spectrum} shows such a spectrum.}
@@ -829,7 +951,7 @@ can accumulate only at $0$.}
 \label{compact-operators:fig:spectrum}
 \end{minipage}\par\medskip
 
-\begin{proof}
+\begin{proof}[Proof of \cref{compact-operators:thm:spectrum}]
 \emph{Step 1: non-zero points of the spectrum are eigenvalues.} Let
 $\lambda\ne0$. Then $\lambda-K=\lambda(I-\lambda^{-1}K)$, and
 $\lambda^{-1}K$ is compact. By the Fredholm alternative
@@ -852,8 +974,10 @@ so $c_i(\lambda_n-\lambda_i)=0$ and hence $c_i=0$ for all $i<n$; then
 $u_n=0$, which is false.
 
 \emph{Step 3: finitely many eigenvalues outside each disc.} Suppose
-there were infinitely many distinct eigenvalues $\lambda_n$ with
-$\abs{\lambda_n}\ge\eps$, with eigenvectors $u_n$. By Step~2 the
+there were infinitely many eigenvalues of modulus at least $\eps$. Choose a
+sequence
+of distinct ones, $\lambda_1,\lambda_2,\dots$, with eigenvectors $u_n$. By
+Step~2 the
 subspaces $M_n=\spn\{u_1,\dots,u_n\}$ increase strictly; they are closed
 (finite-dimensional), $K(M_n)\subseteq M_n$, and
 $(\lambda_n-K)(M_n)\subseteq M_{n-1}$, because for
@@ -878,7 +1002,7 @@ subsequence, which contradicts the compactness of $K$.
 
 \emph{Step 4: countability and accumulation.} By Steps~1 and~3,
 $\sigma(K)\setminus\{0\}=\bigcup_{j\ge1}\{\lambda\in\sigma(K):
-\abs\lambda\ge\frac1j\}$ is a countable union of finite sets, hence
+\abs\lambda\ge\frac1j\}$ is a countable union of finite sets, hence finite or
 countable. A point $\lambda_0\ne0$ is not an accumulation point of
 $\sigma(K)$: the disc of radius $\frac12\abs{\lambda_0}$ about
 $\lambda_0$ lies in $\{\abs\lambda\ge\frac12\abs{\lambda_0}\}$, which
@@ -892,10 +1016,10 @@ finite-dimensional by Riesz's theorem.
 
 
 \paragraph{What can happen at $0$.} The theorem says nothing about the
-nature of the point $0$, and every case occurs on $\ell^2$ or
+nature of the point $0$. The following cases occur on $\ell^2$ or
 $\Cont[0,1]$.
 \begin{itemize}
-  \item The diagonal operator with entries $\frac1k$ has the eigenvalues
+  \item The diagonal operator $D$ with entries $\frac1k$ has the eigenvalues
         $\frac1k$, and $0\in\sigma(D)$ is not an eigenvalue
         (\cref{spectrum:ex:operators}~(a)).
   \item The diagonal operator with entries $1,0,\frac12,0,\frac13,0,
@@ -905,74 +1029,121 @@ $\Cont[0,1]$.
   \item The Volterra operator is compact with $\sigma(V)=\{0\}$ and no
         eigenvalue at all (\cref{spectrum:ex:operators}~(d)): a compact
         operator need not have any eigenvalue.
-  \item A finite-rank operator has finitely many eigenvalues.
+  \item A finite-rank operator has finitely many eigenvalues: an eigenvector
+        for a non-zero eigenvalue lies in the range, and eigenvectors for
+        distinct eigenvalues are linearly independent.
 \end{itemize}
 In the other direction, the theorem is a quick test for
-non-compactness: the shifts on $\ell^2$ have the closed unit disc as
+non-compactness: the shifts on complex $\ell^2$ have the closed unit disc as
 spectrum (\cref{spectrum:ex:operators}~(c)), an uncountable set, so they
 are not compact.
 
-\paragraph{Real scalars.}\label{compact-operators:par:real}
-For a compact operator on a real Banach space, the statements about
-eigenvalues still hold: every eigenspace $\Ker(\lambda-K)$, $\lambda\ne0$, is
-finite-dimensional, and for each $\eps>0$ only finitely many eigenvalues have
-$\abs\lambda\ge\eps$. Steps~2 and~3 of the proof above use for this only
-\cref{compact-operators:thm:riesz}~(i), the linear independence of
-eigenvectors, Riesz's lemma and compactness, none of which involves complex
-scalars.
+The proof used complex scalars only through the word ``spectrum''. What it says
+about eigenvalues holds for real scalars too, and \cref{ch:spectral-theorem}
+needs this.
+
+\begin{proposition}[Real scalars]
+\label{compact-operators:prop:real}%
+\label{compact-operators:par:real}
+Let $K$ be a compact operator on a real or complex Banach space $X$. For every
+scalar $\lambda\ne0$ the eigenspace $\Ker(\lambda-K)$ is finite-dimensional, and
+for each $\eps>0$ only finitely many eigenvalues of $K$ have
+$\abs\lambda\ge\eps$.
+\end{proposition}
+
+\begin{proof}
+As $\Ker(\lambda-K)=\Ker(I-\lambda^{-1}K)$ and $\lambda^{-1}K$ is compact, the
+first statement is \cref{compact-operators:thm:riesz}~(i). The second one is
+proved by Steps~2 and~3 of the proof of \cref{compact-operators:thm:spectrum}:
+they use only the linear independence of eigenvectors, Riesz's lemma and the
+compactness of $K$, which hold for both fields.
+\end{proof}
 
 % =====================================================================
 \section{Fredholm integral equations}
 \label{compact-operators:sec:integral}
 % =====================================================================
 
-For a continuous kernel $k$ on $[a,b]^2$ and $\mu\in\C$, the \emph{Fredholm
-equation of the second kind}
+For a continuous kernel $k$ on $[a,b]^2$ and a scalar $\mu\in\K$, the
+\emph{Fredholm equation of the second kind}
 \[
   f(s)-\mu\int_a^bk(s,t)f(t)\,dt=g(s)
 \]
-is $(I-\mu K)f=g$ with $K$ compact on $\Cont[a,b]$
-(\cref{compact-operators:prop:integral-hs}), and $\mu K$ is compact too.
-\Cref{compact-operators:thm:riesz,compact-operators:thm:index} applied to
-$\mu K$ give the classical \emph{Fredholm alternative}. Exactly one of
-the following holds.
-\begin{itemize}
-  \item The homogeneous equation ($g=0$) has only the solution $f=0$.
-        Then the equation has a unique solution for every
+is $(I-\mu K)f=g$, where the integral operator $K$ with kernel $k$ is compact on
+$\Cont[a,b]$ (\cref{compact-operators:prop:integral-hs}). The operator $\mu K$
+is
+compact too, and the results of the previous section apply to it.
+
+\begin{corollary}[Fredholm alternative for integral equations]
+\label{compact-operators:cor:integral-alternative}
+Let $k$ be continuous on $[a,b]^2$, $K$ the integral operator with kernel $k$ on
+$\Cont[a,b]$, and $\mu\in\K$. Exactly one of the following holds.
+\begin{enumerate}
+  \item The homogeneous equation $f-\mu Kf=0$ has only the solution $f=0$.
+        Then the equation $f-\mu Kf=g$ has a unique solution for every
         $g\in\Cont[a,b]$, and the solution depends continuously on $g$:
         $\norm f_\infty\le\norm{(I-\mu K)^{-1}}\norm g_\infty$.
   \item The homogeneous equation has a finite number $n\ge1$ of linearly
-        independent solutions. Then the equation is solvable iff $g$
-        satisfies $n$ independent linear conditions, given by the
-        solutions of the adjoint homogeneous equation; and when $g$
-        satisfies them, the solutions form an affine space of dimension
-        $n$.
-\end{itemize}
-The second case occurs iff $f=\mu Kf$ for some $f\ne0$, that is iff
-$\mu\ne0$ and $\frac1\mu$ is an eigenvalue of $K$. By
-\cref{compact-operators:thm:spectrum} the non-zero eigenvalues of $K$
-form a finite set or a sequence tending to $0$; so the exceptional
-values of $\mu$ form a finite set or a sequence tending to infinity in
-absolute value. On $L^2[a,b]$, where $K$ is compact as well
-(\cref{ch:spectral-theorem}), the adjoint of $\mu K$ is the integral
-operator with kernel $\overline{\mu k(t,s)}$, and the solvability
-condition is that $g$ be orthogonal to the solutions of the adjoint
-homogeneous equation
+        independent solutions. Then the equation $f-\mu Kf=g$ is solvable if and
+        only if $g$ satisfies $n$ independent linear conditions
+        $\phi_1(g)=\dots=\phi_n(g)=0$, where $\phi_1,\dots,\phi_n$ is a basis of
+        $\Ker(I-\mu K')$; and when $g$
+        satisfies them, the solutions form an affine space of dimension $n$.
+\end{enumerate}
+The second case occurs if and only if $\mu\ne0$ and $\frac1\mu$ is an eigenvalue
+of $K$. The exceptional values of $\mu$ form a finite set (possibly empty) or a
+sequence tending to infinity in absolute value.
+\end{corollary}
+
+\begin{proof}
+Let $n=\dim\Ker(I-\mu K)$, a finite number
+(\cref{compact-operators:thm:riesz}~(i)).
+
+If $n=0$, then $I-\mu K$ is injective, hence invertible
+(\cref{compact-operators:thm:riesz}~(iii)), and $f=(I-\mu K)^{-1}g$: this is
+case (i).
+
+If $n\ge1$, then \cref{compact-operators:thm:index} says that
+$\Ker(I-\mu K')$ has dimension $n$ and that $g\in\Ran(I-\mu K)$ if and only if
+$\phi(g)=0$ for all $\phi\in\Ker(I-\mu K')$. If $f_0$ is a solution, the set of
+all solutions is $f_0+\Ker(I-\mu K)$, of dimension $n$: this is case (ii).
+
+Case (ii) means that $f=\mu Kf$ for some $f\ne0$. Then $\mu\ne0$ and
+$Kf=\frac1\mu f$; conversely, if $Kf=\frac1\mu f$, then $f=\mu Kf$. By
+\cref{compact-operators:prop:real}, for every $r>0$ only finitely many
+eigenvalues of $K$ have $\abs{1/\mu}\ge\frac1r$, that is, only finitely many
+exceptional $\mu$ have $\abs\mu\le r$. This gives the last statement.
+\end{proof}
+
+On $L^2[a,b]$, where $K$ is compact as well (\cref{ch:spectral-theorem}), the
+adjoint of $\mu K$ is the integral operator with kernel
+$\overline{\mu k(t,s)}$. There the solvability condition is that $g$ be
+orthogonal to the solutions of the adjoint homogeneous equation
 (\cref{compact-operators:cor:hilbert-alternative}).
 
 \begin{example}[A degenerate kernel]
 \label{compact-operators:ex:degenerate}
-Let $k(s,t)=st$ on $[0,1]^2$. A solution of $f(s)-\mu s\int_0^1tf(t)\,dt=g(s)$
-has the form $f=g+\mu cs$ with $c=\int_0^1tf(t)\,dt$; multiplying by $s$ and
-integrating, $c=\int_0^1tg+\frac\mu3c$. If
-$\mu\ne3$, $c=\frac{3}{3-\mu}\int_0^1tg$
-and the solution is unique; conversely, with this $c$, $f=g+\mu cs$ has
-$\int_0^1tf=\int_0^1tg+\frac\mu3c=c$, so it is a solution. If $\mu=3$, the
-equation is solvable iff
-$\int_0^1tg(t)\,dt=0$, that is iff $g$ is orthogonal to the solution $s$ of the
-homogeneous (here self-adjoint) equation; the solutions then form the line
-$g+\K s$. The only non-zero eigenvalue of
-$K$ is $\frac13$, with eigenfunction $s$.
+Let $k(s,t)=st$ on $[0,1]^2$. A solution $f$ of
+$f(s)-\mu s\int_0^1tf(t)\,dt=g(s)$ has the form
+\[
+  f(s)=g(s)+\mu cs\qquad\text{with }c=\int_0^1tf(t)\,dt .
+\]
+Multiplying by $s$ and integrating, $c=\int_0^1tg(t)\,dt+\frac\mu3c$.
+Conversely,
+if a number $c$ satisfies this equation, the function $f(s)=g(s)+\mu cs$ has
+$\int_0^1tf(t)\,dt=\int_0^1tg(t)\,dt+\frac\mu3c=c$, so $f$ is a solution.
+
+If $\mu\ne3$, the only such number is $c=\frac{3}{3-\mu}\int_0^1tg(t)\,dt$: the
+solution exists and is unique.
+
+If $\mu=3$, the equation for $c$ reads $0=\int_0^1tg(t)\,dt$. So the integral
+equation is solvable if and only if $\int_0^1tg(t)\,dt=0$, that is, if and only
+if $g$ is orthogonal in $L^2[0,1]$ to the solution $s\mapsto s$ of the
+homogeneous (here self-adjoint) equation. Then every number $c$ is allowed, and
+the solutions are the functions $s\mapsto g(s)+\alpha s$, $\alpha\in\K$.
+
+So the only non-zero eigenvalue of $K$ is $\frac13$, with eigenfunction
+$s\mapsto s$.
 \end{example}
 
 \begin{example*}[The Fredholm alternative for the kernel $st$]
@@ -997,42 +1168,80 @@ $\int_0^1tf(t)\,dt=0+\frac\alpha3$, and
 $f(s)-3s\cdot\frac\alpha3=2-3s$.
 \end{example*}
 
-\paragraph{Fredholm operators.} An operator $T\in\Lin(X,Y)$ between Banach
+The operators for which the two dimensions of \cref{compact-operators:thm:index}
+make sense have a name.
+
+\begin{definition}[Fredholm operator, index]
+\label{compact-operators:def:fredholm}
+An operator $T\in\Lin(X,Y)$ between Banach
 spaces is \emph{Fredholm} if $\Ker T$ is finite-dimensional and $\Ran T$ has
-finite codimension. Then $\Ran T$ is closed: if $F$ is a finite-dimensional
-subspace with $Y=\Ran T\oplus F$, the map $([x],f)\mapsto Tx+f$ from the
-Banach space $X/\Ker T\times F$ (\cref{normed-spaces:thm:quotient}; norm
-$\norm{[x]}+\norm f$) onto $Y$ is a bounded bijection, hence an
-isomorphism (\cref{completeness-consequences:cor:inverse}), and it maps the
-closed subspace $X/\Ker T\times\{0\}$ onto $\Ran T$. The \emph{index} of
-a Fredholm operator $T$ is
+finite codimension in $Y$. Its \emph{index} is
 $\operatorname{ind}T=\dim\Ker T-\operatorname{codim}\Ran T$.
-\Cref{compact-operators:thm:index} says that $I-K$ is Fredholm of index $0$.
-More generally, the index is invariant under compact perturbations and
-continuous deformations through Fredholm operators (Jacob \& Evans,
-Theorem~7.22, with Atkinson's theorem, their
-Theorem~7.23). The right shift on $\ell^2$ has kernel $\{0\}$ and range
+\end{definition}
+
+\begin{proposition}[The range of a Fredholm operator]
+\label{compact-operators:prop:fredholm-range}
+Let $X$, $Y$ be Banach spaces. If the range of $T\in\Lin(X,Y)$ has finite
+codimension, then $\Ran T$ is closed. In particular Fredholm operators have
+closed range.
+\end{proposition}
+
+\begin{proof}
+Choose a finite-dimensional
+subspace $F$ with $Y=\Ran T\oplus F$. The product $(X/\Ker T)\times F$, with the
+norm $\norm{[x]}+\norm f$, is a Banach space
+(\cref{normed-spaces:thm:quotient}).
+The map
+\[
+  \Theta\colon(X/\Ker T)\times F\to Y,\qquad\Theta([x],f)=Tx+f ,
+\]
+is well defined and linear, and bounded, since $\norm{Tx}\le\norm T\norm{x-z}$
+for every $z\in\Ker T$ gives $\norm{Tx}\le\norm T\norm{[x]}$. $\Theta$ is onto,
+and injective: if $Tx+f=0$, then $f=-Tx\in\Ran T\cap F=\{0\}$, so $f=0$, $Tx=0$
+and $[x]=0$.
+
+Therefore, by the bounded inverse theorem
+(\cref{completeness-consequences:cor:inverse}), $\Theta$ is an isomorphism. It
+maps the closed subspace $(X/\Ker T)\times\{0\}$ onto $\Ran T$; hence $\Ran T$
+is
+closed.
+\end{proof}
+
+\Cref{compact-operators:thm:index} says that $I-K$ is Fredholm of index $0$; an
+invertible operator has index $0$ too.
+
+On $\ell^2$, the right shift has kernel $\{0\}$ and range
 $\{x:x_1=0\}$, of codimension $1$, so it is Fredholm of index $0-1=-1$;
 the left shift has kernel $\spn\{e_1\}$ and is onto, so its index is
-$1-0=+1$. Since an invertible operator has index $0$, neither shift is a
+$1-0=+1$.
+
+More generally, the index does not change along a continuous path of Fredholm
+operators, and if $T$ is Fredholm and $K$ is compact, $T+K$ is Fredholm with the
+same index (quoted: Jacob \& Evans, Theorem~7.22 and Corollary~7.40, applied to
+the path $T+tK$, $0\le t\le1$). So neither shift is a
 compact perturbation of an invertible operator. The Atiyah--Singer index
-theorem computes indices of differential operators from topological data.
+theorem computes the index of elliptic differential operators on compact
+manifolds from topological data.
 
 \begin{mlthread}[Low rank and ill-posedness]
 Compactness has two faces in machine learning. Since compact operators on
 Hilbert spaces are limits of finite-rank operators, kernel integral
 operators and covariance operators can be replaced by low-rank
-approximations with small error: this is the justification for Nyström
-methods, random features and principal component truncations, and the
+approximations with small error. This is why Nyström
+methods and principal component truncations can work, and the
 rate at which the eigenvalues decay (\cref{ch:spectral-theorem}) controls the
-rank needed for a given accuracy. The other face is ill-posedness: a compact
+rank needed for a given accuracy.
+
+The other face is ill-posedness: a compact
 operator on an infinite-dimensional space is never bounded below, so
 recovering $f$ from $Kf$ (deconvolution, tomography, learning a function from
 its smoothed or sampled values) amplifies noise without bound, and must be
-regularised. Neural operators that learn solution maps of differential
-equations typically represent them as compositions of integral operators,
-truncated to a finite number of Fourier or eigenfunction modes, which is a
-finite-rank approximation in exactly this sense.
+regularised.
+
+Fourier neural operators (Z.~Li et al., ICLR 2021), which learn solution maps
+of differential equations, alternate integral operators with pointwise maps.
+Each integral operator is a convolution truncated to a finite number of Fourier
+modes, that is, an operator of finite rank.
 \end{mlthread}
 
 % =====================================================================
@@ -1063,15 +1272,20 @@ theory).
 \begin{chaptersummary}
 \begin{itemize}
   \item Compact operators map bounded sequences to sequences with convergent
-        subsequences; they form a closed two-sided ideal and map weakly
+        subsequences. On a Banach space they form a closed two-sided ideal of
+        the bounded operators; they map weakly
         convergent sequences to norm convergent ones.
   \item On Hilbert spaces, compact means norm limit of finite-rank
-        operators; $T$ is compact iff $T'$ is (Schauder).
-  \item For $K$ compact, $I-K$ has finite-dimensional kernel and closed range,
-        and is injective iff surjective; $\dim\Ker(I-K)=\operatorname{codim}
+        operators; between Banach spaces, $T$ is compact if and only if $T'$ is
+        (Schauder).
+  \item For $K$ compact on a Banach space, $I-K$ has finite-dimensional kernel
+  and closed range,
+        and is injective if and only if surjective;
+        $\dim\Ker(I-K)=\operatorname{codim}
         \Ran(I-K)=\dim\Ker(I-K')$.
-  \item The non-zero spectrum of a compact operator consists of eigenvalues
-        of finite multiplicity accumulating only at $0$.
+  \item On a complex Banach space, the non-zero spectrum of a compact operator
+        consists of eigenvalues of finite multiplicity, which can accumulate
+        only at $0$.
   \item Fredholm integral equations with continuous kernels obey the
         Fredholm alternative.
 \end{itemize}
@@ -1090,7 +1304,8 @@ its range is not closed.
 
 \begin{exercise}[Non-compact operators]
 \label{compact-operators:exr:not-compact}
-Show that the shifts on $\ell^p$ are not compact, and that $M_\varphi$ on
+Show that the shifts on $\ell^p$, $1\le p\le\infty$, are not compact, and that
+the multiplication $M_\varphi f=\varphi f$ by a continuous function $\varphi$ on
 $\Cont[0,1]$ is compact only for $\varphi=0$.
 \end{exercise}
 
@@ -1102,7 +1317,7 @@ closed, then $K$ has finite rank.
 
 \begin{exercise}[Weak to norm]
 \label{compact-operators:exr:reflexive}
-Let $X$ be reflexive and $T\in\Lin(X,Y)$
+Let $X$ be a reflexive Banach space, $Y$ a normed space and $T\in\Lin(X,Y)$
 such that $x_n\rightharpoonup x$ implies
 $Tx_n\to Tx$. Show that $T$ is compact.
 \end{exercise}
@@ -1112,7 +1327,7 @@ $Tx_n\to Tx$. Show that $T$ is compact.
 Let $K$ be compact on a Hilbert space $H$ and $\lambda\ne0$. Show that
 $\lambda$ is an eigenvalue of $K$ if and only if $\overline\lambda$ is an
 eigenvalue of $K^*$, with eigenspaces of the same dimension, and that
-$(\lambda-K)x=y$ is solvable iff $y\perp\Ker(\overline\lambda-K^*)$.
+$(\lambda-K)x=y$ is solvable if and only if $y\perp\Ker(\overline\lambda-K^*)$.
 \end{exercise}
 
 \begin{exercise}[Another degenerate kernel]
