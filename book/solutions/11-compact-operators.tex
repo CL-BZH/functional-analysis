@@ -3,114 +3,178 @@
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:diagonal}
-$D-D_n$ is diagonal with entries $0,\dots,0,2^{-n-1},2^{-n-2},\dots$, so
+\emph{The norm.} $D-D_n$ is the diagonal operator with entries
+$0,\dots,0,2^{-n-1},2^{-n-2},\dots$, so
 $\norm{D-D_n}=\sup_{k>n}2^{-k}=2^{-n-1}$
-(Example~\ref*{book-operators:ex:diagonal}). If $Dx=0$, then $2^{-k}x_k=0$
-for all $k$, so $x=0$. The range contains $D(2^ke_k)=e_k$ for every $k$,
-hence $c_{00}$, which is dense in $\ell^2$
-(Corollary~\ref*{book-normed-spaces:cor:c00-dense}). If $\Ran D$ were closed,
-it would be a Banach space and $D\colon\ell^2\to\Ran D$ a bounded bijection,
-with bounded inverse
-(Corollary~\ref*{book-completeness-consequences:cor:inverse});
-but $\norm{De_k}=2^{-k}\to0$ with $\norm{e_k}=1$, so $D$ is not bounded
-below: a contradiction.
+(Example~\ref*{book-operators:ex:diagonal}).
+
+\emph{$D$ is injective.} If $Dx=0$, then $2^{-k}x_k=0$ for all $k$, so $x=0$.
+
+\emph{The range is dense.} For every $k$, $D(2^ke_k)=e_k$; so the range contains
+$c_{00}$, which is dense in $\ell^2$
+(Corollary~\ref*{book-normed-spaces:cor:c00-dense}).
+
+\emph{The range is not closed.} Suppose that $\Ran D$ is closed. Then $\Ran D$
+is
+a Banach space and $D\colon\ell^2\to\Ran D$ is a bounded bijection between
+Banach
+spaces; therefore its inverse is bounded
+(Corollary~\ref*{book-completeness-consequences:cor:inverse}), and
+\[
+  1=\norm{e_k}=\norm{D^{-1}De_k}\le\norm{D^{-1}}\norm{De_k}
+  =2^{-k}\norm{D^{-1}}\qquad\text{for all }k .
+\]
+This is false for large $k$. So $\Ran D$ is not closed. (A vector of the closure
+that is not in the range: $y=(2^{-k})_k=Dx$ would need $x=(1,1,1,\dots)$, which
+is not in $\ell^2$.)
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:not-compact}
-$Re_k=e_{k+1}$ and $Le_{k+1}=e_k$, and $\norm{e_j-e_k}_p=2^{1/p}$ for $j\ne k$
-($\norm{e_j-e_k}_\infty=1$). So the images under $R$ of the bounded sequence
-$(e_k)_{k\ge1}$, and the images under $L$ of the bounded sequence
-$(e_{k+1})_{k\ge1}$, are sequences whose terms are at mutual distance at
-least $1$: no subsequence is Cauchy, hence none converges. By
-Lemma~\ref*{book-compact-operators:lem:sequential}, $R$ and $L$ are not
-compact.
-
-$M_0=0$ is compact. If $\varphi\ne0$, choose $t_0$ with
-$\varphi(t_0)\ne0$ and let $\delta=\frac12\abs{\varphi(t_0)}$; by
-continuity there is a non-trivial interval $I$ with
-$\abs\varphi\ge\delta$ on $I$. Choose points $t_1<t_2<\cdots$ in $I$ and
-continuous ``tent'' functions $f_n$ with $0\le f_n\le1$, $f_n(t_n)=1$,
-and $f_n=0$ outside a small interval around $t_n$, these intervals being
-pairwise disjoint. Then $\norm{f_n}_\infty=1$, and for $n\ne m$,
-evaluating at $t_n$, where $f_m(t_n)=0$,
+(a) Let $R$ be the right shift and $L$ the left shift on $\ell^p$, and $D$ the
+diagonal operator with entries $\alpha_k$. Then
 \[
-  \norm{\varphi f_n-\varphi f_m}_\infty\ge\abs{\varphi(t_n)f_n(t_n)}
+  RDx=R(\alpha_1x_1,\alpha_2x_2,\dots)=(0,\alpha_1x_1,\alpha_2x_2,\dots)=Tx .
+\]
+As $LRx=x$ for all $x$, $LT=LRD=D$. So each of the operators $T$ and $D$ is a
+product of the other one with a bounded operator.
+
+If $\alpha_k\to0$, then $D$ is compact
+(Example~\ref*{book-compact-operators:ex:compact}~(a)); therefore $T=RD$ is
+compact (Theorem~\ref*{book-compact-operators:thm:properties}~(ii)).
+
+If $T$ is compact, then $D=LT$ is compact by the same theorem; therefore, by the
+example, $\alpha_k\to0$.
+
+For instance the weights $\alpha_k=\frac1k$ give a compact operator, and the
+weights $\alpha_k=1$ give the right shift, which is not compact.
+
+(b) $M_0=0$ is compact. Let $\varphi\ne0$. We construct functions $f_n$ of norm
+$1$ whose images stay far from each other.
+
+Choose $t_0$ with $\varphi(t_0)\ne0$ and let $\delta=\frac12\abs{\varphi(t_0)}$.
+By continuity there is an interval $I\subseteq[0,1]$ of positive length with
+$\abs\varphi\ge\delta$ on $I$.
+
+Choose points $t_1<t_2<\cdots$ in $I$ and, around them, pairwise disjoint
+intervals $I_n\subseteq I$. Let $f_n$ be a continuous ``tent'' function with
+$0\le f_n\le1$, $f_n(t_n)=1$ and $f_n=0$ outside $I_n$. Then
+$\norm{f_n}_\infty=1$.
+
+For $n\ne m$ we evaluate at $t_n$, where $f_n(t_n)=1$ and $f_m(t_n)=0$:
+\[
+  \norm{\varphi f_n-\varphi f_m}_\infty
+  \ge\abs{\varphi(t_n)f_n(t_n)-\varphi(t_n)f_m(t_n)}
   =\abs{\varphi(t_n)}\ge\delta .
 \]
-The bounded sequence $(f_n)$ has an image without Cauchy subsequence. So
-$M_\varphi$ is not compact.
+So no subsequence of $(M_\varphi f_n)$ is Cauchy, although $(f_n)$ is bounded;
+therefore, by Lemma~\ref*{book-compact-operators:lem:sequential}, $M_\varphi$ is
+not compact.
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:closed-range}
-If $\Ran K$ is closed, it is a Banach space and $K\colon X\to\Ran K$ is a
-bounded surjection between Banach spaces. By the open mapping theorem
-(Theorem~\ref*{book-completeness-consequences:thm:open}), $K(B_X)$
-contains a closed ball $\delta B$ of $\Ran K$, where $B$ is the closed
-unit ball of $\Ran K$ and $\delta>0$. The set $K(B_X)$ is relatively
-compact in $Y$, and its closure lies in the closed set $\Ran K$; so the
-closed subset $\delta B$ of this compact closure is compact. Hence
-$B=\delta^{-1}(\delta B)$ is compact, and $\Ran K$ is
-finite-dimensional by Riesz's theorem
-(Theorem~\ref*{book-normed-spaces:thm:finite-dim}~(iii)).
+We show that the closed unit ball $B$ of $\Ran K$ is compact.
+
+Let $\Ran K$ be closed. Then $\Ran K$ is a Banach space and
+$K\colon X\to\Ran K$ is a bounded surjection between Banach spaces. By the open
+mapping theorem (Theorem~\ref*{book-completeness-consequences:thm:open}),
+$K(B_X)$ contains an open ball about $0$ in $\Ran K$, hence also the closed ball
+$\delta B$ for some smaller $\delta>0$.
+
+As $K$ is compact, the closure of $K(B_X)$ in $Y$ is compact. The set
+$\delta B$ is closed in $Y$, because $\Ran K$ is closed, and it is contained in
+this compact closure; so $\delta B$ is compact. The map $y\mapsto\delta^{-1}y$
+is
+continuous and maps $\delta B$ onto $B$; hence $B$ is compact.
+
+Therefore, by Riesz's theorem
+(Theorem~\ref*{book-normed-spaces:thm:finite-dim}~(iii)), $\Ran K$ is
+finite-dimensional: $K$ has finite rank.
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:reflexive}
-Let $(x_n)$ be bounded. By
-Theorem~\ref*{book-weak-topologies:thm:reflexive-compact}~(iii), a subsequence
-$(x_{n_k})$ converges weakly to some $x\in X$. By hypothesis
-$Tx_{n_k}\to Tx$ in norm. So every bounded sequence has a subsequence
-along which its image converges; by
-Lemma~\ref*{book-compact-operators:lem:sequential}, $T$ is compact.
+Let $(x_n)$ be a bounded sequence in $X$. As $X$ is reflexive, a subsequence
+$(x_{n_k})$ converges weakly to some $x\in X$
+(Theorem~\ref*{book-weak-topologies:thm:reflexive-compact}~(iii)). By hypothesis
+$Tx_{n_k}\to Tx$ in norm.
+
+So every bounded sequence has a subsequence along which its image converges;
+therefore, by Lemma~\ref*{book-compact-operators:lem:sequential}, $T$ is
+compact.
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:hilbert-alternative}
-Write $L$ for the operator $\lambda^{-1}K$ (in this solution $L$ is not
-the left shift). Then $\lambda-K=\lambda(I-L)$ with $L$ compact, and
-$L^*=\overline\lambda^{-1}K^*$, so
-$\overline\lambda-K^*=\overline\lambda(I-L^*)$.
-Hence $\Ker(\lambda-K)=\Ker(I-L)$, $\Ran(\lambda-K)=\Ran(I-L)$ and
-$\Ker(\overline\lambda-K^*)=\Ker(I-L^*)$. By
-Corollary~\ref*{book-compact-operators:cor:hilbert-alternative} applied to $L$,
-$\dim\Ker(\lambda-K)=\dim\Ker(\overline\lambda-K^*)$, so one is non-zero if and
-only if
-the other is: $\lambda$ is an eigenvalue of $K$ if and only if
-$\overline\lambda$ is
-an eigenvalue of $K^*$, and the eigenspaces have the same dimension. The
-same corollary gives $\Ran(\lambda-K)=\Ker(\overline\lambda-K^*)^\perp$;
-that is, $(\lambda-K)x=y$ has a solution if and only if
+Let $A=\lambda^{-1}K$, a compact operator. Then $\lambda-K=\lambda(I-A)$. As
+$A^*=\overline\lambda^{\,-1}K^*$, also
+$\overline\lambda-K^*=\overline\lambda(I-A^*)$. A factor different from $0$
+changes neither a kernel nor a range; hence
+\[
+  \Ker(\lambda-K)=\Ker(I-A),\quad \Ran(\lambda-K)=\Ran(I-A),\quad
+  \Ker(\overline\lambda-K^*)=\Ker(I-A^*) .
+\]
+\emph{Eigenvalues.} By
+Corollary~\ref*{book-compact-operators:cor:hilbert-alternative} applied to $A$,
+$\dim\Ker(\lambda-K)=\dim\Ker(\overline\lambda-K^*)$. So one of these kernels is
+different from $\{0\}$ if and only if the other one is: $\lambda$ is an
+eigenvalue of $K$ if and only if $\overline\lambda$ is an eigenvalue of $K^*$,
+and the eigenspaces have the same dimension.
+
+\emph{Solvability.} The same corollary gives
+$\Ran(\lambda-K)=\Ker(\overline\lambda-K^*)^\perp$. In other words,
+$(\lambda-K)x=y$ has a solution if and only if
 $y\perp\Ker(\overline\lambda-K^*)$.
 
 % ---------------------------------------------------------------------
 \solution{compact-operators:exr:degenerate}
-Since $\int_0^1(1+st)f(t)\,dt=\int_0^1f+s\int_0^1tf(t)\,dt$, a solution
-has the form $f=g+\mu(a+bs)$ with $a=\int_0^1f$ and
-$b=\int_0^1tf(t)\,dt$. Integrating $f=g+\mu(a+bs)$ against $1$ and
-against $t$ gives $a=\int_0^1g+\mu(a+\frac b2)$ and
-$b=\int_0^1tg+\mu(\frac a2+\frac b3)$, that is
+\emph{Two unknown numbers.} Since
+$\int_0^1(1+st)f(t)\,dt=\int_0^1f(t)\,dt+s\int_0^1tf(t)\,dt$, a solution
+has the form
 \[
-  (1-\mu)a-\tfrac\mu2b=\int_0^1g,\qquad
-  -\tfrac\mu2a+\bigl(1-\tfrac\mu3\bigr)b=\int_0^1tg(t)\,dt .
+  f(s)=g(s)+\mu(a+bs)\qquad\text{with}\qquad
+  a=\int_0^1f(t)\,dt,\quad b=\int_0^1tf(t)\,dt .
 \]
-Conversely, if $(a,b)$ solves this system, $f=g+\mu(a+bs)$ has $\int f=a$ and
-$\int tf=b$, hence solves the equation. The determinant is
-$(1-\mu)(1-\frac\mu3)-\frac{\mu^2}4=1-\frac43\mu+\frac{\mu^2}{12}$,
-which vanishes
-if and only if $\mu^2-16\mu+12=0$, that is $\mu=8\pm2\sqrt{13}$.
+Let $g_0=\int_0^1g(t)\,dt$ and $g_1=\int_0^1tg(t)\,dt$. Integrating the formula
+for $f$ against $1$ and against $t$,
+\[
+  a=g_0+\mu\Bigl(a+\frac b2\Bigr),\qquad
+  b=g_1+\mu\Bigl(\frac a2+\frac b3\Bigr),
+\]
+that is
+\[
+  (1-\mu)a-\tfrac\mu2b=g_0,\qquad
+  -\tfrac\mu2a+\bigl(1-\tfrac\mu3\bigr)b=g_1 .
+\]
+Conversely, if $(a,b)$ solves this system, then $f(s)=g(s)+\mu(a+bs)$ has
+$\int_0^1f(t)\,dt=a$ and $\int_0^1tf(t)\,dt=b$, hence solves the equation.
 
-For the other values of $\mu$, let $\Delta$ be this determinant,
-$g_0=\int_0^1g(t)\,dt$ and $g_1=\int_0^1tg(t)\,dt$. By Cramer's rule the system
-has
-the unique solution
+\emph{The determinant} of the system is
+\[
+  \Delta=(1-\mu)\Bigl(1-\frac\mu3\Bigr)-\frac{\mu^2}4
+  =1-\frac43\mu+\frac{\mu^2}{3}-\frac{\mu^2}4
+  =1-\frac43\mu+\frac{\mu^2}{12} .
+\]
+It vanishes if and only if $\mu^2-16\mu+12=0$, that is
+$\mu=8\pm\sqrt{64-12}=8\pm2\sqrt{13}$, about $0.789$ and $15.21$.
+
+\emph{If $\mu\ne8\pm2\sqrt{13}$,} by Cramer's rule the system has the unique
+solution
 \[
   a=\frac{(1-\frac\mu3)g_0+\frac\mu2g_1}\Delta,\qquad
   b=\frac{\frac\mu2g_0+(1-\mu)g_1}\Delta ,
 \]
 so for every $g$ the equation has the unique solution $f(s)=g(s)+\mu(a+bs)$.
 
-For $\mu=8\pm2\sqrt{13}$ the
-homogeneous equation has non-zero solutions (a non-zero solution $(a,b)$ of the
-system with $g=0$ gives $f=\mu(a+bs)\ne0$, since $\mu\ne0$). These two values
-are the inverses of the
-eigenvalues $\frac{4\pm\sqrt{13}}6$ of the matrix
-$\begin{bsmallmatrix}1&1/2\\1/2&1/3\end{bsmallmatrix}$ of $K$ on
-$\spn\{1,s\}$.
+\emph{If $\mu=8\pm2\sqrt{13}$,} the system with $g_0=g_1=0$ has a solution
+$(a,b)\ne(0,0)$, and $f(s)=\mu(a+bs)$ is a non-zero solution of the homogeneous
+equation, since $\mu\ne0$. So the solution is not unique for these two values.
+
+\emph{Check.} The exceptional values of $\mu$ are the inverses of the non-zero
+eigenvalues of $K$. The range of $K$ is the span of the functions $1$ and
+$s\mapsto s$. $K$ maps the
+first one to $s\mapsto1+\frac12s$ and the second one to
+$s\mapsto\frac12+\frac13s$; so on this span $K$ has the matrix
+$\begin{bsmallmatrix}1&1/2\\1/2&1/3\end{bsmallmatrix}$. Its characteristic
+polynomial is $\kappa^2-\frac43\kappa+\frac1{12}$, with the roots
+$\kappa=\frac{4\pm\sqrt{13}}6$, and
+\[
+  \frac6{4\pm\sqrt{13}}=\frac{6(4\mp\sqrt{13})}{16-13}=8\mp2\sqrt{13} .
+\]
