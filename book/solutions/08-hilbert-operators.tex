@@ -6,14 +6,15 @@
 By Example~\ref*{book-hilbert-operators:ex:adjoints}~(d), $K^*$ has kernel
 $k^*(s,t)=\overline{k(t,s)}$.
 
-$K$ is self-adjoint iff $k(s,t)=\overline{k(t,s)}$ for all $s$, $t$. The
+The operator $K$ is self-adjoint if and only if $k(s,t)=\overline{k(t,s)}$ for
+all $s$, $t$. The
 condition is sufficient by the formula. Conversely, if $K=K^*$, the
 continuous kernel $h=k-k^*$ defines the zero operator, so
 $\int\!\!\int h(s,t)f(t)\overline{g(s)}=0$ for all continuous $f$, $g$. Linear
 combinations of products $\overline{g(s)}f(t)$ are dense in $\Cont([a,b]^2)$ by
 Stone--Weierstrass (\topobook{}, Chapter~22), so $\int\!\!\int h\varphi=0$
-for every continuous $\varphi$, in particular for $\varphi=\overline h$; hence
-$h=0$.
+for every continuous $\varphi$. For $\varphi=\overline h$ this reads
+$\int\!\!\int\abs h^2=0$; as $h$ is continuous, $h=0$.
 
 The example allows bounded measurable kernels, so it applies to the Volterra
 operator, with kernel $\ind_{t\le s}$:
@@ -22,23 +23,29 @@ $(V^*g)(t)=\int_t^bg(s)\,ds$.
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:multiplication}
 $\norm{\varphi f}_2^2=\int\abs\varphi^2\abs f^2\le\norm\varphi_\infty^2
-\norm f_2^2$. Conversely, for $0<\eps<\norm\varphi_\infty$, the set
+\norm f_2^2$, so $\norm{M_\varphi}\le\norm\varphi_\infty$. If
+$\norm\varphi_\infty=0$, this is an equality. Otherwise, for $0<\eps<\norm\varphi_\infty$, the set
 $E=\{\abs\varphi>\norm\varphi_\infty-\eps\}$ has positive measure; as $\mu$ is
 $\sigma$-finite, $E$ contains a set $F$ with $0<\mu(F)<\infty$. For
 $f=\ind_F$, $\norm{\varphi f}_2^2\ge(\norm\varphi_\infty-\eps)^2\norm f_2^2$.
-So $\norm{M_\varphi}=\norm\varphi_\infty$.
+As $\norm f_2^2=\mu(F)>0$, this gives
+$\norm{M_\varphi}\ge\norm\varphi_\infty-\eps$ for every such $\eps$; hence
+$\norm{M_\varphi}=\norm\varphi_\infty$.
 
 Since $M_\varphi^*=M_{\overline\varphi}$, $M_\varphi M_\psi=M_{\varphi\psi}$ and
 $\norm{M_\chi}=\norm\chi_\infty$:
 \begin{itemize}
-  \item $M_\varphi=M_\varphi^*$ iff $\norm{\varphi-\overline\varphi}_\infty=0$
-        iff $\varphi$ is real almost everywhere;
-  \item $M_\varphi^*M_\varphi=M_\varphi M_\varphi^*=M_{\abs\varphi^2}=I$ iff
-        $\norm{\abs\varphi^2-1}_\infty=0$ iff $\abs\varphi=1$ almost
+  \item $M_\varphi=M_\varphi^*$ if and only if
+        $\norm{\varphi-\overline\varphi}_\infty=0$, that is, $\varphi$ is real
+        almost everywhere;
+  \item $M_\varphi^*M_\varphi=M_\varphi M_\varphi^*=M_{\abs\varphi^2}$, which is $I$ if and
+        only if $\norm{\abs\varphi^2-1}_\infty=0$, that is, $\abs\varphi=1$ almost
         everywhere;
-  \item $\inner{M_\varphi f}f=\int\varphi\abs f^2$, which is $\ge0$ if
-        $\varphi\ge0$. Conversely, if $M_\varphi\ge0$, then $\varphi$ is real
-        (positive operators are self-adjoint), and if $\{\varphi<-\eps\}$ had
+  \item $\inner{M_\varphi f}f=\int\varphi\abs f^2$. If $\varphi\ge0$ almost
+        everywhere, then $M_\varphi$ is self-adjoint and this integral is
+        $\ge0$, so $M_\varphi\ge0$. Conversely, if $M_\varphi\ge0$, then
+        $\varphi$ is real almost everywhere (positive operators are
+        self-adjoint), and if for some $\eps>0$ the set $\{\varphi<-\eps\}$ had
         positive measure, a subset $F$ of finite positive measure would give
         $\inner{M_\varphi\ind_F}{\ind_F}\le-\eps\mu(F)<0$.
 \end{itemize}
@@ -50,7 +57,9 @@ $y\in H$,
 \[
   \inner zy=\lim_n\inner{Tx_n}y=\lim_n\inner{x_n}{Ty}=\inner x{Ty}=\inner{Tx}y .
 \]
-So $z=Tx$, and $T$ is bounded by the closed graph theorem.
+So $z=Tx$: the graph of $T$ is closed. Therefore, by the closed graph theorem
+(Theorem~\ref*{book-completeness-consequences:thm:closed-graph}) in the Hilbert
+space $H$, $T$ is bounded.
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:commutator}
@@ -84,12 +93,15 @@ with entries $e^{-ina}$.
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:projections}
-Since $\inner{Px}x=\norm{Px}^2$, $P\le Q$ is equivalent to $\norm{Px}\le
-\norm{Qx}$ for all $x$. If this holds and $x\in\Ran P$, then $\norm x=
+Since $\inner{Px}x=\norm{Px}^2$ and $\inner{Qx}x=\norm{Qx}^2$, $P\le Q$ is
+equivalent to $\norm{Px}\le\norm{Qx}$ for all $x$. The other conditions follow
+in a circle.
+
+If this holds and $x\in\Ran P$, then $\norm x=
 \norm{Px}\le\norm{Qx}\le\norm x$, so $\norm{x-Qx}^2=\norm x^2-\norm{Qx}^2=0$ and
 $x\in\Ran Q$. If $\Ran P\subseteq\Ran Q$, then $QPx=Px$ for all $x$. If $QP=P$,
 taking adjoints gives $PQ=P$. If $PQ=P$,
-then $\norm{Px}=\norm{PQx}\le\norm{Qx}$.
+then $\norm{Px}=\norm{PQx}\le\norm{Qx}$, since $\norm P\le1$.
 
 % ---------------------------------------------------------------------
 \solution{hilbert-operators:exr:pauli}
