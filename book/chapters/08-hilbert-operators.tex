@@ -27,7 +27,7 @@ signals and gradients from exploding or vanishing.
 
 You will learn:
 \begin{itemize}
-  \item the Hilbert space adjoint and its properties, including
+  \item the Hilbert adjoint and its properties, including
         $\norm{T^*T}=\norm T^2$;
   \item self-adjoint operators and the formula
         $\norm T=\sup_{\norm x=1}\abs{\inner{Tx}x}$;
@@ -47,8 +47,7 @@ integral operators, Fubini's theorem (\measurebook{}, Chapter~8).}
 \label{hilbert-operators:sec:adjoint}
 % =====================================================================
 
-In this chapter $H$ and $K$ are Hilbert spaces over $\K$. (In the examples
-with integral operators, $K$ is the name of the operator, as usual.)
+In this chapter $H$ and $G$ are Hilbert spaces over $\K$.
 
 Given an operator $T$ and a vector $y$, can the number $\inner{Tx}y$ be written
 as an inner product of $x$ itself with some vector? The Riesz--Fréchet theorem
@@ -57,12 +56,12 @@ says yes.
 \bookroom{13\baselineskip}
 \begin{theorem}[The adjoint]
 \label{hilbert-operators:thm:adjoint}
-For $T\in\Lin(H,K)$ there is a unique map $T^*\colon K\to H$ with
+For $T\in\Lin(H,G)$ there is a unique map $T^*\colon G\to H$ with
 \[
-  \inner{Tx}y=\inner x{T^*y}\qquad\text{for all }x\in H,\ y\in K .
+  \inner{Tx}y=\inner x{T^*y}\qquad\text{for all }x\in H,\ y\in G .
 \]
-This map, the \emph{adjoint} of $T$, is linear and
-bounded, and for $S,T\in\Lin(H,K)$, $R\in\Lin(K,L)$ with $L$ a third Hilbert
+This map, the \emph{adjoint} (or \emph{Hilbert adjoint}) of $T$, is linear and
+bounded, and for $S,T\in\Lin(H,G)$, $R\in\Lin(G,F)$ with $F$ a third Hilbert
 space, and $\lambda\in\K$:
 \[
   (S+T)^*=S^*+T^*,\quad(\lambda T)^*=\overline\lambda T^*,\quad
@@ -74,7 +73,7 @@ space, and $\lambda\in\K$:
 \end{theorem}
 
 \begin{proof}
-\emph{Definition of $T^*y$.} Fix $y\in K$. The map
+\emph{Definition of $T^*y$.} Fix $y\in G$. The map
 $\phi(x)=\inner{Tx}y$ is linear on $H$, and
 $\abs{\phi(x)}\le\norm{Tx}\norm y\le\norm T\norm y\norm x$, so
 $\phi\in\dual H$. By the Riesz--Fréchet theorem
@@ -86,14 +85,14 @@ inner product, then use that two vectors $u,v$ with
 $\inner xu=\inner xv$ for all $x$ are equal (testing against all vectors,
 \cref{inner-products:prop:consequences}~(iii)).
 
-\emph{Linearity.} For $y,z\in K$, $\lambda\in\K$ and all $x\in H$,
+\emph{Linearity.} For $y,z\in G$, $\lambda\in\K$ and all $x\in H$,
 \[
   \inner x{T^*y+\lambda T^*z}=\inner{Tx}y+\overline\lambda\inner{Tx}z
   =\inner{Tx}{y+\lambda z}=\inner x{T^*(y+\lambda z)} ;
 \]
 therefore $T^*(y+\lambda z)=T^*y+\lambda T^*z$.
 
-\emph{Boundedness.} For $y\in K$, take $x=T^*y$ in the defining identity:
+\emph{Boundedness.} For $y\in G$, take $x=T^*y$ in the defining identity:
 \[
   \norm{T^*y}^2=\inner{T^*y}{T^*y}=\inner{TT^*y}y\le\norm T\norm{T^*y}\norm y .
 \]
@@ -101,7 +100,7 @@ Dividing by $\norm{T^*y}$ (if it is not $0$) gives
 $\norm{T^*y}\le\norm T\norm y$. So $T^*$ is bounded and
 $\norm{T^*}\le\norm T$.
 
-\emph{Algebraic rules.} For $x\in H$, $y\in K$ and $z\in L$,
+\emph{Algebraic rules.} For $x\in H$, $y\in G$ and $z\in F$,
 \begin{align*}
   \inner x{(S+T)^*y}&=\inner{Sx+Tx}y=\inner x{S^*y}+\inner x{T^*y}
   =\inner x{(S^*+T^*)y},\\
@@ -109,10 +108,10 @@ $\norm{T^*}\le\norm T$.
   =\inner x{\overline\lambda T^*y},\\
   \inner x{(RT)^*z}&=\inner{RTx}z=\inner{Tx}{R^*z}=\inner x{T^*R^*z} .
 \end{align*}
-The operator $T^{**}=(T^*)^*\colon H\to K$ is defined by
-$\inner{T^*y}x=\inner y{T^{**}x}$ for all $y\in K$, $x\in H$. As
+The operator $T^{**}=(T^*)^*\colon H\to G$ is defined by
+$\inner{T^*y}x=\inner y{T^{**}x}$ for all $y\in G$, $x\in H$. As
 $\inner{T^*y}x=\overline{\inner x{T^*y}}=\overline{\inner{Tx}y}
-=\inner y{Tx}$, we get $\inner y{T^{**}x}=\inner y{Tx}$ for all $y\in K$; hence
+=\inner y{Tx}$, we get $\inner y{T^{**}x}=\inner y{Tx}$ for all $y\in G$; hence
 $T^{**}x=Tx$.
 
 \emph{Norms.} We have seen that $\norm{T^*}\le\norm T$. The same inequality
@@ -131,9 +130,9 @@ so $\norm T^2\le\norm{T^*T}$.
 The adjoint is the operator that lets $T$ jump from one side of an inner
 product to the other.
 
-Mind the direction: $T$ goes from $H$ to $K$ and
-$T^*$ comes back from $K$ to $H$; the inner product on the left of
-$\inner{Tx}y=\inner x{T^*y}$ is that of $K$, the one on the right that of
+Mind the direction: $T$ goes from $H$ to $G$ and
+$T^*$ comes back from $G$ to $H$; the inner product on the left of
+$\inner{Tx}y=\inner x{T^*y}$ is that of $G$, the one on the right that of
 $H$.
 
 Conjugating the identity gives $\inner{T^*y}x=\inner y{Tx}$: the jump
@@ -156,20 +155,20 @@ and $T^*$ are transposes of each other:
 A check: for $x=(1,2)$ and $y=(1,0,3)$, $Tx=(1,3,4)$ and $T^*y=(1,6)$, and
 $\inner{Tx}y=1+0+12=13=1+12=\inner x{T^*y}$.
 
-\paragraph{Comparison with the Banach space adjoint.} When $\K=\C$, the
+\paragraph{Comparison with the adjoint between dual spaces.} When $\K=\C$, the
 algebraic rules and the identity $\norm{T^*T}=\norm T^2$ say
 that $\Lin(H)$ is a \emph{C$^*$-algebra}. This identity has no analogue for
 general Banach spaces, where the adjoint acts on the dual spaces and the product
 $T\tp T$ is not defined.
 
-The Banach space adjoint $T\tp\colon\dual K\to\dual H$, $T\tp\phi=\phi\circ T$,
+The adjoint $T\tp\colon\dual G\to\dual H$, $T\tp\phi=\phi\circ T$,
 of \cref{hahn-banach:def:adjoint}
 and $T^*$ are related by the Riesz--Fréchet maps $\Phi_H\colon y\mapsto
-\inner\cdot y$ of $H$ and $\Phi_K$ of $K$: for $y\in K$ and $x\in H$,
+\inner\cdot y$ of $H$ and $\Phi_G$ of $G$: for $y\in G$ and $x\in H$,
 \[
   (T\tp\Phi_Ky)(x)=(\Phi_Ky)(Tx)=\inner{Tx}y=\inner x{T^*y}=(\Phi_HT^*y)(x) ,
 \]
-that is, $T\tp\Phi_K=\Phi_HT^*$. Because the maps $\Phi_H$, $\Phi_K$ are
+that is, $T\tp\Phi_G=\Phi_HT^*$. Because the maps $\Phi_H$, $\Phi_G$ are
 conjugate-linear, $T\mapsto T^*$ is conjugate-linear
 ($(\lambda T)^*=\overline\lambda T^*$) while $T\mapsto T\tp$ is linear.
 
@@ -178,7 +177,7 @@ range of $T$ through a kernel, which is easier to compute.
 
 \begin{proposition}[Kernels and ranges]
 \label{hilbert-operators:prop:ker-ran}
-For $T\in\Lin(H,K)$,
+For $T\in\Lin(H,G)$,
 \begin{align*}
   \Ker T^*&=(\Ran T)^\perp, & \cl{\Ran T}&=(\Ker T^*)^\perp,\\
   \Ker T&=(\Ran T^*)^\perp, & \cl{\Ran T^*}&=(\Ker T)^\perp .
@@ -188,7 +187,7 @@ $(T^*)^{-1}=(T^{-1})^*$.
 \end{proposition}
 
 \begin{proof}
-\emph{$\Ker T^*=(\Ran T)^\perp$.} A vector $y\in K$ is in $\Ker T^*$ if and only
+\emph{$\Ker T^*=(\Ran T)^\perp$.} A vector $y\in G$ is in $\Ker T^*$ if and only
 if $\inner x{T^*y}=0$ for all $x\in H$ (testing against all vectors). This
 means that $\inner{Tx}y=0$ for all $x\in H$, that is, $y\perp\Ran T$.
 
@@ -198,11 +197,11 @@ first identity, $(\Ker T^*)^\perp=(\Ran T)^{\perp\perp}$; therefore, by
 $(\Ker T^*)^\perp=\cl{\Ran T}$.
 
 \emph{The two other identities} are the first two applied to
-$T^*\in\Lin(K,H)$, whose adjoint is $T^{**}=T$.
+$T^*\in\Lin(G,H)$, whose adjoint is $T^{**}=T$.
 
-\emph{Inverses.} Let $T$ be invertible, with inverse $S\in\Lin(K,H)$:
-$ST=I_H$ and $TS=I_K$. Taking adjoints, with $(RT)^*=T^*R^*$ and $I^*=I$,
-gives $T^*S^*=I_H$ and $S^*T^*=I_K$. So $T^*$ is invertible, with inverse
+\emph{Inverses.} Let $T$ be invertible, with inverse $S\in\Lin(G,H)$:
+$ST=I_H$ and $TS=I_G$. Taking adjoints, with $(RT)^*=T^*R^*$ and $I^*=I$,
+gives $T^*S^*=I_H$ and $S^*T^*=I_G$. So $T^*$ is invertible, with inverse
 $S^*=(T^{-1})^*$. Conversely, if $T^*$ is invertible, then so is
 $T^{**}=T$, by what has just been proved.
 \end{proof}
@@ -218,7 +217,7 @@ identities.}
   \node at (2.2,0.6) {$\Ker T$};
   \draw[thick, bookexample] (8.2,0) rectangle (12.6,3.0);
   \draw[bookexample] (8.2,1.2) -- (12.6,1.2);
-  \node[bookexample] at (10.4,3.3) {$K$};
+  \node[bookexample] at (10.4,3.3) {$G$};
   \node at (10.4,2.1) {$\cl{\Ran T}=(\Ker T^*)^\perp$};
   \node at (10.4,0.6) {$\Ker T^*$};
   \draw[thick, -{Stealth}] (4.5,2.45) -- node[above] {$T$} (8.1,2.45);
@@ -229,10 +228,10 @@ identities.}
 \end{tikzpicture}
 \captionof{figure}{The four subspaces of
 \cref{hilbert-operators:prop:ker-ran}. The space $H$ (blue box) is the
-orthogonal sum of $\Ker T$ and $(\Ker T)^\perp=\cl{\Ran T^*}$; the space $K$
+orthogonal sum of $\Ker T$ and $(\Ker T)^\perp=\cl{\Ran T^*}$; the space $G$
 (orange box) is the orthogonal sum of $\Ker T^*$ and
 $(\Ker T^*)^\perp=\cl{\Ran T}$. The operator $T$ sends $\Ker T$ to $0$ and
-$H$ into the upper part of $K$; $T^*$ sends $\Ker T^*$ to $0$ and $K$ into
+$H$ into the upper part of $G$; $T^*$ sends $\Ker T^*$ to $0$ and $G$ into
 the upper part of $H$.}
 \label{hilbert-operators:fig:four-subspaces}
 \end{minipage}\medskip
@@ -298,7 +297,7 @@ and $(1,1)$ to $(2,4)$.}
         \cref{inner-products:cor:density}.
   \item \emph{A recipe for surjectivity.} If $T$ is bounded below, then
         $\Ran T$ is closed (\cref{operators:prop:kernel-range}); if moreover
-        $T^*$ is injective, $\Ran T$ is dense; hence $\Ran T=K$ and $T$ is a
+        $T^*$ is injective, $\Ran T$ is dense; hence $\Ran T=G$ and $T$ is a
         bijection. This is the argument of the Lax--Milgram theorem
         (\cref{inner-products:thm:lax-milgram}), and it will be used again
         in \cref{hilbert-operators:prop:tikhonov}.
@@ -364,8 +363,8 @@ holds for every $y$ and does not make $Dx=y$ solvable.
         $\abs{(Kf)(s)}^2\le\int_a^b\abs{k(s,t)}^2\,dt\,\norm f_2^2$ for almost
         every $s$. Integrating in $s$,
         \[
-          \norm
-            K\le\Bigl(\int_a^b\!\!\int_a^b\abs{k(s,t)}^2\,dt\,ds\Bigr)^{1/2}.
+          \norm K\le
+          \Bigl(\int_a^b\!\!\int_a^b\abs{k(s,t)}^2\,dt\,ds\Bigr)^{1/2}.
         \]
 
         \emph{The adjoint.} Let $f,g\in L^2[a,b]$. The function
@@ -405,10 +404,10 @@ An operator $T\in\Lin(H)$ is
   \item \emph{positive}, written $T\ge0$, if $T^*=T$ and $\inner{Tx}x\ge0$ for
         all $x\in H$.
 \end{itemize}
-An operator $V\in\Lin(H,K)$ is
+An operator $U\in\Lin(H,G)$ is
 \begin{itemize}
-  \item an \emph{isometry} if $V^*V=I_H$;
-  \item \emph{unitary} if $V^*V=I_H$ and $VV^*=I_K$.
+  \item an \emph{isometry} if $U^*U=I_H$;
+  \item \emph{unitary} if $U^*U=I_H$ and $UU^*=I_G$.
 \end{itemize}
 \end{definition}
 
@@ -417,11 +416,11 @@ follows from the other one (\cref{hilbert-operators:prop:quadratic}~(ii)
 below), and it is often left out. Over $\R$ it does not follow, and it has to
 be required.
 
-\paragraph{The word isometry.} Since $\inner{V^*Vx}y=\inner{Vx}{Vy}$, the
-equality $V^*V=I_H$ holds if and only
-if $\inner{Vx}{Vy}=\inner xy$ for all $x$, $y$ (testing against all vectors),
+\paragraph{The word isometry.} Since $\inner{U^*Ux}y=\inner{Ux}{Uy}$, the
+equality $U^*U=I_H$ holds if and only
+if $\inner{Ux}{Uy}=\inner xy$ for all $x$, $y$ (testing against all vectors),
 and by \cref{inner-products:cor:isometry} this holds if and only if
-$\norm{Vx}=\norm x$ for all $x$: the definition agrees with the earlier
+$\norm{Ux}=\norm x$ for all $x$: the definition agrees with the earlier
 meaning of the word isometry.
 
 \paragraph{First relations and examples.} Here are the first relations between
@@ -429,7 +428,7 @@ the classes, and the examples to keep in mind.
 \begin{itemize}
   \item \emph{Self-adjoint and unitary operators are normal}: if $T^*=T$,
         then $TT^*=T^2=T^*T$; if $T$ is unitary, $TT^*=I=T^*T$.
-  \item \emph{For any $T\in\Lin(H,K)$, the operator $T^*T\in\Lin(H)$ is
+  \item \emph{For any $T\in\Lin(H,G)$, the operator $T^*T\in\Lin(H)$ is
         self-adjoint and positive}: $(T^*T)^*=T^*T^{**}=T^*T$, and
         $\inner{T^*Tx}x=\inner{Tx}{Tx}=\norm{Tx}^2\ge0$.
   \item \emph{Diagonal operators.} Let $D$ be the diagonal operator on
@@ -675,14 +674,14 @@ linear structure and the inner product. They can be recognised in three ways.
 
 \begin{proposition}[Unitary operators]
 \label{hilbert-operators:prop:unitary}
-For $U\in\Lin(H,K)$, the following are equivalent:
+For $U\in\Lin(H,G)$, the following are equivalent:
 \begin{enumerate}
-  \item $U$ is unitary, that is $U^*U=I_H$ and $UU^*=I_K$;
-  \item $U$ is an isometry onto $K$;
+  \item $U$ is unitary, that is $U^*U=I_H$ and $UU^*=I_G$;
+  \item $U$ is an isometry onto $G$;
   \item for every orthonormal basis $(e_i)_{i\in I}$ of $H$, the family
-        $(Ue_i)_{i\in I}$ is an orthonormal basis of $K$;
+        $(Ue_i)_{i\in I}$ is an orthonormal basis of $G$;
   \item there is an orthonormal basis $(e_i)_{i\in I}$ of $H$ for which the
-        family $(Ue_i)_{i\in I}$ is an orthonormal basis of $K$.
+        family $(Ue_i)_{i\in I}$ is an orthonormal basis of $G$.
 \end{enumerate}
 \end{proposition}
 
@@ -691,33 +690,33 @@ We prove (i)$\Leftrightarrow$(ii) and
 (ii)$\Rightarrow$(iii)$\Rightarrow$(iv)$\Rightarrow$(ii).
 
 (i)$\Rightarrow$(ii). If $U^*U=I_H$, then
-$\norm{Ux}^2=\inner{U^*Ux}x=\norm x^2$. If $UU^*=I_K$, every $y\in K$ is
+$\norm{Ux}^2=\inner{U^*Ux}x=\norm x^2$. If $UU^*=I_G$, every $y\in G$ is
 $y=U(U^*y)$, so $U$ is onto.
 
-(ii)$\Rightarrow$(i). An isometry onto $K$ is a
+(ii)$\Rightarrow$(i). An isometry onto $G$ is a
 bijection with $U^*U=I_H$. Composing with $U^{-1}$ on the right,
-$U^*=U^{-1}$; hence $UU^*=UU^{-1}=I_K$.
+$U^*=U^{-1}$; hence $UU^*=UU^{-1}=I_G$.
 
 (ii)$\Rightarrow$(iii). An isometry
 preserves inner products, so it maps an orthonormal basis $(e_i)$ of $H$ to
-an orthonormal family $(Ue_i)$ of $K$.
+an orthonormal family $(Ue_i)$ of $G$.
 
 The closed span of this family contains $U(\spn\{e_i\})$. As $U$ is continuous
-and $\spn\{e_i\}$ is dense in $H$, this closed span contains $U(H)=K$. So
-$(Ue_i)$ is an orthonormal basis of $K$.
+and $\spn\{e_i\}$ is dense in $H$, this closed span contains $U(H)=G$. So
+$(Ue_i)$ is an orthonormal basis of $G$.
 
 (iii)$\Rightarrow$(iv). $H$ has an orthonormal basis
 (\cref{orthonormal-bases:thm:existence}; the empty family if $H=\{0\}$).
 
 (iv)$\Rightarrow$(ii). Let $(e_i)$
 be an orthonormal basis of $H$ such that $(Ue_i)$ is an orthonormal basis
-of $K$. Every $x\in H$ is $x=\sum_ic_ie_i$ with $c_i=\inner x{e_i}$, a sum
+of $G$. Every $x\in H$ is $x=\sum_ic_ie_i$ with $c_i=\inner x{e_i}$, a sum
 over the countably many non-zero coefficients
 (\cref{orthonormal-bases:cor:uncountable}). As $U$ is linear and
-continuous, $Ux=\sum_ic_iUe_i$. By Parseval's identity in $K$ and in $H$,
+continuous, $Ux=\sum_ic_iUe_i$. By Parseval's identity in $G$ and in $H$,
 $\norm{Ux}^2=\sum_i\abs{c_i}^2=\norm x^2$: $U$ is an isometry.
 
-And $U$ is onto: every $y\in K$ is $y=\sum_id_iUe_i$ with
+And $U$ is onto: every $y\in G$ is $y=\sum_id_iUe_i$ with
 $\sum_i\abs{d_i}^2<\infty$; the series
 $\sum_id_ie_i$ converges in $H$ (\cref{orthonormal-bases:prop:series}), and
 $y=U\bigl(\sum_id_ie_i\bigr)$.
@@ -768,8 +767,8 @@ $S,T\in\Lin(H)$ we write $S\le T$ if $T-S\ge0$. This is a partial order on the
 self-adjoint operators.
 \begin{itemize}
   \item It is reflexive: $T-T=0\ge0$.
-  \item It is transitive: if $S\le T$ and $T\le V$, then
-        $\inner{(V-S)x}x=\inner{(V-T)x}x+\inner{(T-S)x}x\ge0$.
+  \item It is transitive: if $S\le T$ and $T\le W$, then $\inner{(W-S)x}x$
+        is the sum of $\inner{(W-T)x}x\ge0$ and $\inner{(T-S)x}x\ge0$.
   \item It is antisymmetric: if $S\le T$ and $T\le S$, then $\inner{(T-S)x}x$ is
         both $\ge0$ and $\le0$, so it is $0$ for all $x$; as $T-S$ is
         self-adjoint, $T-S=0$ by \cref{hilbert-operators:thm:sa-norm}.
@@ -898,10 +897,10 @@ so $g>0$ there and $g(s)=\sqrt{1-s}$.
   \sum_{n\le N}a_ns^n\le\sum_{n\ge1}a_ns^n=1-\sqrt{1-s}\le1 .
 \]
 Letting $s\to1$ in the finite sum, $\sum_{n\le N}a_n\le1$ for every $N$. So the
-series of positive terms $\sum_na_n$ converges, to some $L\le1$.
+series of positive terms $\sum_na_n$ converges, to some $\ell\le1$.
 
-Conversely, $1-\sqrt{1-s}=\sum_na_ns^n\le\sum_na_n=L$ for $0\le s<1$; letting
-$s\to1$, $1\le L$. Hence $L=1$.
+Conversely, $1-\sqrt{1-s}=\sum_na_ns^n\le\sum_na_n=\ell$ for $0\le s<1$; letting
+$s\to1$, $1\le\ell$. Hence $\ell=1$.
 
 (iii) We have $g(s)=\sum_{n\ge0}c_ns^n$ for $\abs s<1$, with absolute
 convergence. The numbers $d_n$ are the coefficients of the Cauchy product of
@@ -1053,7 +1052,7 @@ another square root of $A$, and on $\R^2$ the identity has as square roots,
 among others, $I$, $-I$ and every reflection in a line through $0$, for instance
 $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$.
 
-\paragraph{The operator $\abs T$.} For $T\in\Lin(H,K)$ the operator $T^*T$ is
+\paragraph{The operator $\abs T$.} For $T\in\Lin(H,G)$ the operator $T^*T$ is
 positive, and we write $\abs T=(T^*T)^{1/2}\in\Lin(H)$. Then
 $\norm{\abs Tx}=\norm{Tx}$ for all $x$, since
 \[
@@ -1088,7 +1087,7 @@ function to be minimised, removes both difficulties.
 
 \begin{proposition}[Tikhonov regularisation]
 \label{hilbert-operators:prop:tikhonov}
-Let $T\in\Lin(H,K)$, $y\in K$ and $\alpha>0$.
+Let $T\in\Lin(H,G)$, $y\in G$ and $\alpha>0$.
 \begin{enumerate}
   \item $T^*T+\alpha I$ is invertible, and
         $\norm{(T^*T+\alpha I)^{-1}}\le\frac1\alpha$.
@@ -1300,7 +1299,8 @@ With numbers: on $\C^2$ let
 $\psi=\frac1{\sqrt6}(2,1+i)$, a unit vector since $4+2=6$. Then
 \begin{align*}
   \inner{\sigma_x\psi}\psi&=\tfrac16\bigl((1+i)\cdot2+2(1-i)\bigr)=\tfrac23,\\
-  \inner{\sigma_y\psi}\psi&=\tfrac16\bigl(-i(1+i)\cdot2+2i(1-i)\bigr)=\tfrac23,\\
+  \inner{\sigma_y\psi}\psi
+    &=\tfrac16\bigl(-i(1+i)\cdot2+2i(1-i)\bigr)=\tfrac23,\\
   \inner{\sigma_z\psi}\psi&=\tfrac16(4-2)=\tfrac13 .
 \end{align*}
 As $\sigma_x^2=\sigma_y^2=I$, both variances are $1-\frac49=\frac59$. The
@@ -1418,12 +1418,10 @@ for unbounded operators.
   \item Self-adjoint operators have real quadratic forms and real
         eigenvalues, and $\norm T=\sup_{\norm x=1}\abs{\inner{Tx}x}$. Over $\C$,
         $T$ is self-adjoint if and only if its quadratic form is real.
-  \item Normal: $\norm{Tx}=\norm{T^*x}$ for all $x$; unitary: isometric and
-  onto,
-        mapping orthonormal bases to orthonormal bases.
-  \item A positive operator has exactly one positive square root; $T^*T\ge0$;
-  the
-        orthogonal projections are the $P=P^2=P^*$.
+  \item Normal: $\norm{Tx}=\norm{T^*x}$ for all $x$; unitary: isometric
+        and onto, mapping orthonormal bases to orthonormal bases.
+  \item A positive operator has exactly one positive square root;
+        $T^*T\ge0$; the orthogonal projections are the $P=P^2=P^*$.
   \item In quantum mechanics, observables are self-adjoint, evolution is
         unitary, and
         $\operatorname{Var}_\psi(A)\operatorname{Var}_\psi(B)\ge
@@ -1439,7 +1437,7 @@ for unbounded operators.
 Let $k$ be continuous on $[a,b]^2$ and $K$ the integral operator of
 \cref{hilbert-operators:ex:adjoints}~(d). When is $K$ self-adjoint? Compute
 $V^*$ for the Volterra operator $(Vf)(s)=\int_a^sf(t)\,dt$ on $L^2[a,b]$.
-\hint{If $K=K^*$, the kernel $k(s,t)-\overline{k(t,s)}$ defines the zero
+\hint{if $K=K^*$, the kernel $k(s,t)-\overline{k(t,s)}$ defines the zero
 operator. For $V$, find a kernel with the values $0$ and $1$.}
 \end{exercise}
 
@@ -1450,7 +1448,7 @@ $\norm{M_\varphi}=\norm\varphi_\infty$, and that $M_\varphi$ is self-adjoint
 if and only if $\varphi$ is real almost everywhere, unitary if and only if
 $\abs\varphi=1$ almost everywhere, and positive if and only if $\varphi\ge0$
 almost everywhere.
-\hint{For a lower bound of the norm, test $M_\varphi$ on the indicator
+\hint{for a lower bound of the norm, test $M_\varphi$ on the indicator
 function of a set of finite positive measure where $\abs\varphi$ is nearly
 $\norm\varphi_\infty$.}
 \end{exercise}
@@ -1459,7 +1457,7 @@ $\norm\varphi_\infty$.}
 \label{hilbert-operators:exr:hellinger}
 Let $T\colon H\to H$ be linear (not assumed bounded) with $\inner{Tx}y=
 \inner x{Ty}$ for all $x,y\in H$. Show that $T$ is bounded.
-\hint{Show that the graph of $T$ is closed.}
+\hint{show that the graph of $T$ is closed.}
 \end{exercise}
 
 \begin{exercise}[No bounded canonical pair]
@@ -1478,7 +1476,7 @@ For $a\in\R$, let $(\tau_af)(t)=f(t-a)$ on $L^2(\mathbb T)$. Show that
 $\tau_a$ is unitary, that $\widehat{\tau_af}(n)=e^{-ina}\hat f(n)$, and
 deduce that $\tau_a$ is \emph{unitarily equivalent} to a diagonal operator $D$
 on $\ell^2(\Z)$: there is a unitary $U$ with $U\tau_aU^{-1}=D$.
-\hint{Substitute $u=t-a$ in the integrals.}
+\hint{substitute $u=t-a$ in the integrals.}
 \end{exercise}
 
 \begin{exercise}[Ordering projections]
@@ -1486,7 +1484,7 @@ on $\ell^2(\Z)$: there is a unitary $U$ with $U\tau_aU^{-1}=D$.
 For orthogonal projections $P$, $Q$ on a Hilbert space $H$, show that the
 following are equivalent: $P\le Q$; $\norm{Px}\le\norm{Qx}$ for all $x$;
 $\Ran P\subseteq\Ran Q$; $QP=P$; $PQ=P$.
-\hint{Use $\inner{Px}x=\norm{Px}^2$ and, for the third condition,
+\hint{use $\inner{Px}x=\norm{Px}^2$ and, for the third condition,
 $\norm x^2=\norm{Qx}^2+\norm{x-Qx}^2$.}
 \end{exercise}
 
@@ -1498,6 +1496,6 @@ $\sigma_z=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$. Show that they are
 self-adjoint and unitary, that $[\sigma_x,\sigma_y]=2i\sigma_z$, and that the
 uncertainty principle for $\sigma_x$, $\sigma_y$ is an equality in the state
 $\psi=e_1$.
-\hint{Compute $\sigma_x\sigma_y$, $\sigma_y\sigma_x$, $\sigma_xe_1$ and
+\hint{compute $\sigma_x\sigma_y$, $\sigma_y\sigma_x$, $\sigma_xe_1$ and
 $\sigma_ye_1$.}
 \end{exercise}

@@ -46,7 +46,9 @@ Chapter~22).}
 
 Throughout, $H$ is an inner product space, and a Hilbert space when this is
 said. We look for systems of vectors that behave like the perpendicular unit
-vectors along the axes of $\R^n$.
+vectors along the axes of $\R^n$. Orthonormal families were defined in
+\cref{inner-products:def:orthogonal}~(iii); we recall the definition, and give a
+name to the numbers $\inner x{e_i}$.
 
 \bookroom{9\baselineskip}
 \begin{definition}[Orthonormal family, coefficients]
@@ -1119,8 +1121,8 @@ $\eps>0$. By \cref{completeness-consequences:lem:periodic-dense} with $p=2$
 constant), there is $g\in\Cont(\mathbb T)$ with $\norm{f-g}_2<\frac\eps2$.
 
 By Fejér's theorem there is a trigonometric polynomial $q$ with
-$\norm{g-q}_\infty<\frac\eps2$. For a bounded function $h$,
-$\norm h_2^2=\frac1{2\pi}\int_{-\pi}^\pi\abs h^2\le\norm h_\infty^2$; hence
+$\norm{g-q}_\infty<\frac\eps2$. For a bounded function $w$,
+$\norm w_2^2=\frac1{2\pi}\int_{-\pi}^\pi\abs w^2\le\norm w_\infty^2$; hence
 $\norm{g-q}_2<\frac\eps2$, and
 $\norm{f-q}_2\le\norm{f-g}_2+\norm{g-q}_2<\eps$. So the closed span of
 the $e_n$ is $L^2(\mathbb T)$, and $(e_n)_{n\in\Z}$ is an orthonormal basis.
@@ -1172,8 +1174,10 @@ series.
 \begin{example}[The Basel problem]
 \label{orthonormal-bases:ex:basel}
 \emph{The coefficients.} Let $f(t)=t$ on $(-\pi,\pi)$, extended
-$2\pi$-periodically. Then
-$\hat f(0)=\frac1{2\pi}\int_{-\pi}^\pi t\,dt=0$, and for $n\ne0$,
+$2\pi$-periodically. Its coefficients were found with sines after
+\cref{completeness-consequences:lem:riemann-lebesgue}; we compute them again
+with the complex exponentials, a computation that serves for other functions
+too. We have $\hat f(0)=\frac1{2\pi}\int_{-\pi}^\pi t\,dt=0$, and for $n\ne0$,
 integrating by parts,
 \begin{align*}
   \hat f(n)=\frac1{2\pi}\int_{-\pi}^\pi te^{-int}\,dt
@@ -1597,7 +1601,7 @@ Riesz--Fischer theorem (Theorem~8.13).
 \label{orthonormal-bases:exr:zeta4}
 Compute the Fourier coefficients of $f(t)=t^2$ on $(-\pi,\pi)$ and deduce
 $\sum_{n\ge1}\frac1{n^4}=\frac{\pi^4}{90}$.
-\hint{Integrate by parts once and use the coefficients of
+\hint{integrate by parts once and use the coefficients of
 \cref{orthonormal-bases:ex:basel}.}
 \end{exercise}
 
@@ -1607,7 +1611,7 @@ For $f(t)=t$ on $(-\pi,\pi)$, compute the $L^2(\mathbb T)$ distance from $f$
 to the trigonometric polynomials of degree at most $N$, and show that it is
 asymptotic to $\sqrt{2/N}$ (the quotient of the two tends to $1$ as
 $N\to\infty$).
-\hint{The squared distance is a tail of the series of Parseval's identity;
+\hint{the squared distance is a tail of the series of Parseval's identity;
 compare this tail with $\int\frac{dt}{t^2}$.}
 \end{exercise}
 
@@ -1615,7 +1619,7 @@ compare this tail with $\int\frac{dt}{t^2}$.}
 \label{orthonormal-bases:exr:smooth}
 Let $f\in\Cont^1(\mathbb T)$. Show that $\widehat{f'}(n)=in\hat f(n)$, that
 $\sum_n\abs{\hat f(n)}<\infty$, and that $S_Nf\to f$ uniformly.
-\hint{For the series, write
+\hint{for the series, write
 $\abs{\hat f(n)}=\frac1{\abs n}\cdot\abs{\widehat{f'}(n)}$ for $n\ne0$ and
 apply the Cauchy--Schwarz inequality to the sum.}
 \end{exercise}
@@ -1625,7 +1629,7 @@ apply the Cauchy--Schwarz inequality to the sum.}
 Show that every orthonormal sequence in a Hilbert space converges weakly to
 $0$, but has no norm-convergent subsequence. Deduce again that the closed
 unit ball of an infinite-dimensional Hilbert space is not compact.
-\hint{The terms of a convergent series tend to $0$: use Bessel's inequality.}
+\hint{the terms of a convergent series tend to $0$: use Bessel's inequality.}
 \end{exercise}
 
 \begin{exercise}[Perturbing a basis]
@@ -1633,7 +1637,7 @@ unit ball of an infinite-dimensional Hilbert space is not compact.
 Let $(e_k)$ be an orthonormal basis of a Hilbert space and $(f_k)$ an
 orthonormal sequence with $\sum_k\norm{e_k-f_k}^2<1$. Show that $(f_k)$ is an
 orthonormal basis.
-\hint{Let $x$ be orthogonal to every $f_k$, and compute $\norm x^2$ with
+\hint{let $x$ be orthogonal to every $f_k$, and compute $\norm x^2$ with
 Parseval's identity for $(e_k)$.}
 \end{exercise}
 
@@ -1644,7 +1648,7 @@ $x\colon I\to\K$ with $\sum_{i\in I}\abs{x(i)}^2<\infty$ (so that $x(i)\ne0$ for
 at most countably many $i$), with $\inner xy=\sum_ix(i)\overline{y(i)}$. Show
 that $\ell^2(I)$ is a Hilbert space with
 orthonormal basis $(\ind_{\{i\}})_{i\in I}$, and that it is not separable.
-\hint{For the completeness, take limits coordinate by coordinate, as for
+\hint{for the completeness, take limits coordinate by coordinate, as for
 $\ell^2$ in \cref{normed-spaces:thm:lp-complete}. For the last claim, consider
 balls of radius $1/\sqrt2$.}
 \end{exercise}
@@ -1654,7 +1658,7 @@ balls of radius $1/\sqrt2$.}
 Show that every orthonormal family in a separable inner product space is
 countable, and that a separable Hilbert space has a basis obtained from any
 orthonormal family by adding countably many vectors.
-\hint{For the first part, see which properties Step~3 of the proof of
+\hint{for the first part, see which properties Step~3 of the proof of
 \cref{orthonormal-bases:thm:existence} uses. For the second, look at the
 orthogonal complement of the family.}
 \end{exercise}

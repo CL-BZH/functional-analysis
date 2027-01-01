@@ -10,16 +10,16 @@ solves ill-posed least squares problems stably.}
 \esssection{The adjoint}
 
 \begin{essthm}[3]{The adjoint}{hilbert-operators:thm:adjoint}
-Let $H$, $K$, $L$ be Hilbert spaces over $\K$. For $T\in\Lin(H,K)$ there
-is a unique map $T^*\colon K\to H$ with $\inner{Tx}y=\inner x{T^*y}$ for
-all $x\in H$, $y\in K$. It is linear and bounded, and for
-$S,T\in\Lin(H,K)$, $R\in\Lin(K,L)$ and $\lambda\in\K$: $(S+T)^*=S^*+T^*$,
+Let $H$, $G$, $F$ be Hilbert spaces over $\K$. For $T\in\Lin(H,G)$ there
+is a unique map $T^*\colon G\to H$ with $\inner{Tx}y=\inner x{T^*y}$ for
+all $x\in H$, $y\in G$. It is linear and bounded, and for
+$S,T\in\Lin(H,G)$, $R\in\Lin(G,F)$ and $\lambda\in\K$: $(S+T)^*=S^*+T^*$,
 $(\lambda T)^*=\overline\lambda T^*$, $(RT)^*=T^*R^*$, $T^{**}=T$,
 $\norm{T^*}=\norm T$ and $\norm{T^*T}=\norm T^2$.
 \end{essthm}
 
 \begin{essthm}[3]{Kernels and ranges}{hilbert-operators:prop:ker-ran}
-For Hilbert spaces $H$, $K$ and $T\in\Lin(H,K)$ with adjoint $T^*$: $\Ker
+For Hilbert spaces $H$, $G$ and $T\in\Lin(H,G)$ with adjoint $T^*$: $\Ker
 T^*=(\Ran T)^\perp$, $\cl{\Ran T}=(\Ker T^*)^\perp$, $\Ker T=(\Ran T^*)^\perp$
 and $\cl{\Ran T^*}=(\Ker T)^\perp$. In particular $T^*$ is injective if and
 only if $\Ran T$ is dense. $T$ is invertible if and only if $T^*$ is,
@@ -45,13 +45,13 @@ and then $(T^*)^{-1}= (T^{-1})^*$.
 
 \begin{essdef}[3]%
   {Self-adjoint, normal, unitary, positive}{hilbert-operators:def:classes}
-Let $H$, $K$ be Hilbert spaces. An
+Let $H$, $G$ be Hilbert spaces. An
 operator $T\in\Lin(H)$ is self-adjoint (Hermitian) if $T^*=T$; normal if
 $TT^*=T^*T$; positive, $T\ge0$, if $T^*=T$ and $\inner {Tx}x\ge0$ for all $x$
 (when $\K=\C$, the first condition follows from the second).
 
-$V\in\Lin(H,K)$ is an isometry if $V^*V=I_H$, and unitary if $V^*V=I_H$ and
-$VV^*=I_K$.
+$U\in\Lin(H,G)$ is an isometry if $U^*U=I_H$, and unitary if $U^*U=I_H$ and
+$UU^*=I_G$.
 \end{essdef}
 
 \begin{essthm}[3]{Quadratic forms}{hilbert-operators:prop:quadratic}
@@ -71,10 +71,10 @@ distinct eigenvalues are orthogonal.
 \end{essthm}
 
 \begin{essthm}[2]{Unitary operators}{hilbert-operators:prop:unitary}
-For Hilbert spaces $H$, $K$ and $U\in\Lin(H,K)$, the following are equivalent:
-$U$ is unitary ($U^*U=I_H$, $UU^*=I_K$); $U$ is an isometry onto $K$; for some
+For Hilbert spaces $H$, $G$ and $U\in\Lin(H,G)$, the following are equivalent:
+$U$ is unitary ($U^*U=I_H$, $UU^*=I_G$); $U$ is an isometry onto $G$; for some
 (equivalently, for every) orthonormal basis $(e_i)$ of $H$, the family $(Ue_i)$
-is an orthonormal basis of $K$.
+is an orthonormal basis of $G$.
 
 Examples: the bilateral
 shift on $\ell^2(\Z)$, translations on $L^2(\R)$ and $L^2(\mathbb T)$
@@ -99,7 +99,7 @@ commutes with every operator of $\Lin(H)$ commuting with $A$.
 \esssection{Applications}
 
 \begin{essthm}[3]{Tikhonov regularisation}{hilbert-operators:prop:tikhonov}
-Let $H$, $K$ be Hilbert spaces, $T\in\Lin(H,K)$, $y\in K$ and $\alpha>0$. Then
+Let $H$, $G$ be Hilbert spaces, $T\in\Lin(H,G)$, $y\in G$ and $\alpha>0$. Then
 $T^*T+\alpha I$ is invertible with $\norm{(T^*T+\alpha
 I)^{-1}}\le\frac1\alpha$, and $x_\alpha=(T^*T+\alpha I)^{-1}T^*y$ is the
 unique minimiser of $\norm{Tx-y}^2+\alpha\norm x^2$ over $x\in H$, with
@@ -108,8 +108,8 @@ $\norm{x_\alpha}\le\frac1{2\sqrt \alpha}\norm y$.
 
 \begin{essproof}[2]%
   {Bounded below and dense range}{hilbert-operators:prop:tikhonov}
-Let $H$, $K$ be Hilbert spaces,
-$T\in\Lin(H,K)$ and $\alpha>0$. $S=T^*T+\alpha I$ is self-adjoint with
+Let $H$, $G$ be Hilbert spaces,
+$T\in\Lin(H,G)$ and $\alpha>0$. $S=T^*T+\alpha I$ is self-adjoint with
 $\inner{Sx}x=\norm{Tx}^2+\alpha \norm x^2\ge\alpha\norm x^2$, so
 $\norm{Sx}\ge\alpha\norm x$: $S$ is injective with closed range, and its range
 is dense since $(\Ran S)^\perp=\Ker S=\{0\}$. So $S$ is invertible with
@@ -171,9 +171,9 @@ $\operatorname{Var}_\psi(A)\operatorname{Var}_\psi(B)\ge\frac14\abs{\inner
   \item \exr{hilbert-operators:exr:commutator}: no bounded operators
         $A$, $B$ on a normed space $X\ne\{0\}$ satisfy $AB-BA=I$.
   \item \exr{hilbert-operators:exr:projections}: for orthogonal
-        projections $P$, $Q$ on a Hilbert space, $P\le Q$ (that is,
-        $Q-P\ge0$) $\iff$ $\Ran P\subseteq\Ran Q$ $\iff$ $QP=P$ $\iff$
-        $PQ=P$.
+        projections $P$, $Q$ on a Hilbert space, the following are
+        equivalent: $P\le Q$ (that is, $Q-P\ge0$); $\Ran P\subseteq\Ran Q$;
+        $QP=P$; $PQ=P$.
   \item \exr{hilbert-operators:exr:pauli}: the Pauli matrices
         $\sigma_x,\sigma_y,\sigma_z$ are self-adjoint and unitary,
         $[\sigma_x,\sigma_y]=2i\sigma_z$, and the uncertainty principle for

@@ -847,12 +847,12 @@ smallest of their norms.
 \begin{proposition}[The RKHS of a feature map]
 \label{rkhs:prop:feature-rkhs}
 Let $F$ be a real Hilbert space, $\Phi\colon E\to F$ a map,
-$k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ its kernel and $N=\cspan\Phi(E)$. For
+$k(x,y)=\inner{\Phi(x)}{\Phi(y)}_F$ its kernel and $M=\cspan\Phi(E)$. For
 $w\in F$ let $f_w\colon E\to\R$ be the function
 $f_w(x)=\inner w{\Phi(x)}_F$. Then the map $W\colon w\mapsto f_w$
-is linear from $F$ onto $H_k$, $\Ker W=N^\perp$, and
+is linear from $F$ onto $H_k$, $\Ker W=M^\perp$, and
 \[
-  \norm{f_w}_{H_k}=\norm{P_Nw}_F=\min\{\norm v_F:v\in F,\ f_v=f_w\}.
+  \norm{f_w}_{H_k}=\norm{P_Mw}_F=\min\{\norm v_F:v\in F,\ f_v=f_w\}.
 \]
 \end{proposition}
 
@@ -861,39 +861,39 @@ We give the range of $W$ a Hilbert space structure, and show that it is an RKHS
 with kernel $k$; the uniqueness in the Moore--Aronszajn theorem does the rest.
 
 \emph{The map $W$.} The map $W$ is linear. By definition $f_w=0$ means
-$\inner w{\Phi(x)}=0$ for all $x$, that is $w\in\Phi(E)^\perp=N^\perp$
-(\cref{inner-products:prop:perp-rules}~(v)). So $\Ker W=N^\perp$.
+$\inner w{\Phi(x)}=0$ for all $x$, that is $w\in\Phi(E)^\perp=M^\perp$
+(\cref{inner-products:prop:perp-rules}~(v)). So $\Ker W=M^\perp$.
 
-Let $G=W(F)$ be the range of $W$. As
-$w-P_Nw\in N^\perp=\Ker W$, we have $f_w=f_{P_Nw}$ for all $w\in F$; hence
-$W(N)=G$. And $W$ is injective on $N$, since $N\cap N^\perp=\{0\}$.
+Let $H_W=W(F)$ be the range of $W$. As
+$w-P_Mw\in M^\perp=\Ker W$, we have $f_w=f_{P_Mw}$ for all $w\in F$; hence
+$W(M)=H_W$. And $W$ is injective on $M$, since $M\cap M^\perp=\{0\}$.
 
-\emph{A Hilbert space structure on $G$.} Give $G$ the inner product
+\emph{A Hilbert space structure on $H_W$.} Give $H_W$ the inner product
 \[
-  \inner{f_v}{f_w}_G=\inner{P_Nv}{P_Nw}_F .
+  \inner{f_v}{f_w}_{H_W}=\inner{P_Mv}{P_Mw}_F .
 \]
-It is well defined: $f_v=f_{P_Nv}$ and $W$ is injective on $N$, so the function
-$f_v$ determines $P_Nv$. With this inner product the restriction of $W$ to $N$
+It is well defined: $f_v=f_{P_Mv}$ and $W$ is injective on $M$, so the function
+$f_v$ determines $P_Mv$. With this inner product the restriction of $W$ to $M$
 is an isometry of the Hilbert space
-$N$ (a closed subspace of $F$) onto $G$. So $G$ is a Hilbert space of
-functions on $E$, and $\norm{f_w}_G=\norm{P_Nw}_F$.
+$M$ (a closed subspace of $F$) onto $H_W$. So $H_W$ is a Hilbert space of
+functions on $E$, and $\norm{f_w}_{H_W}=\norm{P_Mw}_F$.
 
-\emph{$G$ is the RKHS of $k$.} For $x\in E$,
+\emph{$H_W$ is the RKHS of $k$.} For $x\in E$,
 $f_{\Phi(x)}(y)=\inner{\Phi(x)}{\Phi(y)}_F=k(x,y)$, that is
-$f_{\Phi(x)}=k_x$. For $w\in F$ and $x\in E$, since $\Phi(x)\in N$,
+$f_{\Phi(x)}=k_x$. For $w\in F$ and $x\in E$, since $\Phi(x)\in M$,
 \[
-  f_w(x)=\inner w{\Phi(x)}_F=\inner{P_Nw}{P_N\Phi(x)}_F
-  =\inner{f_w}{f_{\Phi(x)}}_G=\inner{f_w}{k_x}_G .
+  f_w(x)=\inner w{\Phi(x)}_F=\inner{P_Mw}{P_M\Phi(x)}_F
+  =\inner{f_w}{f_{\Phi(x)}}_{H_W}=\inner{f_w}{k_x}_{H_W} .
 \]
-So the evaluations are continuous on $G$ and its reproducing kernel is $k$.
-By the uniqueness in \cref{rkhs:thm:moore-aronszajn}, $G=H_k$ with the same
+So the evaluations are continuous on $H_W$ and its reproducing kernel is $k$.
+By the uniqueness in \cref{rkhs:thm:moore-aronszajn}, $H_W=H_k$ with the same
 norm.
 
-\emph{The minimum.} The equality $f_v=f_w$ means $v-w\in N^\perp$, that is
-$P_Nv=P_Nw$. For such a $v$, by Pythagoras,
-$\norm v^2=\norm{P_Nv}^2+\norm{v-P_Nv}^2\ge\norm{P_Nw}^2$. The vector
-$v=P_Nw$ is one of them, and it gives equality; so the minimum is attained and
-equals $\norm{P_Nw}$.
+\emph{The minimum.} The equality $f_v=f_w$ means $v-w\in M^\perp$, that is
+$P_Mv=P_Mw$. For such a $v$, by Pythagoras,
+$\norm v^2=\norm{P_Mv}^2+\norm{v-P_Mv}^2\ge\norm{P_Mw}^2$. The vector
+$v=P_Mw$ is one of them, and it gives equality; so the minimum is attained and
+equals $\norm{P_Mw}$.
 \end{proof}
 
 \begin{keyidea}
@@ -908,17 +908,17 @@ means: representable with small weights.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item \emph{One weight for each function.} For the linear kernel on $\R^d$,
-        $\Phi(x)=x$ and $N=\R^d$. So
+        $\Phi(x)=x$ and $M=\R^d$. So
         $H_k$ is the space of linear functions $x\mapsto w\tp x$ with norm
         $\norm w$.
   \item \emph{A redundant feature map.} On $E=\R$, let
-        $\Phi(x)=(x,x)\in\R^2$. Then $k(x,y)=2xy$, $N=\spn\{(1,1)\}$ and
+        $\Phi(x)=(x,x)\in\R^2$. Then $k(x,y)=2xy$, $M=\spn\{(1,1)\}$ and
         $f_w(x)=(w_1+w_2)x$.
 
         The function $f(x)=x$ is $f_w$ for every $w$ with $w_1+w_2=1$, for
         instance for $(1,0)$, $(0,1)$ and $(\frac12,\frac12)$, of norms $1$, $1$
         and $\frac1{\sqrt2}$. All these vectors have the same projection
-        $P_Nw=(\frac12,\frac12)$, which is the shortest of them. Therefore
+        $P_Mw=(\frac12,\frac12)$, which is the shortest of them. Therefore
         $\norm f_{H_k}=\frac1{\sqrt2}$.
 
         A check with the kernel: $k_1(x)=2x$, so $f=\frac12k_1$ and
@@ -934,7 +934,7 @@ feature map of (b).}
   \draw[gray, -{Stealth}] (-0.6,0) -- (1.9,0) node[below] {$w_1$};
   \draw[gray, -{Stealth}] (0,-0.5) -- (0,1.55) node[left] {$w_2$};
   \draw[thick, bookaccent] (-0.45,-0.45) -- (1.25,1.25)
-    node[right] {$N=\spn\{(1,1)\}$};
+    node[right] {$M=\spn\{(1,1)\}$};
   \draw[thick, bookexample] (-0.4,1.4) -- (1.4,-0.4)
     node[right] {$w_1+w_2=1$: the weights of $f(x)=x$};
   \draw (0.5,0.5) ++(0.07,-0.07) -- ++(-0.07,-0.07) -- ++(-0.07,0.07);
@@ -948,15 +948,16 @@ feature map of (b).}
 \end{tikzpicture}
 \caption{The weights $w\in\R^2$ for the feature map $\Phi(x)=(x,x)$. All the
 points of the orange line represent the same function $f(x)=x$. The shortest
-vector (red) from the origin to this line lies on $N$ (blue); its norm
+vector (red) from the origin to this line lies on $M$ (blue); its norm
 $\frac1{\sqrt2}$ is the norm of $f$ in $H_k$.}
 \label{rkhs:fig:weights}
 \end{figure}
 
-For the Gaussian kernel, $H_k$
-is an
-infinite-dimensional space of real-analytic functions (Steinwart and
-Christmann, \emph{Support Vector Machines}, Section~4.4).
+For the Gaussian kernel, $H_k$ is an infinite-dimensional space of
+real-analytic functions (Steinwart and Christmann, \emph{Support Vector
+Machines}, Section~4.4). The example \emph{The Gaussian kernel on an interval}
+(p.~\pageref{spectral-theorem:ex:gaussian-decay}) describes it by power series
+in dimension one.
 
 % =====================================================================
 \section{The representer theorem}
@@ -1048,10 +1049,10 @@ $P_Mf$. If $g\ne0$, the two steps give $J(P_Mf)<J(f)$, which contradicts
 minimality. Hence $g=0$ and $f=P_Mf\in M$.
 \end{proof}
 
-If $\Omega$ is only non-decreasing, the proof shows that $P_Mf$ is a minimiser
-whenever $f$ is one, so that some minimiser lies in $M$ if there is any. But a
-minimiser need not be in $M$. Let $\Omega$ be constant and $M\ne H$, and take
-$g\perp M$ with $g\ne0$. Adding $g$ to a minimiser in $M$ changes no value
+If $\Omega$ is increasing but not strictly, the proof shows that $P_Mf$ is a
+minimiser whenever $f$ is one, so that some minimiser lies in $M$ if there is
+any. But a minimiser need not be in $M$. Let $\Omega$ be constant and
+$M\ne H$, and take $g\perp M$ with $g\ne0$. Adding $g$ to a minimiser in $M$ changes no value
 $f(x_i)$, and gives a minimiser outside $M$.
 
 The theorem says where the minimisers are, not that there is one. Existence
@@ -1272,7 +1273,7 @@ covariance $k$ and noise variance $\lambda$ (Suzuki, Proposition~62 and
 formula~(6.3), with $m=0$ and $\sigma^2=\lambda$).
 
 \paragraph{Support vector machines.}
-\label{rkhs:par:svm}
+\pagelabel{rkhs:par:svm}%
 For classification with labels
 $y_i\in\{-1,1\}$ and a number $\lambda>0$, the soft-margin support vector
 machine minimises, over $f\in H$ and $b\in\R$,
@@ -2010,7 +2011,7 @@ Frobenius inner product $\inner PQ_F=\tr(P\tp Q)$.
 
 Every positive semidefinite matrix is a Gram
 matrix: it has the form $C\tp C$ (\linalgbook{},
-Theorem~10.13(iv)), whose entry $(i,j)$ is $c_i\tp c_j$ for the vectors
+Theorem~10.13~(iv)), whose entry $(i,j)$ is $c_i\tp c_j$ for the vectors
 $c_i$ with the same coordinates as the columns of $C$. So this proves Schur's
 product theorem without the eigenvectors used in \cref{rkhs:prop:closure}.
 
