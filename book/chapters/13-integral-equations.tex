@@ -48,9 +48,9 @@ for compact self-adjoint operators
 (\cref{ch:compact-operators,ch:spectral-theorem}); for the box on machine
 learning and \cref{integral-equations:exr:energy-norm}, reproducing kernels
 (\cref{ch:rkhs}). From the companion books: existence and uniqueness for linear
-ordinary differential equations (\topobook{}, Chapter~10) and absolutely
-continuous functions (\measurebook{}, Chapter~10); both are recalled in
-\cref{ch:background}.}
+ordinary differential equations (\topobook{}, Chapter~10), Weierstrass's theorem
+on polynomials (\topobook{}, Chapter~22) and absolutely continuous functions
+(\measurebook{}, Chapter~10); they are recalled in \cref{ch:background}.}
 \end{chapterintro}
 
 % =====================================================================
@@ -262,8 +262,8 @@ finite sum.
 \bookroom{11\baselineskip}
 \begin{proposition}[Picard's criterion]
 \label{integral-equations:prop:picard}
-Let $K\colon H\to G$ be a compact operator between Hilbert spaces, with
-singular value decomposition $(\sigma_n,v_n,w_n)$, and $g\in G$. Then
+Let $K\colon H\to Y$ be a compact operator between Hilbert spaces, with
+singular value decomposition $(\sigma_n,v_n,w_n)$, and $g\in Y$. Then
 $g\in\Ran K$ if and only if
 \[
   g\perp\Ker K^*\qquad\text{and}\qquad
@@ -323,7 +323,7 @@ norm.
 \begin{example*}[Picard's criterion for a diagonal operator]
 \pagelabel{integral-equations:ex:picard-diagonal}
 On $\ell^2$ let $D(x_1,x_2,x_3,\dots)=(x_1,\frac{x_2}2,\frac{x_3}3,\dots)$. Here
-$\sigma_n=\frac1n$, $v_n=w_n$ is the $n$th unit vector $u_n$, and
+$\sigma_n=\frac1n$, $v_n=w_n$ is the $n$th unit vector $e_n$, and
 $\Ker D^*=\{0\}$. The equation $Dx=y$ forces $x_n=ny_n$, and Picard's criterion
 says: $y\in\Ran D$ if and only if $\sum_nn^2\abs{y_n}^2<\infty$.
 \begin{itemize}
@@ -333,8 +333,8 @@ says: $y\in\Ran D$ if and only if $\sum_nn^2\abs{y_n}^2<\infty$.
   \item $y=(\frac1n)_n$ belongs to $\ell^2$, but $n^2\abs{y_n}^2=1$ for all $n$:
         there is no solution in $\ell^2$. The only candidate,
         $x=(1,1,1,\dots)$, is not in $\ell^2$.
-  \item Adding $0.01\,u_{1000}$ to $y=(\frac1{n^2})_n$ changes the solution by
-        $10\,u_{1000}$.
+  \item Adding $0.01\,e_{1000}$ to $y=(\frac1{n^2})_n$ changes the solution by
+        $10\,e_{1000}$.
 \end{itemize}
 \end{example*}
 
@@ -353,10 +353,11 @@ by $\eps w_n$, of norm $\eps$, changes the solution of minimal norm by
 $\eps\sigma_n^{-1}v_n$, of norm $\eps/\sigma_n$, which is arbitrarily large for
 large $n$.
 
-A problem is called \emph{well-posed} if it has exactly one solution for
-all data and the solution depends continuously on the data, and \emph{ill-posed}
-otherwise. So equations of the first kind are ill-posed, and regularisation
-(\cref{spectral-theorem:exr:filters}) tames them.
+Recall from \cref{completeness-consequences:ex:ill-posed} that a problem is
+well-posed if it has exactly one solution for all data and the solution depends
+continuously on the data, and ill-posed otherwise. So equations of the first
+kind are ill-posed, and regularisation (\cref{spectral-theorem:exr:filters})
+tames them.
 
 For second-kind equations with $\mu\lambda_n\ne1$ for all $n$, the
 corresponding factors $\frac1{1-\mu\lambda_n}$ are bounded: these equations
@@ -373,12 +374,7 @@ value decomposition of $V$ is
   \sigma_n=\frac1{\omega_n},\qquad v_n(t)=\sqrt2\cos(\omega_nt),\qquad
   w_n(s)=\sqrt2\sin(\omega_ns)
 \]
-(\cref{spectral-theorem:exr:volterra}). Let us check the relation
-$Vv_n=\sigma_nw_n$:
-\[
-  (Vv_n)(s)=\int_0^s\sqrt2\cos(\omega_nt)\,dt
-  =\frac{\sqrt2\sin(\omega_ns)}{\omega_n}=\sigma_nw_n(s) .
-\]
+(\cref{spectral-theorem:exr:volterra}).
 
 The adjoint is $(V^*h)(s)=\int_s^1h(t)\,dt$. If $V^*h=0$, then $h=0$ almost
 everywhere; so $\Ker V^*=\{0\}$, and the first condition of Picard's criterion
@@ -964,12 +960,11 @@ $\norm{g-P}_\infty<\eps$. In
 particular $\abs{P(a)}<\eps$ and $\abs{P(b)}<\eps$.
 
 The polynomial $P$ need not vanish at the endpoints, and we correct it. Let
-$\ell$ be the
-affine function with $\ell(a)=P(a)$ and $\ell(b)=P(b)$. Each of its values is a
-convex combination of $P(a)$ and $P(b)$, so $\norm\ell_\infty<\eps$. Then
-$h=P-\ell\in\Cont^2[a,b]$ vanishes at $a$ and $b$, and
+$Q$ be the affine function with $Q(a)=P(a)$ and $Q(b)=P(b)$. Each of its values
+is a convex combination of $P(a)$ and $P(b)$, so $\norm Q_\infty<\eps$. Then
+$h=P-Q\in\Cont^2[a,b]$ vanishes at $a$ and $b$, and
 \[
-  \norm{g-h}_\infty\le\norm{g-P}_\infty+\norm\ell_\infty<2\eps ;
+  \norm{g-h}_\infty\le\norm{g-P}_\infty+\norm Q_\infty<2\eps ;
 \]
 hence $\norm{g-h}_2<2\eps(b-a)^{1/2}$.
 \end{proof}
@@ -1580,13 +1575,13 @@ Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real,
 and
 for $u,v\in H^1_0(a,b)$ let
 \[
-  a(u,v)=\int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr) .
+  a_L(u,v)=\int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr) .
 \]
 \begin{enumerate}
   \item Let $f\in L^2[a,b]$. A \emph{weak solution} of $Lu=f$, $u(a)=u(b)=0$, is
         a function $u\in H^1_0(a,b)$ with
         \[
-          a(u,v)=\int_a^bf\overline v\qquad\text{for all }v\in H^1_0(a,b).
+          a_L(u,v)=\int_a^bf\overline v\qquad\text{for all }v\in H^1_0(a,b).
         \]
         This condition is the \emph{weak formulation} of the problem.
   \item Let $f\in\Cont[a,b]$. A \emph{classical solution} is a function
@@ -1594,8 +1589,9 @@ for $u,v\in H^1_0(a,b)$ let
 \end{enumerate}
 \end{definition}
 
-In this section the letter $a$ denotes both the left endpoint and the
-form $a(\cdot,\cdot)$; the form always appears with its two arguments.
+The form $a_L$ takes the place of the form $a$ of the Lax--Milgram theorem
+(\cref{inner-products:thm:lax-milgram}); here the letter $a$ alone is the left
+endpoint.
 
 \bookroom{6\baselineskip}
 \begin{proposition}[Classical and weak solutions]
@@ -1615,10 +1611,10 @@ continuous, \measurebook{}, Exercise~10.6) gives
   =\int_a^bpu'\overline{v'} ,
 \]
 because $v(a)=v(b)=0$; so
-$a(u,v)=\int_a^b(Lu)\overline v$. If $Lu=f$, this is the weak formulation.
+$a_L(u,v)=\int_a^b(Lu)\overline v$. If $Lu=f$, this is the weak formulation.
 
 Conversely, if $u\in\Cont^2\cap H^1_0$ is a weak solution, then the
-continuous function $g=Lu-f$ satisfies $\int_a^bg\overline v=a(u,v)-
+continuous function $g=Lu-f$ satisfies $\int_a^bg\overline v=a_L(u,v)-
 \int_a^bf\overline v=0$ for all $v\in H^1_0$, in particular for the functions of
 \cref{integral-equations:lem:dense}. These are dense in $L^2[a,b]$; so $g=0$
 almost everywhere, hence everywhere, as $g$ is continuous. That is, $Lu=f$.
@@ -1643,12 +1639,12 @@ of the space.
 conjugate-linear in $v$. By Cauchy--Schwarz in $L^2$
 and the Poincaré inequality $\norm u_2\le(b-a)\norm{u'}_2$,
 \[
-  \abs{a(u,v)}\le(\max p)\norm{u'}_2\norm{v'}_2+(\max q)\norm u_2\norm v_2
+  \abs{a_L(u,v)}\le(\max p)\norm{u'}_2\norm{v'}_2+(\max q)\norm u_2\norm v_2
   \le\bigl(\max p+(b-a)^2\max q\bigr)\norm{u'}_2\norm{v'}_2 .
 \]
 
 \emph{The form is coercive.} Since $q\ge0$,
-$a(u,u)=\int_a^b\bigl(p\abs{u'}^2+q\abs u^2\bigr)\ge(\min p)\norm{u'}_2^2$.
+$a_L(u,u)=\int_a^b\bigl(p\abs{u'}^2+q\abs u^2\bigr)\ge(\min p)\norm{u'}_2^2$.
 
 \emph{The right side.} The functional $v\mapsto\int_a^bf\overline
 v$ is conjugate-linear, and bounded on $H^1_0(a,b)$ by the Poincaré inequality:
@@ -1669,7 +1665,7 @@ $\norm{\tilde f}_{H^1_0}\le(b-a)\norm f_2$. Taking complex conjugates,
 
 \emph{Conclusion.} The
 Lax--Milgram theorem gives a unique $u\in H^1_0(a,b)$
-with $a(u,v)=\inner{\tilde f}v_{H^1_0}=\int_a^bf\overline v$ for all $v$,
+with $a_L(u,v)=\inner{\tilde f}v_{H^1_0}=\int_a^bf\overline v$ for all $v$,
 and
 \[
   \norm{u'}_2\le\frac1{\min p}\norm{\tilde f}_{H^1_0}
@@ -1791,7 +1787,7 @@ $\int_0^1\tau=\frac12$,
 \]
 This is smallest for $4c=\frac12$, that is $c=\frac18$, with the energy
 $-\frac1{32}\approx-0.0313$, larger than $E(u)$ as it must be. The equation
-$4c=\frac12$ is the weak formulation $a(c\tau,\tau)=\int_0^1\tau$ with the
+$4c=\frac12$ is the weak formulation $a_L(c\tau,\tau)=\int_0^1\tau$ with the
 single
 test function $\tau$. The
 approximation $\frac18\tau$ has the exact value $u(\frac12)=\frac18$ at the
@@ -1912,11 +1908,12 @@ $\sinh$.}
 \begin{exercise}[The energy norm]
 \label{integral-equations:exr:energy-norm}
 Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$,
-$q\ge0$. Show that $u\mapsto a(u,u)^{1/2}$ is a norm on $H^1_0(a,b)$ equivalent
-to $\norm{u'}_2$, and that the Green's function of $L$ is the reproducing kernel
-of $H^1_0(a,b)$ with the inner product $a$.
+$q\ge0$, with the form $a_L$ of \cref{integral-equations:def:weak}. Show that
+$u\mapsto a_L(u,u)^{1/2}$ is a norm on $H^1_0(a,b)$
+equivalent to $\norm{u'}_2$, and that the Green's function of $L$ is the
+reproducing kernel of $H^1_0(a,b)$ with the inner product $a_L$.
 \hint{the two bounds are in the proof of \cref{integral-equations:thm:weak}. For
-$a(u,G(s,\cdot))=u(s)$, integrate by parts on $[a,s]$ and on $[s,b]$ and use
+$a_L(u,G(s,\cdot))=u(s)$, integrate by parts on $[a,s]$ and on $[s,b]$ and use
 \cref{integral-equations:prop:recognise}.}
 \end{exercise}
 
