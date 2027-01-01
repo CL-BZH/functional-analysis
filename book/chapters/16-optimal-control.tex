@@ -1002,8 +1002,8 @@ down to $\frac1{12}$ (\cref{optimal-control:fig:one-step}).
 (p.~\pageref{optimal-control:ex:one-step}), from
 the control $u=0$. Left: the gradient $p(t)=t-1$ (red) and the new control
 $-\frac52p(t)=\frac52(1-t)$ (blue). Right: the new state
-$\frac52(t-\frac{t^2}2)$ (blue), close to the target $1$ (dashed); the old state
-was $0$.}
+$\frac52(t-\frac{t^2}2)$ (blue), which starts at $0$, passes the target $1$
+(dashed) and ends at $\frac54$; the old state was $0$ on the whole interval.}
 \label{optimal-control:fig:one-step}
 \end{minipage}\medskip
 
@@ -1269,9 +1269,13 @@ two values $\nu=\pm1$ gives $\xi\nu=-\abs\xi$; so $\mu(\xi)\le-\abs\xi$
 
 Therefore $\frac{\mu(\xi)-\mu(0)}\xi$ is at most $-1$ for $\xi>0$ and at least
 $1$ for $\xi<0$: it has no limit as $\xi\to0$, and $V(\cdot,\tau)$ is not
-differentiable at $0$ for $\tau<T$, although $f$ and $F$ are polynomials. The
-best control jumps when $\xi$ passes through $0$: it is less than $-1$ for
-$\xi>0$ and greater than $1$ for $\xi<0$.
+differentiable at $0$ for $\tau<T$, although $f$ and $F$ are polynomials.
+
+The best control jumps when $\xi$ passes through $0$. Let $\xi>0$ and let $\nu$ be
+a minimiser. Then $\xi\nu\le\mu(\xi)\le-\xi$, so $\nu\le-1$; and $\nu=-1$ is
+excluded, because there the derivative $4\nu(\nu^2-1)+\xi$ is $\xi\ne0$. So
+$\nu<-1$. Replacing $(\xi,\nu)$ by $(-\xi,-\nu)$ does not change $F$; hence the
+best control is greater than $1$ for $\xi<0$.
 \end{example*}
 
 \medskip\noindent\begin{minipage}{\linewidth}
@@ -1315,8 +1319,9 @@ $\xi>0$ and greater than $1$ for $\xi<0$.
 \end{tikzpicture}
 \captionof{figure}{The example ``A value function that is not differentiable''
 (p.~\pageref{optimal-control:ex:kink}). Left: the function
-$\nu\mapsto(\nu^2-1)^2+\xi\nu$ for $\xi=0$ (blue), with two minima, and for
-$\xi=0.6$ (orange), with one, near $\nu=-1$. Right: the minimum $\mu(\xi)$ as a
+$\nu\mapsto(\nu^2-1)^2+\xi\nu$ for $\xi=0$ (blue), with the two global minima
+$\nu=\pm1$, and for $\xi=0.6$ (orange), with only one global minimum (orange
+point), near $\nu=-1$; the other minimum, near $\nu=1$, is now only local. Right: the minimum $\mu(\xi)$ as a
 function of $\xi$ (blue), below $-\abs\xi$ (dashed); the graph has a corner at
 $\xi=0$.}
 \label{optimal-control:fig:kink}
