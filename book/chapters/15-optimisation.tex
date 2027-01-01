@@ -32,7 +32,10 @@ You will learn:
         Hilbert spaces.
 \end{itemize}
 \prerequisites{\cref{ch:weak-topologies,ch:inner-products,ch:differentiation};
-for \cref{optimisation:ex:risk}, \cref{ch:rkhs}.}
+for \cref{optimisation:ex:risk}, \cref{ch:rkhs}; for
+\cref{optimisation:exr:wirtinger}, the sine basis of
+\cref{integral-equations:ex:sine}; for \cref{optimisation:exr:quadratic},
+\cref{ch:hilbert-operators}.}
 \end{chapterintro}
 
 
@@ -168,28 +171,48 @@ where $f<f(0)$, so $0$ is not a local minimum. The uniform bound fails
 because $f''(0)(e_k,e_k)=\frac2{k^2}\to0$ on unit vectors.
 \end{example*}
 
-\medskip\noindent\begin{minipage}{\linewidth}\centering
-\begin{tikzpicture}
-\begin{axis}[width=10.5cm, height=5.4cm, axis lines=left, xmin=-1.15,
+\medskip\noindent\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[baseline=(current axis.south)]
+\begin{axis}[width=7.6cm, height=4.9cm, axis lines=left, xmin=-1.15,
   xmax=1.2, ymin=-0.2, ymax=0.3, xtick={-1,-0.5,0,0.5,1},
   ytick={-0.1,0,0.1,0.2}, xlabel={$t$}, samples=121, domain=-1.1:1.1,
-  restrict y to domain=-0.25:0.35, legend style={draw=none, font=\small,
-  at={(1.02,0.5)}, anchor=west}, legend cell align=left,
-  tick label style={font=\small}]
-  \addplot[thin, black, forget plot] coordinates {(-1.15,0) (1.2,0)};
+  restrict y to domain=-0.25:0.35, tick label style={font=\small}]
+  \addplot[thin, black] coordinates {(-1.15,0) (1.2,0)};
   \addplot[very thick, bookaccent] {x^2-x^4};
   \addplot[very thick, bookexample] {x^2/4-x^4};
   \addplot[very thick, bookpitfall] {x^2/9-x^4};
-  \legend{{$k=1$: $t^2-t^4$},{$k=2$: $\frac{t^2}4-t^4$},
-    {$k=3$: $\frac{t^2}9-t^4$}}
+  \draw[densely dashed] (axis cs:-0.6,-0.02) rectangle (axis cs:0.6,0.02);
+  \node[bookaccent, font=\small] at (axis cs:0,0.2) {$k=1$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current axis.south)]
+\begin{axis}[width=7.6cm, height=4.9cm, axis lines=left, xmin=-0.6,
+  xmax=0.63, ymin=-0.02, ymax=0.022, xtick={-0.5,-0.3333,0,0.3333,0.5},
+  xticklabels={$-\frac12$,$-\frac13$,$0$,$\frac13$,$\frac12$},
+  ytick={-0.01,0,0.01,0.02}, yticklabels={$-0.01$,$0$,$0.01$,$0.02$},
+  scaled y ticks=false, xlabel={$t$}, samples=201,
+  domain=-0.6:0.6, restrict y to domain=-0.03:0.03,
+  tick label style={font=\small}]
+  \addplot[thin, black] coordinates {(-0.6,0) (0.63,0)};
+  \addplot[very thick, bookaccent] {x^2-x^4};
+  \addplot[very thick, bookexample] {x^2/4-x^4};
+  \addplot[very thick, bookpitfall] {x^2/9-x^4};
+  \node[bookaccent, font=\small, anchor=east] at (axis cs:-0.14,0.0195)
+    {$k=1$};
+  \node[bookexample, font=\small, anchor=south] at (axis cs:0.38,0.0155)
+    {$k=2$};
+  \node[bookpitfall, font=\small, anchor=north] at (axis cs:0.2,-0.0005)
+    {$k=3$};
 \end{axis}
 \end{tikzpicture}
 \captionof{figure}{The function $f(x)=\sum_k(x_k^2/k^2-x_k^4)$ on $\ell^2$
 along the first three coordinate axes: $t\mapsto f(te_k)=t^2/k^2-t^4$ for
-$k=1$ (blue), $k=2$ (orange), $k=3$ (red). Each curve has a strict local
-minimum at $t=0$ and becomes negative for $\abs t>\frac1k$. The interval
-on which $0$ is a minimum shrinks to a point as $k\to\infty$, so $0$ is not
-a local minimum of $f$ on $\ell^2$.}
+$k=1$ (blue), $k=2$ (orange), $k=3$ (red). Right: the dashed rectangle of the
+left panel, enlarged. Each curve has a strict local
+minimum at $t=0$, is positive for $0<\abs t<\frac1k$ and negative for
+$\abs t>\frac1k$. The interval on which $0$ is a minimum shrinks to a point as
+$k\to\infty$: $0$ is not a local minimum of $f$ on $\ell^2$.}
 \label{optimisation:fig:second-order}
 \end{minipage}\medskip
 
@@ -258,7 +281,7 @@ proposition, and the case of a critical point.}
 
 \medskip\noindent\begin{minipage}{\linewidth}
 \noindent
-\begin{tikzpicture}[x=1.28cm, y=1.1cm, >={Stealth}]
+\begin{tikzpicture}[x=1.28cm, y=1.1cm, >={Stealth}, baseline={(0,0)}]
   \draw[->] (-0.3,0) -- (4.4,0);
   \draw[->] (0,-0.3) -- (0,4.0);
   % f(u) = 0.6 + 0.4 (u-1.4)^2
@@ -277,7 +300,7 @@ proposition, and the case of a critical point.}
   \node[bookexample, right] at (3.98,2.02) {$f(x)+f'(x)(y-x)$};
   \node[bookaccent, right] at (0.05,3.55) {$f$};
 \end{tikzpicture}\hfill
-\begin{tikzpicture}[x=1.28cm, y=1.1cm, >={Stealth}]
+\begin{tikzpicture}[x=1.28cm, y=1.1cm, >={Stealth}, baseline={(0,0)}]
   \draw[->] (-0.3,0) -- (4.4,0);
   \draw[->] (0,-0.3) -- (0,4.0);
   \draw[very thick, bookaccent, domain=-0.25:4.2, samples=60]
@@ -378,7 +401,7 @@ inequality, and its reading as a projection, on a disc of $\R^2$.}
   \node at (-0.55,0.45) {$C$};
   % minimiser x0 = a/|a| = (0.9256, 0.3786)
   \fill (0.9256,0.3786) circle (1.8pt);
-  \node[above left] at (0.9,0.42) {$x_0$};
+  \node[anchor=east] at (0.84,0.45) {$x_0$};
   % -grad f(x0) = a - x0 = (1.2744, 0.5214); drawn scaled by 0.55
   \draw[very thick, bookpitfall, ->] (0.9256,0.3786) -- (1.6265,0.6654);
   \node[bookpitfall, fill=white, inner sep=1.5pt, anchor=north west]
@@ -387,7 +410,7 @@ inequality, and its reading as a projection, on a disc of $\R^2$.}
   \fill (-0.25,-0.55) circle (1.5pt);
   \node[below left] at (-0.25,-0.55) {$y$};
   \draw[thick, bookexample, ->] (0.9256,0.3786) -- (-0.22,-0.527);
-  \node[bookexample, below right] at (0.33,-0.12) {$y-x_0$};
+  \node[bookexample, above left] at (0.34,-0.05) {$y-x_0$};
 \end{tikzpicture}
 \captionof{figure}{The variational inequality
 (\cref{optimisation:prop:variational-inequality}) for
@@ -616,8 +639,8 @@ the \emph{admissible variations} (\cref{optimisation:fig:variation}).
   \fill (3.9,1.831) circle (1.8pt);
   \draw[densely dotted] (0.5,0) -- (0.5,0.6);
   \draw[densely dotted] (3.9,0) -- (3.9,1.831);
-  \node[below] at (0.5,0) {$a$};
-  \node[below] at (3.9,0) {$b$};
+  \node[below, text height=1.6ex] at (0.5,0) {$a$};
+  \node[below, text height=1.6ex] at (3.9,0) {$b$};
   \node[left] at (0.48,0.6) {$\alpha$};
   \node[right] at (3.93,1.83) {$\beta$};
   \node[bookaccent, anchor=north] at (2.6,1.72) {$x$};
@@ -903,7 +926,8 @@ satisfies the Euler--Lagrange equation only if $F_\xi(x,0)=0$.
           \int\frac{ds}v=\int_0^b\sqrt{\frac{1+x'(t)^2}{2g\,x(t)}}\,dt .
         \]
         Here $t$ is the horizontal coordinate, not the time. The
-        integrand does not depend on $t$, and the Beltrami identity gives
+        integrand does not depend on $t$, and for a $\Cont^2$ solution $x$
+        the Beltrami identity gives
         $x(1+x'^2)=c$ (\cref{optimisation:exr:brachistochrone}), which is
         satisfied by the cycloids $t=r(\theta-\sin\theta)$,
         $x=r(1-\cos\theta)$, with $c=2r$.
@@ -1170,16 +1194,15 @@ circle, the level sets of $f$ and the two candidates.
   % gradients at (-1,-1): grad f = (1,1), grad g = (-2,-2), scaled 0.45
   \draw[very thick, bookaccent, ->] (-1,-1) -- (-0.55,-0.55);
   \draw[very thick, bookpitfall, ->] (-1,-1) -- (-1.9,-1.9);
-  \node[bookaccent, fill=white, inner sep=1pt, anchor=west]
-    at (-0.5,-0.42) {$\nabla f$};
+  \node[bookaccent, inner sep=0pt] at (-1,-0.45) {$\nabla f$};
   \node[bookpitfall, below left] at (-1.82,-1.82) {$\nabla g$};
-  \node[bookaccent, anchor=north] at (0.45,-2.42) {$f=-2$};
+  \node[bookaccent, anchor=north] at (0.62,-2.42) {$f=-2$};
   \node[bookaccent, anchor=west] at (2.92,-0.92) {$f=2$};
   \node[fill=white, inner sep=1pt, anchor=north west] at (1.08,-1.02)
     {$g=2$};
   \node[bookexample, above right] at (1.02,1.02) {$(1,1)$};
-  \node[bookpitfall, fill=white, inner sep=1pt, anchor=east]
-    at (-1.2,-0.86) {$(-1,-1)$};
+  \node[bookpitfall, inner sep=0pt, anchor=east]
+    at (-1.3,-0.95) {$(-1,-1)$};
 \end{tikzpicture}
 \captionof{figure}{The example ``A multiplier in the plane''
 (p.~\pageref{optimisation:ex:multiplier}): $f(x,y)=x+y$ on the circle
@@ -1245,7 +1268,8 @@ one variable.}
 \begin{tikzpicture}
 \begin{axis}[width=10.5cm, height=5cm, axis lines=left, xmin=-1.3,
   xmax=2.75, ymin=-0.6, ymax=7.4, xtick={0.7136,1},
-  xticklabels={$x^+$,$x$}, ytick=\empty, samples=101, domain=-1.25:2.7,
+  xticklabels={$x^+$,$x$}, xticklabel style={text height=1.8ex},
+  ytick=\empty, samples=101, domain=-1.25:2.7,
   legend style={draw=none, font=\small, at={(1.02,0.5)}, anchor=west},
   legend cell align=left, clip=true]
   % f(u) = 1.5 u^2 + cos(1.5 u); f(1) = 1.5707, f'(1) = 1.5038
@@ -1255,10 +1279,10 @@ one variable.}
   \addplot[thin, black, dashed] {1.5707+1.5038*(x-1)};
   \addplot[only marks, mark=*, mark size=1.6pt] coordinates {(1,1.5707)};
   \addplot[only marks, mark=*, mark size=1.6pt, bookpitfall]
-    coordinates {(0.7136,1.3553)};
+    coordinates {(0.7136,1.3554)};
   \addplot[densely dotted, forget plot] coordinates {(1,-0.6) (1,1.5707)};
   \addplot[densely dotted, forget plot] coordinates {(0.7136,-0.6)
-    (0.7136,1.3553)};
+    (0.7136,1.3554)};
   \legend{{$f$},{upper parabola ($L$)},{lower parabola ($\mu$)},{tangent}}
 \end{axis}
 \end{tikzpicture}
@@ -1415,7 +1439,8 @@ quadratic function with $L/\mu=4$.}
 \begin{axis}[width=9cm, height=5.6cm, axis lines=left, ymode=log, xmin=0,
   xmax=21, ymin=1e-5, ymax=100, xtick={1,5,10,15,20},
   ytick={1e-4,1e-2,1,100}, xlabel={$k$}, legend style={draw=none,
-  font=\small, at={(1.02,0.5)}, anchor=west}, legend cell align=left]
+  font=\small, at={(1.02,0.5)}, anchor=west, row sep=5pt},
+  legend cell align=left]
   \addplot[only marks, mark=*, mark size=1.3pt, bookaccent, domain=1:20,
     samples=20] {\gdconst*\gdratio^x};
   \addplot[thick, bookexample, domain=1:20, samples=100] {\gdbound/x};
@@ -1541,11 +1566,12 @@ algorithm), but in general not in norm.
 A counterexample comes from O.~Güler (\emph{SIAM J.\ Control
 Optim.}~29, 1991), for the closely related proximal point method. That method,
 with parameter $\eta>0$, applied to a convex lower semicontinuous function $g$
-(the value $+\infty$ is allowed), is gradient descent
+(the value $+\infty$ is allowed, but $g$ is not $+\infty$ everywhere), is
+gradient descent
 with step $\eta$ for the function
 $x\mapsto\inf_y\bigl(g(y)+\frac1{2\eta}\norm{x-y}^2\bigr)$, the
 \emph{Moreau envelope} of $g$, which is convex and $\frac1\eta$-smooth (also
-quoted).
+quoted; \convexbook{}, Theorem~11.26, proves it in $\R^n$).
 
 \begin{mlthread}[Learning as optimisation in function space]
 Training a model usually means minimising an empirical risk, and the
@@ -1557,9 +1583,12 @@ RKHS have exactly one minimiser (\cref{optimisation:ex:risk}).
 Computation: gradient boosting is
 gradient descent in a space of functions, each step adding a weak learner
 fitted to the negative functional gradient (the residuals, for the squared
-loss); gradient descent in an RKHS for a risk without penalty, stopped early,
+loss $\frac12(y-s)^2$; J.~H.~Friedman, \emph{Annals of Statistics}~29, 2001).
+
+Gradient descent in an RKHS for the squared loss without penalty, stopped early,
 regularises: like the Tikhonov method, it damps the components of small
-singular value (compare the filter factors of
+singular value (Y.~Yao, L.~Rosasco and A.~Caponnetto, \emph{Constructive
+Approximation}~26, 2007; compare the filter factors of
 \cref{spectral-theorem:exr:filters}).
 
 Rates: gradient descent converges linearly for smooth strongly convex
@@ -1581,8 +1610,9 @@ of probability distributions.
 \textbf{Sasane.} His Section~3.2 (the necessary condition $f'(x^*)=0$ as
 Theorem~3.2, convexity in Exercises~3.6--3.11 and Theorem~3.3, sufficiency for
 convex functions as Theorem~3.4) and Section~3.3 (the Euler--Lagrange equation,
-Theorem~3.5 and Corollary~3.1, with examples and Exercises~3.13--3.17 on
-several variables); his Section~3.4 applies it to Lagrangian mechanics.
+Theorem~3.5 and Corollary~3.1, with examples; Exercises~3.13--3.15 compare
+lengths of curves in three geometries of the plane, Exercises~3.16 and~3.17
+treat several unknown functions and several independent variables); his Section~3.4 applies it to classical mechanics.
 
 \textbf{MA305 notes.} Sections~1.4.2--1.4.4 (necessity and sufficiency in the
 convex case, with an example in a function space) and Chapter~2: the
@@ -1591,8 +1621,9 @@ surfaces of revolution (2.2), free boundary conditions (Theorem~2.3.1), and a
 scalar constraint (Theorem~2.5.1).
 
 \textbf{Bowers \& Kalton.} Mazur's theorem and convex functions in their
-Section~5.6 (Theorem~5.45, Definition~5.49, Proposition~5.50, the existence of
-minimisers of convex functions on reflexive spaces).
+Section~5.6 (Theorem~5.45, Definition~5.49; Proposition~5.50, the existence of
+a minimiser of a continuous convex function on a closed bounded convex set of a
+reflexive space).
 
 \textbf{Schölkopf \& Smola.} Chapter~6 (optimisation: convexity, Lagrangian
 duality and the Kuhn--Tucker conditions, Theorems~6.21--6.27).
@@ -1640,9 +1671,12 @@ fixed endpoints.
 
 \begin{exercise}[The brachistochrone]
 \label{optimisation:exr:brachistochrone}
-For $F(\xi,\eta)=\sqrt{(1+\eta^2)/\xi}$, derive $x(1+x'^2)=c$, with a constant $c$, from the Beltrami
-identity (\cref{optimisation:prop:beltrami}), and check that the cycloid $t=r(\theta-\sin\theta)$,
-$x=r(1-\cos\theta)$ satisfies it.
+Let $F(\xi,\eta)=\sqrt{(1+\eta^2)/\xi}$ for $\xi>0$, and let $x$ be a positive
+$\Cont^2$ solution of the Euler--Lagrange equation of $F$. Derive
+$x(1+x'^2)=c$, with a constant $c$, from the Beltrami
+identity (\cref{optimisation:prop:beltrami}), and check that the cycloid
+$t=r(\theta-\sin\theta)$, $x=r(1-\cos\theta)$, $0<\theta<2\pi$, $r>0$,
+satisfies this equation.
 \end{exercise}
 
 \begin{exercise}[A free endpoint]
