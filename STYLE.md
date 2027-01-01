@@ -135,6 +135,7 @@ the book. The page "The companion books" says what is used from each book.
 | $\lVert x\rVert$, $\langle x, y\rangle$ | `\norm`, `\inner` | norm, inner product |
 | $B(x; r)$, $B[x; r]$ | `\ball{x}{r}`, `\cball{x}{r}` | open and closed balls |
 | $\mathcal L(X, Y)$, $\mathcal L(X)$ | `\Lin` | bounded linear operators |
+| $\sigma(T)$, $R(\lambda)$ | | spectrum, resolvent (always with its argument); a singular value has an index, $\sigma_n$ |
 | $X^*$, $\langle x, x^*\rangle$ | `\dual{X}`, `\pair` | dual space and pairing (Ch. 17: $\langle T,\varphi\rangle$) |
 | $T^*$ | `T^*` | adjoint ("Hilbert adjoint" where the two adjoints meet) of an operator between Hilbert spaces; conjugate transpose of a matrix |
 | $T^{\mathsf T}$, $A^{\mathsf T}$, $T^{\mathsf{TT}}$ | `T\tp`, `A\tp`, `T\bitp` | adjoint of an operator between normed spaces, transposed matrix, bi-adjoint |
