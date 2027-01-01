@@ -8,15 +8,19 @@ The dual $\dual X$ of a normed space is the space of continuous linear
 functionals on it, the ``measurements'' one can make on vectors. For the
 classical spaces the dual can be computed: for $1\le p<\infty$ and
 $\frac1p+\frac1q=1$, the dual of $\ell^p$ is $\ell^q$ and the dual of $L^p$
-is $L^q$ (for a $\sigma$-finite measure); the dual of $c_0$ is $\ell^1$. For a
-general
-normed space $X\ne\{0\}$, it is not even clear that $\dual X$ contains anything
-other than $0$. The Hahn--Banach theorem guarantees that it does: every
-continuous functional on a subspace extends to the whole space without
-increasing its norm. As a consequence there are enough functionals to separate points, to
-compute norms, and to detect whether a subspace is dense. We then study the
-bidual $X^{**}$, reflexive spaces, the adjoint of an operator, and the
-duals of subspaces and quotients. In machine learning, dual norms measure the
+is $L^q$ (for a $\sigma$-finite measure); the dual of $c_0$ is $\ell^1$.
+
+For a general normed space $X\ne\{0\}$, it is not even clear that $\dual X$
+contains anything other than $0$. The Hahn--Banach theorem guarantees that it
+does: every continuous functional on a subspace extends to the whole space
+without increasing its norm. As a consequence there are enough functionals to
+separate points, to compute norms, and to detect whether a subspace is dense.
+
+We then study the dual $X^{**}$ of the dual, called the bidual, and the
+reflexive spaces, those for which $X^{**}$ gives back $X$; the adjoint of an
+operator; and the duals of subspaces and quotients.
+
+In machine learning, dual norms measure the
 worst-case effect of a bounded perturbation, and duality formulas of
 Hahn--Banach type, such as the Kantorovich--Rubinstein formula for the
 Wasserstein distance, turn an optimisation over one space (there, of
@@ -35,7 +39,11 @@ You will learn:
         subspaces and quotients.
 \end{itemize}
 \prerequisites{\cref{ch:normed-spaces,ch:operators}; Zorn's lemma
-(\topobook{}, Appendix~A).}
+(\topobook{}, Appendix~A), completeness and completions (Chapter~9 there),
+separable spaces (Chapter~14) and the Weierstrass theorem (Chapter~22); the
+dual of the real space $L^p$ (\measurebook{}, Theorem~12.21); bases of vector
+spaces (\linalgbook{}, Chapter~2). The statements used are listed in
+\cref{ch:background}.}
 \end{chapterintro}
 
 % =====================================================================
@@ -47,10 +55,86 @@ Recall that $\dual X=\Lin(X,\K)$ is a Banach space for every normed space
 $X$ (\cref{operators:thm:LXY}). We write $\pair x\phi=\phi(x)$ when it helps
 to treat $x$ and $\phi$ symmetrically. (For distributions,
 \cref{ch:distributions} puts the functional first, as is
-customary there.) To ``compute'' $\dual X$ means to find
-a familiar Banach space $Z$ and an isometric isomorphism of $Z$ onto
-$\dual X$; one then writes $\dual X\cong Z$.
+customary there.)
 
+To ``compute'' $\dual X$ means to find
+a familiar Banach space $Z$ and an isometric isomorphism of $Z$ onto
+$\dual X$; one then writes $\dual X\cong Z$. We begin with a functional on the
+plane, where everything can be seen.
+
+\begin{example*}[One functional on $\R^2$, three norms]
+\pagelabel{hahn-banach:ex:three-norms}
+Let $\phi(x)=3x_1+4x_2$ for $x\in\R^2$: this is the functional given by the
+numbers $y=(3,4)$. Let $\norm\cdot_p$ be the norm on $\R^2$ and let $q$ be the
+conjugate exponent, $\frac1p+\frac1q=1$ ($q=\infty$ for $p=1$, and $q=1$ for
+$p=\infty$). H\"older's inequality (\cref{normed-spaces:thm:holder}), applied to
+$x$ and $y$ completed by zeros, gives
+\[
+  \abs{\phi(x)}\le\norm x_p\norm y_q ,\qquad\text{so}\qquad
+  \norm\phi\le\norm y_q .
+\]
+For each of the three usual norms a unit vector reaches the bound:
+\begin{itemize}
+  \item $p=1$: $\norm y_\infty=4$, and $\phi(0,1)=4$ with $\norm{(0,1)}_1=1$;
+  \item $p=2$: $\norm y_2=\sqrt{9+16}=5$, and
+        $\phi(\frac35,\frac45)=\frac95+\frac{16}5=5$ with
+        $\norm{(\frac35,\frac45)}_2=1$;
+  \item $p=\infty$: $\norm y_1=3+4=7$, and $\phi(1,1)=7$ with
+        $\norm{(1,1)}_\infty=1$.
+\end{itemize}
+The same functional has the norm $4$, $5$ or $7$, and each time
+$\norm\phi=\norm y_q$.
+
+\begin{keeptogether}
+\Cref{hahn-banach:fig:three-norms} shows what this means. The number $\norm\phi$
+is the largest value of $\phi$ on the closed unit ball; so the line
+$\{\phi=\norm\phi\}$ touches this ball, and does not enter the open ball.
+
+\medskip\noindent
+\begin{tikzpicture}[scale=1.17, baseline={(0,0)}]
+  \fill[bookaccent!12] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+  \draw[->, gray] (-1.3,0) -- (1.75,0);
+  \draw[->, gray] (0,-1.3) -- (0,1.75);
+  \draw[thick, bookaccent] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+  \draw[thick, bookpitfall] (-0.8,1.6) -- (1.6,-0.2);
+  \fill (0,1) circle (1.4pt);
+  \node at (0.95,1.15) {$\phi=4$};
+  \node[bookaccent] at (0,-1.6) {$\norm x_1\le1$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.17, baseline={(0,0)}]
+  \fill[bookaccent!12] (0,0) circle (1);
+  \draw[->, gray] (-1.3,0) -- (1.75,0);
+  \draw[->, gray] (0,-1.3) -- (0,1.75);
+  \draw[thick, bookaccent] (0,0) circle (1);
+  \draw[thick, bookpitfall] (-0.467,1.6) -- (1.6,0.05);
+  \fill (0.6,0.8) circle (1.4pt);
+  \node at (1.15,1.2) {$\phi=5$};
+  \node[bookaccent] at (0,-1.6) {$\norm x_2\le1$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.17, baseline={(0,0)}]
+  \fill[bookaccent!12] (-1,-1) rectangle (1,1);
+  \draw[->, gray] (-1.3,0) -- (1.75,0);
+  \draw[->, gray] (0,-1.3) -- (0,1.75);
+  \draw[thick, bookaccent] (-1,-1) rectangle (1,1);
+  \draw[thick, bookpitfall] (0.2,1.6) -- (1.6,0.55);
+  \fill (1,1) circle (1.4pt);
+  \node at (1.4,1.35) {$\phi=7$};
+  \node[bookaccent] at (0,-1.6) {$\norm x_\infty\le1$};
+\end{tikzpicture}
+\captionof{figure}{The functional $\phi(x)=3x_1+4x_2$ on $\R^2$ and the unit
+balls (blue) of $\norm\cdot_1$, $\norm\cdot_2$ and $\norm\cdot_\infty$. The red
+line is $\{\phi=\norm\phi\}$: $\phi=4$, $5$ and $7$. It touches the ball at the
+black point, $(0,1)$, $(\frac35,\frac45)$ and $(1,1)$.}
+\label{hahn-banach:fig:three-norms}
+\end{keeptogether}
+\end{example*}
+
+The next theorem says the same for sequences; and it says that there are no
+other continuous functionals, as long as $p<\infty$.
+
+\bookroom{9\baselineskip}
 \begin{theorem}[The dual of $\ell^p$]
 \label{hahn-banach:thm:lp-dual}
 Let $1\le p<\infty$ and let $q$ be the conjugate exponent. For $y\in\ell^q$,
@@ -63,57 +147,89 @@ $\dual{(\ell^1)}\cong\ell^\infty$ and $\dual{(\ell^2)}\cong\ell^2$.
 \end{theorem}
 
 \begin{proof}
+The path: H\"older's inequality shows that every $y$ gives a functional; then,
+for a given functional $\phi$, we read off the numbers $y_k=\phi(e_k)$, show
+that they form an element of $\ell^q$, and that $\phi=\phi_y$.
+
 \emph{Step 1: each $\phi_y$ is bounded.}
 By Hölder's inequality (\cref{normed-spaces:thm:holder}) the series
-converges absolutely and $\abs{\phi_y(x)}\le\norm x_p\norm y_q$, so $\phi_y$
+converges absolutely and $\abs{\phi_y(x)}\le\norm x_p\norm y_q$; so $\phi_y$
 is a bounded linear functional with $\norm{\phi_y}\le\norm y_q$. The map
 $y\mapsto\phi_y$ is linear.
 
-
 \emph{Step 2: every functional gives some $y\in\ell^q$.}
-Now let $\phi\in\dual{(\ell^p)}$ and put $y_k=\phi(e_k)$. We show that
-$y\in\ell^q$ with $\norm y_q\le\norm\phi$. If $p=1$, then
-$\abs{y_k}=\abs{\phi(e_k)}\le\norm\phi\norm{e_k}_1=\norm\phi$, so
-$\norm y_\infty\le\norm\phi$. If $1<p<\infty$, fix $n$ and let $x$ have
+Now let $\phi\in\dual{(\ell^p)}$ and put $y_k=\phi(e_k)$ for $k\ge1$. We show
+that $y\in\ell^q$ with $\norm y_q\le\norm\phi$.
+
+\emph{Case $p=1$.} For every $k$,
+$\abs{y_k}=\abs{\phi(e_k)}\le\norm\phi\norm{e_k}_1=\norm\phi$; hence
+$\norm y_\infty\le\norm\phi$.
+
+\emph{Case $1<p<\infty$.} Fix $n$. We test $\phi$ on the vector $x$ with
 coordinates
-$x_k=\abs{y_k}^{q-2}\overline{y_k}$ for $k\le n$ (with $x_k=0$ if $y_k=0$) and
-$x_k=0$ for $k>n$. The vector $x$ is chosen so that each product $x_ky_k$
-is non-negative and H\"older's inequality becomes an equality:
-$x_ky_k=\abs{y_k}^{q-2}\overline{y_k}y_k=\abs{y_k}^q$, and, since
-$\frac1p+\frac1q=1$ gives $(q-1)p=q$,
-$\abs{x_k}^p=\abs{y_k}^{(q-1)p}=\abs{y_k}^q$. Let
-$S_n=\sum_{k\le n}\abs{y_k}^q$. As $x=\sum_{k\le n}x_ke_k$ is a finite
+\[
+  x_k=\abs{y_k}^{q-2}\overline{y_k}\ \text{ for }k\le n
+  \quad(x_k=0\text{ if }y_k=0),\qquad x_k=0\ \text{ for }k>n .
+\]
+This vector is chosen so that each product $x_ky_k$ is non-negative and
+H\"older's inequality becomes an equality. For $k\le n$ we have
+\[
+  x_ky_k=\abs{y_k}^{q-2}\,\overline{y_k}y_k=\abs{y_k}^q,\qquad
+  \abs{x_k}^p=\abs{y_k}^{(q-1)p}=\abs{y_k}^q ,
+\]
+because $\frac1p+\frac1q=1$ gives $q=p(q-1)$.
+
+Let $S_n=\sum_{k\le n}\abs{y_k}^q$. As $x=\sum_{k\le n}x_ke_k$ is a finite
 combination of the $e_k$, linearity gives
-$\phi(x)=\sum_{k\le n}x_k\phi(e_k)=\sum_{k\le n}x_ky_k=S_n$, and
-$\norm x_p=\bigl(\sum_{k\le n}\abs{x_k}^p\bigr)^{1/p}=S_n^{1/p}$. Therefore
+\[
+  \phi(x)=\sum_{k\le n}x_k\phi(e_k)=\sum_{k\le n}x_ky_k=S_n,\qquad
+  \norm x_p=\Bigl(\sum_{k\le n}\abs{x_k}^p\Bigr)^{1/p}=S_n^{1/p} .
+\]
+Therefore
 \[
   S_n=\phi(x)\le\norm\phi\norm x_p=\norm\phi S_n^{1/p} .
 \]
-If $S_n>0$, dividing by $S_n^{1/p}$ gives $S_n^{1-1/p}=S_n^{1/q}\le
-\norm\phi$, and this also holds if $S_n=0$. Letting $n\to\infty$,
+If $S_n>0$, dividing by $S_n^{1/p}$ gives
+$S_n^{1/q}=S_n^{1-1/p}\le\norm\phi$; and $S_n^{1/q}\le\norm\phi$ also holds if
+$S_n=0$. Letting $n\to\infty$, we get
 $\norm y_q=\lim_nS_n^{1/q}\le\norm\phi$.
 
-
 \emph{Step 3: $\phi=\phi_y$.}
-Finally, $\phi$ and $\phi_y$ are continuous and agree on every $e_k$
-($\phi_y(e_k)=y_k=\phi(e_k)$), hence, by linearity, on the span $c_{00}$ of
-the $e_k$, which is dense in $\ell^p$ because $p<\infty$
-(\cref{normed-spaces:cor:c00-dense}). Two continuous maps that agree on a
-dense set are equal; so $\phi=\phi_y$, which proves that
-the map $y\mapsto\phi_y$ is onto. Step~2 applied to $\phi=\phi_y$ gives
-$\norm y_q\le\norm{\phi_y}$, which with Step~1 proves that
-$\norm{\phi_y}=\norm y_q$: the map is isometric, and in particular
-injective.
+The functionals $\phi$ and $\phi_y$ agree on every $e_k$, since
+$\phi_y(e_k)=y_k=\phi(e_k)$; by linearity they agree on the span $c_{00}$ of
+the $e_k$. This span is dense in $\ell^p$, because $p<\infty$
+(\cref{normed-spaces:cor:c00-dense}), and two continuous maps that agree on a
+dense set are equal. So $\phi=\phi_y$, which proves that
+the map $y\mapsto\phi_y$ is onto.
+
+\emph{Step 4: the map is isometric.} Let $y\in\ell^q$. Step~2 applied to the
+functional $\phi=\phi_y$, for which $\phi(e_k)=y_k$, gives
+$\norm y_q\le\norm{\phi_y}$; with Step~1, $\norm{\phi_y}=\norm y_q$. In
+particular the map $y\mapsto\phi_y$ is injective.
 \end{proof}
 
-For instance, on $\ell^2$ the functional $\phi(x)=\sum_k\frac{x_k}k$ is
-$\phi_y$ with $y=(\frac1k)_k\in\ell^2$; therefore $\phi$ is bounded, with
-$\norm\phi=\norm y_2=\bigl(\sum_k\frac1{k^2}\bigr)^{1/2}=\frac\pi{\sqrt6}
-\approx1.283$. On $\ell^1$, the functional $\phi(x)=\sum_kx_k$ is $\phi_y$
-with $y=(1,1,1,\dots)\in\ell^\infty$, of norm $\norm y_\infty=1$. But
-$\sum_kx_k$ does not define a functional on $\ell^2$: the constant
-sequence $y$ is not in $\ell^2$, and the series diverges for
-$x=(\frac1k)_k\in\ell^2$.
+\begin{example*}[Functionals on $\ell^p$, with numbers]
+\pagelabel{hahn-banach:ex:lp-numbers}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{The test vector of Step~2.} Let $p=\frac32$, so $q=3$, and
+        $y=(1,2,0,0,\dots)$. The test vector (with $n=2$) has
+        $x_k=\abs{y_k}y_k$, that is $x=(1,4,0,0,\dots)$. Then
+        $\phi_y(x)=1\cdot1+4\cdot2=9$ and
+        $\norm x_{3/2}=(1^{3/2}+4^{3/2})^{2/3}=(1+8)^{2/3}=9^{2/3}$. The
+        quotient $\phi_y(x)/\norm x_{3/2}=9^{1/3}\approx2.080$ is exactly
+        $\norm y_3=(1^3+2^3)^{1/3}$.
+  \item On $\ell^2$ the functional $\phi(x)=\sum_k\frac{x_k}k$ is
+        $\phi_y$ with $y=(\frac1k)_k\in\ell^2$; therefore $\phi$ is bounded,
+        with $\norm\phi=\norm y_2=\bigl(\sum_k\frac1{k^2}\bigr)^{1/2}
+        =\frac\pi{\sqrt6}\approx1.283$.
+  \item On $\ell^1$ the functional $\phi(x)=\sum_kx_k$ is $\phi_y$
+        with $y=(1,1,1,\dots)\in\ell^\infty$, of norm $\norm y_\infty=1$.
+  \item But $\sum_kx_k$ does not define a functional on $\ell^2$: the constant
+        sequence $y$ is not in $\ell^2$, and the series diverges for
+        $x=(\frac1k)_k\in\ell^2$.
+\end{enumerate}
+\end{example*}
 
 \begin{theorem}[The dual of $c_0$]
 \label{hahn-banach:thm:c0-dual}
@@ -122,17 +238,40 @@ isomorphism of $\ell^1$ onto $\dual{(c_0)}$.
 \end{theorem}
 
 \begin{proof}
-For $y\in\ell^1$ and $x\in c_0$, $\sum_k\abs{x_ky_k}\le\norm x_\infty
-\norm y_1$, so $\phi_y\in\dual{(c_0)}$ with $\norm{\phi_y}\le\norm y_1$, and
-$y\mapsto\phi_y$ is linear. Let $\phi\in\dual{(c_0)}$ and $y_k=\phi(e_k)$. For
-$n\ge1$, let $x^{(n)}_k=\overline{y_k}/\abs{y_k}$ if $k\le n$ and $y_k\ne0$,
-and $x^{(n)}_k=0$ otherwise. Then $x^{(n)}\in c_{00}$, $\norm{x^{(n)}}_\infty
-\le1$ and $\sum_{k\le n}\abs{y_k}=\phi(x^{(n)})\le\norm\phi$. So $y\in\ell^1$
-and $\norm y_1\le\norm\phi$. The functionals $\phi$ and $\phi_y$ are
+The path is the one of the proof for $\ell^p$, with another test vector.
+
+\emph{Step 1: each $\phi_y$ is bounded.} For $y\in\ell^1$ and $x\in c_0$,
+$\sum_k\abs{x_ky_k}\le\norm x_\infty\norm y_1$; so $\phi_y\in\dual{(c_0)}$ with
+$\norm{\phi_y}\le\norm y_1$. The map $y\mapsto\phi_y$ is linear.
+
+\emph{Step 2: every functional gives some $y\in\ell^1$.} Let
+$\phi\in\dual{(c_0)}$ and $y_k=\phi(e_k)$. For $n\ge1$, let
+$x^{(n)}_k=\overline{y_k}/\abs{y_k}$ if $k\le n$ and $y_k\ne0$,
+and $x^{(n)}_k=0$ otherwise. Then $x^{(n)}\in c_{00}$,
+$\norm{x^{(n)}}_\infty\le1$, and $x^{(n)}_ky_k=\abs{y_k}$ for $k\le n$; so
+\[
+  \sum_{k\le n}\abs{y_k}=\sum_{k\le n}x^{(n)}_k\phi(e_k)=\phi(x^{(n)})
+  \le\norm\phi .
+\]
+This holds for every $n$; therefore $y\in\ell^1$ and $\norm y_1\le\norm\phi$.
+
+\emph{Step 3: $\phi=\phi_y$.} The functionals $\phi$ and $\phi_y$ are
 continuous and agree on each $e_k$, hence on $c_{00}$, which is dense in $c_0$
-(\cref{normed-spaces:cor:c00-dense}). So $\phi=\phi_y$: the map is onto, and
-$\norm y_1\le\norm{\phi_y}\le\norm y_1$ shows that it is isometric.
+(\cref{normed-spaces:cor:c00-dense}). So $\phi=\phi_y$, and the map is onto.
+
+\emph{Step 4: the map is isometric.} For $y\in\ell^1$, Step~2 applied to
+$\phi_y$ gives $\norm y_1\le\norm{\phi_y}$; with Step~1,
+$\norm{\phi_y}=\norm y_1$.
 \end{proof}
+
+For example, let $y_k=(-1)^{k+1}2^{-k}$, that is
+$y=(\frac12,-\frac14,\frac18,\dots)$. Then
+$\norm{\phi_y}=\norm y_1=\sum_k2^{-k}=1$. The test vectors are
+$x^{(1)}=e_1$, $x^{(2)}=e_1-e_2$, $x^{(3)}=e_1-e_2+e_3$, and so on, and
+$\phi_y(x^{(n)})=\sum_{k\le n}2^{-k}=1-2^{-n}$ tends to $1$. The value $1$ itself
+would need the sequence $(1,-1,1,\dots)$, which is not in $c_0$: the norm of
+$\phi_y$ is not attained on the unit ball
+(\cref{hahn-banach:exr:norming}~(b)).
 
 The pairing $\sum_kx_ky_k$ has no complex conjugate: it is bilinear.
 
@@ -164,12 +303,17 @@ isometric isomorphism of $L^q(\mu)$ onto $\dual{(L^p(\mu))}$.
 \emph{Real scalars.} This is \measurebook{}, Theorem~12.21.
 
 \emph{Complex scalars: the map is onto.} Let $\phi\in\dual{(L^p(\mu))}$. The
-restrictions of $\operatorname{Re}\phi$ and $\operatorname{Im}\phi$ to the
-real functions of $L^p(\mu)$ are bounded real linear functionals. The real case
+maps $f\mapsto\operatorname{Re}\phi(f)$ and $f\mapsto\operatorname{Im}\phi(f)$
+are bounded linear functionals on the real space $L^p(\mu;\R)$. The real case
 gives real functions $g_1,g_2\in L^q(\mu)$ with
-$\phi(f)=\int fg_1\,d\mu+i\int fg_2\,d\mu$ for real $f$. Let $g=g_1+ig_2\in
-L^q(\mu)$. Then $\phi(f)=\int fg\,d\mu$ for real $f$, hence, by linearity, for
-every $f=u+iv$ with $u$, $v$ real: $\phi=\phi_g$.
+\[
+  \phi(f)=\int fg_1\,d\mu+i\int fg_2\,d\mu=\int fg\,d\mu
+  \qquad\text{for real }f\in L^p(\mu),
+\]
+where $g=g_1+ig_2\in L^q(\mu)$. Every $f\in L^p(\mu)$ is $f=u+iv$ with $u$, $v$
+real functions of $L^p(\mu)$, and then
+$\phi(f)=\phi(u)+i\phi(v)=\int ug\,d\mu+i\int vg\,d\mu=\int fg\,d\mu$. So
+$\phi=\phi_g$.
 
 \emph{Complex scalars: the map is isometric.} By H\"older's inequality,
 $\norm{\phi_g}\le\norm g_q$. For the converse let $g\ne0$; we test
@@ -196,13 +340,38 @@ so $\norm{\phi_g}\ge\norm g_\infty-\eps$ for every such $\eps$, that is
 $\norm{\phi_g}\ge\norm g_\infty$.
 \end{proof}
 
+\begin{example*}[One functional on $L^2{[0,1]}$ and on $L^1{[0,1]}$]
+\pagelabel{hahn-banach:ex:Lp-numbers}
+Let $\phi(f)=\int_0^1tf(t)\,dt$; this is $\phi_g$ with $g(t)=t$.
+
+\emph{On $L^2[0,1]$}, $\norm\phi=\norm g_2=\bigl(\int_0^1t^2\,dt\bigr)^{1/2}
+=\frac1{\sqrt3}\approx0.577$. The norm is attained at $f(t)=\sqrt3\,t$, for which
+$\norm f_2=1$ and $\phi(f)=\sqrt3\int_0^1t^2\,dt=\frac1{\sqrt3}$.
+
+\emph{On $L^1[0,1]$}, $\norm\phi=\norm g_\infty=1$. The functions
+$f_n=n\,\ind_{[1-\frac1n,1]}$ have $\norm{f_n}_1=1$ and
+\[
+  \phi(f_n)=n\int_{1-1/n}^1t\,dt
+  =\frac n2\Bigl(1-\Bigl(1-\frac1n\Bigr)^2\Bigr)=1-\frac1{2n} ,
+\]
+which tends to $1$. The norm is not attained: if $\norm f_1=1$, then
+$\abs{\phi(f)}\le\int_0^1t\abs{f(t)}\,dt<\int_0^1\abs{f(t)}\,dt=1$, because
+$(1-t)\abs{f(t)}>0$ on a set of positive measure.
+\end{example*}
+
 For $p=1$ the theorem can fail without $\sigma$-finiteness. Let $\Omega$ be a
 single point $\omega$ with $\mu(\{\omega\})=\infty$. A function $f$ with
 $f(\omega)\ne0$ has $\int\abs f\,d\mu=\infty$, so $L^1(\mu)=\{0\}$ and its dual
 is $\{0\}$; but $L^\infty(\mu)$ contains the constant function $1\ne0$, so
 $g\mapsto\phi_g$ is not injective.
 
-For $\Cont(K)$ the dual is a space of measures. We state
+For $\Cont(K)$ the dual is a space of measures. Recall that the \emph{total
+variation} of a finite signed or complex measure $\mu$ on $K$ is the finite
+measure $\abs\mu$ with
+$\abs\mu(A)=\sup\sum_{i=1}^m\abs{\mu(A_i)}$, the supremum over the partitions of
+$A$ into finitely many measurable sets $A_1,\dots,A_m$.
+
+We state
 the result without proof (see Rudin, \emph{Real and Complex Analysis},
 Theorem~6.19); it will only be used in examples.
 
@@ -216,23 +385,41 @@ $\norm\phi=\abs\mu(K)$, the total variation of $\mu$.
 
 \begin{example}[Functionals on $\Cont{[0,1]}$]
 \label{hahn-banach:ex:CK}
-The evaluation $\delta_t(f)=f(t)$ is the functional of the Dirac measure at
-$t$, with $\norm{\delta_t}=1$: $\abs{f(t)}\le\norm f_\infty$ for all $f$,
-with equality for the constant function $1$. The functional
-$f\mapsto\int_0^1f(t)w(t)\,dt$,
-for $w\in L^1[0,1]$, has norm at most $\norm w_1$, and in fact equal to it:
-the measure $w\,dt$ has total variation $\norm w_1$ (Rudin, \emph{Real and
-Complex Analysis}, Theorem~6.13). And $\phi(f)=f(1)-f(0)$
-corresponds to $\delta_1-\delta_0$, with norm $2$:
-$\abs{\phi(f)}\le\abs{f(1)}+\abs{f(0)}\le2\norm f_\infty$, with equality
-for $f(t)=2t-1$, which has $\norm f_\infty=1$ and
-$\phi(f)=1-(-1)=2$.
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{An evaluation.} For $t\in[0,1]$, $\delta_t(f)=f(t)$ is the
+        functional of the Dirac measure at $t$, and $\norm{\delta_t}=1$:
+        $\abs{f(t)}\le\norm f_\infty$ for all $f$, with equality for the
+        constant function $1$.
+  \item \emph{A difference of evaluations.} The functional $\phi(f)=f(1)-f(0)$
+        corresponds to the measure $\delta_1-\delta_0$, and $\norm\phi=2$:
+        $\abs{\phi(f)}\le\abs{f(1)}+\abs{f(0)}\le2\norm f_\infty$, with
+        equality for $f(t)=2t-1$, which has $\norm f_\infty=1$ and
+        $\phi(f)=1-(-1)=2$.
+  \item \emph{A weighted integral.} For $w\in L^1[0,1]$, the functional
+        $f\mapsto\int_0^1f(t)w(t)\,dt$ has norm at most $\norm w_1$, since
+        $\int_0^1\abs{fw}\le\norm f_\infty\norm w_1$. The norm is in fact equal
+        to $\norm w_1$: the measure $w\,dt$ has total variation $\norm w_1$
+        (Rudin, \emph{Real and Complex Analysis}, Theorem~6.13).
+\end{enumerate}
+The evaluations exist on $\Cont[0,1]$ and not on $L^p[0,1]$, whose elements are
+classes of functions: the value $f(t)$ at one point depends on the
+representative.
 \end{example}
 
 % =====================================================================
 \section{The Hahn--Banach extension theorem}
 \label{hahn-banach:sec:extension}
 % =====================================================================
+
+Let $f$ be a linear functional on a subspace $M$ of a vector space $E$. If
+nothing else is asked, $f$ extends to $E$: extend a basis of $M$ to a basis of
+$E$, and give any values to $f$ on the added vectors. The difficulty is to
+extend $f$ \emph{without losing a bound}. In a normed space the bound is
+$\abs{f(x)}\le\norm f\norm x$. The theorem is true, with the same proof, for a
+bound $f\le p$ in which $p$ has only two of the properties of a norm. This
+generality is needed in \cref{ch:weak-topologies}, where $p$ is attached to a
+convex set.
 
 \begin{definition}[Sublinear functional]
 \label{hahn-banach:def:sublinear}
@@ -242,7 +429,48 @@ $p(x+y)\le p(x)+p(y)$ and $p(tx)=tp(x)$ for all $x,y\in E$ and $t\ge0$.
 
 Every seminorm, in particular every norm, is sublinear; so is every linear
 functional; and so is $p(x)=\limsup_kx_k$ on real $\ell^\infty$, which is
-not a seminorm since it can be negative.
+not a seminorm since it can be negative: $p(-1,-1,-1,\dots)=-1$.
+
+\begin{example*}[A sublinear functional on the line]
+\pagelabel{hahn-banach:ex:sublinear-line}
+On $E=\R$ let $p(t)=\max\{2t,-t\}$, that is $p(t)=2t$ for $t\ge0$ and $p(t)=-t$
+for $t<0$. The first property holds because
+$2(s+t)=2s+2t\le p(s)+p(t)$ and $-(s+t)=-s-t\le p(s)+p(t)$; the second because
+$\max\{2at,-at\}=a\max\{2t,-t\}$ for $a\ge0$. This $p$ is not a seminorm, since
+$p(1)=2$ and $p(-1)=1$.
+
+\begin{keeptogether}
+Which linear functionals $f(t)=ct$ satisfy $f\le p$? The point $t=1$ gives
+$c\le2$, and $t=-1$ gives $-c\le1$, that is $c\ge-1$. Conversely, if
+$-1\le c\le2$, then $ct\le2t$ for $t\ge0$ and $ct\le-t$ for $t<0$. So
+$f\le p$ if and only if $c\in[-1,2]$: the line $y=ct$ lies below the graph of
+$p$ (\cref{hahn-banach:fig:sublinear}).
+
+\medskip
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[bookpitfall!8] (0,0) -- (1.4,2.8) -- (1.4,-1.4) -- cycle;
+  \fill[bookpitfall!8] (0,0) -- (-2,2) -- (-2,-1.6) -- (-0.8,-1.6) -- cycle;
+  \draw[->, gray] (-2.3,0) -- (2.4,0) node[right] {$t$};
+  \draw[->, gray] (0,-1.6) -- (0,3);
+  \draw[thick, bookpitfall] (-2,-1) -- (2,1) node[right] {$c=\frac12$};
+  \draw[dashed, bookpitfall] (0,0) -- (1.4,-1.4) node[right] {$c=-1$};
+  \draw[dashed, bookpitfall] (-0.8,-1.6) -- (0,0);
+  \node[bookpitfall] at (-1.35,-1.45) {$c=2$};
+  \draw[very thick, bookaccent] (-2,2) -- (0,0) -- (1.4,2.8)
+    node[right] {$p$};
+\end{tikzpicture}
+\captionof{figure}{The sublinear functional $p(t)=\max\{2t,-t\}$ on $\R$ (blue)
+and linear functionals $t\mapsto ct$ below $p$ (red): $c=\frac12$, and the two
+extreme cases $c=-1$ and $c=2$, which coincide with $p$ on one side of $0$ and
+are dashed on the other. The lines with $-1\le c\le2$ fill the shaded region.}
+\label{hahn-banach:fig:sublinear}
+\end{keeptogether}
+\end{example*}
+
+The heart of the theorem is the extension by one dimension. Only one number has
+to be chosen, the value of the extension at one new vector $x_0$, and the
+question is whether the bound $p$ leaves room for it.
 
 \begin{lemma}[One-dimensional extension]
 \label{hahn-banach:lem:one-step}
@@ -255,12 +483,15 @@ extends to a linear functional $g$ on $M+\R x_0$ with $g\le p$ there.
 Since $x_0\notin M$, every element of $M+\R x_0$ is $m+tx_0$ for a unique
 $m\in M$ and a unique $t\in\R$. A linear extension $g$ of $f$ is therefore
 determined by the number $c=g(x_0)$: $g(m+tx_0)=f(m)+tc$, and conversely
-every $c\in\R$ defines a linear extension by this formula. We
-must choose $c$ with
+every $c\in\R$ defines a linear extension by this formula.
+
+We must choose $c$ with
 \[
   f(m)+tc\le p(m+tx_0)\qquad\text{for all }m\in M\text{ and }t\in\R .
 \]
-For $t=0$ this is the hypothesis $f\le p$ on $M$.
+For $t=0$ this is the hypothesis $f\le p$ on $M$. We show that the conditions for
+$t>0$ bound $c$ from above, that the conditions for $t<0$ bound $c$ from below,
+and that the lower bounds do not exceed the upper bounds.
 
 \emph{Case $t>0$.} Dividing by $t$ and using $\frac1tp(m+tx_0)=p(\frac
 mt+x_0)$ and $\frac1tf(m)=f(\frac mt)$, the condition is
@@ -284,13 +515,136 @@ upper bound:
 \[
   f(u)-p(u-x_0)\le p(v+x_0)-f(v)\qquad\text{for all }u,v\in M .
 \]
-This holds: $f(u)+f(v)=f(u+v)\le p(u+v)=p\bigl((u-x_0)+(v+x_0)\bigr)\le
-p(u-x_0)+p(v+x_0)$, by the hypothesis $f\le p$ on $M$ and the
-subadditivity of $p$. Hence
+This is the inequality $f(u)+f(v)\le p(u-x_0)+p(v+x_0)$, which holds:
+\[
+  f(u)+f(v)=f(u+v)\le p(u+v)=p\bigl((u-x_0)+(v+x_0)\bigr)
+  \le p(u-x_0)+p(v+x_0) ,
+\]
+by the hypothesis $f\le p$ on $M$ and the first property of a sublinear
+functional. Hence
 $\alpha=\sup_{u\in M}\bigl(f(u)-p(u-x_0)\bigr)$ and
 $\beta=\inf_{v\in M}\bigl(p(v+x_0)-f(v)\bigr)$ are real numbers with
 $\alpha\le\beta$, and every $c\in[\alpha,\beta]$ is suitable.
 \end{proof}
+
+\begin{example*}[The room to choose, with numbers]
+\pagelabel{hahn-banach:ex:room}
+Let $E=\R^2$, $M=\R e_1$ and $f(te_1)=t$. An extension of $f$ to $\R^2$ is
+$F(x)=x_1+cx_2$, where $c=F(e_2)$, and the proof of
+\cref{hahn-banach:lem:one-step} with $x_0=e_2$ says which $c$ are allowed.
+
+We take for $p$ a norm of $\R^2$. Then $F\le p$ implies $\abs F\le p$, because
+$-F(x)=F(-x)\le p(-x)=p(x)$; and as $F(e_1)=1=p(e_1)$, the extensions $F\le p$
+are the extensions of norm $1$.
+\begin{itemize}
+  \item \emph{With $p=\norm\cdot_1$.} For $u=se_1$,
+        $f(u)-p(u-e_2)=s-(\abs s+1)$, which equals $-1$ for $s\ge0$ and
+        $2s-1<-1$ for $s<0$; so $\alpha=-1$.
+
+        For $v=se_1$,
+        $p(v+e_2)-f(v)=\abs s+1-s$, which equals $1$ for $s\ge0$ and
+        $1-2s>1$ for $s<0$; so $\beta=1$.
+
+        Every $c\in[-1,1]$ gives an extension of norm $1$: the
+        extension is not unique.
+  \item \emph{With $p=\norm\cdot_2$.} Now
+        $f(u)-p(u-e_2)=s-\sqrt{s^2+1}<0$ tends to $0$ as $s\to\infty$, so
+        $\alpha=0$; and $p(v+e_2)-f(v)=\sqrt{s^2+1}-s>0$ tends to $0$ as
+        $s\to\infty$, so $\beta=0$.
+
+        Only $c=0$ is allowed: the extension $F(x)=x_1$ is unique.
+\end{itemize}
+
+\begin{keeptogether}
+The bounds are drawn in \cref{hahn-banach:fig:bounds}: $c$ must be above the
+orange curve and below the blue one, for every $s$.
+
+\medskip\noindent
+\begin{tikzpicture}[baseline={(0,0)}]
+\begin{axis}[width=7cm, height=5.4cm, axis lines=middle, xmin=-1.1, xmax=4.3,
+  ymin=-2.5, ymax=2.7, xtick={2,4}, xticklabel style={font=\small, yshift=-7pt}, ytick={-1,1}, yticklabels={}, xlabel={$s$},
+  xlabel style={anchor=west}, title={$p=\norm\cdot_1$}, axis on top]
+  \addplot[draw=none, fill=bookkey!15] coordinates
+    {(-1.1,-1) (4,-1) (4,1) (-1.1,1)} \closedcycle;
+  \node[anchor=south west] at (axis cs:0,1.05) {$1$};
+  \node[anchor=north west] at (axis cs:0,-1.05) {$-1$};
+  \addplot[very thick, bookaccent, samples at={-0.7,0,4}] {abs(x)+1-x};
+  \addplot[very thick, bookexample, samples at={-0.7,0,4}] {x-abs(x)-1};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[baseline={(0,0)}]
+\begin{axis}[width=7cm, height=5.4cm, axis lines=middle, xmin=-1.1, xmax=4.3,
+  ymin=-2.5, ymax=2.7, xtick={2,4}, xticklabel style={font=\small, yshift=-7pt}, ytick={-1,1}, yticklabels={}, xlabel={$s$},
+  xlabel style={anchor=west}, title={$p=\norm\cdot_2$}]
+  \node[anchor=south west] at (axis cs:0,1.05) {$1$};
+  \node[anchor=north west] at (axis cs:0,-1.05) {$-1$};
+  \addplot[very thick, bookaccent, domain=-0.7:4, samples=80] {sqrt(x^2+1)-x};
+  \addplot[very thick, bookexample, domain=-0.7:4, samples=80] {x-sqrt(x^2+1)};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The upper bounds $p(se_1+e_2)-s$ (blue) and the lower bounds
+$s-p(se_1-e_2)$ (orange) for the number $c=F(e_2)$, as functions of $s$. Left:
+for $\norm\cdot_1$ the values $c\in[-1,1]$ (purple band) satisfy all of them.
+Right: for $\norm\cdot_2$ the two curves approach $0$ from both sides, and only
+$c=0$ satisfies all of them.}
+\label{hahn-banach:fig:bounds}
+\end{keeptogether}
+
+Geometrically, a functional $F$ of norm
+$1$ with $F(e_1)=1$ is the same thing as a line $\{F=1\}$ through $e_1$
+that does not enter the open unit ball.
+
+To see this, let first $\norm F=1$: then $\abs{F(x)}\le\norm x<1$ in the open ball.
+
+Conversely, a line through $e_1$ that misses the open ball does not contain
+$0$, so it is $\{F=1\}$ for a unique functional $F$, and $F(e_1)=1$.
+
+If some $x$ had $\abs{F(x)}>\norm x$, the point $x/F(x)$ would be on the line and in
+the open ball; so $\abs{F(x)}\le\norm x$ for all $x$, and $\norm F=1$ because
+$F(e_1)=1=\norm{e_1}$.
+
+At a corner of the ball there are many such lines, at a smooth point only
+the tangent (\cref{hahn-banach:fig:support}). \Cref{hahn-banach:exr:non-unique}
+is the same phenomenon in
+$\ell^1$ and $\ell^2$.
+\end{example*}
+
+\medskip\noindent\begin{minipage}{\linewidth}
+\noindent\begin{tikzpicture}[scale=1.55, baseline={(0,0)}]
+  \fill[bookaccent!12] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+  \draw[->, gray] (-1.5,0) -- (2.0,0);
+  \draw[->, gray] (0,-1.5) -- (0,1.6);
+  \draw[thick, bookaccent] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+  \draw[thick, bookpitfall] (1,-1.4) -- (1,1.5) node[above] {$c=0$};
+  \draw[thick, bookpitfall] (0.3,1.4) -- (1.7,-1.4)
+    node[right] {$c=\frac12$};
+  \draw[thick, bookpitfall] (0.3,-1.4) -- (1.7,1.4)
+    node[right] {$c=-\frac12$};
+  \fill (1,0) circle (1.3pt);
+  \node at (0.62,0.14) {$e_1$};
+  \node[bookaccent] at (-0.95,-1.05) {$\norm x_1\le1$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.55, baseline={(0,0)}]
+  \fill[bookaccent!12] (0,0) circle (1);
+  \draw[->, gray] (-1.5,0) -- (2.0,0);
+  \draw[->, gray] (0,-1.5) -- (0,1.6);
+  \draw[thick, bookaccent] (0,0) circle (1);
+  \draw[thick, bookpitfall] (1,-1.4) -- (1,1.5) node[above] {$c=0$};
+  \fill (1,0) circle (1.3pt);
+  \node at (0.62,0.14) {$e_1$};
+  \node[bookaccent] at (-1.0,-1.15) {$\norm x_2\le1$};
+\end{tikzpicture}
+\captionof{figure}{Norm-one extensions $F(x)=x_1+cx_2$ of $f(te_1)=t$ from
+the horizontal axis $M=\R e_1$ to $\R^2$, shown by their level lines
+$\{F=1\}$ (red), which pass through $e_1$. Left: for $\norm\cdot_1$ the unit
+ball (blue) has a corner at $e_1$, and every line with $\abs c\le1$ stays
+outside the open ball; the lines for $c=-\frac12$, $0$ and $\frac12$ are
+drawn. Right: for $\norm\cdot_2$ the ball is a disc, and only the tangent
+line $x_1=1$, that is $c=0$, stays outside the open ball.}
+\label{hahn-banach:fig:support}
+\end{minipage}\medskip
 
 \begin{theorem}[Hahn--Banach extension theorem]
 \label{hahn-banach:thm:extension}
@@ -300,12 +654,16 @@ functional $F$ on $E$ with $F=f$ on $M$ and $F\le p$ on $E$.
 \end{theorem}
 
 \begin{proof}
+\Cref{hahn-banach:lem:one-step} enlarges the domain by one dimension. Zorn's
+lemma gives an extension whose domain cannot be enlarged any more; by
+\cref{hahn-banach:lem:one-step} this domain must be $E$.
+
 \emph{Step 1: the partially ordered set of extensions.}
 Let $\mathcal P$ be the set of pairs $(N,g)$, where $N$ is a subspace
 containing $M$ and $g$ is a linear functional on $N$ extending $f$ with
 $g\le p$ on $N$. Order $\mathcal P$ by $(N_1,g_1)\preceq(N_2,g_2)$ if
-$N_1\subseteq N_2$ and $g_2$ extends $g_1$. $\mathcal P$ is non-empty, since it contains
-$(M,f)$.
+$N_1\subseteq N_2$ and $g_2$ extends $g_1$. The set $\mathcal P$ is non-empty,
+since $(M,f)\in\mathcal P$.
 
 \emph{Step 2: chains have upper bounds.}
 The empty chain has the upper bound $(M,f)$. Let $\{(N_i,g_i)\}$ be a non-empty
@@ -322,8 +680,10 @@ By Zorn's lemma
 (\topobook{}, Appendix~A), $\mathcal P$ has a maximal element $(N,F)$.
 
 \emph{Step 3: a maximal extension is defined everywhere.}
-If $N\ne E$, \cref{hahn-banach:lem:one-step} gives a strictly larger element
-of $\mathcal P$, contradicting maximality. So $N=E$.
+Suppose that $N\ne E$ and choose $x_0\in E\setminus N$.
+\Cref{hahn-banach:lem:one-step}, applied to $F$ on $N$, gives a linear extension
+$g$ of $F$ to $N+\R x_0$ with $g\le p$. So $(N+\R x_0,g)\in\mathcal P$ is strictly
+larger than $(N,F)$, contradicting maximality. Hence $N=E$.
 \end{proof}
 
 \begin{intuition}
@@ -331,6 +691,7 @@ The proof extends $f$ one dimension at a time, and at each step there may be
 room to choose: the admissible values of $c$ form a closed interval
 $[\alpha,\beta]$, which can be a single point (both cases occur in the
 example ``The room to choose, with numbers'', p.~\pageref{hahn-banach:ex:room}).
+
 Zorn's lemma
 is only needed to perform infinitely many, possibly uncountably many, such
 steps. In a separable normed space one can avoid it: extend along a
@@ -414,6 +775,8 @@ is a complex subspace; so $U(x)=u(x)$ and $U(ix)=u(ix)$, and
 $F(x)=u(x)-iu(ix)=f(x)$ by part~(i) of the lemma, applied to $f$ on $M$.
 \end{proof}
 
+For normed spaces the theorem takes the form in which it is used most.
+
 \begin{corollary}[Norm-preserving extension]
 \label{hahn-banach:cor:normed}
 Let $M$ be a subspace of a normed space $X$ and $f\in\dual M$. There is
@@ -424,82 +787,12 @@ $F\in\dual X$ extending $f$ with $\norm F=\norm f$.
 Apply \cref{hahn-banach:thm:seminorm} with $p(x)=\norm f\norm x$, which is
 a seminorm on $X$ with $\abs{f(x)}\le\norm f\norm x=p(x)$ for $x\in M$. The
 extension $F$ satisfies $\abs{F(x)}\le\norm f\norm x$ for all $x\in X$;
-hence $F$ is bounded and $\norm F\le\norm f$. And $\norm F\ge\norm f$
+hence $F$ is bounded and $\norm F\le\norm f$.
+
+Conversely $\norm F\ge\norm f$,
 since $F$ extends $f$: the supremum of $\abs F$ over the unit ball of $X$
 is at least the supremum of $\abs F=\abs f$ over the unit ball of $M$.
 \end{proof}
-
-\begin{example*}[The room to choose, with numbers]
-\pagelabel{hahn-banach:ex:room}
-Let $E=\R^2$, $M=\R e_1$ and $f(te_1)=t$. An extension of $f$ to $\R^2$ is
-$F(x)=x_1+cx_2$, where $c=F(e_2)$, and
-\cref{hahn-banach:lem:one-step} with $x_0=e_2$ says which $c$ are allowed.
-\begin{itemize}
-  \item \emph{With $p=\norm\cdot_1$.} For $u=se_1$,
-        $f(u)-p(u-e_2)=s-(\abs s+1)$, which equals $-1$ for $s\ge0$ and
-        $2s-1<-1$ for $s<0$; so $\alpha=-1$. For $v=se_1$,
-        $p(v+e_2)-f(v)=\abs s+1-s$, which equals $1$ for $s\ge0$ and
-        $1-2s>1$ for $s<0$; so $\beta=1$. Every $c\in[-1,1]$ gives an
-        extension with $\abs F\le\norm\cdot_1$, that is, of norm $1$: the
-        extension is not unique.
-  \item \emph{With $p=\norm\cdot_2$.} Now
-        $f(u)-p(u-e_2)=s-\sqrt{s^2+1}<0$ tends to $0$ as $s\to\infty$, so
-        $\alpha=0$; and $p(v+e_2)-f(v)=\sqrt{s^2+1}-s>0$ tends to $0$ as
-        $s\to\infty$, so $\beta=0$. Only $c=0$ is allowed: the extension
-        $F(x)=x_1$ is unique.
-\end{itemize}
-Geometrically, a functional $F$ of norm
-$1$ with $F(e_1)=1$ is the same thing as a line $\{F=1\}$ through $e_1$
-that does not enter the open unit ball.
-
-Indeed, if $\norm F=1$, then $\abs{F(x)}\le\norm x<1$ in the open ball.
-Conversely, a line through $e_1$ that misses the open ball does not contain
-$0$, so it is $\{F=1\}$ for a unique functional $F$, and $F(e_1)=1$. If some
-$x$ had $\abs{F(x)}>\norm x$, the point $x/F(x)$ would be on the line and in
-the open ball; so $\abs{F(x)}\le\norm x$ for all $x$, and $\norm F=1$ because
-$F(e_1)=1=\norm{e_1}$.
-
-At a corner of the ball there are many such lines, at a smooth point only
-the tangent (\cref{hahn-banach:fig:support}). \Cref{hahn-banach:exr:non-unique}
-is the same phenomenon in
-$\ell^1$ and $\ell^2$.
-\end{example*}
-
-\medskip\noindent\begin{minipage}{\linewidth}
-\noindent\begin{tikzpicture}[scale=1.55, baseline={(0,0)}]
-  \fill[bookaccent!12] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
-  \draw[->, gray] (-1.5,0) -- (2.0,0);
-  \draw[->, gray] (0,-1.5) -- (0,1.6);
-  \draw[thick, bookaccent] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
-  \draw[thick, bookpitfall] (1,-1.4) -- (1,1.5) node[above] {$c=0$};
-  \draw[thick, bookpitfall] (0.3,1.4) -- (1.7,-1.4)
-    node[right] {$c=\frac12$};
-  \draw[thick, bookpitfall] (0.3,-1.4) -- (1.7,1.4)
-    node[right] {$c=-\frac12$};
-  \fill (1,0) circle (1.3pt);
-  \node at (0.62,0.14) {$e_1$};
-  \node[bookaccent] at (-0.95,-1.05) {$\norm x_1\le1$};
-\end{tikzpicture}
-\hfill
-\begin{tikzpicture}[scale=1.55, baseline={(0,0)}]
-  \fill[bookaccent!12] (0,0) circle (1);
-  \draw[->, gray] (-1.5,0) -- (2.0,0);
-  \draw[->, gray] (0,-1.5) -- (0,1.6);
-  \draw[thick, bookaccent] (0,0) circle (1);
-  \draw[thick, bookpitfall] (1,-1.4) -- (1,1.5) node[above] {$c=0$};
-  \fill (1,0) circle (1.3pt);
-  \node at (0.62,0.14) {$e_1$};
-  \node[bookaccent] at (-1.0,-1.15) {$\norm x_2\le1$};
-\end{tikzpicture}
-\captionof{figure}{Norm-one extensions $F(x)=x_1+cx_2$ of $f(te_1)=t$ from
-the horizontal axis $M=\R e_1$ to $\R^2$, shown by their level lines
-$\{F=1\}$ (red), which pass through $e_1$. Left: for $\norm\cdot_1$ the unit
-ball (blue) has a corner at $e_1$, and every line with $\abs c\le1$ stays
-outside the open ball; the lines for $c=-\frac12$, $0$ and $\frac12$ are
-drawn. Right: for $\norm\cdot_2$ the ball is a disc, and only the tangent
-line $x_1=1$, that is $c=0$, stays outside the open ball.}
-\label{hahn-banach:fig:support}
-\end{minipage}\medskip
 
 \begin{pitfall}[Functionals, not operators]
 The Hahn--Banach theorem extends maps into the scalar field $\K$. A
@@ -529,6 +822,10 @@ $\beta$.
 \label{hahn-banach:sec:consequences}
 % =====================================================================
 
+The corollary on norm-preserving extensions is a machine: to produce a
+functional on $X$ with prescribed properties, define it on a small subspace, on
+which its norm can be computed, and extend it. We use it twice.
+
 \begin{corollary}[Norming functionals]
 \label{hahn-banach:cor:norming}
 Let $X$ be a normed space and $x_0\in X$, $x_0\ne0$. There is $\phi\in\dual X$
@@ -546,19 +843,39 @@ On the one-dimensional subspace $M=\K x_0$, the functional
 $f(tx_0)=t\norm{x_0}$ is linear, and
 $\abs{f(tx_0)}=\abs t\norm{x_0}=\norm{tx_0}$; so $\norm f=1$. By
 \cref{hahn-banach:cor:normed}, $f$ has an extension $\phi\in\dual X$ with
-$\norm\phi=1$, and $\phi(x_0)=f(x_0)=\norm{x_0}$. For the formula,
-$\abs{\phi(x)}\le\norm\phi\norm x\le\norm x$ when $\norm\phi\le1$, and for
-$x\ne0$ the functional just built for $x_0=x$ attains the bound (for $x=0$
-any $\phi$ does). For separation, apply the first part to $x_0=x-y\ne0$:
+$\norm\phi=1$, and $\phi(x_0)=f(x_0)=\norm{x_0}$.
+
+\emph{The formula for the norm.} If $\norm\phi\le1$, then
+$\abs{\phi(x)}\le\norm\phi\norm x\le\norm x$. For $x\ne0$ the functional just
+built for $x_0=x$ attains the bound $\norm x$; for $x=0$ every $\phi$ attains it.
+
+\emph{Separation.} Let $x\ne y$ and apply the first part to $x_0=x-y\ne0$:
 it gives $\phi$ with $\phi(x)-\phi(y)=\phi(x-y)=\norm{x-y}\ne0$.
 \end{proof}
 
-In concrete spaces a norming functional can often be written down. In
-$\Cont[0,1]$, let $f_0\ne0$ and let $t_0$ be a point where $\abs{f_0}$ attains
+The corollary is often used in this form: \emph{if $\phi(x)=0$ for every
+$\phi\in\dual X$, then $x=0$}.
+
+In concrete spaces a norming functional can often be written down.
+
+In $\R^2$ take $x_0=(3,4)$. For $\norm\cdot_1$, $\norm\cdot_2$ and
+$\norm\cdot_\infty$ the norm of $x_0$ is $7$, $5$ and $4$, and the functionals
+\[
+  x_1+x_2,\qquad \tfrac35x_1+\tfrac45x_2,\qquad x_2
+\]
+take these values at $x_0$. Their norms are $\norm{(1,1)}_\infty=1$,
+$\norm{(\frac35,\frac45)}_2=1$ and $\norm{(0,1)}_1=1$. Compare with the example
+``One functional on $\R^2$, three norms''
+(p.~\pageref{hahn-banach:ex:three-norms}): the vector and the functional have
+exchanged their roles.
+
+In $\Cont[0,1]$, let $f_0\ne0$ and let $t_0$ be a point where $\abs{f_0}$ attains
 its maximum; then
 $\phi(f)=\frac{\overline{f_0(t_0)}}{\abs{f_0(t_0)}}f(t_0)$ has $\norm\phi=1$
 and $\phi(f_0)=\abs{f_0(t_0)}=\norm{f_0}_\infty$. In $\ell^1$, see
-\cref{hahn-banach:exr:norming}~(a). The corollary says that such a
+\cref{hahn-banach:exr:norming}~(a).
+
+The corollary says that such a
 functional exists in every normed space, even when no formula is
 available.
 
@@ -575,25 +892,72 @@ $\phi=0$ on $M$, and $\phi(x_0)=d$.
 \end{corollary}
 
 \begin{proof}
+We define the functional on $M+\K x_0$, show that its norm is $1$, and extend it.
+
 Since $d>0$, $x_0\notin M$. On $N=M+\K x_0$, define $f(m+tx_0)=td$; this
 is well defined and linear because every element of $N$ is $m+tx_0$ for a
 unique $m\in M$ and a unique $t\in\K$. By construction $f=0$ on $M$ and
-$f(x_0)=d$. \emph{$\norm f\le1$.} For $t\ne0$, $-\frac mt\in M$, so
+$f(x_0)=d$.
+
+\emph{$\norm f\le1$.} For $t\ne0$, $-\frac mt\in M$, so
 \[
   \norm{m+tx_0}=\abs t\,\Bigl\|x_0-\Bigl(-\frac mt\Bigr)\Bigr\|\ge\abs t\,d
   =\abs{f(m+tx_0)} ,
 \]
-and for $t=0$, $f(m)=0\le\norm m$. \emph{$\norm f\ge1$.} Choose
-$m_n\in M$ with $\norm{x_0-m_n}\to d$. Then $f(x_0-m_n)=d$, so
-$\norm f\ge\frac{d}{\norm{x_0-m_n}}\to1$. Hence $\norm f=1$, and
-\cref{hahn-banach:cor:normed} gives an extension $\phi\in\dual X$ of $f$
-with $\norm\phi=1$.
+and for $t=0$, $f(m)=0\le\norm m$.
+
+\emph{$\norm f\ge1$.} Choose $m_n\in M$ with $\norm{x_0-m_n}\to d$. Then
+$f(x_0-m_n)=d$, so $\norm f\ge\frac{d}{\norm{x_0-m_n}}$, and the right side tends
+to $1$.
+
+Hence $\norm f=1$, and \cref{hahn-banach:cor:normed} gives an extension
+$\phi\in\dual X$ of $f$ with $\norm\phi=1$.
 \end{proof}
+
+\begin{example*}[The functional that measures a distance]
+\pagelabel{hahn-banach:ex:distance}
+\emph{In the Euclidean plane} let $M=\{x\in\R^2:3x_1+4x_2=0\}$ and $x_0=(1,3)$.
+The functional $\phi(x)=\frac{3x_1+4x_2}5$ vanishes on $M$ and has norm
+$\norm{(\frac35,\frac45)}_2=1$; and $\phi(x_0)=\frac{3+12}5=3$.
+
+\begin{keeptogether}
+This number is the distance from $x_0$ to $M$. For $m\in M$,
+$\norm{x_0-m}_2\ge\abs{\phi(x_0-m)}=\abs{\phi(x_0)}=3$, and the distance $3$ is
+reached at $m_0=x_0-3\,(\frac35,\frac45)=(-\frac45,\frac35)$, which is in $M$
+since $3\cdot(-\frac45)+4\cdot\frac35=0$ (\cref{hahn-banach:fig:distance}).
+
+\medskip
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[->, gray] (-2,0) -- (3.2,0) node[right] {$x_1$};
+  \draw[->, gray] (0,-1.4) -- (0,4.2) node[above] {$x_2$};
+  \draw[thick, bookaccent] (-1.8,1.35) -- (1.8,-1.35)
+    node[right] {$M=\{\phi=0\}$};
+  \draw[thick, bookpitfall] (-0.4,4.05) -- (2.8,1.65)
+    node[right] {$\{\phi=3\}$};
+  \draw[dashed] (1,3) -- (-0.8,0.6);
+  \node at (0.42,1.72) {$3$};
+  \fill (1,3) circle (1.6pt) node[above right] {$x_0$};
+  \fill (-0.8,0.6) circle (1.6pt) node[below left] {$m_0$};
+\end{tikzpicture}
+\captionof{figure}{The functional $\phi(x)=\frac{3x_1+4x_2}5$ of norm $1$ on the
+Euclidean plane is $0$ on the line $M$ (blue) and equal to
+$3=\dist(x_0,M)$ on the parallel line (red) through $x_0=(1,3)$. The dashed
+segment, of length $3$, goes from $x_0$ to the nearest point $m_0$ of $M$.}
+\label{hahn-banach:fig:distance}
+\end{keeptogether}
+
+\emph{In $\Cont[0,1]$} let $M=\{f:f(0)=0\}$ and let $x_0$ be the constant
+function $1$. For $f\in M$, $\norm{1-f}_\infty\ge\abs{1-f(0)}=1$, with equality
+for $f=0$; so $d=1$. The evaluation $\delta_0$ has norm $1$, vanishes on $M$,
+and $\delta_0(1)=1=d$.
+\end{example*}
 
 The hypothesis $\dist(x_0,M)>0$ says that $x_0\notin\cl M$; it cannot be
 weakened to $x_0\notin M$. If $x_0\in\cl M\setminus M$ and $\phi\in\dual X$
 vanishes on $M$, then $\phi(x_0)=0$ by continuity: no continuous
-functional separates $x_0$ from $M$.
+functional separates $x_0$ from $M$. This happens for $M=c_{00}$ and
+$x_0=(\frac1k)_k$ in $c_0$, since $c_{00}$ is dense in $c_0$.
 
 \begin{corollary}[A test for density]
 \label{hahn-banach:cor:density}
@@ -607,14 +971,54 @@ not dense, choose $x_0\notin\cl M$; then $\dist(x_0,M)>0$, and
 \cref{hahn-banach:cor:distance} gives a non-zero $\phi$ vanishing on $M$.
 \end{proof}
 
+In practice: take a functional $\phi$ that vanishes on $M$, write $\phi$ with the
+known description of $\dual X$, and show that $\phi=0$. The answer depends on the
+space, as the next example shows.
+
+\begin{example*}[The same subspace, dense or not]
+\pagelabel{hahn-banach:ex:density-lp}
+Let $M$ be the span of the vectors $e_k-e_{k+1}$, $k\ge1$; it consists of
+sequences with finitely many non-zero terms, whose sum is $0$.
+
+\emph{In $\ell^p$ with $1<p<\infty$, $M$ is dense.} Let $\phi\in\dual{(\ell^p)}$
+vanish on $M$. By \cref{hahn-banach:thm:lp-dual}, $\phi=\phi_y$ with
+$y\in\ell^q$, and $0=\phi_y(e_k-e_{k+1})=y_k-y_{k+1}$ for every $k$. So $y$ is a
+constant sequence; as $q<\infty$, the only constant sequence in $\ell^q$ is $0$.
+Hence $\phi=0$, and therefore, by \cref{hahn-banach:cor:density}, $M$ is dense.
+
+\emph{In $\ell^1$, $M$ is not dense.} The constant sequence $y=(1,1,1,\dots)$ is
+in $\ell^\infty$; the functional $\phi_y(x)=\sum_kx_k$ is not $0$ and vanishes on
+$M$.
+
+\emph{The same thing seen directly.} The vector
+$v_n=e_1-\frac1n(e_1+\dots+e_n)$ is in $M$, because
+$e_1-e_j=\sum_{k=1}^{j-1}(e_k-e_{k+1})$ is in $M$ for every $j\ge2$ and
+$v_n=\frac1n\sum_{j=2}^n(e_1-e_j)$. Its distance to $e_1$ is
+\[
+  \norm{e_1-v_n}_p=\frac1n\,\norm{e_1+\dots+e_n}_p=\frac1n\,n^{1/p}
+  =n^{\frac1p-1} .
+\]
+For $p=2$ and $n=100$ this is $0.1$, and it tends to $0$ when $p>1$. For $p=1$ it
+is $1$ for every $n$.
+\end{example*}
+
+The test can also be read in the other direction: when $M$ is known to be dense,
+a functional that vanishes on $M$ must be $0$.
+
 \begin{example}[Polynomials and moments]
 \label{hahn-banach:ex:moments}
-By the Weierstrass theorem (\topobook{}, Chapter~22), polynomials are
-dense in $\Cont[0,1]$. With \cref{hahn-banach:cor:density} and
-\cref{hahn-banach:thm:riesz-CK}, this says: a finite signed Borel measure
-$\mu$ on $[0,1]$ with $\int_0^1t^n\,d\mu(t)=0$ for all $n\ge0$ is zero.
+Let $\mu$ be a finite signed Borel measure on $[0,1]$ with
+$\int_0^1t^n\,d\mu(t)=0$ for all $n\ge0$. We show that $\mu=0$.
+
+The functional $\phi(f)=\int_0^1f\,d\mu$ on $\Cont[0,1]$ is continuous, and by
+linearity $\phi(f)=0$ for every polynomial $f$. Polynomials are
+dense in $\Cont[0,1]$ by the Weierstrass theorem (\topobook{}, Chapter~22); so
+$\phi=0$ by \cref{hahn-banach:cor:density}. The zero measure also represents
+$\phi=0$; therefore, by the uniqueness in \cref{hahn-banach:thm:riesz-CK},
+$\mu=0$.
+
 Applied to the difference of two measures, this says that a finite Borel
-measure on $[0,1]$ is determined by its moments $\int_0^1t^n\,d\mu(t)$,
+measure on $[0,1]$ is determined by its \emph{moments} $\int_0^1t^n\,d\mu(t)$,
 $n\ge0$.
 \end{example}
 
@@ -632,8 +1036,15 @@ discontinuous.
 \label{hahn-banach:sec:bidual}
 % =====================================================================
 
+In $\phi(x)$ the vector and the functional play similar roles. So far $\phi$ was
+fixed and $x$ varied; we may as well fix $x$ and let $\phi$ vary.
+
 The dual of $\dual X$ is the \emph{bidual} $X^{**}$. Every $x\in X$ defines a
-functional on $\dual X$ by evaluation, $(Jx)(\phi)=\phi(x)$.
+functional on $\dual X$ by evaluation, $(Jx)(\phi)=\phi(x)$. For example, the
+functionals on $\K^n$ are $\phi_y(x)=\sum_kx_ky_k$, $y\in\K^n$, and $Jx$ is the
+map $\phi_y\mapsto\sum_kx_ky_k$: the same numbers $x_1,\dots,x_n$, now used as
+coefficients. The map $J$ is called the \emph{canonical embedding} of $X$ in
+$X^{**}$; the next theorem shows that it loses nothing.
 
 \begin{theorem}[The canonical embedding]
 \label{hahn-banach:thm:embedding}
@@ -643,11 +1054,21 @@ $\widehat X=\cl{J(X)}\subseteq X^{**}$.
 \end{theorem}
 
 \begin{proof}
-$Jx$ is linear in $\phi$, and $\abs{(Jx)(\phi)}\le\norm\phi\norm x$; $J$ is
-linear in $x$. By \cref{hahn-banach:cor:norming}, $\norm{Jx}=\sup_{\norm\phi
-\le1}\abs{\phi(x)}=\norm x$. Since $X^{**}$ is a Banach space
-(\cref{operators:thm:LXY}), the closed subspace $\cl{J(X)}$ is complete
-(\topobook{}, Chapter~9), and $J(X)$ is dense in it.
+Let $x\in X$. The map $Jx\colon\dual X\to\K$ is linear, since
+$(\phi+\lambda\psi)(x)=\phi(x)+\lambda\psi(x)$, and
+$\abs{(Jx)(\phi)}=\abs{\phi(x)}\le\norm\phi\norm x$; so $Jx\in X^{**}$.
+
+The map $J$ is linear, since
+$(J(x+\lambda z))(\phi)=\phi(x+\lambda z)=(Jx)(\phi)+\lambda(Jz)(\phi)$ for every
+$\phi\in\dual X$. It is an isometry by \cref{hahn-banach:cor:norming}:
+\[
+  \norm{Jx}=\sup_{\norm\phi\le1}\abs{(Jx)(\phi)}
+  =\sup_{\norm\phi\le1}\abs{\phi(x)}=\norm x .
+\]
+
+Since $X^{**}$ is a Banach space (\cref{operators:thm:LXY}), its closed
+subspace $\cl{J(X)}$ is complete (\cref{normed-spaces:prop:closed-subspace}),
+and $J(X)$ is dense in $\cl{J(X)}$.
 \end{proof}
 
 \begin{definition}[Completion]
@@ -682,18 +1103,57 @@ and $v_n\to v$. By continuity of $\Phi$ and of the operations,
 hence $\Phi$ is linear.
 \end{proof}
 
-We therefore speak of \emph{the} completion of $X$.
+We therefore speak of \emph{the} completion of $X$. The bidual is useful to prove
+that a completion exists; in concrete cases it is easier to find a Banach space
+that contains $X$ as a dense subspace, with the same norm.
+
+\begin{example*}[Completions of familiar spaces]
+\pagelabel{hahn-banach:ex:completions}
+In each case $\iota$ is the inclusion, which is a linear isometry because the
+norms are the same.
+\begin{enumerate}[label=(\alph*)]
+  \item The completion of $c_{00}$ with the norm $\norm\cdot_p$, $1\le p<\infty$,
+        is $\ell^p$; with the norm $\norm\cdot_\infty$ it is $c_0$. Both spaces
+        are complete and contain $c_{00}$ as a dense subspace
+        (\cref{normed-spaces:cor:c00-dense}). The same vector space $c_{00}$ has
+        different completions for different norms.
+  \item The completion of $\Cont[0,1]$ with the norm
+        $\norm f_1=\int_0^1\abs f$ is $L^1[0,1]$, which is complete and in which
+        the continuous functions are dense (\measurebook{}, Theorem~12.11 and
+        Proposition~12.12).
+  \item The completion of the space of polynomials on $[0,1]$, with the supremum
+        norm, is $\Cont[0,1]$, by the Weierstrass theorem.
+\end{enumerate}
+\end{example*}
 
 \begin{definition}[Reflexive space]
 \label{hahn-banach:def:reflexive}
 A normed space $X$ is \emph{reflexive} if $J$ is onto $X^{**}$.
 \end{definition}
 
-A reflexive space is isometric to the Banach space $X^{**}$, hence
-complete. Finite-dimensional spaces are reflexive: every linear functional on
-such a space is continuous (\cref{operators:prop:finite-dim}), so
-$\dim\dual X=\dim X$ (the dual basis); applied to $\dual X$, this gives $\dim X^{**}=\dim X$, and therefore the injective linear map $J$
-is onto.
+In words: $X$ is reflexive if every continuous functional on $\dual X$ is the
+evaluation at some vector $x\in X$.
+
+\begin{proposition}[Reflexive spaces: first facts]
+\label{hahn-banach:prop:reflexive-first}
+Every reflexive normed space is a Banach space. Every finite-dimensional normed
+space is reflexive.
+\end{proposition}
+
+\begin{proof}
+If $X$ is reflexive, $J$ is an isometric isomorphism of $X$ onto the Banach space
+$X^{**}$; hence $X$ is complete.
+
+Let $\dim X=n$. Every linear functional on $X$ is continuous
+(\cref{operators:prop:finite-dim}); so $\dual X$ is the space of all linear
+functionals, which has dimension $n$ (the dual basis). The same argument for the
+$n$-dimensional space $\dual X$ gives $\dim X^{**}=n$. The linear map $J$ is
+injective, because it is an isometry, and an injective linear map between two
+spaces of the same finite dimension is onto.
+\end{proof}
+
+To show that a space is \emph{not} reflexive, one often compares sizes. The size
+that matters here is separability.
 
 \begin{proposition}[Separable duals]
 \label{hahn-banach:prop:separable-dual}
@@ -701,16 +1161,30 @@ If $\dual X$ is separable, then so is $X$.
 \end{proposition}
 
 \begin{proof}
-If $X=\{0\}$ there is nothing to prove. The unit sphere $S$ of $\dual X$ is a
+If $X=\{0\}$ there is nothing to prove; let $X\ne\{0\}$. From a dense sequence of
+functionals we construct a sequence of vectors, and show with
+\cref{hahn-banach:cor:density} that their span is dense.
+
+\emph{Step 1: the vectors.} The unit sphere $S$ of $\dual X$ is a
 subset of a separable metric space, hence separable (\topobook{},
-Chapter~14); let $(\phi_n)$ be dense in $S$. Since $\norm{\phi_n}=1$, there is
+Chapter~14); let $(\phi_n)$ be a sequence in $S$ that is dense in $S$. Since
+$\norm{\phi_n}=\sup_{\norm x=1}\abs{\phi_n(x)}=1$, there is
 $x_n$ with $\norm{x_n}=1$ and $\abs{\phi_n(x_n)}\ge\frac12$. Let $M$ be the span
-of the $x_n$. If $M$ were not dense, \cref{hahn-banach:cor:density} would give
-$\phi\in\dual X$, which we may normalise to $\norm\phi=1$, vanishing on $M$.
-Then $\norm{\phi_n-\phi}\ge\abs{(\phi_n-\phi)(x_n)}=\abs{\phi_n(x_n)}\ge\frac12$
-for every $n$, contradicting the density of $(\phi_n)$ in $S$. So $M$ is
-dense. The combinations of the $x_n$ with rational coefficients (in $\Q+i\Q$
-if $\K=\C$) form a countable set, dense in $M$ and hence in $X$.
+of the $x_n$.
+
+\emph{Step 2: $M$ is dense in $X$.} Suppose that it is not. By
+\cref{hahn-banach:cor:density} some non-zero $\phi\in\dual X$ vanishes on $M$;
+dividing $\phi$ by its norm, we may assume that $\norm\phi=1$. For every $n$,
+since $\norm{x_n}=1$ and $\phi(x_n)=0$,
+\[
+  \norm{\phi_n-\phi}\ge\abs{(\phi_n-\phi)(x_n)}=\abs{\phi_n(x_n)}\ge\frac12 .
+\]
+So no $\phi_n$ is closer than $\frac12$ to the point $\phi$ of $S$,
+contradicting the density of $(\phi_n)$ in $S$.
+
+\emph{Step 3: a countable dense set.} The finite combinations of the $x_n$ with
+rational coefficients (in $\Q+i\Q$ if $\K=\C$) form a countable set, dense in
+$M$ and hence in $X$.
 \end{proof}
 
 The converse is false: $\ell^1$ is separable, while its dual
@@ -722,34 +1196,46 @@ than the space.
 \label{hahn-banach:ex:reflexive}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item $\ell^p$ is reflexive for $1<p<\infty$. Let $\Phi\in(\ell^p)^{**}$.
-        Then $y\mapsto\Phi(\phi_y)$ is a continuous functional on $\ell^q$,
-        so by \cref{hahn-banach:thm:lp-dual} applied to $\ell^q$ (note
-        $q<\infty$) there is $x\in\ell^p$ with $\Phi(\phi_y)=\sum_kx_ky_k=
-        \phi_y(x)=(Jx)(\phi_y)$ for all $y$. Every element of
-        $\dual{(\ell^p)}$ is a $\phi_y$, so $\Phi=Jx$.
-  \item $c_0$ is not reflexive. Under the identifications
-        $\dual{(c_0)}\cong\ell^1$ (\cref{hahn-banach:thm:c0-dual}) and
-        $\dual{(\ell^1)}\cong\ell^\infty$, the functional $Jx$ is
-        $y\mapsto\sum_kx_ky_k$, that is the sequence $x$ itself, viewed in
-        $\ell^\infty$. Concretely, every functional on $\dual{(c_0)}$ is
-        $\Phi(\phi_y)=\Psi(y)$ for some $\Psi\in\dual{(\ell^1)}$, since
-        $y\mapsto\phi_y$ is an isometric isomorphism of $\ell^1$ onto
-        $\dual{(c_0)}$. Take $\Phi(\phi_y)=\sum_ky_k$, which has
-        $\abs{\Phi(\phi_y)}\le\norm y_1=\norm{\phi_y}$, so
-        $\Phi\in(c_0)^{**}$. If $\Phi=Jx$ with $x\in c_0$, then
-        $\sum_kx_ky_k=\sum_ky_k$ for all $y\in\ell^1$; with $y=e_k$,
-        $x_k=1$ for every $k$, so $x\notin c_0$. Hence $J$ is not onto.
-  \item $\ell^1$ is not reflexive. Suppose it were. Then
+  \item \emph{$\ell^p$ is reflexive for $1<p<\infty$.} Let
+        $\Phi\in(\ell^p)^{**}$; we look for $x\in\ell^p$ with $\Phi=Jx$.
+
+        The map $y\mapsto\Phi(\phi_y)$ is a continuous functional on $\ell^q$.
+        As $1<q<\infty$ and $p$ is the conjugate exponent of $q$,
+        \cref{hahn-banach:thm:lp-dual} applied to $\ell^q$ gives $x\in\ell^p$
+        with
+        \[
+          \Phi(\phi_y)=\sum_kx_ky_k=\phi_y(x)=(Jx)(\phi_y)
+          \qquad\text{for all }y\in\ell^q .
+        \]
+        Every element of $\dual{(\ell^p)}$ is a $\phi_y$; therefore $\Phi=Jx$.
+  \item \emph{$c_0$ is not reflexive.} By \cref{hahn-banach:thm:c0-dual} the
+        elements of $\dual{(c_0)}$ are the $\phi_y$ with $y\in\ell^1$, and
+        $\norm{\phi_y}=\norm y_1$. For $x\in c_0$, the functional $Jx$ is
+        $\phi_y\mapsto\sum_kx_ky_k$.
+
+        Consider $\Phi(\phi_y)=\sum_ky_k$. This map is linear, and
+        $\abs{\Phi(\phi_y)}\le\norm y_1=\norm{\phi_y}$; so $\Phi\in(c_0)^{**}$.
+
+        If $\Phi=Jx$ with $x\in c_0$, then
+        $\sum_kx_ky_k=\sum_ky_k$ for all $y\in\ell^1$. With $y=e_k$ this gives
+        $x_k=1$, for every $k$; but the sequence $(1,1,1,\dots)$ is not in
+        $c_0$. Hence $J$ is not onto.
+
+        In general, $\dual{(c_0)}\cong\ell^1$ and $\dual{(\ell^1)}\cong
+        \ell^\infty$ identify $(c_0)^{**}$ with $\ell^\infty$, and $Jx$ with the
+        sequence $x$ itself: $J$ becomes the inclusion of $c_0$ in
+        $\ell^\infty$.
+  \item \emph{$\ell^1$ is not reflexive.} Suppose it were. Then
         $(\ell^1)^{**}=J(\ell^1)$ would be separable, as $\ell^1$ is
-        (\cref{normed-spaces:prop:separable}). This is the dual of the normed
-        space $\dual{(\ell^1)}$; so, by
-        \cref{hahn-banach:prop:separable-dual}, $\dual{(\ell^1)}$ would be
-        separable, and so would $\ell^\infty\cong\dual{(\ell^1)}$, which is
-        not. Likewise
-        $\ell^\infty$, $\Cont[0,1]$ and $L^1[0,1]$ are not reflexive
-        (\cref{hahn-banach:exr:l1-not-reflexive}; not used later).
+        (\cref{normed-spaces:prop:separable}).
+
+        Now $(\ell^1)^{**}$ is the dual of the normed space $\dual{(\ell^1)}$;
+        so, by \cref{hahn-banach:prop:separable-dual}, $\dual{(\ell^1)}$ would
+        be separable. But $\dual{(\ell^1)}\cong\ell^\infty$, which is not
+        separable: a contradiction.
 \end{enumerate}
+Nor are $\ell^\infty$, $\Cont[0,1]$ and $L^1[0,1]$ reflexive
+(\cref{hahn-banach:exr:l1-not-reflexive}; not used later).
 \end{example}
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
@@ -810,6 +1296,33 @@ In words: $T$ pushes vectors forward from $X$ to $Y$, and $T'$ pulls
 functionals back from $Y$ to $X$. To measure $x$ with $T'\psi$, first
 apply $T$, then measure the result with $\psi$.
 
+\begin{example*}[Two adjoints]
+\pagelabel{hahn-banach:ex:first-adjoints}
+\emph{A matrix.} Let $T\colon\R^2\to\R^2$, $Tx=(x_1+2x_2,\,3x_2)$, with the
+matrix $A=\begin{bmatrix}1&2\\0&3\end{bmatrix}$, and let
+$\psi(z)=z_1+z_2$ on the target. Then
+\[
+  (T'\psi)(x)=\psi(Tx)=(x_1+2x_2)+3x_2=x_1+5x_2 .
+\]
+So $T'$ maps the functional with coefficients $(1,1)$ to the functional with
+coefficients $(1,5)$. In matrix form, this is
+$A^\top\begin{bmatrix}1\\1\end{bmatrix}
+=\begin{bmatrix}1&0\\2&3\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}
+=\begin{bmatrix}1\\5\end{bmatrix}$: for matrices, the adjoint is the transpose
+(\cref{hahn-banach:exr:transpose}).
+
+\emph{Sampling.} Let $T\colon\Cont[0,1]\to\R^n$,
+$Tf=(f(t_1),\dots,f(t_n))$, take the values of a real function at $n$ given
+points. For $\psi(z)=\sum_ky_kz_k$ on $\R^n$,
+\[
+  (T'\psi)(f)=\psi(Tf)=\sum_{k=1}^ny_kf(t_k),\qquad\text{that is}\qquad
+  T'\psi=\sum_{k=1}^ny_k\,\delta_{t_k} .
+\]
+The adjoint maps $n$ numbers to a combination of evaluations, a measure
+concentrated at the points $t_k$. For $n=2$, $(t_1,t_2)=(0,1)$ and $y=(-1,1)$ we
+get $T'\psi=\delta_1-\delta_0$, the functional of \cref{hahn-banach:ex:CK}~(b).
+\end{example*}
+
 \begin{proposition}[Properties of the adjoint]
 \label{hahn-banach:prop:adjoint}
 Let $X$, $Y$, $Z$ be normed spaces, $T\in\Lin(X,Y)$ and $S\in\Lin(Y,Z)$. Then
@@ -819,17 +1332,21 @@ $T''=(T')'\colon X^{**}\to Y^{**}$ satisfies $T''J_X=J_YT$.
 \end{proposition}
 
 \begin{proof}
+\emph{The inequality $\norm{T'}\le\norm T$.}
 $T'\psi=\psi\circ T$ is a composition of continuous linear maps, so
 $T'\psi\in\dual X$, and $\norm{T'\psi}\le\norm\psi\norm T$
 (\cref{operators:prop:submult}). The map $T'$ is linear:
 $(\psi_1+\lambda\psi_2)\circ T=\psi_1\circ T+\lambda\,\psi_2\circ T$. Hence
-$T'\in\Lin(\dual Y,\dual X)$ and $\norm{T'}\le\norm T$. Conversely, by
-\cref{hahn-banach:cor:norming},
+$T'\in\Lin(\dual Y,\dual X)$ and $\norm{T'}\le\norm T$.
+
+\emph{The inequality $\norm T\le\norm{T'}$.} For $x\in X$, by
+\cref{hahn-banach:cor:norming} applied to the vector $Tx$ of $Y$,
 \[
   \norm{Tx}=\sup_{\norm\psi\le1}\abs{\psi(Tx)}
   =\sup_{\norm\psi\le1}\abs{(T'\psi)(x)}\le\norm{T'}\norm x ,
 \]
-so $\norm T\le\norm{T'}$. 
+because $\abs{(T'\psi)(x)}\le\norm{T'}\norm\psi\norm x$. So
+$\norm T\le\norm{T'}$.
 
 \emph{Algebraic rules.} For $\chi\in\dual Z$,
 $(ST)'\chi=\chi\circ(ST)=(\chi\circ S)\circ T=T'(S'\chi)$. For
@@ -838,9 +1355,13 @@ $\psi\circ(T_1+\lambda T_2)=\psi\circ T_1+\lambda\,\psi\circ T_2$, that is
 $(T_1+\lambda T_2)'=T_1'+\lambda T_2'$. And $\phi\circ I_X=\phi$ for
 $\phi\in\dual X$.
 
-Finally, for $x\in X$ and $\psi\in\dual Y$,
+\emph{The bi-adjoint.} For $x\in X$ and $\psi\in\dual Y$,
 $(T''J_Xx)(\psi)=(J_Xx)(T'\psi)=(T'\psi)(x)=\psi(Tx)=(J_YTx)(\psi)$.
 \end{proof}
+
+The last formula says that $T''$ extends $T$: if we regard $X$ and $Y$ as
+subspaces of their biduals, by means of $J_X$ and $J_Y$, then $T''x=Tx$ for
+$x\in X$.
 
 The Banach space adjoint is linear: $(\lambda T)'=\lambda T'$. The Hilbert
 space adjoint $T^*$ of \cref{ch:hilbert-operators} is conjugate-linear in
@@ -850,24 +1371,31 @@ a conjugate-linear map.
 \begin{example}[Adjoints of shifts and diagonal operators]
 \label{hahn-banach:ex:adjoint-shift}
 Let $1\le p<\infty$, and identify $\dual{(\ell^p)}$ with $\ell^q$ by
-\cref{hahn-banach:thm:lp-dual}. For the right shift $R$ on $\ell^p$ and
-$y\in\ell^q$,
+\cref{hahn-banach:thm:lp-dual}.
+
+\emph{Shifts.} For the right shift $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ on
+$\ell^p$ and $y\in\ell^q$,
 \[
   \pair{Rx}{\phi_y}=\sum_{k\ge2}x_{k-1}y_k=\sum_{j\ge1}x_jy_{j+1}
   =\pair x{\phi_{Ly}} ,
 \]
 so $R'\phi_y=\phi_{Ly}$: under the identification, $R'$ is the left shift
-$L$ on $\ell^q$. For the left shift,
+$L(y_1,y_2,\dots)=(y_2,y_3,\dots)$ on $\ell^q$. For the left shift on
+$\ell^p$,
 \[
   \pair{Lx}{\phi_y}=\sum_{k\ge1}x_{k+1}y_k=\sum_{j\ge2}x_jy_{j-1}
   =\pair x{\phi_{Ry}} ,
 \]
-so $L'=R$. For the diagonal operator $D$ with entries $\lambda_k$,
+so $L'$ is the right shift on $\ell^q$.
+
+\emph{Diagonal operators.} For the diagonal operator $D$ with entries
+$\lambda_k$ (a bounded sequence),
 $\pair{Dx}{\phi_y}=\sum_k\lambda_kx_ky_k=\pair x{\phi_{Dy}}$: the adjoint
-of $D$ is the diagonal operator with the same entries, on $\ell^q$. For a
-matrix with the bilinear pairing on
-$\K^n$, the adjoint is the transpose (\cref{hahn-banach:exr:transpose}).
+of $D$ is the diagonal operator with the same entries, on $\ell^q$.
 \end{example}
+
+The kernel of an adjoint tells something about the range of the operator. To say
+what, we need the functionals that vanish on a given set.
 
 \begin{definition}[Annihilators]
 \label{hahn-banach:def:annihilator}
@@ -885,22 +1413,34 @@ of $X$, and ${}^\perp(M^\perp)=\cspan M$, the closed linear span of $M$.
 \end{lemma}
 
 \begin{proof}
-They are intersections of kernels of continuous linear maps:
-$M^\perp=\bigcap_{x\in M}\Ker(\phi\mapsto\phi(x))$ and
-${}^\perp N=\bigcap_{\phi\in N}\Ker\phi$; each kernel is a closed subspace
+\emph{Closed subspaces.} $M^\perp$ and ${}^\perp N$ are intersections of kernels
+of continuous linear maps:
+\[
+  M^\perp=\bigcap_{x\in M}\Ker(\phi\mapsto\phi(x)),\qquad
+  {}^\perp N=\bigcap_{\phi\in N}\Ker\phi .
+\]
+Each kernel is a closed subspace
 (\cref{operators:prop:kernel-range}), and an intersection of closed
-subspaces is a closed subspace. If $x\in M$, then $\phi(x)=0$ for every
+subspaces is a closed subspace.
+
+\emph{${}^\perp(M^\perp)\supseteq\cspan M$.} If $x\in M$, then $\phi(x)=0$ for every
 $\phi\in M^\perp$, so $x\in{}^\perp(M^\perp)$. Thus ${}^\perp(M^\perp)$ is a
 closed subspace containing $M$; therefore ${}^\perp(M^\perp)$ contains
-$\cspan M$, the smallest closed subspace containing $M$. Conversely, if
-$x_0\notin\cspan M$, then
-$\dist(x_0,\cspan M)>0$ ($\cspan M$ is closed), and
+$\cspan M$, the smallest closed subspace containing $M$.
+
+\emph{${}^\perp(M^\perp)\subseteq\cspan M$.} Let $x_0\notin\cspan M$. As
+$\cspan M$ is closed, $\dist(x_0,\cspan M)>0$, and
 \cref{hahn-banach:cor:distance} applied to the subspace $\cspan M$ gives
-$\phi$ vanishing on $\cspan M\supseteq M$, so $\phi\in M^\perp$, with
-$\phi(x_0)\ne0$; so $x_0\notin{}^\perp(M^\perp)$.
+$\phi\in\dual X$ that vanishes on $\cspan M$ and has $\phi(x_0)\ne0$. Since
+$M\subseteq\cspan M$, $\phi\in M^\perp$; hence $x_0\notin{}^\perp(M^\perp)$.
 \end{proof}
 
-For instance, in $X=\ell^p$, $1\le p<\infty$, with
+For instance, let $X=\R^2$ and let $M$ contain the single vector $(1,2)$. The
+functional $y_1x_1+y_2x_2$ is in $M^\perp$ if and only if $y_1+2y_2=0$, that is
+$y=t(2,-1)$ with $t\in\R$; and ${}^\perp(M^\perp)=\{x:2x_1-x_2=0\}$ is the line
+spanned by $(1,2)$.
+
+In $X=\ell^p$, $1\le p<\infty$, with
 $\dual X\cong\ell^q$, let $M=\{x\in\ell^p:x_1=0\}$. A functional $\phi_y$
 vanishes on $M$ if and only if $y_k=\phi_y(e_k)=0$ for all $k\ge2$ (the
 $e_k$, $k\ge2$, are in $M$, and their span is dense in $M$); so
@@ -919,24 +1459,82 @@ In particular $T$ has dense range if and only if $T'$ is injective.
 \end{proposition}
 
 \begin{proof}
-$\psi\in\Ker T'$ iff $\psi(Tx)=0$ for all $x$ iff $\psi\in(\Ran T)^\perp$.
-Taking pre-annihilators and using ${}^\perp(M^\perp)=\cspan M=\cl M$
-(\cref{hahn-banach:lem:annihilators}) for the
-subspace $M=\Ran T$ gives the second formula. For the third, by
-\cref{hahn-banach:cor:norming}, $Tx=0$ iff $\psi(Tx)=0$ for all $\psi\in\dual
-Y$ iff $(T'\psi)(x)=0$ for all $\psi$ iff $x\in{}^\perp(\Ran T')$. The last
-statement follows from the second: $\cl{\Ran T}=Y$ iff ${}^\perp(\Ker T')=Y$
-iff $\Ker T'=\{0\}$ (a non-zero $\psi$ does not vanish on all of $Y$).
+\emph{First formula.} Let $\psi\in\dual Y$. Then $T'\psi=0$ means that
+$\psi(Tx)=0$ for all $x\in X$, that is, $\psi$ vanishes on $\Ran T$.
+
+\emph{Second formula.} By \cref{hahn-banach:lem:annihilators} for the subspace
+$M=\Ran T$, whose closed linear span is $\cl M$, we have
+$\cl{\Ran T}={}^\perp\bigl((\Ran T)^\perp\bigr)$; and
+$(\Ran T)^\perp=\Ker T'$ by the first formula.
+
+\emph{Third formula.} By \cref{hahn-banach:cor:norming}, $Tx=0$ if and only if
+$\psi(Tx)=0$ for all $\psi\in\dual Y$. As $\psi(Tx)=(T'\psi)(x)$, this says that
+every functional of $\Ran T'$ vanishes at $x$, that is $x\in{}^\perp(\Ran T')$.
+
+\emph{Dense range.} By the second formula, $T$ has dense range if and only if
+${}^\perp(\Ker T')=Y$, that is, if and only if every $\psi\in\Ker T'$ vanishes on
+all of $Y$. The only such $\psi$ is $0$; so the condition is $\Ker T'=\{0\}$.
 \end{proof}
+
+\begin{example*}[The four subspaces of a $2\times2$ matrix]
+\pagelabel{hahn-banach:ex:four-subspaces}
+Let $T$ be the operator on $\R^2$ with the matrix
+$A=\begin{bmatrix}1&2\\3&6\end{bmatrix}$, and write a functional on $\R^2$ as the
+vector of its two coefficients. The adjoint has the matrix
+$A^\top=\begin{bmatrix}1&3\\2&6\end{bmatrix}$. We find
+\begin{align*}
+  \Ran T&=\R\,(1,3), & \Ker T'&=\{y:y_1+3y_2=0\}=\R\,(3,-1),\\
+  \Ker T&=\R\,(2,-1), & \Ran T'&=\R\,(1,2) .
+\end{align*}
+Indeed $\Ker T'=(\Ran T)^\perp$, since $3\cdot1+(-1)\cdot3=0$, and
+$\Ker T={}^\perp(\Ran T')$, since $2\cdot1+(-1)\cdot2=0$.
+
+\begin{keeptogether}
+The second formula is a test for the equation $Tx=b$: there is a solution if and
+only if $3b_1-b_2=0$. So $b=(1,3)$ is in the range, and $b=(1,1)$ is not, since
+$3-1=2\ne0$ (\cref{hahn-banach:fig:four-subspaces}).
+
+\medskip\noindent
+\begin{tikzpicture}[scale=0.85, baseline={(0,0)}]
+  \draw[->, gray] (-2.4,0) -- (2.6,0);
+  \draw[->, gray] (0,-2.3) -- (0,2.6);
+  \draw[thick, bookexample] (-2.4,1.2) -- (2.4,-1.2) node[below] {$\Ker T$};
+  \draw[thick, bookaccent] (-1.1,-2.2) -- (1.2,2.4)
+    node[right] {$\Ran T'$};
+  \fill (0,0) circle (1.5pt);
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.85, baseline={(0,0)}]
+  \draw[->, gray] (-2.6,0) -- (3,0);
+  \draw[->, gray] (0,-2.3) -- (0,2.6);
+  \draw[thick, bookexample] (-2.6,0.867) -- (2.9,-0.967)
+    node[below] {$\Ker T'$};
+  \draw[thick, bookaccent] (-0.733,-2.2) -- (0.8,2.4) node[right] {$\Ran T$};
+  \fill (1,1) circle (1.8pt) node[right=2pt] {$b=(1,1)$};
+  \fill (0,0) circle (1.5pt);
+\end{tikzpicture}
+\captionof{figure}{The operator $T$ on $\R^2$ with the matrix
+$\begin{bsmallmatrix}1&2\\3&6\end{bsmallmatrix}$; functionals are drawn as the
+vectors of their coefficients. Left, the domain: $\Ker T$ (orange) is the set of
+zeros of the functionals of $\Ran T'$ (blue). Right, the target: $\Ker T'$
+(orange) contains the functionals that vanish on $\Ran T$ (blue). The point
+$b=(1,1)$ is not on $\Ran T$: the equation $Tx=b$ has no solution.}
+\label{hahn-banach:fig:four-subspaces}
+\end{keeptogether}
+\end{example*}
 
 \begin{intuition}
 For a matrix $A\in\R^{m\times n}$ these are the facts of linear algebra
 $\Ker A^\top=(\Ran A)^\perp$ and $\Ran A=(\Ker A^\top)^\perp$: the system
 $Ax=b$ has a solution if and only if $b$ is orthogonal to every solution
-$y$ of $A^\top y=0$. In infinite dimension the same test, $\psi(b)=0$ for
+$y$ of $A^\top y=0$.
+
+In infinite dimension the same test, $\psi(b)=0$ for
 all $\psi\in\Ker T'$, only says that $b$ is in the \emph{closure} of
 $\Ran T$: the equation $Tx=b$ can then be solved approximately, to any
-accuracy, but perhaps not exactly. For the diagonal operator $D$ with
+accuracy, but perhaps not exactly.
+
+For the diagonal operator $D$ with
 entries $\frac1k$ on $\ell^2$, $D'$ is the same diagonal operator
 (\cref{hahn-banach:ex:adjoint-shift}), which is injective; so $\Ran D$ is
 dense, although $\Ran D\ne\ell^2$ (\cref{ch:operators}).
@@ -967,6 +1565,10 @@ $\cl{\Ran T'}$.
 \label{hahn-banach:sec:subspaces}
 % =====================================================================
 
+Let $M$ be a closed subspace of $X$. What are the functionals on $M$, and what are
+the functionals on the quotient $X/M$? Both answers use the annihilator
+$M^\perp$.
+
 \begin{theorem}[Duals of subspaces and quotients]
 \label{hahn-banach:thm:sub-quot}
 Let $M$ be a closed subspace of a normed space $X$, with quotient map
@@ -980,41 +1582,81 @@ $\pi\colon X\to X/M$.
 \end{theorem}
 
 \begin{proof}
-(i) The map is well defined and injective, because for
-$\phi_1,\phi_2\in\dual X$, $\phi_1|_M=\phi_2|_M$ iff
-$\phi_1-\phi_2\in M^\perp$ iff $\phi_1+M^\perp=\phi_2+M^\perp$; and it is
-linear. The annihilator $M^\perp$ is closed
+(i) \emph{Well defined, linear, injective.} The annihilator $M^\perp$ is closed
 (\cref{hahn-banach:lem:annihilators}), so $\dual X/M^\perp$ is a normed space.
-For every $\chi\in M^\perp$,
-$\norm{\phi|_M}=\norm{(\phi+\chi)|_M}\le\norm{\phi+\chi}$; taking the
-infimum over $\chi$, $\norm{\phi|_M}\le\norm{\phi+M^\perp}$. Conversely, given
-$f\in\dual M$, \cref{hahn-banach:cor:normed} gives $F\in\dual X$ with
-$F|_M=f$ and $\norm F=\norm f$; so the map is onto, and for $f=\phi|_M$,
-$F-\phi\in M^\perp$, whence $\norm{\phi+M^\perp}\le\norm F=\norm{\phi|_M}$.
+For $\phi_1,\phi_2\in\dual X$ the three statements
+\[
+  \phi_1|_M=\phi_2|_M,\qquad \phi_1-\phi_2\in M^\perp,\qquad
+  \phi_1+M^\perp=\phi_2+M^\perp
+\]
+are equivalent. Hence the map is well defined (the third implies the first) and
+injective (the first implies the third). The map is linear, because restriction
+to $M$ is linear.
 
-(ii) $\psi\circ\pi$ is continuous and vanishes on $M$, and $\norm{\psi\circ
-\pi}\le\norm\psi$ because $\norm\pi\le1$
-(\cref{normed-spaces:thm:quotient}). The map is linear and injective since
-$\pi$ is onto. If $\phi\in M^\perp$, then $\psi(x+M)=\phi(x)$ is well defined,
-linear, and bounded: for every $m\in M$, $\abs{\psi(x+M)}=\abs{\phi(x-m)}\le
-\norm\phi\norm{x-m}$, so $\abs{\psi(x+M)}\le\norm\phi\norm{x+M}$. And
-$\psi\circ\pi=\phi$; so the map is onto. Finally, $\pi$ maps the open
-unit ball of $X$ onto the open unit ball of $X/M$
-(\cref{normed-spaces:thm:quotient}), so
-$\norm\psi=\sup_{\norm x<1}\abs{\psi(\pi x)}=\norm{\psi\circ\pi}$; here
-the supremum of $\abs\psi$ over the open unit ball is $\norm\psi$, since
-$\abs{\psi(t\xi)}=t\abs{\psi(\xi)}$ for $\norm\xi\le1$ and $t\uparrow1$.
+\emph{Norm, first inequality.} For every $\chi\in M^\perp$,
+$\norm{\phi|_M}=\norm{(\phi+\chi)|_M}\le\norm{\phi+\chi}$; taking the
+infimum over $\chi$, $\norm{\phi|_M}\le\norm{\phi+M^\perp}$.
+
+\emph{Onto, and second inequality.} Let $f\in\dual M$. By
+\cref{hahn-banach:cor:normed} there is $F\in\dual X$ with $F|_M=f$ and
+$\norm F=\norm f$; so the map is onto. If $f=\phi|_M$, then
+$F-\phi\in M^\perp$, so $F\in\phi+M^\perp$; therefore
+$\norm{\phi+M^\perp}\le\norm F=\norm{\phi|_M}$.
+
+(ii) \emph{Into $M^\perp$, linear, injective.} For $\psi\in\dual{(X/M)}$ the
+functional $\psi\circ\pi$ is continuous, and it vanishes on $M$ since $\pi$ does.
+The map $\psi\mapsto\psi\circ\pi$ is linear. If $\psi\circ\pi=0$, then
+$\psi=0$, since $\pi$ is onto.
+
+\emph{Onto.} Let $\phi\in M^\perp$ and put $\psi(x+M)=\phi(x)$. This is well
+defined, since $\phi$ vanishes on $M$, and linear. It is bounded: for every
+$m\in M$,
+$\abs{\psi(x+M)}=\abs{\phi(x-m)}\le\norm\phi\norm{x-m}$, so, taking the infimum
+over $m$, $\abs{\psi(x+M)}\le\norm\phi\norm{x+M}$. And $\psi\circ\pi=\phi$.
+
+\emph{Isometric.} The quotient map $\pi$ maps the open unit ball of $X$ onto the
+open unit ball of $X/M$ (\cref{normed-spaces:thm:quotient}); therefore
+\[
+  \norm{\psi\circ\pi}=\sup_{\norm x<1}\abs{\psi(\pi x)}
+  =\sup_{\norm\xi<1}\abs{\psi(\xi)}=\norm\psi .
+\]
+Here the norm of a functional is the supremum over the open unit ball as well as
+over the closed one, since $\abs{\psi(t\xi)}=t\abs{\psi(\xi)}$ for
+$\norm\xi\le1$ and $0<t<1$, and $t$ may tend to $1$.
 \end{proof}
+
+\begin{example*}[Both duals in the plane]
+\pagelabel{hahn-banach:ex:sub-quot}
+Let $X=(\R^2,\norm\cdot_1)$ and $M=\R e_1$. The functionals on $X$ are
+$\phi_y(x)=y_1x_1+y_2x_2$ with $\norm{\phi_y}=\max(\abs{y_1},\abs{y_2})$, and
+$\phi_y\in M^\perp$ if and only if $y_1=0$.
+
+\emph{The dual of $M$.} The restriction of $\phi_y$ to $M$ is $te_1\mapsto y_1t$,
+of norm $\abs{y_1}$. The coset $\phi_y+M^\perp$ consists of the functionals with
+coefficients $(y_1,c)$, $c\in\R$, and its norm is
+$\min_{c\in\R}\max(\abs{y_1},\abs c)=\abs{y_1}$: the same number, as (i) says.
+The minimum is reached for every $c$ with $\abs c\le\abs{y_1}$; these are the
+extensions of the same norm, as in \cref{hahn-banach:fig:support}.
+
+\emph{The dual of $X/M$.} The coset $x+M$ is determined by $x_2$, and its norm is
+$\min_{s\in\R}(\abs s+\abs{x_2})=\abs{x_2}$. A functional on $X/M$ is
+$x+M\mapsto cx_2$, of norm $\abs c$; composed with $\pi$ it is the functional
+with coefficients $(0,c)$, an element of $M^\perp$ of the same norm $\abs c$, as
+(ii) says.
+\end{example*}
 
 \begin{intuition}
 (i) A functional on the subspace $M$ is a functional on $X$, up to the
 functionals that $M$ cannot see (those vanishing on $M$); the norm of
 $\phi|_M$ is the smallest norm of a functional on $X$ with the same
-restriction, which is Hahn--Banach. (ii) A functional on the quotient
+restriction, which is Hahn--Banach.
+
+(ii) A functional on the quotient
 $X/M$ is a functional on $X$ that does not distinguish points differing
-by an element of $M$, that is, one vanishing on $M$. So the dual of a
-subspace is a quotient, and the dual of a quotient is a subspace. For
-$X=\ell^p$ and $M=\{x:x_1=0\}$ as above: $\dual{(X/M)}\cong M^\perp$ has
+by an element of $M$, that is, one vanishing on $M$.
+
+So the dual of a subspace is a quotient, and the dual of a quotient is a
+subspace. For $X=\ell^p$ and $M=\{x:x_1=0\}$ as above: $\dual{(X/M)}\cong M^\perp$ has
 dimension one, as it must, since $X/M$ has dimension one (the coset of
 $x$ is determined by $x_1$).
 \end{intuition}
@@ -1023,7 +1665,9 @@ $x$ is determined by $x_1$).
 For a linear score $x\mapsto\pair x w=\sum_kw_kx_k$ on $\R^n$, the largest
 change produced by a perturbation $\delta$ with $\norm\delta_p\le\eps$ is
 $\eps\norm w_q$, where $q$ is the conjugate exponent of $p$: this is $\eps$
-times the dual norm of $w$ (\cref{hahn-banach:exr:dual-norm}). This is
+times the dual norm of $w$ (\cref{hahn-banach:exr:dual-norm}). With
+$w=(3,-4)$, $p=\infty$ and $\eps=0.1$, the perturbation $\delta=(0.1,-0.1)$
+changes the score by $0.3+0.4=0.7=\eps\norm w_1$. This is
 why robustness to $\ell^\infty$-bounded adversarial perturbations is
 governed by the $\ell^1$-norm of the weights.
 
@@ -1039,7 +1683,9 @@ $Q$ on $\R^d$ with finite first moments is an infimum over the joint
 distributions of pairs with marginals $P$ and $Q$; by the
 Kantorovich--Rubinstein formula it is also $\sup\{\mathbb E_Pf-\mathbb
 E_Qf\}$ over the $1$-Lipschitz functions $f$, the functions whose Lipschitz
-seminorm is at most $1$. A Wasserstein GAN approximates this supremum by
+seminorm is at most $1$.
+
+A Wasserstein GAN approximates this supremum by
 maximising over networks constrained to be Lipschitz (\cref{ch:operators}). The
 maximum mean
 discrepancy of \cref{ch:rkhs} is the same construction with the unit ball
@@ -1074,6 +1720,7 @@ sublinear functionals), Chapter~5 (duals of $\ell^p$, $L^p$ and $\Cont(K)$,
 norm-preserving extension, biduals) and Chapter~7 (adjoints and annihilators).
 \end{sources}
 
+\bookroom{8\baselineskip}
 \begin{chaptersummary}
 \begin{itemize}
   \item $\dual{(\ell^p)}\cong\ell^q$ and $\dual{(L^p)}\cong L^q$ for
@@ -1090,7 +1737,7 @@ norm-preserving extension, biduals) and Chapter~7 (adjoints and annihilators).
         not. Every normed space has a completion, unique up to isometric
         isomorphism.
   \item $\norm{T'}=\norm T$; $\Ker T'=(\Ran T)^\perp$, so $T$ has dense
-        range iff $T'$ is injective.
+        range if and only if $T'$ is injective.
   \item $\dual M\cong\dual X/M^\perp$ and $\dual{(X/M)}\cong M^\perp$.
 \end{itemize}
 \end{chaptersummary}
@@ -1106,6 +1753,7 @@ $\max\{\pair\delta w:\norm\delta_p\le\eps\}=\eps\norm w_q$, and find a
 maximiser $\delta$ for $p=2$ and $p=\infty$.
 \end{exercise}
 
+\bookroom{5\baselineskip}
 \begin{exercise}[Attaining the norm]
 \label{hahn-banach:exr:norming}
 \leavevmode
@@ -1116,6 +1764,8 @@ maximiser $\delta$ for $p=2$ and $p=\infty$.
         its norm on the closed unit ball of $c_0$ if and only if only
         finitely many $y_k$ are non-zero.
 \end{enumerate}
+\hint{for (b), if $\phi_y(x)=\norm y_1$ with $\norm x_\infty\le1$, compare
+$x_ky_k$ with $\abs{y_k}$ for each $k$.}
 \end{exercise}
 
 \begin{exercise}[Non-unique extensions]
@@ -1137,6 +1787,8 @@ On real $\ell^\infty$, let $p(x)=\limsup_n\frac1n(x_1+\dots+x_n)$.
         shift. Compute $\Lambda(1,0,1,0,\dots)$.
   \item Show that $\Lambda$ is not of the form $\phi_y$ with $y\in\ell^1$.
 \end{enumerate}
+\hint{for (b), apply \cref{hahn-banach:thm:extension} to the limit on $c$, and
+compute $p(x-Lx)$; for (c), compute $\Lambda(e_k)$.}
 \end{exercise}
 
 \begin{exercise}[Non-reflexive spaces]
@@ -1168,4 +1820,6 @@ of \cref{operators:ex:matrices} (largest column sum and largest row sum).
 \label{hahn-banach:exr:separable-hb}
 Let $X$ be a separable normed space, $M$ a subspace and $f\in\dual M$. Prove
 \cref{hahn-banach:cor:normed} for $X$ without Zorn's lemma.
+\hint{extend $f$ to one more term of a dense sequence at a time, with
+\cref{hahn-banach:lem:one-step}, then to the closure by continuity.}
 \end{exercise}
