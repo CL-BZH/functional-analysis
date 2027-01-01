@@ -3,15 +3,26 @@
 
 % ---------------------------------------------------------------------
 \solution{operators:exr:matrix-norms}
-Let $a=\max_{i,j}\abs{a_{ij}}$. For $x\in\K^n$ and every $i$,
-$\abs{(Ax)_i}\le\sum_j\abs{a_{ij}}\abs{x_j}\le a\norm x_1$, so
-$\norm{Ax}_\infty\le a\norm x_1$ and $\norm A\le a$. If
-$\abs{a_{i_0j_0}}=a$, the basis vector $e_{j_0}$ has $\norm{e_{j_0}}_1=1$ and
-$\norm{Ae_{j_0}}_\infty\ge\abs{a_{i_0j_0}}=a$. So $\norm A=a$.
+Let $a=\max_{i,j}\abs{a_{ij}}$.
 
-For the given $A$ this norm is $4$; the largest column sum is
-$\max(1+3,2+4)=6$ and the largest row sum $\max(1+2,3+4)=7$, as in
-Example~\ref*{book-operators:ex:matrices}.
+\emph{Upper bound.} For $x\in\K^n$ and every $i$,
+$\abs{(Ax)_i}\le\sum_j\abs{a_{ij}}\abs{x_j}\le a\norm x_1$; therefore
+$\norm{Ax}_\infty\le a\norm x_1$, and $\norm A\le a$.
+
+\emph{Lower bound.} If $\abs{a_{i_0j_0}}=a$, the basis vector $e_{j_0}$ has
+$\norm{e_{j_0}}_1=1$, and the $i_0$-th coordinate of $Ae_{j_0}$ is $a_{i_0j_0}$;
+so $\norm{Ae_{j_0}}_\infty\ge\abs{a_{i_0j_0}}=a$. Hence $\norm A=a$.
+
+\emph{The given matrix.} The largest entry in absolute value is
+$\abs{-5}=5$; the norm from $\norm\cdot_1$ to $\norm\cdot_\infty$ is $5$,
+attained at $e_3=(0,0,1)$, with $Ae_3=(0,-5)$.
+
+The column sums are $2+1=3$, $1+3=4$ and $0+5=5$; therefore
+$\norm A_{1\to1}=5$, attained at $e_3$, with $\norm{Ae_3}_1=5$.
+
+The row sums are $2+1+0=3$ and $1+3+5=9$; therefore
+$\norm A_{\infty\to\infty}=9$. This norm is attained at the vector of the signs
+of the second row, $x=(1,1,-1)$, with $Ax=(2-1,\ 1+3+5)=(1,9)$.
 
 % ---------------------------------------------------------------------
 \solution{operators:exr:integral-norm}
@@ -21,8 +32,11 @@ maximum is attained at some $s_0$. For $\eps>0$ let
 \[
   f_\eps(t)=\frac{\overline{k(s_0,t)}}{\abs{k(s_0,t)}+\eps} .
 \]
-It is continuous, with $\norm{f_\eps}_\infty\le1$. Since $\frac{u^2}{u+\eps}
-\ge u-\eps$ for $u\ge0$ (this is $u^2\ge u^2-\eps^2$),
+This function is continuous, with $\norm{f_\eps}_\infty\le1$. (For small $\eps$
+it is close to the conjugate sign of $k(s_0,t)$, which need not be continuous.)
+
+For $u\ge0$ we have $\frac{u^2}{u+\eps}\ge u-\eps$, because
+$(u-\eps)(u+\eps)=u^2-\eps^2\le u^2$. With $u=\abs{k(s_0,t)}$,
 \[
   \norm K\ge\abs{(Kf_\eps)(s_0)}
   =\int_a^b\frac{\abs{k(s_0,t)}^2}{\abs{k(s_0,t)}+\eps}\,dt
@@ -33,45 +47,52 @@ proved in Example~\ref*{book-operators:ex:integral} (``Upper bound'').
 
 % ---------------------------------------------------------------------
 \solution{operators:exr:volterra}
-We show by induction on $n$ that
-$\abs{(V^nf)(s)}\le\frac{s^n}{n!}\norm f_\infty$ for $f\in\Cont[0,1]$ and
-$s\in[0,1]$. For $n=0$, $\abs{f(s)}\le\norm f_\infty$. If the bound
-holds for $n$, then for $s\in[0,1]$
-\[
-  \abs{(V^{n+1}f)(s)}=\Bigl|\int_0^s(V^nf)(t)\,dt\Bigr|
-  \le\int_0^s\frac{t^n}{n!}\norm f_\infty\,dt
-  =\frac{s^{n+1}}{(n+1)!}\norm f_\infty .
-\]
-Taking the supremum over $s\in[0,1]$ gives $\norm{V^nf}_\infty\le
-\frac1{n!}\norm f_\infty$, that is $\norm{V^n}\le\frac1{n!}$. (Testing on the
-constant $\ind$, with $(V^n\ind)(s)=\frac{s^n}{n!}$, shows equality.)
+\emph{The norm.} Example~\ref*{book-operators:ex:volterra} proves
+$\norm{V^n}\le\frac1{n!}$.
 
-Finally, let $n\ge2$. At least $\frac n2$ of the factors $1,2,\dots,n$ of $n!$
-are at least $\frac n2\ge1$, so
-$n!\ge(\frac n2)^{n/2}$ and $\norm{V^n}^{1/n}=(n!)^{-1/n}\le
-\sqrt{2/n}\to0$.
+For the lower bound we compute $V^n\ind$. We have $(V\ind)(s)=s$, and if
+$(V^n\ind)(s)=\frac{s^n}{n!}$, then
+$(V^{n+1}\ind)(s)=\int_0^s\frac{t^n}{n!}\,dt=\frac{s^{n+1}}{(n+1)!}$; so the
+formula $(V^n\ind)(s)=\frac{s^n}{n!}$ holds for all $n$, by induction. The
+maximum over $s\in[0,1]$ is attained at $s=1$:
+$\norm{V^n\ind}_\infty=\frac1{n!}=\frac1{n!}\norm\ind_\infty$. Therefore
+$\norm{V^n}\ge\frac1{n!}$, and $\norm{V^n}=\frac1{n!}$.
+
+\emph{The limit.} Let $n\ge2$. At least $\frac n2$ of the factors $1,2,\dots,n$
+of $n!$ are at least $\frac n2$, and the others are at least $1$; as
+$\frac n2\ge1$, it follows that $n!\ge(\frac n2)^{n/2}$. Therefore
+\[
+  \norm{V^n}^{1/n}=(n!)^{-1/n}\le\Bigl(\frac n2\Bigr)^{-1/2}=\sqrt{\frac2n}
+  \longrightarrow0 .
+\]
 
 % ---------------------------------------------------------------------
 \solution{operators:exr:left-shift}
-$L^n(x_1,x_2,\dots)=(x_{n+1},x_{n+2},\dots)$, so $\norm{L^nx}_p\le\norm x_p$
-and $\norm{L^n}\le1$; and $L^ne_{n+1}=e_1$ gives $\norm{L^n}=1$. For
-$1\le p<\infty$,
+\emph{The norm.} $L^n(x_1,x_2,\dots)=(x_{n+1},x_{n+2},\dots)$, so
+$\norm{L^nx}_p\le\norm x_p$ and $\norm{L^n}\le1$. Moreover $L^ne_{n+1}=e_1$, and
+both vectors have norm $1$; therefore $\norm{L^n}=1$.
+
+\emph{Strong convergence for $1\le p<\infty$.}
 \[
   \norm{L^nx}_p^p=\sum_{k>n}\abs{x_k}^p\longrightarrow0,
 \]
-since this is the tail of the convergent series $\sum_k\abs{x_k}^p$. On
-$\ell^\infty$ the norms are still $\norm{L^n}=1$, but
-$\norm{L^nx}_\infty=\sup_{k>n}\abs{x_k}$ decreases to
-$\limsup_k\abs{x_k}$. So $L^nx\to0$ if and only if $x\in c_0$; for the
-constant sequence $x=(1,1,\dots)$, $L^nx=x$ for all $n$.
+since this is the tail of the convergent series $\sum_k\abs{x_k}^p$.
+
+\emph{On $\ell^\infty$.} The norms are still $\norm{L^n}=1$, by the same
+vectors. But $\norm{L^nx}_\infty=\sup_{k>n}\abs{x_k}$ decreases to
+$\limsup_k\abs{x_k}$. So $L^nx\to0$ if and only if $x\in c_0$. For the constant
+sequence $x=(1,1,\dots)$, $L^nx=x$ for all $n$.
 
 % ---------------------------------------------------------------------
 \solution{operators:exr:diagonal-invertible}
-Let $\delta=\inf_k\abs{\lambda_k}$. If $\delta>0$, the diagonal operator
+Let $\delta=\inf_k\abs{\lambda_k}$.
+
+Let $\delta>0$. Then no $\lambda_k$ is $0$, and the diagonal operator
 $E$ with entries $\frac1{\lambda_k}$ is bounded, of norm
 $\sup_k\frac1{\abs{\lambda_k}}=\frac1\delta$ by
-Example~\ref*{book-operators:ex:diagonal}, and $DE=ED=I$ coordinatewise.
-So $D$ is invertible and $\norm{D^{-1}}=\frac1\delta$.
+Example~\ref*{book-operators:ex:diagonal}, and $DE=ED=I$, because
+$\lambda_k\cdot\frac1{\lambda_k}=1$ in each coordinate. Therefore $D$ is
+invertible, with $D^{-1}=E$ and $\norm{D^{-1}}=\frac1\delta$.
 
 Conversely, suppose $D$ is invertible. From $De_k=\lambda_ke_k$ we get
 $e_k=\lambda_kD^{-1}e_k$, so $1=\norm{e_k}_p\le\abs{\lambda_k}\norm{D^{-1}}$
@@ -82,12 +103,15 @@ and $\abs{\lambda_k}\ge\norm{D^{-1}}^{-1}$ for every $k$. Hence $\delta>0$.
 \solution{operators:exr:unbounded-functional}
 Let $B$ be a basis of $X$ as a vector space, so that every $x\in X$ is
 uniquely a finite linear combination of elements of $B$. Dividing each
-element by its norm, we may assume $\norm b=1$ for $b\in B$. Since $X$ is
+element by its norm, we may assume $\norm b=1$ for $b\in B$.
+
+Since $X$ is
 infinite-dimensional, $B$ is infinite; choose distinct $b_1,b_2,\dots$ in
 $B$. Define $\phi$ on $B$ by $\phi(b_n)=n$ and $\phi(b)=0$ for the other
 elements of $B$, and extend $\phi$ linearly:
 $\phi(\sum_i\alpha_i\beta_i)=\sum_i\alpha_i\phi(\beta_i)$ for distinct
 $\beta_i\in B$, which is well defined by uniqueness of the coordinates.
+
 Then $\phi$ is linear and $\abs{\phi(b_n)}=n$ while $\norm{b_n}=1$, so
 $\phi$ is not bounded, hence not continuous
 (Theorem~\ref*{book-operators:thm:continuity}).
@@ -101,22 +125,34 @@ $B=\begin{bmatrix}0&0\\1&0\end{bmatrix}$. Then $A^2=B^2=0$, so
   e^Ae^B=(I+A)(I+B)=\begin{bmatrix}1&1\\0&1\end{bmatrix}
   \begin{bmatrix}1&0\\1&1\end{bmatrix}=\begin{bmatrix}2&1\\1&1\end{bmatrix}.
 \]
-But $C=A+B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ has $C^2=I$, so
-separating even and odd powers,
-$e^C=\cosh(1)I+\sinh(1)C$, whose diagonal entries are
-$\cosh1\approx1.543\ne2$.
+But $C=A+B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ has $C^2=I$, so $C^{2j}=I$ and
+$C^{2j+1}=C$. Separating the even and the odd powers,
+\[
+  e^C=\Bigl(\sum_{j\ge0}\frac1{(2j)!}\Bigr)I
+  +\Bigl(\sum_{j\ge0}\frac1{(2j+1)!}\Bigr)C=\cosh(1)\,I+\sinh(1)\,C .
+\]
+Its entries on the diagonal are $\cosh1\approx1.543$, while those of $e^Ae^B$
+are $2$ and $1$. Therefore $e^{A+B}\ne e^Ae^B$.
 
 % ---------------------------------------------------------------------
 \solution{operators:exr:fredholm}
 Let $K$ be the integral operator with kernel $k$. By
 Example~\ref*{book-operators:ex:integral},
-$\norm K\le\max_s\int_0^1\abs{k(s,t)}\,dt\le\frac12$. The equation is
+$\norm K\le\max_s\int_0^1\abs{k(s,t)}\,dt\le\frac12$.
+
+\emph{Existence, uniqueness, bound.} The equation is
 $(I-K)f=g$ in the Banach space $\Cont[0,1]$; by the Neumann series
 (Theorem~\ref*{book-operators:thm:neumann}), $I-K$ is invertible with
 $\norm{(I-K)^{-1}}\le\frac1{1-1/2}=2$. So $f=(I-K)^{-1}g$ is the unique
-solution, and $\norm f_\infty\le2\norm g_\infty$. For the iteration, $f=g+Kf$
-gives $f_{n+1}-f=K(f_n-f)$, so $\norm{f_n-f}_\infty\le2^{-n}\norm{f_0-f}
-_\infty\to0$. (Starting from $f_0=0$, $f_n$ is the partial sum
+solution, and $\norm f_\infty\le2\norm g_\infty$.
+
+\emph{The iteration.} Subtracting $f=g+Kf$ from $f_{n+1}=g+Kf_n$ gives
+$f_{n+1}-f=K(f_n-f)$, so
+$\norm{f_{n+1}-f}_\infty\le\frac12\norm{f_n-f}_\infty$. By induction,
+\[
+  \norm{f_n-f}_\infty\le2^{-n}\norm{f_0-f}_\infty\to0 .
+\]
+(Starting from $f_0=0$, $f_n$ is the partial sum
 $\sum_{j<n}K^jg$ of the Neumann series.)
 
 % ---------------------------------------------------------------------
@@ -125,8 +161,9 @@ Let $N=\Ker\phi$. Since $\phi$ is not continuous, $N$ is not closed
 (Proposition~\ref*{book-operators:prop:functional-kernel}); so there is
 $x_1\in\cl N$ with $x_1\notin N$, that is, $\phi(x_1)\ne0$. The closure
 $\cl N$ is a subspace of $X$
-(Proposition~\ref*{book-normed-spaces:prop:closed-subspace}). Let
-$x\in X$ and $\alpha=\frac{\phi(x)}{\phi(x_1)}$. Then
+(Proposition~\ref*{book-normed-spaces:prop:closed-subspace}).
+
+Let $x\in X$ and $\alpha=\frac{\phi(x)}{\phi(x_1)}$. Then
 \[
   \phi(x-\alpha x_1)=\phi(x)-\frac{\phi(x)}{\phi(x_1)}\phi(x_1)=0,
 \]

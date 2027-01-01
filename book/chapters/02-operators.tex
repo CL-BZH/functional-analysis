@@ -8,17 +8,20 @@ The maps that respect the structure of normed spaces are the continuous
 linear maps. For a linear map, continuity is equivalent to a simple
 inequality $\norm{Tx}\le M\norm x$, and the smallest such $M$, the
 \emph{operator norm}, turns the continuous linear maps between two normed
-spaces into a normed space of their own, complete when the target is. In
-finite dimension every linear map is continuous; in infinite dimension
-this fails, and differentiation is the standard example of a natural
-linear map that is not continuous. We compute the norms of matrices, of
-multiplication, shift and integral operators, and prove the Neumann series
-theorem: on a Banach space, an operator close to the identity is invertible.
-With it,
-integral equations of Volterra type can be solved for every right-hand
-side. In machine learning, every linear layer of a network is an operator,
-its operator norm is its Lipschitz constant, and bounding these norms is
-one way to control the sensitivity of a network to its input.
+spaces into a normed space of their own, complete when the target is.
+
+In finite dimension every linear map is continuous. In infinite dimension this
+fails, and differentiation is the standard example of a natural linear map that
+is not continuous. We compute the norms of matrices, and of multiplication,
+shift and integral operators.
+
+We then prove the Neumann series theorem: on a Banach space, an operator close
+to the identity is invertible. With this theorem, integral equations of
+Volterra type can be solved for every right-hand side.
+
+In machine learning, every linear layer of a network is an operator, its
+operator norm is its Lipschitz constant, and bounding these norms is one way to
+control the sensitivity of a network to its input.
 
 You will learn:
 \begin{itemize}
@@ -31,7 +34,9 @@ You will learn:
         operator;
   \item isomorphisms, operators bounded below, kernels and ranges.
 \end{itemize}
-\prerequisites{\cref{ch:normed-spaces}.}
+\prerequisites{\cref{ch:normed-spaces}, in particular the series criterion
+(\cref{normed-spaces:thm:series}) and quotient spaces; bases, linear maps and
+matrices (\linalgbook{}, Chapters~2 and~3).}
 \end{chapterintro}
 
 % =====================================================================
@@ -49,14 +54,40 @@ A linear map $T\colon X\to Y$ is \emph{bounded} if there is $M\ge0$ with
 $\norm{Tx}\le M\norm x$ for all $x\in X$.
 \end{definition}
 
-``Bounded'' refers to the image of the unit ball, not to the whole range:
-$T$ is bounded if and only if $T$ maps the closed unit ball into a bounded
-set. If $\norm{Tx}\le M\norm x$ for all $x$, then $\norm{Tx}\le M$ for
-$\norm x\le1$. Conversely, if $M=\sup_{\norm x\le1}\norm{Tx}<\infty$ and
-$x\ne0$, then $u=x/\norm x$ has norm $1$, so
-$\norm{Tx}=\norm x\,\norm{Tu}\le M\norm x$ by homogeneity; and the
-inequality reads $0\le0$ for $x=0$. A non-zero linear map
-is never bounded as a function on $X$: if $Tx\ne0$, then
+The constant $M$ says how much $T$ can stretch a vector: $Tx$ is at most $M$
+times as long as $x$.
+
+\begin{example}[First bounded operators]
+\label{operators:ex:first}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item On $\R^2$ let $\psi(x)=2x_1-3x_2$. Then
+        $\abs{\psi(x)}\le2\abs{x_1}+3\abs{x_2}$, which is at most
+        $5\norm x_\infty$, and at most $3\norm x_1$. So $\psi$ is bounded for
+        both norms, with different constants.
+  \item On $\Cont[0,1]$ with $\norm\cdot_\infty$, the functional
+        $f\mapsto\int_0^1f(t)\,dt$ is bounded, with $M=1$:
+        $\bigl|\int_0^1f(t)\,dt\bigr|\le\int_0^1\abs{f(t)}\,dt
+        \le\norm f_\infty$.
+  \item On $\Cont[0,1]$ with $\norm\cdot_\infty$, the evaluation
+        $\delta_0(f)=f(0)$ is linear, and bounded with $M=1$:
+        $\abs{f(0)}\le\norm f_\infty$.
+\end{enumerate}
+\end{example}
+
+\paragraph{What ``bounded'' refers to.} The word refers to the image of the unit
+ball, not to the whole range: $T$ is bounded if and only if $T$ maps the closed
+unit ball into a bounded set. Indeed, if $\norm{Tx}\le M\norm x$ for all $x$,
+then $\norm{Tx}\le M$ for $\norm x\le1$.
+
+Conversely, let $M=\sup_{\norm x\le1}\norm{Tx}<\infty$. For $x\ne0$, the vector
+$u=x/\norm x$ has norm $1$, so
+\[
+  \norm{Tx}=\norm x\,\norm{Tu}\le M\norm x
+\]
+by homogeneity; for $x=0$ the inequality reads $0\le0$.
+
+A non-zero linear map is never bounded as a function on $X$: if $Tx\ne0$, then
 $\norm{T(tx)}=t\norm{Tx}\to\infty$ as $t\to\infty$.
 
 \begin{theorem}[Continuity of linear maps]
@@ -85,7 +116,8 @@ $\norm{Tu}\le1$, and by linearity
 \]
 This also holds for $x=0$. So $T$ is bounded with $M=\frac1\delta$.
 
-(iii)$\Rightarrow$(iv). $\norm{Tx-Ty}=\norm{T(x-y)}\le M\norm{x-y}$.
+(iii)$\Rightarrow$(iv). By linearity,
+$\norm{Tx-Ty}=\norm{T(x-y)}\le M\norm{x-y}$ for all $x,y\in X$.
 \end{proof}
 
 \begin{intuition}
@@ -102,13 +134,16 @@ bounded.
 \end{proposition}
 
 \begin{proof}
-If $X=\{0\}$, then $T=0$. Otherwise let $e_1,\dots,e_n$ be a basis of $X$.
-The map $\sum_kx_ke_k\mapsto\sum_k
-\abs{x_k}$ is a norm on $X$, and all norms on $X$ are equivalent
-(\cref{normed-spaces:thm:finite-dim}): there is $C$ with $\sum_k\abs{x_k}\le
-C\norm x$. Then
+If $X=\{0\}$, then $T=0$. Otherwise let $e_1,\dots,e_n$ be a basis of $X$, so
+that every $x\in X$ is $x=\sum_{k=1}^nx_ke_k$ with unique scalars $x_k$.
+
+The map $x\mapsto\sum_k\abs{x_k}$ is a norm on $X$, and all norms on $X$ are
+equivalent (\cref{normed-spaces:thm:finite-dim}). Therefore there is $C$ with
+$\sum_k\abs{x_k}\le C\norm x$ for all $x\in X$. By linearity and the triangle
+inequality,
 \[
-  \Bigl\|T\Bigl(\sum_kx_ke_k\Bigr)\Bigr\|\le\sum_k\abs{x_k}\norm{Te_k}
+  \norm{Tx}=\Bigl\|\sum_kx_kTe_k\Bigr\|\le\sum_k\abs{x_k}\norm{Te_k}
+  \le\Bigl(\max_k\norm{Te_k}\Bigr)\sum_k\abs{x_k}
   \le\Bigl(\max_k\norm{Te_k}\Bigr)C\norm x .
   \qedhere
 \]
@@ -118,28 +153,43 @@ C\norm x$. Then
 \label{operators:ex:unbounded}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item Differentiation $D\colon f\mapsto f'$ from $\Cont^1[0,1]$ to
+  \item \emph{Differentiation} $D\colon f\mapsto f'$ from $\Cont^1[0,1]$ to
         $\Cont[0,1]$, both with the supremum norm, is linear and
-        unbounded: $f_n(t)=\sin(nt)$ has $\norm{f_n}_\infty\le1$, and
+        unbounded. Let $f_n(t)=\sin(nt)$. Then $\norm{f_n}_\infty\le1$, and
         $(Df_n)(t)=n\cos(nt)$ has $\norm{Df_n}_\infty=n$ (attained at
         $t=0$). If $\norm{Df}_\infty\le M\norm f_\infty$ held for all $f$,
-        we would get $n\le M$ for every $n$. In words: a function can be
-        small and oscillate fast, so the size of $f$ does not control the
-        size of $f'$ (\cref{operators:fig:unbounded}). With the norm
-        $\norm f_{1,\infty}=\norm f_\infty+\norm{f'}_\infty$ on the domain,
-        the same map has $\norm{Df}_\infty\le\norm f_{1,\infty}$: whether an
-        operator is bounded depends on the norms.
-  \item On $c_{00}$ with $\norm\cdot_\infty$, $\phi(x)=\sum_kx_k$ is a
-        linear functional, and $\phi(1,\dots,1,0,\dots)=n$ for $n$ ones,
-        while the norm of that sequence is $1$. So $\phi$ is unbounded.
-        Every infinite-dimensional normed space carries unbounded linear
-        functionals (\cref{operators:exr:unbounded-functional}); on a
-        Banach space, their construction uses a Hamel basis, hence Zorn's
-        lemma. Note that the target of $\phi$ is $\K$, of dimension one:
-        in \cref{operators:prop:finite-dim} it is the \emph{domain} that
-        must be finite-dimensional, and a finite-dimensional target does
+        we would get $n\le M$ for every $n$.
+
+        The discontinuity at $0$ can be seen directly: the functions
+        $\frac1nf_n$ tend to $0$ for $\norm\cdot_\infty$, but their derivatives
+        $\cos(nt)$ all have norm $1$. In words: a function can be small and
+        oscillate fast, so the size of $f$ does not control the size of $f'$
+        (\cref{operators:fig:unbounded}).
+
+        With the norm $\norm f_{1,\infty}=\norm f_\infty+\norm{f'}_\infty$ on
+        the domain, the same map has $\norm{Df}_\infty\le\norm f_{1,\infty}$:
+        whether an operator is bounded depends on the norms.
+  \item \emph{The sum of the terms.} On $c_{00}$ with $\norm\cdot_\infty$,
+        $\phi(x)=\sum_kx_k$ is a linear functional. The sequence
+        $(1,\dots,1,0,0,\dots)$ with $n$ ones has norm $1$, and $\phi$ maps it
+        to $n$. So $\phi$ is unbounded.
+
+        The target of $\phi$ is $\K$, of dimension one. So it is the
+        \emph{domain} that must be finite-dimensional in
+        \cref{operators:prop:finite-dim}; a finite-dimensional target does
         not help.
+  \item \emph{Evaluation, for the integral norm.} On $\Cont[0,1]$ with
+        $\norm\cdot_1$, the functional $\delta_0(f)=f(0)$ of
+        \cref{operators:ex:first}~(c) is unbounded: the functions
+        $g_n(t)=\max\{1-nt,0\}$ have $\delta_0(g_n)=1$, while
+        $\norm{g_n}_1=\frac1{2n}\to0$ (the area of a triangle of base
+        $\frac1n$ and height $1$).
 \end{enumerate}
+
+Every infinite-dimensional normed space carries unbounded linear functionals
+(\cref{operators:exr:unbounded-functional}). On a Banach space, their
+construction uses a basis in the sense of linear algebra (a \emph{Hamel
+basis}), hence Zorn's lemma.
 \end{example}
 
 \figureintro{\Cref{operators:fig:unbounded} shows three of the functions
@@ -171,11 +221,18 @@ $\norm{f'}_\infty\le M\norm f_\infty$ for all $f$.}
 \label{operators:sec:norm}
 % =====================================================================
 
-The set $\Lin(X,Y)$ of bounded linear maps $X\to Y$ is a vector space:
-if $\norm{Sx}\le M\norm x$ and $\norm{Tx}\le N\norm x$, then
-$\norm{(S+\lambda T)x}\le(M+\abs\lambda N)\norm x$. We write $\Lin(X)$ for
-$\Lin(X,X)$ and $\dual X=\Lin(X,\K)$ for the \emph{dual space} of
-continuous linear functionals.
+\begin{definition}[Spaces of operators, dual space]
+\label{operators:def:LXY}
+Let $X$ and $Y$ be normed spaces. $\Lin(X,Y)$ is the set of bounded linear maps
+$X\to Y$, and $\Lin(X)=\Lin(X,X)$. The space $\dual X=\Lin(X,\K)$ of continuous
+linear functionals on $X$ is the \emph{dual space} of $X$.
+\end{definition}
+
+$\Lin(X,Y)$ is a vector space: if $\norm{Sx}\le M\norm x$ and
+$\norm{Tx}\le N\norm x$ for all $x$, then
+$\norm{(S+\lambda T)x}\le(M+\abs\lambda N)\norm x$ for all $x$. We give this
+space a norm: the smallest constant $M$ that can stand in the inequality
+$\norm{Tx}\le M\norm x$.
 
 \begin{definition}[Operator norm]
 \label{operators:def:norm}
@@ -199,19 +256,24 @@ equals each of
 \end{proposition}
 
 \begin{proof}
-If $X=\{0\}$, every $M\ge0$ is admissible, so $\norm T=0$, which is
-admissible.
+Call $M\ge0$ \emph{admissible} if $\norm{Tx}\le M\norm x$ for all $x\in X$; so
+$\norm T$ is the infimum of the admissible $M$. If $X=\{0\}$, every $M\ge0$ is
+admissible; so $\norm T=0$, and $0$ is admissible.
 
-Let $X\ne\{0\}$, and call $a=\norm T$ and $b,c,d$ the three
-suprema. If $x\ne0$, then $u=x/\norm x$ has norm
-one and $\norm{Tu}=\norm{Tx}/\norm x$; so the sets over which $c$ and $d$
-are suprema are equal, and $c=d$. The unit sphere is contained in the closed
-unit ball, so $c\le b$. If $0<\norm x\le1$,
-then $\norm{Tx}\le\norm{Tx}/\norm x\le d$, and $T0=0$, so $b\le d$. Hence
-$b=c=d$. By definition of $d$, $\norm{Tx}\le d\norm x$ for all $x$, so $d$
-is one of the $M$ in the definition of $a$, and $a\le d$; and every such $M$
-satisfies $M\ge\norm{Tx}/\norm x$ for all $x\ne0$, so $M\ge d$ and $a\ge d$.
-The infimum is $d$, which is itself admissible.
+Let $X\ne\{0\}$, and call $b$, $c$, $d$ the three suprema, in the order of the
+statement.
+
+\emph{The three suprema are equal.} If $x\ne0$, then $u=x/\norm x$ has norm one
+and $\norm{Tu}=\norm{Tx}/\norm x$. So $c$ and $d$ are suprema of the same set of
+numbers, and $c=d$. The unit sphere is contained in the closed unit ball, so
+$c\le b$. If $0<\norm x\le1$, then $\norm{Tx}\le\norm{Tx}/\norm x\le d$, and
+$\norm{T0}=0\le d$; so $b\le d$. Hence $b=c=d$.
+
+\emph{$d$ is the smallest admissible number.} By definition of $d$,
+$\norm{Tx}\le d\norm x$ for all $x$, so $d$ is admissible. If $M$ is admissible,
+then $\norm{Tx}/\norm x\le M$ for all $x\ne0$; therefore $d\le M$.
+
+So the infimum of the admissible numbers is $d$, and it is attained.
 \end{proof}
 
 \begin{theorem}[The space of operators]
@@ -225,32 +287,47 @@ Banach space.
 If $X=\{0\}$, $\Lin(X,Y)=\{0\}$ and there is nothing to prove; let
 $X\ne\{0\}$.
 
-\emph{Norm.} If $\norm T=0$, then $\norm{Tx}\le0$ for all $x$, so $T=0$.
-$\norm{\lambda T}=\sup_{\norm x\le1}\abs\lambda\norm{Tx}=\abs\lambda\norm T$.
-For $\norm x\le1$, $\norm{(S+T)x}\le\norm{Sx}+\norm{Tx}\le\norm S+\norm T$;
-take the supremum.
+\emph{Norm.} (N1): if $\norm T=0$, then $\norm{Tx}\le0$ for all $x$, so $T=0$.
 
-\emph{Completeness.} Let $(T_n)$ be Cauchy in $\Lin(X,Y)$ and $\eps>0$;
-choose $N$ with $\norm{T_n-T_m}<\eps$ for $m,n\ge N$. For each $x$,
-$\norm{T_nx-T_mx}\le\norm{T_n-T_m}\norm x$, so $(T_nx)$ is Cauchy in $Y$;
-let $Tx$ be its limit. The map $T$ is linear, because
+(N2): $\norm{\lambda T}=\sup_{\norm x\le1}\abs\lambda\norm{Tx}
+=\abs\lambda\norm T$.
+
+(N3): for $\norm x\le1$,
+$\norm{(S+T)x}\le\norm{Sx}+\norm{Tx}\le\norm S+\norm T$; take the supremum over
+$x$.
+
+\emph{Completeness: the candidate.} Let $Y$ be a Banach space and $(T_n)$ a
+Cauchy sequence in $\Lin(X,Y)$. For each $x\in X$,
+\[
+  \norm{T_nx-T_mx}\le\norm{T_n-T_m}\norm x ,
+\]
+so $(T_nx)_n$ is a Cauchy sequence in $Y$. As $Y$ is complete, this sequence has
+a limit, which we call $Tx$. The map $T$ is linear, because
 $T(x+\lambda y)=\lim_n(T_nx+\lambda T_ny)=Tx+\lambda Ty$.
 
-For $m,n\ge N$ and $\norm x\le1$, $\norm{T_nx-T_mx}<\eps$; letting
-$m\to\infty$, $\norm{T_nx-Tx}\le\eps$. So $T_N-T$ is bounded, hence so is
-$T=T_N-(T_N-T)$, and $\norm{T_n-T}\le\eps$ for $n\ge N$: $T_n\to T$ in
-$\Lin(X,Y)$. The field $\K$ is complete, so $\dual X$ is a Banach space.
+\emph{Convergence in norm.} Let $\eps>0$, and choose $N$ with
+$\norm{T_n-T_m}<\eps$ for $m,n\ge N$. For $m,n\ge N$ and $\norm x\le1$,
+$\norm{T_nx-T_mx}<\eps$; letting $m\to\infty$ with $n$ and $x$ fixed,
+\[
+  \norm{T_nx-Tx}\le\eps\qquad\text{for all $n\ge N$ and $\norm x\le1$.}
+\]
+So $T_N-T$ is bounded; therefore $T=T_N-(T_N-T)$ is bounded, that is
+$T\in\Lin(X,Y)$. The displayed inequality now says that $\norm{T_n-T}\le\eps$
+for $n\ge N$; hence $T_n\to T$ in $\Lin(X,Y)$.
+
+\emph{The dual.} The field $\K$ is complete; therefore $\dual X=\Lin(X,\K)$ is a
+Banach space.
 \end{proof}
 
 The completeness of $Y$ is needed, and that of $X$ plays no role. For
 instance, an operator $T\colon\K\to Y$ is $T\lambda=\lambda y$ with $y=T1$,
 and $\norm T=\norm y$: a sequence $(T_n)$ in $\Lin(\K,Y)$ is Cauchy, or
 converges, if and only if $(T_n1)$ is, or does, in $Y$. So $\Lin(\K,Y)$ is not
-complete when $Y$ is not.
+complete when $Y$ is not, for instance for $Y=c_{00}$.
 
 \paragraph{Computing an operator norm in practice.} By
 \cref{operators:prop:norm-formulas}, proving that $\norm T=M$ takes two
-steps, and every example below follows them.
+steps, and the examples below follow them.
 \begin{enumerate}[label=(\arabic*)]
   \item \emph{Upper bound.} Prove the inequality $\norm{Tx}\le M\norm x$
         for all $x$; then $\norm T\le M$, since $\norm T$ is the smallest
@@ -263,6 +340,30 @@ steps, and every example below follows them.
         $\norm T\ge M$.
 \end{enumerate}
 
+\begin{example}[A functional on {$\R^2$}]
+\label{operators:ex:functional-plane}
+Let $\psi(x)=2x_1-3x_2$ on $\R^2$, as in \cref{operators:ex:first}~(a). Its norm
+depends on the norm chosen on $\R^2$.
+
+\emph{For $\norm\cdot_\infty$.} Upper bound: $\abs{\psi(x)}\le5\norm x_\infty$.
+Lower bound: $x=(1,-1)$ has $\norm x_\infty=1$ and $\psi(x)=5$. Hence
+$\norm\psi=5$.
+
+\emph{For $\norm\cdot_1$.} Upper bound: $\abs{\psi(x)}\le3\norm x_1$. Lower
+bound: $x=(0,-1)$ has $\norm x_1=1$ and $\psi(x)=3$. Hence $\norm\psi=3$.
+
+\emph{For $\norm\cdot_2$.} Upper bound: by the Cauchy--Schwarz inequality,
+$\abs{\psi(x)}\le\norm{(2,-3)}_2\norm x_2=\sqrt{13}\,\norm x_2$. Lower bound:
+$x=(2,-3)$ has $\psi(x)=4+9=13=\sqrt{13}\,\norm x_2$. Hence
+$\norm\psi=\sqrt{13}\approx3.61$.
+
+In the three cases the norm of $\psi$ is a norm of the vector $(2,-3)$ of its
+coefficients: $\norm\cdot_1$, $\norm\cdot_\infty$ and $\norm\cdot_2$. The
+exponents are conjugate to those of the norms $\norm\cdot_\infty$,
+$\norm\cdot_1$ and $\norm\cdot_2$ chosen on $\R^2$. \Cref{ch:hahn-banach} shows
+that this holds for functionals on $\ell^p$, $1\le p<\infty$.
+\end{example}
+
 \begin{example}[Matrices]
 \label{operators:ex:matrices}
 A matrix $A=[a_{ij}]\in\K^{m\times n}$ defines an operator from $\K^n$ to
@@ -271,7 +372,9 @@ $\norm A_{p\to p}$ for the norm of $A$ from $(\K^n,\norm\cdot_p)$ to
 $(\K^m,\norm\cdot_p)$.
 
 \emph{With $\norm\cdot_1$ on both sides}, $\norm A_{1\to1}$ is the largest
-column sum $c=\max_j\sum_i\abs{a_{ij}}$. Upper bound: exchanging the two
+column sum $c=\max_j\sum_i\abs{a_{ij}}$.
+
+Upper bound: exchanging the two
 finite sums,
 \[
   \norm{Ax}_1=\sum_i\Bigl|\sum_ja_{ij}x_j\Bigr|
@@ -279,26 +382,30 @@ finite sums,
   =\sum_j\abs{x_j}\Bigl(\sum_i\abs{a_{ij}}\Bigr)\le c\sum_j\abs{x_j}
   =c\norm x_1 .
 \]
+
 Lower bound: if column $j_0$ has the largest sum, the basis vector
 $e_{j_0}$ has $\norm{e_{j_0}}_1=1$, and the entries of $Ae_{j_0}$ are those
 of column $j_0$ of $A$,
 so $\norm{Ae_{j_0}}_1=\sum_i\abs{a_{ij_0}}=c$.
 
 \emph{With $\norm\cdot_\infty$ on both sides}, $\norm A_{\infty\to\infty}$ is
-the largest row sum $r=\max_i\sum_j\abs{a_{ij}}$. Upper bound: for each
-$i$,
+the largest row sum $r=\max_i\sum_j\abs{a_{ij}}$.
+
+Upper bound: for each $i$,
 \[
   \abs{(Ax)_i}=\Bigl|\sum_ja_{ij}x_j\Bigr|\le\sum_j\abs{a_{ij}}\abs{x_j}
   \le\Bigl(\sum_j\abs{a_{ij}}\Bigr)\norm x_\infty\le r\norm x_\infty ,
 \]
-so $\norm{Ax}_\infty\le r\norm x_\infty$. Lower bound: if row $i_0$ has the
-largest sum, let $x_j=\overline{a_{i_0j}}/\abs{a_{i_0j}}$ when
-$a_{i_0j}\ne0$ and $x_j=1$ when $a_{i_0j}=0$ (for real entries, $x_j$ is
-the sign of $a_{i_0j}$). Then $\abs{x_j}=1$ for all $j$, so
-$\norm x_\infty=1$, and $a_{i_0j}x_j=\abs{a_{i_0j}}$ for all $j$, so
-$(Ax)_{i_0}=\sum_j\abs{a_{i_0j}}=r$ and $\norm{Ax}_\infty\ge r$.
+so $\norm{Ax}_\infty\le r\norm x_\infty$.
 
-With $\norm\cdot_2$ on both sides, the norm is the largest singular value
+Lower bound: if row $i_0$ has the largest sum, let
+$x_j=\overline{a_{i_0j}}/\abs{a_{i_0j}}$ when $a_{i_0j}\ne0$ and $x_j=1$ when
+$a_{i_0j}=0$ (for real entries, $x_j$ is the sign of $a_{i_0j}$). Then
+$\abs{x_j}=1$ for all $j$, so $\norm x_\infty=1$, and
+$a_{i_0j}x_j=\abs{a_{i_0j}}$ for all $j$, so $(Ax)_{i_0}=\sum_j\abs{a_{i_0j}}=r$
+and $\norm{Ax}_\infty\ge r$.
+
+\emph{With $\norm\cdot_2$ on both sides}, the norm is the largest singular value
 of $A$ (\linalgbook{}, Theorem~11.8; for compact operators,
 \cref{spectral-theorem:thm:svd}).
 
@@ -312,9 +419,20 @@ $\abs1+\abs{-2}=3$ and $\abs3+\abs4=7$; therefore
 \]
 The vectors of the lower bounds are $e_2=(0,1)$, with
 $Ae_2=(-2,4)$ and $\norm{Ae_2}_1=6$, and $x=(1,1)$ (the signs of the second
-row), with $Ax=(-1,7)$ and $\norm{Ax}_\infty=7$
-(\cref{operators:fig:matrix-norm}).
+row), with $Ax=(-1,7)$ and $\norm{Ax}_\infty=7$.
+
+For $\norm\cdot_2$, the largest singular value is the square root of the largest
+eigenvalue of
+\[
+  \begin{bmatrix}1&3\\-2&4\end{bmatrix}\begin{bmatrix}1&-2\\3&4\end{bmatrix}
+  =\begin{bmatrix}10&10\\10&20\end{bmatrix},
+\]
+whose eigenvalues are $15\pm5\sqrt5$. Therefore
+$\norm A_{2\to2}=\sqrt{15+5\sqrt5}\approx5.12$.
 \end{example}
+
+\figureintro{\Cref{operators:fig:matrix-norm} shows the norm
+$\norm A_{\infty\to\infty}$ of this matrix.}
 
 \medskip\noindent\begin{minipage}{\linewidth}
 \noindent\begin{tikzpicture}[scale=1.15]
@@ -357,31 +475,71 @@ touches at $Ax=(-1,7)$ (red dot) and at $-Ax=(1,-7)$.}
 \label{operators:ex:diagonal}
 Let $(\lambda_k)$ be a bounded sequence of scalars and $1\le p\le\infty$.
 The \emph{diagonal} (or multiplication) operator $D(x_k)_k=(\lambda_kx_k)_k$
-maps $\ell^p$ to itself, with $\norm D=\sup_k\abs{\lambda_k}$. Indeed
-$\abs{\lambda_kx_k}\le(\sup_j\abs{\lambda_j})\abs{x_k}$ gives $\norm{Dx}_p\le
-\sup_j\abs{\lambda_j}\norm x_p$; and $De_k=\lambda_ke_k$ with $\norm{e_k}_p=1$
-gives $\norm D\ge\abs{\lambda_k}$ for every $k$, hence
-$\norm D\ge\sup_k\abs{\lambda_k}$. For $\lambda_k=1-\frac1k$,
-$\sup_k\abs{\lambda_k}=1$, so $\norm D=1$. But let $p<\infty$ and $x\ne0$,
-and choose $k_0$ with $x_{k_0}\ne0$. Then
+maps $\ell^p$ to itself, with $\norm D=\sup_k\abs{\lambda_k}$.
+
+\emph{Upper bound.} For every $k$,
+$\abs{\lambda_kx_k}\le(\sup_j\abs{\lambda_j})\abs{x_k}$; therefore
+$\norm{Dx}_p\le\sup_j\abs{\lambda_j}\norm x_p$.
+
+\emph{Lower bound.} The unit vectors satisfy $De_k=\lambda_ke_k$ and
+$\norm{e_k}_p=1$; so $\norm D\ge\norm{De_k}_p=\abs{\lambda_k}$ for every $k$,
+hence $\norm D\ge\sup_k\abs{\lambda_k}$.
+
+\emph{A norm that is not attained.} Let $\lambda_k=1-\frac1k$, that is
+$D(x_1,x_2,x_3,\dots)=(0,\frac12x_2,\frac23x_3,\dots)$. Then
+$\norm D=\sup_k\lambda_k=1$, and no $\lambda_k$ is $1$
+(\cref{operators:fig:diagonal}).
+
+Let $p<\infty$ and $x\ne0$, and choose $k_0$ with $x_{k_0}\ne0$. Then
 $\abs{\lambda_{k_0}x_{k_0}}^p<\abs{x_{k_0}}^p$, because
 $0\le\lambda_{k_0}<1$, and $\abs{\lambda_kx_k}^p\le\abs{x_k}^p$ for the
 other $k$; summing, $\norm{Dx}_p^p<\norm x_p^p$. Thus
-$\norm{Dx}_p<\norm D\norm x_p$ for every $x\ne0$: the
-supremum in the formulas for the operator norm need not be attained, and
-the lower bound has to be obtained from a sequence, here
+$\norm{Dx}_p<\norm D\norm x_p$ for every $x\ne0$.
+
+So the supremum in the formulas for the operator norm need not be attained.
+The lower bound has to be obtained from a sequence, here
 $\norm{De_k}_p/\norm{e_k}_p=1-\frac1k\to1$.
+
+\begin{keeptogether}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=4.4cm, axis lines=left, xmin=0.3, xmax=12.9,
+  ymin=0, ymax=1.25, xtick={1,...,12}, ytick={0,0.5,1}, xlabel={$k$},
+  clip=false]
+  \addplot[ycomb, thick, bookexample, mark=*, mark size=1.6pt, samples
+  at={1,...,12}]
+    {1-1/x};
+  \addplot[thick, dashed, bookaccent, domain=0.3:12.6] {1};
+  \node[above, bookaccent, font=\footnotesize] at (axis cs:2.2,1)
+    {$\norm D=1$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The diagonal entries $\lambda_k=1-\frac1k$ (orange) of the
+operator $D$: the norm $\norm{De_k}_p$ of the image of the $k$-th unit vector.
+Their supremum $\norm D=1$ (dashed blue line) is not one of them.}
+\label{operators:fig:diagonal}
+\end{keeptogether}
 \end{example}
 
 \begin{example}[Shifts]
 \label{operators:ex:shifts}
 On $\ell^p$ the \emph{right shift} $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ and
 the \emph{left shift} $L(x_1,x_2,\dots)=(x_2,x_3,\dots)$ are bounded with
-norm $1$: $R$ preserves norms, $\norm{Rx}_p=\norm x_p$, and $\norm{Lx}_p\le
-\norm x_p$ with equality when $x_1=0$, for instance for $x=e_2$. They satisfy $LR=I$ but $RL\ne I$,
-since $RL$ replaces $x_1$ by $0$. So $R$ has a left inverse but is not onto,
-and $L$ has a right inverse but is not one-to-one, which cannot happen for
-square matrices.
+norm $1$.
+
+Indeed $R$ preserves norms, $\norm{Rx}_p=\norm x_p$. For $L$,
+$\norm{Lx}_p\le\norm x_p$ for every $x$, with equality when $x_1=0$, for
+instance for $x=e_2$, where $Le_2=e_1$.
+
+For $x=(5,3,2,0,0,\dots)$:
+\begin{align*}
+  Rx&=(0,5,3,2,0,\dots),& LRx&=(5,3,2,0,0,\dots)=x,\\
+  Lx&=(3,2,0,0,0,\dots),& RLx&=(0,3,2,0,0,\dots)\ne x .
+\end{align*}
+In general $LR=I$, but $RL\ne I$, since $RL$ replaces $x_1$ by $0$.
+
+So $R$ has a left inverse but is not onto, and $L$ has a right inverse but is
+not one-to-one. This cannot happen for square matrices.
 \end{example}
 
 \begin{example}[Integral operators]
@@ -398,7 +556,11 @@ defines a continuous function. Indeed, for $s,u\in[a,b]$,
 \]
 and the supremum tends to $0$ as $u\to s$, because $k$ is uniformly
 continuous on the compact square $[a,b]^2$. The map $K$ is linear, by
-linearity of the integral. \emph{Upper bound.} For every $s$,
+linearity of the integral. If a matrix is seen as a function $(i,j)\mapsto
+a_{ij}$, the formula is that of $(Ax)_i=\sum_ja_{ij}x_j$, with an integral in
+place of the sum.
+
+\emph{Upper bound.} For every $s$,
 \[
   \abs{(Kf)(s)}\le\int_a^b\abs{k(s,t)}\abs{f(t)}\,dt
   \le\Bigl(\int_a^b\abs{k(s,t)}\,dt\Bigr)\norm f_\infty ;
@@ -410,8 +572,8 @@ therefore
 The maximum exists because $s\mapsto\int_a^b\abs{k(s,t)}\,dt$ is continuous
 on $[a,b]$: this function is $K_{\abs k}\ind$, where $K_{\abs k}$ is the
 integral operator with the continuous kernel $\abs k$ and $\ind$ is the
-constant function $1$. In fact equality holds
-(\cref{operators:exr:integral-norm}).
+constant function $1$. This is the analogue of the largest row sum of a matrix.
+In fact equality holds (\cref{operators:exr:integral-norm}).
 
 \emph{With numbers.} For $k(s,t)=st$ on $[0,1]^2$,
 $\int_0^1\abs{st}\,dt=s\int_0^1t\,dt=\frac s2$, whose maximum over
@@ -420,13 +582,76 @@ $(K\ind)(s)=\int_0^1st\,dt=\frac s2$, so
 $\norm{K\ind}_\infty=\frac12=\frac12\norm\ind_\infty$. Hence
 $\norm K=\frac12$.
 
-\emph{The Volterra operator} $(Vf)(s)=\int_a^sf(t)\,dt$ is the case
-$k(s,t)=\ind_{t\le s}$, a kernel that is not continuous. Still, for
-$u\le s$, $\abs{(Vf)(s)-(Vf)(u)}=\bigl|\int_u^sf(t)\,dt\bigr|\le(s-u)
-\norm f_\infty$, so $Vf$ is continuous. Upper bound: taking $u=a$, where
-$(Vf)(a)=0$, gives $\abs{(Vf)(s)}\le(s-a)\norm f_\infty\le(b-a)
-\norm f_\infty$, so $\norm V\le b-a$. Lower bound: $(V\ind)(s)=s-a$, so
+\end{example}
+
+\begin{example}[The Volterra operator]
+\label{operators:ex:volterra-operator}
+For $f\in\Cont[a,b]$ let
+\[
+  (Vf)(s)=\int_a^sf(t)\,dt,\qquad s\in[a,b] .
+\]
+So $Vf$ is the antiderivative of $f$ that vanishes at $a$. This is the integral
+operator with the kernel $k(s,t)=\ind_{t\le s}$, equal to $1$ for $t\le s$ and
+to $0$ for $t>s$ (\cref{operators:fig:volterra-operator}, left).
+
+This kernel is not continuous, so we check directly that $Vf$ is continuous. For
+$a\le u\le s\le b$,
+\[
+  \abs{(Vf)(s)-(Vf)(u)}=\Bigl|\int_u^sf(t)\,dt\Bigr|\le(s-u)\norm f_\infty .
+\]
+
+\emph{Upper bound.} Taking $u=a$, where $(Vf)(a)=0$, gives
+$\abs{(Vf)(s)}\le(s-a)\norm f_\infty\le(b-a)\norm f_\infty$; therefore
+$\norm V\le b-a$.
+
+\emph{Lower bound.} $(V\ind)(s)=s-a$, so
 $\norm{V\ind}_\infty=b-a=(b-a)\norm\ind_\infty$. Hence $\norm V=b-a$.
+
+\begin{keeptogether}
+\emph{An oscillating function becomes small.} On $[0,1]$, $f(t)=\cos(2\pi t)$
+has $(Vf)(s)=\frac{\sin(2\pi s)}{2\pi}$, of norm $\frac1{2\pi}\approx0.16$
+although $\norm f_\infty=1$ (\cref{operators:fig:volterra-operator}, right).
+Integration damps oscillations, while differentiation amplifies them
+(\cref{operators:ex:unbounded}~(a)).
+
+\noindent
+\begin{minipage}[b]{0.4\linewidth}\raggedright
+\begin{tikzpicture}[scale=3.4]
+  \fill[bookaccent!18] (0,0) -- (1,0) -- (1,1) -- cycle;
+  \draw (0,0) rectangle (1,1);
+  \draw[thick, bookaccent] (0,0) -- (1,1);
+  \draw[very thick, bookexample] (0.7,0) -- (0.7,0.7);
+  \draw[->] (0,0) -- (1.18,0) node[right] {$s$};
+  \draw[->] (0,0) -- (0,1.15) node[above] {$t$};
+  \node[below] at (0.7,0) {$s$};
+  \node[below] at (0,0) {$a$};
+  \node[below] at (1,0) {$b$};
+  \node[left] at (0,1) {$b$};
+  \node at (0.45,0.17) {$k=1$};
+  \node at (0.3,0.75) {$k=0$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.56\linewidth}\raggedleft
+\begin{tikzpicture}
+\begin{axis}[width=8cm, height=5.2cm, axis x line=middle, axis y line=left,
+  xmin=0, xmax=1.1, ymin=-1.15, ymax=1.25, xtick={0.5,1},
+  xticklabels={$\frac12$,$1$}, xticklabel style={below right=-1pt},
+  ytick={-1,0,1}, domain=0:1, samples=121, trig format plots=rad,
+  clip=false]
+  \addplot[thick, bookaccent] {cos(2*pi*x)};
+  \addplot[thick, bookexample] {sin(2*pi*x)/(2*pi)};
+  \node[bookaccent, right, font=\footnotesize] at (axis cs:0.13,0.72) {$f$};
+  \node[bookexample, above, font=\footnotesize] at (axis cs:0.33,0.13)
+    {$Vf$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\captionof{figure}{Left: the kernel $\ind_{t\le s}$ of the Volterra operator is
+$1$ on the blue triangle and $0$ above the diagonal; $(Vf)(s)$ integrates $f$
+along the orange segment, where $a\le t\le s$. Right: $f(t)=\cos(2\pi t)$ (blue)
+and $(Vf)(s)=\frac{\sin(2\pi s)}{2\pi}$ (orange) on $[0,1]$.}
+\label{operators:fig:volterra-operator}
+\end{keeptogether}
 \end{example}
 
 % =====================================================================
@@ -442,31 +667,55 @@ $T\in\Lin(X)$.
 \end{proposition}
 
 \begin{proof}
-$\norm{STx}\le\norm S\norm{Tx}\le\norm S\norm T\norm x$.
+For every $x\in X$, $\norm{STx}\le\norm S\norm{Tx}\le\norm S\norm T\norm x$.
+So $ST$ is bounded, and $\norm S\norm T$ is one of the constants of which
+$\norm{ST}$ is the smallest. For $T\in\Lin(X)$, induction on $n$ gives
+$\norm{T^n}\le\norm T^n$.
 \end{proof}
 
 With composition as product, $\Lin(X)$ is an algebra with unit $I$, and
 $\norm I=1$ when $X\ne\{0\}$. When $X$ is a Banach space, $\Lin(X)$ is a
-\emph{Banach algebra} (\cref{ch:spectrum}). The inequality
+\emph{Banach algebra} (\cref{ch:spectrum}).
+
+The inequality
 $\norm{ST}\le\norm S\norm T$ can be strict: for the projections
 $P=\operatorname{diag}(1,0)$ and $Q=\operatorname{diag}(0,1)$ on
 $(\K^2,\norm\cdot_2)$, $PQ=0$, so $\norm{PQ}=0<1=\norm P\norm Q$.
 
-Operators can converge in several ways. Besides convergence in norm,
-$\norm{T_n-T}\to0$, there is \emph{strong} (pointwise) convergence:
-$T_nx\to Tx$ for every $x\in X$. Norm convergence implies strong
-convergence, since $\norm{T_nx-Tx}\le\norm{T_n-T}\norm x$, but not
-conversely.
+A sequence of operators can converge in several ways. One can ask that $T_nx$
+be close to $Tx$ for each $x$ separately, or for all $x$ of the unit ball at the
+same time.
+
+\begin{definition}[Norm convergence, strong convergence]
+\label{operators:def:convergence}
+Let $T_n,T\in\Lin(X,Y)$. The sequence $(T_n)$ converges to $T$
+\begin{itemize}
+  \item \emph{in norm} if $\norm{T_n-T}\to0$;
+  \item \emph{strongly}, or pointwise, if $T_nx\to Tx$ for every $x\in X$.
+\end{itemize}
+\end{definition}
+
+Norm convergence implies strong convergence, since
+$\norm{T_nx-Tx}\le\norm{T_n-T}\norm x$. The converse is false.
 
 \begin{example}[Strong but not norm convergence]
 \label{operators:ex:strong}
-On $\ell^2$, let $P_n$ keep the first $n$ coordinates and set the others to
-$0$. For every $x$, $\norm{x-P_nx}_2^2=\sum_{k>n}\abs{x_k}^2\to0$, so
-$P_n\to I$ strongly. But $(I-P_n)e_{n+1}=e_{n+1}$, so $\norm{I-P_n}\ge1$
-(in fact $=1$, as $\norm{x-P_nx}_2\le\norm x_2$) for all $n$: there is no
-convergence in norm. In the same way the powers of the
-left shift satisfy $L^nx\to0$ for every $x$ while $\norm{L^n}=1$
-(\cref{operators:exr:left-shift}).
+On $\ell^2$, let $P_n(x_1,x_2,\dots)=(x_1,\dots,x_n,0,0,\dots)$.
+
+\emph{Strong convergence.} For every $x\in\ell^2$,
+$\norm{x-P_nx}_2^2=\sum_{k>n}\abs{x_k}^2\to0$, so $P_n\to I$ strongly.
+
+\emph{No norm convergence.} For every $n$, $(I-P_n)e_{n+1}=e_{n+1}$, so
+$\norm{I-P_n}\ge1$. (In fact $\norm{I-P_n}=1$, as
+$\norm{x-P_nx}_2\le\norm x_2$.)
+
+How many coordinates are needed for a good approximation depends on the vector:
+for $x=e_1$ one is enough; for $x=e_{100}$ the error $\norm{x-P_nx}_2$ is $1$
+for every $n<100$, and $0$ from $n=100$ on. No $n$ is good for all unit vectors
+at the same time.
+
+\emph{A second example.} The powers of the left shift satisfy $L^nx\to0$ for
+every $x\in\ell^2$, while $\norm{L^n}=1$ (\cref{operators:exr:left-shift}).
 \end{example}
 
 % =====================================================================
@@ -474,21 +723,43 @@ left shift satisfy $L^nx\to0$ for every $x$ while $\norm{L^n}=1$
 \label{operators:sec:neumann}
 % =====================================================================
 
-An operator $T\in\Lin(X,Y)$ is \emph{invertible} if there is
-$S\in\Lin(Y,X)$ with $ST=I_X$ and $TS=I_Y$. Then $T$ is a bijection and
-$S=T^{-1}$.
+\begin{definition}[Invertible operator]
+\label{operators:def:invertible}
+An operator $T\in\Lin(X,Y)$ is \emph{invertible} if there is $S\in\Lin(Y,X)$
+with $ST=I_X$ and $TS=I_Y$.
+\end{definition}
 
-The requirement that the inverse be bounded is not automatic: the
-diagonal operator $D$ with $\lambda_k=\frac1k$ on $\ell^2$ is injective
-(if $\frac1kx_k=0$ for all $k$, then $x=0$), and its inverse on the range
-$\Ran D$ multiplies the $k$-th coordinate by $k$. This inverse is
-unbounded: $De_k=\frac1ke_k$, so $D^{-1}(\frac1ke_k)=e_k$, a vector of
-norm $1$ that is the image of a vector of norm $\frac1k$. So $D$ is a bounded
-bijection from $\ell^2$ onto $\Ran D$ that is not an invertible element of
-$\Lin(\ell^2,\Ran D)$. (When $X$ and
-$Y$ are Banach spaces, a bounded bijection
-always has a bounded inverse: this is the bounded inverse theorem of
-\cref{ch:completeness-consequences}.)
+Then $T$ is injective (if $Tx=0$, then $x=STx=0$) and onto (every $y\in Y$ is
+$T(Sy)$). So $T$ is a bijection, and $S$ is the inverse map $T^{-1}$; in
+particular $S$ is unique.
+
+The definition asks that the inverse be bounded. This is not automatic.
+
+\begin{example}[A bounded bijection with an unbounded inverse]
+\label{operators:ex:unbounded-inverse}
+Let $D$ be the diagonal operator with $\lambda_k=\frac1k$ on $\ell^2$, that is
+$Dx=(x_1,\frac12x_2,\frac13x_3,\dots)$. It is injective: if $\frac1kx_k=0$ for
+all $k$, then $x=0$. So $D$ is a bounded bijection from $\ell^2$ onto its range
+$\Ran D$.
+
+The inverse $D^{-1}\colon\Ran D\to\ell^2$ multiplies the $k$-th coordinate by
+$k$. Since $D^{-1}e_k=ke_k$, we have $\norm{D^{-1}e_k}_2=k\norm{e_k}_2$ for
+every $k$, and $D^{-1}$ is unbounded. So $D$ is not an invertible element of
+$\Lin(\ell^2,\Ran D)$.
+\end{example}
+
+When $X$ and $Y$ are Banach spaces, a bounded bijection always has a bounded
+inverse: this is the bounded inverse theorem of
+\cref{ch:completeness-consequences}. (In the example, $\Ran D$ is not complete.)
+
+\paragraph{Solving $x-Ax=y$ by iteration.} Let $A\in\Lin(X)$, and let $y\in X$
+be given. The equation $x-Ax=y$ also reads $x=y+Ax$. Replace $x$ on the right
+side by $y+Ax$, again and again:
+\[
+  x=y+Ax=y+Ay+A^2x=y+Ay+A^2y+A^3x=\cdots
+\]
+If the last term $A^nx$ becomes small, we expect $x=\sum_{n\ge0}A^ny$. The
+following theorem says when this is right.
 
 \begin{theorem}[Neumann series]
 \label{operators:thm:neumann}
@@ -502,33 +773,64 @@ for instance with $\norm A<1$. Then $I-A$ is invertible, and
 \end{theorem}
 
 \begin{proof}
-$\Lin(X)$ is a Banach space (\cref{operators:thm:LXY}), and the series
-$\sum_nA^n$ is absolutely convergent (if $\norm A<1$, then $\norm{A^n}\le
-\norm A^n$, a geometric series). By the series criterion
-(\cref{normed-spaces:thm:series}) it converges to some $S\in\Lin(X)$ with
-$\norm S\le\sum_n\norm{A^n}$. Let $S_N=\sum_{n=0}^NA^n$. The sum
-telescopes:
+\emph{Step 1: the series converges.} $\Lin(X)$ is a Banach space
+(\cref{operators:thm:LXY}), and the series $\sum_nA^n$ is absolutely convergent
+by hypothesis. (If $\norm A<1$, then $\norm{A^n}\le\norm A^n$, and
+$\sum_n\norm A^n=\frac1{1-\norm A}$ is a geometric series.) Therefore, by the
+series criterion (\cref{normed-spaces:thm:series}), $\sum_nA^n$ converges to
+some $S\in\Lin(X)$ with $\norm S\le\sum_n\norm{A^n}$.
+
+\emph{Step 2: the partial sums are almost an inverse.} Let
+$S_N=\sum_{n=0}^NA^n$. The product telescopes:
 \[
   (I-A)S_N=\sum_{n=0}^NA^n-\sum_{n=0}^NA^{n+1}=I-A^{N+1},
 \]
 and in the same way $S_N(I-A)=I-A^{N+1}$.
-As $N\to\infty$, $S_N\to S$ and $A^{N+1}\to0$ in norm (the terms
-$\norm{A^n}$ of a convergent series tend to $0$). Multiplication by the
-fixed operator $I-A$ is continuous on $\Lin(X)$, since
-$\norm{(I-A)S_N-(I-A)S}\le\norm{I-A}\norm{S_N-S}$
-(\cref{operators:prop:submult}), and likewise on the right; therefore
-$(I-A)S_N\to(I-A)S$ and $S_N(I-A)\to S(I-A)$. Passing to the limit in the
-telescoped identity gives $(I-A)S=S(I-A)=I$.
+
+\emph{Step 3: the limit.} As $N\to\infty$, $S_N\to S$ in norm, and $A^{N+1}\to0$
+in norm, because the terms $\norm{A^n}$ of a convergent series tend to $0$. By
+\cref{operators:prop:submult},
+\[
+  \norm{(I-A)S_N-(I-A)S}\le\norm{I-A}\norm{S_N-S}\to0 ,
+\]
+so $(I-A)S_N\to(I-A)S$, and likewise $S_N(I-A)\to S(I-A)$. Passing to the limit
+in the identities of Step~2 gives $(I-A)S=S(I-A)=I$.
 \end{proof}
+
+\begin{example}[Two matrices]
+\label{operators:ex:neumann-matrices}
+(a) On $(\R^2,\norm\cdot_\infty)$ let
+$A=\begin{bmatrix}0&\frac12\\\frac14&0\end{bmatrix}$. The row sums are $\frac12$
+and $\frac14$, so $\norm A=\frac12<1$. As $A^2=\frac18I$, the even powers are
+$A^{2j}=8^{-j}I$ and the odd ones $A^{2j+1}=8^{-j}A$. Therefore
+\[
+  \sum_{n=0}^\infty A^n=\Bigl(\sum_{j=0}^\infty8^{-j}\Bigr)(I+A)
+  =\frac87\begin{bmatrix}1&\frac12\\\frac14&1\end{bmatrix}
+  =\begin{bmatrix}\frac87&\frac47\\\frac27&\frac87\end{bmatrix} .
+\]
+Multiplying, $\begin{bmatrix}1&-\frac12\\-\frac14&1\end{bmatrix}
+\begin{bmatrix}\frac87&\frac47\\\frac27&\frac87\end{bmatrix}
+=\begin{bmatrix}1&0\\0&1\end{bmatrix}$: the sum is indeed $(I-A)^{-1}$. Its norm
+is the row sum $\frac87+\frac47=\frac{12}7\approx1.71$, below the bound
+$\frac1{1-\frac12}=2$ of the theorem.
+
+(b) Let $B=\begin{bmatrix}0&5\\0&0\end{bmatrix}$. Here $\norm B=5$, but $B^2=0$,
+so the series $\sum_nB^n=I+B$ has only two non-zero terms. The theorem applies,
+since $\sum_n\norm{B^n}=1+5<\infty$, and $(I-B)^{-1}=I+B$. So the condition
+$\norm A<1$ is sufficient, not necessary.
+\end{example}
 
 \begin{intuition}
 For a number $a$ with $\abs a<1$, $\frac1{1-a}=1+a+a^2+\cdots$. The
 theorem says that the same formula inverts $I-A$ when the operator $A$ is
-small. The condition $\norm A<1$ cannot be relaxed to $\norm A\le1$: for
-$A=I$, of norm $1$, the operator $I-A=0$ is not invertible. But
-$\norm A<1$ is not necessary either; what the proof uses is only
-$\sum_n\norm{A^n}<\infty$, and \cref{operators:ex:volterra} is a case where
-$\norm A$ is large while the powers $A^n$ decay fast.
+small.
+
+The condition $\norm A<1$ cannot be relaxed to $\norm A\le1$: for $A=I$, of norm
+$1$, the operator $I-A=0$ is not invertible (if $X\ne\{0\}$).
+
+What the proof uses is only $\sum_n\norm{A^n}<\infty$.
+\Cref{operators:ex:volterra} is a case where $\norm A$ is large while the powers
+$A^n$ decay fast.
 \end{intuition}
 
 \begin{pitfall}[The Neumann series needs a complete space]
@@ -558,24 +860,31 @@ invertible operators.
 
 \begin{proof}
 As $T^{-1}T=I\ne0$, we have $T^{-1}\ne0$, so the bound
-$\norm{T^{-1}}^{-1}$ is a positive number. Write $S=T-(T-S)=T(I-A)$ with $A=T^{-1}(T-S)\in\Lin(X)$, of norm
-$\norm A\le\norm{T^{-1}}\norm{S-T}<1$. By the Neumann series $I-A$ is
-invertible, hence so is $S$, with $S^{-1}=(I-A)^{-1}T^{-1}$. Then
+$\norm{T^{-1}}^{-1}$ is a positive number.
+
+\emph{$S$ is invertible.} We take $T$ out as a factor:
+$S=T-(T-S)=T(I-A)$ with $A=T^{-1}(T-S)\in\Lin(X)$. By hypothesis
+\[
+  \norm A\le\norm{T^{-1}}\norm{S-T}<1 .
+\]
+By the Neumann series, $I-A$ is invertible. Therefore $S=T(I-A)$ is invertible,
+with $S^{-1}=(I-A)^{-1}T^{-1}$.
+
+\emph{The bound.} We have
 \[
   S^{-1}-T^{-1}=\bigl((I-A)^{-1}-I\bigr)T^{-1}
   =\Bigl(\sum_{n\ge1}A^n\Bigr)T^{-1} .
 \]
 By the series criterion and the geometric series,
 $\bigl\|\sum_{n\ge1}A^n\bigr\|\le\sum_{n\ge1}\norm A^n
-=\frac{\norm A}{1-\norm A}$; hence
+=\frac{\norm A}{1-\norm A}$. Write $\rho=\norm{T^{-1}}\norm{S-T}$, so that
+$\norm A\le\rho<1$. The function $t\mapsto\frac t{1-t}$ is increasing on
+$[0,1)$; hence
 \[
   \norm{S^{-1}-T^{-1}}\le\frac{\norm A}{1-\norm A}\norm{T^{-1}}
-  \le\frac{\norm{T^{-1}}\norm{S-T}}{1-\norm{T^{-1}}\norm{S-T}}
-  \norm{T^{-1}},
+  \le\frac\rho{1-\rho}\norm{T^{-1}} ,
 \]
-where the second inequality uses $\norm A\le\norm{T^{-1}}\norm{S-T}<1$ and
-the fact that $t\mapsto\frac t{1-t}$ is increasing on $[0,1)$. This is
-the bound stated.
+which is the bound stated.
 
 \emph{Open set and continuity.} The first part says
 that the ball $\ball T{\norm{T^{-1}}^{-1}}$ of $\Lin(X,Y)$ consists of
@@ -585,6 +894,13 @@ $S^{-1}\to T^{-1}$ in $\Lin(Y,X)$. (These two facts also hold for $X=\{0\}$,
 where $\Lin(X,Y)$ has a single element.)
 \end{proof}
 
+The simplest case shows that the radius cannot be larger. On $X=Y=\R$, an
+operator is the multiplication by a number. For $T=2$, $T^{-1}=\frac12$ and
+$\norm{T^{-1}}^{-1}=2$: the corollary says that every $S$ with $\abs{S-2}<2$,
+that is $0<S<4$, is invertible. The number $S=0$, at distance exactly $2$ from
+$T$, is not. For $S=1$ the bound is $\frac{\frac14\cdot1}{1-\frac12}=\frac12$,
+and $\abs{S^{-1}-T^{-1}}=1-\frac12$ is equal to it.
+
 \begin{example}[A Volterra integral equation]
 \label{operators:ex:volterra}
 For $g\in\Cont[0,1]$ and $\lambda\in\K$, consider the equation
@@ -592,12 +908,16 @@ For $g\in\Cont[0,1]$ and $\lambda\in\K$, consider the equation
   f(s)-\lambda\int_0^sf(t)\,dt=g(s),\qquad s\in[0,1],
 \]
 that is $(I-\lambda V)f=g$, where $V$ is the Volterra operator of
-\cref{operators:ex:integral} on $[0,1]$, of norm $1-0=1$. Here
-$\norm{\lambda V}=\abs\lambda$, which may
-exceed $1$; but $\norm{V^n}\le\frac1{n!}$. To see this, we prove by
-induction on $n$ that
-$\abs{(V^nf)(s)}\le\frac{s^n}{n!}\norm f_\infty$ for all $s\in[0,1]$. For
-$n=0$ the inequality reads $\abs{f(s)}\le\norm f_\infty$. If the
+\cref{operators:ex:volterra-operator} on $[0,1]$, of norm $1$. So
+$\norm{\lambda V}=\abs\lambda$, which may exceed $1$. But the powers of $V$
+decrease fast.
+
+\emph{Step 1: $\norm{V^n}\le\frac1{n!}$.} We prove by induction on $n$ that
+\[
+  \abs{(V^nf)(s)}\le\frac{s^n}{n!}\norm f_\infty
+  \qquad\text{for all $s\in[0,1]$.}
+\]
+For $n=0$ the inequality reads $\abs{f(s)}\le\norm f_\infty$. If the
 inequality holds for $n$, then
 \[
   \abs{(V^{n+1}f)(s)}=\Bigl|\int_0^s(V^nf)(t)\,dt\Bigr|
@@ -607,25 +927,34 @@ inequality holds for $n$, then
 Taking the maximum over $s\in[0,1]$ gives
 $\norm{V^nf}_\infty\le\frac1{n!}\norm f_\infty$, that is
 $\norm{V^n}\le\frac1{n!}$.
-So $\sum_n\norm{(\lambda V)^n}=\sum_n\abs\lambda^n\norm{V^n}\le
-\sum_n\frac{\abs\lambda^n}{n!}=e^{\abs\lambda}$. By the Neumann series the
-equation has a unique solution for every $g$ and every $\lambda$, with
-$f=(I-\lambda V)^{-1}g$ and
-$\norm f_\infty\le e^{\abs\lambda}\norm g_\infty$. For $g=\ind$ (the
-constant $1$), $((\lambda V)^n\ind)(s)=\frac{(\lambda s)^n}{n!}$ (by induction:
-$\lambda\int_0^s\frac{(\lambda t)^n}{n!}\,dt=\frac{(\lambda s)^{n+1}}{(n+1)!}$),
-and the solution
-is $f(s)=\sum_n\frac{(\lambda s)^n}{n!}=e^{\lambda s}$. As a check,
-$e^{\lambda s}-\lambda\int_0^se^{\lambda t}\,dt=e^{\lambda s}-(e^{\lambda s}-1)
-=1$. \Cref{operators:fig:volterra} shows the partial sums of this Neumann
-series for $\lambda=3$.
+
+\emph{Step 2: the Neumann series.} By Step~1,
+\[
+  \sum_{n\ge0}\norm{(\lambda V)^n}=\sum_{n\ge0}\abs\lambda^n\norm{V^n}
+  \le\sum_{n\ge0}\frac{\abs\lambda^n}{n!}=e^{\abs\lambda} .
+\]
+Therefore, by \cref{operators:thm:neumann}, $I-\lambda V$ is invertible: for
+every $g$ and every $\lambda$ the equation has exactly one solution
+$f=(I-\lambda V)^{-1}g$, and $\norm f_\infty\le e^{\abs\lambda}\norm g_\infty$.
+
+\emph{Step 3: the case $g=\ind$.} By induction,
+$((\lambda V)^n\ind)(s)=\frac{(\lambda s)^n}{n!}$: this is $1$ for $n=0$, and
+$\lambda\int_0^s\frac{(\lambda t)^n}{n!}\,dt
+=\frac{(\lambda s)^{n+1}}{(n+1)!}$. So the solution is
+\[
+  f(s)=\sum_{n\ge0}\frac{(\lambda s)^n}{n!}=e^{\lambda s} .
+\]
+As a check, $e^{\lambda s}-\lambda\int_0^se^{\lambda t}\,dt
+=e^{\lambda s}-(e^{\lambda s}-1)=1$.
 \end{example}
 
-\input{figures/ch02-volterra}
-\begin{figure}[ht]
+\figureintro{\Cref{operators:fig:volterra} shows the partial sums of this
+Neumann series for $\lambda=3$.}
+\input{figures/ch02-volterra}%
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=9cm, height=6cm, axis lines=left, xmin=0, xmax=1.02,
+\begin{axis}[width=9cm, height=5.2cm, axis lines=left, xmin=0, xmax=1.02,
   ymin=0, ymax=21, xtick={0,0.25,0.5,0.75,1}, ytick={0,5,10,15,20},
   xlabel={$s$}, samples=100, domain=0:1, legend style={draw=none,
   font=\small, at={(0.03,0.97)}, anchor=north west}, legend cell align=left]
@@ -638,15 +967,21 @@ series for $\lambda=3$.
 \end{axis}
 \end{tikzpicture}
 \caption{The Neumann series of \cref{operators:ex:volterra} for $\lambda=3$
-and $g=\ind$: the partial sums $s\mapsto\sum_{n\le N}((\lambda V)^n\ind)(s)
-=\sum_{n\le N}\frac{(3s)^n}{n!}$ for $N=1,2,4$, and the solution $e^{3s}$ (dashed), all
-plotted from these formulas. Here $\norm{\lambda V}=3>1$, yet the series
-converges, because $\norm{(\lambda V)^n}\le\frac{3^n}{n!}$. The partial sum
-for $N=8$ would hardly be distinguishable from $e^{3s}$ at this scale (the gap
-at $s=1$ is $e^3-\sum_{n\le8}\frac{3^n}{n!}\approx\volterragap$, computed by
-\texttt{tools/volterra\_gap.py}).}
+and $g=\ind$: the partial sums $s\mapsto\sum_{n\le N}\frac{(3s)^n}{n!}$ for
+$N=1,2,4$ (orange, the darkest for $N=4$) and the solution $e^{3s}$ (blue,
+dashed).}
 \label{operators:fig:volterra}
 \end{figure}
+
+Here $\norm{\lambda V}=3>1$, yet the series converges, because
+$\norm{(\lambda V)^n}\le\frac{3^n}{n!}$. The partial sum for $N=8$ would hardly be
+distinguishable from $e^{3s}$ at this scale: the gap at $s=1$ is
+$e^3-\sum_{n\le8}\frac{3^n}{n!}\approx\volterragap$ (computed by
+\texttt{tools/volterra\_gap.py}).
+
+\paragraph{The exponential.} The Neumann series is the geometric series with an
+operator in place of a number. The exponential series can be treated in the same
+way; it solves linear differential equations.
 
 For $A\in\Lin(X)$, $X$ a Banach space, the series $\sum_{n\ge0}\frac{A^n}{n!}$
 is absolutely convergent, since $\norm{A^n/n!}\le\norm A^n/n!$
@@ -674,42 +1009,92 @@ Let $A,B\in\Lin(X)$, $X$ a Banach space.
 \end{proposition}
 
 \begin{proof}
-(i) Let $a_j=A^j/j!$ and $b_k=B^k/k!$, with $\norm{a_j}\le\alpha_j=\norm
-A^j/j!$ and $\norm{b_k}\le\beta_k=\norm B^k/k!$. Since $AB=BA$, the binomial
-formula holds, so $\sum_{j+k=n}a_jb_k=\frac{(A+B)^n}{n!}$. Let
-$P_N=\bigl(\sum_{j\le N}a_j\bigr)\bigl(\sum_{k\le N}b_k\bigr)$ and
-$Q_N=\sum_{n\le N}\frac{(A+B)^n}{n!}=\sum_{j+k\le N}a_jb_k$.
-As multiplication is
-continuous on $\Lin(X)$ (\cref{operators:prop:submult}), $P_N\to e^Ae^B$, and
-$Q_N\to e^{A+B}$. Expanding the product,
-$P_N=\sum_{j\le N,\,k\le N}a_jb_k$, and every pair $(j,k)$ with $j+k\le N$
-has $j\le N$ and $k\le N$; so the difference $P_N-Q_N$ is the sum of the
-$a_jb_k$ with $j,k\le N<j+k$. Therefore
-\begin{align*}
-  \norm{P_N-Q_N}\le\sum_{j,k\le N<j+k}\alpha_j\beta_k
-  &=\sum_{j\le N,\,k\le N}\alpha_j\beta_k-\sum_{j+k\le N}\alpha_j\beta_k\\
-  &=\Bigl(\sum_{j\le N}\alpha_j\Bigr)\Bigl(\sum_{k\le N}\beta_k\Bigr)
-   -\sum_{n\le N}\frac{(\norm A+\norm B)^n}{n!} ,
-\end{align*}
-where the last step uses the binomial formula for the real numbers
-$\norm A$ and $\norm B$:
-$\sum_{j+k=n}\alpha_j\beta_k=\sum_{j+k=n}\frac{\norm A^j\norm B^k}{j!\,k!}
-=\frac{(\norm A+\norm B)^n}{n!}$. As $N\to\infty$, the right side
-tends to $e^{\norm A}e^{\norm B}-e^{\norm A+\norm B}=0$; hence
-$e^Ae^B-e^{A+B}=\lim_N(P_N-Q_N)=0$. With $B=-A$, which commutes with $A$,
-$e^Ae^{-A}=e^0=I=e^{-A}e^A$.
+(i) The idea is to compare the product of two partial sums with a partial sum of
+the series of $e^{A+B}$: both are sums of the same products, over a square and
+over a triangle of indices.
 
-(ii) The operators $tA$ and $hA$ commute, so by (i),
-$e^{(t+h)A}-e^{tA}=e^{tA}e^{hA}-e^{tA}=e^{tA}(e^{hA}-I)$. From the series
+\emph{Step 1: two finite sums.} Let $a_j=\frac{A^j}{j!}$ and
+$b_k=\frac{B^k}{k!}$. Since $AB=BA$, the binomial formula holds:
+\[
+  \frac{(A+B)^n}{n!}=\frac1{n!}\sum_{j+k=n}\frac{n!}{j!\,k!}A^jB^k
+  =\sum_{j+k=n}a_jb_k .
+\]
+Let
+\[
+  P_N=\Bigl(\sum_{j\le N}a_j\Bigr)\Bigl(\sum_{k\le N}b_k\Bigr)
+  =\sum_{j\le N,\,k\le N}a_jb_k
+  \quad\text{and}\quad
+  Q_N=\sum_{n\le N}\frac{(A+B)^n}{n!}=\sum_{j+k\le N}a_jb_k .
+\]
+As $N\to\infty$, $Q_N\to e^{A+B}$, and $P_N\to e^Ae^B$ because multiplication is
+continuous on $\Lin(X)$ (\cref{operators:prop:submult}).
+
+\figureintro{\emph{Step 2: the difference.} Every pair $(j,k)$ with $j+k\le N$
+has $j\le N$ and $k\le N$. So $P_N-Q_N$ is the sum of the $a_jb_k$ over the
+pairs with $j,k\le N$ and $j+k>N$ (\cref{operators:fig:square-triangle}).}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \draw[->] (-0.6,0) -- (5.4,0) node[right] {$j$};
+  \draw[->] (0,-0.6) -- (0,5.2) node[above] {$k$};
+  \fill[bookaccent!12] (-0.35,-0.35) -- (4.6,-0.35) -- (-0.35,4.6) -- cycle;
+  \draw[bookaccent] (4.6,-0.35) -- (-0.35,4.6);
+  \foreach \j in {0,...,4} \foreach \k in {0,...,4} {
+    \pgfmathtruncatemacro\s{\j+\k}
+    \ifnum\s<5 \fill[bookaccent] (\j,\k) circle (3pt);
+    \else \draw[thick, bookpitfall, fill=white] (\j,\k) circle (3pt);\fi}
+  \node[below] at (4,-0.35) {$N$};
+  \node[left] at (-0.35,4) {$N$};
+\end{tikzpicture}
+\caption{The pairs $(j,k)$ for $N=4$. The sum $P_N$ runs over all the points of
+the square, $Q_N$ over the blue points, where $j+k\le4$. The difference
+$P_N-Q_N$ runs over the red circles, where $j+k>4$.}
+\label{operators:fig:square-triangle}
+\end{figure}
+
+We bound this sum with the norms. Let $\alpha_j=\frac{\norm A^j}{j!}$ and
+$\beta_k=\frac{\norm B^k}{k!}$, so that $\norm{a_jb_k}\le\alpha_j\beta_k$.
+Therefore
+\[
+  \norm{P_N-Q_N}
+  \le\sum_{\substack{j,k\le N\\j+k>N}}\alpha_j\beta_k
+  =\sum_{j\le N,\,k\le N}\alpha_j\beta_k-\sum_{j+k\le N}\alpha_j\beta_k .
+\]
+
+\emph{Step 3: the same computation with numbers.} The binomial formula for the
+real numbers $\norm A$ and $\norm B$ gives
+$\sum_{j+k=n}\alpha_j\beta_k=\frac{(\norm A+\norm B)^n}{n!}$, so the bound of
+Step~2 is
+\[
+  \norm{P_N-Q_N}\le
+  \Bigl(\sum_{j\le N}\frac{\norm A^j}{j!}\Bigr)
+  \Bigl(\sum_{k\le N}\frac{\norm B^k}{k!}\Bigr)
+  -\sum_{n\le N}\frac{(\norm A+\norm B)^n}{n!} .
+\]
+As $N\to\infty$, the right side tends to
+$e^{\norm A}e^{\norm B}-e^{\norm A+\norm B}=0$. Hence
+$e^Ae^B-e^{A+B}=\lim_N(P_N-Q_N)=0$.
+
+\emph{The inverse.} With $B=-A$, which commutes with $A$,
+$e^Ae^{-A}=e^{A-A}=e^0=I$, and in the same way $e^{-A}e^A=I$.
+
+(ii) \emph{Reduction to $t=0$.} The operators $tA$ and $hA$ commute, so by (i),
+\[
+  e^{(t+h)A}-e^{tA}=e^{tA}e^{hA}-e^{tA}=e^{tA}(e^{hA}-I) .
+\]
+
+\emph{The derivative at $0$.} From the series
 $e^{hA}=I+hA+\sum_{n\ge2}\frac{h^nA^n}{n!}$, for $h\ne0$,
 \[
   \Bigl\|\frac{e^{hA}-I}h-A\Bigr\|
   =\Bigl\|\sum_{n\ge2}\frac{h^{n-1}A^n}{n!}\Bigr\|
   \le\abs h\norm A^2\sum_{n\ge2}\frac{(\abs h\norm A)^{n-2}}{n!}
-  \le\abs h\norm A^2e^{\abs h\norm A}
+  \le\abs h\norm A^2e^{\abs h\norm A} ,
 \]
-where the last inequality uses $\frac1{n!}\le\frac1{(n-2)!}$; the right
-side tends to $0$ as $h\to0$. Therefore
+where the last inequality uses $\frac1{n!}\le\frac1{(n-2)!}$. The right
+side tends to $0$ as $h\to0$.
+
+\emph{The derivative at $t$.} Therefore
 \[
   \Bigl\|\frac{e^{(t+h)A}-e^{tA}}h-e^{tA}A\Bigr\|
   =\Bigl\|e^{tA}\Bigl(\frac{e^{hA}-I}h-A\Bigr)\Bigr\|
@@ -717,11 +1102,69 @@ side tends to $0$ as $h\to0$. Therefore
 \]
 Moreover $e^{tA}A=Ae^{tA}$: $A$ commutes with each partial sum
 $\sum_{n\le N}\frac{t^nA^n}{n!}$, and multiplication by $A$ on either side
-is continuous on $\Lin(X)$. Finally, let $x(t)=e^{tA}x_0$. Then
-$\bigl\|\frac1h(x(t+h)-x(t))-Ae^{tA}x_0\bigr\|\le
-\bigl\|\frac1h(e^{(t+h)A}-e^{tA})-Ae^{tA}\bigr\|\norm{x_0}\to0$, that is
-$x'(t)=Ax(t)$; and $x(0)=e^{0}x_0=Ix_0=x_0$.
+is continuous on $\Lin(X)$.
+
+\emph{The differential equation.} Let $x(t)=e^{tA}x_0$. Then
+\[
+  \Bigl\|\frac{x(t+h)-x(t)}h-Ae^{tA}x_0\Bigr\|\le
+  \Bigl\|\frac{e^{(t+h)A}-e^{tA}}h-Ae^{tA}\Bigr\|\norm{x_0}\to0 ,
+\]
+that is $x'(t)=Ax(t)$; and $x(0)=e^{0}x_0=Ix_0=x_0$.
 \end{proof}
+
+\begin{example}[Three exponentials]
+\label{operators:ex:exponentials}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Nilpotent.} For $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$, $A^2=0$,
+        so the series stops:
+        $e^{tA}=I+tA=\begin{bmatrix}1&t\\0&1\end{bmatrix}$.
+  \item \emph{Diagonal.} For the diagonal operator $D$ on $\ell^p$ with a
+  bounded
+        sequence $(\lambda_k)$, $D^n$ is diagonal with entries $\lambda_k^n$.
+        The $k$-th coordinate of $e^{tD}x$ is
+        $\sum_n\frac{t^n\lambda_k^n}{n!}x_k=e^{t\lambda_k}x_k$, so $e^{tD}$ is
+        the diagonal operator with entries $e^{t\lambda_k}$. Each coordinate
+        satisfies its own equation $x_k'=\lambda_kx_k$.
+  \item \emph{Rotations.} Let $A=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$. Then
+        $A^2=-I$, so $A^{2j}=(-1)^jI$ and $A^{2j+1}=(-1)^jA$. Separating the
+        even and the odd powers,
+        \[
+          e^{tA}=\Bigl(\sum_{j\ge0}\frac{(-1)^jt^{2j}}{(2j)!}\Bigr)I
+          +\Bigl(\sum_{j\ge0}\frac{(-1)^jt^{2j+1}}{(2j+1)!}\Bigr)A
+          =\begin{bmatrix}\cos t&-\sin t\\\sin t&\cos t\end{bmatrix} .
+        \]
+\end{enumerate}
+
+\begin{keeptogether}
+In (c), the solution of $x'=Ax$ with $x(0)=(1,0)$ is $x(t)=(\cos t,\sin t)$. The
+velocity $Ax(t)$ is $x(t)$ turned by a right angle, and the point moves on the
+unit circle (\cref{operators:fig:rotation}).
+
+\centering
+\begin{tikzpicture}[scale=1.65]
+  \draw[->] (-1.3,0) -- (1.55,0) node[right] {$x_1$};
+  \draw[->] (0,-1.2) -- (0,1.5) node[above] {$x_2$};
+  \draw[thick, bookaccent] (0,0) circle (1);
+  \draw[->, thick] (0,0) -- (1,0);
+  \draw[->, thick] (0,0) -- (0.5,0.8660);
+  \draw[->, thick, bookexample] (1,0) -- (1,0.8);
+  \draw[->, thick, bookexample] (0.5,0.8660) -- (-0.1928,1.2660);
+  \draw (0.28,0) arc (0:60:0.28);
+  \node[font=\footnotesize] at (0.38,0.2) {$t$};
+  \node[below right=-1pt, font=\footnotesize] at (1,0) {$x(0)$};
+  \node[right=3pt, font=\footnotesize] at (0.5,0.8660) {$x(t)$};
+  \node[bookexample, above left=-2pt, font=\footnotesize] at (-0.1928,1.2660)
+    {$Ax(t)$};
+  \node[bookexample, right, font=\footnotesize] at (1,0.7) {$Ax(0)$};
+\end{tikzpicture}
+\captionof{figure}{The solution $x(t)=e^{tA}(1,0)=(\cos t,\sin t)$ of $x'=Ax$
+for the matrix $A$ of (c), drawn at the times $0$ and $t=\frac\pi3$. It runs on
+the unit circle (blue). The velocities $Ax$ (orange, drawn at $0.8$ of their
+length) are orthogonal to $x$.}
+\label{operators:fig:rotation}
+\end{keeptogether}
+\end{example}
 
 When $AB\ne BA$, the operators $e^{A+B}$ and $e^Ae^B$ can be different
 (\cref{operators:exr:exp}).
@@ -731,31 +1174,95 @@ When $AB\ne BA$, the operators $e^{A+B}$ and $e^Ae^B$ can be different
 \label{operators:sec:isomorphisms}
 % =====================================================================
 
+When can two normed spaces be regarded as the same space? As vector spaces, if
+there is a linear bijection between them. For convergence too, if this bijection
+and its inverse are continuous; and for the lengths too, if the bijection keeps
+the norm of every vector.
+
 \begin{definition}[Isomorphism, isometry]
 \label{operators:def:isomorphism}
-An \emph{isomorphism} of normed spaces is an invertible $T\in\Lin(X,Y)$;
-equivalently, a linear bijection $T\colon X\to Y$ for which there are
-constants $0<c\le C$ with $c\norm x\le\norm{Tx}\le C\norm x$ for all $x\in X$.
-An \emph{isometry} is a linear map $T\colon X\to Y$ with $\norm{Tx}=
-\norm x$ for all $x\in X$.
+An \emph{isomorphism} of normed spaces is an invertible $T\in\Lin(X,Y)$; if
+there is one, $X$ and $Y$ are \emph{isomorphic}.
+
+An \emph{isometry} is a linear map $T\colon X\to Y$ with $\norm{Tx}=\norm x$ for
+all $x\in X$. It need not be onto; an \emph{isometric isomorphism} is an
+isometry onto $Y$.
 \end{definition}
 
-The equivalence holds for the following reason. The upper bound
-$\norm{Tx}\le C\norm x$ says that $T$ is bounded. For a linear bijection
-$T$, every $y\in Y$ is $y=Tx$ with $x=T^{-1}y$, so the inequality
-$\norm{T^{-1}y}\le\frac1c\norm y$ for all $y\in Y$ (boundedness of
-$T^{-1}$) is the inequality $\norm x\le\frac1c\norm{Tx}$ for all $x\in X$,
-that is, the lower bound $c\norm x\le\norm{Tx}$. Two norms on the same space
-are equivalent exactly when the identity is an isomorphism between them.
-An isometry is injective; an isometry onto $Y$ is an isomorphism with
-inverse an isometry. For example $c$ and $c_0$ are isomorphic
-(\cref{normed-spaces:exr:c-closed}), and $R$ is an isometry of $\ell^p$
-onto the closed subspace $\{x:x_1=0\}$.
+\begin{proposition}[Isomorphisms by two inequalities]
+\label{operators:prop:isomorphism}
+A linear bijection $T\colon X\to Y$ is an isomorphism if and only if there are
+constants $0<c\le C$ with
+\[
+  c\norm x\le\norm{Tx}\le C\norm x\qquad\text{for all $x\in X$.}
+\]
+\end{proposition}
+
+\begin{proof}
+The upper bound $\norm{Tx}\le C\norm x$ for some $C$ says that $T$ is bounded.
+
+The inverse $T^{-1}$ is bounded if and only if there is $c>0$ with
+$\norm{T^{-1}y}\le\frac1c\norm y$ for all $y\in Y$. Every $y\in Y$ is $y=Tx$
+with $x=T^{-1}y$, so this condition reads $\norm x\le\frac1c\norm{Tx}$ for all
+$x\in X$, which is the lower bound.
+
+If both bounds hold, $C$ can be increased so that $c\le C$.
+\end{proof}
+
+\begin{example}[Isomorphisms and isometries]
+\label{operators:ex:isomorphisms}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item On $(\R^2,\norm\cdot_2)$ let $T(x_1,x_2)=(2x_1,\frac12x_2)$. Then
+        $\norm{Tx}_2^2=4x_1^2+\frac14x_2^2$ lies between
+        $\frac14\norm x_2^2$ and $4\norm x_2^2$, so
+        $\frac12\norm x_2\le\norm{Tx}_2\le2\norm x_2$: an isomorphism, not an
+        isometry (\cref{operators:fig:isomorphism}).
+  \item Two norms on the same space are equivalent
+        (\cref{normed-spaces:def:equivalent}) exactly when the identity is an
+        isomorphism between the two normed spaces.
+  \item The sequence spaces $c$ and $c_0$ are isomorphic; the map of
+        \cref{normed-spaces:exr:c-closed} has the constants $\frac12$ and $2$.
+  \item The right shift $R$ is an isometry of $\ell^p$ into itself. It is not
+        onto $\ell^p$, but it is an isometric isomorphism onto the closed
+        subspace $\{x\in\ell^p:x_1=0\}$.
+\end{enumerate}
+An isometry is injective, since $\norm{Tx}=\norm x=0$ only for $x=0$; the
+inverse of an isometric isomorphism is an isometry.
+\end{example}
+
+\figureintro{\Cref{operators:fig:isomorphism} shows the two constants for the
+operator $T$ of (a).}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[dashed, gray] (0,0) circle (2);
+  \draw[->] (-2.5,0) -- (2.9,0) node[right] {$x_1$};
+  \draw[->] (0,-2.2) -- (0,2.5) node[above] {$x_2$};
+  \draw[thick, bookaccent] (0,0) circle (1);
+  \draw[thick, bookexample] (0,0) ellipse (2 and 0.5);
+  \draw[dashed, gray] (0,0) circle (0.5);
+  \node[bookaccent, font=\footnotesize] at (0.98,0.93) {$S$};
+  \node[bookexample, font=\footnotesize] at (1.62,-0.52) {$T(S)$};
+  \draw[gray, thin] (1.4142,1.4142) -- (1.85,1.75)
+    node[right, font=\footnotesize] {radius $C=2$};
+  \draw[gray, thin] (-0.3536,0.3536) -- (-1.75,1.75)
+    node[left, font=\footnotesize, fill=white, inner sep=1pt]
+    {radius $c=\frac12$};
+\end{tikzpicture}
+\caption{The unit circle $S$ (blue) and its image $T(S)$ (orange) for
+$T(x_1,x_2)=(2x_1,\frac12x_2)$. The inequalities
+$\frac12\norm x_2\le\norm{Tx}_2\le2\norm x_2$ say that $T(S)$ lies between the
+dashed circles of radius $\frac12$ and $2$.}
+\label{operators:fig:isomorphism}
+\end{figure}
+
+The lower bound alone is useful too, for operators that are not onto.
 
 \begin{definition}[Bounded below]
 \label{operators:def:below}
-$T\in\Lin(X,Y)$ is \emph{bounded below} if $\norm{Tx}\ge c\norm x$ for some
-$c>0$ and all $x$.
+$T\in\Lin(X,Y)$ is \emph{bounded below} if there is $c>0$ with
+$\norm{Tx}\ge c\norm x$ for all $x\in X$.
 \end{definition}
 
 \begin{proposition}[Kernel and range]
@@ -770,24 +1277,41 @@ Let $T\in\Lin(X,Y)$.
 \end{proposition}
 
 \begin{proof}
-(i) The preimage of the closed set $\{0\}$ under a continuous map is
-closed, and of a subspace under a linear map is a subspace.
+(i) The set $\{0\}$ is closed and $T$ is continuous, so the preimage
+$T^{-1}(\{0\})$ is closed. The kernel of a linear map is a subspace.
 
-(ii) $Tx=0$ gives $c\norm x\le0$, so $x=0$. Let $y_n=Tx_n\to y$ in $Y$.
-Then $\norm{x_n-x_m}\le\frac1c\norm{y_n-y_m}$, so $(x_n)$ is Cauchy and
-converges to some $x\in X$. By continuity $Tx=\lim Tx_n=y$, so $y\in\Ran T$.
-The inequalities $c\norm x\le\norm{Tx}\le\norm T\norm x$ show that $T$ is an
-isomorphism onto its range.
+(ii) \emph{Injective.} If $Tx=0$, then $c\norm x\le\norm{Tx}=0$, so $x=0$.
+
+\emph{Closed range.} Let $X$ be a Banach space, and let $y\in Y$ be the limit of
+a sequence $y_n=Tx_n$ of points of $\Ran T$. We look for $x$ with $Tx=y$. By the
+lower bound,
+\[
+  \norm{x_n-x_m}\le\frac1c\norm{Tx_n-Tx_m}=\frac1c\norm{y_n-y_m} .
+\]
+As $(y_n)$ converges, it is a Cauchy sequence; therefore $(x_n)$ is a Cauchy
+sequence, and $x_n\to x$ for some $x\in X$, because $X$ is complete. By
+continuity $Tx=\lim_nTx_n=y$, so $y\in\Ran T$. Hence $\Ran T$ is closed.
+
+\emph{Isomorphism.} $T$ is a linear bijection of $X$ onto $\Ran T$ with
+$c\norm x\le\norm{Tx}\le\norm T\norm x$; therefore, by
+\cref{operators:prop:isomorphism}, $T$ is an isomorphism onto its range.
 \end{proof}
 
-The range of an operator need not be closed: the diagonal operator $D$ with
-$\lambda_k=\frac1k$ on $\ell^2$ has a range containing $c_{00}$ (as
-$e_k=D(ke_k)$), hence dense in $\ell^2$
-(\cref{normed-spaces:cor:c00-dense}). But $\Ran D\ne\ell^2$: the sequence
-$(\frac1k)_k$ is in $\ell^2$, and $(\frac1k)_k=Dx$ would force $x_k=1$ for
-all $k$, a sequence that is not in $\ell^2$. A dense subspace different
-from the whole space is not closed. (This $D$ is injective but not bounded
-below: $\norm{De_k}_2=\frac1k\norm{e_k}_2$.)
+\begin{example}[A range that is not closed]
+\label{operators:ex:range-not-closed}
+Let $D$ be the diagonal operator with $\lambda_k=\frac1k$ on $\ell^2$, as in
+\cref{operators:ex:unbounded-inverse}.
+
+\emph{The range is dense.} It contains every $e_k=D(ke_k)$, hence $c_{00}$,
+which is dense in $\ell^2$ (\cref{normed-spaces:cor:c00-dense}).
+
+\emph{The range is not $\ell^2$.} The sequence $y=(\frac1k)_k$ is in $\ell^2$,
+and $y=Dx$ would force $x_k=1$ for all $k$, a sequence that is not in $\ell^2$.
+
+A dense subspace different from the whole space is not closed; therefore $\Ran
+D$ is not closed. By \cref{operators:prop:kernel-range}, $D$ is not bounded
+below, which can also be seen on $\norm{De_k}_2=\frac1k\norm{e_k}_2$.
+\end{example}
 
 \begin{pitfall}[Bounded below without completeness]
 In \cref{operators:prop:kernel-range}~(ii) the completeness of $X$ cannot
@@ -810,17 +1334,52 @@ If $\phi$ is continuous, its kernel is closed by
 \cref{operators:prop:kernel-range}.
 
 Conversely, let $\Ker\phi$ be closed. If $\phi=0$, it is continuous. Let
-$\phi\ne0$, and choose $x_0$ with $\phi(x_0)=1$. Since $x_0\notin
-\Ker\phi$, which is closed, there is $r>0$ with
-$\ball{x_0}r\cap\Ker\phi=\varnothing$. We claim that $\abs{\phi(y)}<1$ for
-$\norm y<r$. Otherwise some $y$ with $\norm y<r$ has $\abs{\phi(y)}\ge1$;
-then $z=x_0-\frac{y}{\phi(y)}$ has $\phi(z)=1-1=0$ and
-$\norm{z-x_0}=\frac{\norm y}{\abs{\phi(y)}}<r$, so $z\in\ball{x_0}r\cap
-\Ker\phi$, a contradiction. Now let $y\ne0$. For
-$0<t<r/\norm y$, the claim applied to $ty$ gives
-$t\abs{\phi(y)}<1$; letting $t\to r/\norm y$ yields $\abs{\phi(y)}\le
-\frac1r\norm y$. So $\phi$ is bounded.
+$\phi\ne0$, and choose $x_0$ with $\phi(x_0)=1$ (take a vector where $\phi$ is
+not $0$, and divide it by the value of $\phi$). Since $x_0\notin\Ker\phi$, which
+is closed, there is $r>0$ with $\ball{x_0}r\cap\Ker\phi=\varnothing$.
+
+\emph{Claim: $\abs{\phi(y)}<1$ for $\norm y<r$.} Otherwise some $y$ with
+$\norm y<r$ has $\abs{\phi(y)}\ge1$. Let $z=x_0-\frac{y}{\phi(y)}$. Then
+\[
+  \phi(z)=1-\frac{\phi(y)}{\phi(y)}=0
+  \qquad\text{and}\qquad
+  \norm{z-x_0}=\frac{\norm y}{\abs{\phi(y)}}<r ,
+\]
+so $z\in\ball{x_0}r\cap\Ker\phi$, a contradiction.
+
+\emph{Conclusion.} Let $y\ne0$. For $0<t<r/\norm y$, the claim applied to $ty$
+gives $t\abs{\phi(y)}<1$; letting $t\to r/\norm y$ yields
+$\abs{\phi(y)}\le\frac1r\norm y$. Therefore $\phi$ is bounded, that is
+continuous.
 \end{proof}
+
+\figureintro{\Cref{operators:fig:functional-kernel} shows the claim of the proof
+for a functional on the plane.}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % phi(x) = (x1+2 x2)/4; the lines phi=0 and phi=1 are at distance 4/sqrt5
+  \fill[bookaccent!12] (0,0) circle (1.78885);
+  \draw[thick, bookaccent] (0,0) circle (1.78885);
+  \draw[thick, gray, dashed] (1.4,1.3) circle (1.78885);
+  \draw[thick, bookpitfall] (-4.2,2.1) -- (4.2,-2.1);
+  \draw[thick, bookexample] (-2.4,3.2) -- (4.6,-0.3);
+  \draw[thick, bookexample] (-4.2,0.1) -- (1.4,-2.7);
+  \node[bookpitfall, above right=-1pt] at (3.3,-1.65) {$\Ker\phi$};
+  \node[bookexample, above right=-1pt] at (3.9,0.05) {$\phi=1$};
+  \node[bookexample, below left=-1pt] at (-3,-0.5) {$\phi=-1$};
+  \fill (0,0) circle (1.6pt) node[below=1pt] {$0$};
+  \fill (1.4,1.3) circle (1.6pt) node[above right=-1pt] {$x_0$};
+  \node[bookaccent] at (-1.05,-0.55) {$\ball0r$};
+  \node[gray, right] at (3.0,2.3) {$\ball{x_0}r$};
+\end{tikzpicture}
+\caption{The functional $\phi(x)=\frac14(x_1+2x_2)$ on $\R^2$ with
+$\norm\cdot_2$. The ball $\ball{x_0}r$ (grey, dashed) around a point with
+$\phi(x_0)=1$ does not meet the kernel (red). Then the ball $\ball0r$ with the
+same radius (blue) stays between the lines $\phi=-1$ and $\phi=1$ (orange). Here
+$r=\frac4{\sqrt5}$, the distance between two neighbouring lines.}
+\label{operators:fig:functional-kernel}
+\end{figure}
 
 The same criterion holds for every operator whose range is finite-dimensional.
 
@@ -832,15 +1391,18 @@ finite-dimensional. Then $T$ is continuous if and only if $\Ker T$ is closed.
 
 \begin{proof}
 If $T$ is continuous, its kernel is closed by
-\cref{operators:prop:kernel-range}. Conversely, let $N=\Ker T$ be closed. Then
+\cref{operators:prop:kernel-range}.
+
+Conversely, let $N=\Ker T$ be closed. The idea is to factor $T$ through the
+quotient $X/N$, which is finite-dimensional. First,
 $X/N$ with the quotient norm is a normed space
 (\cref{normed-spaces:thm:quotient}~(i)).
 
 The map $T_0\colon X/N\to Y$, $T_0(x+N)=Tx$, is well defined and injective,
-because $x+N=z+N$ if and only if $T(x-z)=0$; it is linear and has the same
-range as $T$. So $X/N$ is isomorphic, as a vector space, to $\Ran T$, and is
-finite-dimensional. Therefore, by \cref{operators:prop:finite-dim}, $T_0$ is
-bounded, and
+because $x+N=z+N$ if and only if $x-z\in N$, that is, if and only if $Tx=Tz$. It
+is linear and has the same range as $T$. So $X/N$ is isomorphic, as a vector
+space, to $\Ran T$, and is finite-dimensional. Therefore, by
+\cref{operators:prop:finite-dim}, $T_0$ is bounded, and
 \[
   \norm{Tx}=\norm{T_0(x+N)}\le\norm{T_0}\norm{x+N}\le\norm{T_0}\norm x
   \qquad(x\in X) .
@@ -854,11 +1416,12 @@ give continuity: differentiation $D\colon\Cont^1[0,1]\to\Cont[0,1]$, with
 the supremum norm on both spaces, is unbounded
 (\cref{operators:ex:unbounded}~(a)), and yet $\Ker D$ is the space of
 constant functions, of dimension one, which is closed
-(\cref{normed-spaces:thm:finite-dim}~(ii)). In the other direction, the
-unbounded functional $\phi(x)=\sum_kx_k$ on $(c_{00},\norm\cdot_\infty)$ of
-\cref{operators:ex:unbounded}~(b) must have a kernel that is not closed;
-in fact, by \cref{operators:exr:dense-kernel}, the kernel of a
-discontinuous functional is dense.
+(\cref{normed-spaces:thm:finite-dim}~(ii)).
+
+In the other direction, the unbounded functional $\phi(x)=\sum_kx_k$ on
+$(c_{00},\norm\cdot_\infty)$ of \cref{operators:ex:unbounded}~(b) must have a
+kernel that is not closed; in fact, by \cref{operators:exr:dense-kernel}, the
+kernel of a discontinuous functional is dense.
 \end{pitfall}
 
 \begin{mlthread}[Lipschitz constants of networks]
@@ -872,7 +1435,23 @@ The Lipschitz constant of a composition is at most the product of the
 constants, so a network
 $x\mapsto W_L\sigma(\cdots\sigma(W_1x))$ is Lipschitz with
 constant at most $\norm{W_L}\cdots\norm{W_1}$, if the same norm
-$\norm\cdot_p$ is used between the layers. This bound controls how far the
+$\norm\cdot_p$ is used between the layers.
+
+\emph{The bound need not be sharp.} Let
+$F(x)=\sigma(x_1-2x_2)+\sigma(3x_1+4x_2)$ with $\sigma$ the ReLU function
+$\sigma(s)=\max\{s,0\}$: two layers, with
+$W_1=\begin{bmatrix}1&-2\\3&4\end{bmatrix}$ and
+$W_2=\begin{bmatrix}1&1\end{bmatrix}$. For $\norm\cdot_\infty$ the bound is
+$\norm{W_2}\norm{W_1}=2\cdot7=14$.
+
+The plane is cut by two lines into regions where $F$ is linear, equal to $0$,
+$x_1-2x_2$, $3x_1+4x_2$ or to their sum $4x_1+2x_2$. As functionals on
+$(\R^2,\norm\cdot_\infty)$ these have the norms $0$, $3$, $7$ and $6$. A segment
+between two points is cut into pieces that lie in these regions, so $F$ is
+$7$-Lipschitz; and $7$ is the best constant, since $F(x)=3x_1+4x_2$ near
+$(0,1)$.
+
+The product bound controls how far the
 output can
 move when the input is perturbed. It is one of the tools of certified
 robustness against adversarial perturbations. Wasserstein GANs (M.~Arjovsky,
@@ -900,9 +1479,9 @@ maps (2.2); in 2.3, the equivalence of continuity and boundedness
 $\Lin(X,Y)$ (Theorem~2.7 for the operator norm, Theorem~2.8 for
 completeness), the norm of a diagonal operator (Exercise~2.17) and strong and
 weak convergence of operators (Examples~2.14, 2.15); in 2.4, composition,
-invertibility, the Neumann series (Theorem~2.9), the exponential (Theorem~2.10) and the invertible diagonal
-operators (Exercise~2.20). His notation $\mathrm{CL}(X,Y)$ is the
-book's $\Lin(X,Y)$, and his $X'$ the book's $\dual X$.
+invertibility, the Neumann series (Theorem~2.9), the exponential (Theorem~2.10)
+and the invertible diagonal operators (Exercise~2.20). His notation
+$\mathrm{CL}(X,Y)$ is the book's $\Lin(X,Y)$, and his $X'$ the book's $\dual X$.
 
 \textbf{Bowers \& Kalton.} Bounded operators in their Chapter~1
 (Definition~1.5, Proposition~1.6 for continuity, Definition~1.9 and
@@ -943,9 +1522,12 @@ functionals).
 \label{operators:exr:matrix-norms}
 For $A\in\K^{m\times n}$, show that the norm of $A$ from
 $(\K^n,\norm\cdot_1)$ to $(\K^m,\norm\cdot_\infty)$ is
-$\max_{i,j}\abs{a_{ij}}$, the largest absolute value of an entry. Compute
-it, and the two norms of
-\cref{operators:ex:matrices}, for $A=\begin{bmatrix}1&-2\\3&4\end{bmatrix}$.
+$\max_{i,j}\abs{a_{ij}}$, the largest absolute value of an entry. Compute this
+norm, $\norm A_{1\to1}$ and $\norm A_{\infty\to\infty}$ for
+$A=\begin{bmatrix}2&-1&0\\1&3&-5\end{bmatrix}$, and for each of the three a vector
+$x$ at which the norm is attained.
+\hint{follow the two steps of \cref{operators:ex:matrices}; for the lower bound,
+use a basis vector.}
 \end{exercise}
 
 \begin{exercise}[The norm of an integral operator]
@@ -959,12 +1541,15 @@ $f_\eps(t)=\overline{k(s_0,t)}/(\abs{k(s_0,t)}+\eps)$.}
 \label{operators:exr:volterra}
 On $\Cont[0,1]$, show that $\norm{V^n}=\frac1{n!}$ (the bound $\le$ is in
 \cref{operators:ex:volterra}), and that $\norm{V^n}^{1/n}\to0$.
+\hint{apply $V^n$ to the constant function $\ind$. For the limit, at least half
+of the factors of $n!=1\cdot2\cdots n$ are at least $\frac n2$.}
 \end{exercise}
 
 \begin{exercise}[The left shift]
 \label{operators:exr:left-shift}
 On $\ell^p$, $1\le p<\infty$, show that $\norm{L^n}=1$ for all $n$ and that
 $L^nx\to0$ for every $x$. What happens on $\ell^\infty$?
+\hint{write out the terms of $L^nx$, and compute $L^ne_{n+1}$.}
 \end{exercise}
 
 \begin{exercise}[Invertible diagonal operators]
@@ -972,6 +1557,8 @@ $L^nx\to0$ for every $x$. What happens on $\ell^\infty$?
 Show that the diagonal operator of \cref{operators:ex:diagonal} is
 invertible in $\Lin(\ell^p)$ if and only if $\inf_k\abs{\lambda_k}>0$, and
 compute the norm of its inverse.
+\hint{the inverse must be diagonal; if $D$ is invertible, apply $D^{-1}$ to
+$De_k=\lambda_ke_k$.}
 \end{exercise}
 
 \begin{exercise}[Unbounded functionals exist]
@@ -979,11 +1566,14 @@ compute the norm of its inverse.
 Let $X$ be an infinite-dimensional normed space. Using a basis of $X$ as a
 vector space (it exists by Zorn's lemma, \topobook{}, Example~A.8),
 construct a linear functional on $X$ that is not continuous.
+\hint{a linear functional can be prescribed freely on the vectors of a basis;
+give large values to vectors of norm $1$.}
 \end{exercise}
 
 \begin{exercise}[Exponentials]
 \label{operators:exr:exp}
 Find $2\times2$ matrices $A$, $B$ for which $e^{A+B}\ne e^Ae^B$.
+\hint{take $A$ and $B$ with $A^2=B^2=0$ and $AB\ne BA$.}
 \end{exercise}
 
 \begin{exercise}[A Fredholm equation with a small kernel]
@@ -991,7 +1581,9 @@ Find $2\times2$ matrices $A$, $B$ for which $e^{A+B}\ne e^Ae^B$.
 Let $k$ be continuous on $[0,1]^2$ with $\abs{k}\le\frac12$. Show that
 $f(s)-\int_0^1k(s,t)f(t)\,dt=g(s)$ has a unique solution $f\in\Cont[0,1]$
 for every $g\in\Cont[0,1]$, with $\norm f_\infty\le2\norm g_\infty$, and
-that the iteration $f_{n+1}=g+Kf_n$ converges to it from any $f_0$.
+that the iteration $f_{n+1}=g+Kf_n$, where $K$ is the integral operator with
+kernel $k$, converges to $f$ from any $f_0\in\Cont[0,1]$.
+\hint{bound $\norm K$; for the iteration, subtract $f=g+Kf$.}
 \end{exercise}
 
 \begin{exercise}[The kernel of a discontinuous functional is dense]

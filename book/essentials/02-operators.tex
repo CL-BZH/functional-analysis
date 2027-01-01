@@ -61,9 +61,13 @@ $P=\operatorname{diag}(1,0)$, $Q=\operatorname{diag}(0,1)$).
         attained when $p<\infty$ (\bk{operators:ex:diagonal}).
   \item For continuous $k$ on $[a,b]^2$, $(Kf)(s)=\int_a^bk(s,t)f(t)\,dt$
         on $\Cont[a,b]$ has $\norm K\le\max_s\int_a^b\abs{k(s,t)}\,dt$
-        (with equality, \exr{operators:exr:integral-norm}); the Volterra
-        operator $Vf(s)=\int_a^sf$ has $\norm V=b-a$
-        (\bk{operators:ex:integral}).
+        (\bk{operators:ex:integral}; with equality,
+        \exr{operators:exr:integral-norm}).
+  \item On $\Cont[a,b]$ the Volterra operator $(Vf)(s)=\int_a^sf(t)\,dt$ has
+        $\norm V=b-a$ (\bk{operators:ex:volterra-operator}).
+  \item On $\R^2$, $\psi(x)=2x_1-3x_2$ has the norm $5$ for $\norm\cdot_\infty$,
+        $3$ for $\norm\cdot_1$ and $\sqrt{13}$ for $\norm\cdot_2$
+        (\bk{operators:ex:functional-plane}).
 \end{tight}
 \end{essex}
 
@@ -76,8 +80,9 @@ which cannot happen for square matrices.
 \end{essex}
 
 \begin{essex}[2]{Strong but not norm convergence}{operators:ex:strong}
-For normed spaces $X$, $Y$ and $T_n,T\in\Lin(X,Y)$, $T_n\to T$ strongly if
-$T_nx\to Tx$ for every $x\in X$; norm convergence implies it. On $\ell^2$, the
+For normed spaces $X$, $Y$ and $T_n,T\in\Lin(X,Y)$, $T_n\to T$ in norm if
+$\norm{T_n-T}\to0$, and strongly if $T_nx\to Tx$ for every $x\in X$
+(\bk{operators:def:convergence}); norm convergence implies strong convergence. On $\ell^2$, the
 projections $P_n$ onto the first $n$ coordinates tend to $I$ strongly, but
 $\norm{I-P_n}=1$. Likewise the left shift $L(x_1,x_2,\dots)=(x_2,x_3,\dots)$
 on $\ell^2$ has $L^nx\to0$ for every $x$ while $\norm{L^n}=1$.
@@ -92,6 +97,10 @@ A^n$, and $\norm{(I-A)^{-1}}\le\sum_n\norm{A^n}$ ($\le\frac1{1-\norm A}$ if
 $\norm A<1$). Completeness is needed: on $(c_{00},\norm\cdot_\infty)$, for
 $A=\frac12R$ with the right shift $R$, $e_1$ is not in the range of $I-A$
 (p.~\pageref*{book-operators:box:neumann-incomplete}).
+
+The condition $\norm A<1$ is not necessary: for
+$A=\begin{bsmallmatrix}0&5\\0&0\end{bsmallmatrix}$, $A^2=0$ and
+$(I-A)^{-1}=I+A$ (\bk{operators:ex:neumann-matrices}).
 \end{essthm}
 
 \begin{essproof}[3]{Telescoping}{operators:thm:neumann}
@@ -126,6 +135,10 @@ $B\in\Lin(X)$ and $AB=BA$, $e^{A+B}=e^Ae^B$, so $e^A$ is invertible with
 inverse $e^{-A}$; $t\mapsto e^{tA}$ is differentiable from $\R$ to
 $\Lin(X)$ with derivative $Ae^{tA}$, and for $x_0\in X$, $t\mapsto
 e^{tA}x_0$ solves $x'=Ax$, $x(0)=x_0$ (\bk{operators:prop:exp}).
+
+Example: for $A=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$, $e^{tA}=
+\begin{bsmallmatrix}\cos t&-\sin t\\\sin t&\cos t\end{bsmallmatrix}$, the rotation
+by the angle $t$ (\bk{operators:ex:exponentials}).
 \end{essdef}
 
 \bookroom{9\baselineskip}
@@ -134,7 +147,8 @@ e^{tA}x_0$ solves $x'=Ax$, $x(0)=x_0$ (\bk{operators:prop:exp}).
 \begin{essdef}[3]{Isomorphism, isometry, bounded below}{operators:def:isomorphism}
 Let $X$, $Y$ be normed spaces. An isomorphism of normed spaces is an
 invertible $T\in\Lin(X,Y)$; equivalently, a linear bijection with $c\norm
-x\le\norm{Tx}\le C\norm x$ for some $0<c\le C$ and all $x$. An isometry is a
+x\le\norm{Tx}\le C\norm x$ for some $0<c\le C$ and all $x$
+(\bk{operators:prop:isomorphism}). An isometry is a
 linear map $T\colon X\to Y$ with $\norm{Tx}=\norm x$ for all $x$.
 $T\in\Lin(X,Y)$ is bounded below if $\norm{Tx}\ge c\norm x$ for some $c>0$ and
 all $x$ (\bk{operators:def:below}).
