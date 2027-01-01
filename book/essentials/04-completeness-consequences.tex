@@ -1,236 +1,462 @@
 % Essentials of Chapter 4: Consequences of Completeness
 \esschapter{ch:completeness-consequences}{Consequences of
-Completeness}{Baire's theorem gives three pillars of the theory between
-Banach spaces: pointwise bounded families of operators are uniformly
-bounded; bounded surjections are open, so bounded bijections have bounded
-inverses; and operators with closed graph are bounded.}
+Completeness}{Baire's theorem has strong consequences for operators. On a Banach
+space, a pointwise bounded family of operators is uniformly bounded. Between two
+Banach spaces, a bounded surjection is open, a bounded bijection has a bounded
+inverse, and a linear map with closed graph is bounded. An injective operator
+between Banach spaces whose range is not closed has an unbounded inverse: the
+equation $Tx=y$ is ill-posed.}
 
 \esssection{Uniform boundedness}
 
 \begin{essthm}[3]%
   {Uniform boundedness principle}{completeness-consequences:thm:ubp}
-Let $X$ be a Banach space, $Y$ a
-normed space, and $\mathcal T\subseteq \Lin(X,Y)$ a non-empty family with
-$\sup_{T\in\mathcal T}\norm{Tx}<\infty$ for every $x\in X$. Then
-$\sup_{T\in\mathcal T}\norm T<\infty$. (Proved from Baire's theorem in
-\topobook{}, Chapter~10.) Completeness is essential: on $c_{00}$ with
-$\norm\cdot_\infty$, $\phi_n(x)=nx_n$ are pointwise bounded with
-$\norm{\phi_n}=n$.
+Let $X$ be a Banach space, $Y$ a normed space, and $\mathcal T\subseteq\Lin(X,Y)$
+a non-empty family of operators that is bounded at each point:
+\[
+  \sup_{T\in\mathcal T}\norm{Tx}<\infty\qquad\text{for every }x\in X .
+\]
+Then the norms are bounded:
+\[
+  \sup_{T\in\mathcal T}\norm T<\infty .
+\]
+In the form in which it is often used: if $\sup_{T\in\mathcal T}\norm T=\infty$,
+then there is a single $x\in X$ with $\sup_{T\in\mathcal T}\norm{Tx}=\infty$.
 \end{essthm}
+
+\begin{essproof}[2]{Baire gives one ball}{completeness-consequences:thm:ubp}
+Let $X$ be a Banach space, $Y$ a normed space and $\mathcal T\subseteq\Lin(X,Y)$
+with $\sup_{T\in\mathcal T}\norm{Tx}<\infty$ for every $x\in X$.
+
+\emph{Step 1: a ball.} The sets
+$F_n=\{x\in X:\norm{Tx}\le n\text{ for all }T\in\mathcal T\}$ are closed, and they
+cover $X$ by hypothesis. By Baire's theorem one of them contains a ball
+$\ball{x_0}r$, $r>0$.
+
+\emph{Step 2: the norms.} For $\norm x<r$ both $x_0+x$ and $x_0$ are in this ball;
+therefore, for every $T\in\mathcal T$,
+\[
+  \norm{Tx}=\norm{T(x_0+x)-Tx_0}\le 2n .
+\]
+By homogeneity $\norm T\le\frac{2n}r$, a bound that does not depend on $T$.
+\end{essproof}
 
 \begin{essthm}[2]%
   {Weakly bounded sets are bounded}%
   {completeness-consequences:cor:weakly-bounded}
-Let $X$ be a normed space
-and $A\subseteq X$ with $\sup_{a\in A} \abs{\phi(a)}<\infty$ for every
-$\phi\in\dual X$. Then $A$ is bounded.
+Let $X$ be a normed space, complete or not, and let $A\subseteq X$ be such that
+\[
+  \sup_{a\in A}\abs{\phi(a)}<\infty\qquad\text{for every }\phi\in\dual X .
+\]
+Then $A$ is bounded: $\sup_{a\in A}\norm a<\infty$.
+
+\emph{Reason.} Apply the uniform boundedness principle to the functionals
+$\phi\mapsto\phi(a)$, $a\in A$, of norm $\norm a$, on the space $\dual X$, which
+is always complete.
 \end{essthm}
 
-\begin{essthm}[3]%
+\begin{essthm}[2]%
   {Banach--Steinhaus}{completeness-consequences:thm:banach-steinhaus}
-Let $X$ be a Banach space, $Y$ a normed space and $T_n\in\Lin(X,Y)$ such
-that $Tx=\lim_nT_nx$ exists for every $x\in X$. Then $\sup_n\norm{T_n}<
-\infty$, $T\in\Lin(X,Y)$, and $\norm T\le\liminf_n\norm{T_n}$.
+Let $X$ be a Banach space, $Y$ a normed space and $T_n\in\Lin(X,Y)$ such that the
+limit
+\[
+  Tx=\lim_nT_nx
+\]
+exists for every $x\in X$. Then $\sup_n\norm{T_n}<\infty$, the limit $T$ is a
+bounded operator, and
+\[
+  \norm T\le\liminf_n\norm{T_n} .
+\]
 \end{essthm}
 
-\begin{essthm}[3]%
-  {Convergence on a dense set}{completeness-consequences:prop:dense-convergence}
-Let $X$ be a normed
-space, $Y$ a Banach space and $T_n\in\Lin(X,Y)$ with $\sup_n\norm{T_n}<\infty$.
-If $(T_nx)$ converges for every $x$ in a dense subset of $X$, it converges for
-every $x\in X$.
+\begin{essex}[1]{A sequence tested on
+$c_0$}{completeness-consequences:box:tested-on-c0}
+Let $(a_k)$ be a sequence of scalars such that $\sum_ka_kx_k$ converges for every
+sequence $x$ that tends to $0$. Then $\sum_k\abs{a_k}<\infty$.
 
-If $X$ is a Banach space too, this is a criterion: $(T_nx)$ converges for every
-$x\in X$ if and only if $\sup_n\norm{T_n}<\infty$ and $(T_nx)$ converges for
-every $x$ in a dense subset (\bk{completeness-consequences:cor:criterion}).
+\emph{Reason.} On the Banach space $c_0$ the functionals
+$T_n(x)=\sum_{k\le n}a_kx_k$ have the norms $\sum_{k\le n}\abs{a_k}$, and they
+converge at every $x$. By the Banach--Steinhaus theorem these norms are bounded.
+\end{essex}
+
+\begin{essthm}[2]%
+  {Criterion for pointwise convergence}{completeness-consequences:cor:criterion}
+Let $X$ and $Y$ be Banach spaces, $T_n\in\Lin(X,Y)$, and $D$ a dense subset of
+$X$. The sequence $(T_nx)$ converges for every $x\in X$ if and only if
+\begin{itemize}
+  \item $\sup_n\norm{T_n}<\infty$, and
+  \item $(T_nx)$ converges for every $x\in D$.
+\end{itemize}
+In this case $Tx=\lim_nT_nx$ defines an operator $T\in\Lin(X,Y)$.
+
+For ``if'', the space $X$ need not be complete
+(\bk{completeness-consequences:prop:dense-convergence}).
+
+\emph{Example.} The powers of the left shift $L(x_1,x_2,\dots)=(x_2,x_3,\dots)$ on
+$\ell^p$, $1\le p<\infty$, have $\norm{L^n}=1$, and $L^nx=0$ for large $n$ if $x$
+has finitely many non-zero terms. So $(L^nx)$ converges for every $x\in\ell^p$;
+the limit is $0$.
 \end{essthm}
+
+\begin{esspitfall}
+Let $c_{00}$ be the space of the sequences with finitely many non-zero terms, with
+$\norm\cdot_\infty$. It is not complete.
+
+\emph{Bounded at each point, but not uniformly.} The functionals
+$\phi_n(x)=nx_n$ on $c_{00}$ have $\sup_n\abs{\phi_n(x)}<\infty$ for every $x$,
+but $\norm{\phi_n}=n$.
+
+\emph{An unbounded pointwise limit.} On $c_{00}$ the bounded functionals
+$\psi_n(x)=\sum_{k\le n}x_k$ converge at every $x$ to $\phi(x)=\sum_kx_k$, which is
+not bounded.
+
+\emph{Pointwise convergence is not convergence in norm.} On $\ell^2$ the powers of
+the left shift tend to $T=0$ at every point, but $\norm{L^n}=1$. So the inequality
+$\norm T\le\liminf_n\norm{T_n}$ of the Banach--Steinhaus theorem can be strict.
+\end{esspitfall}
+
+\esssection{Fourier series}
+
+\begin{essdef}[1]{Fourier coefficients, partial sums, Dirichlet
+kernel}{completeness-consequences:sec:fourier}
+Let $L^1(\mathbb T)$ be the space of the integrable $2\pi$-periodic functions
+$f\colon\R\to\C$, with $\norm f_1=\frac1{2\pi}\int_{-\pi}^\pi\abs f$. The Fourier
+coefficients of $f$ and the partial sums of its Fourier series are
+\[
+  \hat f(n)=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt\quad(n\in\Z),\qquad
+  S_Nf(x)=\sum_{n=-N}^N\hat f(n)e^{inx} .
+\]
+With the \emph{Dirichlet kernel} $D_N$,
+\[
+  S_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(t)D_N(x-t)\,dt,\qquad
+  D_N(t)=\sum_{n=-N}^Ne^{int}=\frac{\sin\bigl((N+\frac12)t\bigr)}{\sin(t/2)} .
+\]
+\emph{Lebesgue constants} (\bk{completeness-consequences:lem:lebesgue}): for
+$N\ge1$,
+\[
+  L_N=\norm{D_N}_1\ge\frac4{\pi^2}\sum_{k=1}^N\frac1k ;
+\]
+so $L_N\to\infty$. For instance $D_1(t)=1+2\cos t$ and $L_1\approx1.436$.
+\end{essdef}
 
 \begin{essthm}[2]%
   {A continuous function with divergent Fourier series}%
   {completeness-consequences:thm:du-bois-reymond}
-Let $\Cont(\mathbb T)$ be
-the continuous $2\pi$-periodic functions with the supremum norm, $\hat
-f(n)=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt$ and $S_Nf(x)=\sum_{\abs n\le
-N}\hat f(n)e^{inx}=\frac1{2\pi}\int f(t)D_N(x-t) \,dt$, with the Dirichlet
-kernel $D_N(t)=\sum_{\abs n\le N}e^{int}$. Some $f\in\Cont(\mathbb T)$ has
-$\sup_N\abs{S_Nf(0)}=\infty$, so its Fourier series diverges at $0$. The
-functionals $f\mapsto S_Nf(0)$ on $\Cont(\mathbb T)$ have norms the Lebesgue
-constants $L_N=\norm{D_N}_1\ge \frac4{\pi^2}\sum_{k\le N}\frac1k\to\infty$
-(\bk{completeness-consequences:lem:lebesgue}); apply the uniform boundedness
-principle.
+Let $\Cont(\mathbb T)$ be the space of the continuous $2\pi$-periodic functions
+$f\colon\R\to\C$, and let $S_Nf(x)=\sum_{\abs n\le N}\hat f(n)e^{inx}$ be the
+partial sums of the Fourier series of $f$. There is $f\in\Cont(\mathbb T)$ with
+\[
+  \sup_N\abs{S_Nf(0)}=\infty .
+\]
+In particular the Fourier series of $f$ diverges at $0$.
 \end{essthm}
+
+\begin{essproof}[1]{Functionals of norm
+$L_N\to\infty$}{completeness-consequences:thm:du-bois-reymond}
+Let $\Cont(\mathbb T)$ be the Banach space of the continuous $2\pi$-periodic
+functions with $\norm\cdot_\infty$, and $D_N(t)=\sum_{\abs n\le N}e^{int}$ the
+Dirichlet kernel. We look for $f\in\Cont(\mathbb T)$ whose partial sums $S_Nf(0)$
+are unbounded.
+
+\emph{Step 1: the functionals.} The functional
+$\phi_N(f)=S_Nf(0)=\frac1{2\pi}\int_{-\pi}^\pi f(t)D_N(t)\,dt$ on
+$\Cont(\mathbb T)$ has $\norm{\phi_N}\le L_N$, where
+$L_N=\frac1{2\pi}\int_{-\pi}^\pi\abs{D_N}$.
+
+\emph{Step 2: $\norm{\phi_N}=L_N$.} Test $\phi_N$ on
+$f_\eps=D_N/(\abs{D_N}+\eps)$, a continuous function with
+$\norm{f_\eps}_\infty\le1$: $\phi_N(f_\eps)\ge L_N-\eps$ for every $\eps>0$.
+
+\emph{Step 3: the principle.} $\norm{\phi_N}=L_N\to\infty$. Therefore, by the
+uniform boundedness principle, some $f\in\Cont(\mathbb T)$ has
+$\sup_N\abs{\phi_N(f)}=\infty$.
+\end{essproof}
 
 \begin{essthm}[2]%
-  {The Fourier transform on $L^1(\mathbb T)$}%
+  {Riemann--Lebesgue lemma; the Fourier transform on $L^1(\mathbb T)$}%
   {completeness-consequences:lem:riemann-lebesgue}
-Let $L^1(\mathbb T)$ be the
-integrable $2\pi$-periodic functions, normed by $\frac1{2\pi}\int_{-\pi}^\pi\abs
-f$, $\hat f(n)=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt$ for $n\in\Z$, and
-$c_0(\Z)$ the two-sided sequences tending to $0$ (supremum norm).
-(Riemann--Lebesgue) $f\mapsto\hat f$ is a bounded operator from $L^1(\mathbb T)$
-to $c_0(\Z)$ of norm at most $1$: $\hat f(n)\to0$. It is injective
-(\bk{completeness-consequences:lem:fourier-injective}) and not onto
-(\bk{completeness-consequences:prop:fourier-not-onto}). For $1\le p<\infty$,
-continuous periodic functions are dense in $L^p(-\pi,\pi)$
-(\bk{completeness-consequences:lem:periodic-dense}).
+Let $L^1(\mathbb T)$ be the space of the integrable $2\pi$-periodic functions, with
+$\norm f_1=\frac1{2\pi}\int_{-\pi}^\pi\abs f$, and let
+$\hat f(n)=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt$ for $n\in\Z$. For every
+$f\in L^1(\mathbb T)$,
+\[
+  \abs{\hat f(n)}\le\norm f_1\qquad\text{and}\qquad
+  \hat f(n)\to0\quad(\abs n\to\infty).
+\]
+So $f\mapsto\hat f$ is a bounded operator from $L^1(\mathbb T)$ to the space
+$c_0(\Z)$ of the two-sided sequences that tend to $0$.
+\begin{itemize}
+  \item It is injective: if $\hat f(n)=0$ for all $n$, then $f=0$ almost
+        everywhere (\bk{completeness-consequences:lem:fourier-injective}).
+  \item It is not onto: not every sequence that tends to $0$ is a sequence of
+        Fourier coefficients (\bk{completeness-consequences:prop:fourier-not-onto}).
+\end{itemize}
 \end{essthm}
 
-\bookroom{6\baselineskip}
-\esssection{Open mapping and closed graph}
+\esssection{Open mapping theorem and bounded inverse}
 
 \begin{essthm}[3]{Open mapping theorem}{completeness-consequences:thm:open}
-Let $X$, $Y$ be Banach spaces and $T\in\Lin(X,Y)$ onto. Then $T$ is open:
-images of open sets are open.
+Let $X$ and $Y$ be Banach spaces and let $T\in\Lin(X,Y)$ be onto. Then $T$ is open:
+$T(U)$ is open in $Y$ for every open set $U\subseteq X$.
+
+Equivalently, there is $\delta>0$ such that every $y\in Y$ with $\norm y<\delta$ is
+$y=Tx$ for some $x$ with $\norm x<1$ (\bk{completeness-consequences:lem:open-linear}).
 \end{essthm}
 
 \begin{essproof}[2]%
   {Baire, then successive approximation}{completeness-consequences:thm:open}
-Let $X$, $Y$ be Banach spaces
-with open unit balls $B_X$, $B_Y$, and $T\in\Lin(X,Y)$ onto.
+Let $X$ and $Y$ be Banach spaces with the open unit balls $B_X$ and $B_Y$, and let
+$T\in\Lin(X,Y)$ be onto. We show that $T(B_X)$ contains a ball about $0$; then, by
+linearity, $T$ is open.
 
-\emph{Step 1.} $Y=\bigcup_n\cl{T(nB_X)}$, so by Baire's theorem
-some $\cl{T(nB_X)}$ has non-empty interior, and then so has $\cl{T(B_X)}$.
+\emph{Step 1: a ball in the closure.} As $T$ is onto, $Y=\bigcup_n\cl{T(nB_X)}$. By
+Baire's theorem in the complete space $Y$, some $\cl{T(nB_X)}$ has an interior
+point. By scaling, so has $C=\cl{T(B_X)}$: there is a ball $\ball{y_0}r\subseteq C$.
 
-\emph{Step 2.} As $\cl{T(B_X)}$ is convex and symmetric, it contains a ball
-$rB_Y$ about $0$.
+\emph{Step 2: a ball about $0$.} The set $C$ is convex and symmetric. For
+$\norm y<r$, the points $y_0+y$ and $-y_0+y$ are in $C$, hence so is their midpoint
+$y$. So $rB_Y\subseteq C$: every $y$ with $\norm y<sr$ is approximated, as closely
+as we like, by $Tx$ with $\norm x<s$.
 
-\emph{Step 3.} For $\norm y<\frac r2$, choose
-$x_1\in\frac12B_X$ with $\norm{y-Tx_1}<\frac r4$, then $x_2\in\frac14B_X$, and
-so on; $\sum x_k$ converges in the Banach space $X$ to some $x$ with $\norm
-x<1$ and $Tx=y$. So $T(B_X)$ contains a ball about $0$.
+\emph{Step 3: remove the closure.} Let $\norm y<\frac r2$. Choose $x_1$ with
+$\norm{x_1}<\frac12$ and $\norm{y-Tx_1}<\frac r4$; then $x_2$ with
+$\norm{x_2}<\frac14$ and $\norm{y-Tx_1-Tx_2}<\frac r8$; and so on, with
+$\norm{x_k}<2^{-k}$.
+
+As $X$ is complete, $\sum_kx_k$ converges to some $x$ with $\norm x<1$, and $Tx=y$
+by continuity. Hence $T(B_X)\supseteq\frac r2B_Y$.
 \end{essproof}
 
 \begin{essthm}[3]%
   {Bounded inverse theorem}{completeness-consequences:cor:inverse}
-A bijective $T\in\Lin(X,Y)$
-between Banach spaces $X$, $Y$ has a bounded inverse. Hence two complete norms
-on a vector space with $\norm x_a\le C\norm x_b$ for all $x$ are equivalent
-(\bk{completeness-consequences:cor:norms}); and if $T\in\Lin(X,Y)$ is onto
-between Banach spaces, $x+\Ker T\mapsto Tx$ is an isomorphism of $X/\Ker T$ onto
-$Y$ (\bk{completeness-consequences:cor:quotient}).
+Let $X$ and $Y$ be Banach spaces. If $T\in\Lin(X,Y)$ is bijective, then its inverse
+$T^{-1}\colon Y\to X$ is bounded.
+
+\emph{Reason.} The preimage of an open set $U\subseteq X$ under $T^{-1}$ is $T(U)$,
+which is open by the open mapping theorem; so $T^{-1}$ is continuous.
 \end{essthm}
+
+\begin{essthm}[2]{Comparable complete norms are
+equivalent}{completeness-consequences:cor:norms}
+Let $\norm\cdot_a$ and $\norm\cdot_b$ be two norms on a vector space $X$, both
+complete, with
+\[
+  \norm x_a\le C\norm x_b\qquad\text{for some $C$ and all }x\in X .
+\]
+Then the two norms are equivalent: also $\norm x_b\le C_1\norm x_a$ for some $C_1$
+and all $x\in X$.
+
+\emph{Example.} On $\Cont[0,1]$, $\norm f_1=\int_0^1\abs f\le\norm f_\infty$, and
+the norms are not equivalent. As $\norm\cdot_\infty$ is complete, $\norm\cdot_1$ is
+not.
+\end{essthm}
+
+\begin{essthm}[1]{A surjection induces an
+isomorphism}{completeness-consequences:cor:quotient}
+Let $X$ and $Y$ be Banach spaces and let $T\in\Lin(X,Y)$ be onto. Then
+\[
+  \tilde T\colon X/\Ker T\to Y,\qquad\tilde T(x+\Ker T)=Tx ,
+\]
+is an isomorphism of normed spaces: a bounded bijection with a bounded inverse.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{In the bounded inverse theorem both spaces must be complete.}
+
+The identity from $(\Cont[0,1],\norm\cdot_\infty)$ to $(\Cont[0,1],\norm\cdot_1)$,
+where $\norm f_1=\int_0^1\abs f$, is a bounded bijection. Its inverse is unbounded:
+$f_n(t)=t^n$ has $\norm{f_n}_1=\frac1{n+1}$ and $\norm{f_n}_\infty=1$. Here the
+target is not complete.
+
+Let $Y$ be an infinite-dimensional Banach space, $\phi$ a discontinuous linear
+functional on $Y$, and $X$ the space $Y$ with the norm $\norm x+\abs{\phi(x)}$. The
+identity $X\to Y$ is a bounded bijection with an unbounded inverse. Here the domain
+is not complete.
+\end{esspitfall}
+
+\esssection{Closed graph theorem}
 
 \begin{essthm}[3]%
   {Closed graph theorem}{completeness-consequences:thm:closed-graph}
-Let $X$, $Y$ be Banach
-spaces and $T\colon X\to Y$ linear with closed graph $\{(x,Tx)\}$ in $X\times
-Y$. Then $T$ is bounded. In practice: if $x_n\to x$ and $Tx_n\to y$ imply
-$y=Tx$, then $T$ is bounded.
+Let $X$ and $Y$ be Banach spaces and $T\colon X\to Y$ a linear map whose graph
+$\{(x,Tx):x\in X\}$ is closed in $X\times Y$. Then $T$ is bounded.
+
+The graph is closed if and only if
+\[
+  x_n\to x\ \text{ and }\ Tx_n\to y\quad\text{imply}\quad y=Tx .
+\]
+So, to prove that a linear map between Banach spaces is bounded, one may
+\emph{assume} that $(Tx_n)$ converges, and only the limit has to be found.
 \end{essthm}
 
 \begin{essproof}[2]%
   {From the bounded inverse theorem}{completeness-consequences:thm:closed-graph}
-Let $X$, $Y$ be Banach
-spaces and $T\colon X\to Y$ linear with closed graph. With $\norm x+\norm y$,
-$X\times Y$ is Banach and the graph, closed, is Banach. The projection
-$(x,Tx)\mapsto x$ is a bounded bijection of the graph onto $X$, so its inverse
-$x\mapsto(x,Tx)$ is bounded, and so is $T$.
+Let $X$ and $Y$ be Banach spaces and $T\colon X\to Y$ linear with a closed graph
+$G$.
+
+\emph{Step 1: the graph is a Banach space.} With the norm $\norm x+\norm y$,
+$X\times Y$ is a Banach space; so its closed subspace $G$ is one too.
+
+\emph{Step 2: a bounded bijection.} The projection $G\to X$, $(x,Tx)\mapsto x$, is
+linear, bijective and bounded. Therefore, by the bounded inverse theorem, there is
+$C$ with
+\[
+  \norm x+\norm{Tx}\le C\norm x\qquad\text{for all }x\in X ;
+\]
+in particular $\norm{Tx}\le C\norm x$.
 \end{essproof}
 
-\begin{essex}[3]%
-  {Differentiation again}{completeness-consequences:ex:differentiation}
-$f\mapsto f'$ from
-$\Cont^1[0,1]$ to $\Cont[0,1]$, with the supremum norm on both, has closed graph
-(if $f_n\to f$ and $f_n'\to g$ uniformly, $f(s)-f(0)=\int_0^sg$) and is
-unbounded. No contradiction: its domain is not complete for this norm. Many
-operators of partial differential equations are of this kind: closed graph,
-dense domain, not bounded.
+\begin{essex}[2]{The closed graph theorem in
+use}{completeness-consequences:ex:multiplier}
+Let $(a_k)$ be a sequence of scalars such that $(a_kx_k)_k\in\ell^2$ for every
+$x\in\ell^2$. Then $(a_k)$ is bounded.
+
+\emph{Reason.} The linear map $Dx=(a_kx_k)_k$ is defined on all of $\ell^2$. Its
+graph is closed: if $x^{(n)}\to x$ and $Dx^{(n)}\to y$ in $\ell^2$, then, coordinate
+by coordinate, $y_k=\lim_na_kx^{(n)}_k=a_kx_k$; so $y=Dx$. Therefore $D$ is bounded,
+and $\abs{a_k}=\norm{De_k}_2\le\norm D$ for all $k$.
 \end{essex}
 
-\esssection{Complements and closed ranges}
+\begin{essex}[2]%
+  {Closed graph, but unbounded}{completeness-consequences:ex:differentiation}
+Differentiation $f\mapsto f'$ from $\Cont^1[0,1]$ to $\Cont[0,1]$, with
+$\norm\cdot_\infty$ on both spaces, has a closed graph: if $f_n\to f$ and
+$f_n'\to g$ uniformly, then $f(s)-f(0)=\int_0^sg(t)\,dt$, so $f'=g$.
+
+It is unbounded: $f_n(t)=\frac{t^n}n$ has $\norm{f_n}_\infty=\frac1n$ and
+$\norm{f_n'}_\infty=1$.
+
+This does not contradict the closed graph theorem, because $\Cont^1[0,1]$ is not
+complete for $\norm\cdot_\infty$.
+\end{essex}
+
+\begin{essmethod}[2]{choose among the theorems}
+First check that the spaces that must be complete are Banach spaces.
+\begin{steps}
+  \item \emph{A family of operators, or a limit of operators.} From bounds or
+        convergence at each point to a bound of the norms: uniform boundedness
+        principle, Banach--Steinhaus theorem. The domain must be complete.
+  \item \emph{An inverse, or two complete norms.} Bounded inverse theorem. Domain and
+        target must be complete.
+  \item \emph{A linear map given by a formula on a whole Banach space.} Closed graph
+        theorem: let $x_n\to x$ and $Tx_n\to y$, and show that $y=Tx$. Domain and
+        target must be complete.
+\end{steps}
+\end{essmethod}
+
+\esssection{Complements, projections, closed ranges}
 
 \begin{essdef}[2]%
   {Complemented subspace, projection}%
   {completeness-consequences:def:complemented}
-A closed subspace $M$ of
-a normed space $X$ is complemented if some closed subspace $N$ has $X=M\oplus N$
-($M+N=X$, $M\cap N=\{0\}$). A projection is a linear $P\colon X\to X$ with
-$P^2=P$.
+Let $X$ be a normed space. A closed subspace $M$ of $X$ is \emph{complemented} if
+there is a closed subspace $N$ with $X=M\oplus N$, that is,
+\[
+  M+N=X\qquad\text{and}\qquad M\cap N=\{0\} .
+\]
+A \emph{projection} is a linear map $P\colon X\to X$ with $P^2=P$.
+
+If $X=M\oplus N$, every $x\in X$ is $x=m+n$ with unique $m\in M$, $n\in N$, and
+$P_Mx=m$ defines the \emph{projection onto $M$ along $N$}, with the range $M$ and the
+kernel $N$ (\bk{completeness-consequences:lem:projections}).
 \end{essdef}
 
 \begin{essthm}[2]%
   {Projections and complements}{completeness-consequences:prop:projections}
-If $X$ is a Banach
-space and $X=M\oplus N$ with $M$, $N$ closed, the projection onto $M$ along $N$
-is bounded. Conversely, in any normed space, the range and kernel
-of a bounded projection are closed and complementary. In any normed space,
-finite-dimensional subspaces, and closed subspaces of finite codimension,
-are complemented (\bk{completeness-consequences:prop:finite}).
+\begin{itemize}
+  \item Let $X$ be a Banach space and $X=M\oplus N$ with $M$ and $N$ closed. Then the
+        projection onto $M$ along $N$ is bounded.
+  \item Conversely, let $P$ be a bounded projection on a normed space $X$. Then
+        $\Ran P$ and $\Ker P$ are closed, and $X=\Ran P\oplus\Ker P$.
+\end{itemize}
+\end{essthm}
+
+\begin{essthm}[2]{Finite dimension and finite
+codimension}{completeness-consequences:prop:finite}
+Let $X$ be a normed space.
+\begin{itemize}
+  \item If $e_1,\dots,e_n\in X$ are linearly independent, there are
+        $\phi_1,\dots,\phi_n\in\dual X$ with $\phi_i(e_j)=1$ for $i=j$ and
+        $\phi_i(e_j)=0$ for $i\ne j$.
+  \item Every finite-dimensional subspace $M$ of $X$ is complemented. If
+        $e_1,\dots,e_n$ is a basis of $M$, then $Px=\sum_i\phi_i(x)e_i$ is a bounded
+        projection onto $M$.
+  \item Every closed subspace $M$ with $\dim X/M<\infty$ is complemented.
+\end{itemize}
+\emph{Example.} On real $\Cont[0,1]$, linear interpolation
+$(Pf)(t)=(1-t)f(0)+tf(1)$ is a projection of norm $1$ onto the span of $1$ and $t$. A
+complement is $\Ker P=\{f:f(0)=f(1)=0\}$.
 \end{essthm}
 
 \begin{essthm}[2]{Closed range}{completeness-consequences:thm:closed-range}
-Let $X$, $Y$ be Banach spaces and $T\in\Lin(X,Y)$. $\Ran T$ is closed if
-and only if $\dist(x,\Ker T)\le c\norm{Tx}$ for some $c>0$ and all $x$. An
-injective $T$ has closed range if and only if it is bounded below.
+Let $X$ and $Y$ be Banach spaces and $T\in\Lin(X,Y)$. The range of $T$ is closed if
+and only if there is $c>0$ with
+\[
+  \dist(x,\Ker T)\le c\norm{Tx}\qquad\text{for all }x\in X .
+\]
+In particular, an injective $T$ has a closed range if and only if $T$ is bounded
+below: $\norm x\le c\norm{Tx}$ for some $c>0$ and all $x\in X$.
+
+If $\Ran T$ is closed, a functional $\phi\in\dual X$ has the form $\phi=\psi\circ T$
+with $\psi\in\dual Y$ if and only if $\phi$ vanishes on $\Ker T$; for the adjoint
+$T\tp\psi=\psi\circ T$ this says that $\Ran T\tp=(\Ker T)^\perp$
+(\bk{completeness-consequences:cor:range-adjoint}).
 \end{essthm}
 
-\begin{essex}[3]{An ill-posed problem}{completeness-consequences:ex:ill-posed}
-$D(x_k)=(x_k/k)$ on $\ell^2$ is injective with dense range but not bounded
-below ($\norm{De_k}=\frac1k$ for the unit vectors $e_k$), so its range is not
-closed (\bk{completeness-consequences:thm:closed-range}) and $D^{-1}$, defined
-on the range, is unbounded: solving $Dx=y$ is ill-posed, an error $\eps$ in
-coordinate $k$ of $y$ changes $x$ by $k\eps$.
+\begin{essex}[2]{An ill-posed problem}{completeness-consequences:ex:ill-posed}
+An equation $Tx=y$ is \emph{well-posed} if $T$ is a bijection with a bounded inverse:
+the solution exists for every $y$, is unique, and depends continuously on $y$.
+Otherwise the equation is \emph{ill-posed}.
+
+On $\ell^2$ let $Dx=(x_1,\frac12x_2,\frac13x_3,\dots)$. This operator is injective
+with a dense range. It is not bounded below, because $\norm{De_k}_2=\frac1k$. So its
+range is not closed, and $D^{-1}$, defined on the range, is unbounded.
+
+An error of size $\eps$ in the coordinate $k$ of $y$ changes the solution of $Dx=y$ by
+$k\eps$: with $\eps=10^{-3}$ and $k=10^6$, by $1000$.
 \end{essex}
 
-\begin{essmethod}[3]{choose among the three theorems}
-\begin{steps}
-  \item Bounds from pointwise information (a family bounded at each
-        point, a pointwise limit of operators): uniform boundedness,
-        Banach--Steinhaus.
-  \item Continuity of an inverse, equivalence of two complete norms:
-        bounded inverse theorem.
-  \item Boundedness of an operator defined by a formula: closed graph
-        theorem; check $x_n\to x$, $Tx_n\to y$ $\Rightarrow$ $y=Tx$.
-  \item In each case, check that the spaces are Banach spaces.
-\end{steps}
-\end{essmethod}
-
 \begin{esspitfall}
-\begin{tight}
-  \item Both spaces must be complete: the identity from
-        $(\Cont[0,1],\norm\cdot_\infty)$ to $(\Cont[0,1],\norm\cdot_1)$ is a
-        bounded bijection with unbounded inverse; here the target is not
-        complete.
-  \item Pointwise bounded is not uniformly bounded on incomplete spaces:
-        the functionals $x\mapsto nx_n$ on $c_{00}$ with
-        $\norm\cdot_\infty$.
-  \item The sum of two closed subspaces $M$, $N$ need not be closed, even if
-        $M\cap N=\{0\}$: in $\ell^2\times\ell^2$, $M=\ell^2\times\{0\}$ and the
-        graph $N$ of $D(x_k)=(x_k/k)$ have the sum $\ell^2\times\Ran D$.
-  \item A closed graph on an incomplete domain does not give boundedness:
-        differentiation on $\Cont^1[0,1]$ with the supremum norm.
-  \item On an incomplete space a pointwise limit of bounded functionals
-        can be unbounded: on $(c_{00},\norm\cdot_\infty)$,
-        $\sum_{k\le n}x_k\to\sum_kx_k$ for every $x$. And in the
-        Banach--Steinhaus theorem $\norm T\le\liminf_n\norm{T_n}$ can be
-        strict: the powers of the left shift on $\ell^2$ tend strongly
-        to $0$ with norm $1$.
-\end{tight}
+\emph{The sum of two closed subspaces need not be closed.} In the Banach space
+$\ell^2\times\ell^2$ let $M=\ell^2\times\{0\}$ and let $N$ be the graph of
+$Dx=(x_1,\frac12x_2,\frac13x_3,\dots)$. Both are closed and $M\cap N=\{0\}$, but
+$M+N=\ell^2\times\Ran D$ is not closed
+(p.~\pageref*{book-completeness-consequences:ex:sum-not-closed}).
+
+\emph{Not every closed subspace is complemented.} The subspace $c_0$ is not
+complemented in $\ell^\infty$ (a theorem of Phillips, quoted in the book).
+
+\emph{A projection can have a norm larger than $1$.} On $\R^2$ with $\norm\cdot_2$,
+$P(x_1,x_2)=(x_1+x_2,0)$ maps the unit vector $\frac1{\sqrt2}(1,1)$ to
+$(\sqrt2,0)$.
 \end{esspitfall}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{completeness-consequences:exr:norms}: $\norm\cdot_1$ and
-        $\norm\cdot_\infty$ on $\Cont[0,1]$ are not equivalent, so
+\begin{itemize}
+  \item \exr{completeness-consequences:exr:norms}: $\norm f_1=\int_0^1\abs f$ and
+        $\norm\cdot_\infty$ are not equivalent on $\Cont[0,1]$; hence
         $(\Cont[0,1],\norm\cdot_1)$ is not complete (\stars{3}).
-  \item \exr{completeness-consequences:exr:dense-convergence}: on $c_0$,
-        $\phi_n(x)=\sqrt n\,x_n$ converges on $c_{00}$ but not at
-        $(k^{-1/4})_k$, with $\norm{\phi_n}=\sqrt n$: the bound of
-        \bk{completeness-consequences:prop:dense-convergence} cannot be
-        dropped (\stars{2}).
+  \item \exr{completeness-consequences:exr:dense-convergence}: on $c_0$, the
+        functionals $\phi_n(x)=\sqrt n\,x_n$ converge at every $x$ with finitely many
+        non-zero terms, but not at $x=(k^{-1/4})_k$; here $\norm{\phi_n}=\sqrt n$.
+        Convergence on a dense set needs a bound on the norms (\stars{2}).
   \item \exr{completeness-consequences:exr:quadrature}: quadrature rules
-        $Q_n(f)=\sum_jw_{n,j}f(t_{n,j})$, with nodes $t_{n,j}\in[a,b]$ and
-        real weights, converge to $\int_a^bf$ for all $f\in\Cont[a,b]$ if and
-        only if they do for polynomials and $\sup_n\sum_j\abs{w_{n,j}}<\infty$
-        (\stars{2}).
-  \item \exr{completeness-consequences:exr:projections}: a non-zero
-        bounded projection on a normed space has norm at least $1$, and
-        can exceed $1$.
-  \item \exr{completeness-consequences:exr:residual}: the continuous
-        $2\pi$-periodic $f$ whose Fourier partial sums $S_Nf$ have
-        $\sup_N\abs{S_Nf(0)}=\infty$ form a dense $G_\delta$ in
-        $\Cont(\mathbb T)$.
-  \item \exr{completeness-consequences:exr:homeomorphic}: a normed space
-        homeomorphic to a complete metric space is complete.
-\end{tight}
+        $Q_n(f)=\sum_jw_{n,j}f(t_{n,j})$ with nodes in $[a,b]$ and real weights have
+        $\norm{Q_n}=\sum_j\abs{w_{n,j}}$. They converge to $\int_a^bf$ for every
+        $f\in\Cont[a,b]$ if and only if they do for every polynomial and
+        $\sup_n\sum_j\abs{w_{n,j}}<\infty$ (\stars{2}).
+  \item \exr{completeness-consequences:exr:weakly-continuous}: if $T\colon X\to Y$ is
+        linear and $\psi\circ T$ is continuous for every $\psi\in\dual Y$, then $T$ is
+        bounded, also when $X$ and $Y$ are not complete (\stars{2}).
+  \item \exr{completeness-consequences:exr:projections}: a bounded projection
+        $P\ne0$ on a normed space has $\norm P\ge1$, and $I-P$ is a bounded projection
+        with the range $\Ker P$ (\stars{2}).
+  \item \exr{completeness-consequences:exr:residual}: the functions
+        $f\in\Cont(\mathbb T)$ whose Fourier partial sums at $0$ are unbounded form a
+        dense $G_\delta$ subset of $\Cont(\mathbb T)$ (\stars{1}).
+  \item \exr{completeness-consequences:exr:quotient-l1}: every separable Banach space
+        is isomorphic to a quotient $\ell^1/M$ (\stars{1}).
+  \item \exr{completeness-consequences:exr:homeomorphic}: a normed space that is
+        homeomorphic to a complete metric space is complete (\stars{1}).
+\end{itemize}
 \end{essexercises}
