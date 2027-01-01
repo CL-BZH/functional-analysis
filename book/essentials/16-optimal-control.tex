@@ -1,7 +1,7 @@
 % Essentials of Chapter 16: Optimal Control
 \esschapter{ch:optimal-control}{Optimal Control}{A linear system is
 controllable exactly when Kalman's rank condition holds, and the cheapest
-control is a least squares solution given by the Gramian. For nonlinear
+control is a minimum-norm solution given by the Gramian. For nonlinear
 systems, the adjoint (costate) equation gives the gradient of the cost and
 Pontryagin's conditions; Hamilton--Jacobi--Bellman verifies optimality, and
 the linear--quadratic regulator is solved by a Riccati equation.}
@@ -62,21 +62,28 @@ x'=f_x(x_u,u)\delta x+f_u(x_u,u)v$, $\delta x(0)=0$.
 Consider $x'=f(x,u)$, $x(0)=x_0$, with $f\colon\R^n\times\R^m\to\R^n$ of class
 $\Cont^1$ and $\sup\norm{f_x}<\infty$, continuous controls
 $u\colon[0,T]\to\R^m$ with states $x_u$, and $I(u)=\int_0^TF(x_u,u,t)\,dt$
-with $F$ real of class $\Cont^1$, to be minimised over continuous controls.
-Let $H(x,u,p,t)=F(x,u,t)+p^\top f(x,u)$ the Hamiltonian. For a control $u$
+with $F$ real, continuous with continuous partial derivatives $F_x$, $F_u$, to
+be minimised over continuous controls. The Hamiltonian is
+$H(x,u,p,t)=F(x,u,t)+p^\top f(x,u)$.
+
+For a control $u$
 with state $x$, let $p$ solve the adjoint equation $p'=-\partial_xH$,
 $p(T)=0$, backwards in time. Then $I'(u)v=\int_0^T\partial_uH\,v\,dt$: the
-$L^2$ gradient of $I$ is $\partial_uH(x,u,p,t)^\top$. If $u^*$ is optimal,
-with state $x^*$ and costate $p^*$: $x^{*\prime}=\partial_pH$, $p^{*\prime}=
+$L^2$ gradient of $I$ is $\partial_uH(x,u,p,t)^\top$.
+
+If $u^*$ is optimal (a minimiser of $I$ over the continuous controls),
+with state $x^*$ and costate $p^*$, then $x^{*\prime}=\partial_pH$, $p^{*\prime}=
 -\partial_xH$, and $\partial_uH(x^*,u^*,p^*,t)=0$ on $[0,T]$.
 \end{essthm}
 
 \begin{essthm}[2]{Hamilton--Jacobi--Bellman, verification}{optimal-control:thm:hjb}
 Consider the system $x'=f(x,u)$ with $f\colon\R^n\times\R^m\to\R^n$ of
 class $\Cont^1$ and $\sup\norm{f_x}<\infty$, and the cost
-$\int_\tau^TF(x,u,t)\,dt$ with $F$ of class $\Cont^1$
+$\int_\tau^TF(x,u,t)\,dt$ with $F$ continuous with continuous partial
+derivatives $F_x$, $F_u$
 (\bk{optimal-control:thm:pontryagin}). Let $W\colon\R^n\times[0,T]\to\R$
-be continuous, $\Cont^1$ on $\R^n\times(0,T)$, with $W(\xi,T)=0$ and
+be continuous, $\Cont^1$ on $\R^n\times(0,T)$, with $W(\xi,T)=0$ for all
+$\xi$ and, on $\R^n\times(0,T)$,
 $\partial_tW+\min_{v\in\R^m}(\nabla_\xi W^\top f(\xi,v)+ F(\xi,v,t))=0$,
 the minimum attained everywhere. Then $\int_\tau^TF(x,u,t) \,dt\ge
 W(x(\tau),\tau)$ for every continuous control $u$ on $[\tau,T]$ with state
@@ -105,6 +112,9 @@ the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
         -\partial_xH$, $p(T)=0$, backwards, and $\partial_uH=0$.
   \item Eliminate $u$ and solve the two-point boundary value problem; for
         linear--quadratic problems, use the Riccati equation.
+  \item The conditions are necessary for a control that is assumed optimal.
+        Prove optimality by convexity of the cost as a function of $u$, or by
+        \bk{optimal-control:thm:hjb}.
   \item Numerically, use $\partial_uH$ as the gradient of the cost.
 \end{steps}
 \end{essmethod}
@@ -118,6 +128,14 @@ the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
         from the final condition $p(T)=0$; imposing $p(0)=0$ instead gives
         the wrong costate (in \exr{optimal-control:exr:scalar}, $p=-2x'$
         with $p(1)=0$, not $p(0)=0$).
+  \item An optimal control need not exist, and then Pontryagin's conditions
+        may have no solution: for $x'=u$, $x(0)=0$ and
+        $I(u)=\frac12\int_0^1(x-1)^2$, the infimum over continuous controls is
+        $0$ and is not attained.
+  \item The conditions are not sufficient when the cost is not convex: for
+        $x'=u$, $x(0)=0$ and $I(u)=\int_0^\pi(u^2-x^2)$, the control $u=0$
+        satisfies them, but $u(t)=\frac12\cos\frac t2$ has the cost
+        $-\frac{3\pi}8<I(0)=0$.
 \end{tight}
 \end{esspitfall}
 
@@ -126,7 +144,7 @@ the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
 \begin{tight}
   \item \exr{optimal-control:exr:scalar}: $\int_0^1(x^2+u^2)$ with $x'=u$,
         $x(0)=1$ is minimised by $x=\cosh(1-t)/\cosh1$, with cost $\tanh1$,
-        as in the free end point problem (\stars{3}).
+        as in the free endpoint problem (\stars{3}).
   \item \exr{optimal-control:exr:uncontrollable}: $x'=Ax+Bu$ with
         $A=\operatorname{diag}(1,2)$, $B=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$ is not controllable,
         with $B=\begin{bsmallmatrix}1\\1\end{bsmallmatrix}$ it is (\stars{2}).
