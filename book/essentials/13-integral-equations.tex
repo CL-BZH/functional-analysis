@@ -1,205 +1,590 @@
 % Essentials of Chapter 13: Integral Equations and Boundary Value Problems
 \esschapter{ch:integral-equations}{Integral and Differential
-Equations}{Integral equations with symmetric kernels are solved by
-eigenfunction expansions; equations of the first kind are solvable only under
-Picard's criterion. The Green's function turns a boundary value problem into a
-compact self-adjoint integral operator, which gives the Sturm--Liouville
-theorem; the weak formulation gives existence by Lax--Milgram.}
+Equations}{Integral equations of the second kind with a symmetric kernel are
+solved by eigenfunction expansions; equations of the first kind are solvable
+only under Picard's criterion, and small errors in the data are dangerous. The
+Green's function turns a boundary value problem into an integral operator, which
+is compact and self-adjoint; the spectral theorem for this operator gives the
+Sturm--Liouville theorem. The weak formulation uses only one derivative of the
+unknown, and the Lax--Milgram theorem gives existence.}
 
 \esssection{Integral equations}
 
 \begin{essthm}[3]{Equations of the second
 kind}{integral-equations:prop:second-kind}
-Let $k\in L^2([a,b]^2)$ with $k(s,t)=\overline{k(t,s)}$, so that $K=T_k$ is
-compact and self-adjoint on $L^2[a,b]$, with non-zero eigenvalues $\lambda_n$
-(repeated according to multiplicity) and orthonormal eigenfunctions $e_n$.
-
-If $\mu\in\K$ and $\mu\lambda_n\ne1$ for
-all $n$, then for every $g\in L^2[a,b]$ the equation $f-\mu Kf=g$ has the
-unique solution
+Let $k\in L^2([a,b]^2)$ with $k(s,t)=\overline{k(t,s)}$ for almost all $(s,t)$.
+The integral operator
 \[
-  f=g+\sum_n\frac{\mu\lambda_n}{1-\mu\lambda_n}\inner g{e_n}e_n ,
+  (Kf)(s)=\int_a^bk(s,t)f(t)\,dt
 \]
-the series converging in $L^2[a,b]$.
-
-If $\mu\lambda_m=1$, it is solvable if and only if $\inner
-g{e_n}=0$ for all $n$ with $\lambda_n=\lambda_m$; the solutions are then the
-functions $f+e$, with $f$ one solution and $Ke=\lambda_me$.
+is compact and self-adjoint on $L^2[a,b]$. Let $\lambda_n$ be its non-zero
+eigenvalues, repeated according to multiplicity, and $e_n$ orthonormal
+eigenfunctions. Let $\mu\in\K$.
+\begin{enumerate}
+  \item If $\mu\lambda_n\ne1$ for all $n$, then for every $g\in L^2[a,b]$ the
+        equation $f-\mu Kf=g$ has the unique solution
+        \[
+          f=g+\sum_n\frac{\mu\lambda_n}{1-\mu\lambda_n}\inner g{e_n}e_n ,
+        \]
+        the series converging in $L^2[a,b]$.
+  \item If $\mu\lambda_m=1$ for some $m$, the equation is solvable if and only
+        if $\inner g{e_n}=0$ for every $n$ with $\lambda_n=\lambda_m$. In that
+        case, if $f$ is one solution, the solutions are the functions $f+e$ with
+        $Ke=\lambda_me$.
+\end{enumerate}
+\inwords{on each eigenfunction the equation reads
+$(1-\mu\lambda_n)\inner f{e_n}=\inner g{e_n}$, and the component of $g$ in
+$\Ker K$ is not changed.}
 \end{essthm}
 
-\begin{essthm}[3]{Picard's criterion}{integral-equations:prop:picard}
-Let $K\colon H\to Y$ be compact between Hilbert spaces, with singular value
-decomposition $Kx=\sum_n\sigma_n\inner x{v_n}w_n$
-(\bk{spectral-theorem:thm:svd}), and $g\in Y$. The equation of the first kind
-$Kf=g$ is solvable if and only if
+\begin{essex}[2]{A kernel with two
+eigenvalues}{integral-equations:par:two-eigenvalues}
+On $L^2[-1,1]$ let $(Kf)(s)=\int_{-1}^1(1+st)f(t)\,dt$. The non-zero eigenvalues
+are $2$, with the eigenfunction $1$, and $\frac23$, with the eigenfunction $s$.
+
+\emph{Solve $f-\mu Kf=s^2$.} Write $s^2=(s^2-\frac13)+\frac13$. The first term
+is in $\Ker K$, and the constant is divided by $1-2\mu$. So, for
+$\mu\ne\frac12$ and $\mu\ne\frac32$,
+\[
+  f(s)=s^2-\frac13+\frac1{3(1-2\mu)} .
+\]
+
+\emph{Exceptional values.} For $\mu=\frac12$ there is no solution, since $s^2$
+is not orthogonal to $1$. For $\mu=\frac32$ there are infinitely many, since
+$s^2$ is orthogonal to $s$: $f(s)=s^2-\frac12+\beta s$ with $\beta\in\K$.
+\end{essex}
+
+\begin{essthm}[2]{Picard's criterion}{integral-equations:prop:picard}
+Let $K\colon H\to Y$ be a compact operator between Hilbert spaces, with the
+singular value decomposition $Kf=\sum_n\sigma_n\inner f{v_n}w_n$, and let
+$g\in Y$. The equation of the first kind $Kf=g$ has a solution $f\in H$ if and
+only if
 \[
   g\perp\Ker K^*\qquad\text{and}\qquad
-  \sum_n\frac{\abs{\inner g{w_n}}^2}{\sigma_n^2}<\infty ;
+  \sum_n\frac{\abs{\inner g{w_n}}^2}{\sigma_n^2}<\infty .
 \]
-its only solution of minimal norm is then
-$\sum_n\sigma_n^{-1}\inner g{w_n}v_n$.
+In that case there is exactly one solution of minimal norm,
+\[
+  f=\sum_n\frac{\inner g{w_n}}{\sigma_n}\,v_n .
+\]
 
-If $K$ has infinite rank, then $\sigma_n\to0$, and small errors in
-$g$ are amplified without bound.
+\emph{Example.} On $\ell^2$ let $Dx=(x_1,\frac{x_2}2,\frac{x_3}3,\dots)$. Here
+$\sigma_n=\frac1n$, and $y\in\Ran D$ if and only if
+$\sum_nn^2\abs{y_n}^2<\infty$. So $(\frac1{n^2})_n$ is in the range, and
+$(\frac1n)_n$ is in $\ell^2$ but not in the range.
 \end{essthm}
 
-\esssection{Boundary value problems}
+\begin{essex}[2]{Differentiation is
+ill-posed}{integral-equations:par:differentiation}
+Let $(Vf)(s)=\int_0^sf(t)\,dt$ on $L^2[0,1]$. Solving $Vf=g$ means
+differentiating $g$. With $\omega_n=(n-\frac12)\pi$, the singular values of $V$
+are $\sigma_n=\frac1{\omega_n}$, and the singular vectors are
+\[
+  v_n(t)=\sqrt2\cos(\omega_nt),\qquad w_n(s)=\sqrt2\sin(\omega_ns) .
+\]
 
-\begin{essthm}[2]{Green's function}{integral-equations:thm:green}
-Let $Lu=-(pu')'+qu$ for $u\in\Cont^2[a,b]$, with $p\in\Cont^1[a,b]$, $p>0$,
-$q\in\Cont[a,b]$ real. Assume that $Lu=0$, $u(a)=u(b)=0$ holds only for $u=0$;
-this is the case if $q\ge0$
-(\bk{integral-equations:prop:symmetry}). Let $\varphi$, $\psi$ solve
-$L\varphi=L\psi=0$ on $[a,b]$ with $\varphi(a)=0$, $\varphi'(a)=1$,
-$\psi(b)=0$, $\psi'(b)=-1$.
+\emph{Exact data.} For $g(s)=s$ the solution is the constant function $1$.
 
-Then $W= p(\varphi'\psi-\varphi\psi')$ is a
-non-zero constant, $G(s,t)=\frac1W \varphi(\min(s,t))\psi(\max(s,t))$ is
-continuous and symmetric, and for $f\in\Cont[a,b]$,
-$u(s)=\int_a^bG(s,t)f(t)\,dt$ is the unique $u\in \Cont^2[a,b]$ with $Lu=f$
-and $u(a)=u(b)=0$.
+\emph{Data with an error.} Add $0.01\,w_{100}$ to $g$. As
+$\norm g_2=\frac1{\sqrt3}$, this is an error of about $1.7\%$. The solution
+changes by $0.01\,\omega_{100}v_{100}$, of norm
+$0.01\times99.5\pi\approx3.1$: about three times the norm of the exact solution.
+\end{essex}
+
+\begin{esspitfall}
+\emph{Equations of the first kind are ill-posed.} Let $K$ be a compact operator
+between Hilbert spaces, of infinite rank, with singular values $\sigma_n$ and
+singular vectors $v_n$, $w_n$ ($Kv_n=\sigma_nw_n$). Then $\sigma_n\to0$.
+\begin{itemize}
+  \item The range of $K$ is not closed: arbitrarily close to every $g\in\Ran K$
+        there are vectors of $\cl{\Ran K}$ for which $Kf=g$ has no solution.
+  \item An error $\eps w_n$ in $g$, of norm $\eps$, changes the solution of
+        minimal norm by $\frac\eps{\sigma_n}v_n$. Its norm
+        $\frac\eps{\sigma_n}$ is arbitrarily large for large $n$.
+\end{itemize}
+An equation of the second kind $f-\mu Kf=g$, with $K$ compact and self-adjoint
+and $\mu\lambda\ne1$ for every eigenvalue $\lambda$ of $K$, is well-posed: the
+factors $\frac1{1-\mu\lambda}$ are bounded.
+\end{esspitfall}
+
+\esssection{Green's functions}
+
+\begin{essthm}[2]{Sturm--Liouville operators: integration by parts and
+symmetry}{integral-equations:prop:symmetry}
+Let $p\in\Cont^1[a,b]$ with $p>0$, and let $q\in\Cont[a,b]$ be real. The
+\emph{Sturm--Liouville operator} with these coefficients is
+\[
+  Lu=-(pu')'+qu,\qquad u\in\Cont^2[a,b] .
+\]
+Let $u,v\in\Cont^2[a,b]$ satisfy the \emph{Dirichlet conditions}: they vanish at
+$a$ and $b$. The inner product is that of $L^2[a,b]$.
+\begin{enumerate}
+  \item $\displaystyle\inner{Lu}v
+        =\int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr)$.
+  \item $\inner{Lu}v=\inner u{Lv}$: the operator $L$ is symmetric.
+  \item $\displaystyle\inner{Lu}u=\int_a^b\bigl(p\abs{u'}^2+q\abs u^2\bigr)
+        \ge(\min q)\norm u_2^2$.
+  \item If $q\ge0$ and $Lu=0$, then $u=0$.
+\end{enumerate}
+The simplest case is $Lu=-u''$, with $p=1$ and $q=0$.
+\end{essthm}
+
+\begin{essthm}[3]{Green's function}{integral-equations:thm:green}
+Let $Lu=-(pu')'+qu$ for $u\in\Cont^2[a,b]$, with $p\in\Cont^1[a,b]$, $p>0$, and
+$q\in\Cont[a,b]$ real. Assume that $u=0$ is the only $u\in\Cont^2[a,b]$ with
+$Lu=0$ and $u(a)=u(b)=0$; this is the case if $q\ge0$.
+
+Let $\varphi$ and $\psi$ be the solutions on $[a,b]$ of
+\[
+  L\varphi=0,\ \ \varphi(a)=0,\ \ \varphi'(a)=1,\qquad\qquad
+  L\psi=0,\ \ \psi(b)=0,\ \ \psi'(b)=-1 .
+\]
+Then $W=p(\varphi'\psi-\varphi\psi')$ is a non-zero constant. The
+\emph{Green's function}
+\[
+  G(s,t)=\frac1W\,\varphi(\min(s,t))\,\psi(\max(s,t)),\qquad s,t\in[a,b],
+\]
+is real, continuous and symmetric. For every $f\in\Cont[a,b]$ the function
+\[
+  u(s)=\int_a^bG(s,t)f(t)\,dt
+\]
+is the unique $u\in\Cont^2[a,b]$ with $Lu=f$ and $u(a)=u(b)=0$.
+
+\inwords{the inverse of $L$ with these boundary conditions is an integral
+operator with a continuous kernel; $G(s,t)$ plays the role of the entries of an
+inverse matrix, and $s\mapsto G(s,t)$ is the response to a unit load
+concentrated at $t$.}
 \end{essthm}
 
 \begin{essex}[2]{The simplest Green's function}{integral-equations:ex:green}
-For $Lu=-u''$ on $[0,1]$ with $u(0)=u(1)=0$ ($p=1$, $q=0$): the solutions of
-$-u''=0$ with
+Consider $-u''=f$ on $[0,1]$ with $u(0)=u(1)=0$. The solutions of $-u''=0$ with
 $\varphi(0)=0$, $\varphi'(0)=1$ and $\psi(1)=0$, $\psi'(1)=-1$ are
-$\varphi(s)=s$, $\psi(s)=1-s$, the constant $W=\varphi'\psi-\varphi\psi'$
-is $1$, and $G(s,t)=\min(s,t)-st$, the Brownian bridge kernel. So for
-$f\in\Cont[0,1]$, $u(s)=\int_0^1(\min(s,t)-st)f(t)\,dt$ solves $-u''=f$,
-$u(0)=u(1)=0$.
+$\varphi(s)=s$ and $\psi(s)=1-s$. So $W=\varphi'\psi-\varphi\psi'=(1-s)+s=1$,
+and
+\[
+  G(s,t)=\min(s,t)\,\bigl(1-\max(s,t)\bigr)=\min(s,t)-st ,
+\]
+the Brownian bridge kernel. For $f\in\Cont[0,1]$ the solution is
+$u(s)=\int_0^1G(s,t)f(t)\,dt$.
+
+For $f=1$ this gives $u(s)=\frac{s(1-s)}2$, and indeed $-u''=1$.
 \end{essex}
 
-\begin{essthm}[2]{Sturm--Liouville}{integral-equations:thm:sturm-liouville}
-Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$ real.
-The problem $Lu=\lambda u$, $u(a)=u(b)=0$, $u\in\Cont^2[a,b]$, has real
-eigenvalues $\lambda_1<\lambda_2<\cdots\to\infty$, each eigenspace is
-one-dimensional, and the normalised eigenfunctions form an orthonormal
-basis of $L^2[a,b]$.
+\begin{essthm}[2]{How to recognise a Green's
+function}{integral-equations:prop:recognise}
+Let $Lu=-(pu')'+qu$ on $[a,b]$ with $p\in\Cont^1[a,b]$, $p>0$, and
+$q\in\Cont[a,b]$ real. Assume that $u=0$ is the only $u\in\Cont^2[a,b]$ with
+$Lu=0$ and $u(a)=u(b)=0$, and let $G$ be the Green's function of $L$ with these
+boundary conditions.
+
+For $t\in(a,b)$ the function $g(s)=G(s,t)$ is the only function on $[a,b]$ whose
+restrictions to $[a,t]$ and $[t,b]$ are $\Cont^2$ and which has the four
+properties:
+\begin{enumerate}
+  \item $Lg=0$ on $[a,t]$ and on $[t,b]$;
+  \item $g(a)=g(b)=0$;
+  \item $g$ is continuous at $t$;
+  \item $pg'$ jumps by $-1$ at $t$: $p(t)\bigl(g'(t^+)-g'(t^-)\bigr)=-1$, where
+        $g'(t^-)$ and $g'(t^+)$ are the left and the right derivative.
+\end{enumerate}
+
+\emph{Example.} For $-u''$ on $[0,1]$, (i) and (ii) give $g(s)=\alpha s$ on the
+left of $t$ and $g(s)=\beta(1-s)$ on the right. Then (iii) reads
+$\alpha t=\beta(1-t)$ and (iv) reads $-\beta-\alpha=-1$. So $\alpha=1-t$ and
+$\beta=t$.
+\end{essthm}
+
+\begin{essex}[1]{The Green's function as an inverse
+matrix}{integral-equations:par:inverse-matrix}
+On $[0,1]$ take the points $0,\frac14,\frac12,\frac34,1$, with step
+$h=\frac14$. Replace $-u''=f$, $u(0)=u(1)=0$ by the equations
+$(-u_{i-1}+2u_i-u_{i+1})/h^2=f_i$ for $i=1,2,3$, with $u_0=u_4=0$. This is
+$Au=f$ with
+\[
+  A=16\begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix},\qquad
+  A^{-1}=\frac1{64}\begin{bmatrix}3&2&1\\2&4&2\\1&2&3\end{bmatrix} .
+\]
+With the Green's function $G(s,t)=\min(s,t)-st$ of $-u''$,
+$(A^{-1})_{ij}=h\,G(ih,jh)$. So $u_i=\sum_jG(ih,jh)f_j\,h$, a Riemann sum for
+$\int_0^1G(ih,t)f(t)\,dt$.
+\end{essex}
+
+\begin{esspitfall}
+\emph{Without uniqueness there is no Green's function.} If a function
+$u_0\ne0$ satisfies $Lu_0=0$ and the boundary conditions, then $u$ and $u+u_0$
+solve the same problem $Lu=f$.
+\begin{itemize}
+  \item For $Lu=-u''-u$ on $[0,\pi]$ with $u(0)=u(\pi)=0$, take $u_0=\sin$.
+  \item For $Lu=-u''$ on $[0,\pi]$ with the \emph{Neumann conditions}
+        $u'(0)=u'(\pi)=0$, take a constant. With $-u''+u$ in place of $-u''$,
+        the only such $u_0$ is $0$, and there is a Green's function.
+\end{itemize}
+\end{esspitfall}
+
+\esssection{The Sturm--Liouville theorem}
+
+\begin{essthm}[3]{Sturm--Liouville
+theorem}{integral-equations:thm:sturm-liouville}
+Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real.
+The eigenvalue problem
+\[
+  Lu=\lambda u,\qquad u(a)=u(b)=0,\qquad u\in\Cont^2[a,b],
+\]
+has real eigenvalues
+\[
+  \lambda_1<\lambda_2<\cdots,\qquad\lambda_n\to\infty .
+\]
+Each eigenspace is one-dimensional, and the normalised eigenfunctions $e_n$ form
+an orthonormal basis of $L^2[a,b]$: for every $f\in L^2[a,b]$,
+\[
+  f=\sum_n\inner f{e_n}e_n\qquad\text{in }L^2[a,b] .
+\]
 \end{essthm}
 
 \begin{essproof}[2]{Invert $L$ by its Green's
 function}{integral-equations:thm:sturm-liouville}
-Let $Lu=-(pu')'+qu$ on $[a,b]$ with $p\in\Cont^1[a,b]$, $p>0$,
-$q\in\Cont[a,b]$ real, and Dirichlet conditions $u(a)=u(b)=0$. Shift $q$ by a
-constant so that $q>0$, and let $G$ be the Green's function of $L$
-(\bk{integral-equations:thm:green}). The integral operator $T$ with kernel $G$
-on $L^2[a,b]$ is compact, self-adjoint, positive, and injective (the functions
-in $\Cont^2[a,b]$ vanishing at $a$ and $b$ are dense,
-\bk{integral-equations:lem:dense}). By the spectral theorem $L^2[a,b]$ has an
-orthonormal basis of eigenfunctions of $T$, with eigenvalues $\mu_n>0$ tending
-to $0$; they are eigenfunctions of $L$ with eigenvalues $1/\mu_n\to\infty$.
+Let $Lu=-(pu')'+qu$ on $[a,b]$ with $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$
+real, and the boundary conditions $u(a)=u(b)=0$.
+
+\emph{Step 0: the operator $T$.} Adding a constant to $q$ shifts the eigenvalues
+and keeps the eigenfunctions; so let $q>0$. Let $G$ be the Green's function of
+$L$ and $T$ the integral operator with kernel $G$ on $L^2[a,b]$. As $G$ is
+continuous, real and symmetric, $T$ is compact and self-adjoint.
+
+\emph{Step 1: $T$ is positive.} For continuous $f$ and $u=Tf$,
+$\inner{Tf}f=\inner u{Lu}=\int_a^b(p\abs{u'}^2+q\abs u^2)\ge0$. By density this
+holds for all $f\in L^2[a,b]$.
+
+\emph{Step 2: $T$ is injective.} Let $Tf=0$. If $h\in\Cont^2[a,b]$ vanishes at
+$a$ and $b$, then $h=T(Lh)$, so
+\[
+  \inner fh=\inner f{T(Lh)}=\inner{Tf}{Lh}=0 .
+\]
+These functions $h$ are dense in $L^2[a,b]$
+(\bk{integral-equations:lem:dense}); hence $f=0$.
+
+\emph{Steps 3 and 4: from $T$ to $L$.} By the spectral theorem $L^2[a,b]$ has an
+orthonormal basis of eigenfunctions of $T$, with eigenvalues $\mu_n>0$. The
+operator $T$ maps $L^2[a,b]$ into the continuous functions; so an eigenfunction
+$e$ is continuous, $e=T(e/\mu_n)$ is $\Cont^2$, and $Le=\frac1{\mu_n}e$.
+
+\emph{Step 5: simple eigenvalues.} Two eigenfunctions $u$, $v$ for the same
+$\lambda$ vanish at $a$. The function $w=v'(a)u-u'(a)v$ satisfies $Lw=\lambda w$
+and $w(a)=w'(a)=0$; so $w=0$, by uniqueness for initial value problems. As
+$u'(a)\ne0$ for the same reason, $v$ is a multiple of $u$.
+
+\emph{Step 6: conclusion.} There are infinitely many $\mu_n$, and $\mu_n\to0$.
+So $\lambda_n=\frac1{\mu_n}\to\infty$.
 \end{essproof}
 
-\begin{essex}[3]{Fourier sine series}{integral-equations:ex:sine}
-For $Lu=-u''$ on $[0,\pi]$ with Dirichlet conditions $u(0)=u(\pi)=0$, the
-eigenvalues are $n^2$ with eigenfunctions $\sqrt{2/\pi}\sin(nx)$, $n\ge1$:
-the sines form an orthonormal basis of $L^2[0,\pi]$. Neumann conditions
+\begin{essex}[2]{Fourier sine series}{integral-equations:ex:sine}
+The problem $-u''=\lambda u$ on $[0,\pi]$ with $u(0)=u(\pi)=0$ has the
+eigenvalues $\lambda_n=n^2$, $n\ge1$, with the normalised eigenfunctions
+\[
+  e_n(x)=\sqrt{\tfrac2\pi}\,\sin(nx) .
+\]
+So these sines form an orthonormal basis of $L^2[0,\pi]$.
+
+On $[0,1]$ the eigenvalues are $n^2\pi^2$, and
+$e_n(s)=\sqrt2\sin(n\pi s)$.
+
+Other boundary conditions give other bases: the Neumann conditions
 $u'(0)=u'(\pi)=0$ give the cosines (\exr{integral-equations:exr:neumann}).
-For a Sturm--Liouville operator $L$ with eigenvalues $\lambda_n$ and
-orthonormal eigenfunctions $e_n$ (\bk{integral-equations:thm:sturm-liouville}),
-$\mu$ not an eigenvalue and $f\in\Cont[a,b]$, $Lu-\mu u=f$ with the
-boundary conditions has the unique solution $u=\sum_n\frac{\inner f{e_n}}
-{\lambda_n-\mu}e_n\in\Cont^2[a,b]$, the series converging in $L^2$
-(\bk{integral-equations:prop:expansion}).
 \end{essex}
+
+\begin{essthm}[1]{The Green's function of $-u''$ as a
+series}{integral-equations:par:green-series}
+The function $G(s,t)=\min(s,t)-st$ is the Green's function of $-u''$ on $[0,1]$
+with $u(0)=u(1)=0$. The integral operator with this kernel has the
+eigenvalues $\frac1{n^2\pi^2}$, $n\ge1$, with the eigenfunctions
+$\sqrt2\sin(n\pi s)$. By Mercer's theorem,
+\[
+  \min(s,t)-st=\sum_{n=1}^\infty\frac{2\sin(n\pi s)\sin(n\pi t)}{n^2\pi^2}
+  \qquad\text{uniformly on }[0,1]^2 .
+\]
+The sum of the eigenvalues is $\int_0^1G(s,s)\,ds=\int_0^1s(1-s)\,ds=\frac16$:
+once more $\sum_n\frac1{n^2}=\frac{\pi^2}6$.
+\end{essthm}
+
+\begin{essthm}[2]{Expansion of the solution in
+eigenfunctions}{integral-equations:prop:expansion}
+Let $Lu=-(pu')'+qu$ on $[a,b]$ with $p\in\Cont^1[a,b]$, $p>0$, and
+$q\in\Cont[a,b]$ real. Let $\lambda_n$ be the eigenvalues of $L$ with the
+conditions $u(a)=u(b)=0$, and $e_n$ the normalised eigenfunctions. Let
+$f\in\Cont[a,b]$, and let $\mu\in\K$ not be an eigenvalue. The problem
+\[
+  Lu-\mu u=f,\qquad u(a)=u(b)=0,\qquad u\in\Cont^2[a,b],
+\]
+has exactly one solution, and
+\[
+  u=\sum_n\frac{\inner f{e_n}}{\lambda_n-\mu}\,e_n\qquad\text{in }L^2[a,b] .
+\]
+
+\emph{Resonance.} When $\mu$ approaches an eigenvalue $\lambda_m$, the term
+$n=m$ becomes large if $\inner f{e_m}\ne0$. For $-u''-\mu u=1$ on $[0,1]$ with
+$u(0)=u(1)=0$, $\lambda_1=\pi^2\approx9.87$; the value $u(\frac12)$ is $0.125$
+for $\mu=0$, $0.257$ for $\mu=5$ and $0.677$ for $\mu=8$.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{itemize}
+  \item \emph{$L$ is not a bounded operator on $L^2[a,b]$.} For $-u''$ on
+        $[0,\pi]$ and $e_n(x)=\sqrt{2/\pi}\sin(nx)$, $\norm{e_n}_2=1$ and
+        $\norm{Le_n}_2=n^2$. The spectral theorem for compact operators is
+        applied to the inverse of $L$, never to $L$.
+  \item \emph{The theorem needs $p>0$ on the whole interval.} The Legendre
+        polynomials satisfy $-((1-x^2)P_n')'=n(n+1)P_n$ on $[-1,1]$, but
+        $p(x)=1-x^2$ vanishes at the endpoints, and the theorem does not cover
+        this operator.
+\end{itemize}
+\end{esspitfall}
 
 \esssection{Weak solutions}
 
-\begin{essdef}[3]{The space $H^1_0$ and weak
-solutions}{integral-equations:def:weak}
-$H^1_0(a,b)$ is the space of absolutely continuous $u\colon[a,b]\to\K$ with
-$u'\in L^2[a,b]$ and $u(a)=u(b)=0$, with $\inner uv=\int_a^bu'\overline{v'}$.
-For $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$ real, and
-$f\in L^2[a,b]$, a weak solution of $Lu=f$, $u(a)=u(b)=0$, is $u\in
-H^1_0(a,b)$ with $\int_a^b(pu'\overline{v'}+qu\overline v)=\int_a^bf\overline
-v$ for all $v\in H^1_0(a,b)$.
+\begin{essdef}[2]{The space $H^1_0(a,b)$}{integral-equations:def:h10}
+$H^1_0(a,b)$ is the space of the absolutely continuous functions
+$u\colon[a,b]\to\K$ with $u'\in L^2[a,b]$ and $u(a)=u(b)=0$. For
+$u,v\in H^1_0(a,b)$,
+\[
+  \inner uv_{H^1_0}=\int_a^bu'\overline{v'},\qquad
+  \norm u_{H^1_0}=\norm{u'}_2 .
+\]
+
+With this inner product $H^1_0(a,b)$ is a Hilbert space: $u\mapsto u'$ is a
+linear isometry onto the closed subspace $\{g\in L^2[a,b]:\int_a^bg=0\}$ of
+$L^2[a,b]$ (\bk{integral-equations:lem:h10}).
+
+\emph{Examples} on $(0,1)$.
+\begin{itemize}
+  \item The tent $u(s)=\min(s,\frac12)-\frac s2$ is in $H^1_0(0,1)$, with
+        $\norm u_{H^1_0}=\frac12$. It is not $\Cont^1$.
+  \item $u(s)=\sqrt s\,(1-s)$ vanishes at $0$ and $1$, but it is not in
+        $H^1_0(0,1)$: near $0$, $\abs{u'(s)}^2$ behaves like $\frac1{4s}$,
+        which is not integrable.
+\end{itemize}
 \end{essdef}
 
-\begin{essthm}[2]{$H^1_0$ is a Hilbert space; Poincaré
-inequality}{integral-equations:lem:poincare}
-Let $H^1_0(a,b)$ be the space of absolutely continuous $u\colon[a,b]\to\K$
-with $u'\in L^2[a,b]$ and $u(a)=u(b)=0$, with $\inner
-uv=\int_a^bu'\overline{v'}$. It is a Hilbert space: $u\mapsto u'$ is a linear
-isometry onto the closed subspace $\{g\in L^2[a,b]:\int_a^bg=0\}$
-(\bk{integral-equations:lem:h10}). For $u\in H^1_0(a,b)$, $\norm
-u_\infty\le(b-a)^{1/2}\norm{u'}_2$ and $\norm u_2\le(b-a)\norm{u'}_2$:
-$\abs{u(s)}=\abs{\int_a^su'}\le (s-a)^{1/2}\norm{u'}_2$ by Cauchy--Schwarz. The
-best constant in the second inequality is $\frac{b-a}\pi$
-(\bk{integral-equations:prop:poincare-constant}).
+\begin{essthm}[3]{Poincaré inequality}{integral-equations:lem:poincare}
+Let $u\colon[a,b]\to\K$ be absolutely continuous with $u'\in L^2[a,b]$ and
+$u(a)=u(b)=0$, that is, $u\in H^1_0(a,b)$. Then
+\[
+  \norm u_\infty\le(b-a)^{1/2}\norm{u'}_2\qquad\text{and}\qquad
+  \norm u_2\le(b-a)\norm{u'}_2 .
+\]
+
+\emph{Reason.} As $u(a)=0$, the Cauchy--Schwarz inequality gives
+$\abs{u(s)}=\bigl|\int_a^su'\bigr|\le(s-a)^{1/2}\norm{u'}_2$. Square and
+integrate for the second inequality.
+
+\emph{Best constant} (\bk{integral-equations:prop:poincare-constant}):
+$\norm u_2\le\frac{b-a}\pi\norm{u'}_2$, with equality for
+$u(s)=\sin\bigl(\frac{\pi(s-a)}{b-a}\bigr)$.
+
+\emph{Consequence.} On $H^1_0(a,b)$ the norms $\norm{u'}_2$ and
+$(\norm u_2^2+\norm{u'}_2^2)^{1/2}$ are equivalent.
 \end{essthm}
+
+\begin{esspitfall}
+\emph{The Poincaré inequality needs a boundary condition.} The constant function
+$u=1$ on $[a,b]$ has $u'=0$ and $\norm u_2=(b-a)^{1/2}\ne0$. So no inequality
+$\norm u_2\le C\norm{u'}_2$ holds for all $u\in\Cont^1[a,b]$. In the proof,
+$u(a)=0$ is what allows writing $u(s)=\int_a^su'$.
+\end{esspitfall}
+
+\begin{essdef}[3]{Weak and classical solutions}{integral-equations:def:weak}
+Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real.
+Let $H^1_0(a,b)$ be the space of the absolutely continuous functions $u$ on
+$[a,b]$ with $u'\in L^2[a,b]$ and $u(a)=u(b)=0$.
+
+\emph{Weak solution.} Let $f\in L^2[a,b]$. A \emph{weak solution} of $Lu=f$,
+$u(a)=u(b)=0$, is a function $u\in H^1_0(a,b)$ with
+\[
+  \int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr)=\int_a^bf\overline v
+  \qquad\text{for all }v\in H^1_0(a,b) .
+\]
+
+\emph{Classical solution.} Let $f\in\Cont[a,b]$. A \emph{classical solution} is
+a function $u\in\Cont^2[a,b]$ with $Lu=f$ on $[a,b]$ and $u(a)=u(b)=0$.
+
+\emph{Comparison} (\bk{integral-equations:prop:classical-weak}). For
+$f\in\Cont[a,b]$, a classical solution is a weak solution, and a weak solution
+that belongs to $\Cont^2[a,b]$ is a classical solution.
+\end{essdef}
 
 \begin{essthm}[3]{Existence of weak solutions}{integral-equations:thm:weak}
-Let $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real with $q\ge0$. For
-every $f\in L^2[a,b]$ there is a unique weak solution of $-(pu')'+qu=f$,
-$u(a)=u(b)=0$: a unique absolutely continuous $u$ with $u'\in L^2[a,b]$,
-$u(a)=u(b)=0$ and $\int_a^b(pu'\overline{v'}+qu\overline v)=\int_a^bf\overline
-v$ for all such $v$ (the space $H^1_0(a,b)$); and $\norm{u'}_2\le\frac{b-a}
-{\min p}\norm f_2$. (Lax--Milgram, with coercivity from $p>0$ and boundedness
-of $v\mapsto\int f\overline v$ from Poincaré.)
+Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real
+with $q\ge0$. Let $H^1_0(a,b)$ be the space of the absolutely continuous
+functions $u$ on $[a,b]$ with $u'\in L^2[a,b]$ and $u(a)=u(b)=0$.
+
+For every $f\in L^2[a,b]$ there is a unique weak solution $u$ of $Lu=f$,
+$u(a)=u(b)=0$: a unique $u\in H^1_0(a,b)$ with
+\[
+  \int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr)=\int_a^bf\overline v
+  \qquad\text{for all }v\in H^1_0(a,b) .
+\]
+Moreover
+\[
+  \norm{u'}_2\le\frac{b-a}{\min p}\,\norm f_2 .
+\]
+For a continuous $f$ the weak solution is the classical one, given by the
+Green's function.
 \end{essthm}
 
-\bookroom{12\baselineskip}
-\begin{essmethod}[3]{solve a boundary value problem}
+\begin{essproof}[2]{Lax--Milgram in $H^1_0$}{integral-equations:thm:weak}
+Let $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$, $q\ge0$, and $f\in L^2[a,b]$.
+The space $H^1_0(a,b)$ of the absolutely continuous functions $u$ with
+$u'\in L^2[a,b]$ and $u(a)=u(b)=0$ is a Hilbert space with the norm
+$\norm u_{H^1_0}=\norm{u'}_2$. Put
+\[
+  a_L(u,v)=\int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr) ,\qquad
+  u,v\in H^1_0(a,b) .
+\]
+
+\emph{$a_L$ is bounded.} By the Cauchy--Schwarz and the Poincaré inequality,
+\[
+  \abs{a_L(u,v)}\le\bigl(\max p+(b-a)^2\max q\bigr)\norm{u'}_2\norm{v'}_2 .
+\]
+
+\emph{$a_L$ is coercive.} As $q\ge0$, $a_L(u,u)\ge(\min p)\norm{u'}_2^2$.
+
+\emph{The right side.} By the Poincaré inequality,
+\[
+  \Bigl|\int_a^bf\overline v\Bigr|\le\norm f_2\norm v_2
+  \le(b-a)\norm f_2\norm{v'}_2 .
+\]
+So, by the Riesz--Fréchet theorem, there is $\tilde f\in H^1_0(a,b)$ with
+$\int_a^bf\overline v=\inner{\tilde f}v_{H^1_0}$ for all $v$, and
+$\norm{\tilde f}_{H^1_0}\le(b-a)\norm f_2$.
+
+\emph{Conclusion.} The Lax--Milgram theorem gives a unique $u$ with
+$a_L(u,v)=\inner{\tilde f}v_{H^1_0}$ for all $v$, and
+$\norm{u'}_2\le\frac1{\min p}\norm{\tilde f}_{H^1_0}$.
+\end{essproof}
+
+\begin{essex}[2]{A weak solution that is not
+classical}{integral-equations:par:weak-numbers}
+On $[0,1]$ let $f=1$ on $[0,\frac12]$ and $f=0$ on $(\frac12,1]$. No
+$u\in\Cont^2[0,1]$ satisfies $-u''=f$, because $u''$ would have to jump. The
+weak solution of $-u''=f$, $u(0)=u(1)=0$, is
+\[
+  u(s)=\tfrac38s-\tfrac12s^2\ \text{ for }s\le\tfrac12,\qquad
+  u(s)=\tfrac18(1-s)\ \text{ for }s\ge\tfrac12 .
+\]
+At $s=\frac12$ both formulas give $u=\frac1{16}$ and $u'=-\frac18$. So $u$ is
+$\Cont^1$, and $u'$ is absolutely continuous with $u''=-f$ almost everywhere.
+Integration by parts gives $\int_0^1u'\overline{v'}=\int_0^1f\overline v$ for
+every absolutely continuous $v$ with $v'\in L^2[0,1]$ and $v(0)=v(1)=0$.
+\end{essex}
+
+\begin{essthm}[2]{Dirichlet principle}{integral-equations:par:dirichlet}
+Let $\K=\R$, $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$, $q\ge0$, and
+$f\in L^2[a,b]$. The weak solution of $-(pu')'+qu=f$, $u(a)=u(b)=0$, is the
+unique minimiser of the energy
+\[
+  E(v)=\tfrac12\int_a^b\bigl(pv'^2+qv^2\bigr)-\int_a^bfv
+\]
+over the space $H^1_0(a,b)$ of the absolutely continuous functions $v$ with
+$v'\in L^2[a,b]$ and $v(a)=v(b)=0$.
+
+\emph{Example: one tent function.} For $-u''=1$ on $[0,1]$ the solution is
+$u(s)=\frac{s(1-s)}2$, with $E(u)=-\frac1{24}$. Among the multiples $c\tau$ of
+the tent $\tau$ with $\tau(0)=\tau(1)=0$ and $\tau(\frac12)=1$,
+\[
+  E(c\tau)=2c^2-\tfrac c2
+\]
+is smallest for $c=\frac18$, with the larger energy $-\frac1{32}$. With more
+tents, on a finer grid, this is the finite element method.
+\end{essthm}
+
+\begin{essthm}[1]{Green's functions are reproducing
+kernels}{integral-equations:exr:energy-norm}
+Let $Lu=-(pu')'+qu$ with $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$,
+$q\ge0$. On the space $H^1_0(a,b)$ of the absolutely continuous functions $u$
+with $u'\in L^2[a,b]$ and $u(a)=u(b)=0$ the form
+\[
+  a_L(u,v)=\int_a^b\bigl(pu'\overline{v'}+qu\overline v\bigr)
+\]
+is an inner product, and its norm is equivalent to $\norm{u'}_2$. With this
+inner product $H^1_0(a,b)$ is a reproducing kernel Hilbert space, whose kernel
+is the Green's function $G$ of $L$ with the conditions $u(a)=u(b)=0$:
+\[
+  a_L\bigl(u,G(s,\cdot)\bigr)=u(s)\qquad\text{for }u\in H^1_0(a,b),\
+  s\in[a,b] .
+\]
+For example, $\min(s,t)-st$ is the reproducing kernel of $H^1_0(0,1)$ with
+$\inner uv=\int_0^1u'\overline{v'}$.
+\end{essthm}
+
+\begin{essmethod}[2]{solve a boundary value problem $-(pu')'+qu=f$ on $[a,b]$,
+$u(a)=u(b)=0$}
+Let $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real.
+
+\emph{With the Green's function}, if $f$ is continuous and $f=0$ gives only
+$u=0$.
 \begin{steps}
-  \item Explicitly, for $Lu=-(pu')'+qu=f$ on $[a,b]$ with $u(a)=u(b)=0$
-        (when $f=0$ gives only $u=0$):
-        find the solutions $\varphi$, $\psi$ of $Lu=0$ vanishing at $a$
-        and at $b$, the constant $W=p(\varphi'\psi-\varphi\psi')$ and the
-        Green's function $G$; $u(s)=\int_a^bG(s,t)f(t)\,dt$.
-  \item By expansion: find the eigenfunctions of $L$ with the boundary
-        conditions, expand $f$, divide by $\lambda_n-\mu$.
-  \item Abstractly: write the weak formulation, check boundedness and
-        coercivity (Poincaré), apply Lax--Milgram.
+  \item Find a solution $\varphi$ of the homogeneous equation that vanishes at
+        $a$, with $\varphi'(a)=1$, and a solution $\psi$ that vanishes at $b$,
+        with $\psi'(b)=-1$.
+  \item Compute the constant $W=p(\varphi'\psi-\varphi\psi')$ and
+        $G(s,t)=\frac1W\varphi(\min(s,t))\psi(\max(s,t))$.
+  \item The solution is $u(s)=\int_a^bG(s,t)f(t)\,dt$; cut the integral at
+        $t=s$.
+\end{steps}
+\emph{By expansion}, for $-(pu')'+qu-\mu u=f$ with $f$ continuous.
+\begin{steps}
+  \item Find the eigenvalues $\lambda_n$ and the normalised eigenfunctions $e_n$
+        of $u\mapsto-(pu')'+qu$ with the boundary conditions.
+  \item Compute the coefficients $\inner f{e_n}$ and divide them by
+        $\lambda_n-\mu$.
 \end{steps}
 \end{essmethod}
 
-\begin{esspitfall}
-\begin{tight}
-  \item Equations of the first kind $Kf=g$ with $K$ compact between
-        Hilbert spaces, of infinite rank, with singular values $\sigma_n$ and
-        left singular vectors $w_n$, are ill-posed: solvable only when
-        $g\perp\Ker K^*$
-        and $\sum_n\abs{\inner g{w_n}}^2/\sigma_n^2<\infty$; a perturbation
-        of $g$ by $\eps w_n$ changes the solution of minimal norm by
-        $\eps\sigma_n^{-1}v_n$,
-        unbounded as $n\to\infty$ ($v_n$ the right singular vectors).
-  \item A Green's function needs $Lu=0$ with the boundary conditions to
-        force $u=0$: for $-u''$ with Neumann conditions the constants are
-        solutions and no Green's function exists; $-u''+u$ fixes this
-        (\exr{integral-equations:exr:neumann}).
-\end{tight}
-\end{esspitfall}
+\begin{essmethod}[2]{solve $-(pu')'+qu=f$ on $[a,b]$, $u(a)=u(b)=0$, in the weak
+sense}
+Let $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$, $q\ge0$, and $f\in L^2[a,b]$.
+\begin{steps}
+  \item Multiply by $\overline v$, with $v$ in the space $H^1_0(a,b)$
+        (absolutely continuous, $v'\in L^2[a,b]$, $v(a)=v(b)=0$), and integrate
+        by parts.
+  \item Check that the form is bounded and coercive (Poincaré inequality), and
+        apply the Lax--Milgram theorem.
+\end{steps}
+\end{essmethod}
 
 \begin{essexercises}
-\begin{tight}
+\begin{itemize}
   \item \exr{integral-equations:exr:green}: for $f\in\Cont[0,1]$,
-        $u(s)=\int_0^1(\min(s,t)-st)f(t)\,dt$ solves $-u''=f$,
-        $u(0)=u(1)=0$; for $f(t)=t$, $u(s)=\frac{s-s^3}6$ (\stars{3}).
+        $u(s)=\int_0^1(\min(s,t)-st)f(t)\,dt$ satisfies $-u''=f$ and
+        $u(0)=u(1)=0$, by direct differentiation; for $f(t)=t$,
+        $u(s)=\frac{s-s^3}6$ (\stars{3}).
   \item \exr{integral-equations:exr:expansion}: for $f\in\Cont[0,\pi]$ and
         $\mu\ne n^2$ for all $n\ge1$, the problem $-u''-\mu u=f$,
-        $u(0)=u(\pi)=0$ has the unique solution
+        $u(0)=u(\pi)=0$, has the unique solution
         $u=\sum_{n\ge1}\frac{\inner f{e_n}}{n^2-\mu}e_n$ (in $L^2$), with
-        $e_n(x)=\sqrt{2/\pi}\sin(nx)$; for $\mu=4$ it has no solution if
-        $f(x)=x$ and infinitely many if $f=1$ (\stars{3}).
-  \item \exr{integral-equations:exr:neumann}: $-u''=\lambda u$ on
-        $[0,\pi]$ with Neumann conditions $u'(0)=u'(\pi)=0$ has eigenvalues
-        $n^2$, $n\ge0$, and eigenfunctions $\cos(nx)$; as the constants
-        are in the kernel, $-u''$ has no Green's function there, while
-        $-u''+u$ has one (\stars{2}).
-  \item \exr{integral-equations:exr:energy-norm}: for $q\ge0$, the energy
-        norm $(\int_a^b(p\abs{u'}^2+q\abs u^2))^{1/2}$ is equivalent to
-        the $H^1_0(a,b)$ norm $\norm{u'}_2$, and the
-        Green's function of $L$ is the reproducing kernel of $H^1_0(a,b)$
-        with this inner product.
-  \item \exr{integral-equations:exr:ivp}: for $q,f\in\Cont[0,1]$,
-        $u''=qu+f$, $u(0)=u_0$, $u'(0)=u_1$ is equivalent to the Volterra
-        equation $u(s)=u_0+u_1s+\int_0^s(s-t)(q(t)u(t)+f(t))\,dt$ for
-        continuous $u$, which has a unique solution.
-  \item \exr{integral-equations:exr:picard}: for the integral operator $T$ on
-        $L^2[0,1]$ with the kernel $\min(s,t)-st$, $Tf=g$ is solvable if and
-        only if $\sum_nn^4\abs{\inner g{e_n}}^2<\infty$,
-        $e_n(s)=\sqrt2\sin(n\pi s)$; so it is for $g(s)=s(1-s)$, with $f=2$, and
-        it is not for the tent $\min(s,\frac12)-\frac s2$.
-\end{tight}
+        $e_n(x)=\sqrt{2/\pi}\sin(nx)$. For $\mu=4$ there is no solution if
+        $f(x)=x$, and there are infinitely many if $f=1$ (\stars{3}).
+  \item \exr{integral-equations:exr:neumann}: $-u''=\lambda u$ on $[0,\pi]$ with
+        $u'(0)=u'(\pi)=0$ has the eigenvalues $n^2$, $n\ge0$, with the
+        eigenfunctions $\cos(nx)$. The constants solve $-u''=0$, so $-u''$ has
+        no Green's function with these conditions, while $-u''+u$ has one
+        (\stars{2}).
+  \item \exr{integral-equations:exr:energy-norm}: for $p\in\Cont^1[a,b]$, $p>0$,
+        and $q\in\Cont[a,b]$, $q\ge0$, the energy norm
+        $(\int_a^b(p\abs{u'}^2+q\abs u^2))^{1/2}$ is equivalent to $\norm{u'}_2$
+        on $H^1_0(a,b)$, and the Green's function is the reproducing kernel for
+        the energy inner product (\stars{1}).
+  \item \exr{integral-equations:exr:ivp}: for $q,f\in\Cont[0,1]$, the initial
+        value problem $u''=qu+f$, $u(0)=u_0$, $u'(0)=u_1$ is equivalent to the
+        Volterra equation
+        \[
+          u(s)=u_0+u_1s+\int_0^s(s-t)\bigl(q(t)u(t)+f(t)\bigr)\,dt
+        \]
+        for continuous $u$, which has exactly one solution (\stars{2}).
+  \item \exr{integral-equations:exr:picard}: let $T$ be the integral operator on
+        $L^2[0,1]$ with the kernel $\min(s,t)-st$, and
+        $e_n(s)=\sqrt2\sin(n\pi s)$. The equation $Tf=g$ has a solution if and
+        only if $\sum_nn^4\abs{\inner g{e_n}}^2<\infty$. For $g(s)=s(1-s)$ the
+        solution is $f=2$; for the tent $g(s)=\min(s,\frac12)-\frac s2$ there is
+        none (\stars{2}).
+\end{itemize}
 \end{essexercises}
