@@ -11,21 +11,34 @@ theorem; the weak formulation gives existence by Lax--Milgram.}
 \begin{essthm}[3]{Equations of the second kind}{integral-equations:prop:second-kind}
 Let $k\in L^2([a,b]^2)$ with $k(s,t)=\overline{k(t,s)}$, so that $K=T_k$ is
 compact and self-adjoint on $L^2[a,b]$, with non-zero eigenvalues $\lambda_n$
-and orthonormal eigenfunctions $e_n$. If $\mu\in\C$ and $\mu\lambda_n\ne1$ for
+(repeated according to multiplicity) and orthonormal eigenfunctions $e_n$.
+
+If $\mu\in\K$ and $\mu\lambda_n\ne1$ for
 all $n$, then for every $g\in L^2[a,b]$ the equation $f-\mu Kf=g$ has the
-unique solution $f=g+\sum_n\frac{\mu\lambda_n}{1-\mu\lambda_n}\inner
-g{e_n}e_n$. If $\mu\lambda_m=1$, it is solvable if and only if $\inner
-g{e_n}=0$ for all $n$ with $\lambda_n=\lambda_m$, and solutions differ by
-eigenfunctions for $\lambda_m$.
+unique solution
+\[
+  f=g+\sum_n\frac{\mu\lambda_n}{1-\mu\lambda_n}\inner g{e_n}e_n ,
+\]
+the series converging in $L^2[a,b]$.
+
+If $\mu\lambda_m=1$, it is solvable if and only if $\inner
+g{e_n}=0$ for all $n$ with $\lambda_n=\lambda_m$; the solutions are then the
+functions $f+e$, with $f$ one solution and $Ke=\lambda_me$.
 \end{essthm}
 
 \begin{essthm}[3]{Picard's criterion}{integral-equations:prop:picard}
 Let $K\colon H\to G$ be compact between Hilbert spaces, with singular value
 decomposition $Kx=\sum_n\sigma_n\inner x{v_n}w_n$
 (\bk{spectral-theorem:thm:svd}), and $g\in G$. The equation of the first kind
-$Kf=g$ is solvable if and only if $g\perp\Ker K^*$ and $\sum_n\abs{\inner
-g{w_n}}^2/\sigma_n^2<\infty$; the solution of minimal norm is then
-$\sum_n\sigma_n^{-1}\inner g{w_n}v_n$. Since $\sigma_n\to0$, small errors in
+$Kf=g$ is solvable if and only if
+\[
+  g\perp\Ker K^*\qquad\text{and}\qquad
+  \sum_n\frac{\abs{\inner g{w_n}}^2}{\sigma_n^2}<\infty ;
+\]
+its only solution of minimal norm is then
+$\sum_n\sigma_n^{-1}\inner g{w_n}v_n$.
+
+If $K$ has infinite rank, then $\sigma_n\to0$, and small errors in
 $g$ are amplified without bound.
 \end{essthm}
 
@@ -33,9 +46,13 @@ $g$ are amplified without bound.
 
 \begin{essthm}[2]{Green's function}{integral-equations:thm:green}
 Let $Lu=-(pu')'+qu$ for $u\in\Cont^2[a,b]$, with $p\in\Cont^1[a,b]$, $p>0$,
-$q\in\Cont[a,b]$ real and $q>0$. Let $\varphi$, $\psi$ solve
+$q\in\Cont[a,b]$ real. Assume that $Lu=0$, $u(a)=u(b)=0$ holds only for $u=0$;
+this is the case if $q\ge0$
+(\bk{integral-equations:prop:symmetry}). Let $\varphi$, $\psi$ solve
 $L\varphi=L\psi=0$ on $[a,b]$ with $\varphi(a)=0$, $\varphi'(a)=1$,
-$\psi(b)=0$, $\psi'(b)=-1$. Then $W= p(\varphi'\psi-\varphi\psi')$ is a
+$\psi(b)=0$, $\psi'(b)=-1$.
+
+Then $W= p(\varphi'\psi-\varphi\psi')$ is a
 non-zero constant, $G(s,t)=\frac1W \varphi(\min(s,t))\psi(\max(s,t))$ is
 continuous and symmetric, and for $f\in\Cont[a,b]$,
 $u(s)=\int_a^bG(s,t)f(t)\,dt$ is the unique $u\in \Cont^2[a,b]$ with $Lu=f$
@@ -43,9 +60,7 @@ and $u(a)=u(b)=0$.
 \end{essthm}
 
 \begin{essex}[2]{The simplest Green's function}{integral-equations:ex:green}
-For $Lu=-u''$ on $[0,1]$ with $u(0)=u(1)=0$ (here $q=0$, but $-u''=0$ with
-these conditions still forces $u=0$, which is all the proof of
-\bk{integral-equations:thm:green} uses): the solutions of $-u''=0$ with
+For $Lu=-u''$ on $[0,1]$ with $u(0)=u(1)=0$ ($p=1$, $q=0$): the solutions of $-u''=0$ with
 $\varphi(0)=0$, $\varphi'(0)=1$ and $\psi(1)=0$, $\psi'(1)=-1$ are
 $\varphi(s)=s$, $\psi(s)=1-s$, the constant $W=\varphi'\psi-\varphi\psi'$
 is $1$, and $G(s,t)=\min(s,t)-st$, the Brownian bridge kernel. So for
@@ -81,9 +96,9 @@ $u'(0)=u'(\pi)=0$ give the cosines (\exr{integral-equations:exr:neumann}).
 For a Sturm--Liouville operator $L$ with eigenvalues $\lambda_n$ and
 orthonormal eigenfunctions $e_n$ (\bk{integral-equations:thm:sturm-liouville}),
 $\mu$ not an eigenvalue and $f\in\Cont[a,b]$, $Lu-\mu u=f$ with the
-boundary conditions has the solution $u=\sum_n\frac{\inner f{e_n}}
-{\lambda_n-\mu}e_n\in\Cont^2[a,b]$ (the series converging in $L^2$):
-separation of variables.
+boundary conditions has the unique solution $u=\sum_n\frac{\inner f{e_n}}
+{\lambda_n-\mu}e_n\in\Cont^2[a,b]$, the series converging in $L^2$
+(\bk{integral-equations:prop:expansion}).
 \end{essex}
 
 \esssection{Weak solutions}
@@ -120,7 +135,8 @@ of $v\mapsto\int f\overline v$ from Poincaré.)
 \bookroom{12\baselineskip}
 \begin{essmethod}[3]{solve a boundary value problem}
 \begin{steps}
-  \item Explicitly, for $Lu=-(pu')'+qu=f$ on $[a,b]$ with $u(a)=u(b)=0$:
+  \item Explicitly, for $Lu=-(pu')'+qu=f$ on $[a,b]$ with $u(a)=u(b)=0$
+        (when $f=0$ gives only $u=0$):
         find the solutions $\varphi$, $\psi$ of $Lu=0$ vanishing at $a$
         and at $b$, the constant $W=p(\varphi'\psi-\varphi\psi')$ and the
         Green's function $G$; $u(s)=\int_a^bG(s,t)f(t)\,dt$.
@@ -134,10 +150,10 @@ of $v\mapsto\int f\overline v$ from Poincaré.)
 \begin{esspitfall}
 \begin{tight}
   \item Equations of the first kind $Kf=g$ with $K$ compact between
-        Hilbert spaces, with singular values $\sigma_n$ and left singular
-        vectors $w_n$, are ill-posed: solvable only when $g\perp\Ker K^*$
+        Hilbert spaces, of infinite rank, with singular values $\sigma_n$ and
+        left singular vectors $w_n$, are ill-posed: solvable only when $g\perp\Ker K^*$
         and $\sum_n\abs{\inner g{w_n}}^2/\sigma_n^2<\infty$; a perturbation
-        of $g$ by $\eps w_n$ changes the solution by $\eps\sigma_n^{-1}v_n$,
+        of $g$ by $\eps w_n$ changes the solution of minimal norm by $\eps\sigma_n^{-1}v_n$,
         unbounded as $n\to\infty$ ($v_n$ the right singular vectors).
   \item A Green's function needs $Lu=0$ with the boundary conditions to
         force $u=0$: for $-u''$ with Neumann conditions the constants are
@@ -163,7 +179,7 @@ of $v\mapsto\int f\overline v$ from Poincaré.)
         $-u''+u$ has one (\stars{2}).
   \item \exr{integral-equations:exr:energy-norm}: for $q\ge0$, the energy
         norm $(\int_a^b(p\abs{u'}^2+q\abs u^2))^{1/2}$ is equivalent to
-        the $H^1_0(a,b)$ norm $\norm{u'}_2$, and for continuous $q>0$ the
+        the $H^1_0(a,b)$ norm $\norm{u'}_2$, and the
         Green's function of $L$ is the reproducing kernel of $H^1_0(a,b)$
         with this inner product.
   \item \exr{integral-equations:exr:ivp}: for $q,f\in\Cont[0,1]$,

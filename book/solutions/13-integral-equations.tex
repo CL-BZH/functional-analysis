@@ -23,21 +23,30 @@ $-u''=1$.
 % ---------------------------------------------------------------------
 \solution{integral-equations:exr:expansion}
 $L=-\frac{d^2}{dx^2}$ with Dirichlet conditions on $[0,\pi]$ has eigenvalues
-$n^2$ and orthonormal eigenfunctions $e_n=\sqrt{2/\pi}\sin(nx)$; let $T$ be its
-Green's operator (for $-u''$ the proof of
-Theorem~\ref*{book-integral-equations:thm:green} applies as in
-Example~\ref*{book-integral-equations:ex:green}), so $Te_n=n^{-2}e_n$. Define
-$u=\sum_n\frac{\inner f{e_n}}{n^2-\mu}e_n\in L^2$; the coefficients are well
-defined as $\mu\ne n^2$. Then $f+\mu u$ has coefficients
+$n^2$ and orthonormal eigenfunctions $e_n(x)=\sqrt{2/\pi}\sin(nx)$
+(Example~\ref*{book-integral-equations:ex:sine}). Let $T$ be the integral
+operator whose kernel is its Green's function
+(Theorem~\ref*{book-integral-equations:thm:green}, with $p=1$, $q=0$), so
+$Te_n=n^{-2}e_n$.
+
+Define
+$u=\sum_n\frac{\inner f{e_n}}{n^2-\mu}e_n\in L^2[0,\pi]$; the coefficients are
+well defined as $\mu\ne n^2$, and square summable because
+$\abs{n^2-\mu}\ge1$ for all large $n$ and $\sum_n\abs{\inner f{e_n}}^2<\infty$.
+Then $f+\mu u$ has coefficients
 $\inner f{e_n}\frac{n^2}{n^2-\mu}$, so $T(f+\mu u)$ has coefficients
 $\frac{\inner f{e_n}}{n^2-\mu}$, that is $T(f+\mu u)=u$. Hence $u$ is continuous
-(it is in the range of $T$), then $f+\mu u$ is continuous and
+(the integral operator $T$ maps $L^2[0,\pi]$ into the continuous functions),
+then $f+\mu u$ is continuous and
 $u=T(f+\mu u)\in\Cont^2$ with $-u''=f+\mu u$
-and Dirichlet conditions. Uniqueness:
-a solution of the homogeneous problem would be an eigenfunction with eigenvalue
-$\mu$, and $\mu$ is not an eigenvalue.
+and Dirichlet conditions.
 
-For $\mu=2$ and $f=1$:
+Uniqueness: the difference $d$ of two solutions satisfies $-d''=\mu d$ and
+$d(0)=d(\pi)=0$. If $d\ne0$, then $d$ would be an eigenfunction with eigenvalue
+$\mu$, and $\mu$ is not an eigenvalue; so $d=0$.
+
+For $\mu=2$ and $f=1$, the coefficient of $\sin(nx)$ in
+$\inner f{e_n}e_n$ is
 $\frac2\pi\int_0^\pi\sin(nx)\,dx=\frac{2(1-(-1)^n)}{\pi n}$,
 which is $\frac4{\pi n}$ for odd $n$ and $0$ for even $n$. So
 \[
@@ -50,25 +59,39 @@ $A=\frac12$ and $u(\pi)=0$ determines $B$, as $\sin(\sqrt2\pi)\ne0$.)
 % ---------------------------------------------------------------------
 \solution{integral-equations:exr:neumann}
 If $-u''=\lambda u$ with $u'(0)=u'(\pi)=0$, then integrating by parts,
-$\lambda\int\abs u^2=\int\abs{u'}^2\ge0$. For $\lambda=0$, $u$ is affine with
+$\lambda\int\abs u^2=\int\abs{u'}^2\ge0$, so $\lambda\ge0$. For $\lambda=0$, $u$ is affine with
 $u'=0$: the constants. For $\lambda=\omega^2>0$,
 $u=A\cos\omega x+B\sin\omega x$;
 $u'(0)=B\omega=0$ and $u'(\pi)=-A\omega\sin(\omega\pi)=0$
 force $\omega=n\in\N$. So
 the eigenvalues are $n^2$, $n\ge0$, with eigenfunctions $\cos(nx)$ (normalised:
-$\frac1{\sqrt\pi}$ and $\sqrt{2/\pi}\cos(nx)$).
+$\frac1{\sqrt\pi}$ for $n=0$ and $\sqrt{2/\pi}\cos(nx)$ for $n\ge1$).
 
 A Green's function would give an inverse of $-u''$ with these conditions,
 but this operator is not injective (constants are in its kernel), and
-$-u''=f$ is only solvable when $\int_0^\pi f=0$ (integrate the equation). The
+$-u''=f$ is only solvable when $\int_0^\pi f=0$ (integrate the equation: the
+left side gives $u'(0)-u'(\pi)=0$).
+
+The
 operator $-u''+u$ with the same conditions has eigenvalues $n^2+1\ge1$; it is
 injective, and the construction of
 Theorem~\ref*{book-integral-equations:thm:green},
-with $\varphi$ and $\psi$ now satisfying the Neumann condition at $a$ and at
-$b$ respectively, gives its Green's function. Here $W\ne0$: otherwise $\varphi$
-and $\psi$ would be proportional, and $\varphi$ would satisfy both Neumann
-conditions, an eigenfunction of $-u''+u$ for the eigenvalue $0$, which is not
-an eigenvalue.
+with $\varphi$ and $\psi$ now satisfying the Neumann condition at $0$ and at
+$\pi$ respectively, gives its Green's function. We can take
+$\varphi(s)=\cosh s$ and $\psi(s)=\cosh(\pi-s)$, which solve $u''=u$ with
+$\varphi'(0)=0$ and $\psi'(\pi)=0$. Then
+\[
+  W=\varphi'\psi-\varphi\psi'=\sinh s\cosh(\pi-s)+\cosh s\sinh(\pi-s)
+  =\sinh\pi\ne0 ,
+\]
+and
+\[
+  G(s,t)=\frac{\cosh(\min(s,t))\,\cosh(\pi-\max(s,t))}{\sinh\pi} .
+\]
+Step~3 of the proof of the theorem uses only $L\varphi=L\psi=0$ and $W\ne0$ to
+show that $u(s)=\int_0^\pi G(s,t)f(t)\,dt$ satisfies $-u''+u=f$; and its formula
+for $Wu'$ gives $Wu'(0)=\varphi'(0)\int_0^\pi\psi f=0$ and
+$Wu'(\pi)=\psi'(\pi)\int_0^\pi\varphi f=0$.
 
 % ---------------------------------------------------------------------
 \solution{integral-equations:exr:energy-norm}
@@ -77,8 +100,13 @@ $(\min p)\norm{u'}_2^2\le a(u,u)\le(\max p+(b-a)^2\max q)\norm{u'}_2^2$, so
 $a(u,u)^{1/2}$ is a norm (it is the norm of the inner product $a$, which is
 positive definite) equivalent to $\norm{u'}_2$; $H^1_0$ is complete for it.
 
+The Green's function exists, since $q\ge0$
+(Proposition~\ref*{book-integral-equations:prop:symmetry}~(iv)). Let
+$G_s=G(s,\cdot)$; as $G$ is symmetric, $G_s=G(\cdot,s)$. We show that
+$G_s\in H^1_0(a,b)$ and $a(u,G_s)=u(s)$ for all $u\in H^1_0(a,b)$.
+
 For $s=a$ or $s=b$, $G_s=0$ and $u(s)=0$, so there is nothing to prove. For
-$s\in(a,b)$, $G_s=G(s,\cdot)$ is continuous, vanishes at $a$ and $b$, and is
+$s\in(a,b)$, $G_s$ is continuous, vanishes at $a$ and $b$, and is
 $\Cont^2$ on $[a,s]$ and on $[s,b]$ with $LG_s=0$ there; so $G_s\in H^1_0$.
 Integrating by parts on each piece, for $u\in H^1_0$ (with $G$ real),
 \[
@@ -97,9 +125,15 @@ $a(u,G_s)=u(s)$: $G$ is the reproducing kernel of $(H^1_0,a)$.
 \solution{integral-equations:exr:ivp}
 If $u\in\Cont^2$ solves the problem, Taylor's formula with integral remainder
 gives $u(s)=u_0+u_1s+\int_0^s(s-t)u''(t)\,dt$, which is the integral equation.
-Conversely, if a continuous $u$ satisfies it, the right side is $\Cont^2$, with
-derivative $u_1+\int_0^s(qu+f)$ and second derivative $q(s)u(s)+f(s)$, and the
-initial values are $u_0$, $u_1$.
+
+Conversely, let a continuous $u$ satisfy the integral equation. Its right side is
+\[
+  u_0+u_1s+s\int_0^s(qu+f)-\int_0^st\bigl(q(t)u(t)+f(t)\bigr)\,dt ,
+\]
+which is $\Cont^1$ with derivative
+$u_1+\int_0^s(qu+f)+s(qu+f)(s)-s(qu+f)(s)=u_1+\int_0^s(qu+f)$. This derivative
+is $\Cont^1$ with derivative $q(s)u(s)+f(s)$. So $u\in\Cont^2[0,1]$ and
+$u''=qu+f$, and at $s=0$ the two formulas give $u(0)=u_0$, $u'(0)=u_1$.
 
 Write the equation as $u-Ku=h$ on $\Cont[0,1]$, with
 $h(s)=u_0+u_1s+\int_0^s(s-t)f(t)\,dt$ and $(Ku)(s)=\int_0^sk(s,t)u(t)\,dt$,
@@ -109,6 +143,7 @@ $\abs{(K^nu)(s)}\le\frac{M^ns^n}{n!}\norm u_\infty$: it holds for $n=0$, and
 if it holds for $n$, then
 $\abs{(K^{n+1}u)(s)}\le\int_0^sM\frac{M^nt^n}{n!}\norm u_\infty\,dt
 =\frac{M^{n+1}s^{n+1}}{(n+1)!}\norm u_\infty$.
-So $\sum_n\norm{K^n}\le e^M$,
-and by the Neumann series $I-K$ is invertible: the integral equation, hence the
+So $\norm{K^n}\le\frac{M^n}{n!}$ and $\sum_n\norm{K^n}\le e^M$. As
+$\Cont[0,1]$ is a Banach space, $I-K$ is invertible by the Neumann series
+(Theorem~\ref*{book-operators:thm:neumann}): the integral equation, hence the
 initial value problem, has exactly one solution.
