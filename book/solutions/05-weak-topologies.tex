@@ -7,14 +7,14 @@ Let $S$ be the unit sphere and $B$ the closed unit ball. $B$ is closed and
 convex, hence weakly closed by Mazur's theorem, and contains $S$; so the weak
 closure of $S$ is contained in $B$.
 
-Conversely let $\norm x<1$ and let $U=U(x;\phi_1,\dots,\phi_n;\eps)$ be a
-basic weak neighbourhood of $x$. As in the proof of
-Proposition~\ref*{book-weak-topologies:prop:weak-vs-norm}, there is $z\ne0$ in
-$\bigcap_i\Ker\phi_i$, and $x+tz\in U$ for all $t\in\R$. The function
+Conversely, points with $\norm x=1$ are in $S$. Let $\norm x<1$ and let
+$U=U(x;\phi_1,\dots,\phi_n;\eps)$ be a basic weak neighbourhood of $x$. As in
+the proof of Proposition~\ref*{book-weak-topologies:prop:weak-vs-norm}, there is
+$z\ne0$ in $\bigcap_i\Ker\phi_i$, and $x+tz\in U$ for all $t\in\R$. The function
 $t\mapsto\norm{x+tz}$ is continuous, smaller than $1$ at $t=0$ and tends to
 $\infty$ as $t\to\infty$; by the intermediate value theorem it takes the
-value $1$ at some $t$. So $U$ meets $S$, and $x$ is in the weak closure of
-$S$. Points with $\norm x=1$ are in $S$.
+value $1$ at some $t$. So every basic weak neighbourhood $U$ of $x$ meets $S$;
+therefore $x$ is in the weak closure of $S$.
 
 % ---------------------------------------------------------------------
 \solution{weak-topologies:exr:radon-riesz}
@@ -23,9 +23,9 @@ Expand the square:
   \norm{x_n-x}_2^2=\norm{x_n}_2^2-2\operatorname{Re}\sum_kx_{n,k}
   \overline{x_k}+\norm x_2^2 .
 \]
-The sum is $\phi_y(x_n)$ with $y=\overline x\in\ell^2$, which tends to
-$\phi_y(x)=\norm x_2^2$ by weak convergence. So the right side tends to
-$\norm x_2^2-2\norm x_2^2+\norm x_2^2=0$.
+The sum is $\phi_y(x_n)$ with $y=(\overline{x_k})_k\in\ell^2$. By weak
+convergence it tends to $\phi_y(x)=\sum_kx_k\overline{x_k}=\norm x_2^2$. So the
+right side tends to $\norm x_2^2-2\norm x_2^2+\norm x_2^2=0$.
 
 In $c_0$, $e_n\rightharpoonup0$ (Example~\ref*{book-weak-topologies:ex:basis}),
 so $x_n=e_1+e_n\rightharpoonup e_1$. For $n\ge2$,
@@ -36,14 +36,17 @@ But $\norm{x_n-e_1}_\infty=\norm{e_n}_\infty=1$ for every $n$.
 % ---------------------------------------------------------------------
 \solution{weak-topologies:exr:weak-continuity}
 A continuous functional is weakly continuous by definition of the weak
-topology. A weakly continuous functional is continuous, because every weakly
-open set is open.
+topology. A weakly continuous functional is continuous for the norm, because
+every weakly open set is open.
 
 Let $T\in\Lin(X,Y)$. For $\psi\in\dual Y$, $\psi\circ T\in\dual X$ is weakly
 continuous on $X$. Since the weak topology of $Y$ is the initial topology of
 the maps $\psi\in\dual Y$, a map into $Y$ is continuous for it as soon as
 its compositions with all $\psi$ are continuous (\topobook{},
-Chapter~16). So $T$ is weak-to-weak continuous. Directly on sequences: if
+Theorem~16.21). Therefore $T$ is continuous from the weak topology of $X$ to the
+weak topology of $Y$.
+
+Directly on sequences: if
 $x_n\rightharpoonup x$, then $\psi(Tx_n)=(\psi\circ T)(x_n)\to\psi(Tx)$ for
 every $\psi$, that is $Tx_n\rightharpoonup Tx$.
 
@@ -56,15 +59,23 @@ $m=x_0-\frac{\phi(x_0)}{\phi(u)}u$; then $\phi(m)=0$ and $\norm{x_0-m}=
 \abs{\phi(x_0)}/\abs{\phi(u)}$. Taking the infimum over $u$, with
 $\sup_{\norm u=1}\abs{\phi(u)}=\norm\phi$, gives equality.
 
-(b) $K$ is closed and convex, as an affine hyperplane $x_0+\Ker\phi$ with
-$\phi(x_0)=1$ (for instance $x_0=2e_1$). For $x\in K$, $1=\phi(x)\le
-\norm\phi\norm x$, and by (a) applied to $x_0$,
-$\inf_K\norm x=\dist(0,x_0+\Ker\phi)=\dist(x_0,\Ker\phi)=1/\norm\phi$, with
-$\norm\phi=\norm y_1=1$ by Theorem~\ref*{book-hahn-banach:thm:c0-dual}. A
+(b) The set $K=x_0+\Ker\phi$, with $\phi(x_0)=1$ (for instance $x_0=2e_1$), is
+closed and convex: it is a translate of a closed subspace.
+
+\emph{The infimum of the norms is $1$.} The elements of $K$ are $x_0-m$ with
+$m\in\Ker\phi$; so, by (a),
+\[
+  \inf_{x\in K}\norm x=\dist(x_0,\Ker\phi)=\frac{\abs{\phi(x_0)}}{\norm\phi}
+  =\frac1{\norm\phi} ,
+\]
+and $\norm\phi=\norm y_1=\sum_k2^{-k}=1$ by
+Theorem~\ref*{book-hahn-banach:thm:c0-dual}.
+
+\emph{It is not attained.} A
 point of minimal norm would be some $x\in K$ with $\norm x=1$ and
 $\phi(x)=1=\norm\phi$, so $\phi$ would attain its norm on the closed unit
 ball of $c_0$. By Exercise~\ref*{book-hahn-banach:exr:norming}~(b) this is
-impossible, since all $y_k=2^{-k}$ are non-zero.
+impossible, since infinitely many $y_k=2^{-k}$ are non-zero.
 
 % ---------------------------------------------------------------------
 \solution{weak-topologies:exr:extreme}
@@ -80,7 +91,7 @@ squares,
   1=\abs{ty+(1-t)z}^2=t\abs y^2+(1-t)\abs z^2-t(1-t)\abs{y-z}^2
   \le1-t(1-t)\abs{y-z}^2 ,
 \]
-so $y=z$, and then $\lambda=y=z$.
+so $t(1-t)\abs{y-z}^2\le0$. Therefore $y=z$, and then $\lambda=y=z$.
 
 \emph{$\ell^1$: the $\lambda e_k$ with $\abs\lambda=1$.} Let $\norm x_1=1$
 with at least two non-zero coordinates, one of them $x_j$. Then
@@ -92,14 +103,18 @@ $x=su+(1-s)v$; so $x$ is not extreme.
 Conversely, if
 $\lambda e_k=ty+(1-t)z$ with $y,z\in B$ and $0<t<1$, then $\lambda=ty_k+
 (1-t)z_k$ with $\abs{y_k},\abs{z_k}\le1$, so $y_k=z_k=\lambda$ by extremality
-in the disc; then $\norm y_1\le1$ forces $y_j=0$ for $j\ne k$, and similarly
-for $z$.
+in the disc. Then $\norm y_1=1+\sum_{j\ne k}\abs{y_j}\le1$ forces $y_j=0$ for
+$j\ne k$, and $\norm z_1=1+\sum_{j\ne k}\abs{z_j}\le1$ forces $z_j=0$ for
+$j\ne k$. So $y=z=\lambda e_k$.
 
 \emph{$\ell^\infty$: the $x$ with $\abs{x_k}=1$ for every $k$.} If $x\in B$
 and $\abs{x_k}<1$ for some $k$, then $x\pm\delta e_k\in B$ for
-$\delta=1-\abs{x_k}>0$, and $x$ is the midpoint of these two points.
-If $\abs{x_k}=1$ for all $k$ and $x=ty+(1-t)z$ with $y,z\in B$ and $0<t<1$,
-each coordinate is an extreme point of the disc, and gives $y_k=z_k=x_k$.
+$\delta=1-\abs{x_k}>0$, and $x$ is the midpoint of these two points; so $x$ is
+not extreme.
+
+Conversely, if $\abs{x_k}=1$ for all $k$ and $x=ty+(1-t)z$ with $y,z\in B$ and
+$0<t<1$, each coordinate is an extreme point of the disc, and gives
+$y_k=z_k=x_k$.
 
 \emph{$c_0$: none.} If $x\in B$, then $x_k\to0$, so some $\abs{x_k}<\frac12$,
 and $x\pm\frac12e_k\in B$.
@@ -114,24 +129,40 @@ $x=y=z$.
 \solution{weak-topologies:exr:minkowski}
 We prove by induction on $n$ that every point of a non-empty compact convex
 $K\subseteq\R^n$ is a convex combination of extreme points of $K$ (if $K$ is
-empty there is nothing to prove). For
-$n=1$, $K=[a,b]$ with $a\le b$, whose extreme points are $a$
-and $b$. Let $n\ge2$ and $x\in K$.
+empty there is nothing to prove).
 
-\emph{Case 1: $x$ is a boundary point of $K$ in $\R^n$.} Choose $x_k\notin K$
+\emph{The case $n=1$.} Here $K=[a,b]$ with $a\le b$, whose extreme points are
+$a$ and $b$, and every point of $[a,b]$ is a convex combination of $a$ and $b$.
+
+Let $n\ge2$, suppose that the statement holds in dimension $n-1$, and let
+$x\in K$.
+
+\emph{Case 1: $x$ is a boundary point of $K$ in $\R^n$.}
+
+\emph{A hyperplane through $x$ with $K$ on one side.} Choose $x_k\notin K$
 with $x_k\to x$. By Theorem~\ref*{book-weak-topologies:thm:separation}~(ii)
 there are $\phi_k\in\dual{(\R^n)}$, of norm $1$ for the Euclidean norm, with
-$\phi_k(x_k)>\max_K\phi_k$. A subsequence converges to some $\phi$ of norm
-$1$ (the unit sphere of $\dual{(\R^n)}$, a space of dimension $n$, is
-compact). For every $y\in K$, $\phi_k(x_k)>\phi_k(y)$ for all $k$; in the
-limit, $\phi(x)\ge\phi(y)$. So
-$\phi(x)=\max_K\phi$. Let $H=\{y:\phi(y)=\phi(x)\}$, a hyperplane, so that
-$K\cap H$ is a compact convex subset of a space isomorphic to $\R^{n-1}$ (by
-an affine map, which preserves convex combinations and extreme points). By
-induction, $x$ is a convex combination of extreme points of $K\cap H$. These
-are extreme in $K$: if $e\in K\cap H$ and $e=ty+(1-t)z$ with $y,z\in K$,
-$0<t<1$, then $\phi(y),\phi(z)\le\phi(x)=\phi(e)=t\phi(y)+(1-t)\phi(z)$ forces
-$\phi(y)=\phi(z)=\phi(x)$; so $y,z\in K\cap H$, and $y=z=e$.
+$\phi_k(x_k)>\max_K\phi_k$. The unit sphere of $\dual{(\R^n)}$, a space of
+dimension $n$, is compact; so, after passing to a subsequence,
+$\phi_k\to\phi$ with $\norm\phi=1$. For every $y\in K$ and all $k$,
+$\phi_k(x_k)>\phi_k(y)$; here $\phi_k(x_k)\to\phi(x)$, because
+$\abs{\phi_k(x_k)-\phi(x)}\le\norm{\phi_k}\norm{x_k-x}+\norm{\phi_k-\phi}\norm
+x$. In the limit, $\phi(x)\ge\phi(y)$. So $\phi(x)=\max_K\phi$.
+
+\emph{Induction in the hyperplane.} Let $H=\{y:\phi(y)=\phi(x)\}$. An affine
+bijection maps the hyperplane $H$ onto $\R^{n-1}$; it preserves convex
+combinations, hence also extreme points. So the
+induction hypothesis applies to the compact convex set $K\cap H$: the point $x$
+is a convex combination of extreme points of $K\cap H$.
+
+\emph{An extreme point $e$ of $K\cap H$ is an extreme point of $K$.} Let
+$e=ty+(1-t)z$ with $y,z\in K$ and $0<t<1$. Then
+\[
+  \phi(x)=\phi(e)=t\phi(y)+(1-t)\phi(z)\quad\text{with}\quad
+  \phi(y)\le\phi(x),\ \phi(z)\le\phi(x) ,
+\]
+which forces $\phi(y)=\phi(z)=\phi(x)$. So $y,z\in K\cap H$, and $y=z=e$ because
+$e$ is extreme in $K\cap H$.
 
 \emph{Case 2: $x$ is an interior point.} Let $L$ be any line through $x$.
 $K\cap L$ is a compact segment $[a,b]$ containing $x$, and its endpoints are
@@ -141,8 +172,9 @@ $x\in[a,b]$.
 
 % ---------------------------------------------------------------------
 \solution{weak-topologies:exr:probability}
-Let $\phi\in\mathcal P$ and $\norm f_\infty\le1$. Then $1-f\ge0$ and $1+f\ge0$,
-so $\phi(f)\le\phi(\ind)=1$ and $\phi(f)\ge-1$; hence $\norm\phi\le1$. The set
+Let $\phi\in\mathcal P$ and $\norm f_\infty\le1$. Then $\ind-f\ge0$ and
+$\ind+f\ge0$, so $0\le\phi(\ind-f)=1-\phi(f)$ and $0\le\phi(\ind+f)=1+\phi(f)$,
+that is, $\abs{\phi(f)}\le1$; hence $\norm\phi\le1$. The set
 \[
   \mathcal P=B^*\cap\{\phi:\phi(\ind)=1\}\cap\bigcap_{f\ge0}\{\phi:\phi(f)\ge0\}
 \]
@@ -185,32 +217,46 @@ minimiser is unique. This applies to $\ell^2$, and to every Hilbert space
 
 % ---------------------------------------------------------------------
 \solution{weak-topologies:exr:range-adjoint}
-If $x\in\Ker T$ and $\psi\in\dual Y$, $(T'\psi)(x)=\psi(Tx)=0$, so
-$\Ran T'\subseteq(\Ker T)^\perp$. The latter is weak$^*$ closed, being the
-intersection of the kernels of the weak$^*$
-continuous maps $\phi\mapsto\phi(x)$,
-$x\in\Ker T$; so the weak$^*$ closure $C$ of $\Ran T'$ lies in $(\Ker T)^\perp$.
-$C$ is a subspace. Indeed, for fixed $\chi\in\dual X$ and $\lambda\in\K$ the
-maps $\psi\mapsto\psi+\chi$ and $\psi\mapsto\lambda\psi$ are weak$^*$
-continuous: the preimage of $\{\psi:\abs{\psi(x_i)-\phi_0(x_i)}<\eps,\ i\le
-n\}$ under the first is $\{\psi:\abs{\psi(x_i)-(\phi_0-\chi)(x_i)}<\eps,\ i\le
-n\}$, and similarly for the second. A continuous map sends the closure of a set
-into the closure of its image. So $\lambda C\subseteq C$; for $\chi\in\Ran T'$,
-$C+\chi\subseteq C$, as $\Ran T'+\chi=\Ran T'$; and then, for $\psi\in C$,
-$\psi+\Ran T'\subseteq C$ gives $\psi+C\subseteq C$.
+Let $C$ be the weak$^*$ closure of $\Ran T'$.
 
-Conversely, let $\phi\notin C$. Its complement being weak$^*$ open, there are
+\emph{Step 1: $C\subseteq(\Ker T)^\perp$.} If $x\in\Ker T$ and $\psi\in\dual Y$,
+then $(T'\psi)(x)=\psi(Tx)=0$; so $\Ran T'\subseteq(\Ker T)^\perp$. The set
+$(\Ker T)^\perp$ is weak$^*$ closed, being the intersection, over
+$x\in\Ker T$, of the kernels of the weak$^*$
+continuous maps $\phi\mapsto\phi(x)$. Therefore $C\subseteq(\Ker T)^\perp$.
+
+\emph{Step 2: $C$ is a subspace.} For fixed $\chi\in\dual X$ and $\lambda\in\K$
+the maps $\psi\mapsto\psi+\chi$ and $\psi\mapsto\lambda\psi$ are weak$^*$
+continuous, because their compositions with the evaluation at each $x\in X$,
+which are $\psi\mapsto\psi(x)+\chi(x)$ and $\psi\mapsto\lambda\psi(x)$, are. A
+continuous map sends the closure of a set into the closure of its image. We use
+this three times.
+\begin{itemize}
+  \item $\lambda\Ran T'\subseteq\Ran T'$; hence $\lambda C\subseteq C$.
+  \item For $\chi\in\Ran T'$, $\Ran T'+\chi=\Ran T'$; hence $C+\chi\subseteq C$.
+  \item For $\psi\in C$, the previous item says that
+        $\Ran T'+\psi\subseteq C$; hence $C+\psi\subseteq C$, as $C$ is weak$^*$
+        closed.
+\end{itemize}
+
+\emph{Step 3: $(\Ker T)^\perp\subseteq C$.} Let $\phi\notin C$; we find
+$x\in\Ker T$ with $\phi(x)\ne0$. The complement of $C$ being weak$^*$ open,
+there are
 $x_1,\dots,x_n\in X$ and $\eps>0$ such that
 $V=\{\psi:\abs{(\psi-\phi)(x_i)}<\eps,\ i\le n\}$ misses
 $C$. Let $\Phi(\psi)=(\psi(x_1),\dots,\psi(x_n))\in\K^n$.
 Then $\Phi(\phi)\notin\Phi(C)$: if
-$\Phi(c)=\Phi(\phi)$ with $c\in C$, then $c\in V$.
+$\Phi(\psi)=\Phi(\phi)$ with $\psi\in C$, then $(\psi-\phi)(x_i)=0$ for all $i$,
+so $\psi\in V\cap C=\varnothing$, which is absurd.
+
 As $\Phi(C)$ is a subspace of $\K^n$, there is a
 linear form $\ell(v)=\sum_ia_iv_i$ vanishing
 on $\Phi(C)$ with $\ell(\Phi(\phi))\ne0$. Put
 $x=\sum_ia_ix_i$; then $\psi(x)=\ell(\Phi(\psi))$,
 so $\psi(x)=0$ for $\psi\in C$ and
-$\phi(x)\ne0$. In particular $\psi(Tx)=(T'\psi)(x)=0$
+$\phi(x)\ne0$.
+
+In particular $\psi(Tx)=(T'\psi)(x)=0$
 for all $\psi\in\dual Y$, so $Tx=0$ by
 Hahn--Banach (Corollary~\ref*{book-hahn-banach:cor:norming}).
 Thus $x\in\Ker T$ and
