@@ -13,11 +13,12 @@ finite dimension every linear map is continuous; in infinite dimension
 this fails, and differentiation is the standard example of a natural
 linear map that is not continuous. We compute the norms of matrices, of
 multiplication, shift and integral operators, and prove the Neumann series
-theorem: an operator close to the identity is invertible. With it,
+theorem: on a Banach space, an operator close to the identity is invertible.
+With it,
 integral equations of Volterra type can be solved for every right-hand
 side. In machine learning, every linear layer of a network is an operator,
 its operator norm is its Lipschitz constant, and bounding these norms is
-how one controls the sensitivity of a network to its input.
+one way to control the sensitivity of a network to its input.
 
 You will learn:
 \begin{itemize}
@@ -54,7 +55,7 @@ set. If $\norm{Tx}\le M\norm x$ for all $x$, then $\norm{Tx}\le M$ for
 $\norm x\le1$. Conversely, if $M=\sup_{\norm x\le1}\norm{Tx}<\infty$ and
 $x\ne0$, then $u=x/\norm x$ has norm $1$, so
 $\norm{Tx}=\norm x\,\norm{Tu}\le M\norm x$ by homogeneity; and the
-inequality is trivial for $x=0$. A non-zero linear map
+inequality reads $0\le0$ for $x=0$. A non-zero linear map
 is never bounded as a function on $X$: if $Tx\ne0$, then
 $\norm{T(tx)}=t\norm{Tx}\to\infty$ as $t\to\infty$.
 
@@ -70,7 +71,10 @@ For a linear map $T\colon X\to Y$, the following are equivalent:
 \end{theorem}
 
 \begin{proof}
-(iv)$\Rightarrow$(ii)$\Rightarrow$(i) are clear.
+(iv)$\Rightarrow$(ii). If $\norm{Tx-Ty}\le C\norm{x-y}$ for all $x,y$, then
+$Ty\to Tx$ as $y\to x$.
+
+(ii)$\Rightarrow$(i). Continuity at $0$ is a special case of continuity.
 
 (i)$\Rightarrow$(iii). By continuity at $0$ with $\eps=1$, there is
 $\delta>0$ such that $\norm x\le\delta$ implies $\norm{Tx}=\norm{Tx-T0}\le1$.
@@ -98,7 +102,8 @@ bounded.
 \end{proposition}
 
 \begin{proof}
-Let $e_1,\dots,e_n$ be a basis of $X$. The map $\sum_kx_ke_k\mapsto\sum_k
+If $X=\{0\}$, then $T=0$. Otherwise let $e_1,\dots,e_n$ be a basis of $X$.
+The map $\sum_kx_ke_k\mapsto\sum_k
 \abs{x_k}$ is a norm on $X$, and all norms on $X$ are equivalent
 (\cref{normed-spaces:thm:finite-dim}): there is $C$ with $\sum_k\abs{x_k}\le
 C\norm x$. Then
@@ -195,10 +200,13 @@ equals each of
 
 \begin{proof}
 If $X=\{0\}$, every $M\ge0$ is admissible, so $\norm T=0$, which is
-admissible. Let $X\ne\{0\}$, and call $a=\norm T$ and $b,c,d$ the three
+admissible.
+
+Let $X\ne\{0\}$, and call $a=\norm T$ and $b,c,d$ the three
 suprema. If $x\ne0$, then $u=x/\norm x$ has norm
 one and $\norm{Tu}=\norm{Tx}/\norm x$; so the sets over which $c$ and $d$
-are suprema are equal, and $c=d$. Clearly $c\le b$. If $0<\norm x\le1$,
+are suprema are equal, and $c=d$. The unit sphere is contained in the closed
+unit ball, so $c\le b$. If $0<\norm x\le1$,
 then $\norm{Tx}\le\norm{Tx}/\norm x\le d$, and $T0=0$, so $b\le d$. Hence
 $b=c=d$. By definition of $d$, $\norm{Tx}\le d\norm x$ for all $x$, so $d$
 is one of the $M$ in the definition of $a$, and $a\le d$; and every such $M$
@@ -225,12 +233,20 @@ take the supremum.
 \emph{Completeness.} Let $(T_n)$ be Cauchy in $\Lin(X,Y)$ and $\eps>0$;
 choose $N$ with $\norm{T_n-T_m}<\eps$ for $m,n\ge N$. For each $x$,
 $\norm{T_nx-T_mx}\le\norm{T_n-T_m}\norm x$, so $(T_nx)$ is Cauchy in $Y$;
-let $Tx$ be its limit. $T$ is linear, as a pointwise limit of linear maps.
+let $Tx$ be its limit. The map $T$ is linear, because
+$T(x+\lambda y)=\lim_n(T_nx+\lambda T_ny)=Tx+\lambda Ty$.
+
 For $m,n\ge N$ and $\norm x\le1$, $\norm{T_nx-T_mx}<\eps$; letting
 $m\to\infty$, $\norm{T_nx-Tx}\le\eps$. So $T_N-T$ is bounded, hence so is
 $T=T_N-(T_N-T)$, and $\norm{T_n-T}\le\eps$ for $n\ge N$: $T_n\to T$ in
 $\Lin(X,Y)$. The field $\K$ is complete, so $\dual X$ is a Banach space.
 \end{proof}
+
+The completeness of $Y$ is needed, and that of $X$ plays no role. For
+instance, an operator $T\colon\K\to Y$ is $T\lambda=\lambda y$ with $y=T1$,
+and $\norm T=\norm y$: a sequence $(T_n)$ in $\Lin(\K,Y)$ is Cauchy, or
+converges, if and only if $(T_n1)$ is, or does, in $Y$. So $\Lin(\K,Y)$ is not
+complete when $Y$ is not.
 
 \paragraph{Computing an operator norm in practice.} By
 \cref{operators:prop:norm-formulas}, proving that $\norm T=M$ takes two
@@ -285,7 +301,6 @@ $(Ax)_{i_0}=\sum_j\abs{a_{i_0j}}=r$ and $\norm{Ax}_\infty\ge r$.
 With $\norm\cdot_2$ on both sides, the norm is the largest singular value
 of $A$ (\cref{ch:spectral-theorem}).
 
-\tcbbreak
 \emph{With numbers.} For
 $A=\begin{bmatrix}1&-2\\3&4\end{bmatrix}$, the column sums are
 $\abs1+\abs3=4$ and $\abs{-2}+\abs4=6$, and the row sums are
@@ -331,9 +346,9 @@ of \cref{operators:ex:matrices}. Left: the closed unit ball $B$ of
 $(\R^2,\norm\cdot_\infty)$, a square (blue), with its corner $x=(1,1)$ (red
 dot). Right, at a smaller scale: the image $A(B)$ (orange), the
 parallelogram with vertices $\pm(-1,7)$ and $\pm(3,-1)$. The operator
-norm is the radius of the smallest ball of $\norm\cdot_\infty$ centred at
-$0$ that contains $A(B)$: the dashed square of half-side $7$, which $A(B)$
-touches at $Ax=(-1,7)$ (red dot).}
+norm is the radius of the smallest closed ball of $\norm\cdot_\infty$ centred
+at $0$ that contains $A(B)$: the dashed square of half-side $7$, which $A(B)$
+touches at $Ax=(-1,7)$ (red dot) and at $-Ax=(1,-7)$.}
 \label{operators:fig:matrix-norm}
 \end{minipage}\medskip
 
@@ -361,8 +376,8 @@ $\norm{De_k}_p/\norm{e_k}_p=1-\frac1k\to1$.
 \label{operators:ex:shifts}
 On $\ell^p$ the \emph{right shift} $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ and
 the \emph{left shift} $L(x_1,x_2,\dots)=(x_2,x_3,\dots)$ are bounded with
-norm $1$: $R$ is an isometry, $\norm{Rx}_p=\norm x_p$, and $\norm{Lx}_p\le
-\norm x_p$ with equality when $x_1=0$. They satisfy $LR=I$ but $RL\ne I$,
+norm $1$: $R$ preserves norms, $\norm{Rx}_p=\norm x_p$, and $\norm{Lx}_p\le
+\norm x_p$ with equality when $x_1=0$, for instance for $x=e_2$. They satisfy $LR=I$ but $RL\ne I$,
 since $RL$ replaces $x_1$ by $0$. So $R$ has a left inverse but is not onto,
 and $L$ has a right inverse but is not one-to-one, which cannot happen for
 square matrices.
@@ -433,8 +448,8 @@ With composition as product, $\Lin(X)$ is an algebra with unit $I$, and
 $\norm I=1$ when $X\ne\{0\}$. When $X$ is a Banach space, $\Lin(X)$ is a
 \emph{Banach algebra} (\cref{ch:spectrum}). The inequality
 $\norm{ST}\le\norm S\norm T$ can be strict: for the projections
-$P=\operatorname{diag}(1,0)$ and $Q=\operatorname{diag}(0,1)$ on $\K^2$,
-$\norm{PQ}=0<1=\norm P\norm Q$.
+$P=\operatorname{diag}(1,0)$ and $Q=\operatorname{diag}(0,1)$ on
+$(\K^2,\norm\cdot_2)$, $PQ=0$, so $\norm{PQ}=0<1=\norm P\norm Q$.
 
 Operators can converge in several ways. Besides convergence in norm,
 $\norm{T_n-T}\to0$, there is \emph{strong} (pointwise) convergence:
@@ -460,12 +475,16 @@ left shift satisfy $L^nx\to0$ for every $x$ while $\norm{L^n}=1$
 
 An operator $T\in\Lin(X,Y)$ is \emph{invertible} if there is
 $S\in\Lin(Y,X)$ with $ST=I_X$ and $TS=I_Y$. Then $T$ is a bijection and
-$S=T^{-1}$. The requirement that the inverse be bounded is essential: the
+$S=T^{-1}$.
+
+The requirement that the inverse be bounded is not automatic: the
 diagonal operator $D$ with $\lambda_k=\frac1k$ on $\ell^2$ is injective
 (if $\frac1kx_k=0$ for all $k$, then $x=0$), and its inverse on the range
 $\Ran D$ multiplies the $k$-th coordinate by $k$. This inverse is
 unbounded: $De_k=\frac1ke_k$, so $D^{-1}(\frac1ke_k)=e_k$, a vector of
-norm $1$ that is the image of a vector of norm $\frac1k$. (When $X$ and
+norm $1$ that is the image of a vector of norm $\frac1k$. So $D$ is a bounded
+bijection from $\ell^2$ onto $\Ran D$ that is not an invertible element of
+$\Lin(\ell^2,\Ran D)$. (When $X$ and
 $Y$ are Banach spaces, a bounded bijection
 always has a bounded inverse: this is the bounded inverse theorem of
 \cref{ch:completeness-consequences}.)
@@ -511,9 +530,22 @@ $\sum_n\norm{A^n}<\infty$, and \cref{operators:ex:volterra} is a case where
 $\norm A$ is large while the powers $A^n$ decay fast.
 \end{intuition}
 
+\begin{pitfall}[The Neumann series needs a complete space]
+\pagelabel{operators:box:neumann-incomplete}
+On $(c_{00},\norm\cdot_\infty)$, which is not complete, let $A=\frac12R$ with
+the right shift $R$. Then $\norm A=\frac12<1$, but $I-A$ is not invertible.
+
+The equation $(I-A)x=e_1$ reads $x_1=1$ and $x_{k+1}-\frac12x_k=0$ for
+$k\ge1$. Its only solution among all sequences is $x_k=2^{-(k-1)}$, and this
+sequence is not in $c_{00}$: the vector $e_1$ is not in the range of $I-A$.
+In the larger, complete space $c_0$ the solution exists, and it is the sum of
+the Neumann series $\sum_nA^ne_1=\sum_n2^{-n}e_{n+1}$.
+\end{pitfall}
+
 \begin{corollary}[Invertible operators form an open set]
 \label{operators:cor:open}
-Let $X$, $Y$ be Banach spaces and $T\in\Lin(X,Y)$ invertible. If
+Let $X\ne\{0\}$ and $Y$ be Banach spaces, and let $T\in\Lin(X,Y)$ be
+invertible. If $S\in\Lin(X,Y)$ and
 $\norm{S-T}<\norm{T^{-1}}^{-1}$, then $S$ is invertible, and
 \[
   \norm{S^{-1}-T^{-1}}\le\frac{\norm{T^{-1}}^2\norm{S-T}}
@@ -524,7 +556,8 @@ invertible operators.
 \end{corollary}
 
 \begin{proof}
-Write $S=T-(T-S)=T(I-A)$ with $A=T^{-1}(T-S)\in\Lin(X)$, of norm
+As $T^{-1}T=I\ne0$, we have $T^{-1}\ne0$, so the bound
+$\norm{T^{-1}}^{-1}$ is a positive number. Write $S=T-(T-S)=T(I-A)$ with $A=T^{-1}(T-S)\in\Lin(X)$, of norm
 $\norm A\le\norm{T^{-1}}\norm{S-T}<1$. By the Neumann series $I-A$ is
 invertible, hence so is $S$, with $S^{-1}=(I-A)^{-1}T^{-1}$. Then
 \[
@@ -541,11 +574,14 @@ $\bigl\|\sum_{n\ge1}A^n\bigr\|\le\sum_{n\ge1}\norm A^n
 \]
 where the second inequality uses $\norm A\le\norm{T^{-1}}\norm{S-T}<1$ and
 the fact that $t\mapsto\frac t{1-t}$ is increasing on $[0,1)$. This is
-the bound stated. \emph{Open set and continuity.} The first part says
+the bound stated.
+
+\emph{Open set and continuity.} The first part says
 that the ball $\ball T{\norm{T^{-1}}^{-1}}$ of $\Lin(X,Y)$ consists of
 invertible operators, so the set of invertible operators is open. As
 $S\to T$, the right side of the bound tends to $0$; therefore
-$S^{-1}\to T^{-1}$ in $\Lin(Y,X)$.
+$S^{-1}\to T^{-1}$ in $\Lin(Y,X)$. (These two facts also hold for $X=\{0\}$,
+where $\Lin(X,Y)$ has a single element.)
 \end{proof}
 
 \begin{example}[A Volterra integral equation]
@@ -575,7 +611,7 @@ So $\sum_n\norm{(\lambda V)^n}=\sum_n\abs\lambda^n\norm{V^n}\le
 equation has a unique solution for every $g$ and every $\lambda$, with
 $f=(I-\lambda V)^{-1}g$ and
 $\norm f_\infty\le e^{\abs\lambda}\norm g_\infty$. For $g=\ind$ (the
-constant $1$), $(\lambda V)^n\ind=\frac{(\lambda s)^n}{n!}$ (by induction:
+constant $1$), $((\lambda V)^n\ind)(s)=\frac{(\lambda s)^n}{n!}$ (by induction:
 $\lambda\int_0^s\frac{(\lambda t)^n}{n!}\,dt=\frac{(\lambda s)^{n+1}}{(n+1)!}$),
 and the solution
 is $f(s)=\sum_n\frac{(\lambda s)^n}{n!}=e^{\lambda s}$. As a check,
@@ -601,11 +637,11 @@ series for $\lambda=3$.
 \end{axis}
 \end{tikzpicture}
 \caption{The Neumann series of \cref{operators:ex:volterra} for $\lambda=3$
-and $g=\ind$: the partial sums $\sum_{n\le N}(\lambda V)^n\ind=\sum_{n\le
-N}\frac{(3s)^n}{n!}$ for $N=1,2,4$, and the solution $e^{3s}$ (dashed), all
+and $g=\ind$: the partial sums $s\mapsto\sum_{n\le N}((\lambda V)^n\ind)(s)
+=\sum_{n\le N}\frac{(3s)^n}{n!}$ for $N=1,2,4$, and the solution $e^{3s}$ (dashed), all
 plotted from these formulas. Here $\norm{\lambda V}=3>1$, yet the series
 converges, because $\norm{(\lambda V)^n}\le\frac{3^n}{n!}$. The partial sum
-for $N=8$ would be indistinguishable from $e^{3s}$ at this scale (the gap
+for $N=8$ would hardly be distinguishable from $e^{3s}$ at this scale (the gap
 at $s=1$ is $e^3-\sum_{n\le8}\frac{3^n}{n!}\approx\volterragap$, computed by
 \texttt{tools/volterra\_gap.py}).}
 \label{operators:fig:volterra}
@@ -686,7 +722,8 @@ $\bigl\|\frac1h(x(t+h)-x(t))-Ae^{tA}x_0\bigr\|\le
 $x'(t)=Ax(t)$; and $x(0)=e^{0}x_0=Ix_0=x_0$.
 \end{proof}
 
-In general $e^{A+B}\ne e^Ae^B$ (\cref{operators:exr:exp}).
+When $AB\ne BA$, the operators $e^{A+B}$ and $e^Ae^B$ can be different
+(\cref{operators:exr:exp}).
 
 % =====================================================================
 \section{Isomorphisms, kernels and ranges}
@@ -696,9 +733,10 @@ In general $e^{A+B}\ne e^Ae^B$ (\cref{operators:exr:exp}).
 \begin{definition}[Isomorphism, isometry]
 \label{operators:def:isomorphism}
 An \emph{isomorphism} of normed spaces is an invertible $T\in\Lin(X,Y)$;
-equivalently, a linear bijection with $c\norm x\le\norm{Tx}\le C\norm x$
-for some $0<c\le C$. An \emph{isometry} is a linear map with $\norm{Tx}=
-\norm x$ for all $x$.
+equivalently, a linear bijection $T\colon X\to Y$ for which there are
+constants $0<c\le C$ with $c\norm x\le\norm{Tx}\le C\norm x$ for all $x\in X$.
+An \emph{isometry} is a linear map $T\colon X\to Y$ with $\norm{Tx}=
+\norm x$ for all $x\in X$.
 \end{definition}
 
 The equivalence holds for the following reason. The upper bound
@@ -768,8 +806,10 @@ $\Ker\phi$ is closed.
 
 \begin{proof}
 If $\phi$ is continuous, its kernel is closed by
-\cref{operators:prop:kernel-range}. Conversely, let $\Ker\phi$ be closed
-and $\phi\ne0$, and choose $x_0$ with $\phi(x_0)=1$. Since $x_0\notin
+\cref{operators:prop:kernel-range}.
+
+Conversely, let $\Ker\phi$ be closed. If $\phi=0$, it is continuous. Let
+$\phi\ne0$, and choose $x_0$ with $\phi(x_0)=1$. Since $x_0\notin
 \Ker\phi$, which is closed, there is $r>0$ with
 $\ball{x_0}r\cap\Ker\phi=\varnothing$. We claim that $\abs{\phi(y)}<1$ for
 $\norm y<r$. Otherwise some $y$ with $\norm y<r$ has $\abs{\phi(y)}\ge1$;
@@ -781,9 +821,34 @@ $t\abs{\phi(y)}<1$; letting $t\to r/\norm y$ yields $\abs{\phi(y)}\le
 \frac1r\norm y$. So $\phi$ is bounded.
 \end{proof}
 
-\begin{pitfall}[Only for functionals]
-\Cref{operators:prop:functional-kernel} is special to maps into $\K$. For
-an operator into an infinite-dimensional space, a closed kernel does not
+The same criterion holds for every operator whose range is finite-dimensional.
+
+\begin{corollary}[Kernels of operators with finite-dimensional range]
+\label{operators:cor:finite-range-kernel}
+Let $T\colon X\to Y$ be a linear map whose range $\Ran T$ is
+finite-dimensional. Then $T$ is continuous if and only if $\Ker T$ is closed.
+\end{corollary}
+
+\begin{proof}
+If $T$ is continuous, its kernel is closed by
+\cref{operators:prop:kernel-range}. Conversely, let $N=\Ker T$ be closed. Then
+$X/N$ with the quotient norm is a normed space
+(\cref{normed-spaces:thm:quotient}~(i)).
+
+The map $T_0\colon X/N\to Y$, $T_0(x+N)=Tx$, is well defined and injective,
+because $x+N=z+N$ if and only if $T(x-z)=0$; it is linear and has the same
+range as $T$. So $X/N$ is isomorphic, as a vector space, to $\Ran T$, and is
+finite-dimensional. Therefore, by \cref{operators:prop:finite-dim}, $T_0$ is
+bounded, and
+\[
+  \norm{Tx}=\norm{T_0(x+N)}\le\norm{T_0}\norm{x+N}\le\norm{T_0}\norm x
+  \qquad(x\in X) .
+\]
+Hence $T$ is bounded.
+\end{proof}
+
+\begin{pitfall}[Not for operators of infinite rank]
+When the range of $T$ is infinite-dimensional, a closed kernel need not
 give continuity: differentiation $D\colon\Cont^1[0,1]\to\Cont[0,1]$, with
 the supremum norm on both spaces, is unbounded
 (\cref{operators:ex:unbounded}~(a)), and yet $\Ker D$ is the space of
@@ -797,19 +862,27 @@ discontinuous functional is dense.
 
 \begin{mlthread}[Lipschitz constants of networks]
 A linear layer $x\mapsto Wx+b$ is Lipschitz with constant $\norm W$, the
-operator norm for the norms chosen on inputs and outputs, and common
-activations such as ReLU or $\tanh$ are $1$-Lipschitz. A network
-$x\mapsto W_L\sigma(\cdots\sigma(W_1x))$ is therefore Lipschitz with
-constant at most $\norm{W_L}\cdots\norm{W_1}$, by the same argument as
-\cref{operators:prop:submult}. This bound controls how far the output can
-move when the input is perturbed, and it underlies certified robustness
-against adversarial perturbations and the stability of the discriminator
-in Wasserstein GANs. \emph{Spectral normalization} divides each weight
+operator norm for the norms chosen on inputs and outputs. Common
+activations $\sigma$ such as ReLU or $\tanh$, applied to each coordinate, are
+$1$-Lipschitz for each of the norms $\norm\cdot_p$, because
+$\abs{\sigma(s)-\sigma(t)}\le\abs{s-t}$ for $s,t\in\R$.
+
+The Lipschitz constant of a composition is at most the product of the
+constants, so a network
+$x\mapsto W_L\sigma(\cdots\sigma(W_1x))$ is Lipschitz with
+constant at most $\norm{W_L}\cdots\norm{W_1}$, if the same norm
+$\norm\cdot_p$ is used between the layers. This bound controls how far the
+output can
+move when the input is perturbed. It is one of the tools of certified
+robustness against adversarial perturbations, and Wasserstein GANs ask for a
+$1$-Lipschitz discriminator (the ``critic''). \emph{Spectral normalisation}
+divides each weight
 matrix by its operator norm for $\norm\cdot_2$ (its largest singular
 value), so that every layer, and hence the network, is $1$-Lipschitz.
+
 Operators between function spaces also appear directly: \emph{neural
 operators} learn maps such as $g\mapsto f$ in \cref{operators:ex:volterra},
-from a right-hand side to the solution of a differential equation.
+from the data of an integral or differential equation to its solution.
 \end{mlthread}
 
 % =====================================================================
@@ -834,8 +907,8 @@ functionals).
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item A linear map is continuous iff it is bounded iff it is Lipschitz;
-        in finite dimension every linear map is bounded.
+  \item For a linear map, continuous, bounded and Lipschitz mean the same; on
+        a finite-dimensional space every linear map is bounded.
   \item The operator norm makes $\Lin(X,Y)$ a normed space, complete when
         $Y$ is; the dual $\dual X$ is always a Banach space.
   \item Norms of matrices depend on the norms chosen; diagonal operators
@@ -844,10 +917,13 @@ functionals).
         \cref{operators:exr:integral-norm}).
   \item $\norm{ST}\le\norm S\norm T$; norm convergence implies strong
         convergence, not conversely.
-  \item If $\sum\norm{A^n}<\infty$ in a Banach space, $I-A$ is invertible
-        with inverse $\sum A^n$; invertible operators form an open set.
-  \item Operators bounded below on a Banach space have closed range; a
-        functional is continuous iff its kernel is closed.
+  \item If $A\in\Lin(X)$, $X$ a Banach space, and $\sum\norm{A^n}<\infty$,
+        then $I-A$ is invertible
+        with inverse $\sum A^n$; the invertible operators between two Banach
+        spaces form an open set.
+  \item Operators bounded below on a Banach space have closed range; a linear
+        map with finite-dimensional range, for instance a
+        functional, is continuous if and only if its kernel is closed.
 \end{itemize}
 \end{chaptersummary}
 

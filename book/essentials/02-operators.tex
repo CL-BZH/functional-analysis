@@ -89,7 +89,9 @@ on $\ell^2$ has $L^nx\to0$ for every $x$ while $\norm{L^n}=1$.
 Let $X$ be a Banach space and $A\in\Lin(X)$ with $\sum_n\norm{A^n}<\infty$,
 for instance $\norm A<1$. Then $I-A$ is invertible, $(I-A)^{-1}=\sum_{n\ge0}
 A^n$, and $\norm{(I-A)^{-1}}\le\sum_n\norm{A^n}$ ($\le\frac1{1-\norm A}$ if
-$\norm A<1$).
+$\norm A<1$). Completeness is needed: on $(c_{00},\norm\cdot_\infty)$, for
+$A=\frac12R$ with the right shift $R$, $e_1$ is not in the range of $I-A$
+(p.~\pageref*{book-operators:box:neumann-incomplete}).
 \end{essthm}
 
 \begin{essproof}[3]{Telescoping}{operators:thm:neumann}
@@ -101,7 +103,7 @@ continuous): $(I-A)S=S(I-A)=I$.
 \end{essproof}
 
 \begin{essthm}[3]{Invertible operators form an open set}{operators:cor:open}
-Let $X$, $Y$ be Banach spaces and $T\in\Lin(X,Y)$ invertible. If
+Let $X\ne\{0\}$ and $Y$ be Banach spaces and $T\in\Lin(X,Y)$ invertible. If
 $S\in\Lin(X,Y)$ and $\norm{S-T}<\norm{T^{-1}}^{-1}$, then $S$ is invertible,
 with $\norm{S^{-1}-T^{-1}}\le\frac{\norm{T^{-1}}^2\norm{S-T}}{1-\norm{T^{-1}}
 \norm{S-T}}$. So $T\mapsto T^{-1}$ is continuous on the open set of invertible
@@ -144,7 +146,9 @@ subspace of $X$. If $T$ is bounded below ($\norm{Tx}\ge c\norm x$ for some
 $c>0$ and all $x$), it is injective; if moreover $X$ is a Banach space,
 $\Ran T$ is closed in $Y$ and $T$ is an isomorphism of $X$ onto $\Ran T$.
 A linear functional $\phi\colon X\to\K$ is continuous if and only if its
-kernel is closed (\bk{operators:prop:functional-kernel}).
+kernel is closed (\bk{operators:prop:functional-kernel}); the same holds for
+every linear map with finite-dimensional range
+(\bk{operators:cor:finite-range-kernel}).
 \end{essthm}
 
 \begin{essmethod}[3]{compute the norm of an operator}
@@ -173,7 +177,7 @@ kernel is closed (\bk{operators:prop:functional-kernel}).
   \item Bounded below gives a closed range only on a Banach space: the
         inclusion of $c_{00}$ into $\ell^\infty$ is an isometry whose
         range $c_{00}$ is not closed. A closed kernel gives continuity
-        only for functionals: differentiation on $\Cont^1[0,1]$ with the
+        only when the range is finite-dimensional: differentiation on $\Cont^1[0,1]$ with the
         supremum norm is unbounded, with kernel the constants.
 \end{tight}
 \end{esspitfall}
