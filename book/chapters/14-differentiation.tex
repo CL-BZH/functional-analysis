@@ -1409,8 +1409,8 @@ $U$, then $f$ is constant.
 
 \begin{proof}
 Fix $x_0\in U$ and let $S=\{x\in U:f(x)=f(x_0)\}$. We show that $S$ is
-non-empty, closed in $U$ and open; as $U$ is connected, this forces $S=U$,
-which is the claim.
+non-empty, closed in $U$ and open; as $U$ is connected, this forces $S=U$
+(\cref{background:sec:topological}), which is the claim.
 
 \emph{$S$ is non-empty:} it contains $x_0$.
 
@@ -1971,6 +1971,30 @@ solution of $x+x^2=0.1$, about $-1.092$, lies outside $V$: the theorem is
 local (\cref{differentiation:fig:inverse}, left).
 \end{example*}
 
+\begin{pitfall}[What each hypothesis of the inverse function theorem is for]
+\begin{itemize}
+  \item \emph{$f'(x_0)$ invertible.} For $f(x)=x^2$ on $\R$ at $x_0=0$
+        there is no local inverse at all
+        (\cref{differentiation:fig:inverse}, right). For $f(x)=x^3$,
+        $f'(0)=0$ and $f$ \emph{is} a bijection of $\R$, but its inverse
+        $y\mapsto y^{1/3}$ is not differentiable at $0$: the formula
+        $g'(y)=f'(g(y))^{-1}$ has no meaning there.
+  \item \emph{Invertible, not merely injective.} In infinite dimension an
+        injective bounded operator need not be invertible. The linear map
+        $f(x)=(\frac{x_n}n)_n$ on $\ell^2$ is $\Cont^1$ with $f'(0)=f$
+        injective, but its range contains no ball around $0$: the vector
+        $y=(\frac\eps n)_n$ has norm $\eps\bigl(\sum_n\frac1{n^2}\bigr)^{1/2}$,
+        as small as we wish, and $f(x)=y$ would force $x_n=\eps$ for all
+        $n$, which is not in $\ell^2$.
+  \item \emph{The conclusion is local.} On $\R^2$,
+        $f(x,y)=(e^x\cos y,e^x\sin y)$ has Jacobian matrix
+        $\begin{bmatrix}e^x\cos y&-e^x\sin y\\e^x\sin y&e^x\cos y
+        \end{bmatrix}$ of determinant $e^{2x}\ne0$, so $f'$ is invertible
+        at every point, and $f$ is locally invertible near every point.
+        Yet $f(x,y+2\pi)=f(x,y)$: $f$ is not injective on $\R^2$.
+\end{itemize}
+\end{pitfall}
+
 \medskip\noindent\begin{minipage}{\linewidth}
 \noindent
 \begin{tikzpicture}[x=5.2cm, y=5.2cm, >={Stealth}]
@@ -2025,30 +2049,6 @@ of $f(0)$, on any neighbourhood of $0$.}
 \label{differentiation:fig:inverse}
 \end{minipage}\medskip
 
-\begin{pitfall}[What each hypothesis of the inverse function theorem is for]
-\begin{itemize}
-  \item \emph{$f'(x_0)$ invertible.} For $f(x)=x^2$ on $\R$ at $x_0=0$
-        there is no local inverse at all
-        (\cref{differentiation:fig:inverse}, right). For $f(x)=x^3$,
-        $f'(0)=0$ and $f$ \emph{is} a bijection of $\R$, but its inverse
-        $y\mapsto y^{1/3}$ is not differentiable at $0$: the formula
-        $g'(y)=f'(g(y))^{-1}$ has no meaning there.
-  \item \emph{Invertible, not merely injective.} In infinite dimension an
-        injective bounded operator need not be invertible. The linear map
-        $f(x)=(\frac{x_n}n)_n$ on $\ell^2$ is $\Cont^1$ with $f'(0)=f$
-        injective, but its range contains no ball around $0$: the vector
-        $y=(\frac\eps n)_n$ has norm $\eps\bigl(\sum_n\frac1{n^2}\bigr)^{1/2}$,
-        as small as we wish, and $f(x)=y$ would force $x_n=\eps$ for all
-        $n$, which is not in $\ell^2$.
-  \item \emph{The conclusion is local.} On $\R^2$,
-        $f(x,y)=(e^x\cos y,e^x\sin y)$ has Jacobian matrix
-        $\begin{bmatrix}e^x\cos y&-e^x\sin y\\e^x\sin y&e^x\cos y
-        \end{bmatrix}$ of determinant $e^{2x}\ne0$, so $f'$ is invertible
-        at every point, and $f$ is locally invertible near every point.
-        Yet $f(x,y+2\pi)=f(x,y)$: $f$ is not injective on $\R^2$.
-\end{itemize}
-\end{pitfall}
-
 \begin{example*}[Square roots in {$\Cont[0,1]$}]
 \pagelabel{differentiation:ex:square-root}
 Let $S(x)=x^2$ on $\Cont[0,1]$; it is $\Cont^1$ with $S'(x)h=2xh$
@@ -2082,6 +2082,7 @@ $\partial_yF(x,y)\in\Lin(Y,Z)$ are the derivatives at $x$ of
 $\xi\mapsto F(\xi,y)$ and at $y$ of $\eta\mapsto F(x,\eta)$, when they
 exist.
 
+\bookroom{7\baselineskip}
 \begin{proposition}[Derivative and partial derivatives]
 \label{differentiation:prop:partial}
 If $F$ is differentiable at $(x,y)$, both partial derivatives exist there, and
