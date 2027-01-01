@@ -7,7 +7,7 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.42\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Sasane & Topic & The book \\
 \midrule
@@ -15,25 +15,30 @@ Sasane & Topic & The book \\
       (Theorem~4.2); $\ell^p$ is an inner product space only for $p=2$ &
   Section~\bookref{inner-products:sec:inner},
   Theorem~\bookref{inner-products:thm:cs},
+  Proposition~\bookref{inner-products:prop:parallelogram},
   Exercise~\bookref{inner-products:exr:lp} \\
 4.2 & orthogonality; Gram--Schmidt (Theorem~4.4); Legendre polynomials;
       orthogonal complements &
-  Proposition~\bookref{inner-products:prop:gram-schmidt},
+  Propositions~\bookref{inner-products:prop:gram-schmidt},
+  \bookref{inner-products:prop:perp-rules},
   Example~\bookref{inner-products:ex:legendre} \\
-4.3 & best approximation; closest points in closed convex sets
-      (Theorem~4.6); the projection theorem (Theorem~4.8) &
-  Theorems~\bookref{inner-products:thm:closest},
+4.3 & best approximation (Theorem~4.5); closest points in closed convex sets
+      (Theorem~4.6); orthogonal projections (Theorems~4.7, 4.8) &
+  Theorems~\bookref{orthonormal-bases:thm:bessel}~(i),
+  \bookref{inner-products:thm:closest},
   \bookref{inner-products:thm:projection} \\
 4.4 & orthonormal bases and generalised Fourier series (Theorem~4.9) &
   Theorem~\bookref{orthonormal-bases:thm:onb} \\
 4.5 & the Riesz representation theorem (Theorem~4.10) &
   Theorem~\bookref{inner-products:thm:riesz} \\
-4.6 & adjoints (Theorems~4.11--4.13); projections (Theorem~4.14);
-      self-adjoint operators: real spectrum, orthogonal eigenvectors
+4.6 & adjoints (Theorems~4.11--4.13); projections (Theorem~4.14) &
+  Theorem~\bookref{hilbert-operators:thm:adjoint},
+  Propositions~\bookref{hilbert-operators:prop:ker-ran},
+  \bookref{inner-products:prop:orthogonal-projections} \\
+ & self-adjoint operators: real spectrum, orthogonal eigenvectors
       (Theorems~4.15, 4.16) &
-  \bookch{ch:hilbert-operators} (eigenvalues:
-  Theorem~\bookref{hilbert-operators:thm:sa-norm}); real spectrum:
-  Theorem~\bookref{spectrum:thm:hilbert} \\
+  Theorems~\bookref{spectrum:thm:hilbert}~(ii),
+  \bookref{hilbert-operators:thm:sa-norm} \\
 4.7 & quantum mechanics: observables, the uncertainty principle
       (Theorem~4.17), unitary groups (Theorem~4.18) &
   Section~\bookref{hilbert-operators:sec:quantum} \\
@@ -48,14 +53,17 @@ Sasane & Topic & The book \\
 \paragraph{One chapter for three.} His Chapter~4 covers the book's
 Chapters~\bookref{ch:inner-products}--\bookref{ch:hilbert-operators}. Orthonormal
 bases are treated for countable bases (his Theorem~4.9), with the non-separable
-case left to Exercises~4.32--4.33; the book proves existence of bases in general by
-Zorn's lemma (Theorem~\bookref{orthonormal-bases:thm:existence}).
+case left to Exercises~4.32--4.33. The book proves that every Hilbert space
+$\ne\{0\}$ has an orthonormal basis, by Zorn's lemma in the non-separable case
+(Theorem~\bookref{orthonormal-bases:thm:existence}).
 
-\paragraph{Fourier series.} Completeness of the trigonometric system is stated without
-proof (his Example~4.12, with a reference to Rudin); the book proves Fejér's theorem
-(Theorem~\bookref{orthonormal-bases:thm:fejer}) and also contrasts $L^2$ convergence
-with the divergence of Fourier series of some continuous functions
-(Theorem~\bookref{completeness-consequences:thm:du-bois-reymond}).
+\paragraph{Fourier series.} That the trigonometric functions form an orthonormal basis is
+stated without proof (his Example~4.12, with a reference to Rudin). The book proves Fejér's
+theorem (Theorem~\bookref{orthonormal-bases:thm:fejer}) and deduces it
+(Theorem~\bookref{orthonormal-bases:thm:trig}). The book also shows that the
+Fourier series of some continuous functions diverge at a point
+(Theorem~\bookref{completeness-consequences:thm:du-bois-reymond}), although they converge in
+$L^2$.
 
 \paragraph{Quantum mechanics with unbounded operators.} His Section~4.7 works with
 position and momentum on $L^2(\R)$, which are unbounded, at the level of formal
@@ -63,28 +71,70 @@ computation. The book restricts its statements to bounded operators and explains
 why the canonical commutation relation needs unbounded ones
 (Exercise~\bookref{hilbert-operators:exr:commutator}).
 
-\paragraph{Not in Sasane.} Least squares and the pseudoinverse appear only as his
-Exercise~4.18; the book develops them
-(Section~\bookref{inner-products:sec:least-squares}), together with the
-Lax--Milgram theorem, square roots of positive operators (Sasane: only the compact
-case, his Exercise~5.7), and the reproducing kernel
-Hilbert spaces of \bookch{ch:rkhs}.
+\paragraph{What the book adds.} Least squares appear in Sasane in the approximation of
+functions by polynomials (Example~4.8) and in Exercise~4.18. The book develops them
+with the normal equations and the pseudoinverse
+(Section~\bookref{inner-products:sec:least-squares}).
+
+The Lax--Milgram theorem and the reproducing kernel Hilbert spaces of \bookch{ch:rkhs}
+are not in Sasane. For square roots of positive operators he treats only the compact
+case, in Exercise~5.7.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Inner product spaces versus Hilbert spaces]
-Many of Sasane's statements are for inner product spaces, some for Hilbert spaces;
-the closest point and projection theorems need completeness (or at least
-completeness of the subspace), and Riesz's theorem fails on incomplete spaces. Check
-the hypothesis each time.
+\begin{pitfall}[Inner product spaces and Hilbert spaces]
+Some of Sasane's statements are for inner product spaces, others for Hilbert spaces.
+His theorems on closest points and on orthogonal projections, and Riesz's theorem,
+are for Hilbert spaces, and they fail in incomplete spaces.
+
+The same holds for $Y^{\perp\perp}=\cl Y$ (Exercise~4.20). In an inner product space
+only $\cl Y\subseteq Y^{\perp\perp}$ is always true. The book has a
+closed subspace $Y$ of $c_{00}$ with $Y\ne c_{00}$ and $Y^\perp=\{0\}$, so that
+$Y^{\perp\perp}=c_{00}\ne Y$
+(Section~\bookref{inner-products:sec:projection}, pitfall ``Without completeness'').
 \end{pitfall}
 
 \begin{pitfall}[Real and complex scalars]
-A real operator with $\inner{Tx}x=0$ for all $x$ need not vanish (a rotation by a right
-angle, his Exercise~4.6~(2)); the polarisation argument needs complex scalars
+On a real space, an operator with $\inner{Tx}x=0$ for all $x$ need not vanish: a rotation
+of the plane by a right
+angle is an example (his Exercise~4.6~(2)). The polarisation argument needs complex scalars
 (Proposition~\bookref{hilbert-operators:prop:quadratic}).
+
+Theorem~4.15, on the spectrum of a self-adjoint operator, is also for complex spaces.
+\end{pitfall}
+
+\begin{pitfall}[Self-adjoint operators form a real subspace]
+Exercise~4.43 says that the self-adjoint operators on $H$ form a closed subspace of
+$\mathit{CL}(H)$. This is right if $H$ is a real space. If $H\ne\{0\}$ is complex, sums and
+limits of self-adjoint operators are self-adjoint, and so are their \emph{real}
+multiples; but $iI$ is not self-adjoint, as $(iI)^*=-iI$.
+
+So the self-adjoint operators on a complex space form a closed subspace of
+$\mathit{CL}(H)$ seen as a vector space over $\R$, not over $\C$.
+\end{pitfall}
+
+\begin{pitfall}[Bounded and unbounded observables]
+The proof of Theorem~4.17 uses the products $AB\psi$ and $BA\psi$, which always exist for
+bounded operators. Example~4.18 applies it to position $Q$ and momentum $P$.
+
+There $\Psi$ has to be a function for which $PQ\Psi$ and $QP\Psi$ are both defined,
+for instance a smooth function with compact support. The condition $\Psi\in D_P\cap D_Q$
+of the example is not enough for that: it only says that $P\Psi$ and $Q\Psi$ are defined.
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Exercise~4.13~(2) asks for the norm in $L^2(\R)$ of the Hermite \emph{function}
+        $\varphi_n$ (printed: of $H_n$). The polynomial $H_n$ is not in $L^2(\R)$.
+  \item Example~4.13: $\Cont[0,1]$ with the inner product of $L^2$ is an inner product
+        space, not a Hilbert space as printed. Theorem~4.9, which is used there, does not
+        need completeness. The orthonormal basis is $\{T_n:n\in\Z\}$ (printed:
+        $n\in\N$).
+  \item Exercise~4.46: the eigenvalues are those of the unitary operator $U$ (printed:
+        $\lambda\in\sigma_p(A)$).
+\end{itemize}
 \end{pitfall}
 
 % =====================================================================
@@ -92,7 +142,7 @@ angle, his Exercise~4.6~(2)); the polarisation argument needs complex scalars
 % =====================================================================
 
 {\small
-\begin{longtable}{@{}lp{0.47\linewidth}p{0.32\linewidth}@{}}
+\begin{longtable}{@{}lP{0.47\linewidth}P{0.36\linewidth}@{}}
 \toprule
 No. & What is asked & In the book \\
 \midrule
@@ -100,65 +150,125 @@ No. & What is asked & In the book \\
 4.1 & the supremum norm on $\Cont[0,1]$ comes from no inner product &
   Section~\bookref{inner-products:sec:inner}, after
   Corollary~\bookref{inner-products:cor:isometry} \\
-4.2 & Apollonius's identity & --- \\
-4.3 & continuity of the inner product & Section~\bookref{inner-products:sec:inner} \\
-4.4 & an ellipse has a longer perimeter than a circle of the same area & --- \\
-4.5 & the Frobenius inner product on matrices & Example~\bookref{inner-products:ex:spaces} \\
-4.6 & $\inner{Tx}x=0$ for all $x$ forces $T=0$ over $\C$, not over $\R$ &
-  Proposition~\bookref{hilbert-operators:prop:quadratic} \\
-4.7 ($\ast$) & completion of inner product spaces & Proposition~\bookref{inner-products:prop:completion} \\
-4.8 & uniqueness of the Gram--Schmidt sequence up to unimodular factors &
+4.2 & Apollonius's identity:
+  $\norm{z-x}^2+\norm{z-y}^2=\frac12\norm{x-y}^2+2\norm{z-\frac12(x+y)}^2$ &
+  Proposition~\bookref{inner-products:prop:parallelogram}~(i), for $z-x$ and $z-y$ \\
+4.3 & continuity of the inner product &
+  Proposition~\bookref{inner-products:prop:continuity}~(ii) \\
+4.4 & an ellipse is longer than the circle of the same area & --- \\
+4.5 & $\operatorname{tr}(A\tp B)$ is an inner product on $\R^{m\times n}$; is the space
+  complete? & Example~\bookref{inner-products:ex:spaces}~(d) \\
+4.6 & (1) over $\C$, $\inner{Tx}x=0$ for all $x$ implies $T=0$; (2) over $\R$ it does
+  not & Proposition~\bookref{hilbert-operators:prop:quadratic}~(i) and the pitfall after
+  it \\
+4.7 ($\ast$) & the completion of an inner product space, built with classes of Cauchy
+  sequences & Proposition~\bookref{inner-products:prop:completion} (by the bidual) \\
+\addlinespace
+4.8 & an orthonormal sequence with the same spans as in Gram--Schmidt differs from the
+  Gram--Schmidt sequence by factors of modulus $1$ &
   Proposition~\bookref{inner-products:prop:gram-schmidt} \\
-4.9--4.11 & Legendre polynomials: parity, differential equation, zeros &
-  Example~\bookref{orthonormal-bases:ex:legendre} \\
-4.12 & an orthonormal basis of the matrices for the Frobenius product & --- \\
-4.13 & Hermite functions and the quantum harmonic oscillator & --- \\
-4.14 & a convergent orthogonal series that does not converge absolutely &
-  Proposition~\bookref{orthonormal-bases:prop:series} \\
-4.15 & Bessel's inequality & Theorem~\bookref{orthonormal-bases:thm:bessel} \\
-4.16--4.17, 4.20 & properties of orthogonal complements; $Y^{\perp\perp}=\cl Y$ &
+4.9--4.11 & Legendre polynomials: parity, differential equation, $n$ zeros in $(-1,1)$ &
+  Example~\bookref{inner-products:ex:legendre}; the equation is quoted in
+  Section~\bookref{integral-equations:sec:sturm-liouville} \\
+4.12 & an orthonormal basis of $\R^{m\times n}$ for $\operatorname{tr}(A\tp B)$ &
+  Example~\bookref{inner-products:ex:spaces}~(d) \\
+4.13 & Hermite polynomials and Hermite functions: orthogonality, norms, recursion,
+  differential equation; energies of the quantum harmonic oscillator & --- \\
+4.14 & for orthonormal $u_n$, the series $\sum_n\frac1nu_n$ converges, but not absolutely &
+  Proposition~\bookref{orthonormal-bases:prop:series} and the pitfall after it \\
+4.15 & Bessel's inequality & Theorem~\bookref{orthonormal-bases:thm:bessel}~(ii) \\
+4.16--4.17 & orthogonal complements: $Y\cap Y^\perp$, $Y\subseteq Y^{\perp\perp}$, inclusions,
+  closure, dense subspaces, two examples in $\ell^2$ &
+  Proposition~\bookref{inner-products:prop:perp-rules},
   Corollary~\bookref{inner-products:cor:density} \\
-4.18 & least squares regression & Example~\bookref{inner-products:ex:regression} \\
-4.19 & the nearest non-negative function in $L^2$ & Exercise~\bookref{inner-products:exr:convex-projections} \\
-4.21 & projection onto the even functions & --- \\
-4.22 & a symmetric involution and its $\pm1$ eigenspaces & --- \\
-4.23 & projection onto functions vanishing on a set & --- \\
-4.24 & a subspace is dense iff its orthogonal complement is $\{0\}$ &
+\addlinespace
+4.18 & the least squares line, with data on temperature and energy consumption &
+  Example~\bookref{inner-products:ex:regression} \\
+4.19 & the non-negative function of $L^2(\R)$ nearest to $f$ is $\max\{f,0\}$ &
+  Exercise~\bookref{inner-products:exr:convex-projections}~(b) (in $\ell^2$) \\
+4.20 & $Y^{\perp\perp}=\cl Y$ in a Hilbert space &
   Corollary~\bookref{inner-products:cor:density} \\
-4.25 & polynomials are dense in $\Cont[-1,1]$ with the $L^2$ inner product &
-  Example~\bookref{orthonormal-bases:ex:legendre} \\
-4.26 & a Hilbert space with a countable basis is isometric to $\ell^2$ &
-  Theorem~\bookref{orthonormal-bases:thm:l2} \\
-4.27 & a series identity from the expansion of $t$ & Example~\bookref{orthonormal-bases:ex:basel} \\
-4.28 & an inner product space is dense in its completion & --- \\
-4.29 & the isoperimetric inequality by Fourier series & --- \\
-4.30 & deciding whether a family is an orthonormal basis of $\ell^2$ &
-  Theorem~\bookref{orthonormal-bases:thm:onb} \\
-4.31 & a countable orthonormal basis implies separability &
-  Theorem~\bookref{orthonormal-bases:thm:existence} \\
-4.32 & a non-separable Hilbert space & Exercise~\bookref{orthonormal-bases:exr:nonseparable} \\
-4.33 & only countably many non-zero coefficients & Theorem~\bookref{orthonormal-bases:thm:bessel} \\
-4.34 & the functional $\inner\cdot y$ and its norm & Theorem~\bookref{inner-products:thm:riesz} \\
-4.35 & self-adjoint idempotents are orthogonal projections &
+4.21 & projections of $L^2(\R)$ onto the even and the odd functions &
+  Section~\bookref{inner-products:sec:projection}, example on even and odd functions
+  (in $L^2[-1,1]$) \\
+4.22 & a symmetric $S$ with $S^2=I$: the eigenspaces for $1$ and $-1$ are orthogonal
+  complements; their projections in terms of $S$ &
   Proposition~\bookref{inner-products:prop:orthogonal-projections} \\
-4.36 & decomposition into self-adjoint and skew-adjoint parts & --- \\
-4.37 & adjoint of a diagonal operator & Example~\bookref{hilbert-operators:ex:adjoints} \\
-4.38 & adjoint of the integration (Volterra) operator on $L^2[0,1]$ &
+4.23 & projection of $L^2(\R)$ onto the functions that vanish outside a measurable set
+  $A$ & Example~\bookref{hilbert-operators:ex:adjoints}~(c),
+  Proposition~\bookref{inner-products:prop:orthogonal-projections} \\
+4.24 & a subspace $D$ is dense if and only if $D^\perp=\{0\}$ &
+  Corollary~\bookref{inner-products:cor:density} \\
+\addlinespace
+4.25 & polynomials are dense in $\Cont[-1,1]$ with the inner product of $L^2$ &
+  Example~\bookref{orthonormal-bases:ex:legendre} \\
+4.26 & a Hilbert space with a basis $u_1,u_2,\dots$ is isometrically isomorphic to
+  $\ell^2$ &
+  Theorem~\bookref{orthonormal-bases:thm:l2}~(i) \\
+4.27 & $\sum_n\frac1{n^2}=\frac{\pi^2}6$ from the Fourier coefficients of $t$ on $[0,1]$ &
+  Example~\bookref{orthonormal-bases:ex:basel} \\
+4.28 & an inner product space is dense in its completion &
+  Theorem~\bookref{hahn-banach:thm:embedding} \\
+4.29 & the isoperimetric theorem by Fourier series & --- \\
+4.30 & which of two given orthonormal sets is a basis of $\ell^2$? &
+  Theorem~\bookref{orthonormal-bases:thm:onb}~(ii) \\
+4.31 & an inner product space with a countable orthonormal basis is separable &
+  Theorem~\bookref{orthonormal-bases:thm:existence}~(iii) \\
+4.32 & almost periodic functions: a Hilbert space that is not separable &
+  Exercise~\bookref{orthonormal-bases:exr:nonseparable} \\
+4.33 & at most countably many coefficients $\inner x{u_i}$ are not $0$ &
+  Theorem~\bookref{orthonormal-bases:thm:bessel}~(iii) \\
+4.34 & the functional $\inner\cdot y$ has the norm $\norm y$; it depends on $y$ in a
+  conjugate-linear way & Theorem~\bookref{inner-products:thm:riesz} \\
+\addlinespace
+4.35 & if $P^2=P=P^*$, then $\Ran P$ is closed and $P$ is the orthogonal projection onto it &
+  Proposition~\bookref{inner-products:prop:orthogonal-projections} \\
+4.36 & every $T$ is in a unique way the sum of a self-adjoint and a skew-adjoint operator &
+  Section~\bookref{hilbert-operators:sec:classes} (over $\C$, as $T=A+iB$) \\
+4.37 & the adjoint of a diagonal operator &
+  Example~\bookref{hilbert-operators:ex:adjoints}~(b) \\
+4.38 & the adjoint of $x\mapsto\int_0^tx(\tau)\,d\tau$ on $L^2[0,1]$ &
   Exercise~\bookref{hilbert-operators:exr:integral} \\
-4.39 & adjoint of a rotation & --- \\
-4.40 & projections onto spans of the first basis vectors & Theorem~\bookref{orthonormal-bases:thm:onb} \\
-4.41 & Hilbert--Schmidt operators and their norm & Section~\bookref{spectral-theorem:sec:hs} \\
-4.42--4.43 & the map $T\mapsto A^*T+TA$; self-adjoint operators form a closed subspace & --- \\
-4.44 & $\mu\in\rho(T)$ iff $\overline\mu\in\rho(T^*)$ & Proposition~\bookref{spectrum:prop:adjoint}~(ii) \\
-4.45 & the resolvent of an orthogonal projection by the Neumann series & Theorem~\bookref{operators:thm:neumann} \\
-4.46 & eigenvalues of unitary operators lie on the unit circle; orthogonal eigenvectors &
-  Theorem~\bookref{spectrum:thm:hilbert} \\
-4.47 & the Cayley transform of a self-adjoint operator & --- \\
-4.48 & order of orthogonal projections and inclusion of ranges &
+4.39 & the adjoint of a rotation of the plane, geometrically &
+  Example~\bookref{hilbert-operators:ex:adjoints}~(a) \\
+4.40 & the projections $P_n$ onto $\spn\{u_1,\dots,u_n\}$ tend strongly to $I$ &
+  Proposition~\bookref{orthonormal-bases:prop:projection},
+  Theorem~\bookref{orthonormal-bases:thm:onb}~(iii) \\
+4.41 & Hilbert--Schmidt operators: the norm does not depend on the basis; they form a
+  normed space; $\norm T\le\norm T_{HS}$ &
+  Lemma~\bookref{spectral-theorem:lem:hs},
+  Definition~\bookref{spectral-theorem:def:hs} \\
+4.42 & $T\mapsto A^*T+TA$ is a bounded operator on $\Lin(H)$ and preserves
+  self-adjointness & --- \\
+4.43 & the self-adjoint operators form a closed (real) subspace of $\Lin(H)$ & --- \\
+\addlinespace
+4.44 & $\mu\in\rho(T)$ if and only if $\overline\mu\in\rho(T^*)$; the spectrum of the right
+  shift &
+  Proposition~\bookref{spectrum:prop:adjoint}~(ii),
+  Example~\bookref{spectrum:ex:operators}~(c) \\
+4.45 & the resolvent, the spectrum and the eigenvalues of an orthogonal projection &
+  Proposition~\bookref{spectrum:prop:polynomial}~(i) and the applications after it \\
+4.46 & the eigenvalues of a unitary operator have modulus $1$; eigenvectors for distinct
+  eigenvalues are orthogonal &
+  Theorem~\bookref{spectrum:thm:hilbert}~(iii) (modulus) \\
+4.47 & the Cayley transform $U=(T-iI)(T+iI)^{-1}$ of a self-adjoint $T$ is unitary, and
+  $T=i(I+U)(I-U)^{-1}$ & --- \\
+4.48 & $P_Y\le P_Z$ if and only if $Y\subseteq Z$ &
   Exercise~\bookref{hilbert-operators:exr:projections} \\
-4.49 & functions in $L^2(\R)$ with derivative in $L^2$ tend to $0$ at infinity & --- \\
-4.50--4.52 & commutators of observables; Jacobi identity; $[Q^n,P]$ & --- \\
-4.53--4.55 & quantisation, conservation of probability, the Schrödinger equation &
-  Section~\bookref{hilbert-operators:sec:quantum} \\
+\addlinespace
+4.49 & (1) a differentiable $f\ge0$ on $[0,\infty)$ for which $\int_0^\infty f$ and
+  $\int_0^\infty f'$ exist tends to $0$; (2) $\Psi(x)\to0$ for $x\to\pm\infty$ if
+  $\Psi,\Psi'\in L^2(\R)$ & --- \\
+4.50 & the commutator of two observables is skew-adjoint & --- \\
+4.51 & the Jacobi identity for commutators & --- \\
+4.52 & $[Q^n,P]=i\hbar nQ^{n-1}$ for position and momentum &
+  Exercise~\bookref{hilbert-operators:exr:commutator}, first part (for bounded
+  operators) \\
+4.53 & quantisation: the Poisson bracket $\{Q^2,P^2\}=4QP$ and the commutator
+  $[Q^2,P^2]$ & --- \\
+4.54 & the solutions of Schrödinger's equation keep their norm &
+  Section~\bookref{hilbert-operators:sec:quantum}, time evolution \\
+4.55 & a particle in an infinite potential well, by separation of variables: energies and
+  probabilities & --- \\
 \bottomrule
 \end{longtable}}
