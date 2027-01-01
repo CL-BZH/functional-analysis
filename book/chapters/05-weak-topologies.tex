@@ -22,8 +22,8 @@ that minimisers exist needs both: closed convex sets remain closed for the
 weak topology, and a continuous convex function is, at a weak limit, not larger
 than the lower limit of its values along the sequence.
 
-On a dual space there is a topology with still fewer open sets, the
-\emph{weak$^*$ topology}, for which the closed unit ball is compact in every
+On a dual space there is a topology with, in general, still fewer open sets,
+the \emph{weak$^*$ topology}, for which the closed unit ball is compact in every
 case (Banach--Alaoglu theorem).
 
 In machine learning, these are the tools behind the existence of minimisers for
@@ -113,7 +113,7 @@ points of the plane.}
   \fill[bookexample] (-0.523,-0.190) circle (1.3pt)
     node[above] {$y$};
   \fill[bookexample] (-1.047,-0.381) circle (1.3pt)
-    node[left, xshift=-2pt] {$y/p(y)$, with $p(y)=0.5$};
+    node[left, xshift=-6pt] {$y/p(y)$, with $p(y)=0.5$};
 \end{tikzpicture}
 \captionof{figure}{The Minkowski functional $p$ of an open convex set $C$
 (blue) containing $0$, in $\R^2$. The ray from $0$ through $x$ meets the
@@ -210,8 +210,8 @@ below does the same in every normed space.
 {\centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm, height=5.6cm, axis lines=middle, xmin=-2.3, xmax=3.7,
-  ymin=-1.25, ymax=2.35, xtick={-2,-1,1,3}, extra x ticks={2},
-  extra x tick labels={$x_0=2$}, ytick={1,2}, xlabel={$x$},
+  ymin=-1.25, ymax=2.35, xtick={-2,1,3}, extra x ticks={-1,2},
+  extra x tick labels={,$x_0=2$}, ytick={1,2}, xlabel={$x$},
   x label style={at={(ticklabel* cs:1)}, anchor=west},
   tick label style={font=\small}, clip=false]
   \addplot[gray, dashed, domain=-2.3:-0.45, samples=2] {1};
@@ -225,6 +225,7 @@ below does the same in every normed space.
   \node[bookpitfall, font=\small, anchor=north west] at (axis cs:-1.75,-0.9)
     {$\phi(x)=\frac x2$};
   \node[bookexample, font=\small, anchor=south] at (axis cs:0.55,0.42) {$C$};
+  \node[font=\small, anchor=south] at (axis cs:-1,0.06) {$-1$};
   \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(2,1)};
 \end{axis}
 \end{tikzpicture}\par}
@@ -454,7 +455,7 @@ functional on $X$ (\cref{operators:exr:unbounded-functional}),
 $A=\Ker\psi$ and $B=\{x_0\}$ with $\psi(x_0)=1$.
 
 Suppose that $\phi\in\dual X$ and $\gamma$ satisfy $\phi(a)\le\gamma$ for all
-$a\in A$, then, $A$ being a subspace, $t\phi(a)=\phi(ta)\le\gamma$ for all
+$a\in A$. As $A$ is a subspace, $t\phi(a)=\phi(ta)\le\gamma$ for all $a\in A$ and
 $t\in\R$, which forces $\phi(a)=0$. So $\phi=0$ on $A$. The kernel $A$ of the
 discontinuous functional $\psi$ is dense
 (\cref{operators:exr:dense-kernel}); therefore, by continuity, $\phi=0$.
@@ -971,9 +972,9 @@ limit of $(f_n)$.}
 \label{weak-topologies:fig:oscillation}
 \end{figure}
 
-There are fewer weakly closed sets than closed sets. For convex sets the two
-notions agree, and this is the reason why convexity and the weak topology go
-together.
+In infinite dimension there are fewer weakly closed sets than closed sets. For
+convex sets the two notions agree, and this is the reason why convexity and the
+weak topology go together.
 
 \begin{theorem}[Mazur]
 \label{weak-topologies:thm:mazur}
@@ -1673,8 +1674,8 @@ a closed disc its boundary circle (\cref{weak-topologies:fig:extreme}).}
     -- (0.2,1.1) -- cycle;
   \foreach \p in {(-1.2,-0.9),(1.3,-0.9),(0.2,1.1)}
     \fill[bookpitfall] \p circle (2pt);
-  \draw[gray] (-0.5,-0.9) -- (0.7,-0.9);
-  \fill[gray] (0.1,-0.9) circle (1.3pt) node[above] {$x$};
+  \draw[gray, line width=2pt] (-0.5,-0.9) -- (0.7,-0.9);
+  \fill[gray] (0.1,-0.9) circle (2pt) node[above] {$x$};
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[scale=1.1]
