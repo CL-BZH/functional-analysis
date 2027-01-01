@@ -86,7 +86,7 @@ sections that Sasane flags as optional.
 | 15 | Optimisation in Function Spaces | 3.2–3.4 | 5.6 (Mazur) | — | MA305 1–2; Schölkopf & Smola 6 |
 | 16 | Optimal Control | — | — | — | MA305 3–5 |
 | | **Part V — Towards Distributions** | | | | |
-| 17 | A First Look at Distributions | 6.1–6.5 | — | 22–25 | — |
+| 17 | A First Look at Distributions | 6.1–6.5 | — | 19, 22–25 | — |
 | | **Appendix** | | | | |
 | A | Results Used from Topology and Measure Theory | Lebesgue integral appendix | Appendices A–B | Appendices I–III | — |
 
