@@ -245,8 +245,12 @@ inner product space.
         norm $\norm\cdot_2$ would also be a limit in $\norm\cdot_1$, since
         $\norm g_1=\inner{\abs g}1\le\norm g_2\norm 1_2=\norm g_2$ by
         Cauchy--Schwarz, which that example excludes. The completion of
-        $\Cont[a,b]$ is $L^2[a,b]$, which is complete and in which
-        $\Cont[a,b]$ is dense (\measurebook{}, Chapter~12).
+        $\Cont[a,b]$ is $L^2[a,b]$, which is complete
+        (\measurebook{}, Theorem~12.11) and in which
+        $\Cont[a,b]$ is dense: extend $g\in L^2[a,b]$ by $0$ to $\R$,
+        approximate the extension in $L^2(\R)$ by continuous functions
+        (\measurebook{}, Proposition~12.12~(ii)), and restrict these to
+        $[a,b]$.
   \item Matrices $\K^{m\times n}$ with $\inner AB=\operatorname{tr}(B^*A)=
         \sum_{i,j}a_{ij}\overline{b_{ij}}$, the \emph{Frobenius} inner product;
         $B^*$ is the conjugate transpose.
@@ -355,8 +359,8 @@ sides, $2\norm x^2+2\norm y^2$.}
 \label{inner-products:fig:parallelogram}
 \end{minipage}\medskip
 
-Polarisation shows that the norm determines the inner product. Therefore maps
-that preserve norms preserve inner products.
+Polarisation shows that the norm determines the inner product. Therefore
+linear maps that preserve norms preserve inner products.
 
 \begin{corollary}[Linear isometries preserve inner products]
 \label{inner-products:cor:isometry}
@@ -724,7 +728,8 @@ the angle condition in the plane.}
   \coordinate (p) at (2.95,0.4);
   \coordinate (x) at ($(p)!1.9cm!90:(2.6,-0.4)$);
   \coordinate (k) at (1.0,1.6);
-  \fill (p) circle (1.5pt) node[below right, font=\small] {$p$};
+  \fill (p) circle (1.5pt);
+  \node[font=\small] at ($(p)+(-69:0.34)$) {$p$};
   \fill (x) circle (1.5pt) node[right, font=\small] {$x$};
   \fill (k) circle (1.5pt) node[left, font=\small] {$k$};
   \draw[thick, bookexample, -{Stealth}] (p) -- (x);
@@ -733,8 +738,9 @@ the angle condition in the plane.}
 \captionof{figure}{The closest point $p$ of a closed convex set $K$ to a
 point $x$ outside it (\cref{inner-products:thm:closest}), sketched in the
 plane: the vector $x-p$ is normal to the boundary of $K$ at $p$, and it makes
-an angle of at least $90^\circ$ with every direction $k-p$ into $K$, which is
-$\operatorname{Re}\inner{x-p}{k-p}\le0$.}
+an angle of at least $90^\circ$ with every direction $k-p\ne0$ into $K$, which
+is $\operatorname{Re}\inner{x-p}{k-p}\le0$. The two vectors $x-p$ and $k-p$
+are the orange arrows from $p$.}
 \label{inner-products:fig:closest}
 \end{minipage}\medskip
 
@@ -954,8 +960,8 @@ $x=p+q$ of
     node[pos=0.45, left] {$q$};
   \draw[thick, bookaccent, -{Stealth}] (O) -- (X)
     node[pos=0.55, above left] {$x$};
-  \draw[gray, dashed] (X) -- (Mm) node[pos=0.25, right] {$\norm{x-m}$};
-  \fill (Mm) circle (1.3pt) node[below] {$m$};
+  \draw[gray, dashed] (X) -- (Mm) node[pos=0.25, right, xshift=2pt] {$\norm{x-m}$};
+  \fill (Mm) circle (1.3pt) node[below, yshift=-1pt] {$m$};
   \draw (P) ++(-0.22,-0.034) -- ++(0,0.22) -- ++(0.22,0.034);
   \fill (O) circle (1.4pt) node[below left] {$0$};
 \end{tikzpicture}
@@ -1151,7 +1157,7 @@ to $x$: the point of the axis nearest to $(1,1)$ is $(1,0)$, not $(2,0)$
 
 \noindent\begin{minipage}{\linewidth}
 \noindent
-\begin{tikzpicture}[scale=1.2]
+\begin{tikzpicture}[scale=1.2, baseline={(0,0)}]
   \draw[thick, bookaccent] (-0.8,0) -- (3.3,0)
     node[above left, font=\small] {$\Ran P_M$};
   \draw[gray, dashed] (0,-0.8) -- (0,1.7)
@@ -1164,7 +1170,7 @@ to $x$: the point of the axis nearest to $(1,1)$ is $(1,0)$, not $(2,0)$
   \fill (0,0) circle (1.2pt) node[above left, font=\small] {$0$};
 \end{tikzpicture}
 \hfill
-\begin{tikzpicture}[scale=1.2]
+\begin{tikzpicture}[scale=1.2, baseline={(0,0)}]
   \draw[thick, bookaccent] (-0.8,0) -- (3.3,0)
     node[above left, font=\small] {$\Ran P$};
   \draw[gray, dashed] (-0.8,0.8) -- (0.8,-0.8)
@@ -1283,18 +1289,18 @@ affine approximation $t-\frac16$ on $[0,1]$.}
   at={(0.03,0.97)}, anchor=north west}, legend cell align=left]
   \addplot[thick, bookaccent] {x^2};
   \addplot[thick, bookexample] {x-1/6};
-  \addplot[thin, bookexample, dashed, forget plot] coordinates {(0.2113,-0.05)
-    (0.2113,0.10)};
-  \addplot[thin, bookexample, dashed, forget plot] coordinates {(0.7887,0.55)
-    (0.7887,0.70)};
+  \addplot[gray, dashed, forget plot] coordinates {(0.2113,-0.25)
+    (0.2113,0.0447)};
+  \addplot[gray, dashed, forget plot] coordinates {(0.7887,-0.25)
+    (0.7887,0.6220)};
   \legend{{$t^2$},{$t-\frac16$}}
 \end{axis}
 \end{tikzpicture}
 \caption{The best affine approximation $t-\frac16$ of $t^2$ in $L^2[0,1]$
 (\cref{inner-products:ex:regression}), plotted from the formulas. The error
 $t^2-t+\frac16$ is orthogonal to $1$ and to $t$; it changes sign at
-$t=\frac12\pm\frac1{2\sqrt3}\approx0.211,0.789$ (dashed ticks), where the two
-graphs cross.}
+$t=\frac12\pm\frac1{2\sqrt3}$, that is at $t\approx0.211$ and $t\approx0.789$
+(dashed vertical lines), where the two graphs cross.}
 \label{inner-products:fig:regression}
 \end{figure}
 
@@ -1375,7 +1381,7 @@ $y-B(B^+y)=(-1,1)$ is orthogonal to $\Ran B$.
 two cases.}
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[scale=1.15]
-  \draw[->, gray] (-1.6,0) -- (3.2,0) node[below] {$x_1$};
+  \draw[->, gray] (-1.6,0) -- (3.2,0) node[right] {$x_1$};
   \draw[->, gray] (0,-1.3) -- (0,3.0) node[left] {$x_2$};
   \draw[thick, gray, dashed] (-1.2,1.2) -- (1.2,-1.2)
     node[right] {$\Ker A$};
@@ -1383,11 +1389,11 @@ two cases.}
     node[right] {$(\Ker A)^\perp$};
   \draw[thick, bookaccent] (-0.8,2.8) -- (2.9,-0.9)
     node[right] {$x_1+x_2=2$};
+  \draw[thick, -{Stealth}] (1,1) -- (0.34,1.66);
   \fill[bookpitfall] (1,1) circle (1.6pt);
-  \node[bookpitfall, right] at (1.4,1.0) {$A^+y=(1,1)$};
+  \node[bookpitfall, right] at (1.2,1.03) {$A^+y=(1,1)$};
   \fill (0.3,1.7) circle (1.4pt);
   \node[above right, font=\small] at (0.3,1.7) {$A^+y+k$};
-  \draw[thick, -{Stealth}] (1,1) -- (0.34,1.66);
   \node at (0.5,1.2) {$k$};
 \end{tikzpicture}
 \captionof{figure}{The pseudoinverse of
@@ -1499,7 +1505,7 @@ $x$, and $y=\overline{\phi(z)}z$ represents $\phi$.
   \draw[very thick, bookpitfall, -{Stealth}] (0,0) -- (0.6,1.2)
     node[pos=0.6, left] {$y$};
   \draw[thick, bookexample, -{Stealth}] (0,0) -- (-0.6,2.8)
-    node[above] {$x$};
+    node[left] {$x$};
   \draw[bookexample, dashed] (-0.6,2.8) -- (1.0,2.0);
   \draw[gray] (0.6,1.2) -- (1.0,2.0);
   \fill[bookexample] (1.0,2.0) circle (1.3pt);
@@ -1510,8 +1516,8 @@ $x$, and $y=\overline{\phi(z)}z$ represents $\phi$.
 $\phi=\inner\cdot y$ (blue) are the lines parallel to $\Ker\phi$, and the
 representing vector $y$ (red) is normal to them. The vector $x$ (orange)
 has the same value of $\phi$ as its orthogonal projection onto the line
-$\R y$ (orange point, reached by the dashed segment parallel to
-$\Ker\phi$).}
+$\R y$ (orange point at the end of the grey segment that prolongs $y$, reached
+by the dashed segment parallel to $\Ker\phi$).}
 \label{inner-products:fig:riesz}
 \end{minipage}\medskip
 
