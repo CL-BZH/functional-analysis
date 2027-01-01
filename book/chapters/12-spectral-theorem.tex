@@ -5,16 +5,23 @@
 
 \begin{chapterintro}
 A real symmetric matrix has an orthonormal basis of eigenvectors. The same
-holds for compact self-adjoint operators on Hilbert spaces: every such
-operator is a ``diagonal operator in disguise'', $Kx=\sum_n\lambda_n\inner x
-{u_n}u_n$, with real eigenvalues $\lambda_n\ne0$, finitely many or tending to
-$0$. From this one theorem we
-derive the singular value decomposition of every compact operator and the
-best low-rank approximations (Eckart--Young), the Hilbert--Schmidt operators,
-which on $L^2$ are exactly the integral operators with square-integrable
-kernels, and Mercer's theorem, which expands a continuous positive definite
-kernel as $k(s,t)=\sum_n\lambda_ne_n(s)e_n(t)$ and describes its RKHS in
-coordinates. The machine learning payoff is direct: principal component
+holds for compact self-adjoint operators on Hilbert spaces. Every such
+operator is a ``diagonal operator in disguise'',
+\[
+  Kx=\sum_n\lambda_n\inner x{u_n}u_n ,
+\]
+with orthonormal eigenvectors $u_n$ and real eigenvalues $\lambda_n\ne0$,
+finitely many or tending to $0$.
+
+From this one theorem we derive the singular value decomposition of every
+compact operator and the best low-rank approximations (Eckart--Young). Then we
+study the Hilbert--Schmidt operators, which on $L^2$ are exactly the integral
+operators with square-integrable kernels.
+
+Mercer's theorem expands a continuous positive definite kernel as
+$k(s,t)=\sum_n\lambda_ne_n(s)e_n(t)$ and describes its RKHS in coordinates.
+
+The machine learning payoff is direct. Principal component
 analysis is the spectral theorem for a covariance operator, kernel PCA is the
 same in an RKHS, and the Karhunen--Loève expansion writes a random function
 as a series with uncorrelated coefficients.
@@ -43,11 +50,55 @@ spaces $L^p$ (\measurebook{}, Chapters~6, 8 and~12;
 
 In this chapter $H$ and $G$ are Hilbert spaces over $\K$, real or complex.
 
-The proof of the spectral theorem rests on one observation, familiar for
-symmetric matrices: an eigenvector can be found by maximising
-$\abs{\inner{Kx}x}$ over the unit sphere. In infinite dimension the unit
-sphere is not compact, and the maximum need not be attained; compactness
-of the \emph{operator} makes up for this.
+How can one find an eigenvector without a characteristic polynomial, which does
+not exist in infinite dimension? For symmetric matrices one observation helps:
+an eigenvector can be found by maximising $\abs{\inner{Kx}x}$ over the unit
+sphere.
+
+\begin{example*}[The maximum of a quadratic form is an eigenvalue]
+\pagelabel{spectral-theorem:ex:extreme-matrix}
+On $\R^2$ let $Kx=(2x_1+x_2,\,x_1+2x_2)$. For the unit vector
+$x=(\cos\theta,\sin\theta)$,
+\[
+  \inner{Kx}x=2\cos^2\theta+2\cos\theta\sin\theta+2\sin^2\theta
+  =2+\sin2\theta .
+\]
+The maximum on $[0,\pi]$ is $3$, at $\theta=\frac\pi4$, that is, at
+$x=\frac1{\sqrt2}(1,1)$; and indeed $K(1,1)=(3,3)$. The minimum is $1$, at
+$\theta=\frac{3\pi}4$, that is, at $x=\frac1{\sqrt2}(-1,1)$; and
+$K(-1,1)=(-1,1)$.
+
+\begin{keeptogether}
+\Cref{spectral-theorem:fig:quadratic-form} shows the quadratic form on the unit
+circle.
+
+\medskip
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=4.6cm, axis lines=left, xmin=0, xmax=3.3,
+  ymin=0, ymax=3.5, xtick={0,0.7854,1.5708,2.3562,3.1416},
+  xticklabels={$0$,$\frac\pi4$,$\frac\pi2$,$\frac{3\pi}4$,$\pi$},
+  ytick={1,2,3}, xlabel={$\theta$}, xlabel style={at={(1.02,0)}, anchor=west},
+  domain=0:3.1416, samples=121, trig format plots=rad]
+  \addplot[thick, bookaccent] {2+sin(2*x)};
+  \addplot[gray, dashed] coordinates {(0,3) (0.7854,3) (0.7854,0)};
+  \addplot[gray, dashed] coordinates {(0,1) (2.3562,1) (2.3562,0)};
+  \addplot[only marks, mark=*, bookpitfall] coordinates
+    {(0.7854,3) (2.3562,1)};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The function $\theta\mapsto\inner{Kx}x=2+\sin2\theta$ for
+$Kx=(2x_1+x_2,\,x_1+2x_2)$ and $x=(\cos\theta,\sin\theta)$. Its maximum $3$ and
+its minimum $1$ (red dots) are the two eigenvalues of $K$; they are attained at
+eigenvectors.}
+\label{spectral-theorem:fig:quadratic-form}
+\end{keeptogether}
+\end{example*}
+
+In infinite dimension the unit sphere is not compact, and the maximum need not
+be attained. Compactness of the \emph{operator} makes up for this. The sign
+$\pm$ in the lemma is needed: for $-K$ in place of the matrix $K$ above, the
+eigenvalue of largest modulus is $-3=-\norm K$.
 
 \begin{lemma}[An extreme eigenvalue]
 \label{spectral-theorem:lem:extreme}
@@ -60,11 +111,12 @@ eigenvalue of $K$.
 \emph{Step 1: a maximising sequence.}
 By \cref{hilbert-operators:thm:sa-norm},
 $\norm K=\sup_{\norm x=1}\abs{\inner{Kx}x}$; so there are unit vectors
-$x_n$ with $\abs{\inner{Kx_n}{x_n}}\to\norm K$. The numbers
-$\inner{Kx_n}{x_n}$ are real ($K$ is self-adjoint) and bounded, so after
-passing to a subsequence they converge to some real $\lambda$, and
-$\abs\lambda=\norm K$: $\lambda=\norm K$ or $\lambda=-\norm K$, and
-$\lambda\ne0$.
+$x_n$ with $\abs{\inner{Kx_n}{x_n}}\to\norm K$.
+
+The numbers $\inner{Kx_n}{x_n}$ are real, because $K$ is self-adjoint, and they
+are bounded. So, after passing to a subsequence, they converge to some real
+$\lambda$ with $\abs\lambda=\norm K$: $\lambda=\norm K$ or $\lambda=-\norm K$,
+and $\lambda\ne0$.
 
 \emph{Step 2: the $x_n$ are approximate eigenvectors.} Expanding the
 square, and using $\norm{x_n}=1$, $\lambda$ real and
@@ -76,8 +128,11 @@ $\norm{Kx_n}\le\norm K=\abs\lambda$,
 
 \emph{Step 3: compactness produces an eigenvector.} By compactness of
 $K$, a further subsequence satisfies $Kx_{n_j}\to y$ for some $y\in H$. By
-Step~2, $\lambda x_{n_j}=Kx_{n_j}-(Kx_{n_j}-\lambda x_{n_j})\to y$. Hence
-$\norm y=\lim\norm{\lambda x_{n_j}}=\abs\lambda\ne0$, and by continuity of
+Step~2,
+\[
+  \lambda x_{n_j}=Kx_{n_j}-(Kx_{n_j}-\lambda x_{n_j})\longrightarrow y-0=y .
+\]
+Hence $\norm y=\lim\norm{\lambda x_{n_j}}=\abs\lambda\ne0$, and by continuity of
 $K$,
 \[
   Ky=\lim_jK(\lambda x_{n_j})=\lambda\lim_jKx_{n_j}=\lambda y .
@@ -88,15 +143,24 @@ So $y$ is an eigenvector for the eigenvalue $\lambda=\pm\norm K$.
 \begin{pitfall}[Without compactness the supremum is not attained]
 \pagelabel{spectral-theorem:box:not-attained}
 The multiplication operator $(Mf)(t)=tf(t)$ on $L^2[0,1]$ is
-self-adjoint with $\norm M=1$, and Steps~1 and~2 work: the normalised
+self-adjoint with $\norm M=1$, and Steps~1 and~2 work. The normalised
 indicators $x_n=\sqrt n\,\ind_{[1-\frac1n,1]}$ satisfy
-$\norm{Mx_n-x_n}\le\frac1n$. But $1$ is not an eigenvalue:
-$(t-1)f(t)=0$ almost everywhere forces $f=0$ almost everywhere. Step~3
-fails: $(Mx_n)$ has no convergent subsequence, because a limit $y$ would
+$\norm{Mx_n-x_n}\le\frac1n$, because $\abs{t-1}\le\frac1n$ where $x_n(t)\ne0$.
+
+But $1$ is not an eigenvalue: $(t-1)f(t)=0$ almost everywhere forces $f=0$
+almost everywhere.
+
+Step~3 fails: $(Mx_n)$ has no convergent subsequence, because a limit $y$ would
 satisfy $\norm y=1$ and $My=y$. The operator $M$ has no eigenvalue at all
 (\cref{spectral-theorem:exr:no-eigen}).
 \end{pitfall}
 
+The lemma gives one eigenvector $y$. The operator $K$ maps the vectors
+orthogonal to $y$ to vectors orthogonal to $y$, and on them the lemma applies
+again, as long as $K$ is not $0$ there. This is why eigenvectors describe all of
+$K$, except the part where $K$ is $0$.
+
+\bookroom{14\baselineskip}
 \begin{theorem}[Spectral theorem]
 \label{spectral-theorem:thm:spectral}
 Let $K$ be a compact self-adjoint operator on $H$. There are a finite or
@@ -106,29 +170,36 @@ sequence is infinite, such that $Ku_n=\lambda_nu_n$ and
 \[
   Kx=\sum_n\lambda_n\inner x{u_n}u_n\qquad\text{for all }x\in H .
 \]
-(For $K=0$ the sequence is empty and the sum is $0$.) Every non-zero eigenvalue
-$\lambda$ of $K$ appears among the $\lambda_n$, as many times as the dimension
-of
-its eigenspace.
-
-Moreover $H=\Ker K\oplus\cspan\{u_n\}$; adding an orthonormal basis of $\Ker K$
-to the $u_n$ gives an orthonormal basis of $H$ consisting of eigenvectors of
-$K$; and $\norm K=\abs{\lambda_1}$ if $K\ne0$.
+(For $K=0$ the sequence is empty and the sum is $0$.) Moreover:
+\begin{enumerate}
+  \item Every non-zero eigenvalue $\lambda$ of $K$ appears among the
+        $\lambda_n$, as many times as the dimension of its eigenspace.
+  \item $H=\Ker K\oplus\cspan\{u_n\}$. Adding an orthonormal basis of $\Ker K$
+        to the $u_n$ gives an orthonormal basis of $H$ consisting of
+        eigenvectors of $K$.
+  \item $\norm K=\abs{\lambda_1}$ if $K\ne0$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
+We take all the eigenvectors for non-zero eigenvalues (Step~1), show that $K$ is
+$0$ on the vectors orthogonal to them (Step~2), and expand $x$ (Step~3).
+
 \emph{Step 1: the eigenvectors for non-zero eigenvalues.}
 Eigenvalues of $K$ are real and eigenvectors for distinct eigenvalues are
 orthogonal (\cref{hilbert-operators:thm:sa-norm}). By
 \cref{compact-operators:prop:real}, each non-zero
 eigenvalue has a finite-dimensional eigenspace, and for every $\eps>0$
-only finitely many eigenvalues have modulus at least $\eps$. So the
-non-zero eigenvalues can be listed in order of decreasing modulus, as a
+only finitely many eigenvalues have modulus at least $\eps$.
+
+So the non-zero eigenvalues can be listed in order of decreasing modulus, as a
 finite sequence or as a sequence tending to $0$. Choose an orthonormal
 basis of each of these eigenspaces, and list all the chosen vectors as
 $u_1,u_2,\dots$ in the same order, with $\lambda_n$ the eigenvalue of
-$u_n$ (an eigenvalue appears as many times as the dimension of its
-eigenspace). The $u_n$ are orthonormal: two of them in the same
+$u_n$. An eigenvalue then appears as many times as the dimension of its
+eigenspace, which is (i).
+
+The $u_n$ are orthonormal: two of them in the same
 eigenspace by construction, two in different eigenspaces by the
 orthogonality just recalled.
 
@@ -136,16 +207,20 @@ orthogonality just recalled.
 
 \emph{$K$ maps $M$ into $M$ and $M^\perp$ into $M^\perp$.} $K$ maps a
 finite combination $\sum_nc_nu_n$ to $\sum_nc_n\lambda_nu_n$, and $K$ is
-continuous; so $K(M)\subseteq M$. If $y\perp M$ and $m\in M$, then
+continuous; so $K(M)\subseteq M$.
+
+If $y\perp M$ and $m\in M$, then
 $\inner{Ky}m=\inner y{Km}=0$ because $Km\in M$; so $Ky\in M^\perp$.
 
 \emph{$K=0$ on $M^\perp$.} The restriction $K_0$ of $K$ to the Hilbert
-space $M^\perp$ is compact and self-adjoint. If $K_0\ne0$, then by
-\cref{spectral-theorem:lem:extreme} there are $\lambda\ne0$ and
-$y\in M^\perp$, $y\ne0$, with $Ky=\lambda y$. Then $y$ belongs to the
+space $M^\perp$ is compact and self-adjoint. Suppose $K_0\ne0$. Then, by
+\cref{spectral-theorem:lem:extreme}, there are $\lambda\ne0$ and
+$y\in M^\perp$, $y\ne0$, with $Ky=\lambda y$.
+
+The vector $y$ belongs to the
 eigenspace of $K$ for the non-zero eigenvalue $\lambda$, which is
 spanned by some of the $u_n$ and so is contained in $M$. Thus
-$y\in M\cap M^\perp=\{0\}$, a contradiction. Hence $K_0=0$, that is
+$y\in M\cap M^\perp=\{0\}$, a contradiction. Hence $K_0=0$, that is,
 $M^\perp\subseteq\Ker K$.
 
 \emph{$\Ker K\subseteq M^\perp$.} If $Kx=0$, then for every $n$,
@@ -159,34 +234,44 @@ of $M$, so every $x\in H$ is
 \[
   x=\sum_n\inner x{u_n}u_n+z,\qquad z=P_{\Ker K}x .
 \]
-Applying the continuous operator $K$ term by term, with $Ku_n=
-\lambda_nu_n$ and $Kz=0$, gives $Kx=\sum_n\lambda_n\inner x{u_n}u_n$. The
-terms of this series are orthogonal, so by Pythagoras for series
+We apply the continuous operator $K$ term by term, with $Ku_n=
+\lambda_nu_n$ and $Kz=0$:
+\[
+  Kx=\sum_n\lambda_n\inner x{u_n}u_n .
+\]
+The terms of this series are orthogonal, so by Pythagoras for series
 (\cref{orthonormal-bases:prop:series}) and Bessel's inequality,
 \[
   \norm{Kx}^2=\sum_n\lambda_n^2\abs{\inner x{u_n}}^2
   \le\lambda_1^2\sum_n\abs{\inner x{u_n}}^2\le\lambda_1^2\norm x^2,
 \]
-with equality at $x=u_1$; so $\norm K=\abs{\lambda_1}$ when $K\ne0$.
+with equality at $x=u_1$; so $\norm K=\abs{\lambda_1}$ when $K\ne0$, which is
+(iii).
 
-Finally, the Hilbert space $\Ker K$, if it is not $\{0\}$, has an orthonormal
+Finally, we prove (ii). The Hilbert space $\Ker K$, if it is not $\{0\}$, has an
+orthonormal
 basis (\cref{orthonormal-bases:thm:existence}; this uses Zorn's lemma if $\Ker
 K$
 is not separable). Together with the $u_n$ it forms an orthonormal basis of
 $H=M\oplus\Ker K$, and its vectors are eigenvectors for the eigenvalue $0$.
 \end{proof}
 
-\begin{example*}[The spectral theorem for a matrix and for an operator of rank
-one]
+\begin{example*}[The spectral theorem for a matrix, a diagonal operator
+and an operator of rank one]
 \pagelabel{spectral-theorem:ex:spectral-numbers}
 \emph{A matrix.} For
 $K=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$ on $\R^2$:
-$K(1,1)=(3,3)$ and $K(1,-1)=(1,-1)$, so $\lambda_1=3$, $\lambda_2=1$,
+$K(1,1)=(3,3)$ and $K(1,-1)=(1,-1)$. So $\lambda_1=3$, $\lambda_2=1$,
 $u_1=\frac1{\sqrt2}(1,1)$, $u_2=\frac1{\sqrt2}(1,-1)$, and
-$\norm K=3$. For $x=(1,0)$: $\inner x{u_1}=\inner x{u_2}=\frac1{\sqrt2}$,
+$\norm K=3$.
+
+For $x=(1,0)$, $\inner x{u_1}=\inner x{u_2}=\frac1{\sqrt2}$,
 and the formula gives
-$Kx=3\cdot\frac1{\sqrt2}u_1+1\cdot\frac1{\sqrt2}u_2
-=\frac32(1,1)+\frac12(1,-1)=(2,1)$, as the first column of $K$ says.
+\[
+  Kx=3\cdot\frac1{\sqrt2}u_1+1\cdot\frac1{\sqrt2}u_2
+  =\frac32(1,1)+\frac12(1,-1)=(2,1),
+\]
+as the first column of the matrix says.
 
 \begin{keeptogether}
 \Cref{spectral-theorem:fig:ellipse} shows the unit circle and its image.
@@ -229,29 +314,69 @@ image of $x$ is $Kx=(2,1)$.}
 \label{spectral-theorem:fig:ellipse}
 \end{keeptogether}
 
+\emph{A diagonal operator.} On $\ell^2$ let
+$Dx=(0,\,2x_2,\,-3x_3,\,2x_4,\,0,\,0,\dots)$. The eigenvalues are listed by
+decreasing modulus and with their multiplicity: $\lambda_1=-3$,
+$\lambda_2=\lambda_3=2$, with $u_1=e_3$, $u_2=e_2$, $u_3=e_4$, and
+$\norm D=\abs{-3}=3$. In the eigenspace $\spn\{e_2,e_4\}$ one can also choose
+$u_2=\frac1{\sqrt2}(e_2+e_4)$ and $u_3=\frac1{\sqrt2}(e_2-e_4)$. The kernel
+consists of the $x$ with $x_2=x_3=x_4=0$.
+
 \emph{An operator of rank one.} On $L^2[0,1]$ let
-$(Kf)(s)=s\int_0^1tf(t)\,dt$, that is $Kf=\inner fa\,a$ with $a(t)=t$,
-$\norm a^2=\int_0^1t^2\,dt=\frac13$. This operator is self-adjoint and
-compact (rank one). Its only non-zero eigenvalue is
-$\lambda_1=\norm a^2=\frac13$, with $u_1=a/\norm a=\sqrt3\,t$:
-indeed $Ka=\inner aa\,a=\frac13a$. The sequence $(u_n)$ has a single
+\[
+  (Kf)(s)=s\int_0^1tf(t)\,dt,\qquad\text{that is}\qquad
+  Kf=\inner fa\,a\quad\text{with }a(t)=t .
+\]
+Here $\norm a^2=\int_0^1t^2\,dt=\frac13$.
+This operator is self-adjoint and compact (rank one). As
+$Ka=\inner aa\,a=\frac13a$, its only non-zero eigenvalue is
+$\lambda_1=\norm a^2=\frac13$, with $u_1=a/\norm a$, the function
+$t\mapsto\sqrt3\,t$.
+
+The sequence $(u_n)$ has a single
 term, and $\Ker K=\{a\}^\perp$ is infinite-dimensional: all the
 ``infinite-dimensionality'' of $L^2[0,1]$ sits in the kernel.
 \end{example*}
 
+The decomposition is not unique, but the numbers in it are.
+
+\begin{proposition}[The eigenvalues are determined]
+\label{spectral-theorem:prop:eigenvalues-determined}
+Let $K$ be a compact self-adjoint operator on $H$, and let
+$Kx=\sum_n\lambda_n\inner x{u_n}u_n$ for all $x\in H$, with a finite or infinite
+orthonormal sequence $(u_n)$ and numbers $\lambda_n\ne0$. Then every number
+$\lambda\ne0$ is listed exactly $\dim\Ker(\lambda-K)$ times among the
+$\lambda_n$.
+\end{proposition}
+
+\begin{proof}
+Let $\lambda\ne0$. Taking $x=u_m$ in the formula gives $Ku_m=\lambda_mu_m$; so
+the $u_m$ with $\lambda_m=\lambda$ are in $\Ker(\lambda-K)$. We show that they
+span this space.
+
+Let $Kx=\lambda x$. Then $x=\lambda^{-1}Kx=\sum_n\lambda^{-1}\lambda_n
+\inner x{u_n}u_n$. Taking the inner product with $u_m$,
+\[
+  \inner x{u_m}=\lambda^{-1}\lambda_m\inner x{u_m},\qquad\text{that is}\qquad
+  (\lambda-\lambda_m)\inner x{u_m}=0 .
+\]
+So $\inner x{u_m}=0$ whenever $\lambda_m\ne\lambda$, and only the $u_n$ with
+$\lambda_n=\lambda$ remain in the series of $x$.
+
+The space $\Ker(\lambda-K)$ has finite dimension
+(\cref{compact-operators:prop:real}), so there are finitely many such $u_n$.
+They are orthonormal and span $\Ker(\lambda-K)$; hence their number is
+$\dim\Ker(\lambda-K)$.
+\end{proof}
+
 \begin{intuition}
 In an orthonormal basis of eigenvectors, $K$ multiplies each coordinate
 by a number: $K$ is a diagonal operator in disguise. The numbers
-$\inner x{u_n}$ are the coordinates of $x$, and $K$ multiplies the
+$\inner x{u_n}$ are coordinates of $x$. The operator $K$ multiplies the
 $n$-th one by $\lambda_n$ and kills the component of $x$ in $\Ker K$.
-The eigenvalues $\lambda_n$, with their multiplicities, are determined by $K$.
-Indeed, in any expansion $Kx=\sum_n\lambda_n\inner x{u_n}u_n$ with orthonormal
-$u_n$ and $\lambda_n\ne0$, a vector $x$ with $Kx=\lambda x$, $\lambda\ne0$, lies
-in $\cspan\{u_n\}$ and has $(\lambda_n-\lambda)\inner x{u_n}=0$ for all $n$. So
-$x$ is a combination of the $u_n$ with $\lambda_n=\lambda$, and $\lambda$ is
-listed $\dim\Ker(\lambda-K)$ times.
 
-The vectors $u_n$ are not determined: one may change signs, and choose any
+The eigenvalues $\lambda_n$, with their multiplicities, are determined by $K$.
+The vectors $u_n$ are not: one may change signs, and choose any
 orthonormal basis in an eigenspace of dimension at least $2$.
 \end{intuition}
 
@@ -267,46 +392,64 @@ orthonormal basis in an eigenspace of dimension at least $2$.
         \& Evans, Chapter~11).
   \item \emph{Without self-adjointness} a compact operator may have no
         eigenvector either: the Volterra operator $(Vf)(s)=\int_0^sf(t)\,dt$
-        on $L^2[0,1]$. If $Vf=\lambda f$ with $\lambda\ne0$, then $f=Vf/\lambda$
+        on $L^2[0,1]$, which is compact (\cref{spectral-theorem:thm:integral}
+        below).
+
+        If $Vf=\lambda f$ with $\lambda\ne0$, then $f=Vf/\lambda$
         is continuous, and $V$ has no eigenvalue on $\Cont[0,1]$
         (\cref{spectrum:ex:operators}~(d)), so $f=0$. If $Vf=0$, then
-        $f=(Vf)'=0$ almost everywhere. ($V$ is compact:
-        \cref{spectral-theorem:thm:integral} below.)
-
-        And when eigenvectors exist
-        they need not span the space: the matrix
+        $f=(Vf)'=0$ almost everywhere.
+  \item \emph{Without self-adjointness}, when eigenvectors
+        exist they need not span the space: the matrix
         $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ has
         the single eigenvalue $0$, with eigenspace $\spn\{(1,0)\}$, so
-        there is no basis of eigenvectors. Nor need they be orthogonal: the
-        matrix $\begin{bsmallmatrix}1&1\\0&2\end{bsmallmatrix}$ has the
+        there is no basis of eigenvectors.
+
+        Nor need they be orthogonal: the matrix
+        $\begin{bsmallmatrix}1&1\\0&2\end{bsmallmatrix}$ has the
         eigenvalues $1$ and $2$, with eigenvectors $(1,0)$ and $(1,1)$.
 \end{itemize}
 \end{pitfall}
 
+\paragraph{Functions of an operator.} For a diagonal matrix, $K^2$, $K^{-1}$ or
+a square root is found by applying the function to each diagonal entry. The
+spectral theorem allows the same for $K$: apply $f$ to each eigenvalue and keep
+the eigenvectors. The eigenvalue $0$, whose eigenspace is $\Ker K$, must not be
+forgotten.
+
+\bookroom{15\baselineskip}
 \begin{corollary}[Functional calculus]
 \label{spectral-theorem:cor:calculus}
 Let $K$ be a compact self-adjoint operator on $H$, with $\lambda_n$ and $u_n$ as
 in \cref{spectral-theorem:thm:spectral}. Let $P_0$ be the orthogonal projection
-onto
-$\Ker K$, $\Lambda=\{\lambda_n\}\cup\{0\}$, and $f$ a bounded scalar function
-on $\Lambda$. Then
+onto $\Ker K$, $\Lambda=\{\lambda_n\}\cup\{0\}$, and $f$ a bounded scalar
+function on $\Lambda$. Then
 \[
   f(K)x=f(0)P_0x+\sum_nf(\lambda_n)\inner x{u_n}u_n
 \]
-defines a bounded operator with $\norm{f(K)}\le\sup_\Lambda\abs f$,
-agreeing with the usual $f(K)$ for polynomials and with
-$(\mu-K)^{-1}$ for $f(\lambda)=(\mu-\lambda)^{-1}$, $\mu\in\K\setminus\Lambda$.
-(For complex infinite-dimensional $H$, $\Lambda=\sigma(K)$.) If $K$ is positive,
-its unique positive square root is $K^{1/2}=f(K)$ with
-$f(\lambda)=\sqrt\lambda$.
+defines a bounded operator $f(K)$ on $H$, with
+$\norm{f(K)}\le\sup_\Lambda\abs f$. Moreover:
+\begin{enumerate}
+  \item $f(K)g(K)=(fg)(K)$ for bounded functions $f$, $g$ on $\Lambda$; if $f$
+        is a polynomial, $f(K)$ is the usual polynomial in $K$.
+  \item If $\mu\in\K\setminus\Lambda$ and $f(\lambda)=(\mu-\lambda)^{-1}$, then
+        $f(K)=(\mu-K)^{-1}$. (For complex infinite-dimensional $H$,
+        $\Lambda=\sigma(K)$.)
+  \item If $K$ is positive, its unique positive square root is $K^{1/2}=f(K)$
+        with $f(\lambda)=\sqrt\lambda$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
 \emph{Step 1: $f(K)$ is well defined and bounded.} The series
-$\sum_nf(\lambda_n)\inner x{u_n}u_n$ has orthogonal terms and
-$\sum_n\abs{f(\lambda_n)}^2\abs{\inner x{u_n}}^2\le(\sup_\Lambda\abs f)^2
-\sum_n\abs{\inner x{u_n}}^2<\infty$, so it converges
-(\cref{orthonormal-bases:prop:series}). Its sum lies in
+$\sum_nf(\lambda_n)\inner x{u_n}u_n$ has orthogonal terms, and
+\[
+  \sum_n\abs{f(\lambda_n)}^2\abs{\inner x{u_n}}^2\le(\sup_\Lambda\abs f)^2
+  \sum_n\abs{\inner x{u_n}}^2<\infty ;
+\]
+therefore it converges (\cref{orthonormal-bases:prop:series}).
+
+Its sum lies in
 $M=\cspan\{u_n\}$, orthogonal to $P_0x\in\Ker K$; hence, by Pythagoras
 and $\norm x^2=\norm{P_0x}^2+\sum_n\abs{\inner x{u_n}}^2$,
 \[
@@ -326,46 +469,62 @@ x{u_n}$; therefore
   =(fg)(K)x .
 \]
 
-\emph{Step 3: polynomials and the resolvent.} The constant function $1$
-gives $P_0x+\sum_n\inner x{u_n}u_n=x$, so $1(K)=I$; the function
+\emph{Step 3: polynomials.} The constant function $1$
+gives $P_0x+\sum_n\inner x{u_n}u_n=x$, so $1(K)=I$. The function
 $f(\lambda)=\lambda$ gives $0\cdot P_0x+\sum_n\lambda_n\inner x{u_n}u_n=Kx$
 by the theorem. By Step~2, $\lambda^j$ gives $K^j$, and a polynomial
-$p(\lambda)=\sum_jc_j\lambda^j$ gives $\sum_jc_jK^j$, the usual $p(K)$.
+$p(\lambda)=\sum_jc_j\lambda^j$ gives $\sum_jc_jK^j$, the usual $p(K)$. This is
+(i).
+
+\emph{Step 4: the resolvent.}
 Let $\mu\in\K\setminus\Lambda$. The set $\Lambda$ is closed (its only
 possible accumulation point, $0$, belongs to it), so
 $\delta=\dist(\mu,\Lambda)>0$ and $f(\lambda)=(\mu-\lambda)^{-1}$ is
-bounded by $\frac1\delta$ on $\Lambda$. Since $(\mu-\lambda)f(\lambda)=1$
-on $\Lambda$, Step~2 gives $(\mu-K)f(K)=f(K)(\mu-K)=1(K)=I$: thus
-$f(K)=(\mu-K)^{-1}$. In particular $\sigma(K)\subseteq\Lambda$ in the
-complex case; conversely the $\lambda_n$ are eigenvalues, and
-$0\in\sigma(K)$ when $H$ is infinite-dimensional
-(\cref{compact-operators:thm:spectrum}).
+bounded by $\frac1\delta$ on $\Lambda$.
 
-\emph{Step 4: square root, existence.} If $K\ge0$, then
+Since $(\mu-\lambda)f(\lambda)=1$
+on $\Lambda$, Step~2 gives $(\mu-K)f(K)=f(K)(\mu-K)=1(K)=I$: thus
+$f(K)=(\mu-K)^{-1}$.
+
+In particular $\sigma(K)\subseteq\Lambda$ in the
+complex case. Conversely the $\lambda_n$ are eigenvalues, and
+$0\in\sigma(K)$ when $H$ is infinite-dimensional
+(\cref{compact-operators:thm:spectrum}); hence $\sigma(K)=\Lambda$ then.
+
+\emph{Step 5: square root, existence.} Let $K\ge0$. Then
 $\lambda_n=\inner{Ku_n}{u_n}\ge0$, and $\lambda_n\ne0$, so $\lambda_n>0$ and
 $f(\lambda)=\sqrt\lambda$ is defined and bounded on $\Lambda$. By
 multiplicativity $f(K)^2=(f^2)(K)=K$, since $f^2(\lambda)=\lambda$ on
-$\Lambda$. And $f(K)$ is positive: here $f(0)=0$, so
-$\inner{f(K)x}y=\sum_n\sqrt{\lambda_n}
-\inner x{u_n}\overline{\inner y{u_n}}=\inner x{f(K)y}$, which shows that
-$f(K)$ is self-adjoint, and $\inner{f(K)x}x=\sum_n\sqrt{\lambda_n}\abs{\inner
-x{u_n}}^2\ge0$.
+$\Lambda$.
 
-\emph{Step 5: square root, uniqueness.} This is part of
+And $f(K)$ is positive. Here $f(0)=0$, so
+\[
+  \inner{f(K)x}y=\sum_n\sqrt{\lambda_n}
+  \inner x{u_n}\overline{\inner y{u_n}}=\inner x{f(K)y} ,
+\]
+which shows that $f(K)$ is self-adjoint; and
+$\inner{f(K)x}x=\sum_n\sqrt{\lambda_n}\abs{\inner x{u_n}}^2\ge0$.
+
+\emph{Step 6: square root, uniqueness.} This is part of
 \cref{hilbert-operators:thm:sqrt}, for every positive operator. For a compact
 $K$ there is a second proof, which shows where the square root comes from: on
 each eigenspace there is no choice. Let $B\ge0$ with $B^2=K$. Then
-$BK=B^3=KB$. So $B$ maps each eigenspace $E_\lambda=\Ker(\lambda-K)$,
-$\lambda\ne0$, into itself: for $x\in E_\lambda$,
+$BK=B^3=KB$.
+
+\emph{On an eigenspace $E_\lambda=\Ker(\lambda-K)$, $\lambda\ne0$.} The operator
+$B$ maps $E_\lambda$ into itself: for $x\in E_\lambda$,
 $K(Bx)=B(Kx)=\lambda Bx$. On the finite-dimensional space $E_\lambda$,
-$B$ is a positive self-adjoint operator with $B^2=\lambda I$; it is
+$B$ is a positive self-adjoint operator with $B^2=\lambda I$. It is
 diagonalisable in an orthonormal basis (spectral theorem for matrices,
 \cref{background:sec:other}), and each of its eigenvalues $\beta$ satisfies
 $\beta\ge0$ and $\beta^2=\lambda$, so $\beta=\sqrt\lambda$. Hence
-$B=\sqrt\lambda\,I=f(K)$ on $E_\lambda$. On $\Ker K$,
-$\norm{Bx}^2=\inner{B^2x}x=\inner{Kx}x=0$, so $B=0=f(K)$ there. The
-bounded operators $B$ and $f(K)$ agree on all the eigenspaces of $K$,
-whose closed span is $H$; so $B=f(K)$.
+$B=\sqrt\lambda\,I=f(K)$ on $E_\lambda$.
+
+\emph{On $\Ker K$.} Here $\norm{Bx}^2=\inner{B^2x}x=\inner{Kx}x=0$, so
+$B=0=f(K)$.
+
+The bounded operators $B$ and $f(K)$ agree on all the eigenspaces of $K$,
+whose closed span is $H$; therefore $B=f(K)$.
 \end{proof}
 
 \begin{example*}[Functions of a $2\times2$ matrix]
@@ -373,10 +532,13 @@ whose closed span is $H$; so $B=f(K)$.
 For
 $K=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$, with
 $\lambda_1=3$, $\lambda_2=1$, $\Ker K=\{0\}$; so $P_0=0$, and the value $f(0)$
-plays no role. The projections onto the two eigenlines are
-$P_1=u_1u_1^\top=\frac12\begin{bsmallmatrix}1&1\\1&1\end{bsmallmatrix}$ and
-$P_2=u_2u_2^\top=\frac12\begin{bsmallmatrix}1&-1\\-1&1\end{bsmallmatrix}$, and
-$f(K)=f(3)P_1+f(1)P_2$. With $f(\lambda)=\sqrt\lambda$ and with
+plays no role. The matrices of the projections onto the two eigenlines are
+\[
+  P_1=u_1u_1^\top=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}
+  \qquad\text{and}\qquad
+  P_2=u_2u_2^\top=\frac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix},
+\]
+and $f(K)=f(3)P_1+f(1)P_2$. With $f(\lambda)=\sqrt\lambda$ and with
 $f(\lambda)=\frac1\lambda$ for $\lambda\ne0$,
 \[
   K^{1/2}=\sqrt3P_1+P_2=\frac12\begin{bmatrix}\sqrt3+1&\sqrt3-1\\
@@ -386,6 +548,11 @@ $f(\lambda)=\frac1\lambda$ for $\lambda\ne0$,
 Check of the square root: the diagonal entry of $(K^{1/2})^2$ is
 $\frac14\bigl((\sqrt3+1)^2+(\sqrt3-1)^2\bigr)=\frac14\cdot8=2$, and the
 off-diagonal entry is $\frac14\cdot2(\sqrt3+1)(\sqrt3-1)=\frac14\cdot4=1$.
+
+The square root of a matrix is not found by taking the square roots of its
+entries: the square of
+$\begin{bsmallmatrix}\sqrt2&1\\1&\sqrt2\end{bsmallmatrix}$ is
+$\begin{bsmallmatrix}3&2\sqrt2\\2\sqrt2&3\end{bsmallmatrix}$, not $K$.
 \end{example*}
 
 % =====================================================================
@@ -395,11 +562,13 @@ off-diagonal entry is $\frac14\cdot2(\sqrt3+1)(\sqrt3-1)=\frac14\cdot4=1$.
 
 For an operator between two different spaces the word ``eigenvector'' has no
 meaning, and a compact operator on $H$ that is not
-self-adjoint may have no eigenvector at all (the Volterra operator). But if $T$
-is compact, $T^*T$ is compact and
+self-adjoint may have no eigenvector at all (the Volterra operator).
+
+But if $T$ is compact, $T^*T$ is compact and
 self-adjoint, and its spectral decomposition yields a decomposition of
 $T$ with \emph{two} orthonormal sequences, one in each space.
 
+\bookroom{13\baselineskip}
 \begin{theorem}[Singular value decomposition]
 \label{spectral-theorem:thm:svd}
 Let $T\in\mathcal K(H,G)$. There are orthonormal sequences $(v_n)$ in $H$ and
@@ -411,18 +580,23 @@ infinitely many, such that
 \]
 The $\sigma_n$, the \emph{singular values} of $T$, are the square roots of the
 non-zero eigenvalues of $T^*T$, repeated according to multiplicity; so they are
-determined by $T$. If $T\ne0$, $\norm T=\sigma_1$; if $T=0$, the sequences are
-empty.
+determined by $T$.
+
+If $T\ne0$, $\norm T=\sigma_1$. If $T=0$, the sequences are empty.
 \end{theorem}
 
 \begin{proof}
 \emph{Step 1: the spectral theorem for $T^*T$.} The operator $T^*T$ on
 $H$ is compact (\cref{compact-operators:thm:properties}~(ii)),
-self-adjoint and positive: $\inner{T^*Tx}x=\norm{Tx}^2\ge0$. The spectral
-theorem gives orthonormal eigenvectors $v_n$ with non-zero eigenvalues,
-which are positive, since $T^*Tv=\lambda v$ with $\norm v=1$ gives
+self-adjoint and positive: $\inner{T^*Tx}x=\norm{Tx}^2\ge0$.
+
+The spectral theorem gives orthonormal eigenvectors $v_n$ with non-zero
+eigenvalues. These are positive, since $T^*Tv=\lambda v$ with $\norm v=1$ gives
 $\lambda=\inner{T^*Tv}v=\norm{Tv}^2$. Write them $\sigma_n^2$ with
-$\sigma_n>0$, in decreasing order. Moreover
+$\sigma_n>0$, in decreasing order. They are determined by $T^*T$
+(\cref{spectral-theorem:prop:eigenvalues-determined}).
+
+Moreover
 $\{v_n\}^\perp=\Ker T^*T=\Ker T$, because $T^*Tx=0$ implies
 $\norm{Tx}^2=\inner{T^*Tx}x=0$.
 
@@ -439,7 +613,12 @@ $\norm{Tx}^2=\inner{T^*Tx}x=0$.
 $x=\sum_n\inner x{v_n}v_n+z$ with $z\in\{v_n\}^\perp=\Ker T$ (Step~3 of
 the proof of \cref{spectral-theorem:thm:spectral}). Applying the
 continuous operator $T$ term by term,
-$Tx=\sum_n\inner x{v_n}Tv_n=\sum_n\sigma_n\inner x{v_n}w_n$.
+\[
+  Tx=\sum_n\inner x{v_n}Tv_n=\sum_n\sigma_n\inner x{v_n}w_n .
+\]
+(In any such expansion $T^*Tx=\sum_n\sigma_n^2\inner x{v_n}v_n$, so the numbers
+$\sigma_n^2$ are always the non-zero eigenvalues of $T^*T$.)
+
 Finally, for $T\ne0$, $\norm T^2=\norm{T^*T}=\sigma_1^2$
 (\cref{hilbert-operators:thm:adjoint} and
 \cref{spectral-theorem:thm:spectral}).
@@ -452,7 +631,9 @@ by $\sigma_n$, and kills everything orthogonal to the $v_n$.
 
 The adjoint does the same in the other direction:
 $T^*y=\sum_n\sigma_n\inner y{w_n}v_n$, because $T^*w_n=\sigma_nv_n$ and $T^*y=0$
-for $y\perp\{w_n\}$ (then $y\perp\Ran T$). The $w_n$ are eigenvectors of
+for $y\perp\{w_n\}$ (then $y\perp\Ran T$).
+
+The $w_n$ are eigenvectors of
 $TT^*$: $TT^*w_n=\sigma_nTv_n=\sigma_n^2w_n$.
 
 When $T$ is self-adjoint, with $\lambda_n$, $u_n$ as in the spectral theorem,
@@ -463,19 +644,30 @@ eigenvectors, are not determined by $T$.
 
 \begin{example*}[The singular value decomposition of a shear]
 \pagelabel{spectral-theorem:ex:svd-numbers}
-For
-$A=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ (a shear),
+Let $A=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ (a shear).
+
+\emph{The singular values.}
 $A^\top A=\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}$ has
 characteristic polynomial $\lambda^2-3\lambda+1$, with roots
-$\frac{3\pm\sqrt5}2$, that is $2.618$ and $0.382$ to three decimals. The
-singular values are their square roots, $\sigma_1=\frac{1+\sqrt5}2
-\approx1.618$ and $\sigma_2=\frac{\sqrt5-1}2\approx0.618$ (indeed
-$\bigl(\frac{1\pm\sqrt5}2\bigr)^2=\frac{3\pm\sqrt5}2$). An eigenvector of
+$\frac{3\pm\sqrt5}2$, that is $2.618$ and $0.382$ to three decimals. As
+$\bigl(\frac{1\pm\sqrt5}2\bigr)^2=\frac{3\pm\sqrt5}2$, the singular values are
+\[
+  \sigma_1=\frac{1+\sqrt5}2\approx1.618,\qquad
+  \sigma_2=\frac{\sqrt5-1}2\approx0.618 .
+\]
+\emph{The singular vectors.} An eigenvector of
 $A^\top A$ for $\sigma_1^2$ is $(1,\sigma_1)$, since
-$1+\sigma_1=\sigma_1^2$; normalised, $v_1\approx(0.526,0.851)$, at angle
-$58.3^\circ$, and $w_1=Av_1/\sigma_1\approx(1.376,0.851)/1.618
-=(0.851,0.526)$, at angle $31.7^\circ$. So $\norm A=\sigma_1\approx1.618$,
-although the only eigenvalue of $A$ is $1$: for a matrix that is not symmetric,
+$1+\sigma_1=\sigma_1^2$. Normalised, $v_1\approx(0.526,0.851)$, at angle
+$58.3^\circ$, and
+\[
+  w_1=\frac{Av_1}{\sigma_1}\approx\frac{(1.376,\,0.851)}{1.618}
+  \approx(0.851,\,0.526) ,
+\]
+at angle $31.7^\circ$. The vectors $v_2$ and $w_2$ are orthogonal to these:
+$v_2\approx(-0.851,0.526)$ and $w_2\approx(-0.526,0.851)$.
+
+\emph{The norm.} $\norm A=\sigma_1\approx1.618$,
+although the only eigenvalue of $A$ is $1$. For a matrix that is not symmetric,
 the norm is the largest singular value and may be larger than the modulus of
 every eigenvalue (\cref{spectral-theorem:fig:svd}).
 
@@ -516,12 +708,38 @@ differ.}
 \end{minipage}\par\medskip
 \end{example*}
 
+\begin{example*}[A compact operator with singular values and no eigenvalue]
+\pagelabel{spectral-theorem:ex:weighted-shift}
+On $\ell^2$ let
+$T(x_1,x_2,x_3,\dots)=(0,\,x_1,\,\frac12x_2,\,\frac13x_3,\dots)$,
+that is, $Te_k=\frac1ke_{k+1}$.
+
+\emph{Singular values.} The formula
+\[
+  Tx=\sum_{k\ge1}\frac1k\inner x{e_k}e_{k+1}
+\]
+is already a singular value decomposition: $\sigma_k=\frac1k$, $v_k=e_k$ and
+$w_k=e_{k+1}$. So $\norm T=1$. The operator $T$ is compact, because $T=RD$ with
+the right shift $R$ and the compact diagonal operator $D$ with entries
+$\frac1k$.
+
+\emph{No eigenvalue.} Let $Tx=\lambda x$. The coordinates give $0=\lambda x_1$
+and $\frac1kx_k=\lambda x_{k+1}$ for $k\ge1$. If $\lambda=0$, the second
+equation
+gives $x_k=0$ for all $k$. If $\lambda\ne0$, then $x_1=0$, hence $x_2=0$, and by
+induction $x_k=0$ for all $k$. In both cases $x=0$.
+
+The two sequences $(v_k)$ and $(w_k)$ do what one basis of eigenvectors cannot
+do.
+\end{example*}
+
 For a matrix $A\in\K^{m\times n}$ with Euclidean norms this is the usual
 singular value decomposition (\linalgbook{},
 Theorem~11.2), and $\norm A_{2\to2}=\sigma_1(A)$ for $A\ne0$, as announced
 in \cref{operators:ex:matrices}. The decomposition also gives the pseudoinverse
 of \cref{inner-products:def:pseudoinverse}.
 
+\bookroom{8\baselineskip}
 \begin{proposition}[Pseudoinverse and singular values]
 \label{spectral-theorem:prop:pseudoinverse}
 Let $A\in\K^{m\times n}$ have the singular value decomposition
@@ -550,8 +768,19 @@ Hence
 therefore $x=A^+y$.
 \end{proof}
 
+For instance, let $A=\begin{bsmallmatrix}1&1\\1&1\end{bsmallmatrix}$. Here
+$Au=2\inner uww$ with $w=\frac1{\sqrt2}(1,1)$; so $\sigma_1=2$, $v_1=w_1=w$, and
+$A^+y=\frac12\inner yww=\frac{y_1+y_2}4(1,1)$. For $y=(2,0)$,
+$A^+y=\frac12(1,1)$. Check: $A$ maps this vector to $(1,1)$, the orthogonal
+projection of $(2,0)$ onto the line $\Ran A=\spn\{(1,1)\}$.
+
 The small singular values appear through $\sigma_i^{-1}$: they are the ones that
-amplify errors in $y$.
+amplify errors in $y$. If $\sigma_i=0.01$, an error in the direction $w_i$ is
+multiplied by $100$.
+
+\paragraph{Low-rank approximation.} Keep only the $n$ largest singular values
+and replace the others by $0$: the result is an operator $T_n$ of rank at most
+$n$. Is there an operator of the same rank that is closer to $T$?
 
 \begin{theorem}[Eckart--Young--Schmidt]
 \label{spectral-theorem:thm:eckart-young}
@@ -565,7 +794,7 @@ $F\in\Lin(H,G)$ of rank at most $n$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: the error of the truncation.}
+\emph{Step 1: the error of the truncation.} We have
 $(T-T_n)x=\sum_{k>n}\sigma_k\inner x{v_k}w_k$. The $w_k$ are
 orthonormal and the $\sigma_k$ decrease; so, by Pythagoras for series and
 Bessel's inequality,
@@ -574,14 +803,21 @@ Bessel's inequality,
   \le\sigma_{n+1}^2\sum_{k>n}\abs{\inner x{v_k}}^2\le\sigma_{n+1}^2
   \norm x^2,
 \]
-with equality at $x=v_{n+1}$. Hence $\norm{T-T_n}=\sigma_{n+1}$. If there is no
+with equality at $x=v_{n+1}$. Hence $\norm{T-T_n}=\sigma_{n+1}$.
+
+If there is no
 $\sigma_{n+1}$, that is, if $T$ has rank at most $n$, then $T-T_n=0$.
 
-\emph{Step 2: no operator of rank at most $n$ does better.} Let $F$
+\emph{Step 2: no operator of rank at most $n$ does better.} The idea is to find
+a unit vector that $F$ kills and that $T$ does not shorten too much. Let $F$
 have rank at most $n$, and let $V=\spn\{v_1,\dots,v_{n+1}\}$, of
-dimension $n+1$. The restriction of $F$ to $V$ maps a space of dimension
+dimension $n+1$.
+
+The restriction of $F$ to $V$ maps a space of dimension
 $n+1$ into a space of dimension at most $n$, so it is not injective
-(rank--nullity): there is a unit vector $x\in V$ with $Fx=0$. Write
+(rank--nullity): there is a unit vector $x\in V$ with $Fx=0$.
+
+Write
 $x=\sum_{k\le n+1}\inner x{v_k}v_k$, with
 $\sum_{k\le n+1}\abs{\inner x{v_k}}^2=1$. Then
 \[
@@ -604,12 +840,37 @@ $T_1=\begin{bsmallmatrix}2&0\\0&0\end{bsmallmatrix}$ has the error $\sigma_2=1$,
 and so has $F=\begin{bsmallmatrix}3/2&0\\0&0\end{bsmallmatrix}$, since
 $T-F=\begin{bsmallmatrix}1/2&0\\0&1\end{bsmallmatrix}$.
 
-So the singular values say
-how well $T$ can be compressed: for the diagonal operator on $\ell^2$
-with entries $\frac1k$, where $\sigma_k=\frac1k$, rank $n$ gives an error
-$\frac1{n+1}$ and no better; rank $99$ is needed for an error $0.01$.
-With entries $2^{-k}$, rank $6$ suffices, since $2^{-7}<0.01$.
+So the singular values say how well $T$ can be compressed. For the diagonal
+operator on $\ell^2$ with entries $\frac1k$, where $\sigma_k=\frac1k$, rank $n$
+gives an error $\frac1{n+1}$ and no better; rank $99$ is needed for an error
+$0.01$. With entries $2^{-k}$, rank $6$ suffices, since $2^{-7}<0.01$.
 \end{intuition}
+
+\figureintro{\Cref{spectral-theorem:fig:decay} compares the two operators of
+this box.}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=5.6cm, axis lines=left, ymode=log,
+  xmin=0, xmax=21, ymin=3e-7, ymax=2, xlabel={rank $n$},
+  ylabel={error $\sigma_{n+1}$}, xtick={0,5,10,15,20},
+  ytick={1e-6,1e-4,1e-2,1}, legend style={draw=none, font=\small,
+  at={(1.02,0.5)}, anchor=west}, legend cell align=left,
+  samples at={0,1,...,20}]
+  \addplot[only marks, mark=*, mark size=1.3pt, bookaccent] {1/(x+1)};
+  \addplot[only marks, mark=square*, mark size=1.3pt, bookexample]
+    {2^(-x-1)};
+  \addplot[bookpitfall, dashed, domain=0:21, samples=2] {0.01};
+  \legend{{$\sigma_k=\frac1k$},{$\sigma_k=2^{-k}$},{error $0.01$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The smallest error $\sigma_{n+1}$ of an approximation of rank at most
+$n$, on a logarithmic scale, for the diagonal operators on $\ell^2$ with entries
+$\frac1k$ (blue dots) and $2^{-k}$ (orange squares). The orange squares pass
+below the level $0.01$ (red, dashed) at $n=6$; the blue dots reach it only at
+$n=99$, far outside the picture.}
+\label{spectral-theorem:fig:decay}
+\end{figure}
 
 % =====================================================================
 \bookroom{5cm}
@@ -617,22 +878,35 @@ With entries $2^{-k}$, rank $6$ suffices, since $2^{-7}<0.01$.
 \label{spectral-theorem:sec:hs}
 % =====================================================================
 
+For an $m\times n$ matrix $A$ the simplest norm to compute is the square root of
+the sum of the squares of all the entries, $\bigl(\sum_{i,j}\abs{a_{ij}}^2
+\bigr)^{1/2}$. The entries of the $j$-th column are those of $Ae_j$; so this
+number is $\bigl(\sum_j\norm{Ae_j}^2\bigr)^{1/2}$.
+
+The second expression makes sense for an operator between Hilbert spaces. Two
+questions arise: is the sum finite, and does it depend on the basis?
+
+\bookroom{11\baselineskip}
 \begin{lemma}[The Hilbert--Schmidt sum]
 \label{spectral-theorem:lem:hs}
 Let $T\in\Lin(H,G)$, and $(e_i)$, $(f_j)$ orthonormal bases of $H$ and $G$.
-Then $\sum_i\norm{Te_i}^2=\sum_j\norm{T^*f_j}^2$ (in $[0,\infty]$); so the
-left side does not depend on the basis $(e_i)$. Moreover
-$\norm T^2\le\sum_i\norm{Te_i}^2$, and for compact $T$ the sum equals
-$\sum_n\sigma_n^2$, where the $\sigma_n$ are the singular values of $T$.
+\begin{enumerate}
+  \item $\sum_i\norm{Te_i}^2=\sum_j\norm{T^*f_j}^2$ (in $[0,\infty]$). So the
+        left side does not depend on the basis $(e_i)$.
+  \item $\norm T^2\le\sum_i\norm{Te_i}^2$.
+  \item If $T$ is compact, $\sum_i\norm{Te_i}^2=\sum_n\sigma_n^2$, where the
+        $\sigma_n$ are the singular values of $T$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \emph{Step 1: the identity.} By Parseval's identity in $G$
 (\cref{orthonormal-bases:cor:uncountable}),
-$\norm{Te_i}^2=\sum_j\abs{\inner{Te_i}{f_j}}^2$; by Parseval's identity
-in $H$, $\norm{T^*f_j}^2=\sum_i\abs{\inner{e_i}{T^*f_j}}^2$; and
-$\inner{Te_i}{f_j}=\inner{e_i}{T^*f_j}$. All terms are non-negative, so
-the order of summation may be exchanged:
+$\norm{Te_i}^2=\sum_j\abs{\inner{Te_i}{f_j}}^2$. By Parseval's identity
+in $H$, $\norm{T^*f_j}^2=\sum_i\abs{\inner{e_i}{T^*f_j}}^2$. Moreover
+$\inner{Te_i}{f_j}=\inner{e_i}{T^*f_j}$.
+
+All terms are non-negative, so the order of summation may be exchanged:
 \[
   \sum_i\norm{Te_i}^2=\sum_i\sum_j\abs{\inner{Te_i}{f_j}}^2
   =\sum_j\sum_i\abs{\inner{e_i}{T^*f_j}}^2=\sum_j\norm{T^*f_j}^2 .
@@ -663,40 +937,63 @@ $\norm T_{HS}=\bigl(\sum_i\norm{Te_i}^2\bigr)^{1/2}$.
 \end{definition}
 
 By \cref{spectral-theorem:lem:hs}, $\norm T_{HS}$ does not depend on the
-basis, and $\norm T\le\norm T_{HS}$. It is a norm: if $\norm T_{HS}=0$ then
-$\norm T=0$, and the triangle inequality is Minkowski's inequality for the
+basis, and $\norm T\le\norm T_{HS}$.
+
+\emph{It is a norm.} If $\norm T_{HS}=0$ then
+$\norm T=0$. The triangle inequality is Minkowski's inequality for the
 families $(\norm{Se_i})_i$ and $(\norm{Te_i})_i$, since
 $\norm{(S+T)e_i}\le\norm{Se_i}+\norm{Te_i}$.
 
-Hilbert--Schmidt operators are
+\emph{Comparison with the operator norm.} Hilbert--Schmidt operators are
 compact (\cref{compact-operators:prop:integral-hs}), and then
-$\norm T_{HS}=(\sum_n\sigma_n^2)^{1/2}$, to be compared with
-$\norm T=\sigma_1=\max_n\sigma_n$ for $T\ne0$. On $\K^{m\times n}$, taking the
+\[
+  \norm T_{HS}=\Bigl(\sum_n\sigma_n^2\Bigr)^{1/2},\qquad
+  \norm T=\sigma_1=\max_n\sigma_n\quad(T\ne0) .
+\]
+
+\emph{Matrices.} On $\K^{m\times n}$, taking the
 standard basis, $\norm A_{HS}^2=\sum_j\norm{Ae_j}^2=\sum_{i,j}
 \abs{a_{ij}}^2$: $\norm\cdot_{HS}$ is the Frobenius norm.
 
 \begin{example*}[Hilbert--Schmidt norms of diagonal operators and of a matrix]
 \pagelabel{spectral-theorem:ex:hs-numbers}
-For the diagonal operator $D$ on $\ell^2$ with
+\emph{Diagonal operators.} For the diagonal operator $D$ on $\ell^2$ with
 entries $\lambda_k$, $\norm D_{HS}^2=\sum_k\norm{De_k}^2=\sum_k
-\abs{\lambda_k}^2$. With $\lambda_k=\frac1k$:
+\abs{\lambda_k}^2$.
+
+With $\lambda_k=\frac1k$,
 $\norm D_{HS}=(\pi^2/6)^{1/2}\approx1.283$, while $\norm D=1$. With
 $\lambda_k=\frac1{\sqrt k}$ the operator is compact but not
-Hilbert--Schmidt, and the identity of an infinite-dimensional space is
-not Hilbert--Schmidt ($\sum_i\norm{e_i}^2=\infty$). For the shear $A$ of
-\cref{spectral-theorem:fig:svd},
-$\norm A_{HS}^2=1+1+0+1=3=\sigma_1^2+\sigma_2^2=\frac{3+\sqrt5}2+
-\frac{3-\sqrt5}2$.
+Hilbert--Schmidt. The identity of an infinite-dimensional space is
+not Hilbert--Schmidt either, since $\sum_i\norm{e_i}^2=\infty$.
+
+\emph{A matrix.} For the shear
+$A=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ of
+\cref{spectral-theorem:fig:svd}, the entries and the singular values give the
+same number:
+\[
+  \norm A_{HS}^2=1+1+0+1=3,\qquad \sigma_1^2+\sigma_2^2=\frac{3+\sqrt5}2+
+  \frac{3-\sqrt5}2=3 .
+\]
 \end{example*}
+
+For an integral operator the kernel $k(s,t)$ plays the role of the entries
+$a_{ij}$, and the sum over $i,j$ becomes a double integral.
 
 \begin{theorem}[Integral operators on $L^2$]
 \label{spectral-theorem:thm:integral}
 Let $\mu$ be a $\sigma$-finite measure with $L^2(\mu)$ separable, and
-$k\in L^2(\mu\times\mu)$. Then $(T_kf)(s)=\int k(s,t)f(t)\,d\mu(t)$ defines a
-Hilbert--Schmidt operator on $L^2(\mu)$ with
-$\norm{T_k}_{HS}=\norm k_{L^2(\mu\times
-\mu)}$, and $T_k^*=T_{k^*}$ with $k^*(s,t)=\overline{k(t,s)}$. In particular
-$T_k$ is compact, and self-adjoint if and only if $k^*=k$ almost everywhere.
+$k\in L^2(\mu\times\mu)$. Then
+\[
+  (T_kf)(s)=\int k(s,t)f(t)\,d\mu(t)
+\]
+defines a Hilbert--Schmidt operator on $L^2(\mu)$ with
+\[
+  \norm{T_k}_{HS}=\norm k_{L^2(\mu\times\mu)}\qquad\text{and}\qquad
+  T_k^*=T_{k^*},\quad k^*(s,t)=\overline{k(t,s)} .
+\]
+In particular $T_k$ is compact, and $T_k$ is self-adjoint if and only if $k^*=k$
+almost everywhere.
 \end{theorem}
 
 \begin{proof}
@@ -709,7 +1006,9 @@ defining $(T_kf)(s)$ exists, with
   (T_kf)(s)=\int k_s(t)f(t)\,d\mu(t)=\inner{k_s}{\overline f},
   \qquad\abs{(T_kf)(s)}\le\norm{k_s}_2\norm f_2
 \]
-by Cauchy--Schwarz. \emph{Measurability.} On a set $A$ of finite
+by Cauchy--Schwarz.
+
+\emph{Measurability.} On a set $A$ of finite
 measure, by this bound and Cauchy--Schwarz in $L^2(A)$,
 \[
   \int_A\int\abs{k(s,t)f(t)}\,d\mu(t)\,d\mu(s)
@@ -717,10 +1016,13 @@ measure, by this bound and Cauchy--Schwarz in $L^2(A)$,
   \le\mu(A)^{1/2}\norm k_2\norm f_2<\infty ,
 \]
 so $T_kf$ is measurable on $A$ by Fubini's theorem; as $\mu$ is
-$\sigma$-finite, $T_kf$ is measurable. \emph{The bound.} Squaring the
-pointwise bound and integrating,
-$\norm{T_kf}_2^2\le\int\norm{k_s}_2^2\,d\mu(s)\,\norm f_2^2
-=\norm k_2^2\norm f_2^2$.
+$\sigma$-finite, $T_kf$ is measurable.
+
+\emph{The bound.} Squaring the pointwise bound and integrating,
+\[
+  \norm{T_kf}_2^2\le\int\norm{k_s}_2^2\,d\mu(s)\,\norm f_2^2
+  =\norm k_2^2\norm f_2^2 .
+\]
 
 \emph{Step 2: the Hilbert--Schmidt norm.} Let $(e_j)$ be an orthonormal basis of
 $L^2(\mu)$, countable since $L^2(\mu)$ is separable; the conjugates
@@ -730,9 +1032,10 @@ by Step~1 and Parseval,
   \sum_j\abs{(T_ke_j)(s)}^2=\sum_j\abs{\inner{k_s}{\overline{e_j}}}^2
   =\norm{k_s}_2^2 .
 \]
-Integrating in $s$, and exchanging sum and integral (monotone
-convergence), $\sum_j\norm{T_ke_j}_2^2=\int\norm{k_s}_2^2\,d\mu(s)
-=\norm k_2^2$.
+We integrate in $s$ and exchange sum and integral (monotone convergence):
+\[
+  \sum_j\norm{T_ke_j}_2^2=\int\norm{k_s}_2^2\,d\mu(s)=\norm k_2^2 .
+\]
 
 \emph{Step 3: the adjoint.} For $f,g\in L^2(\mu)$,
 $\int\!\!\int\abs{k(s,t)f(t)g(s)}\le\norm k_2\norm f_2\norm g_2$ by
@@ -756,22 +1059,28 @@ from \cref{compact-operators:prop:integral-hs}.
 
 \begin{example*}[Hilbert--Schmidt norms of two integral operators]
 \pagelabel{spectral-theorem:ex:kernel-numbers}
-On $L^2[0,1]$:
-for $k(s,t)=st$, $\norm k_2^2=\int_0^1s^2\,ds\int_0^1t^2\,dt=\frac19$; the
-operator has the single singular value $\frac13$ (the operator of rank one in
-the example on p.~\pageref{spectral-theorem:ex:spectral-numbers}), and indeed
-$(\frac13)^2=\frac19$. For $k(s,t)=\min(s,t)$,
+Both are on $L^2[0,1]$.
+
+\emph{The kernel $st$.} Here $\norm k_2^2=\int_0^1s^2\,ds\int_0^1t^2\,dt
+=\frac19$. The operator has the single singular value $\frac13$ (the operator of
+rank one in the example on
+p.~\pageref{spectral-theorem:ex:spectral-numbers}), and indeed
+$(\frac13)^2=\frac19$.
+
+\emph{The kernel $\min(s,t)$.} By symmetry,
 \[
   \norm k_2^2=2\int_0^1\!\!\int_0^st^2\,dt\,ds=2\int_0^1\frac{s^3}3\,ds
-  =\frac16 ;
+  =\frac16 .
 \]
-its eigenvalues are $\lambda_n=((n-\frac12)\pi)^{-2}$
+Its eigenvalues are $\lambda_n=((n-\frac12)\pi)^{-2}$
 (\cref{spectral-theorem:exr:brownian}), and
-$\sum_n\lambda_n^2=\frac{16}{\pi^4}\sum_n\frac1{(2n-1)^4}
-=\frac{16}{\pi^4}\cdot\frac{\pi^4}{96}=\frac16$, using
-$\sum_{n\ge1}(2n-1)^{-4}=\frac{\pi^4}{96}$ (which follows from
-$\sum_nn^{-4}=\frac{\pi^4}{90}$, \cref{orthonormal-bases:exr:zeta4}, by
-removing the even terms: $\frac{\pi^4}{90}(1-\frac1{16})$).
+\[
+  \sum_n\lambda_n^2=\frac{16}{\pi^4}\sum_n\frac1{(2n-1)^4}
+  =\frac{16}{\pi^4}\cdot\frac{\pi^4}{96}=\frac16 .
+\]
+Here we used $\sum_{n\ge1}(2n-1)^{-4}=\frac{\pi^4}{96}$, which follows from
+$\sum_nn^{-4}=\frac{\pi^4}{90}$ (\cref{orthonormal-bases:exr:zeta4}) by
+removing the even terms: $\frac{\pi^4}{90}(1-\frac1{16})=\frac{\pi^4}{96}$.
 \end{example*}
 
 Conversely, there are no other Hilbert--Schmidt operators on $L^2(\mu)$.
@@ -808,6 +1117,53 @@ $\norm{T_k-T_{k_N}}\le\norm{k-k_N}_2\to0$, so $T_{k_N}f\to T_kf$. Hence
 $T_kf=Tf$ for every $f$.
 \end{proof}
 
+\begin{example*}[The kernel of the Volterra operator]
+\pagelabel{spectral-theorem:ex:volterra-kernel}
+On $L^2[0,1]$ the Volterra operator $(Vf)(s)=\int_0^sf(t)\,dt$ has the kernel
+$k(s,t)=\ind_{t\le s}$. With $\omega_n=(n-\frac12)\pi$, its singular value
+decomposition is
+\[
+  \sigma_n=\frac1{\omega_n},\qquad v_n(t)=\sqrt2\cos(\omega_nt),\qquad
+  w_n(s)=\sqrt2\sin(\omega_ns)
+\]
+(\cref{spectral-theorem:exr:volterra}). Therefore
+\[
+  \ind_{t\le s}=\sum_{n\ge1}\frac{2\sin(\omega_ns)\cos(\omega_nt)}{\omega_n}
+  \qquad\text{in }L^2([0,1]^2) .
+\]
+\begin{keeptogether}
+The convergence is not uniform. For fixed $s$ the partial sums are continuous in
+$t$, and the limit jumps from $1$ to $0$ at $t=s$; so for every partial sum the
+supremum of the error is at least $\frac12$.
+\Cref{spectral-theorem:fig:volterra-kernel} shows this for $s=\frac12$.
+
+\medskip
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm, height=5.6cm, axis lines=left, xmin=0,
+  xmax=1.03, ymin=-0.3, ymax=1.35, xtick={0,0.5,1}, ytick={0,0.5,1},
+  samples=301, domain=0:1, xlabel={$t$}, trig format plots=rad,
+  declare function={
+    vt(\x,\n)=2*sin((\n-0.5)*pi*0.5)*cos((\n-0.5)*pi*\x)/((\n-0.5)*pi);},
+  legend style={draw=none, fill=none, font=\small, at={(1.02,0.5)},
+  anchor=west}, legend cell align=left]
+  \addplot[very thick, black] coordinates {(0,1) (0.5,1)};
+  \addplot[very thick, black, forget plot] coordinates {(0.5,0) (1,0)};
+  \addplot[thick, bookpitfall] {vt(x,1)+vt(x,2)+vt(x,3)};
+  \addplot[thick, bookaccent] {vt(x,1)+vt(x,2)+vt(x,3)+vt(x,4)+vt(x,5)
+    +vt(x,6)+vt(x,7)+vt(x,8)+vt(x,9)+vt(x,10)};
+  \legend{{$\ind_{t\le1/2}$},{$N=3$},{$N=10$}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The kernel of the Volterra operator at $s=\frac12$: the
+function $t\mapsto\ind_{t\le1/2}$ (black) and the partial sums with $N=3$ (red)
+and $N=10$ (blue) terms of its expansion, plotted from the formula. The partial
+sums converge in the mean square, but not uniformly: they are continuous and the
+limit has a jump.}
+\label{spectral-theorem:fig:volterra-kernel}
+\end{keeptogether}
+\end{example*}
+
 If $T=T_k$ is self-adjoint, with $\lambda_n$, $u_n$ as in the spectral theorem,
 one may take $v_n=u_n$ and $w_n=\pm u_n$ with the sign of $\lambda_n$. Then the
 formula becomes
@@ -823,30 +1179,46 @@ is square integrable and $k(s,t)=\overline{k(t,s)}$ almost everywhere.
 \label{spectral-theorem:sec:mercer}
 % =====================================================================
 
-For a positive semidefinite matrix, the spectral theorem reads entry by
+For a positive semidefinite matrix $K$, the spectral theorem reads entry by
 entry: $K=\sum_n\lambda_nu_nu_n^\top$ means
-$K_{ij}=\sum_n\lambda_nu_n(i)u_n(j)$. For an integral operator $T_k$ the
+$K_{ij}=\sum_n\lambda_nu_n(i)u_n(j)$, where $u_n(i)$ is the $i$-th coordinate of
+$u_n$. For example
+\[
+  \begin{bmatrix}2&1\\1&2\end{bmatrix}
+  =3\cdot\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}
+  +1\cdot\frac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix} .
+\]
+For an integral operator $T_k$ the
 analogous formula $k(s,t)=\sum_n\lambda_ne_n(s)e_n(t)$ holds in
-$L^2(\mu\times\mu)$ by the end of the previous section, which says nothing
-about a given point $(s,t)$. Mercer's theorem shows that for a
+$L^2(\mu\times\mu)$ by the end of the previous section. This says nothing
+about a given point $(s,t)$.
+
+Mercer's theorem shows that for a
 \emph{continuous positive definite} kernel the formula holds at every
 point, with uniform convergence.
+
+\paragraph{The setting.}
 
 Let $E$ be a non-empty compact metric space and $\mu$ a finite Borel measure on
 $E$ whose
 support is $E$ (every non-empty open set has positive measure), for example
 Lebesgue measure on $[a,b]$. Let $k$ be a continuous, real, positive definite
-kernel on $E$ (\cref{rkhs:def:kernel}). Continuous functions are dense in
-$L^2(\mu)$: a finite Borel measure on a compact metric space is a Radon
-measure, and continuous functions are dense in $L^p$ of a Radon measure
-(Rudin, \emph{Real and Complex Analysis}, 3rd edition, Theorems~2.18
-and~3.14; for Lebesgue measure on $[a,b]$, \measurebook{},
+kernel on $E$ (\cref{rkhs:def:kernel}). We use the real space $L^2(\mu)$.
+
+\emph{Continuous functions are dense in $L^2(\mu)$.} A finite Borel measure on a
+compact metric space is a Radon measure, and continuous functions are dense in
+$L^p$ of a Radon measure (Rudin, \emph{Real and Complex Analysis}, 3rd edition,
+Theorems~2.18 and~3.14; for Lebesgue measure on $[a,b]$, \measurebook{},
 Chapter~12). Moreover $\Cont(E)$ is separable
-(\cref{normed-spaces:prop:separable-ck}), so $L^2(\mu)$ is separable, and the
-integral
-operator $T_k$ on $L^2(\mu)$ (real) is compact and self-adjoint
-(\cref{spectral-theorem:thm:integral}; $k$ is bounded and $\mu$ finite,
-so $k\in L^2(\mu\times\mu)$, and $k(s,t)=k(t,s)$).
+(\cref{normed-spaces:prop:separable-ck}), so $L^2(\mu)$ is separable.
+
+\emph{The operator $T_k$ is compact and self-adjoint.} The kernel $k$ is bounded
+and $\mu$ is finite, so $k\in L^2(\mu\times\mu)$; and $k(s,t)=k(t,s)$. Therefore
+\cref{spectral-theorem:thm:integral} applies.
+
+(A finite set $E=\{1,\dots,m\}$ with the counting measure is a first example:
+$L^2(\mu)$ is $\R^m$, and $T_k$ is the operator with the matrix
+$[k(i,j)]_{i,j}$.)
 
 \begin{lemma}[Positivity]
 \label{spectral-theorem:lem:mercer-positive}
@@ -870,7 +1242,9 @@ $\delta>0$ with $\abs{g(s,t)-g(u,v)}<\eps$ whenever $d(s,u)<\delta$ and
 $d(t,v)<\delta$. Cover the compact space $E$ by finitely many balls of
 radius $\delta/2$, and let $A_1,\dots,A_r$ be the disjoint Borel sets
 obtained by removing from each ball the previous ones (discarding empty
-ones). Choose $x_i\in A_i$. Two points of the same $A_i$ are at distance less
+ones). Choose $x_i\in A_i$.
+
+Two points of the same $A_i$ are at distance less
 than $\delta$, so $\abs{g(s,t)-g(x_i,x_j)}<\eps$ for $(s,t)\in A_i\times A_j$.
 Since the
 sets $A_i\times A_j$ partition $E\times E$,
@@ -888,9 +1262,11 @@ $\inner{T_kf}f\ge-\eps\mu(E)^2$ for every $\eps>0$, that is
 $\inner{T_kf}f\ge0$.
 \end{proof}
 
-So $T_k$ is a positive operator, and its non-zero eigenvalues are positive
-($\lambda=\inner{T_ke}e$ for a unit eigenfunction $e$), and we list them
+So $T_k$ is a positive operator. Its non-zero eigenvalues are positive, since
+$\lambda=\inner{T_ke}e$ for a unit eigenfunction $e$, and we list them
 in decreasing order.
+
+\bookroom{14\baselineskip}
 
 \begin{theorem}[Mercer]
 \label{spectral-theorem:thm:mercer}
@@ -910,6 +1286,11 @@ $\sum_n\lambda_n=\int_Ek(s,s)\,d\mu(s)<\infty$.
 \end{theorem}
 
 \begin{proof}
+The plan: the $e_n$ are continuous (Step~1); positivity bounds the diagonal
+sums $\sum_n\lambda_ne_n(s)^2$ (Step~2); so for fixed $s$ the series converges
+uniformly in $t$ (Step~3); its sum is $k(s,t)$ (Steps~4 and~5); Dini's theorem
+makes the convergence uniform in both variables (Step~6).
+
 \emph{Step 1: continuity of the eigenfunctions.} For every
 $f\in L^2(\mu)$ the function $T_kf$ is continuous: by Cauchy--Schwarz
 and $\norm\ind_2=\mu(E)^{1/2}$, for $s,u\in E$,
@@ -926,15 +1307,24 @@ $\sum_{n\le N}\lambda_ne_n(s)^2\le k(s,s)$.} Let
 \[
   k_N(s,t)=k(s,t)-\sum_{n\le N}\lambda_ne_n(s)e_n(t),
 \]
-a continuous symmetric kernel. Its integral operator is
-$T_{k_N}=T_k-\sum_{n\le N}\lambda_n\inner\cdot{e_n}e_n
-=\sum_{n>N}\lambda_n\inner\cdot{e_n}e_n$ by the spectral theorem, so
-$\inner{T_{k_N}f}f=\sum_{n>N}\lambda_n\inner f{e_n}^2\ge0$ for all
-$f\in L^2(\mu)$. We claim $k_N(s,s)\ge0$ for all $s$. If
+a continuous symmetric kernel. By the spectral theorem its integral operator is
+\[
+  T_{k_N}=T_k-\sum_{n\le N}\lambda_n\inner\cdot{e_n}e_n
+  =\sum_{n>N}\lambda_n\inner\cdot{e_n}e_n ,
+\]
+so $\inner{T_{k_N}f}f=\sum_{n>N}\lambda_n\inner f{e_n}^2\ge0$ for all
+$f\in L^2(\mu)$.
+
+We claim that $k_N(s,s)\ge0$ for all $s$. If
 $k_N(s_0,s_0)<0$, then by continuity $k_N<0$ on $U\times U$ for some open
-neighbourhood $U$ of $s_0$; as $\mu(U)>0$, the function $f=\ind_U$ would
-give $\inner{T_{k_N}f}f=\int_U\!\int_Uk_N\,d\mu\,d\mu<0$, a
-contradiction. Hence, with $C=\max_{s\in E}k(s,s)$,
+neighbourhood $U$ of $s_0$. As $\mu(U)>0$, the function $f=\ind_U$ would
+give
+\[
+  \inner{T_{k_N}f}f=\int_U\!\int_Uk_N\,d\mu\,d\mu<0 ,
+\]
+a contradiction.
+
+Hence, with $C=\max_{s\in E}k(s,s)$,
 \[
   \sum_{n\le N}\lambda_ne_n(s)^2\le k(s,s)\le C\qquad\text{for all }s\in E
   \text{ and all }N .
@@ -966,9 +1356,13 @@ $\lambda_n$ decrease, and Step~2, for $M\le N$ and every $s$,
 which tends to $0$ as $M\to\infty$, uniformly in $s$ (Bessel's
 inequality bounds the sum by $\norm f_2^2$). So the series
 $h=\sum_n\lambda_n\inner f{e_n}e_n$ converges uniformly, and $h$ is
-continuous. The same series converges to $T_kf$ in $L^2(\mu)$ (spectral
+continuous.
+
+The same series converges to $T_kf$ in $L^2(\mu)$ (spectral
 theorem), and uniform convergence implies $L^2$ convergence ($\mu$ is
-finite); so $h=T_kf$ almost everywhere. Two continuous functions that
+finite); so $h=T_kf$ almost everywhere.
+
+Two continuous functions that
 agree almost everywhere agree everywhere when $\mu$ has full support
 (the open set where they differ has measure $0$, so it is empty). Hence
 $h=T_kf$ everywhere.
@@ -980,31 +1374,27 @@ term against $f$, and using Step~4,
   \int g_s(t)f(t)\,d\mu(t)=\sum_n\lambda_ne_n(s)\inner f{e_n}=(T_kf)(s)
   =\int k(s,t)f(t)\,d\mu(t) .
 \]
-So $\int(g_s-k(s,\cdot))f\,d\mu=0$ for all $f\in L^2(\mu)$; taking
-$f=g_s-k(s,\cdot)$ shows $g_s=k(s,\cdot)$ almost everywhere, hence
-everywhere, both functions being continuous and $\mu$ having full
-support. This is the formula $k(s,t)=\sum_n\lambda_ne_n(s)e_n(t)$ at
+So $\int(g_s-k(s,\cdot))f\,d\mu=0$ for all $f\in L^2(\mu)$. Taking
+$f=g_s-k(s,\cdot)$ gives $\norm{g_s-k(s,\cdot)}_2=0$, so $g_s=k(s,\cdot)$ almost
+everywhere. Both functions are continuous and $\mu$ has full
+support; therefore they agree everywhere.
+
+This is the formula $k(s,t)=\sum_n\lambda_ne_n(s)e_n(t)$ at
 every point $(s,t)$.
 
 \emph{Step 6: uniform convergence on $E\times E$.} For $t=s$, Step~5
 gives $\sum_n\lambda_ne_n(s)^2=k(s,s)$ for every $s$. The partial sums of
 this series are continuous, increase with $N$, and converge pointwise to
-the continuous function $s\mapsto k(s,s)$ on the compact space $E$;
-therefore, by Dini's theorem, the convergence is uniform:
-$\sup_s\sum_{n\ge M}\lambda_ne_n(s)^2\to0$ as $M\to\infty$.
-
-(Dini's theorem is proved for compact subsets of $\R$ in \realanbook{},
-Theorem~9.6. Here is the argument on $E$. The functions
-$r_M(s)=\sum_{n\ge M}\lambda_ne_n(s)^2=k(s,s)-\sum_{n<M}\lambda_ne_n(s)^2$ are
-continuous and decrease to $0$ at every point. Given $\eps>0$, the sets
-$\{s\in E:r_M(s)\ge\eps\}$ are compact and decrease with $M$, and no point
-belongs to
-all of them; so one of them is empty, and $r_M<\eps$ on $E$ from this $M$ on.)
-
-The first
-inequality of Step~3 then bounds
+the continuous function $s\mapsto k(s,s)$ on the compact space $E$.
+Therefore, by Dini's theorem (stated and proved for compact spaces in
+\cref{background:sec:function-spaces}), the convergence is uniform:
+\[
+  \sup_{s\in E}\sum_{n\ge M}\lambda_ne_n(s)^2\longrightarrow0
+  \qquad\text{as }M\to\infty .
+\]
+The first inequality of Step~3 bounds
 $\sum_{n=M}^N\lambda_n\abs{e_n(s)e_n(t)}$ by
-$\sup_s\sum_{n\ge M}\lambda_ne_n(s)^2$, uniformly in $(s,t)$: the full
+$\sup_s\sum_{n\ge M}\lambda_ne_n(s)^2$, uniformly in $(s,t)$. Hence the full
 series converges absolutely and uniformly on $E\times E$.
 
 \emph{Step 7: the trace.} Integrating the uniformly convergent diagonal
@@ -1015,8 +1405,12 @@ $\sum_n\lambda_n=\int k(s,s)\,d\mu(s)$.
 \begin{intuition}
 Positivity makes the $\lambda_n$ positive, and in Step~2 it bounds
 the diagonal partial sums by $k(s,s)$; the diagonal controls
-everything else by Cauchy--Schwarz. Continuity of $k$ and the full
-support of $\mu$ turn ``almost everywhere'' into ``everywhere''. The last
+everything else by Cauchy--Schwarz.
+
+Continuity of $k$ and the full
+support of $\mu$ turn ``almost everywhere'' into ``everywhere''.
+
+The last
 statement says that the eigenvalues of a Mercer kernel are summable, and
 not only square summable as for a general Hilbert--Schmidt kernel:
 $\sum_n\lambda_n$ is the integral of the kernel along the diagonal, as
@@ -1029,12 +1423,16 @@ Let $E$ be the unit circle, parametrised by $t\in(-\pi,\pi]$, with the measure
 $\frac{dt}{2\pi}$. By \cref{completeness-consequences:thm:du-bois-reymond}
 there is
 a continuous $2\pi$-periodic $f$ such that the partial sums $S_Nf(0)$ of its
-Fourier series are unbounded. Replacing $f$ by its real or imaginary part, and
+Fourier series are unbounded.
+
+Replacing $f$ by its real or imaginary part, and
 then by $h(t)=\frac12(f(t)+f(-t))$, which has the same sums $S_Nh(0)=S_Nf(0)$,
 we
 obtain such a function $h$ that is real and even.
 
-The kernel $k(s,t)=h(s-t)$ is continuous, real and symmetric. The functions $1$,
+The kernel $k(s,t)=h(s-t)$ is continuous, real and symmetric.
+
+The functions $1$,
 $\sqrt2\cos nt$ and $\sqrt2\sin nt$ ($n\ge1$) are an orthonormal basis of
 $L^2$ and eigenfunctions of $T_k$, with the eigenvalues $\hat h(0)$, $\hat
 h(n)$ and
@@ -1051,9 +1449,10 @@ definite.
 
 \begin{example*}[Mercer's theorem for the kernel $\min(s,t)$]
 \pagelabel{spectral-theorem:ex:mercer-numbers}
-On $[0,1]$ with
-Lebesgue measure, $k(s,t)=\min(s,t)$ is continuous and positive definite
-(it is the covariance of Brownian motion; see below). Its eigenvalues
+On $[0,1]$ with Lebesgue measure, $k(s,t)=\min(s,t)$ is continuous and positive
+definite (\cref{rkhs:ex:kernels}; it is the covariance of Brownian motion).
+
+\emph{The expansion.} Its eigenvalues
 and eigenfunctions are
 $\lambda_n=\omega_n^{-2}$ and $e_n(t)=\sqrt2\sin(\omega_nt)$ with
 $\omega_n=(n-\frac12)\pi$ (\cref{spectral-theorem:exr:brownian}), so
@@ -1062,14 +1461,7 @@ Mercer's theorem reads
   \min(s,t)=\sum_{n\ge1}\frac{2\sin(\omega_ns)\sin(\omega_nt)}{\omega_n^2},
   \qquad\omega_n=(n-\tfrac12)\pi ,
 \]
-uniformly on $[0,1]^2$. The first eigenvalues are
-$\lambda_1=\frac4{\pi^2}\approx0.405$,
-$\lambda_2=\frac4{9\pi^2}\approx0.045$,
-$\lambda_3=\frac4{25\pi^2}\approx0.016$. The trace formula gives
-$\sum_n\lambda_n=\int_0^1s\,ds=\frac12$, that is
-$\sum_{n\ge1}\frac4{(2n-1)^2\pi^2}=\frac12$, in agreement with
-$\sum_{n\ge1}(2n-1)^{-2}=\frac{\pi^2}8$. The first term alone carries
-$0.405/0.5=81\%$ of the trace.
+uniformly on $[0,1]^2$.
 
 \begin{keeptogether}
 \Cref{spectral-theorem:fig:mercer} shows the partial sums for $s=\frac12$.
@@ -1098,12 +1490,31 @@ $s=\frac12$: the function $t\mapsto\min(\frac12,t)$ (black) and the
 partial sums
 $\sum_{n\le N}\lambda_ne_n(\frac12)e_n(t)$ of its Mercer series for
 $N=1$ (orange, dashed), $N=3$ (red) and $N=10$ (blue), plotted from the
-formula. The convergence is uniform in $t$; the error is largest near the
-corner at $t=\frac12$, where the limit is not differentiable.}
+formula. The convergence is uniform in $t$. The error is largest at the
+corner $t=\frac12$, where the limit is not differentiable: $0.033$ for $N=3$ and
+$0.010$ for $N=10$. Compare with \cref{spectral-theorem:fig:volterra-kernel},
+where the kernel is not continuous.}
 \label{spectral-theorem:fig:mercer}
 \end{keeptogether}
+
+\emph{The trace.} The first eigenvalues are
+\[
+  \lambda_1=\frac4{\pi^2}\approx0.405,\qquad
+  \lambda_2=\frac4{9\pi^2}\approx0.045,\qquad
+  \lambda_3=\frac4{25\pi^2}\approx0.016 .
+\]
+The trace formula gives
+$\sum_n\lambda_n=\int_0^1s\,ds=\frac12$, that is
+$\sum_{n\ge1}\frac4{(2n-1)^2\pi^2}=\frac12$, in agreement with
+$\sum_{n\ge1}(2n-1)^{-2}=\frac{\pi^2}8$. The first term alone carries
+$0.405/0.5=81\%$ of the trace.
 \end{example*}
 
+Mercer's theorem writes $k(s,t)$ as an inner product of two sequences, one that
+depends on $s$ and one that depends on $t$. By the results of \cref{ch:rkhs},
+this describes the RKHS of $k$.
+
+\bookroom{12\baselineskip}
 \begin{corollary}[The RKHS of a Mercer kernel]
 \label{spectral-theorem:cor:mercer-rkhs}
 In the setting of Mercer's theorem (\cref{spectral-theorem:thm:mercer}), with
@@ -1132,11 +1543,15 @@ $H_k$ consists of the functions
   f_w(s)=\inner w{\Phi(s)}_{\ell^2}=\sum_nw_n\sqrt{\lambda_n}e_n(s),
   \qquad w\in\ell^2,
 \]
-with $\norm{f_w}_{H_k}=\norm{P_Nw}$, where $N=\cspan\Phi(E)$. The series
-converges uniformly in $s$: by Cauchy--Schwarz,
-$\sum_{n\ge M}\abs{w_n}\sqrt{\lambda_n}\abs{e_n(s)}\le
-(\sum_{n\ge M}w_n^2)^{1/2}(\sum_{n\ge M}\lambda_ne_n(s)^2)^{1/2}
-\le(\sum_{n\ge M}w_n^2)^{1/2}C^{1/2}$.
+with $\norm{f_w}_{H_k}=\norm{P_Nw}$, where $N=\cspan\Phi(E)$.
+
+The series converges uniformly in $s$: by Cauchy--Schwarz,
+\[
+  \sum_{n\ge M}\abs{w_n}\sqrt{\lambda_n}\abs{e_n(s)}\le
+  \Bigl(\sum_{n\ge M}w_n^2\Bigr)^{1/2}
+  \Bigl(\sum_{n\ge M}\lambda_ne_n(s)^2\Bigr)^{1/2}
+  \le C^{1/2}\Bigl(\sum_{n\ge M}w_n^2\Bigr)^{1/2}\longrightarrow0 .
+\]
 
 \emph{Step 3: $N=\ell^2$.} Let $w\perp\Phi(s)$ for all $s$, that is
 $f_w=0$. Taking the $L^2(\mu)$ inner product of the uniformly convergent
@@ -1159,20 +1574,43 @@ $H_k$.
 $\R^r$.)
 \end{proof}
 
-The RKHS norm penalises
-the coefficients on eigenfunctions with small eigenvalues: a function
+\paragraph{Which functions are in $H_k$?} A function
 $\sum_na_ne_n$ is in $H_k$ when its coefficients are small compared with
 $\sqrt{\lambda_n}$, in the sense that
-$\sum_n(a_n/\sqrt{\lambda_n})^2<\infty$.
+$\sum_n(a_n/\sqrt{\lambda_n})^2<\infty$. The RKHS norm penalises
+the coefficients on eigenfunctions with small eigenvalues.
 
 Compare with $L^2(\mu)$: the series $\sum_na_ne_n$ converges in $L^2(\mu)$ if
-and only if
-$\sum_na_n^2<\infty$. If there are infinitely many $\lambda_n$, the condition
-$\sum_na_n^2/\lambda_n<\infty$ is stronger, because $\lambda_n\to0$. For
-instance $e_n$ has norm $1$ in $L^2(\mu)$ and norm
-$\lambda_n^{-1/2}$ in $H_k$: for $k=\min$ on $[0,1]$,
-$\norm{e_n}_{H_k}=\omega_n=(n-\frac12)\pi$, which grows with the
-frequency of $e_n$.
+and only if $\sum_na_n^2<\infty$. If there are infinitely many $\lambda_n$, the
+condition $\sum_na_n^2/\lambda_n<\infty$ is stronger, because $\lambda_n\to0$.
+
+\begin{example*}[The RKHS of $\min(s,t)$ in coordinates]
+\pagelabel{spectral-theorem:ex:min-rkhs}
+Let $k(s,t)=\min(s,t)$ on $[0,1]$, $\omega_n=(n-\frac12)\pi$,
+$\lambda_n=\omega_n^{-2}$ and $e_n(t)=\sqrt2\sin(\omega_nt)$.
+
+\emph{The eigenfunctions.} $e_n$ has norm $1$ in $L^2[0,1]$ and norm
+$\lambda_n^{-1/2}=\omega_n$ in $H_k$, which grows with the frequency of $e_n$.
+
+\emph{A function in $H_k$.} Let $f(s)=s=k(s,1)$. Mercer's theorem gives the
+coefficients $a_n=\lambda_ne_n(1)$, and
+\[
+  \norm f_{H_k}^2=\sum_n\frac{a_n^2}{\lambda_n}=\sum_n\lambda_ne_n(1)^2
+  =k(1,1)=1 .
+\]
+This agrees with the reproducing property,
+$\norm{k(\cdot,1)}_{H_k}^2=k(1,1)$.
+
+\emph{A function that is not in $H_k$.} Let $f=\ind$. As $\cos\omega_n=0$,
+\[
+  a_n=\int_0^1\sqrt2\sin(\omega_nt)\,dt=\frac{\sqrt2(1-\cos\omega_n)}{\omega_n}
+  =\frac{\sqrt2}{\omega_n},\qquad
+  \frac{a_n^2}{\lambda_n}=2\quad\text{for every }n .
+\]
+The sum of these numbers is infinite; so $\ind\notin H_k$, although $\ind$ is
+in $L^2[0,1]$. There is a simpler reason: every function of $H_k$ vanishes at
+$0$, because every $e_n$ does.
+\end{example*}
 
 For the kernel $\min$ the eigenvalues decay like $n^{-2}$. For the Gaussian
 kernel they decay much faster, and the functions of $H_k$ are much smoother.
@@ -1231,12 +1669,18 @@ $(8.5\,\pi)^{-2}\approx1.4\cdot10^{-3}$.
 
 \paragraph{PCA.}
 \label{spectral-theorem:par:pca}
-Let
-$x_1,\dots,x_m\in\R^d$ be centred data (that is, $\sum_ix_i=0$). In products of
-matrices a vector stands for its column. The empirical covariance matrix
+Let $x_1,\dots,x_m\in\R^d$ be centred data (that is, $\sum_ix_i=0$). Which line,
+or which subspace of a given dimension, describes the data best? In products of
+matrices a vector stands for its column.
+
+The empirical covariance matrix
 $C=\frac1m\sum_ix_ix_i^\top$ is symmetric and positive semidefinite:
-$v^\top Cv=\frac1m\sum_i(v^\top x_i)^2\ge0$, the variance of the data in
-the direction $v$ when $\norm v=1$. By the spectral theorem there is an
+\[
+  v^\top Cv=\frac1m\sum_i(v^\top x_i)^2\ge0 ,
+\]
+the variance of the data in the direction $v$ when $\norm v=1$.
+
+By the spectral theorem there is an
 orthonormal basis $u_1,\dots,u_d$ of $\R^d$ with $Cu_n=\lambda_nu_n$ and
 $\lambda_1\ge\dots\ge\lambda_d\ge0$;
 the $u_n$ are the \emph{principal directions}.
@@ -1284,44 +1728,92 @@ holds.
 \end{proof}
 
 So $u_1,\dots,u_q$ capture the largest variance, $\lambda_1+\dots+\lambda_q$.
-By Pythagoras, $\frac1m\sum_i\norm{x_i-P_Vx_i}^2=\frac1m\sum_i\norm{x_i}^2-
-\frac1m\sum_i\norm{P_Vx_i}^2$: maximising the captured variance is the
-same as minimising the mean squared distance to $V$. Therefore the first $q$
-principal directions span a
-$q$-dimensional subspace closest to the data in mean square. If
-$\lambda_q>\lambda_{q+1}$ there is no other one: equality in the proof then
-forces
-$c_n=0$ for $n>q$, that is, $V=\spn\{u_1,\dots,u_q\}$.
+This has a geometric meaning: they span the subspace that is closest to the
+data.
+On matrices it says that the truncated singular value decomposition is a best
+approximation in the Frobenius norm too.
 
-The same result can be read on the data matrix $X\in\R^{m\times d}$, whose
-$i$-th
-row contains the coordinates of $x_i$. Let $B\in\R^{m\times d}$ have rank at
-most
-$q$; its rows contain the coordinates of points $b_i$ of a subspace $V$ of
-dimension
-at most $q$, so
+\begin{proposition}[Principal components and best approximation]
+\label{spectral-theorem:prop:pca}
+Let $x_1,\dots,x_m\in\R^d$, $C=\frac1m\sum_ix_ix_i^\top$, with $u_n$ and
+$\lambda_n$ as above, and $1\le q<d$.
+\begin{enumerate}
+  \item For every subspace $V$ of $\R^d$ of dimension $q$,
+        \[
+          \frac1m\sum_i\norm{x_i-P_Vx_i}^2\ge\lambda_{q+1}+\dots+\lambda_d ,
+        \]
+        with equality for $V=\spn\{u_1,\dots,u_q\}$. If
+        $\lambda_q>\lambda_{q+1}$, equality holds only for this $V$.
+  \item Let $X\in\R^{m\times d}$ be the matrix whose $i$-th row contains the
+        coordinates of $x_i$, with singular values $\sigma_n$ (put $\sigma_n=0$
+        if there are fewer than $n$). For every $B\in\R^{m\times d}$ of rank at
+        most $q$,
+        \[
+          \norm{X-B}_{HS}^2\ge\sum_{n>q}\sigma_n^2 ,
+        \]
+        with equality for the truncated singular value decomposition of $X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By Pythagoras, $\norm{x_i-P_Vx_i}^2=\norm{x_i}^2-\norm{P_Vx_i}^2$. Let
+$v_1,\dots,v_q$ be an orthonormal basis of $V$. As
+$\frac1m\sum_i\norm{x_i}^2=\tr C=\lambda_1+\dots+\lambda_d$,
 \[
-  \norm{X-B}_{HS}^2=\sum_i\norm{x_i-b_i}^2\ge\sum_i\norm{x_i-P_Vx_i}^2 .
+  \frac1m\sum_i\norm{x_i-P_Vx_i}^2
+  =\sum_{n\le d}\lambda_n-\sum_{j\le q}v_j^\top Cv_j .
 \]
-The smallest value is obtained for $V=\spn\{u_1,\dots,u_q\}$ and $b_i=P_Vx_i$.
-As
-$X^\top X=mC$, the $u_n$ with $\lambda_n>0$ are the vectors $v_n$ of a singular
-value
-decomposition $X=\sum_n\sigma_nw_nu_n^\top$, and this $B$ is the truncated sum
-$X\sum_{n\le q}u_nu_n^\top=\sum_{n\le q}\sigma_nw_nu_n^\top$. So the truncation
-is a
-best approximation of rank at most $q$ in the Frobenius norm too.
+By \cref{spectral-theorem:prop:ky-fan} the last sum is at most
+$\lambda_1+\dots+\lambda_q$, with equality for $v_j=u_j$. This gives the
+inequality and the case of equality.
 
-\emph{With numbers.} For the four points $(2,1)$, $(-2,-1)$, $(1,2)$,
+\emph{Uniqueness.} Let $\lambda_q>\lambda_{q+1}$ and let $V$ give equality. In
+the notation of the proof of \cref{spectral-theorem:prop:ky-fan}, with
+$c_n=\norm{P_Vu_n}^2$ and $\sum_nc_n=q$, equality means
+\[
+  0=\sum_{n\le q}\lambda_n-\sum_n\lambda_nc_n
+  =\sum_{n\le q}(\lambda_n-\lambda_q)(1-c_n)+\sum_{n>q}(\lambda_q-\lambda_n)c_n
+  .
+\]
+All the terms on the right are non-negative, so they are $0$. For $n>q$,
+$\lambda_q-\lambda_n>0$; hence $c_n=0$, that is, $u_n\perp V$. So
+$V\subseteq\{u_{q+1},\dots,u_d\}^\perp=\spn\{u_1,\dots,u_q\}$, and the two
+subspaces are equal, because both have dimension $q$.
+
+(ii) The rows of $B$ contain the coordinates of points $b_i$ of a subspace of
+dimension at most $q$; let $V$ be a subspace of dimension $q$ that contains it.
+As $P_Vx_i$ is the point of $V$ closest to $x_i$, (i) gives
+\[
+  \norm{X-B}_{HS}^2=\sum_i\norm{x_i-b_i}^2\ge\sum_i\norm{x_i-P_Vx_i}^2
+  \ge m\sum_{n>q}\lambda_n .
+\]
+Moreover $X^\top X=\sum_ix_ix_i^\top=mC$. So the numbers $m\lambda_n$ are the
+squares $\sigma_n^2$, and the inequality is proved.
+
+\emph{Equality.} The $u_n$ with $\lambda_n>0$ are the vectors $v_n$ of a
+singular
+value decomposition $X=\sum_n\sigma_nw_nu_n^\top$. Its truncation
+$X_q=\sum_{n\le q}\sigma_nw_nu_n^\top$ has rank at most $q$, and by
+\cref{spectral-theorem:lem:hs}~(iii)
+$\norm{X-X_q}_{HS}^2=\sum_{n>q}\sigma_n^2$.
+\end{proof}
+
+\begin{example*}[PCA of four points]
+\pagelabel{spectral-theorem:ex:pca-numbers}
+For the four points $(2,1)$, $(-2,-1)$, $(1,2)$,
 $(-1,-2)$ of $\R^2$ (their sum is $0$),
 \[
   C=\frac14\begin{bmatrix}4+4+1+1&2+2+2+2\\2+2+2+2&1+1+4+4\end{bmatrix}
   =\begin{bmatrix}2.5&2\\2&2.5\end{bmatrix},
 \]
 with eigenvalues $\lambda_1=4.5$ for $u_1=\frac1{\sqrt2}(1,1)$ and
-$\lambda_2=0.5$ for $u_2=\frac1{\sqrt2}(1,-1)$. The total variance is
-$\lambda_1+\lambda_2=5=\frac14\sum_i\norm{x_i}^2$; the first principal
-direction captures $4.5/5=90\%$ of it, and the mean squared distance of
+$\lambda_2=0.5$ for $u_2=\frac1{\sqrt2}(1,-1)$.
+
+The total variance is
+$\lambda_1+\lambda_2=5=\frac14\sum_i\norm{x_i}^2$. The first principal
+direction captures $4.5/5=90\%$ of it.
+
+The mean squared distance of
 the points to the line $\R u_1$ is $\lambda_2=0.5$: each point is at
 distance $\frac1{\sqrt2}$ from the line
 (\cref{spectral-theorem:fig:pca}).
@@ -1357,20 +1849,32 @@ $\lambda_2=0.5$, while the mean square of the projections is
 $\lambda_1=4.5$.}
 \label{spectral-theorem:fig:pca}
 \end{minipage}\par\medskip
+\end{example*}
 
-\paragraph{Kernel PCA.} Let $k$ be a positive definite kernel on a set $E$, with
+\paragraph{Kernel PCA.} PCA finds only directions in $\R^d$, that is, linear
+functions of the data. To find nonlinear ones, apply PCA to the features of the
+points in an RKHS.
+
+Let $k$ be a positive definite kernel on a set $E$, with
 RKHS $H$, and $x_1,\dots,x_m\in E$. Replace the point $x_i$ by its feature
 $k_{x_i}=k(x_i,\cdot)\in H$, and the covariance matrix by the operator
 \[
   Cf=\frac1m\sum_i\inner f{k_{x_i}}k_{x_i}=\frac1m\sum_if(x_i)k_{x_i},
   \qquad f\in H
 \]
-(the second form by the reproducing property). $C$ is the covariance operator
-of the
+(the second form by the reproducing property).
+
+\emph{Centring.} $C$ is the covariance operator of the
 features when they are centred, $\sum_ik_{x_i}=0$. Otherwise one first subtracts
-their mean from the features; the Gram matrix $K$ is then replaced by $PKP$,
-where
-$P=I-\frac1m[1]_{i,j}$.
+their mean: the centred features are
+$k_{x_i}-\frac1m\sum_jk_{x_j}=\sum_jP_{ij}k_{x_j}$, where
+$P=I-\frac1m[1]_{i,j}$ is a symmetric matrix. The Gram matrix
+$K=[k(x_i,x_j)]_{i,j}$ of the features is then replaced by the Gram matrix of
+the
+centred features, $PKP^\top=PKP$.
+
+The operator $C$ acts on a space that may have infinite dimension. The next
+result reduces its eigenvectors to those of an $m\times m$ matrix.
 
 \begin{proposition}[Kernel PCA]
 \label{spectral-theorem:prop:kernel-pca}
@@ -1408,8 +1912,77 @@ corresponding nonlinear principal component of a new point $x$ is
 $f(x)=\sum_j\alpha_jk(x_j,x)$. Everything is computed from the kernel: the Gram
 matrix for $\alpha$, and the numbers $k(x_j,x)$ for a new point.
 
+\begin{example*}[Kernel PCA of three numbers]
+\pagelabel{spectral-theorem:ex:kpca-numbers}
+Let $E=\R$, $k(x,y)=xy+x^2y^2=\inner{\Phi(x)}{\Phi(y)}$ with
+$\Phi(x)=(x,x^2)$, and take the data $x_1=-1$, $x_2=0$, $x_3=1$. The features
+correspond to the points $(-1,1)$, $(0,0)$, $(1,1)$ of a parabola, with mean
+$(0,\frac23)$.
+
+\emph{The Gram matrices.} As $k(-1,-1)=k(1,1)=2$ and the other values are $0$,
+\[
+  K=\begin{bmatrix}2&0&0\\0&0&0\\0&0&2\end{bmatrix},\qquad
+  PKP=\frac19\begin{bmatrix}10&-2&-8\\-2&4&-2\\-8&-2&10\end{bmatrix} .
+\]
+For instance, the first centred feature is $(-1,\frac13)$, of squared norm
+$1+\frac19=\frac{10}9$.
+
+\emph{The eigenvectors.} $PKP$ maps $(-1,0,1)$ to $2\,(-1,0,1)$ and $(1,-2,1)$
+to
+$\frac23(1,-2,1)$; the third eigenvalue is $0$, for $(1,1,1)$. With $m=3$, the
+eigenvalues of the covariance operator are $\lambda=\frac23$ and
+$\lambda=\frac29$.
+
+\emph{The components.} In both cases $\sum_j\alpha_j=0$; so the mean of the
+features drops out of $\sum_j\alpha_j\bigl(k_{x_j}-\frac13\sum_ik_{x_i}\bigr)
+=\sum_j\alpha_jk_{x_j}$. For $\alpha=(-1,0,1)$ this is the function
+\[
+  f(x)=-k(-1,x)+k(1,x)=-(-x+x^2)+(x+x^2)=2x ,
+\]
+and for $\alpha=(1,-2,1)$ it is
+\[
+  f(x)=k(-1,x)-2k(0,x)+k(1,x)=(-x+x^2)-0+(x+x^2)=2x^2 .
+\]
+
+\begin{keeptogether}
+Up to a factor, the first component of a point $x$ is $x$ and the second one is
+$x^2$, a nonlinear function. The variances of the numbers $x_i$ and $x_i^2$ are
+$\frac23$ and $\frac29$, the eigenvalues found above
+(\cref{spectral-theorem:fig:kpca}).
+
+\medskip
+\centering
+\begin{tikzpicture}[scale=1.7, >=Stealth]
+  \draw[->, gray] (-1.7,0) -- (1.9,0) node[right, font=\small, text=black]
+    {$x$};
+  \draw[->, gray] (0,-0.25) -- (0,1.95) node[above, font=\small, text=black]
+    {$x^2$};
+  \draw[bookaccent, thick, domain=-1.33:1.33, samples=60]
+    plot (\x,{\x*\x});
+  \draw[bookexample, thick] (-1.5,0.6667) -- (1.5,0.6667);
+  \draw[->, very thick] (0,0.6667) -- (0.8165,0.6667);
+  \draw[->, very thick] (0,0.6667) -- (0,1.1381);
+  \foreach \x/\y in {-1/1, 0/0, 1/1}{\fill (\x,\y) circle (1.3pt);}
+  \node[left, font=\small] at (-1.05,1.0) {$\Phi(-1)$};
+  \node[below right, font=\small] at (0.02,0) {$\Phi(0)$};
+  \node[right, font=\small] at (1.05,1.0) {$\Phi(1)$};
+  \fill[bookpitfall] (0,0.6667) circle (1.3pt);
+  \node[below left=-1pt, font=\small, text=bookpitfall] at (0,0.65)
+    {mean};
+\end{tikzpicture}
+\captionof{figure}{Kernel PCA of the numbers $-1,0,1$ for the kernel
+$k(x,y)=xy+x^2y^2$ is PCA of their features $\Phi(x)=(x,x^2)$ (black dots) on a
+parabola (blue). The features vary most along the horizontal line (orange)
+through their mean (red). The arrows are the two principal directions, with the
+lengths $\sqrt{2/3}\approx0.816$ and $\sqrt{2/9}\approx0.471$ of the standard
+deviations.}
+\label{spectral-theorem:fig:kpca}
+\end{keeptogether}
+\end{example*}
+
 \paragraph{Karhunen--Loève.} Mercer's theorem also diagonalises random
-functions.
+functions. Can a random function $t\mapsto X_t$ be written as a series of fixed
+functions with random coefficients, and with coefficients that are uncorrelated?
 The role of the covariance matrix is played by a covariance kernel.
 
 \begin{theorem}[Karhunen--Loève expansion]
@@ -1425,9 +1998,8 @@ theorem ($e_n$ continuous), the random variables
 \[
   \xi_n=\lambda_n^{-1/2}\int_EX_te_n(t)\,d\mu(t)
 \]
-are defined almost surely and belong to $L^2(\Omega)$, with $\mathbb
-E[\xi_n]=0$ and
-$\mathbb E[\xi_n\xi_m]=\delta_{nm}$, and
+are defined almost surely and belong to $L^2(\Omega)$, with
+$\mathbb E[\xi_n]=0$ and $\mathbb E[\xi_n\xi_m]=\delta_{nm}$, and
 \[
   X_t=\sum_n\sqrt{\lambda_n}\,\xi_ne_n(t) ,
 \]
@@ -1454,10 +2026,13 @@ $\omega$, and $\mathbb E[\xi_n^2]\le b_n^2/\lambda_n<\infty$.
 theorem
 applies: by Cauchy--Schwarz in $L^2(\Omega)$, the integrals of the absolute
 values
-are at most $b_n$, $k(t,t)^{1/2}b_n$ and $(\mathbb E[\xi_n^2])^{1/2}b_m$. First,
-$\mathbb E[\xi_n]=\lambda_n^{-1/2}\int_E\mathbb E[X_t]e_n(t)\,d\mu(t)=0$. Next,
-with
-the eigenvalue equation $\int_Ek(t,s)e_n(s)\,d\mu(s)=\lambda_ne_n(t)$,
+are at most $b_n$, $k(t,t)^{1/2}b_n$ and $(\mathbb E[\xi_n^2])^{1/2}b_m$.
+
+First,
+$\mathbb E[\xi_n]=\lambda_n^{-1/2}\int_E\mathbb E[X_t]e_n(t)\,d\mu(t)=0$.
+
+Next, with the eigenvalue equation
+$\int_Ek(t,s)e_n(s)\,d\mu(s)=\lambda_ne_n(t)$,
 \begin{align*}
   \mathbb E[X_t\xi_n]&=\lambda_n^{-1/2}\int_Ek(t,s)e_n(s)\,d\mu(s)
   =\sqrt{\lambda_n}\,e_n(t),\\
@@ -1476,33 +2051,62 @@ formulas,
 uniformly in $t$, by Mercer's theorem (\cref{spectral-theorem:thm:mercer}).
 \end{proof}
 
-A random function is thus a series of fixed
-functions $e_n$ with uncorrelated random coefficients $\sqrt{\lambda_n}\xi_n$,
-whose
-variances $\lambda_n$ decrease. Truncating the series is
-the infinite-dimensional analogue of keeping the first
-principal components.
+A random function is thus a series of fixed functions $e_n$ with uncorrelated
+random coefficients $\sqrt{\lambda_n}\,\xi_n$, whose variances $\lambda_n$
+decrease. Truncating the series is the infinite-dimensional analogue of keeping
+the first principal components. Integrating Step~4 over $E$, the mean error of
+the truncation is the sum of the neglected eigenvalues:
+\[
+  \int_E\mathbb E\Bigl[\Bigl(X_t-\sum_{n\le N}\sqrt{\lambda_n}\,\xi_ne_n(t)
+  \Bigr)^2\Bigr]d\mu(t)=\sum_{n>N}\lambda_n .
+\]
 
-For a Gaussian process the $\xi_n$ are jointly
+\emph{The simplest case.} Let $X_t=\xi t$ on $[0,1]$, where $\xi$ is one random
+variable with mean $0$ and variance $1$: a line with a random slope. Then
+$k(s,t)=\mathbb E[\xi^2]st=st$, with the single eigenvalue $\lambda_1=\frac13$
+and
+$e_1(t)=\sqrt3\,t$. The expansion has one term, $\sqrt{\lambda_1}\,\xi_1e_1(t)
+=\xi_1t$, with $\xi_1=\xi$.
+
+\emph{Gaussian processes.} For a Gaussian process the $\xi_n$ are jointly
 Gaussian (as $L^2$ limits of linear combinations of the $X_t$) and
 uncorrelated, hence independent standard Gaussians (quoted: Suzuki,
 Section~6.4, after Proposition~68).
 
-\emph{Brownian motion} on $[0,1]$ has covariance
-$k(s,t)=\min(s,t)$, for which $e_n(t)=\sqrt2\sin((n-\frac12)\pi t)$ and
-$\lambda_n=((n-\frac12)\pi)^{-2}$.
+\begin{example*}[Brownian motion]
+\pagelabel{spectral-theorem:ex:brownian-check}
+Brownian motion on $[0,1]$ has the covariance $k(s,t)=\min(s,t)$, for which
+\[
+  e_n(t)=\sqrt2\sin(\omega_nt),\qquad\lambda_n=\frac1{\omega_n^2},\qquad
+  \omega_n=\Bigl(n-\frac12\Bigr)\pi .
+\]
+\emph{Check of the eigenvalue equation.} Let $\omega=\omega_n$, so
+that $\cos\omega=0$. We split the integral at $t=s$:
+\[
+  \int_0^1\min(s,t)\sin\omega t\,dt=\int_0^st\sin\omega t\,dt
+  +s\int_s^1\sin\omega t\,dt .
+\]
+Integration by parts gives the first integral, and $\cos\omega=0$ simplifies the
+second one:
+\begin{align*}
+  \int_0^st\sin\omega t\,dt&=-\frac{s\cos\omega s}\omega
+  +\frac{\sin\omega s}{\omega^2},\\
+  s\int_s^1\sin\omega t\,dt&=\frac{s(\cos\omega s-\cos\omega)}\omega
+  =\frac{s\cos\omega s}\omega .
+\end{align*}
+The terms with $\cos\omega s$ cancel in the sum; hence
+$\int_0^1\min(s,t)\sin\omega t\,dt=\omega^{-2}\sin\omega s$.
 
-To check this, with $\omega=(n-\frac12)\pi$, so
-that $\cos\omega=0$, split
-$\int_0^1\min(s,t)\sin\omega t\,dt=\int_0^st\sin\omega t\,dt
-+s\int_s^1\sin\omega t\,dt$. Integration by parts gives
-$\int_0^st\sin\omega t\,dt=-\frac{s\cos\omega s}\omega+\frac{\sin\omega s}
-{\omega^2}$, and $s\int_s^1\sin\omega t\,dt=\frac{s(\cos\omega s-
-\cos\omega)}\omega=\frac{s\cos\omega s}\omega$. The sum is
-$\int_0^1\min(s,t)\sin\omega t\,dt=\omega^{-2}\sin\omega s$; and
+\emph{Check of the norm.}
 $\int_0^12\sin^2\omega t\,dt=1-\frac{\sin2\omega}{2\omega}=1$, because
-$\sin2\omega=\sin((2n-1)\pi)=0$. That there are
-no other eigenvalues is \cref{spectral-theorem:exr:brownian}.
+$\sin2\omega=\sin((2n-1)\pi)=0$.
+
+That there are no other eigenvalues is \cref{spectral-theorem:exr:brownian}.
+
+\emph{The error.} As $\sum_n\lambda_n=\frac12$, the mean error
+$\sum_{n>N}\lambda_n$ of the truncation is $0.095$ for $N=1$, $0.020$ for $N=5$
+and $0.005$ for $N=20$.
+\end{example*}
 
 \figureintro{\Cref{spectral-theorem:fig:brownian} shows the first three
 eigenfunctions,
@@ -1553,7 +2157,9 @@ theorem applied to an empirical covariance operator.
 By the Eckart--Young theorem no matrix of rank $n$ is closer to a given matrix,
 in
 operator norm, than its truncated singular value decomposition. Latent semantic
-analysis uses this truncation for a matrix of word counts. Matrix completion
+analysis uses this truncation for a matrix of word counts.
+
+Matrix completion
 and the
 low-rank adaptation of large models also look for matrices of low rank, but they
 find them by optimisation, not by truncation.
@@ -1568,7 +2174,9 @@ obtained by
 multiplying the component of the data on the $n$-th eigenvector by the ``filter
 factor'' $\kappa_n/(\kappa_n+\lambda)$
 (\cref{spectral-theorem:exr:filters}): components with
-eigenvalue much smaller than $\lambda$ are suppressed. The sum
+eigenvalue much smaller than $\lambda$ are suppressed.
+
+The sum
 $\sum_n\kappa_n/(\kappa_n+\lambda)$ of these factors is called the
 \emph{effective
 dimension}; it enters the error bounds for this method.
@@ -1635,13 +2243,17 @@ Find the eigenvalues and eigenfunctions of the operator with kernel
 $\min(s,t)$ on $L^2[0,1]$, by showing that an eigenfunction satisfies
 $\lambda f''=-f$, $f(0)=0$, $f'(1)=0$. Deduce from Mercer's theorem that
 $\sum_{n\ge1}\frac8{(2n-1)^2\pi^2}=1$.
+\hint{write the operator as $\int_0^stf(t)\,dt+s\int_s^1f(t)\,dt$ and
+differentiate twice. For the sum, take $s=t=1$.}
 \end{exercise}
 
 \begin{exercise}[Singular values of the Volterra operator]
 \label{spectral-theorem:exr:volterra}
 Show that $VV^*$ on $L^2[0,1]$ is the integral operator with kernel
 $\min(s,t)$, and deduce the singular values of $V$ and its norm on
-$L^2[0,1]$.
+$L^2[0,1]$. Find also the singular vectors.
+\hint{$(V^*g)(t)=\int_t^1g(u)\,du$; exchange the integrals. The operators $VV^*$
+and $V^*V$ have the same non-zero eigenvalues.}
 \end{exercise}
 
 \begin{exercise}[Filter factors]
@@ -1653,6 +2265,9 @@ $x_\alpha=\sum_n\frac{\sigma_n}{\sigma_n^2+\alpha}\inner y{w_n}v_n$,
 compare with
 the truncated SVD solution $\sum_{n\le N}\sigma_n^{-1}\inner y{w_n}v_n$, and
 interpret for kernel ridge regression.
+\hint{how does $T^*T+\alpha I$ act on $v_n$, and on the vectors orthogonal to
+all
+the $v_n$?}
 \end{exercise}
 
 \begin{exercise}[Kernel PCA]
@@ -1663,6 +2278,8 @@ $\alpha_i=\frac1{m\lambda}f(x_i)$. Show that
 $f=\sum_j\alpha_jk_{x_j}$, $K\alpha=m\lambda\alpha$ and $\alpha\ne0$. Show also
 that
 the matrix $K$ is not invertible when the features are centred.
+\hint{divide $Cf=\lambda f$ by $\lambda$, then evaluate at $x_i$. For the last
+question, apply $K$ to $(1,\dots,1)$.}
 \end{exercise}
 
 \begin{exercise}[A self-adjoint operator without eigenvalues]
@@ -1670,4 +2287,6 @@ the matrix $K$ is not invertible when the features are centred.
 Show that $(Mf)(t)=tf(t)$ on $L^2[0,1]$ is self-adjoint, positive, has no
 eigenvalues, and has spectrum $[0,1]$. Why does this not contradict the
 spectral theorem?
+\hint{for $\lambda\in[0,1]$, apply $M-\lambda$ to normalised indicators of small
+intervals around $\lambda$.}
 \end{exercise}

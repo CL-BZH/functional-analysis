@@ -81,9 +81,12 @@ not be the only one.
 For centred data $x_1,\dots,x_m\in\R^d$, the covariance $C=\frac1m\sum_i
 x_ix_i^\top=\sum_n\lambda_nu_nu_n^\top$ with orthonormal eigenvectors $u_n$
 and eigenvalues $\lambda_1\ge\lambda_2\ge\cdots$ (spectral theorem). The first
-$q$ eigenvectors capture the most variance, $\lambda_1+\dots+\lambda_q$, and
-span a $q$-dimensional subspace closest to the data in mean square
-(\bk{spectral-theorem:prop:ky-fan}). Kernel
+$q$ eigenvectors capture the most variance, $\lambda_1+\dots+\lambda_q$
+(\bk{spectral-theorem:prop:ky-fan}), and
+span a $q$-dimensional subspace closest to the data in mean square, with the
+error $\lambda_{q+1}+\dots+\lambda_d$ (\bk{spectral-theorem:prop:pca}).
+
+Kernel
 PCA, for points $x_i$ of a set $E$, replaces $x_i$ by $k_{x_i}=k(x_i,\cdot)$
 in an RKHS $H$ on $E$ with kernel $k$, assuming the features centred: the
 covariance operator $Cf=\frac1m\sum_if(x_i)k_{x_i}$ on $H$ is positive of
@@ -178,8 +181,11 @@ $\sqrt{\lambda_n}e_n$ (\bk{spectral-theorem:cor:mercer-rkhs}).
         $s=t=1$, $\sum_{n\ge1}\frac8{(2n-1)^2\pi^2}=1$ (\stars{3}).
   \item \exr{spectral-theorem:exr:volterra}: for the Volterra operator
         $(Vf)(s)=\int_0^sf$ on $L^2[0,1]$, $VV^*$ has kernel $\min(s,t)$;
-        so the singular values of $V$ are $\frac2{(2n-1)\pi}$, $n\ge1$, and
-        $\norm V=\frac2\pi$ (\stars{2}).
+        so the singular values of $V$ are $\sigma_n=\frac2{(2n-1)\pi}$, $n\ge1$,
+        and
+        $\norm V=\frac2\pi$; the singular vectors are
+        $v_n(t)=\sqrt2\cos(t/\sigma_n)$ and $w_n(s)=\sqrt2\sin(s/\sigma_n)$
+        (\stars{2}).
   \item \exr{spectral-theorem:exr:filters}: for $T$ compact between
         Hilbert spaces with singular value decomposition
         $(\sigma_n,v_n,w_n)$ and $\alpha>0$, the minimiser of

@@ -4,83 +4,162 @@ Theorem for Compact Self-adjoint Operators}
 
 % ---------------------------------------------------------------------
 \solution{spectral-theorem:exr:brownian}
-Write $(Kf)(s)=\int_0^1\min(s,t)f(t)\,dt=\int_0^stf(t)\,dt+s\int_s^1f(t)\,dt$.
-For $f\in L^2$ both terms are absolutely continuous, and differentiating,
+Let $K$ be the integral operator with kernel $\min(s,t)$. As $\min(s,t)=t$ for
+$t\le s$ and $=s$ for $t\ge s$,
 \[
-  (Kf)'(s)=sf(s)+\int_s^1f(t)\,dt-sf(s)=\int_s^1f(t)\,dt
+  (Kf)(s)=\int_0^1\min(s,t)f(t)\,dt=\int_0^stf(t)\,dt+s\int_s^1f(t)\,dt .
 \]
-almost everywhere. So $Kf$ is the integral of the continuous function
-$s\mapsto\int_s^1f$, hence $\Cont^1$ with this derivative everywhere;
-$(Kf)'$ is again absolutely continuous, with $(Kf)''=-f$ almost
-everywhere, and $(Kf)(0)=0$, $(Kf)'(1)=0$. If $Kf=\lambda f$ with
-$\lambda\ne0$, then $f=Kf/\lambda$ is
-continuous, hence $Kf$ is $\Cont^2$, and $\lambda f''=-f$, $f(0)=0$, $f'(1)=0$.
-($\lambda=0$ is not an eigenvalue: $Kf=0$ gives $f=-(Kf)''=0$.) The operator
-$K$ is positive: since
-$\min(s,t)=\int_0^1\ind_{u\le s}\ind_{u\le t}\,du$, Fubini gives
-$\inner{Kf}f=\int_0^1\bigl|\int_u^1f(t)\,dt\bigr|^2du\ge0$. So
-$\lambda=\inner{Kf}f/\norm f^2>0$; write $\lambda=\omega^{-2}$ with
-$\omega>0$. The solutions of $f''=-\omega^2f$ are
-$c\sin(\omega s)+d\cos(\omega s)$, and $f(0)=0$ gives $d=0$. Then
-$f(s)=c\sin(\omega s)$ with $c\ne0$, and $f'(1)=c\omega\cos\omega=0$ forces
-$\omega=(n-\frac12)\pi$, $n\ge1$. Conversely these functions are eigenfunctions,
-by the same computation read backwards (if $f''=-\omega^2f$, $f(0)=0$,
-$f'(1)=0$, then $g=Kf-\omega^{-2}f$ satisfies $g''=0$, $g(0)=0$, $g'(1)=0$, so
-$g=0$). Normalised, $e_n(s)=\sqrt2\sin((n-\frac12)\pi s)$, with
-$\lambda_n=((n-\frac12)\pi)^{-2}$. By Mercer's theorem at $s=t=1$,
+\emph{Step 1: two derivatives of $Kf$.} For $f\in L^2[0,1]$ both terms are
+absolutely continuous, and almost everywhere
 \[
-  1=\min(1,1)=\sum_n\lambda_ne_n(1)^2=\sum_{n\ge1}\frac{2}{(n-\frac12)^2\pi^2}
-  =\sum_{n\ge1}\frac8{(2n-1)^2\pi^2},
+  (Kf)'(s)=sf(s)+\int_s^1f(t)\,dt-sf(s)=\int_s^1f(t)\,dt .
 \]
-since $\sin^2((n-\frac12)\pi)=1$.
+So $Kf$ is the integral of the continuous function
+$s\mapsto\int_s^1f(t)\,dt$; hence $Kf$ is $\Cont^1$, with this derivative
+everywhere. The function $(Kf)'$ is again absolutely continuous, and
+\[
+  (Kf)''=-f\quad\text{almost everywhere},\qquad (Kf)(0)=0,\qquad (Kf)'(1)=0 .
+\]
+\emph{Step 2: $0$ is not an eigenvalue.} If $Kf=0$, then $f=-(Kf)''=0$ almost
+everywhere.
+
+\emph{Step 3: the differential equation.} Let $Kf=\lambda f$ with $\lambda\ne0$
+and $f\ne0$. Then $f=Kf/\lambda$ is continuous, so $(Kf)''=-f$ is continuous and
+$Kf$ is $\Cont^2$; hence $f$ is $\Cont^2$ too, and Step~1 gives
+\[
+  \lambda f''=-f,\qquad f(0)=0,\qquad f'(1)=0 .
+\]
+\emph{Step 4: the eigenvalues are positive.} Since
+$\min(s,t)=\int_0^1\ind_{u\le s}\ind_{u\le t}\,du$, Fubini's theorem gives
+\[
+  \inner{Kf}f=\int_0^1\Bigl|\int_u^1f(t)\,dt\Bigr|^2du\ge0 .
+\]
+So $\lambda=\inner{Kf}f/\norm f^2\ge0$, and $\lambda\ne0$; hence $\lambda>0$,
+and
+we write $\lambda=\omega^{-2}$ with $\omega>0$.
+
+\emph{Step 5: the solutions.} The solutions of $f''=-\omega^2f$ are
+$f(s)=c\sin(\omega s)+d\cos(\omega s)$. The condition $f(0)=0$ gives $d=0$. Then
+$c\ne0$, and $f'(1)=c\,\omega\cos\omega=0$ forces $\cos\omega=0$, that is,
+$\omega=(n-\frac12)\pi$ with $n\ge1$.
+
+\emph{Step 6: they are eigenfunctions.} Let $f(s)=\sin(\omega s)$ with
+$\omega=(n-\frac12)\pi$. Then $f''=-\omega^2f$, $f(0)=0$ and $f'(1)=0$. The
+function $h=Kf-\omega^{-2}f$ satisfies
+\[
+  h''=-f+f=0,\qquad h(0)=0,\qquad h'(1)=0 .
+\]
+So $h$ is affine, $h'$ is constant and equal to $h'(1)=0$, and $h=h(0)=0$: thus
+$Kf=\omega^{-2}f$.
+
+\emph{Conclusion.} The eigenvalues and the normalised eigenfunctions are
+\[
+  \lambda_n=\frac1{(n-\frac12)^2\pi^2},\qquad
+  e_n(s)=\sqrt2\sin\bigl((n-\tfrac12)\pi s\bigr),\qquad n\ge1 ,
+\]
+since $\int_0^12\sin^2(\omega s)\,ds=1-\frac{\sin2\omega}{2\omega}=1$ for these
+$\omega$.
+
+\emph{The sum.} $\sin^2((n-\frac12)\pi)=1$, so $e_n(1)^2=2$. By Mercer's theorem
+(Theorem~\ref*{book-spectral-theorem:thm:mercer}) at $s=t=1$,
+\[
+  1=\min(1,1)=\sum_{n\ge1}\lambda_ne_n(1)^2
+  =\sum_{n\ge1}\frac{2}{(n-\frac12)^2\pi^2}
+  =\sum_{n\ge1}\frac8{(2n-1)^2\pi^2} .
+\]
 
 % ---------------------------------------------------------------------
 \solution{spectral-theorem:exr:volterra}
-By Example~\ref*{book-hilbert-operators:ex:adjoints}~(d),
-$(V^*g)(t)=\int_t^1g$, so
-by Fubini
+\emph{Step 1: the kernel of $VV^*$.} The operator
+$(Vf)(s)=\int_0^sf(t)\,dt$ has the kernel $\ind_{t\le s}$; so
+$(V^*g)(t)=\int_t^1g(u)\,du$
+(Example~\ref*{book-hilbert-operators:ex:adjoints}~(d)). By Fubini's theorem
 \[
-  (VV^*g)(s)=\int_0^s\int_t^1g(u)\,du\,dt=\int_0^1g(u)\Bigl(\int_0^{\min(s,u)}dt
-  \Bigr)du=\int_0^1\min(s,u)g(u)\,du .
+  (VV^*g)(s)=\int_0^s\int_t^1g(u)\,du\,dt=\int_0^1g(u)
+  \Bigl(\int_0^{\min(s,u)}dt\Bigr)du=\int_0^1\min(s,u)g(u)\,du .
 \]
-$V$ is compact, being a Hilbert--Schmidt integral operator with kernel
-$\ind_{t\le s}$ (Theorem~\ref*{book-spectral-theorem:thm:integral}). The
-non-zero eigenvalues of $VV^*$ and $V^*V$ coincide, with the same
-multiplicities: if $VV^*x=\lambda x$ with $\lambda\ne0$, then
-$V^*V(V^*x)=\lambda V^*x$, and $V^*x\ne0$ unless $x=\lambda^{-1}VV^*x=0$;
-so $x\mapsto V^*x$ maps $\Ker(\lambda-VV^*)$ injectively into
-$\Ker(\lambda-V^*V)$, and in the same way $x\mapsto Vx$ maps
-$\Ker(\lambda-V^*V)$ injectively into $\Ker(\lambda-VV^*)$; hence the two
-(finite) dimensions are equal. So the singular values of $V$ are the
-square roots of the eigenvalues of
-Exercise~\ref*{book-spectral-theorem:exr:brownian}:
-$\sigma_n=\frac1{(n-\frac12)\pi}=\frac2{(2n-1)\pi}$, and $\norm V=\sigma_1=
-\frac2\pi$ on $L^2[0,1]$ (compare $\norm V=1$ on $\Cont[0,1]$).
+In the middle step, for a fixed $u$ the variable $t$ satisfies $t\le s$ and
+$t\le u$.
+
+\emph{Step 2: $V$ is compact,} because $V$ is a Hilbert--Schmidt integral
+operator with the square-integrable kernel $\ind_{t\le s}$
+(Theorem~\ref*{book-spectral-theorem:thm:integral}). So $V$ has a singular value
+decomposition, and the squares of its singular values are the non-zero
+eigenvalues of $V^*V$.
+
+\emph{Step 3: $VV^*$ and $V^*V$ have the same non-zero eigenvalues, with the
+same
+multiplicities.} Let $VV^*x=\lambda x$ with $\lambda\ne0$. Then
+\[
+  V^*V(V^*x)=V^*(VV^*x)=\lambda V^*x .
+\]
+If $V^*x=0$, then $x=\lambda^{-1}VV^*x=0$. So $x\mapsto V^*x$ maps
+$\Ker(\lambda-VV^*)$ injectively into $\Ker(\lambda-V^*V)$.
+
+Exchanging $V$ and $V^*$ in this computation, $x\mapsto Vx$ maps
+$\Ker(\lambda-V^*V)$ injectively into $\Ker(\lambda-VV^*)$. Hence the two
+dimensions, which are finite, are equal.
+
+\emph{Step 4: the singular values.} By Step~1 the eigenvalues of $VV^*$ are
+those
+of Exercise~\ref*{book-spectral-theorem:exr:brownian},
+$\lambda_n=\omega_n^{-2}$ with $\omega_n=(n-\frac12)\pi$. Therefore
+\[
+  \sigma_n=\frac1{\omega_n}=\frac2{(2n-1)\pi},\qquad
+  \norm V=\sigma_1=\frac2\pi\approx0.637\quad\text{on }L^2[0,1]
+\]
+(compare $\norm V=1$ on $\Cont[0,1]$).
+
+\emph{Step 5: the singular vectors.} The $w_n$ are eigenvectors of $VV^*$: we
+take $w_n(s)=\sqrt2\sin(\omega_ns)$, from
+Exercise~\ref*{book-spectral-theorem:exr:brownian}. Then $v_n=V^*w_n/\sigma_n$,
+and, as $\cos\omega_n=0$,
+\[
+  v_n(t)=\omega_n\int_t^1\sqrt2\sin(\omega_nu)\,du
+  =\sqrt2\,(\cos\omega_nt-\cos\omega_n)=\sqrt2\cos(\omega_nt) .
+\]
+Check: $(Vv_n)(s)=\int_0^s\sqrt2\cos(\omega_nt)\,dt
+=\frac{\sqrt2\sin(\omega_ns)}{\omega_n}=\sigma_nw_n(s)$.
 
 % ---------------------------------------------------------------------
 \solution{spectral-theorem:exr:filters}
-$T^*y=\sum_n\sigma_n\inner y{w_n}v_n$, and
-$T^*T+\alpha I$ acts as multiplication
-by $\sigma_n^2+\alpha$ on $v_n$ and by $\alpha$ on $\Ker T=\{v_n\}^\perp$. As
+\emph{The Tikhonov solution.} By
+Proposition~\ref*{book-hilbert-operators:prop:tikhonov},
+$x_\alpha=(T^*T+\alpha I)^{-1}T^*y$. The singular value decomposition gives
+$T^*y=\sum_n\sigma_n\inner y{w_n}v_n$. The operator $T^*T+\alpha I$ multiplies
+$v_n$ by $\sigma_n^2+\alpha$ (and the vectors of $\Ker T=\{v_n\}^\perp$ by
+$\alpha$); so its inverse divides $v_n$ by $\sigma_n^2+\alpha$. As
 $T^*y\in\cspan\{v_n\}$,
 \[
-  x_\alpha=(T^*T+\alpha I)^{-1}T^*y=\sum_n\frac{\sigma_n}{\sigma_n^2+\alpha}
-  \inner
-  y{w_n}v_n=\sum_n\frac{\sigma_n^2}{\sigma_n^2+\alpha}\cdot\frac1{\sigma_n}
+  x_\alpha=\sum_n\frac{\sigma_n}{\sigma_n^2+\alpha}\inner y{w_n}v_n
+  =\sum_n\frac{\sigma_n^2}{\sigma_n^2+\alpha}\cdot\frac1{\sigma_n}
   \inner y{w_n}v_n .
 \]
-Both Tikhonov and truncated SVD multiply the terms of the unbounded
-pseudoinverse expansion $\sum_n\sigma_n^{-1}\inner y{w_n}v_n$ by filter factors:
-$\sigma_n^2/(\sigma_n^2+\alpha)$, close to
-$1$ when $\sigma_n^2\gg\alpha$ and to $0$
-when $\sigma_n^2\ll\alpha$, versus the sharp cut-off $\ind_{n\le N}$. In kernel
-ridge regression (Theorem~\ref*{book-rkhs:thm:krr}) with $T=S$ the sampling
-operator, $SS^*=K$ has non-zero eigenvalues $\kappa_n=\sigma_n^2$ with
-eigenvectors $w_n$, and $K=0$ on $\{w_n\}^\perp$; the fitted values are
-$Sf=K(K+\lambda I)^{-1}y=\sum_n\frac{\kappa_n}{\kappa_n+\lambda}\inner
-y{w_n}w_n$:
-the regularisation parameter
-plays the role of $\alpha$.
+\emph{Comparison.} Both methods multiply the terms of the series
+$\sum_n\sigma_n^{-1}\inner y{w_n}v_n$, in which the small $\sigma_n$ amplify the
+errors of $y$, by \emph{filter factors}:
+\begin{itemize}
+  \item Tikhonov: $\sigma_n^2/(\sigma_n^2+\alpha)$, close to
+        $1$ when $\sigma_n^2\gg\alpha$ and close to $0$
+        when $\sigma_n^2\ll\alpha$;
+  \item truncated singular value decomposition: the sharp cut-off $1$ for
+        $n\le N$ and $0$ for $n>N$.
+\end{itemize}
+For $\alpha=0.01$, the Tikhonov factor is $0.99$ for $\sigma_n=1$, $\frac12$ for
+$\sigma_n=0.1$ and $0.0099$ for $\sigma_n=0.01$.
+
+\emph{Kernel ridge regression} (Theorem~\ref*{book-rkhs:thm:krr}). Let $T=S$ be
+the sampling operator; then $SS^*=K$ is the Gram matrix. Its non-zero
+eigenvalues
+are $\kappa_n=\sigma_n^2$, with the eigenvectors $w_n$, and $K=0$ on
+$\{w_n\}^\perp$. The fitted values are
+\[
+  Sf=K(K+\lambda I)^{-1}y=\sum_n\frac{\kappa_n}{\kappa_n+\lambda}\inner
+  y{w_n}w_n .
+\]
+So the regularisation parameter $\lambda$
+plays the role of $\alpha$, and the components of the data on eigenvectors with
+$\kappa_n\ll\lambda$ are suppressed.
 
 % ---------------------------------------------------------------------
 \solution{spectral-theorem:exr:kpca}
@@ -103,17 +182,24 @@ and $K$ is not invertible.
 
 % ---------------------------------------------------------------------
 \solution{spectral-theorem:exr:no-eigen}
-$M$ is the multiplication operator by the real non-negative function $t$, so it
-is self-adjoint and positive
+\emph{Self-adjoint and positive.} $M$ is the multiplication operator by the real
+non-negative function $t\mapsto t$, so $M$ is self-adjoint and positive
 (Exercise~\ref*{book-hilbert-operators:exr:multiplication}).
+
+\emph{No eigenvalues.}
 If $tf(t)=\lambda f(t)$ almost everywhere, then $f=0$ off the null set
-$\{t=\lambda\}$, so $f=0$ in $L^2$: there are no eigenvalues. For
-$\lambda\notin[0,1]$, multiplication by the bounded function $1/(\lambda-t)$
-inverts $\lambda-M$. For $\lambda\in[0,1]$, the normalised indicators $f_n$ of
-$[\lambda-\frac1n,\lambda+\frac1n]\cap[0,1]$
-satisfy $\norm{(M-\lambda)f_n}\le\frac1n$ (on this interval
-$\abs{t-\lambda}\le\frac1n$, and $\norm{f_n}_2=1$),
-so $\lambda-M$ is not bounded below and $\lambda\in\sigma(M)$. So
-$\sigma(M)=[0,1]$. There is no
-contradiction: the spectral theorem shows that a compact self-adjoint operator
-different from $0$ has an eigenvalue, so $M$ is not compact.
+$\{t=\lambda\}$, so $f=0$ in $L^2[0,1]$.
+
+\emph{The spectrum.} For
+$\lambda\notin[0,1]$ the function $t\mapsto1/(\lambda-t)$ is bounded on $[0,1]$,
+and multiplication by this function inverts $\lambda-M$.
+
+For $\lambda\in[0,1]$, let $f_n$ be the normalised indicator of
+$[\lambda-\frac1n,\lambda+\frac1n]\cap[0,1]$. On this interval
+$\abs{t-\lambda}\le\frac1n$, and $\norm{f_n}_2=1$; so
+$\norm{(M-\lambda)f_n}_2\le\frac1n$. Hence $\lambda-M$ is not bounded below, and
+$\lambda\in\sigma(M)$. Therefore $\sigma(M)=[0,1]$.
+
+\emph{No contradiction.} The spectral theorem shows that a \emph{compact}
+self-adjoint operator different from $0$ has an eigenvalue. So $M$ is not
+compact, and the theorem does not apply to $M$.
