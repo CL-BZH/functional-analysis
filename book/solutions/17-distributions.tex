@@ -5,8 +5,8 @@
 \solution{distributions:exr:sequential}
 We argue by contradiction. Suppose that the estimate of
 Definition~\ref*{book-distributions:def:distribution} fails for some
-compact $K\subseteq\Omega$: no pair $(C,N)$ works. In particular, for each
-$n\ge1$ the pair $C=N=n$ does not work, so there is
+compact $K\subseteq\Omega$: no pair $(C,N)$ works for this $K$. In particular,
+for each $n\ge1$ the pair $C=N=n$ does not work, so there is
 $\psi_n\in\mathcal D(\Omega)$ with $\supp\psi_n\subseteq K$ and
 \[
   \abs{\pair T{\psi_n}}>n\sum_{\abs\alpha\le n}
@@ -77,7 +77,7 @@ Now let $\eps\to0$.
         the missing part $\int_{-\eps}^\eps\log\abs x\,\varphi'$ is at
         most $\sup\abs{\varphi'}\int_{-\eps}^\eps\abs{\log\abs x}\,dx$,
         which tends to $0$ because $\log\abs x$ is integrable near $0$.
-  \item By the mean value theorem,
+  \item Since $\varphi(\eps)-\varphi(-\eps)=\int_{-\eps}^\eps\varphi'$,
         $\abs{\varphi(\eps)-\varphi(-\eps)}\le2\eps\sup\abs{\varphi'}$; so
         the first term on the right is at most
         $2\eps\abs{\log\eps}\sup\abs{\varphi'}$, which tends to $0$.
@@ -87,8 +87,8 @@ Now let $\eps\to0$.
 Therefore
 $\pair{(\log\abs x)'}\varphi=\pair{\operatorname{pv}\frac1x}\varphi$ for
 every test function $\varphi$: the derivative of $\log\abs x$ is
-$\operatorname{pv}\frac1x$, not the function $\frac1x$, which is not a
-distribution on $\R$.
+$\operatorname{pv}\frac1x$, not the function $\frac1x$, which is not locally
+integrable and does not define a distribution on $\R$ by integration.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:a-delta}
@@ -116,14 +116,17 @@ $a''(0)=2$, so $x^2\delta''=2\delta$.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:fundamental}
-Let the support of $f$ lie in $[-R,R]$; all the integrals below are over
-bounded intervals, and $f$ is continuous. Splitting the integral at
+Let the support of $f$ lie in $[-R,R]$; the integrals below are over
+bounded intervals, and $f$ is continuous. Let $x\in\R$. Splitting the integral
+at
 $y=x$, where $\abs{x-y}$ changes its formula,
 \begin{align*}
   2u(x)&=\int_{-R}^x(x-y)f(y)\,dy+\int_x^R(y-x)f(y)\,dy\\
   &=x\int_{-R}^xf-\int_{-R}^xyf(y)\,dy+\int_x^Ryf(y)\,dy-x\int_x^Rf .
 \end{align*}
-Each term is differentiable, by the fundamental theorem of calculus and
+(For $\abs x>R$ the formula remains true, because $f=0$ outside $[-R,R]$: one of
+the two integrals is $0$ and the other one is over all of $[-R,R]$.) Each term
+is differentiable, by the fundamental theorem of calculus and
 the product rule:
 \[
   2u'(x)=\Bigl(\int_{-R}^xf+xf(x)\Bigr)-xf(x)-xf(x)
@@ -145,7 +148,8 @@ $p_{k,m}(\varphi)=\sup_x\abs{x^k\varphi^{(m)}(x)}$ of
 Definition~\ref*{book-distributions:def:schwartz}; in particular
 $\sup_x(1+x^2)\abs{\varphi(x)}\le p_{0,0}(\varphi)+p_{2,0}(\varphi)$.
 
-\emph{Polynomials.} Let $P$ be a polynomial of degree $k$. There is $C$
+\emph{Polynomials.} Let $P$ be a polynomial of degree at most $k\ge0$. There is
+$C$
 with $\abs{P(x)}\le C(1+\abs x^k)$ for all $x$ (each monomial satisfies
 $\abs x^j\le1+\abs x^k$ for $j\le k$). For $\varphi\in\mathcal S$,
 \[
@@ -226,19 +230,22 @@ $\abs{e^{-cx}}=e^{-x}\to0$. So
 \]
 
 \emph{A fundamental solution.} Let $u=\frac12e^{-\abs x}$. It is
-integrable and bounded, hence a tempered distribution, and its Fourier
+integrable, hence a tempered distribution, and its Fourier
 transform is the function $\hat u=\frac1{1+\xi^2}$. Applying the rule
-$\widehat{T'}=i\xi\hat T$ twice gives
+$\widehat{T'}=i\xi\hat T$
+(Proposition~\ref*{book-distributions:prop:tempered-fourier}~(iii)) twice gives
 $\widehat{u''}=(i\xi)^2\hat u=-\xi^2\hat u$; therefore
 \[
   \widehat{-u''+u}=(\xi^2+1)\hat u=1=\hat\delta
 \]
 (Example~\ref*{book-distributions:ex:fourier}~(a)). The Fourier transform
-is a bijection of $\mathcal S'$, in particular injective; so
+is a bijection of $\mathcal S'(\R)$
+(Proposition~\ref*{book-distributions:prop:tempered-fourier}~(i)), in particular
+injective; so
 $-u''+u=\delta$: $u$ is a fundamental solution of $-\frac{d^2}{dx^2}+1$.
 
 \emph{Directly, with the jump rule}
-(Example~\ref*{book-distributions:ex:derivatives}~(d)). For $x>0$,
+(Proposition~\ref*{book-distributions:prop:jump}). For $x>0$,
 $u=\frac12e^{-x}$, with classical derivatives $u'=-\frac12e^{-x}$ and
 $u''=\frac12e^{-x}=u$; for $x<0$, $u=\frac12e^x$, with $u'=\frac12e^x$ and
 $u''=\frac12e^x=u$.

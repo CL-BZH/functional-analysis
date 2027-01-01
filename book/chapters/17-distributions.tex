@@ -34,8 +34,9 @@ You will learn:
   \item the Sobolev space $H^1$;
   \item tempered distributions and the Fourier transform.
 \end{itemize}
-\prerequisites{\cref{ch:normed-spaces,ch:hahn-banach,ch:weak-topologies,%
-ch:integral-equations}.}
+\prerequisites{\cref{ch:normed-spaces,ch:weak-topologies,ch:inner-products,%
+ch:hilbert-operators,ch:integral-equations}; the Lebesgue integral
+(\measurebook{}).}
 \end{chapterintro}
 
 
@@ -56,25 +57,28 @@ differentiable. For this to work the test functions must be infinitely
 differentiable, and must vanish near the boundary, so that integration by
 parts leaves no boundary terms.
 
-Let $\Omega\subseteq\R^d$ be open. For a multi-index
-$\alpha=(\alpha_1,\dots,\alpha_d)\in\N^d$, write
+Let $\Omega\subseteq\R^d$ be open, and $\N_0=\{0,1,2,\dots\}$. For a
+\emph{multi-index} $\alpha=(\alpha_1,\dots,\alpha_d)\in\N_0^d$, write
 $\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_d^{\alpha_d}$ and
 $\abs\alpha=\alpha_1+\dots+\alpha_d$, the order of this derivative (on
 $\R$, $\partial^\alpha\varphi$ is simply the derivative
-$\varphi^{(\alpha)}$). The \emph{support} $\supp\varphi$ of a function is
-the closure of $\{\varphi\ne0\}$.
+$\varphi^{(\alpha)}$, and $\varphi^{(0)}=\varphi$).
+
+The \emph{support} $\supp\varphi$ of a function $\varphi\colon\Omega\to\C$
+is the closure in $\Omega$ of the set $\{x\in\Omega:\varphi(x)\ne0\}$.
 
 \begin{definition}[Test functions]
 \label{distributions:def:test}
 $\mathcal D(\Omega)=\Cont^\infty_c(\Omega)$
 is the space of infinitely differentiable
 functions $\varphi\colon\Omega\to\C$ with
-compact support in $\Omega$. A sequence
-$\varphi_n\to\varphi$ in $\mathcal D(\Omega)$
+compact support in $\Omega$. A sequence $(\varphi_n)$ in $\mathcal D(\Omega)$
+\emph{converges} to $\varphi\in\mathcal D(\Omega)$, written
+$\varphi_n\to\varphi$ in $\mathcal D(\Omega)$,
 if all the $\supp\varphi_n$ lie in a fixed
 compact $K\subseteq\Omega$ and
 $\partial^\alpha\varphi_n\to\partial^\alpha\varphi$ uniformly for
-every $\alpha$.
+every multi-index $\alpha$.
 \end{definition}
 
 This notion of convergence is very demanding: the supports may not spread
@@ -85,15 +89,16 @@ continuous; this is what makes room for many distributions.
 
 It is not obvious that $\mathcal D(\Omega)$ contains anything but $0$: a
 polynomial, or any function given by a convergent power series on $\R$,
-that vanishes on an interval vanishes everywhere. Test functions are
+that vanishes on an open interval vanishes everywhere. Test functions are
 smooth without being given by power series.
 
 \begin{lemma}[Test functions exist]
 \label{distributions:lem:bump}
 Let $g(t)=e^{-1/t}$ for $t>0$ and $g(t)=0$ for $t\le0$.
 \begin{enumerate}[label=(\roman*)]
-  \item $g$ is $\Cont^\infty$ on $\R$, and $\rho(x)=g(1-\abs x^2)$ is in
-        $\mathcal D(\R^d)$, with support the closed unit ball.
+  \item $g$ is $\Cont^\infty$ on $\R$, and the function $\rho$ given by
+        $\rho(x)=g(1-\abs x^2)$ is in $\mathcal D(\R^d)$, with support the
+        closed unit ball.
   \item For $a<b<c<d$ there is $\theta\in\mathcal D(\R)$ with values in $[0,1]$,
         equal to $1$ on $[b,c]$ and supported in $[a,d]$.
 \end{enumerate}
@@ -192,7 +197,7 @@ A \emph{distribution} on $\Omega$ is a linear
 map $T\colon\mathcal D(\Omega)\to\C$, written
 $\varphi\mapsto\pair T\varphi$, such that for
 every compact $K\subseteq\Omega$ there are
-$C\ge0$ and $N\in\N$ with
+$C\ge0$ and $N\in\N_0$ with
 \[
   \abs{\pair T\varphi}\le C\sum_{\abs\alpha\le
   N}\sup\abs{\partial^\alpha\varphi}
@@ -221,8 +226,8 @@ $N$.
 
 The estimate says that $T$ is continuous on each space $\mathcal D_K$ of
 test functions supported in $K$, normed by
-$\sum_{\abs\alpha\le N}\sup\abs{\partial^\alpha\varphi}$. It implies
-\emph{sequential continuity}: if $\varphi_n\to\varphi$ in
+$\sum_{\abs\alpha\le N}\sup\abs{\partial^\alpha\varphi}$, with the $N$ of
+this $K$. It implies \emph{sequential continuity}: if $\varphi_n\to\varphi$ in
 $\mathcal D(\Omega)$, all the supports lie in one compact $K$, and with
 the constants $C$, $N$ of this $K$,
 \[
@@ -240,8 +245,8 @@ distributions, but we shall not need it.
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Functions.} A function $f\in L^1_{\mathrm{loc}}(\Omega)$
-        (measurable and integrable on every compact subset of $\Omega$)
-        defines
+        (measurable, with values in $\C$, and integrable on every compact
+        subset of $\Omega$) defines
         \[
           \pair{T_f}\varphi=\int_\Omega f\varphi .
         \]
@@ -250,13 +255,17 @@ distributions, but we shall not need it.
         the estimate holds with $N=0$ and $C=\int_K\abs f$, so $T_f$ is a
         distribution of order $0$. By \cref{distributions:prop:identify},
         $T_f$ determines $f$ almost everywhere, and we write $f$ for $T_f$.
-        For instance every continuous function, and every function in
-        $L^p(\Omega)$, is a distribution.
+        For instance every continuous function is a distribution, and so is
+        every $f\in L^p(\Omega)$, $1\le p\le\infty$: by Hölder's inequality,
+        $\int_K\abs f\le\norm f_p\norm{\ind_K}_q<\infty$, where
+        $\frac1p+\frac1q=1$.
   \item \emph{Dirac masses.} For $a\in\Omega$,
         $\pair{\delta_a}\varphi=\varphi(a)$. As
         $\abs{\varphi(a)}\le\sup\abs\varphi$, it is a distribution of order
-        $0$. More generally, every locally finite Borel measure $\mu$ gives
-        $\pair\mu\varphi=\int\varphi\,d\mu$. We write $\delta=\delta_0$.
+        $0$. More generally, every Borel measure $\mu$ on $\Omega$ which is
+        finite on compact sets gives $\pair\mu\varphi=\int\varphi\,d\mu$, with
+        $\abs{\pair\mu\varphi}\le\mu(K)\sup\abs\varphi$ for
+        $\supp\varphi\subseteq K$. We write $\delta=\delta_0$.
   \item \emph{Derivatives of Dirac masses.} $\pair T\varphi=-\varphi'(0)$
         on $\R$; as $\abs{\varphi'(0)}\le\sup\abs{\varphi'}$, the estimate
         holds with $N=1$. It is the distribution $\delta'$ below.
@@ -275,10 +284,12 @@ distributions, but we shall not need it.
           =\int_\eps^R\frac{\varphi(x)}x\,dx-\int_\eps^R\frac{\varphi(-x)}x
           \,dx=\int_\eps^R\frac{\varphi(x)-\varphi(-x)}x\,dx ,
         \]
-        and $\abs{\varphi(x)-\varphi(-x)}\le2x\sup\abs{\varphi'}$ by the
-        mean value theorem. So the last integrand is bounded by
-        $2\sup\abs{\varphi'}$ on $(0,R]$, the limit as $\eps\to0$ exists,
-        and
+        and $\abs{\varphi(x)-\varphi(-x)}
+        =\bigl|\int_{-x}^x\varphi'\bigr|\le2x\sup\abs{\varphi'}$.
+
+        So the last integrand is bounded by $2\sup\abs{\varphi'}$ on $(0,R]$,
+        hence integrable there; therefore the limit as $\eps\to0$ exists, it
+        is the integral over $(0,R]$, and
         $\abs{\pair{\operatorname{pv}\frac1x}\varphi}\le2R\sup\abs{\varphi'}$
         (see also \cref{distributions:exr:pv}). The cancellation between
         the two sides of $0$ is what makes the limit exist.
@@ -293,42 +304,72 @@ then $f=0$ almost everywhere.
 \end{proposition}
 
 \begin{proof}
-Let $Q=\prod_i[a_i,b_i]$ be a closed box in $\Omega$, and $Q_1$ a larger
-closed box, still inside $\Omega$, containing $Q$ in its interior. For
-large $n$ choose test functions $\varphi_n$ with $0\le\varphi_n\le1$,
-$\varphi_n=1$ on $Q$, supported in $Q_1$ and within distance $\frac1n$ of
-$Q$: products $\prod_i\theta_{n,i}(x_i)$ of one-dimensional plateau
-functions as in \cref{distributions:lem:bump}~(ii), with $\theta_{n,i}=1$
-on $[a_i,b_i]$ and supported in $[a_i-\frac1n,b_i+\frac1n]$. Then
-$\varphi_n(x)\to\ind_Q(x)$ for every $x$, and
-$\abs{f\varphi_n}\le\abs f\ind_{Q_1}$, which is integrable. By dominated
+We first show that the integral of $f$ over every closed ball in $\Omega$ is
+$0$, then apply Lebesgue's differentiation theorem.
+
+\emph{Step 1: integrals over balls.} Let $r>0$ and
+$B=\cball{x_0}r\subseteq\Omega$. As $B$ is compact and $\Omega$ is open, there
+is $n_0$ such that $B_n=\{x:\abs{x-x_0}^2\le r^2+\frac1n\}\subseteq\Omega$ for
+$n\ge n_0$.
+
+For these $n$ let $\theta_n\in\mathcal D(\R)$ be a plateau function of
+\cref{distributions:lem:bump}~(ii), equal to $1$ on $[-1,r^2]$ and supported
+in $[-2,r^2+\frac1n]$, and let
+\[
+  \varphi_n(x)=\theta_n\bigl(\abs{x-x_0}^2\bigr),\qquad x\in\Omega .
+\]
+The function $\varphi_n$ is $\Cont^\infty$, because $x\mapsto\abs{x-x_0}^2$ is a
+polynomial. It has values in $[0,1]$, is equal to $1$ on $B$, and is supported
+in the compact set $B_n$; so $\varphi_n\in\mathcal D(\Omega)$.
+
+Moreover $\varphi_n(x)\to\ind_B(x)$ for every $x\in\Omega$: if $x\notin B$, then
+$\abs{x-x_0}^2>r^2+\frac1n$ for large $n$, and $\varphi_n(x)=0$. Finally
+$\abs{f\varphi_n}\le\abs f\ind_{B_{n_0}}$, which is integrable. By dominated
 convergence,
 \[
-  \int_Qf=\lim_n\int f\varphi_n=0 .
+  \int_Bf=\lim_n\int f\varphi_n=0 .
 \]
-So the integral of $f$ over every closed box in $\Omega$ vanishes (and the
-same holds for its real and imaginary parts). A locally integrable
-function with this property is $0$ almost everywhere (\measurebook{}, Chapter~10, Lebesgue's differentiation theorem).
+
+\emph{Step 2: conclusion.} The real and the imaginary part of $f$ also have
+integral $0$ over every closed ball in $\Omega$; so we may assume that $f$ is
+real-valued.
+
+Let $K$ be a closed ball in $\Omega$. Extended by $0$, the function $f\ind_K$
+is integrable on $\R^d$. By Lebesgue's differentiation theorem
+(\measurebook{}, Theorem~10.8), for almost every $x$ in the interior of $K$,
+the value $f(x)$ is the limit, as $r\to0$, of the averages of $f\ind_K$ over the
+balls of centre $x$ and radius $r$. For small $r$ the closed ball
+$\cball xr$ lies in $K$, and the average is $0$ by Step~1 (the sphere has
+measure $0$). Hence $f=0$ almost everywhere in the interior of $K$.
+
+The open set $\Omega$ is the union of the interiors of countably many such
+balls $K$, those with rational centres and radii; therefore $f=0$ almost
+everywhere in $\Omega$.
 \end{proof}
 
 \begin{pitfall}[What distributions are not]
 \begin{itemize}
   \item \emph{$\delta$ is not a function.} If some
         $f\in L^1_{\mathrm{loc}}(\R^d)$ had $\int f\varphi=\varphi(0)$ for
-        all $\varphi$, then $\int f\varphi=0$ for every $\varphi$ supported
+        all $\varphi\in\mathcal D(\R^d)$, then $\int f\varphi=0$ for every
+        $\varphi$ supported
         in the open set $\R^d\setminus\{0\}$; by
         \cref{distributions:prop:identify} on this set, $f=0$ almost
         everywhere there, hence almost everywhere on $\R^d$. Then
         $\varphi(0)=\int f\varphi=0$ for all $\varphi$, which is false for
-        the bump $\rho$ of \cref{distributions:lem:bump}.
+        the bump $\rho$ of \cref{distributions:lem:bump}, as
+        $\rho(0)=e^{-1}$.
   \item \emph{A distribution has no values at points.} $T_f$ does not
         change when $f$ is modified on a set of measure $0$, and ``the
         value of $\delta$ at $0$'' has no meaning. What has a meaning is
-        the action on test functions, and the restriction to open sets.
+        the action on test functions, and the \emph{restriction} of $T$ to
+        an open set $U\subseteq\Omega$, that is, the action of $T$ on the
+        $\varphi\in\mathcal D(\Omega)$ supported in $U$.
   \item \emph{Not every function is a distribution.} Only locally
         integrable functions define distributions by integration:
-        $1/x$ on $\R$ does not, and its replacement
-        $\operatorname{pv}\frac1x$ is a different object.
+        $1/x$ on $\R$ does not. The distribution $\operatorname{pv}\frac1x$,
+        which replaces $1/x$, is defined by a limit of integrals, not by an
+        integral.
 \end{itemize}
 \end{pitfall}
 
@@ -350,39 +391,75 @@ distribution. This identity is taken as the definition of the derivative.
 \begin{definition}[Distributional derivative]
 \label{distributions:def:derivative}
 For $T\in\mathcal D'(\Omega)$ and a multi-index
-$\alpha$, $\pair{\partial^\alpha T}\varphi=
-(-1)^{\abs\alpha}\pair T{\partial^\alpha\varphi}$ (a distribution, as shown
-next).
+$\alpha$, the derivative $\partial^\alpha T$ is given by
+$\pair{\partial^\alpha T}\varphi=(-1)^{\abs\alpha}\pair
+T{\partial^\alpha\varphi}$ for $\varphi\in\mathcal D(\Omega)$ (a distribution,
+by \cref{distributions:prop:derivative}).
 \end{definition}
 
-\emph{$\partial^\alpha T$ is a distribution.} It is linear in $\varphi$.
-If $T$ satisfies the estimate with $C$ and $N$ on $K$, then for
-$\supp\varphi\subseteq K$ (so that $\supp\partial^\alpha\varphi\subseteq
-K$ too),
+\begin{proposition}[Derivatives of a distribution]
+\label{distributions:prop:derivative}
+Let $T\in\mathcal D'(\Omega)$, and let $\alpha$, $\beta$ be multi-indices.
+\begin{enumerate}
+  \item $\partial^\alpha T$ is a distribution on $\Omega$: every distribution
+        has derivatives of all orders.
+  \item $\partial^\alpha(\partial^\beta T)=\partial^{\alpha+\beta}T
+        =\partial^\beta(\partial^\alpha T)$: partial derivatives commute.
+  \item If $f\in\Cont^k(\Omega)$ and $\abs\alpha\le k$, then
+        $\partial^\alpha T_f=T_{\partial^\alpha f}$: the distributional and
+        the classical derivatives agree.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The map $\varphi\mapsto(-1)^{\abs\alpha}\pair T{\partial^\alpha\varphi}$ is
+linear. Let $K\subseteq\Omega$ be compact, and let $T$ satisfy the estimate
+of \cref{distributions:def:distribution} on $K$ with $C$ and $N$. If
+$\supp\varphi\subseteq K$, then $\supp\partial^\alpha\varphi\subseteq K$ too,
+and
 \[
   \abs{\pair{\partial^\alpha T}\varphi}=\abs{\pair T{\partial^\alpha\varphi}}
   \le C\sum_{\abs\beta\le N}\sup\abs{\partial^{\beta}\partial^\alpha\varphi}
-  \le C\sum_{\abs\gamma\le N+\abs\alpha}\sup\abs{\partial^\gamma\varphi} :
+  \le C\sum_{\abs\gamma\le N+\abs\alpha}\sup\abs{\partial^\gamma\varphi} .
 \]
-$\partial^\alpha T$ satisfies the estimate with $N+\abs\alpha$. So
-\emph{every distribution is infinitely differentiable}, and partial
-derivatives commute, as they do on test functions.
+Thus $\partial^\alpha T$ satisfies the estimate on $K$ with $C$ and
+$N+\abs\alpha$.
 
-\emph{Consistency with the classical derivative.} For
-$f\in\Cont^1(\Omega)$ and $\varphi\in\mathcal D(\Omega)$,
-$\int\partial_jf\,\varphi=-\int f\,\partial_j\varphi$: integrate first in
-the variable $x_j$ (Fubini), by parts, with no boundary terms since
-$f\varphi$ vanishes near the end points of each line segment in $\Omega$
-through the support. This says $\partial_jT_f=T_{\partial_jf}$. By
-induction, for $f\in\Cont^k$ the distributional and classical derivatives
-of order $\le k$ agree.
+(ii) The partial derivatives of a $\Cont^\infty$ function commute. Hence
+\[
+  \pair{\partial^\alpha(\partial^\beta T)}\varphi
+  =(-1)^{\abs\alpha}\pair{\partial^\beta T}{\partial^\alpha\varphi}
+  =(-1)^{\abs\alpha+\abs\beta}\pair T{\partial^\beta\partial^\alpha\varphi}
+  =\pair{\partial^{\alpha+\beta}T}\varphi ,
+\]
+and the last expression does not change when $\alpha$ and $\beta$ are
+exchanged.
+
+(iii) Let first $f\in\Cont^1(\Omega)$ and $\varphi\in\mathcal D(\Omega)$. The
+function $h=f\varphi$, extended by $0$ outside $\Omega$, is $\Cont^1$ on
+$\R^d$: it is $\Cont^1$ on the open set $\Omega$ and zero on the open set
+$\R^d\setminus\supp\varphi$, and these two sets cover $\R^d$. It has compact
+support; so, by the fundamental theorem of calculus, the integral of
+$\partial_jh$ with respect to $x_j\in\R$ is $0$, whatever the other
+coordinates. By Fubini's theorem, $\int_{\R^d}\partial_jh=0$, that is,
+\[
+  \int_\Omega(\partial_jf)\,\varphi+\int_\Omega f\,\partial_j\varphi=0 .
+\]
+Therefore $\pair{\partial_jT_f}\varphi=-\int_\Omega f\,\partial_j\varphi
+=\int_\Omega(\partial_jf)\varphi$, which says that
+$\partial_jT_f=T_{\partial_jf}$.
+
+For $f\in\Cont^k(\Omega)$ and $\abs\alpha\le k$, apply this to one derivative
+after the other, which is possible by (ii): each derivative of $f$ of order
+less than $k$ is in $\Cont^1(\Omega)$.
+\end{proof}
 
 \begin{example}[Derivatives]
 \label{distributions:ex:derivatives}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
   \item \emph{The Heaviside function} $H=\ind_{[0,\infty)}$ on $\R$. For a
-        test function $\varphi$ with support in $[-R,R]$,
+        test function $\varphi$ with support in $[-R,R]$, $R>0$,
         \[
           \pair{H'}\varphi=-\pair H{\varphi'}=-\int_0^R\varphi'(x)\,dx
           =-\bigl(\varphi(R)-\varphi(0)\bigr)=\varphi(0) ,
@@ -407,26 +484,9 @@ of order $\le k$ agree.
           =\int\operatorname{sgn}(x)\varphi(x)\,dx .
         \]
         Then $\abs x''=(2H-1)'=2H'=2\delta$, the derivative of a constant
-        being $0$. For the ReLU function $r=\max(x,0)=\frac12(\abs x+x)$:
+        being $0$. For the ReLU function
+        $r(x)=\max(x,0)=\frac12(\abs x+x)$:
         $r'=\frac12(\operatorname{sgn}x+1)=H$ and $r''=\delta$.
-  \item \emph{Jump rule.} Let $f$ be defined on $\R\setminus\{a\}$, with
-        restrictions to $(-\infty,a)$ and $(a,\infty)$ that extend to $\Cont^1$
-        functions on $(-\infty,a]$ and $[a,\infty)$, with values $f(a^-)$,
-        $f(a^+)$ at $a$. Then
-        \[
-          f'=\{f'\}+\bigl(f(a^+)-f(a^-)\bigr)\delta_a ,
-        \]
-        where $\{f'\}$ is the classical derivative, defined off $a$.
-        Indeed, integrating by parts on each side of $a$,
-        \[
-          -\int_{-\infty}^af\varphi'=-f(a^-)\varphi(a)+\int_{-\infty}^af'
-          \varphi,\qquad
-          -\int_a^\infty f\varphi'=f(a^+)\varphi(a)+\int_a^\infty f'\varphi ,
-        \]
-        and adding, $\pair{f'}\varphi=-\int f\varphi'=\int\{f'\}\varphi
-        +\bigl(f(a^+)-f(a^-)\bigr)\varphi(a)$. For instance, for
-        $f(x)=e^{-x}H(x)$, which jumps from $0$ to $1$ at $0$:
-        $f'=-e^{-x}H+\delta$, that is, $f'+f=\delta$.
 \end{enumerate}
 \end{example}
 
@@ -462,27 +522,66 @@ of order $\le k$ agree.
 \captionof{figure}{The absolute value and its first two distributional
 derivatives (\cref{distributions:ex:derivatives}~(c)). Left: $\abs x$
 (blue), with a corner at $0$. Middle: its derivative $\operatorname{sgn}x$
-(orange), which jumps by $2$ at $0$. Right: by the jump rule the second
+(orange), which jumps by $2$ at $0$. Right: the second
 derivative is $2\delta$ (red), drawn as usual as an arrow at $0$: it
 vanishes on both sides of $0$ and carries the mass $2$ at $0$.}
 \label{distributions:fig:abs}
 \end{minipage}\medskip
+
+In these examples a jump of the function appears in the derivative as a Dirac
+mass, multiplied by the height of the jump. This is a general rule.
+
+\begin{proposition}[Jump rule]
+\label{distributions:prop:jump}
+Let $I\subseteq\R$ be an open interval, $c\in I$, and
+$f\colon I\setminus\{c\}\to\C$ a function whose restrictions to the two sides
+of $c$ extend to $\Cont^1$ functions on $I\cap(-\infty,c]$ and on
+$I\cap[c,\infty)$, with values $f(c^-)$ and $f(c^+)$ at $c$. Then, in
+$\mathcal D'(I)$,
+\[
+  f'=\{f'\}+\bigl(f(c^+)-f(c^-)\bigr)\delta_c ,
+\]
+where $\{f'\}$ is the classical derivative, defined on $I\setminus\{c\}$.
+\end{proposition}
+
+\begin{proof}
+The functions $f$ and $\{f'\}$ are bounded on every compact subset of $I$,
+hence locally integrable. Let $\varphi\in\mathcal D(I)$, extended by $0$
+outside $I$, and $[\alpha,\beta]\subseteq I$ with
+$\supp\varphi\subseteq[\alpha,\beta]$ and $\alpha<c<\beta$; choose $\alpha$,
+$\beta$ such that $\varphi(\alpha)=\varphi(\beta)=0$. Integrating by parts on
+each side of $c$,
+\begin{align*}
+  -\int_\alpha^cf\varphi'&=-f(c^-)\varphi(c)+\int_\alpha^c\{f'\}\varphi ,\\
+  -\int_c^\beta f\varphi'&=f(c^+)\varphi(c)+\int_c^\beta\{f'\}\varphi .
+\end{align*}
+Adding the two lines,
+\[
+  \pair{f'}\varphi=-\int_If\varphi'
+  =\int_I\{f'\}\varphi+\bigl(f(c^+)-f(c^-)\bigr)\varphi(c) . \qedhere
+\]
+\end{proof}
+
+For instance, the function $f(x)=e^{-x}H(x)$ jumps from $0$ to $1$ at $0$; so
+$f'=-e^{-x}H+\delta$, that is, $f'+f=\delta$. If the height of the jump is $0$,
+as for $\abs x$ at $0$, the derivative has no Dirac mass.
 
 \begin{pitfall}[The derivative almost everywhere is not the distributional
 derivative]
 The Heaviside function is differentiable at every $x\ne0$, with derivative
 $0$: its classical derivative is $0$ almost everywhere. Its distributional
 derivative is $\delta$, not $0$. The classical derivative, computed where
-it exists, misses what happens at the jump; the jump rule says exactly
+it exists, misses what happens at the jump; the jump rule says
 what must be added. The two derivatives agree when the function is
-$\Cont^1$, and more generally when it is absolutely continuous
-(\cref{distributions:thm:h1}).
+$\Cont^1$, and more generally when it is absolutely continuous on every
+compact interval (beginning of the proof of \cref{distributions:thm:h1}).
 \end{pitfall}
 
 \begin{proposition}[Zero derivative]
 \label{distributions:prop:constant}
 Let $I\subseteq\R$ be an open interval. If $T\in\mathcal D'(I)$ and $T'=0$, then
-$T$ is a constant function.
+$T$ is a constant function: there is $c\in\C$ with $\pair T\varphi=\int
+c\,\varphi$ for all $\varphi\in\mathcal D(I)$.
 \end{proposition}
 
 \begin{proof}
@@ -491,8 +590,10 @@ $T$ vanishes on derivatives of test functions. We first identify these
 derivatives.
 
 \emph{Step 1: a test function $\chi$ is the derivative of a test function
-iff $\int\chi=0$.} If $\chi=\psi'$ with $\psi\in\mathcal D(I)$, then
-$\int\chi=0$ because $\psi$ vanishes at both ends. Conversely let
+if and only if $\int\chi=0$.} If $\chi=\psi'$ with $\psi\in\mathcal D(I)$, then
+$\int\chi=0$ because $\psi$ vanishes near both ends of $I$.
+
+Conversely let
 $\chi\in\mathcal D(I)$ with $\int\chi=0$, supported in
 $[\alpha,\beta]\subseteq I$, and $\psi(x)=\int_{-\infty}^x\chi$ (with
 $\chi=0$ outside $I$). Then $\psi$ is $\Cont^\infty$ with $\psi'=\chi$;
@@ -522,15 +623,16 @@ $T\in\mathcal D'(\Omega)$, $\pair{aT}\varphi=\pair
 T{a\varphi}$ (a distribution by \cref{distributions:prop:product}).
 \end{definition}
 
-The definition is the only one compatible with functions: for
-$f\in L^1_{\mathrm{loc}}$, $\int(af)\varphi=\int f(a\varphi)$. Note that
-$a\varphi$ is again a test function, which is why $a$ must be
-$\Cont^\infty$.
+The definition agrees with the product of functions: for
+$f\in L^1_{\mathrm{loc}}(\Omega)$, $\int(af)\varphi=\int f(a\varphi)$. The
+function $a$ must be $\Cont^\infty$, so that $a\varphi$ is again a test function
+for every $\varphi$.
 
 \begin{proposition}[Products]
 \label{distributions:prop:product}
-$aT$ is a distribution, $aT_f=T_{af}$, and $\partial_j(aT)=(\partial_ja)T+a\,
-\partial_jT$.
+Let $a\in\Cont^\infty(\Omega)$ and $T\in\mathcal D'(\Omega)$. Then $aT$ is a
+distribution, $aT_f=T_{af}$ for $f\in L^1_{\mathrm{loc}}(\Omega)$, and
+$\partial_j(aT)=(\partial_ja)T+a\,\partial_jT$ for $1\le j\le d$.
 \end{proposition}
 
 \begin{proof}
@@ -576,20 +678,25 @@ For instance, on $\R$:
 \end{itemize}
 
 \begin{pitfall}[Distributions cannot be multiplied with each other]
-There is no product of two arbitrary distributions extending that of
-continuous functions with reasonable algebraic and continuity properties
-(L.~Schwartz, \emph{C.\ R.\ Acad.\ Sci.\ Paris}~239, 1954); an expression
-such as $\delta^2$ is given no meaning. A classical computation shows the
-obstruction: with the products that are defined,
+We have defined the product of a distribution and a \emph{smooth function}. An
+expression such as $\delta^2$ is given no meaning, and for a good reason:
+\emph{there is no bilinear and associative product on $\mathcal D'(\R)$ which
+extends the product with smooth functions, placed on either side} (L.~Schwartz,
+\emph{C.\ R.\ Acad.\
+Sci.\ Paris}~239, 1954, proved a result of this kind).
+
+Indeed, with the products that are defined,
 \[
-  (\delta\cdot x)\cdot\operatorname{pv}\tfrac1x=0\cdot\operatorname{pv}
+  (x\,\delta)\cdot\operatorname{pv}\tfrac1x=0\cdot\operatorname{pv}
   \tfrac1x=0,\qquad\text{whereas}\qquad
-  \delta\cdot\bigl(x\cdot\operatorname{pv}\tfrac1x\bigr)=\delta\cdot1
+  \delta\cdot\bigl(x\operatorname{pv}\tfrac1x\bigr)=\delta\cdot1
   =\delta
 \]
 ($x\delta=0$ was just computed, and $x\operatorname{pv}\frac1x=1$ is
-\cref{distributions:exr:pv}). An associative product defined for all pairs
-of distributions would make the two sides equal.
+\cref{distributions:exr:pv}). With such a product, $x\delta=\delta\cdot x$, and
+associativity would make
+$(\delta\cdot x)\cdot\operatorname{pv}\frac1x$ and
+$\delta\cdot(x\cdot\operatorname{pv}\frac1x)$ equal; but $\delta\ne0$.
 \end{pitfall}
 
 % =====================================================================
@@ -597,27 +704,50 @@ of distributions would make the two sides equal.
 \label{distributions:sec:convergence}
 % =====================================================================
 
-A sequence $T_n$ \emph{converges} to $T$ in
-$\mathcal D'(\Omega)$ if $\pair{T_n}\varphi\to
-\pair T\varphi$ for every test function
-$\varphi$: this is weak$^*$ convergence (\cref{ch:weak-topologies}),
-convergence ``tested'' against each $\varphi$. If $f_n\to f$ in
-$L^1_{\mathrm{loc}}$, or uniformly on compact sets, then $f_n\to f$ in
-$\mathcal D'$, since
-$\abs{\int(f_n-f)\varphi}\le\sup\abs\varphi\int_{\supp\varphi}\abs{f_n-f}$.
+\begin{definition}[Convergence of distributions]
+\label{distributions:def:convergence}
+A sequence $(T_n)$ in $\mathcal D'(\Omega)$ \emph{converges} to
+$T\in\mathcal D'(\Omega)$, written $T_n\to T$ in $\mathcal D'(\Omega)$, if
+$\pair{T_n}\varphi\to\pair T\varphi$ for every $\varphi\in\mathcal D(\Omega)$.
+In the same way, $T_\eps\to T$ as $\eps\to0$ if
+$\pair{T_\eps}\varphi\to\pair T\varphi$ as $\eps\to0$ for every $\varphi$.
+\end{definition}
 
-\emph{Differentiation is continuous.} If $T_n\to T$ in $\mathcal D'$, then
-$\partial^\alpha T_n\to\partial^\alpha T$, because
+This is the analogue of weak$^*$ convergence (\cref{ch:weak-topologies}):
+convergence ``tested'' against each $\varphi$. Convergence of functions in the
+usual senses implies it. Let $f_n,f\in L^1_{\mathrm{loc}}(\Omega)$. If
+$\int_K\abs{f_n-f}\to0$ for every compact $K\subseteq\Omega$, for instance if
+$f_n\to f$ uniformly on compact sets, then $f_n\to f$ in $\mathcal D'(\Omega)$,
+since
+\[
+  \Bigl|\int(f_n-f)\varphi\Bigr|
+  \le\sup\abs\varphi\int_{\supp\varphi}\abs{f_n-f} .
+\]
+
+\begin{proposition}[Differentiation is continuous]
+\label{distributions:prop:continuity}
+If $T_n\to T$ in $\mathcal D'(\Omega)$, then
+$\partial^\alpha T_n\to\partial^\alpha T$ in $\mathcal D'(\Omega)$ for every
+multi-index $\alpha$.
+\end{proposition}
+
+\begin{proof}
+For $\varphi\in\mathcal D(\Omega)$ the function $\partial^\alpha\varphi$ is a
+test
+function; therefore
 \[
   \pair{\partial^\alpha T_n}\varphi
   =(-1)^{\abs\alpha}\pair{T_n}{\partial^\alpha\varphi}
   \to(-1)^{\abs\alpha}\pair T{\partial^\alpha\varphi}
-  =\pair{\partial^\alpha T}\varphi
+  =\pair{\partial^\alpha T}\varphi . \qedhere
 \]
-($\partial^\alpha\varphi$ is a test function). This is in sharp contrast
+\end{proof}
+
+This is in sharp contrast
 with uniform or $L^p$ convergence: the functions
 $f_n(x)=\frac1n\sin(nx)$ tend to $0$ uniformly, while their derivatives
-$\cos(nx)$ converge neither uniformly nor pointwise. In $\mathcal D'$ they
+$\cos(nx)$ converge neither uniformly nor pointwise (at $x=\pi$ their values
+are $(-1)^n$). In $\mathcal D'(\R)$ they
 do converge, to $0$, as they must: $\int\cos(nx)\varphi(x)\,dx
 =-\frac1n\int\sin(nx)\varphi'(x)\,dx$, at most
 $\frac1n\int\abs{\varphi'}$ in absolute value. Even
@@ -628,9 +758,10 @@ function.
 \begin{example}[Approximations of the identity]
 \label{distributions:ex:mollifier}
 Let $\rho\ge0$ be integrable on $\R^d$ with $\int\rho=1$, and
-$\rho_\eps(x)=\eps^{-d}\rho(x/\eps)$ for $\eps>0$: the graph of $\rho$ is
-squeezed horizontally by the factor $\eps$ and stretched vertically so that
-$\int\rho_\eps=1$. Then $\rho_\eps\to\delta$ in $\mathcal D'(\R^d)$ as
+$\rho_\eps(x)=\eps^{-d}\rho(x/\eps)$ for $\eps>0$: for small $\eps$ the graph
+of $\rho$ is squeezed horizontally by the factor $\eps$ and stretched
+vertically, so that $\int\rho_\eps=1$. Then $\rho_\eps\to\delta$ in $\mathcal
+D'(\R^d)$ as
 $\eps\to0$. Indeed, substituting $x=\eps y$ ($dx=\eps^d\,dy$),
 \[
   \pair{\rho_\eps}\varphi=\int\eps^{-d}\rho(x/\eps)\varphi(x)\,dx
@@ -665,24 +796,45 @@ function is the limit.}
 \label{distributions:fig:mollifier}
 \end{minipage}\medskip
 
-\paragraph{Fundamental solutions.} A \emph{fundamental solution} of a
-linear differential operator $P=\sum_{\abs\alpha\le m}c_\alpha
-\partial^\alpha$ with constant coefficients $c_\alpha$ is a distribution
-$E$ with
+\paragraph{Fundamental solutions.} Let
+$P=\sum_{\abs\alpha\le m}c_\alpha\partial^\alpha$ be a linear differential
+operator on $\R^d$ with constant coefficients $c_\alpha\in\C$.
+
+\begin{definition}[Fundamental solution]
+\label{distributions:def:fundamental}
+A \emph{fundamental solution} of $P$ is a distribution $E\in\mathcal D'(\R^d)$
+with $PE=\delta$.
+\end{definition}
+
+A fundamental solution is a response of the equation to a unit impulse at the
+origin. It is not unique: if $v$ is a distribution with $Pv=0$, then $E+v$ is a
+fundamental solution too. One equation, $PE=\delta$, solves the equations
+$Pu=f$ for all test functions $f$:
+
+\begin{proposition}[Solving with a fundamental solution]
+\label{distributions:prop:fundamental}
+Let $E$ be a fundamental solution of $P$, and $f\in\mathcal D(\R^d)$. The
+\emph{convolution} $u=E*f$, defined by
 \[
-  PE=\delta .
+  u(x)=\pair E{f(x-\cdot)},\qquad x\in\R^d ,
 \]
-It is the response of the equation to a unit impulse at the origin. Its
-use: for $f\in\mathcal D(\R^d)$, the convolution $u=E*f$, defined by
-$u(x)=\pair E{f(x-\cdot)}$ (for a function $E$, this is
-$u(x)=\int E(y)f(x-y)\,dy$), solves $Pu=f$. The reason is that $E*f$ is a
-$\Cont^\infty$ function whose derivatives can be taken on either factor, a
-fact we admit (Jacob \& Evans, Theorem~24.8); then
+is a $\Cont^\infty$ function and satisfies $Pu=f$.
+\end{proposition}
+
+For a locally integrable function $E$, the definition reads
+$u(x)=\int E(y)f(x-y)\,dy$.
+
+\begin{proof}
+We admit the following fact: for $T\in\mathcal D'(\R^d)$ and
+$f\in\mathcal D(\R^d)$, the function $T*f$ is $\Cont^\infty$, and
+$\partial^\alpha(T*f)=(\partial^\alpha T)*f$ for every $\alpha$
+(Jacob \& Evans, Theorem~24.8; \distribbook{}, Theorem~8.7). Multiplying by
+$c_\alpha$ and adding,
 \[
-  P(E*f)=(PE)*f=\delta*f=f,
+  P(E*f)=(PE)*f=\delta*f=f ,
 \]
-since $(\delta*f)(x)=\pair\delta{f(x-\cdot)}=f(x)$. One equation,
-$PE=\delta$, solves all the equations $Pu=f$.
+since $(\delta*f)(x)=\pair\delta{f(x-\cdot)}=f(x-0)=f(x)$.
+\end{proof}
 
 On $\R$, $E=\frac12\abs x$ is a fundamental solution of
 $\frac{d^2}{dx^2}$, because $\abs x''=2\delta$
@@ -698,15 +850,24 @@ equation, which are not test functions here): for fixed $s\in(a,b)$,
 \[
   L_tG(s,\cdot)=\delta_s\quad\text{in }\mathcal D'(a,b),
 \]
-where $L_t$ is $L$ acting on the variable $t$. Indeed, off $t=s$ the
+where $L_t$ is $L$ acting on the variable $t$. (The coefficients $p\in\Cont^1$
+and $q$ are not assumed $\Cont^\infty$; the products $p\,\partial_tG$ and $qG$
+are products of functions.)
+
+Indeed, off $t=s$ the
 function $t\mapsto G(s,t)$ is a multiple of $\varphi$ or of $\psi$, so
-$L_tG(s,\cdot)=0$ there. At $t=s$, $G(s,\cdot)$ is continuous, and
-$p\,\partial_tG(s,\cdot)$ jumps from $p(s)\varphi'(s)\psi(s)/W$ to
+$L_tG(s,\cdot)=0$ there. At $t=s$, $G(s,\cdot)$ is continuous; so, by the jump
+rule (\cref{distributions:prop:jump}), its derivative $\partial_tG(s,\cdot)$ in
+$\mathcal D'(a,b)$ is the classical one, without a Dirac mass. The function
+$p\,\partial_tG(s,\cdot)$ is $\Cont^1$ on each side of $s$, and jumps from
+$p(s)\varphi'(s)\psi(s)/W$ to
 $p(s)\varphi(s)\psi'(s)/W$, that is, by
 $p(s)\bigl(\varphi(s)\psi'(s)-\varphi'(s)\psi(s)\bigr)/W=-W/W=-1$. By the
-jump rule, $(p\,\partial_tG)'$ is its classical derivative plus
-$-\delta_s$, so $-(p\,\partial_tG)'+qG=0+\delta_s$. For
-$L=-\frac{d^2}{dt^2}$ on $(0,1)$: $G(s,t)=\min(s,t)-st$, a ``tent'' whose
+jump rule again, the distributional derivative of $p\,\partial_tG(s,\cdot)$ is
+the classical derivative plus $-\delta_s$; therefore
+$L_tG(s,\cdot)=0+\delta_s$.
+
+For $L=-\frac{d^2}{dt^2}$ on $(0,1)$: $G(s,t)=\min(s,t)-st$, a ``tent'' whose
 slope drops by $1$ at $t=s$, and $-\partial_t^2G(s,\cdot)=\delta_s$
 (\cref{distributions:fig:green}).
 
@@ -745,6 +906,9 @@ $-\partial_t^2G(s,\cdot)=\delta_s$.}
 \label{distributions:fig:green}
 \end{minipage}\medskip
 
+\paragraph{Weak solutions.} In the same way a differential equation can be
+given a meaning for functions that are not differentiable.
+
 \begin{definition}[Weak solution]
 \label{distributions:def:weak}
 Let $P=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$
@@ -764,55 +928,85 @@ $Pu=f$ in $\mathcal D'(\Omega)$ means
   \mathcal D(\Omega) :
 \]
 all the derivatives are carried by the test function, and $u$ needs no
-derivative at all. A classical solution (a $\Cont^m$ function satisfying
-the equation pointwise) is a weak solution, because its classical and
-distributional derivatives agree. The converse fails: on $\R$, the
-discontinuous function $u=H$ is a weak solution of $xu'=0$, since
-$xH'=x\delta=0$; and $u=\abs x$ is a weak solution of $u''=2\delta$.
+derivative at all.
 
-\paragraph{Sobolev spaces.} The \emph{Sobolev space} $H^1(a,b)$ is the space of
-$u\in L^2(a,b)$ whose distributional derivative is in $L^2(a,b)$ (that is,
-$u'=T_g$ for some $g\in L^2(a,b)$), with
-$\inner uv_{H^1}=\int(u\overline v+u'\overline{v'})$.
-It is the space anticipated in
+For a continuous $f$, a classical solution (a $\Cont^m$ function satisfying
+the equation pointwise) is a weak solution, because its classical and
+distributional derivatives agree
+(\cref{distributions:prop:derivative}~(iii)). The converse fails: on $\R$, the
+discontinuous function $u=H$ is a weak solution of $xu'=0$, since
+$xH'=x\delta=0$, but not a classical one; and $u=\abs x$ is a weak solution of
+$u''=2\delta$.
+
+\paragraph{Sobolev spaces.} Distributional derivatives give a Hilbert space of
+differentiable functions, in a generalised sense.
+
+\begin{definition}[The Sobolev space $H^1(a,b)$]
+\label{distributions:def:h1}
+Let $a<b$ be real numbers. $H^1(a,b)$ is the space of $u\in L^2(a,b)$, with
+values in $\C$, whose distributional derivative is in $L^2(a,b)$ (that is,
+$u'=T_g$ for some $g\in L^2(a,b)$; we then write $u'$ for $g$), with
+\[
+  \inner uv_{H^1}=\int_a^b\bigl(u\overline v+u'\overline{v'}\bigr) .
+\]
+\end{definition}
+
+The function $g$ is unique almost everywhere, by
+\cref{distributions:prop:identify}. $H^1(a,b)$ is the space anticipated in
 \cref{inner-products:ex:spaces} and used, with zero boundary values, in
 \cref{integral-equations:sec:weak}. For instance, on $(-1,1)$: $\abs x$
 belongs to $H^1(-1,1)$, with derivative $\operatorname{sgn}x\in L^2$,
 although it is not $\Cont^1$; the Heaviside function does not, because its
-derivative $\delta$ is not a function.
+derivative $\delta$ is not a function (\cref{distributions:ex:derivatives}).
 
 \begin{theorem}[The Sobolev space $H^1(a,b)$]
 \label{distributions:thm:h1}
-$H^1(a,b)$ is a Hilbert space. Its elements
-are exactly the (classes of) absolutely
-continuous functions on $[a,b]$ with derivative in $L^2$, the classical and
-distributional derivatives agree, and $\Cont^1[a,b]$ is dense in $H^1(a,b)$. In
-particular the weak solutions in $H^1_0$ of
-\cref{integral-equations:thm:weak} solve
-$-(pu')'+qu=f$ in $\mathcal D'(a,b)$.
+Let $a<b$ be real numbers.
+\begin{enumerate}
+  \item $H^1(a,b)$ is a Hilbert space.
+  \item Its elements are exactly the classes of the absolutely continuous
+        functions on $[a,b]$ with derivative in $L^2$; each class contains one
+        such function, and its classical and distributional derivatives agree.
+  \item $\Cont^1[a,b]$ is dense in $H^1(a,b)$.
+  \item The weak solution $u\in H^1_0(a,b)$ of
+        \cref{integral-equations:thm:weak}, with $\K=\C$, solves
+        $-(pu')'+qu=f$ in $\mathcal D'(a,b)$, where $pu'$ and $qu$ are products
+        of functions.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-We use two facts about an absolutely continuous function $v$ on $[a,b]$
-(\measurebook{}, Chapter~10): $v$ is differentiable almost
-everywhere, with $v(x)=v(a)+\int_a^xv'$; and integration by parts holds,
-so that $\int_a^bv\varphi'=-\int_a^bv'\varphi$ for
-$\varphi\in\mathcal D(a,b)$. The second fact says that the distributional
-derivative of $v$ is its classical derivative $v'$.
+We use two facts about an absolutely continuous function $v$ on $[a,b]$. First,
+$v$ is differentiable almost everywhere, $v'\in L^1(a,b)$, and
+$v(x)=v(a)+\int_a^xv'$ (\measurebook{}, Theorem~10.31). Secondly, integration by
+parts holds for two absolutely continuous functions (\measurebook{},
+Exercise~10.6); so
+\[
+  \int_a^bv\varphi'=-\int_a^bv'\varphi\qquad\text{for }\varphi\in\mathcal
+  D(a,b).
+\]
+The second fact says that the distributional derivative of $v$ is its classical
+derivative $v'$. (Both facts are stated there for real functions; for complex
+ones, apply them to the real and imaginary parts.)
 
-\emph{Step 1: elements of $H^1$ are absolutely continuous.} Let
+\emph{Step 1: part (ii).} Let
 $u\in L^2(a,b)$ with $u'=g\in L^2(a,b)$ in $\mathcal D'(a,b)$. As
 $L^2(a,b)\subseteq L^1(a,b)$ on a bounded interval, $v(x)=\int_a^xg$ is
 absolutely continuous, with $v'=g$ almost everywhere and, by the fact
 above, in $\mathcal D'(a,b)$. Then $(u-v)'=g-g=0$ in $\mathcal D'(a,b)$;
-therefore, by \cref{distributions:prop:constant}, $u-v$ is a constant $c$
-almost everywhere, and $u=c+v$ (after modification on a set of measure
-$0$) is absolutely continuous, with classical derivative $g$ almost
-everywhere. Conversely, an absolutely continuous $u$ with classical
-derivative $u'\in L^2$ is in $L^2$ (it is continuous) and has
-distributional derivative $u'$; so $u\in H^1(a,b)$.
+therefore, by \cref{distributions:prop:constant}, the distribution $u-v$ is a
+constant $c$, and $u=c+v$ almost everywhere, by
+\cref{distributions:prop:identify}. So the class of $u$ contains the absolutely
+continuous function $c+v$, whose classical derivative is $g$ almost everywhere.
+It contains only one continuous function: two continuous functions that are
+equal almost everywhere are equal.
 
-\emph{Step 2: completeness.} The formula for $\inner\cdot\cdot_{H^1}$ is an
+Conversely, an absolutely continuous $u$ with classical
+derivative $u'\in L^2$ is in $L^2(a,b)$, since $u$ is continuous on $[a,b]$,
+and has distributional derivative $u'$; so $u\in H^1(a,b)$.
+
+\emph{Step 2: part (i), completeness.} The formula for $\inner\cdot\cdot_{H^1}$
+is an
 inner product, with $\norm u_{H^1}^2=\norm u_2^2+\norm{u'}_2^2$. Let
 $(u_n)$ be Cauchy in $H^1$. Then $(u_n)$ and $(u_n')$ are Cauchy in $L^2$,
 which is complete: $u_n\to u$ and $u_n'\to g$ in $L^2$. For a test
@@ -826,9 +1020,10 @@ $\int u_n'\varphi\to\int g\varphi$; so
 Hence $u'=g\in L^2$ in $\mathcal D'(a,b)$: $u\in H^1$, and
 $\norm{u_n-u}_{H^1}^2=\norm{u_n-u}_2^2+\norm{u_n'-g}_2^2\to0$.
 
-\emph{Step 3: density of $\Cont^1$.} Let $u\in H^1(a,b)$, absolutely
-continuous by Step~1. Approximate $u'$ in $L^2$ by continuous functions
-$g_n$ (\measurebook{}, Chapter~12), and let
+\emph{Step 3: part (iii).} A $\Cont^1$ function on $[a,b]$ is in $H^1(a,b)$, by
+Step~1. Let $u\in H^1(a,b)$, absolutely
+continuous by Step~1. Approximate $u'$ in $L^2(a,b)$ by continuous functions
+$g_n$ on $[a,b]$ (\measurebook{}, Proposition~12.12), and let
 $u_n(x)=u(a)+\int_a^xg_n$, which is $\Cont^1$ with $u_n'=g_n$. Then
 $\norm{u_n'-u'}_2\to0$, and for every $x$, by the Cauchy--Schwarz
 inequality,
@@ -838,18 +1033,18 @@ inequality,
 so $\norm{u_n-u}_2\le(b-a)^{1/2}\norm{u_n-u}_\infty\le(b-a)\norm{g_n-u'}_2
 \to0$. Thus $u_n\to u$ in $H^1$.
 
-\emph{Step 4: weak solutions.} Let $u\in H^1_0$ be the weak solution of
+\emph{Step 4: part (iv).} Let $u\in H^1_0$ be the weak solution of
 \cref{integral-equations:thm:weak}, and $\varphi\in\mathcal D(a,b)$. Then
 $v=\overline\varphi$ belongs to $H^1_0$, and the weak formulation with
 this $v$ reads $\int(pu'\varphi'+qu\varphi)=\int f\varphi$. As
-$pu'\in L^2\subseteq L^1_{\mathrm{loc}}$, the definition of the
+$pu'\in L^2(a,b)\subseteq L^1_{\mathrm{loc}}(a,b)$, the definition of the
 distributional derivative gives
 $\int pu'\varphi'=-\pair{(pu')'}\varphi$; so
 \[
   \pair{-(pu')'+qu}\varphi=\pair f\varphi\quad\text{for all }\varphi\in
   \mathcal D(a,b) ,
 \]
-which is $-(pu')'+qu=f$ in $\mathcal D'(a,b)$.
+that is, $-(pu')'+qu=f$ in $\mathcal D'(a,b)$.
 \end{proof}
 
 % =====================================================================
@@ -861,32 +1056,48 @@ On $\R$ (for simplicity) the Fourier transform of $f\in L^1(\R)$ is
 \[
   \hat f(\xi)=\int_\R f(x)e^{-ix\xi}\,dx,\qquad\xi\in\R .
 \]
-For $\varphi,\psi$ integrable, Fubini's theorem gives
-$\int\hat\varphi\,\psi=\iint\varphi(x)\psi(\xi)e^{-ix\xi}\,dx\,d\xi
-=\int\varphi\,\hat\psi$. This suggests defining the Fourier transform of
+The function $\hat f$ is continuous, by dominated convergence, and
+$\abs{\hat f(\xi)}\le\int\abs f$. For $\varphi,\psi\in L^1(\R)$, Fubini's
+theorem gives
+\[
+  \int\hat\varphi\,\psi=\iint\varphi(x)\psi(\xi)e^{-ix\xi}\,dx\,d\xi
+  =\int\varphi\,\hat\psi .
+\]
+This suggests defining the Fourier transform of
 a distribution by duality, $\pair{\hat T}\varphi=\pair T{\hat\varphi}$,
 just as the derivative was defined by moving it onto the test function.
 For this, $\hat\varphi$ must again be a test function. With
 $\mathcal D(\R)$ this fails: the Fourier transform of a test function
 $\varphi$ extends to an entire function of $\xi\in\C$ (differentiate under
 the integral sign, $\varphi$ having compact support), and a non-zero entire
-function cannot vanish on an interval (\complexanbook{},
-Chapter~6); so $\hat\varphi$ is not compactly supported unless
+function cannot vanish on an open interval of $\R$ (its zeros are isolated:
+\complexanbook{}, Theorem~6.14); so $\hat\varphi$ is not compactly supported
+unless
 $\hat\varphi=0$, that is $\varphi=0$ (Fourier inversion below). One needs
 a larger space of test functions, mapped onto itself by the Fourier
 transform.
 
 \begin{definition}[Schwartz space]
 \label{distributions:def:schwartz}
-$\mathcal S(\R)$ is the space of $\Cont^\infty$ functions with
-$p_{k,m}(\varphi)=\sup_x\abs{x^k\varphi^{(m)}(x)}<\infty$
-for all $k,m\in\N$: smooth functions
-decreasing, with all derivatives, faster than any power. A \emph{tempered
-distribution} is a linear $T\colon\mathcal S(\R)\to\C$ with
-$\abs{\pair T\varphi}\le C\sum_{k,m\le N}p_{k,m}(\varphi)$
-for some $C$, $N$; they form
-$\mathcal S'(\R)$.
+$\mathcal S(\R)$ is the space of the $\Cont^\infty$ functions
+$\varphi\colon\R\to\C$ with
+\[
+  p_{k,m}(\varphi)=\sup_{x\in\R}\abs{x^k\varphi^{(m)}(x)}<\infty
+  \qquad\text{for all }k,m\in\N_0 .
+\]
+A \emph{tempered distribution} is a linear map $T\colon\mathcal S(\R)\to\C$ for
+which there are $C\ge0$ and $N\in\N_0$ with
+\[
+  \abs{\pair T\varphi}\le C\sum_{k,m\le N}p_{k,m}(\varphi)
+  \qquad\text{for all }\varphi\in\mathcal S(\R) .
+\]
+The tempered distributions form the space $\mathcal S'(\R)$.
 \end{definition}
+
+In words: $\varphi\in\mathcal S(\R)$ if $\varphi$ and all its derivatives tend
+to
+$0$ at $\pm\infty$ faster than every power $\abs x^{-k}$. Indeed
+$\abs{\varphi^{(m)}(x)}\le p_{k,m}(\varphi)\,\abs x^{-k}$ for $x\ne0$.
 
 \paragraph{First properties.}
 \begin{itemize}
@@ -896,8 +1107,23 @@ $\mathcal S'(\R)$.
         the support of $\varphi$ lies in $[-R,R]$, then
         $p_{k,m}(\varphi)\le R^k\sup\abs{\varphi^{(m)}}$; so the estimate
         of \cref{distributions:def:distribution} holds on $K=[-R,R]$.
-        Tempered distributions are the distributions that do not grow too
-        fast at infinity.
+
+        The restriction to $\mathcal D(\R)$ determines $T$: let
+        $\theta\in\mathcal D(\R)$ be equal to $1$ on $[-1,1]$, and
+        $\theta_n(x)=\theta(x/n)$. For $\varphi\in\mathcal S(\R)$, the
+        functions $\theta_n\varphi$ are in $\mathcal D(\R)$, and
+        $p_{k,m}(\theta_n\varphi-\varphi)\to0$ for all $k,m$. Indeed
+        $\theta_n\varphi-\varphi$ vanishes on $[-n,n]$, its $m$-th derivative is
+        the sum of $(\theta_n-1)\varphi^{(m)}$ and of terms
+        $\binom mjn^{-j}\theta^{(j)}(x/n)\varphi^{(m-j)}(x)$, $1\le j\le m$, and
+        for $\abs x\ge n$,
+        $\abs{x^k\varphi^{(l)}(x)}\le\frac1n\,p_{k+1,l}(\varphi)$. Hence
+        $\pair T{\theta_n\varphi}\to\pair T\varphi$.
+
+        We therefore regard $\mathcal S'(\R)$ as a subspace of
+        $\mathcal D'(\R)$. Roughly speaking, tempered distributions are the
+        distributions that do not grow too fast at infinity, in an averaged
+        sense.
   \item \emph{Bounded measurable functions are tempered.} If $\abs f\le M$,
         then, since $\int\frac{dx}{1+x^2}=\pi$,
         \[
@@ -907,29 +1133,68 @@ $\mathcal S'(\R)$.
         \]
         Polynomials and $L^p$ functions are tempered too, while $e^x$ is
         not (\cref{distributions:exr:tempered}).
-  \item \emph{The two rules.} For $\varphi\in\mathcal S$, integration by
-        parts and differentiation under the integral sign give
+\end{itemize}
+
+\begin{proposition}[The Fourier transform on the Schwartz space]
+\label{distributions:prop:schwartz}
+Let $\varphi\in\mathcal S(\R)$.
+\begin{enumerate}
+  \item The functions $\varphi'$ and $x\varphi\colon x\mapsto x\varphi(x)$ are
+  in
+        $\mathcal S(\R)$, and for $\xi\in\R$,
         \[
           \widehat{\varphi'}(\xi)=i\xi\hat\varphi(\xi),\qquad
           \widehat{x\varphi}(\xi)=i\hat\varphi'(\xi) .
         \]
-        Indeed
-        $\int\varphi'(x)e^{-ix\xi}\,dx=-\int\varphi(x)(-i\xi)e^{-ix\xi}\,dx$
-        (no boundary terms, as $\varphi$ decays), and
-        $\frac d{d\xi}\int\varphi(x)e^{-ix\xi}\,dx
-        =\int(-ix)\varphi(x)e^{-ix\xi}\,dx$. The Fourier transform
-        exchanges differentiation and multiplication by the variable,
-        hence smoothness and decay.
-  \item \emph{$\hat\varphi\in\mathcal S$ for $\varphi\in\mathcal S$, with
-        bounds.} By the two rules,
-        $\xi^k\hat\varphi^{(m)}=(-i)^{k+m}\widehat{(x^m\varphi)^{(k)}}$;
-        and for $\psi\in\mathcal S$,
-        $\sup\abs{\hat\psi}\le\int\abs\psi\le\pi\bigl(p_{0,0}(\psi)
-        +p_{2,0}(\psi)\bigr)$ as in the previous item. Expanding
-        $(x^m\varphi)^{(k)}$ by Leibniz's rule, each $p_{k,m}(\hat\varphi)$
-        is bounded by a finite combination of seminorms
-        $p_{k',m'}(\varphi)$.
-\end{itemize}
+  \item $\hat\varphi\in\mathcal S(\R)$. For all $k,m\in\N_0$ there are $C\ge0$
+        and $M\in\N_0$, not depending on $\varphi$, with
+        \[
+          p_{k,m}(\hat\varphi)\le C\sum_{j,l\le M}p_{j,l}(\varphi) .
+        \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $(x\varphi)^{(m)}=x\varphi^{(m)}+m\varphi^{(m-1)}$ for $m\ge1$, all
+the
+$p_{k,m}(x\varphi)$ are finite; and $p_{k,m}(\varphi')=p_{k,m+1}(\varphi)$. So
+both functions are in $\mathcal S(\R)$; in particular they are integrable, as
+the previous computation shows with $f=1$.
+
+Integrating by parts, without boundary terms since $\varphi(x)\to0$ as
+$\abs x\to\infty$,
+\[
+  \int\varphi'(x)e^{-ix\xi}\,dx=-\int\varphi(x)(-i\xi)e^{-ix\xi}\,dx
+  =i\xi\hat\varphi(\xi) .
+\]
+Differentiating under the integral sign, which is allowed because the
+derivative of the integrand with respect to $\xi$ is bounded by the integrable
+function $\abs{x\varphi(x)}$,
+\[
+  \hat\varphi'(\xi)=\int(-ix)\varphi(x)e^{-ix\xi}\,dx
+  =-i\,\widehat{x\varphi}(\xi) ;
+\]
+multiplying by $i$ gives the second rule.
+
+(ii) By the second rule, used $m$ times, $\hat\varphi$ is $\Cont^\infty$ and
+$\hat\varphi^{(m)}=(-i)^m\,\widehat{x^m\varphi}$. By the first rule, used $k$
+times, $\xi^k\hat\psi(\xi)=(-i)^k\,\widehat{\psi^{(k)}}(\xi)$ for
+$\psi\in\mathcal S(\R)$. With $\psi=x^m\varphi$,
+\[
+  \xi^k\hat\varphi^{(m)}(\xi)
+  =(-i)^{k+m}\,\widehat{(x^m\varphi)^{(k)}}(\xi) .
+\]
+For every $\psi\in\mathcal S(\R)$,
+$\sup\abs{\hat\psi}\le\int\abs\psi\le\pi\bigl(p_{0,0}(\psi)+p_{2,0}(\psi)\bigr)$,
+as in the computation for bounded functions. Apply this to
+$(x^m\varphi)^{(k)}$: by Leibniz's rule this function is a sum of constant
+multiples of functions $x^{m-j}\varphi^{(k-j)}$ with $0\le j\le\min(k,m)$.
+Therefore $p_{k,m}(\hat\varphi)$ is at most a constant times the sum of the
+$p_{j,l}(\varphi)$ with $j,l\le M=\max(k,m+2)$.
+\end{proof}
+
+The Fourier transform exchanges differentiation and multiplication by the
+variable, hence smoothness and decay.
 
 \begin{example*}[The Fourier transform of the Gaussian]
 \pagelabel{distributions:ex:gaussian}
@@ -939,28 +1204,33 @@ $i\xi\hat\varphi=-i\hat\varphi'$, that is,
 \[
   \hat\varphi'(\xi)=-\xi\hat\varphi(\xi) .
 \]
-This is the same differential equation, so
+This is the same differential equation. The derivative of
+$\xi\mapsto\hat\varphi(\xi)e^{\xi^2/2}$ is
+$(\hat\varphi'(\xi)+\xi\hat\varphi(\xi))e^{\xi^2/2}=0$; so
 $\hat\varphi(\xi)=\hat\varphi(0)e^{-\xi^2/2}$, and
 $\hat\varphi(0)=\int e^{-x^2/2}\,dx=\sqrt{2\pi}$:
 \[
-  \widehat{e^{-x^2/2}}=\sqrt{2\pi}\,e^{-\xi^2/2} .
+  \hat\varphi(\xi)=\sqrt{2\pi}\,e^{-\xi^2/2} .
 \]
-The Gaussian is its own Fourier transform, up to the factor $\sqrt{2\pi}$.
+This Gaussian is its own Fourier transform, up to the factor $\sqrt{2\pi}$.
 \end{example*}
 
-We admit the two fundamental theorems (Jacob and Evans, \emph{A Course in
-Analysis}, Volume~IV, Chapter~11, where Plancherel's theorem is
-Theorem~IV.11.12; they normalise the transform by $(2\pi)^{-1/2}$, which
-removes the factors $2\pi$ below):
+We admit the two fundamental theorems. They are proved in \distribbook{},
+Corollary~11.11 and Theorem~11.12, with the convention used here, and in
+Jacob and Evans, \emph{A Course in Analysis}, Volume~IV, Chapter~11
+(Plancherel's
+theorem is Theorem~IV.11.12 there; they normalise the transform by
+$(2\pi)^{-1/2}$, which removes the factors $2\pi$ below).
 
-\begin{theorem}[Fourier inversion and Plancherel]
+\begin{theorem}[Fourier inversion and Plancherel (quoted)]
 \label{distributions:thm:plancherel}
 The Fourier transform is a linear bijection
 of $\mathcal S(\R)$ onto itself, with
-inverse $\check\psi(x)=\frac1{2\pi}\int\psi(\xi)e^{ix\xi}\,d\xi$, and
-$\int\abs{\hat\varphi}^2=2\pi\int\abs\varphi^2$.
+inverse $\psi\mapsto\check\psi$,
+$\check\psi(x)=\frac1{2\pi}\int\psi(\xi)e^{ix\xi}\,d\xi$, and
+$\int\abs{\hat\varphi}^2=2\pi\int\abs\varphi^2$ for $\varphi\in\mathcal S(\R)$.
 Consequently $\varphi\mapsto(2\pi)^{-1/2}\hat\varphi$
-extends to a unitary operator of $L^2(\R)$.
+extends uniquely to a unitary operator $U$ of $L^2(\R)$.
 \end{theorem}
 
 For the Gaussian of the example on
@@ -969,17 +1239,20 @@ can be computed: $\int\abs{\hat\varphi}^2=2\pi\int e^{-\xi^2}\,d\xi
 =2\pi\sqrt\pi$ and $2\pi\int\abs\varphi^2=2\pi\int e^{-x^2}\,dx
 =2\pi\sqrt\pi$.
 
-\emph{The extension to $L^2$} is by continuity, and needs two facts.
+\emph{The extension to $L^2$}, the last sentence of the theorem, follows from
+the first one. It is by continuity, and needs two facts.
 
 \emph{$\mathcal S$ is dense in $L^2$.} It suffices that
 $\mathcal D\subseteq\mathcal S$ is dense. Continuous functions with
-compact support are dense in $L^2$ (\measurebook{}, Chapter~12),
+compact support are dense in $L^2(\R)$ (\measurebook{}, Proposition~12.12),
 and such a function $f$ is a uniform limit of test functions supported in
 a fixed compact set, hence an $L^2$ limit. Indeed, let $\rho$ be a test
 function supported in $[-1,1]$ with $\rho\ge0$ and $\int\rho=1$, and
 $\rho_\eps(x)=\eps^{-1}\rho(x/\eps)$. The function
-$f_\eps(x)=\int f(y)\rho_\eps(x-y)\,dy$ is $\Cont^\infty$ (Jacob \& Evans,
-Theorem~24.8) and supported within $\eps$ of $\supp f$; and since
+$f_\eps(x)=\int f(y)\rho_\eps(x-y)\,dy$ is $\Cont^\infty$ (it is the convolution
+$T_f*\rho_\eps$, and the fact admitted
+in the proof of \cref{distributions:prop:fundamental} applies) and supported
+within $\eps$ of $\supp f$; and since
 $\int\rho_\eps=1$, substituting $y=x-z$,
 \[
   \abs{f_\eps(x)-f(x)}=\abs{\int\bigl(f(x-z)-f(x)\bigr)\rho_\eps(z)\,dz}
@@ -990,37 +1263,83 @@ of $f$.
 
 \emph{The extension is onto.} The map $\varphi\mapsto(2\pi)^{-1/2}
 \hat\varphi$ is an isometry of $\mathcal S$ for the $L^2$ norm; so it
-extends to an isometry $U$ of $L^2(\R)$ into itself. The range of an
-isometry of a complete space is complete, hence closed; it contains
-$\mathcal S$, which is dense; therefore the range of $U$ is all of
+extends uniquely to a linear isometry $U$ of $L^2(\R)$ into itself. The range
+of an isometry of a complete space is complete, hence closed; it contains
+$\mathcal S$, by the inversion formula, and $\mathcal S$ is dense; therefore the
+range of $U$ is all of
 $L^2$, and $U$ is unitary.
 
 \begin{definition}[Fourier transform of tempered distributions]
 \label{distributions:def:fourier}
-For $T\in\mathcal S'(\R)$, $\pair{\hat T}\varphi=\pair T{\hat\varphi}$.
+For $T\in\mathcal S'(\R)$, the Fourier transform $\hat T$ is given by
+$\pair{\hat T}\varphi=\pair T{\hat\varphi}$ for $\varphi\in\mathcal S(\R)$ (a
+tempered distribution, by \cref{distributions:prop:tempered-fourier}).
 \end{definition}
 
-\emph{$\hat T$ is tempered}, because $p_{k,m}(\hat\varphi)$ is bounded by
-finitely many $p_{k',m'}(\varphi)$. For an integrable function $f$, the
-identity $\int\hat f\varphi=\int f\hat\varphi$ says that the Fourier
-transform of $T_f$ is $T_{\hat f}$: the definition extends the transform of
-functions. For $T\in\mathcal S'$ and a polynomial $P$, the derivative
+For $T\in\mathcal S'(\R)$ and a polynomial $P$, the derivative
 $\pair{T'}\varphi=-\pair T{\varphi'}$ and the product
-$\pair{PT}\varphi=\pair T{P\varphi}$ are tempered by the same formulas as
-in $\mathcal D'$, since $\varphi\mapsto\varphi'$ and
-$\varphi\mapsto P\varphi$ map $\mathcal S$ to itself with bounds of this
-kind (Leibniz's rule). The map $T\mapsto\hat T$ is a bijection of
-$\mathcal S'$ extending the Fourier transform of $L^1$ and of $L^2$
-functions, and $\widehat{T'}=i\xi\hat T$ (Jacob \& Evans,
-Definition~25.7, Corollary~25.8 and Theorem~25.9, with their
-normalisation). The last rule is a one-line computation:
+$\pair{PT}\varphi=\pair T{P\varphi}$ are defined for $\varphi\in\mathcal S(\R)$
+by
+the same formulas as in $\mathcal D'(\R)$. They are tempered: $\varphi'$ and
+$P\varphi$ are in $\mathcal S(\R)$, and by Leibniz's rule their seminorms are
+bounded by constants times finite sums of seminorms of $\varphi$.
+
+\begin{proposition}[The Fourier transform on tempered distributions]
+\label{distributions:prop:tempered-fourier}
+Let $T\in\mathcal S'(\R)$.
+\begin{enumerate}
+  \item $\hat T\in\mathcal S'(\R)$, and $T\mapsto\hat T$ is a linear bijection
+  of
+        $\mathcal S'(\R)$ onto itself.
+  \item If $f\in L^1(\R)$, then $\widehat{T_f}=T_{\hat f}$. If $f\in L^2(\R)$,
+        then $\widehat{T_f}=T_g$ with $g=(2\pi)^{1/2}Uf$, where $U$ is the
+        unitary operator of \cref{distributions:thm:plancherel}. So the
+        definition extends the Fourier transform of functions.
+  \item $\widehat{T'}=i\xi\hat T$: differentiation becomes multiplication by
+        the polynomial $i\xi$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The map $\varphi\mapsto\pair T{\hat\varphi}$ is linear. Let
+$\abs{\pair T\psi}\le C\sum_{k,m\le N}p_{k,m}(\psi)$ for
+$\psi\in\mathcal S(\R)$. With $\psi=\hat\varphi$, each of the finitely many
+$p_{k,m}(\hat\varphi)$ is bounded by a constant times a finite sum of
+$p_{j,l}(\varphi)$, by \cref{distributions:prop:schwartz}~(ii). Thus $\hat T$
+is tempered.
+
+To invert the map, let $\pair{\check T}\varphi=\pair T{\check\varphi}$. Since
+$\check\varphi(x)=\frac1{2\pi}\hat\varphi(-x)$,
+$p_{k,m}(\check\varphi)=\frac1{2\pi}p_{k,m}(\hat\varphi)$, and $\check T$ is
+tempered too. By \cref{distributions:thm:plancherel}, the transform of
+$\check\varphi$ is $\varphi$, and the inverse transform of $\hat\varphi$ is
+$\varphi$. Hence, if $S=\check T$ and $R=\hat T$,
+\[
+  \pair{\hat S}\varphi=\pair S{\hat\varphi}=\pair T\varphi ,\qquad
+  \pair{\check R}\varphi=\pair R{\check\varphi}=\pair T\varphi .
+\]
+So $T\mapsto\hat T$ and $T\mapsto\check T$ are inverse to each other.
+
+(ii) For $f\in L^1(\R)$ and $\varphi\in\mathcal S(\R)$, the identity
+$\int f\hat\varphi=\int\hat f\varphi$ of the beginning of the section says that
+$\pair{\widehat{T_f}}\varphi=\pair{T_{\hat f}}\varphi$.
+
+For $f\in L^2(\R)$, choose $f_n\in\mathcal S(\R)$ with $f_n\to f$ in $L^2(\R)$.
+Then $\hat f_n=(2\pi)^{1/2}Uf_n\to g$ in $L^2(\R)$. By the Cauchy--Schwarz
+inequality both sides of $\int f_n\hat\varphi=\int\hat f_n\varphi$ converge, and
+$\int f\hat\varphi=\int g\varphi$.
+
+(iii) By the second rule of \cref{distributions:prop:schwartz}~(i), multiplied
+by
+$-i$, the derivative $(\hat\varphi)'$ is the transform of
+$-ix\varphi$. Hence
 \[
   \pair{\widehat{T'}}\varphi=\pair{T'}{\hat\varphi}
   =-\pair T{(\hat\varphi)'}=-\pair T{\widehat{-ix\varphi}}
-  =\pair{\hat T}{ix\varphi}=\pair{ix\hat T}\varphi ,
+  =\pair{\hat T}{ix\varphi}=\pair{ix\hat T}\varphi ;
 \]
-using $(\hat\varphi)'=\widehat{-ix\varphi}$ (the second rule above); here
-the variable of $\hat T$ is called $x$ or $\xi$ indifferently.
+here the variable of $\hat T$ is called $x$ or $\xi$ indifferently.
+\end{proof}
 
 \begin{example}[Fourier transforms of distributions]
 \label{distributions:ex:fourier}
@@ -1030,8 +1349,8 @@ the variable of $\hat T$ is called $x$ or $\xi$ indifferently.
         $\pair{\hat\delta}\varphi=\pair\delta{\hat\varphi}=\hat\varphi(0)
         =\int\varphi(x)\,dx=\pair1\varphi$. Conversely
         $\pair{\hat1}\varphi=\int\hat\varphi(\xi)\,d\xi=2\pi\varphi(0)$ by
-        the inversion formula at $x=0$; so $\hat1=2\pi\delta$: the
-        constant has all its energy at frequency $0$.
+        the inversion formula at $x=0$; so $\hat1=2\pi\delta$: the only
+        frequency present in a constant is $0$.
   \item \emph{Translations and oscillations.}
         $\pair{\widehat{\delta_a}}\varphi=\hat\varphi(a)
         =\int\varphi(x)e^{-iax}\,dx$, so $\widehat{\delta_a}$ is the
@@ -1040,14 +1359,24 @@ the variable of $\hat T$ is called $x$ or $\xi$ indifferently.
         \,d\xi=2\pi\varphi(a)$ by inversion, so
         $\widehat{e^{iax}}=2\pi\delta_a$: a pure oscillation is a point
         mass in frequency.
-  \item \emph{A differential equation.} Apply the Fourier transform to
-        $-u''+u=\delta$: by the rule $\widehat{T'}=i\xi\hat T$ used
+  \item \emph{A differential equation.} We look for a tempered distribution
+        $u$ with $-u''+u=\delta$. Apply the Fourier transform: by the rule
+        $\widehat{T'}=i\xi\hat T$ used
         twice, $-(i\xi)^2\hat u+\hat u=\hat\delta$, that is,
-        $(1+\xi^2)\hat u=1$. So $\hat u=\frac1{1+\xi^2}$, and
-        $u(x)=\frac12e^{-\abs x}$, the tempered fundamental solution of
-        $1-\frac{d^2}{dx^2}$ (\cref{distributions:exr:yukawa}); the other
-        solutions, such as $u+ce^x$, are not tempered. In this way
-        constant-coefficient differential equations become algebraic
+        $(1+\xi^2)\hat u=1$.
+
+        We may divide by $1+\xi^2$: for $\varphi\in\mathcal S(\R)$ the function
+        $\psi=\varphi/(1+\xi^2)$ is in $\mathcal S(\R)$, because the derivatives
+        of $1/(1+\xi^2)$ are bounded; so $\pair{\hat u}\varphi
+        =\pair{\hat u}{(1+\xi^2)\psi}=\pair1\psi=\int\frac{\varphi(\xi)}
+        {1+\xi^2}\,d\xi$. Hence $\hat u$ is the function $\frac1{1+\xi^2}$.
+
+        As the Fourier transform is injective on $\mathcal S'(\R)$, there is
+        only one tempered solution, $u(x)=\frac12e^{-\abs x}$
+        (\cref{distributions:exr:yukawa}). The other fundamental solutions of
+        $1-\frac{d^2}{dx^2}$, such as $u+ce^x$ with $c\ne0$, are not tempered.
+
+        In this way constant-coefficient differential equations become algebraic
         equations for the Fourier transform.
 \end{enumerate}
 \end{example}
@@ -1055,25 +1384,29 @@ the variable of $\hat T$ is called $x$ or $\xi$ indifferently.
 \begin{mlthread}[Distributions in learning]
 The empirical distribution of a sample,
 $\frac1n\sum_i\delta_{x_i}$, is a measure, not a
-function; kernel density estimation smooths it by convolution with an
-approximation of the identity,
+function; kernel density estimation replaces it by its convolution with an
+approximation of the identity, the function
 $\frac1n\sum_i\rho_\eps(\cdot-x_i)$, and the choice of
 bandwidth $\eps$ trades the variance of a spiky estimate against the bias of an
-over-smoothed one. Distributional derivatives make sense of non-smooth models:
+over-smoothed one.
+
+Distributional derivatives make sense of non-smooth models:
 a one-dimensional ReLU network $\sum_jc_jr(w_jx+b_j)$ has second derivative
 $\sum_jc_j\abs{w_j}\delta_{-b_j/w_j}$ (for $w_j\ne0$, by the jump rule:
 $r(w_jx+b_j)$ is piecewise linear with a slope jump of $\abs{w_j}$ at
 $-b_j/w_j$), a sum of point masses at its breakpoints, and when these are
 distinct the total mass $\sum_j\abs{c_jw_j}$ of this measure is a natural
-measure of complexity in the analysis of wide shallow networks. On the Fourier
-side, Bochner's theorem (\cref{rkhs:thm:bochner})
-identifies translation-invariant
-kernels with positive measures in frequency,
-and the MMD of a translation-invariant
-kernel compares the characteristic functions
-of two distributions weighted by that
-measure. Diffusion and score-based generative models rest on the heat equation,
-whose fundamental solution is the Gaussian kernel, and on its time reversal.
+measure of complexity in the analysis of wide shallow networks.
+
+On the Fourier side, Bochner's theorem (\cref{rkhs:thm:bochner})
+identifies continuous translation-invariant kernels on $\R^d$ with finite
+measures in frequency, and the squared MMD of such a
+kernel is the integral, with respect to that measure, of the squared distance
+between the characteristic functions of the two probability distributions.
+
+Diffusion models add Gaussian noise to the data step by step, and learn to
+reverse this. In the simplest case the density of the noisy data solves the heat
+equation, whose fundamental solution is the Gaussian kernel.
 \end{mlthread}
 
 % =====================================================================
@@ -1109,7 +1442,7 @@ transform) develop the theory with the locally convex topologies omitted here.
   \item Every distribution has derivatives of all orders, defined by
         $\pair{T'}\varphi=-\pair T{\varphi'}$;
         $H'=\delta$, $\abs x''=2\delta$; jumps produce
-        Dirac masses; $T'=0$ only for constants.
+        Dirac masses; on an interval, $T'=0$ only for constants.
   \item Convergence in $\mathcal D'$ is weak$^*$ convergence; differentiation is
         continuous for it, and approximations of the identity tend to $\delta$.
   \item Fundamental solutions solve
@@ -1117,8 +1450,9 @@ transform) develop the theory with the locally convex topologies omitted here.
         $\mathcal D'$; $H^1(a,b)$ is the
         space of absolutely continuous functions with
         $L^2$ derivative.
-  \item The Fourier transform is a bijection of $\mathcal S$ and, by duality, of
-        $\mathcal S'$; it turns derivatives into multiplications, with
+  \item The Fourier transform is a bijection of $\mathcal S(\R)$ and, by
+  duality,
+        of $\mathcal S'(\R)$; it turns derivatives into multiplications, with
         $\hat\delta=1$.
 \end{itemize}
 \end{chaptersummary}
