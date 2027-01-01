@@ -19,8 +19,10 @@
 % An exercise of Bowers & Kalton solved in full, restated in our words:
 %   \begin{bkexercise}{2.7}{Title} ... \end{bkexercise}
 %   \solutionhead ...
-\newtcolorbox{bkexercise}[2]{bookbox=bookdef,
+% The box is kept on the page of the first lines of its solution.
+\newtcolorbox{bkexercise}[2]{bookbox=bookdef, after=\par\nobreak\vskip4pt,
   title={#1\ifstrempty{#2}{}{\ (#2)}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
 
 \renewcommand{\theequation}{\thechapter.\arabic{equation}}
@@ -40,34 +42,59 @@
 \addcontentsline{toc}{chapter}{How to use this guide}
 
 This guide follows the eight chapters of Bowers and Kalton's \emph{An Introductory
-Course in Functional Analysis}, keeping their chapter numbers; their appendices on
-measure theory and on results from other areas are covered by \emph{Measure Theory}
-and \emph{Topology} (see the book's Appendix~\bookref{ch:background}). The guide does
-not explain the theory again: that is the job of the book \emph{Functional Analysis},
-referred to below as \emph{the book}. For each chapter it has four parts.
+Course in Functional Analysis}, and keeps their chapter numbers.
+
+The guide does not explain the theory again. That is the job of the book \emph{Functional
+Analysis}, which is called \emph{the book} below. Their two appendices, on measure theory and
+on results from other areas, have no chapter here: these subjects are in \emph{Measure
+Theory} and \emph{Topology}, two other books of the same series, and Appendix~\bookref{ch:background}
+of the book lists the results that are used.
+
+Each chapter of the guide has four parts.
 \begin{itemize}
-  \item \textbf{Where it is in the book}: a table matching each section to the
-        chapters and results of the book.
-  \item \textbf{What Bowers and Kalton do differently}: definitions, proof
-        strategies, notation, order of results.
-  \item \textbf{Points to watch}: conventions that differ from the book, and places
+  \item \textbf{Where it is in the book}: a table that gives, for each section of Bowers and
+        Kalton, the matching chapters and results of the book.
+  \item \textbf{What Bowers and Kalton do differently}: definitions, proofs, order of the
+        results.
+  \item \textbf{Points to watch}: conventions that differ from those of the book, and places
         to read carefully.
-  \item \textbf{Exercises}: Bowers and Kalton give hints but no solutions. The guide
-        solves every exercise in full, except
-        Exercise~4.13, where it proves the case
-        $p=2$ (see the pitfall there). Each
-        is restated in our own words and referred
-        to by their number (2.7 is the seventh exercise of their Chapter~2). Results of
-        Bowers and Kalton are cited by their numbers (Theorem~2.20); results of the
-        book by ``the book''.
+  \item \textbf{Exercises}: every exercise, restated in our own words, with a full solution.
+        Bowers and Kalton give a hint for some of them, and no solutions.
 \end{itemize}
 
-\paragraph{Notation.} Bowers and Kalton write $\mathcal L(X,Y)$ and $X^*$ as the book
-does, $T^*$ for the Banach space adjoint (the book's $T\tp$) as well as for the Hilbert
-space adjoint, $\ker T$ for $\Ker T$, $B_X$ for the closed unit ball, $\operatorname{Sp}(a)$
-for the spectrum $\sigma(a)$, $\mathcal K(X,Y)$ for the compact operators, $(x,y)$ for an
-inner product, $E^\perp$ and $F_\perp$ for annihilators and pre-annihilators (the book's
-$M^\perp$ and ${}^\perp N$). Their $\ell_p$ and $L_p$ are the book's $\ell^p$ and $L^p$.
+\paragraph{References.} A number alone is a number of Bowers and Kalton: Theorem~2.20 is the
+twentieth item of their Chapter~2, and Exercise~2.7 is the seventh exercise of that chapter.
+For a result of the book the guide says so, or gives the number in the table, in the column
+``The book''.
+
+The solutions use the results that come before the exercise in their text, and sometimes a
+result of the book. In the second case the number is given.
+
+\paragraph{Notation.} The guide keeps the notation of Bowers and Kalton in their exercises. The
+signs $X^*$, $\mathcal L(X,Y)$ and $\mathcal K(X,Y)$ (compact operators) are the same in both
+texts; the table gives the signs that differ. In the guide, as in the book, a positive number
+is $>0$, and $\log$ is the natural logarithm.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Bowers and Kalton & The book & Meaning \\
+\midrule
+$\ell_p$, $L_p$ & $\ell^p$, $L^p$ & sequence and function spaces \\
+$C^{(1)}[0,1]$ & $\Cont^1[0,1]$ & continuously differentiable functions \\
+$B_X$; $\operatorname{int}(B_X)$ or $U_X$ & $\cball01$; $\ball01$ & closed and open unit
+  ball \\
+$\ker T$; $T(X)$ & $\Ker T$; $\Ran T$ & kernel and range \\
+$T^*$, for Banach spaces & $T\tp$ & adjoint, between the dual spaces \\
+$T^*$, for Hilbert spaces & $T^*$ & adjoint for the inner products \\
+$E^\perp$, $F_\perp$ & $M^\perp$, ${}^\perp N$ & annihilator and pre-annihilator
+  \\
+$(x,y)$ & $\inner xy$ & inner product, linear in $x$ \\
+$\chi_A$ & $\ind_A$ & indicator function of a set \\
+$\operatorname{Sp}(a)$ & $\sigma(a)$ & spectrum \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \tableofcontents
 

@@ -7,49 +7,90 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}P{0.2\linewidth}P{0.36\linewidth}P{0.36\linewidth}@{}}
 \toprule
 B\&K & Topic & The book \\
 \midrule
 Def.~1.1--1.4 & normed, metric and Banach spaces &
-  Definitions~\bookref{normed-spaces:def:norm}, \bookref{normed-spaces:def:banach} \\
-Def.~1.5, Prop.~1.6, Cor.~1.8 & bounded operators; continuity iff boundedness &
+  Definitions~\bookref{normed-spaces:def:norm}, \bookref{normed-spaces:def:banach},
+  Proposition~\bookref{normed-spaces:prop:metric} \\ \addlinespace[3pt]
+Def.~1.5, Prop.~1.6, Cor.~1.8 & bounded operators; a linear map is continuous if
+  and only if it is bounded &
   Definition~\bookref{operators:def:bounded},
-  Theorem~\bookref{operators:thm:continuity} \\
+  Theorem~\bookref{operators:thm:continuity},
+  Proposition~\bookref{operators:prop:norm-formulas} \\ \addlinespace[3pt]
 Def.~1.9, Props.~1.10--1.11 & the space $\mathcal L(X,Y)$, its norm, completeness &
-  Proposition~\bookref{operators:prop:norm-formulas},
-  Theorem~\bookref{operators:thm:LXY} \\
-Def.~1.12 & isomorphisms and equivalent norms &
-  Definition~\bookref{operators:def:isomorphism} \\
-Def.~1.13 & the dual space & Definition~\bookref{operators:def:LXY} \\
-Defs.~1.14--1.15 & balls and the closed unit ball & --- \\
+  Definitions~\bookref{operators:def:LXY}, \bookref{operators:def:norm},
+  Theorem~\bookref{operators:thm:LXY} \\ \addlinespace[3pt]
+before Def.~1.12 & isometries & Definition~\bookref{operators:def:isomorphism} \\ \addlinespace[3pt]
+Def.~1.12 & isomorphisms &
+  Definition~\bookref{operators:def:isomorphism},
+  Proposition~\bookref{operators:prop:isomorphism} \\ \addlinespace[3pt]
+after Def.~1.12 & equivalent norms &
+  Definition~\bookref{normed-spaces:def:equivalent} \\ \addlinespace[3pt]
+Def.~1.13 & the dual space & Definition~\bookref{operators:def:LXY} \\ \addlinespace[3pt]
+Defs.~1.14--1.15 & open and closed balls &
+  Proposition~\bookref{normed-spaces:prop:metric}~(iv); signs in the preface \\ \addlinespace[3pt]
+Historical comments & Fredholm's integral equation &
+  Example~\bookref{operators:ex:volterra},
+  Exercise~\bookref{operators:exr:fredholm},
+  \bookch{ch:integral-equations} \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+The topological notions that they recall in this chapter (open, closed, dense and
+compact sets, homeomorphisms) are not in the book: they are in \emph{Topology}.
 
 % =====================================================================
 \section{What Bowers and Kalton do differently}
 % =====================================================================
 
 \paragraph{A short chapter of definitions.} Their Chapter~1 sets up the language
-(normed spaces, operators, $\mathcal L(X,Y)$, duals, isomorphisms) and postpones
-examples to Chapter~2. The book introduces the classical spaces first
-(\bookch{ch:normed-spaces}) and operators afterwards (\bookch{ch:operators}), with
-many examples of operator norms.
+(normed spaces, operators, $\mathcal L(X,Y)$, duals, isomorphisms). The examples come
+in their Chapter~2.
 
-\paragraph{Norm via supremum.} Their operator norm is $\sup\{\norm{Tx}:\norm x\le1\}$,
-and their Corollary~1.8, drawn from the proof of Proposition~1.6, adds the description
-as an infimum of admissible constants; the book collects the four equivalent formulas in
-Proposition~\bookref{operators:prop:norm-formulas}.
+The book introduces the classical spaces first (\bookch{ch:normed-spaces}) and the
+operators afterwards (\bookch{ch:operators}), with many examples of operator norms.
+
+\paragraph{The norm as a supremum.} Their definition of the operator norm is
+\[
+  \norm T=\sup\{\norm{Tx}:\norm x\le1\} .
+\]
+Their Corollary~1.8, drawn from the proof of Proposition~1.6, adds that $\norm T$ is
+also the infimum of the numbers $K$ with $\norm{Tx}\le K\norm x$ for all $x$.
+
+The book takes this infimum as the definition, and shows in
+Proposition~\bookref{operators:prop:norm-formulas} that the supremum, and two other
+formulas, give the same number.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
 \begin{pitfall}[Two meanings of bounded]
-A bounded operator is bounded on the unit ball, not on the whole space; a non-zero
-linear map is never bounded as a function on $X$ (their Exercise~1.4). The book
-comments on this after Definition~\bookref{operators:def:bounded}.
+A bounded operator is bounded on the unit ball, not on the whole space. A non-zero
+linear map is never bounded as a function on $X$: this is their Exercise~1.4.
+
+The book comments on this after Definition~\bookref{operators:def:bounded}.
+\end{pitfall}
+
+\begin{pitfall}[Isometries]
+Their isometries need not be linear. In the book an isometry is a linear map
+(Definition~\bookref{operators:def:isomorphism}). For a linear map the two definitions
+agree.
+
+In both texts an isometry need not be onto. Bowers and Kalton call two spaces
+\emph{isometric} as soon as there is an isometry between them; with this wording alone,
+$\R$ would be isometric to $\R^2$, by $t\mapsto(t,0)$. Two spaces are identical as
+normed spaces when there is an isometry of one \emph{onto} the other, that is, an
+isometric isomorphism if the map is linear.
+\end{pitfall}
+
+\begin{pitfall}[The signs for the unit balls]
+In their text $B_X$ is always the closed unit ball and $U_X$ the open one. In the book
+$B_X$ is the open unit ball in \bookch{ch:completeness-consequences} and the closed one
+in \bookch{ch:compact-operators}, and each of the two chapters says so.
 \end{pitfall}
 
 % =====================================================================
@@ -57,166 +98,347 @@ comments on this after Definition~\bookref{operators:def:bounded}.
 % =====================================================================
 
 \begin{bkexercise}{1.1}{Convergent sequences are Cauchy}
-In a metric space, every convergent sequence is a Cauchy sequence.
+Show that in a metric space every convergent sequence is a Cauchy sequence.
 \end{bkexercise}
 \solutionhead
-If $x_n\to x$ and $\eps>0$, choose $N$ with $d(x_n,x)<\eps/2$ for $n\ge N$. Then for
-$m,n\ge N$, $d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\eps$.
+Let $x_n\to x$ and $\eps>0$. Choose $N$ with $d(x_n,x)<\eps/2$ for all $n\ge N$. For
+$m,n\ge N$, by the triangle inequality and the symmetry of $d$,
+\[
+  d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\frac\eps2+\frac\eps2=\eps .
+\]
+Therefore $(x_n)$ is a Cauchy sequence.
 
 \begin{bkexercise}{1.2}{Convergent sequences are bounded}
-In a normed space, a convergent sequence is bounded. Does every bounded sequence
-converge?
+A sequence $(x_n)$ in a normed space is \emph{bounded} if there is $M>0$ with
+$\norm{x_n}\le M$ for all $n$. Show that a convergent sequence is bounded. Must a
+bounded sequence converge?
 \end{bkexercise}
 \solutionhead
-If $x_n\to x$, choose $N$ with $\norm{x_n-x}\le1$ for $n\ge N$; then
-$\norm{x_n}\le\norm x+1$ for $n\ge N$, and $M=\max(\norm{x_1},\dots,\norm{x_{N-1}},
-\norm x+1)$ bounds the sequence. The converse fails: in $\R$, $(-1)^n$ is bounded and
-does not converge; in $\ell^2$, the unit vectors $e_n$ are bounded and have no convergent
-subsequence, since $\norm{e_n-e_m}=\sqrt2$ for $n\ne m$.
+Let $x_n\to x$. Choose $N$ with $\norm{x_n-x}\le1$ for all $n\ge N$. Then
+\[
+  \norm{x_n}\le\norm{x_n-x}+\norm x\le1+\norm x\qquad\text{for }n\ge N .
+\]
+The number $M=\max\{\norm{x_1},\dots,\norm{x_N},1+\norm x\}>0$ satisfies
+$\norm{x_n}\le M$ for every $n$.
+
+The converse is false. In $\R$, the sequence $((-1)^n)$ is bounded and does not
+converge.
+
+In infinite dimension more goes wrong: a bounded sequence need not even have a
+convergent subsequence. In $\ell^2$ the unit vectors $e_n$ have norm $1$, but
+$\norm{e_n-e_m}=\sqrt2$ for $n\ne m$. So no subsequence of $(e_n)$ is a Cauchy sequence,
+and by Exercise~1.1 none converges.
 
 \begin{bkexercise}{1.3}{Reverse triangle inequality}
-In a normed space, $\abs{\norm x-\norm y}\le\norm{x-y}$.
+Show that $\abs{\norm x-\norm y}\le\norm{x-y}$ for all $x,y$ in a normed space.
 \end{bkexercise}
 \solutionhead
-$\norm x=\norm{(x-y)+y}\le\norm{x-y}+\norm y$, so $\norm x-\norm y\le\norm{x-y}$;
-exchanging $x$ and $y$, $\norm y-\norm x\le\norm{y-x}=\norm{x-y}$.
+By the triangle inequality, $\norm x=\norm{(x-y)+y}\le\norm{x-y}+\norm y$, so
+$\norm x-\norm y\le\norm{x-y}$.
+
+With $x$ and $y$ exchanged, $\norm y-\norm x\le\norm{y-x}=\norm{x-y}$.
+
+The number $\abs{\norm x-\norm y}$ is one of $\norm x-\norm y$ and $\norm y-\norm x$;
+therefore it is at most $\norm{x-y}$. (This is
+Proposition~\bookref{normed-spaces:prop:metric}~(ii) of the book.)
 
 \begin{bkexercise}{1.4}{Bounded operators are unbounded functions}
-A non-zero bounded linear operator $T\colon X\to Y$ is not bounded as a function on
-$X$.
+A function $f\colon X\to Y$ between normed spaces is \emph{bounded on $X$} if there is
+$M>0$ with $\norm{f(x)}\le M$ for all $x\in X$. Show that a non-zero bounded linear
+operator $T\colon X\to Y$ is not bounded on $X$.
 \end{bkexercise}
 \solutionhead
-Choose $x$ with $Tx\ne0$. For $t>0$, $\norm{T(tx)}=t\norm{Tx}\to\infty$ as
-$t\to\infty$, so no $M$ bounds $\norm{Tz}$ for all $z\in X$.
+Since $T\ne0$, there is $x\in X$ with $Tx\ne0$. For $t>0$,
+\[
+  \norm{T(tx)}=\norm{t\,Tx}=t\norm{Tx} ,
+\]
+and the right-hand side tends to $\infty$ as $t\to\infty$. Therefore no $M$ satisfies
+$\norm{Tz}\le M$ for all $z\in X$.
 
 \begin{bkexercise}{1.5}{The operator norm is a norm}
-Complete the proof that $\norm T=\sup\{\norm{Tx}:\norm x\le1\}$ is a norm on
-$\mathcal L(X,Y)$.
+Complete the proof of their Proposition~1.10: $\norm T=\sup\{\norm{Tx}:\norm x\le1\}$ is
+a norm on $\mathcal L(X,Y)$.
 \end{bkexercise}
 \solutionhead
-The triangle inequality is proved in the text. $\norm T$ is finite and non-negative
-for bounded $T$. If $\norm T=0$, then $Tx=0$ for $\norm x\le1$, and by homogeneity
-$Tx=\norm x\,T(x/\norm x)=0$ for every $x\ne0$, so $T=0$. For a scalar $\lambda$,
-$\norm{(\lambda T)x}=\abs\lambda\norm{Tx}$, and taking suprema,
-$\norm{\lambda T}=\abs\lambda\norm T$. (This is Theorem~\bookref{operators:thm:LXY} of the
-book.)
+The triangle inequality is proved in their text. Two properties remain.
+
+\emph{Non-negativity, and zero only at $0$.} For $T\in\mathcal L(X,Y)$ the supremum is
+finite, because $T$ is bounded, and it is at least $\norm{T0}=0$. If $T=0$, then
+$\norm T=0$.
+
+Conversely, let $\norm T=0$. Then $Tx=0$ for every $x$ with $\norm x\le1$. For
+$x\ne0$, the vector $x/\norm x$ has norm $1$, and by linearity
+\[
+  Tx=\norm x\,T\Bigl(\frac x{\norm x}\Bigr)=0 .
+\]
+Also $T0=0$; therefore $T=0$.
+
+\emph{Homogeneity.} Let $\lambda$ be a scalar. Since
+$\norm{(\lambda T)x}=\abs\lambda\norm{Tx}$ for every $x$, and $\abs\lambda\ge0$,
+\[
+  \norm{\lambda T}=\sup_{\norm x\le1}\abs\lambda\norm{Tx}
+  =\abs\lambda\sup_{\norm x\le1}\norm{Tx}=\abs\lambda\norm T .
+\]
+(This is the first part of Theorem~\bookref{operators:thm:LXY} of the book.)
 
 \begin{bkexercise}{1.6}{Duals are Banach spaces}
-For every normed space $X$, $X^*$ is a Banach space.
+Show that the dual $X^*$ of every normed space $X$ is a Banach space.
 \end{bkexercise}
 \solutionhead
-$X^*=\mathcal L(X,\K)$ and $\K$ is complete, so this is their Proposition~1.11 with $Y=\K$.
-Directly: if $(\phi_n)$ is Cauchy in $X^*$, then for each $x$,
-$\abs{\phi_n(x)-\phi_m(x)}\le\norm{\phi_n-\phi_m}\norm x$, so $\phi(x)=\lim\phi_n(x)$
-exists; $\phi$ is linear; given $\eps$, $\abs{\phi_n(x)-\phi_m(x)}\le\eps$ for $\norm x\le1$
-and $m,n\ge N$, and letting $m\to\infty$, $\abs{\phi_n(x)-\phi(x)}\le\eps$. Hence
-$\phi=\phi_N-(\phi_N-\phi)$ is bounded and $\phi_n\to\phi$ in norm.
+By definition $X^*=\mathcal L(X,\K)$. By Exercise~1.5 this is a normed space. The target
+$\K$ is $\R$ or $\C$, a complete space. Therefore, by their Proposition~1.11 with
+$Y=\K$, the space $X^*$ is complete.
+
+The space $X$ itself need not be complete. Here is the proof of completeness, written
+out in this case.
+
+\emph{Step 1: a candidate.} Let $(\phi_n)$ be a Cauchy sequence in $X^*$. For each
+$x\in X$,
+\[
+  \abs{\phi_n(x)-\phi_m(x)}\le\norm{\phi_n-\phi_m}\norm x ,
+\]
+so $(\phi_n(x))_n$ is a Cauchy sequence of scalars. Let
+$\phi(x)=\lim_n\phi_n(x)$. Limits of sums and of multiples of scalar sequences are the
+sums and multiples of the limits, so $\phi$ is linear.
+
+\emph{Step 2: $\phi$ is bounded, and $\phi_n\to\phi$ in norm.} Let $\eps>0$, and choose
+$N$ with $\norm{\phi_n-\phi_m}\le\eps$ for $m,n\ge N$. For $\norm x\le1$ and $m,n\ge N$
+we have $\abs{\phi_n(x)-\phi_m(x)}\le\eps$. Let $m\to\infty$ with $n$ and $x$ fixed:
+\[
+  \abs{\phi_n(x)-\phi(x)}\le\eps\qquad\text{for all }n\ge N,\ \norm x\le1 .
+\]
+So $\phi_N-\phi$ is bounded, and $\phi=\phi_N-(\phi_N-\phi)$ is in $X^*$. The same
+inequality says that $\norm{\phi_n-\phi}\le\eps$ for all $n\ge N$. Therefore
+$\phi_n\to\phi$ in $X^*$.
 
 \begin{bkexercise}{1.7}{Integration is a bounded functional}
-On $\Cont[0,1]$ with the maximum norm, $A(f)=\int_0^1f(x)\,dx$ is a bounded linear
-functional.
+On $\Cont[0,1]$ with the maximum norm $\norm f=\max_{t\in[0,1]}\abs{f(t)}$, show that
+$A(f)=\int_0^1f(x)\,dx$ defines a bounded linear functional.
 \end{bkexercise}
 \solutionhead
-Linearity is linearity of the integral. For all $f$,
-$\abs{A(f)}\le\int_0^1\abs{f}\le\max\abs f=\norm f$, so $\norm A\le1$; the constant $1$
-gives $A(1)=1$, so $\norm A=1$.
+$A$ is linear because the integral is linear. For every $f\in\Cont[0,1]$,
+\[
+  \abs{A(f)}\le\int_0^1\abs{f(x)}\,dx\le\int_0^1\norm f\,dx=\norm f .
+\]
+Therefore $A$ is bounded, with $\norm A\le1$.
 
-\begin{bkexercise}{1.8}{An unbounded evaluation}
-On $\Cont^1[0,1]$ with the maximum norm, $B(f)=f'(0)$, the derivative at $0$, is a
-linear functional that is not bounded.
+In fact $\norm A=1$: the constant function $1$ has norm $1$, and $A(1)=1$.
+
+\begin{bkexercise}{1.8}{The derivative at a point}
+On the space $\Cont^1[0,1]$ of continuously differentiable functions, with the maximum
+norm $\norm f=\max_{t\in[0,1]}\abs{f(t)}$, show that $B(f)=f'(0)$ (the derivative
+at~$0$) defines a linear functional that is not bounded.
 \end{bkexercise}
 \solutionhead
-$B$ is linear. Let $f_n(t)=\sin(nt)$; then $\norm{f_n}\le1$ and $B(f_n)=n\cos0=n$, so $B$
-is unbounded. (Evaluation $f\mapsto f(0)$ of the function itself would be bounded, of
-norm $1$.) More generally, differentiation is unbounded
-for the maximum norm (the book's Example~\bookref{operators:ex:unbounded}).
+$B$ is linear, because $(\alpha f+\beta g)'(0)=\alpha f'(0)+\beta g'(0)$.
+
+For $n\in\N$ let $f_n(t)=\sin(nt)$. Then $\norm{f_n}\le1$, while $f_n'(t)=n\cos(nt)$ and
+\[
+  B(f_n)=n\cos0=n .
+\]
+So $\sup\{\abs{B(f)}:\norm f\le1\}\ge n$ for every $n$. Therefore $B$ is not bounded.
+
+Compare with the evaluation $f\mapsto f(0)$ of the function itself, which is bounded,
+of norm $1$. The book treats the whole derivative $f\mapsto f'$ in
+Example~\bookref{operators:ex:unbounded}~(a), with the same functions $f_n$.
 
 \begin{bkexercise}{1.9}{Functionals with nested kernels}
-If $S,T\in X^*$ and $\Ker T\subseteq\Ker S$, then $S=cT$ for some scalar $c$.
+Let $S,T\in X^*$ be such that $T(x)=0$ implies $S(x)=0$. Show that there is a constant
+$c$ with $S(x)=c\,T(x)$ for all $x\in X$.
 \end{bkexercise}
 \solutionhead
-If $T=0$, then $\Ker S=X$, so $S=0=0\cdot T$. Otherwise choose $x_0$ with $T(x_0)=1$ and
-put $c=S(x_0)$. For $x\in X$, $x-T(x)x_0\in\Ker T\subseteq\Ker S$, so
-$S(x)=T(x)S(x_0)=cT(x)$. (Continuity is not needed.)
+The hypothesis says that $\Ker T\subseteq\Ker S$.
+
+\emph{Case $T=0$.} Then $S(x)=0$ for every $x$, and $S=0=0\cdot T$: take $c=0$.
+
+\emph{Case $T\ne0$.} There is a vector on which $T$ is not zero; divided by the value
+of $T$, it gives $x_0$ with $T(x_0)=1$. Put $c=S(x_0)$. For $x\in X$ let
+$z=x-T(x)x_0$. Then
+\[
+  T(z)=T(x)-T(x)T(x_0)=0 ,
+\]
+so $S(z)=0$ by hypothesis. Therefore
+\[
+  0=S(z)=S(x)-T(x)S(x_0)=S(x)-c\,T(x) .
+\]
+
+Continuity is not used: the result is true for all linear functionals on a vector space.
 
 \begin{bkexercise}{1.10}{Closed means sequentially closed}
-A subset $E$ of a metric space is closed iff it contains the limits of all
-convergent sequences of its points.
+Show that a subset $E$ of a metric space $M$ is closed if and only if every sequence of
+points of $E$ that converges in $M$ has its limit in $E$.
 \end{bkexercise}
 \solutionhead
-Let $E$ be closed and $x_n\in E$, $x_n\to x$. If $x\notin E$, some ball $B(x,r)$ lies in
-the open complement of $E$, but $x_n\in B(x,r)$ for large $n$: a contradiction.
-Conversely, suppose $E$ contains the limits of its convergent sequences, and let
-$x\notin E$. If every ball $B(x,1/n)$ met $E$, choosing $x_n$ in $B(x,1/n)\cap E$ would give
-$x_n\to x$, so $x\in E$, a contradiction. So some ball around $x$ misses $E$: the
-complement is open.
+\emph{A closed set contains these limits.} Let $E$ be closed, $x_n\in E$ and $x_n\to x$
+in $M$. Suppose that $x\notin E$. The complement of $E$ is open, so some ball $B(x,r)$
+contains no point of $E$. But $d(x_n,x)<r$ for large $n$, so $x_n\in B(x,r)\cap E$: a
+contradiction. Therefore $x\in E$.
 
-\begin{bkexercise}{1.11}{Isomorphisms by inequalities}
-A linear surjection $T\colon X\to Y$ is an isomorphism iff there are $c_1,c_2>0$ with
-$c_1\norm x\le\norm{Tx}\le c_2\norm x$ for all $x$.
+\emph{A set that contains these limits is closed.} Let $x\notin E$. Suppose that every
+ball $B(x,\frac1n)$ contains a point of $E$; choose $x_n\in B(x,\frac1n)\cap E$. Then
+$d(x_n,x)<\frac1n$, so $x_n\to x$, and by hypothesis $x\in E$: a contradiction.
+
+So there is $n$ with $B(x,\frac1n)\cap E=\emptyset$. Since $x$ was any point of the
+complement of $E$, this complement is open. Therefore $E$ is closed.
+
+\begin{bkexercise}{1.11}{Isomorphisms by two inequalities}
+Let $T\colon X\to Y$ be a linear map of a normed space onto another. Show that $T$ is an
+isomorphism if and only if there are constants $c_1>0$ and $c_2>0$ with
+\[
+  c_1\norm x\le\norm{Tx}\le c_2\norm x\qquad\text{for all }x\in X .
+\]
 \end{bkexercise}
 \solutionhead
-If $T$ is an isomorphism, $\norm{Tx}\le\norm T\norm x$ and $\norm x=\norm{T^{-1}Tx}\le
-\norm{T^{-1}}\norm{Tx}$, so $c_2=\norm T$ and $c_1=1/\norm{T^{-1}}$ work ($T^{-1}\ne0$ if
-$X\ne\{0\}$; for $X=\{0\}$ any constants work). Conversely, the left inequality shows that
-$T$ is injective, hence bijective, and for $y=Tx$, $\norm{T^{-1}y}=\norm x\le\frac1{c_1}
-\norm y$; the right one shows that $T$ is bounded. So $T$ and $T^{-1}$ are continuous.
+\emph{An isomorphism satisfies the inequalities.} Let $T$ be an isomorphism. If
+$X=\{0\}$, every pair of constants will do, so let $X\ne\{0\}$. Then $T^{-1}\ne0$, and
+$\norm{T^{-1}}>0$. For $x\in X$,
+\[
+  \norm{Tx}\le\norm T\norm x
+  \qquad\text{and}\qquad
+  \norm x=\norm{T^{-1}(Tx)}\le\norm{T^{-1}}\norm{Tx} .
+\]
+So the inequalities hold with $c_2=\norm T$, which is positive because $T\ne0$, and
+$c_1=1/\norm{T^{-1}}$.
+
+\emph{The inequalities give an isomorphism.} If $Tx=0$, then $c_1\norm x\le0$, so
+$x=0$. Thus $T$ is injective; it is onto by hypothesis, hence bijective.
+
+The right-hand inequality says that $T$ is bounded. For $y\in Y$ let $x=T^{-1}y$; the
+left-hand inequality gives
+\[
+  \norm{T^{-1}y}=\norm x\le\frac1{c_1}\norm{Tx}=\frac1{c_1}\norm y ,
+\]
+so $T^{-1}$ is bounded too. By their Proposition~1.6 both maps are continuous; therefore
+$T$ is an isomorphism. (In the book this is
+Proposition~\bookref{operators:prop:isomorphism}.)
 
 \begin{bkexercise}{1.12}{Operators not bounded below}
-If $T\in\mathcal L(X,Y)$ is not bounded below, there are unit vectors $x_n$ with
-$Tx_n\to0$.
+Let $X$, $Y$ be Banach spaces and let $T\in\mathcal L(X,Y)$ not be bounded below: there is
+no $c>0$ with $\norm{Tx}\ge c\norm x$ for all $x$. Show that there are vectors
+$x_n$ with $\norm{x_n}=1$ and $\lim_n\norm{Tx_n}=0$.
 \end{bkexercise}
 \solutionhead
-For each $n$, $c=1/n$ fails, so there is $z_n$ with $\norm{Tz_n}<\frac1n\norm{z_n}$; then
-$z_n\ne0$, and $x_n=z_n/\norm{z_n}$ is a unit vector with $\norm{Tx_n}<\frac1n$.
-(Completeness is not needed.)
+Let $n\in\N$. The constant $c=\frac1n$ does not have the property, so there is
+$z_n\in X$ with
+\[
+  \norm{Tz_n}<\frac1n\norm{z_n} .
+\]
+In particular $\norm{z_n}>0$. Let $x_n=z_n/\norm{z_n}$. Then $\norm{x_n}=1$ and
+\[
+  \norm{Tx_n}=\frac{\norm{Tz_n}}{\norm{z_n}}<\frac1n .
+\]
+Therefore $\norm{Tx_n}\to0$. (The completeness of $X$ and $Y$ is not used.)
 
 \begin{bkexercise}{1.13}{Equivalent norms}
-If $\norm\cdot_\alpha$ and $\norm\cdot_\beta$ are equivalent norms on $X$, then
-$(X,\norm\cdot_\alpha)$ and $(X,\norm\cdot_\beta)$ are isomorphic.
+Let $\norm\cdot_\alpha$ and $\norm\cdot_\beta$ be equivalent norms on a vector space $X$.
+Show that there is an isomorphism of $(X,\norm\cdot_\alpha)$ onto
+$(X,\norm\cdot_\beta)$.
 \end{bkexercise}
 \solutionhead
-The identity map $I\colon(X,\norm\cdot_\alpha)\to(X,\norm\cdot_\beta)$ is a linear
-bijection, and $c_1\norm x_\alpha\le\norm{Ix}_\beta\le c_2\norm x_\alpha$; by
-Exercise~1.11 it is an isomorphism.
+Let $I\colon(X,\norm\cdot_\alpha)\to(X,\norm\cdot_\beta)$ be the identity map, $Ix=x$. It
+is linear and onto. Since the norms are equivalent, there are $c_1,c_2>0$ with
+\[
+  c_1\norm x_\alpha\le\norm{Ix}_\beta\le c_2\norm x_\alpha\qquad\text{for all }x\in X .
+\]
+Therefore, by Exercise~1.11, $I$ is an isomorphism.
 
 \begin{bkexercise}{1.14}{Norms transported by an isomorphism}
-If $T\in\mathcal L(X,Y)$ is an isomorphism, then $\norm x_T=\norm{Tx}_Y$ is a norm on $X$,
-equivalent to $\norm\cdot_X$.
+Let $T\in\mathcal L(X,Y)$ be an isomorphism. Show that $\norm x_T=\norm{Tx}_Y$ is a norm
+on $X$, equivalent to the norm $\norm\cdot_X$.
 \end{bkexercise}
 \solutionhead
-$\norm x_T=0$ iff $Tx=0$ iff $x=0$, as $T$ is injective; homogeneity and the triangle
-inequality follow from linearity of $T$ and the properties of $\norm\cdot_Y$. By
-Exercise~1.11, $c_1\norm x_X\le\norm x_T\le c_2\norm x_X$.
+\emph{It is a norm.} We have $\norm x_T\ge0$, and $\norm x_T=0$ means $Tx=0$, that is
+$x=0$, because $T$ is injective.
+
+For a scalar $\lambda$ and $x,z\in X$, the linearity of $T$ and the properties of
+$\norm\cdot_Y$ give
+\[
+  \norm{\lambda x}_T=\norm{\lambda Tx}_Y=\abs\lambda\norm x_T ,
+  \qquad
+  \norm{x+z}_T=\norm{Tx+Tz}_Y\le\norm x_T+\norm z_T .
+\]
+
+\emph{It is equivalent to $\norm\cdot_X$.} By Exercise~1.11 there are $c_1,c_2>0$ with
+$c_1\norm x_X\le\norm{Tx}_Y\le c_2\norm x_X$ for all $x$. This is
+$c_1\norm x_X\le\norm x_T\le c_2\norm x_X$.
 
 \begin{bkexercise}{1.15}{Equivalent norms and open sets}
-Two norms on $X$ are equivalent iff they define the same open sets.
+Show that two norms $\norm\cdot_\alpha$ and $\norm\cdot_\beta$ on a vector space $X$ are
+equivalent if and only if they define the same open sets.
 \end{bkexercise}
 \solutionhead
-If $c_1\norm x_\alpha\le\norm x_\beta\le c_2\norm x_\alpha$, every $\beta$-ball
-$B_\beta(x,r)$ contains the $\alpha$-ball $B_\alpha(x,r/c_2)$, and every $\alpha$-ball
-$B_\alpha(x,r)$ contains $B_\beta(x,c_1r)$; so a set that contains a ball of one kind
-around each of its points contains one of the other kind: the open sets agree.
-Conversely, if the open sets agree, the open $\beta$-unit ball is $\alpha$-open and
-contains $0$, so it contains $B_\alpha(0,\delta)$ for some $\delta>0$. Then for $x\ne0$,
-$\frac\delta2x/\norm x_\alpha$ is in it, so $\norm x_\beta<\frac2\delta\norm x_\alpha$. By
-symmetry there is also $C$ with $\norm x_\alpha\le C\norm x_\beta$.
+Write $B_\alpha(x,r)$ and $B_\beta(x,r)$ for the open balls of the two norms.
 
-\begin{bkexercise}{1.16}{Completeness is preserved}
-If two norms are equivalent and one is complete, so is the other.
+\emph{Equivalent norms have the same open sets.} Let
+$c_1\norm x_\alpha\le\norm x_\beta\le c_2\norm x_\alpha$ for all $x$. Then, for $x\in X$
+and $r>0$,
+\[
+  B_\alpha\Bigl(x,\frac r{c_2}\Bigr)\subseteq B_\beta(x,r)
+  \qquad\text{and}\qquad
+  B_\beta(x,c_1r)\subseteq B_\alpha(x,r) .
+\]
+Indeed, if $\norm{y-x}_\alpha<r/c_2$, then
+$\norm{y-x}_\beta\le c_2\norm{y-x}_\alpha<r$. If $\norm{y-x}_\beta<c_1r$, then
+$\norm{y-x}_\alpha\le\frac1{c_1}\norm{y-x}_\beta<r$.
+
+Let $U$ be open for $\norm\cdot_\beta$ and $x\in U$. Then $U$ contains some
+$B_\beta(x,r)$, hence $B_\alpha(x,r/c_2)$; therefore $U$ is open for
+$\norm\cdot_\alpha$. Let $U$ be open for $\norm\cdot_\alpha$ and $x\in U$. Then $U$
+contains some $B_\alpha(x,r)$, hence $B_\beta(x,c_1r)$; therefore $U$ is open for
+$\norm\cdot_\beta$.
+
+\emph{Norms with the same open sets are equivalent.} The ball $B_\beta(0,1)$ is open for
+$\norm\cdot_\beta$, hence for $\norm\cdot_\alpha$, and it contains $0$. So there is
+$\delta>0$ with $B_\alpha(0,\delta)\subseteq B_\beta(0,1)$.
+
+Let $x\ne0$. The vector $u=\frac\delta{2\norm x_\alpha}x$ has
+$\norm u_\alpha=\frac\delta2<\delta$, so $\norm u_\beta<1$. This says that
+\[
+  \norm x_\beta<\frac2\delta\norm x_\alpha .
+\]
+The hypothesis is symmetric in the two norms. With their roles exchanged, the same
+computation gives $\eta>0$ with $\norm x_\alpha<\frac2\eta\norm x_\beta$ for $x\ne0$.
+Therefore
+\[
+  \frac\eta2\norm x_\alpha\le\norm x_\beta\le\frac2\delta\norm x_\alpha
+  \qquad\text{for all }x\in X ,
+\]
+and the norms are equivalent.
+
+\begin{bkexercise}{1.16}{Completeness is preserved by an equivalent norm}
+Let $\norm\cdot_\alpha$ and $\norm\cdot_\beta$ be equivalent norms on $X$. Show that
+$(X,\norm\cdot_\alpha)$ is complete if $(X,\norm\cdot_\beta)$ is.
 \end{bkexercise}
 \solutionhead
-Let $\norm\cdot_\beta$ be complete and $c_1\norm x_\alpha\le\norm x_\beta\le
-c_2\norm x_\alpha$. A $\norm\cdot_\alpha$-Cauchy sequence is $\norm\cdot_\beta$-Cauchy
-(as $\norm{x_n-x_m}_\beta\le c_2\norm{x_n-x_m}_\alpha$), hence $\beta$-convergent to some
-$x$, and $\norm{x_n-x}_\alpha\le\frac1{c_1}\norm{x_n-x}_\beta\to0$.
+Let $c_1\norm x_\alpha\le\norm x_\beta\le c_2\norm x_\alpha$ for all $x$, with
+$c_1,c_2>0$, and let $(x_n)$ be a Cauchy sequence for $\norm\cdot_\alpha$.
+
+Since $\norm{x_n-x_m}_\beta\le c_2\norm{x_n-x_m}_\alpha$, the sequence is also a Cauchy
+sequence for $\norm\cdot_\beta$. This norm is complete, so there is $x\in X$ with
+$\norm{x_n-x}_\beta\to0$. Then
+\[
+  \norm{x_n-x}_\alpha\le\frac1{c_1}\norm{x_n-x}_\beta\to0 .
+\]
+Therefore $(x_n)$ converges for $\norm\cdot_\alpha$, and $(X,\norm\cdot_\alpha)$ is
+complete.
 
 \begin{bkexercise}{1.17}{Isomorphic spaces}
-If $X$ and $Y$ are isomorphic, $X$ is a Banach space iff $Y$ is.
+Let $X$ and $Y$ be isomorphic normed spaces. Deduce from the preceding exercises that $X$
+is a Banach space if and only if $Y$ is a Banach space.
 \end{bkexercise}
 \solutionhead
-Let $T\colon X\to Y$ be an isomorphism and suppose $Y$ is complete. By Exercise~1.14,
-$\norm x_T=\norm{Tx}_Y$ is equivalent to $\norm\cdot_X$, and $(X,\norm\cdot_T)$ is complete:
-if $(x_n)$ is $\norm\cdot_T$-Cauchy, $(Tx_n)$ is Cauchy in $Y$, converges to some $y$, and
-$x_n\to T^{-1}y$ for $\norm\cdot_T$. By Exercise~1.16, $(X,\norm\cdot_X)$ is complete. The
-converse follows by applying this to $T^{-1}$.
+Let $T\colon X\to Y$ be an isomorphism. Suppose first that $Y$ is complete, and let
+$\norm x_T=\norm{Tx}_Y$ as in Exercise~1.14.
+
+\emph{$(X,\norm\cdot_T)$ is complete.} Let $(x_n)$ be a Cauchy sequence for
+$\norm\cdot_T$. Since $\norm{Tx_n-Tx_m}_Y=\norm{x_n-x_m}_T$, the sequence $(Tx_n)$ is a
+Cauchy sequence in $Y$, and it converges to some $y\in Y$. Let $x=T^{-1}y$. Then
+\[
+  \norm{x_n-x}_T=\norm{Tx_n-y}_Y\to0 .
+\]
+
+\emph{$(X,\norm\cdot_X)$ is complete.} By Exercise~1.14 the norms $\norm\cdot_T$ and
+$\norm\cdot_X$ are equivalent. Therefore, by Exercise~1.16, $X$ is a Banach space.
+
+Conversely, let $X$ be complete. The map $T^{-1}\colon Y\to X$ is an isomorphism onto a
+complete space; therefore, by what has just been proved, $Y$ is a Banach space.
