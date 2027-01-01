@@ -1,229 +1,653 @@
-% Essentials of Chapter 10: Banach Algebras and the Spectrum
-\esschapter{ch:spectrum}{Spectrum and Banach Algebras}{The spectrum of
-an element $a$ of a complex unital Banach algebra is a non-empty compact set,
-whose largest modulus is $\lim\norm{a^n}^{1/n}$. For operators, the spectrum
-consists of the approximate eigenvalues, the eigenvalues among them, and of the
-failures of dense range; normal operators have $r(T)=\norm T$ and self-adjoint
-ones a real spectrum.}
+% Essentials of Chapter 10: Spectrum and Banach Algebras
+\esschapter{ch:spectrum}{Spectrum and Banach Algebras}{The spectrum of an
+element $a$ of a complex unital Banach algebra is a non-empty compact set, and
+the largest modulus of its points is $\lim\norm{a^n}^{1/n}$. The spectrum of an
+operator $T$ contains the eigenvalues, the approximate eigenvalues, and the
+$\lambda$ for which the range of $\lambda I-T$ is not dense. Normal operators
+satisfy $r(T)=\norm T$, and self-adjoint ones have a real spectrum. In this
+chapter the scalars are complex.}
 
 \esssection{Banach algebras}
 
 \begin{essdef}[3]{Banach algebra}{spectrum:def:algebra}
-A Banach algebra is a Banach space $\mathcal A$ with an associative
-bilinear multiplication such that $\norm{ab}\le\norm a\norm b$. It is
-unital if it has an identity $1$ with $\norm1=1$, and commutative if
-$ab=ba$ for all $a$, $b$. In a unital Banach algebra, $a$ is invertible if
-$ab=ba=1$ for some $b=a^{-1}$.
+A \emph{Banach algebra} is a Banach space $\mathcal A$ with an associative
+bilinear multiplication such that
+\[
+  \norm{ab}\le\norm a\,\norm b\qquad\text{for all }a,b\in\mathcal A .
+\]
+It is \emph{unital} if it has an identity $1$ with $\norm1=1$, and
+\emph{commutative} if $ab=ba$ for all $a$, $b$.
+
+An element $a$ of a unital Banach algebra is \emph{invertible} if there is an
+element $b$ with $ab=ba=1$. This $b$ is unique and is written $a^{-1}$.
 \end{essdef}
 
-\begin{essex}[3]{Banach algebras}{spectrum:ex:algebras}
-$\Lin(X)$ for a Banach space $X\ne\{0\}$, with composition (not commutative if
-$\dim X\ge2$), in particular $\C^{n\times n}$ with an operator norm;
-$\Cont(K)$ for a non-empty compact space $K$, $\ell^\infty$ and $L^\infty(\mu)$
-for a measure $\mu\ne0$, with pointwise multiplication and the supremum norm;
-the Wiener
-algebra $\ell^1(\Z)$ with convolution $(a*b)_n=\sum_ka_kb_{n-k}$, which
-$a\mapsto\sum_na_ne^{int}$ maps injectively onto the algebra of functions with
-absolutely convergent Fourier series, products going to products
-(\bk{spectrum:lem:wiener}).
+\begin{essthm}[1]{First rules in a Banach algebra}{spectrum:lem:rules}
+Let $\mathcal A$ be a Banach algebra.
+\begin{enumerate}
+  \item Multiplication is continuous: if $a_n\to a$ and $b_n\to b$, then
+        $a_nb_n\to ab$.
+  \item $\norm{a^n}\le\norm a^n$ for $a\in\mathcal A$ and $n\ge1$.
+\end{enumerate}
+If $\mathcal A$ is unital, then also:
+\begin{enumerate}[resume]
+  \item if $ca=1$ and $ab=1$, then $b=c$, and $a$ is invertible with the inverse
+        $b$;
+  \item if $a$ and $b$ are invertible, so is $ab$, and $(ab)^{-1}=b^{-1}a^{-1}$.
+\end{enumerate}
+\emph{Reason for (iii).} $c=c(ab)=(ca)b=b$.
+\end{essthm}
+
+\begin{essex}[2]{Banach algebras}{spectrum:ex:algebras}
+\begin{itemize}
+  \item \emph{Operators.} $\Lin(X)$ for a Banach space $X\ne\{0\}$, with
+        composition and the unit $I$; in particular the matrices
+        $\C^{n\times n}$ with an operator norm. It is not commutative if
+        $\dim X\ge2$.
+  \item \emph{Functions.} $\Cont(K)$ for a non-empty compact space $K$,
+        $\ell^\infty$, and $L^\infty(\mu)$ for a measure $\mu\ne0$, with
+        pointwise multiplication and the supremum norm. They are commutative,
+        and the unit is the constant $1$. In $\Cont(K)$, $f$ is invertible if
+        and only if $f$ has no zero.
+  \item \emph{Without unit.} $c_0$ with multiplication coordinate by coordinate:
+        a unit would be $(1,1,1,\dots)$, which is not in $c_0$.
+\end{itemize}
 \end{essex}
 
-\begin{essthm}[3]{Neumann series in a Banach algebra}{spectrum:lem:neumann}
-Let $a$, $b$ be elements of a unital Banach algebra $\mathcal A$.
-If $\norm a<1$, then $1-a$ is invertible, $(1-a)^{-1}=\sum_na^n$, and
-$\norm{(1-a)^{-1}}\le1/(1-\norm a)$. If $a$ is invertible and $\norm{b-a}<
-1/\norm{a^{-1}}$, then $b$ is invertible: the invertible elements form an
-open set, on which $a\mapsto a^{-1}$ is continuous.
+\bookroom{14\baselineskip}
+\begin{essthm}[1]{The Wiener algebra}{spectrum:lem:wiener}
+The space $\ell^1(\Z)$ of the $a=(a_n)_{n\in\Z}$ with
+$\norm a_1=\sum_n\abs{a_n}<\infty$ is a commutative unital Banach algebra for
+the \emph{convolution}
+\[
+  (a*b)_n=\sum_{k\in\Z}a_k\,b_{n-k} .
+\]
+The unit is $e_0$, where $e_m$ has $1$ in position $m\in\Z$ and $0$ elsewhere.
+
+With $f_a(t)=\sum_na_ne^{int}$, the map $a\mapsto f_a$ is linear and injective,
+and $f_{a*b}=f_af_b$. Its range is the set of the continuous $2\pi$-periodic
+functions with an absolutely convergent Fourier series.
+\inwords{convolution of the coefficients is multiplication of the functions.}
+
+\emph{Example.} For $a=e_0+\frac12e_1$, $a*a=e_0+e_1+\frac14e_2$, which matches
+$(1+\frac12e^{it})^2=1+e^{it}+\frac14e^{2it}$.
 \end{essthm}
 
-\esssection{The spectrum}
+\begin{essthm}[2]{Neumann series in a Banach algebra}{spectrum:lem:neumann}
+Let $\mathcal A$ be a unital Banach algebra.
+\begin{enumerate}
+  \item If $\norm a<1$, then $1-a$ is invertible,
+        \[
+          (1-a)^{-1}=\sum_{n=0}^\infty a^n\qquad\text{and}\qquad
+          \norm{(1-a)^{-1}}\le\frac1{1-\norm a} .
+        \]
+  \item If $a$ is invertible and $\norm{b-a}<1/\norm{a^{-1}}$, then $b$ is
+        invertible. So the set of invertible elements is open.
+  \item The map $a\mapsto a^{-1}$ is continuous on this set.
+\end{enumerate}
+\emph{Reason for (ii).} $b=a(1-c)$ with $c=a^{-1}(a-b)$ and $\norm c<1$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{A one-sided inverse is not an inverse.} On $\ell^2$ the shifts
+$Lx=(x_2,x_3,\dots)$ and $Rx=(0,x_1,x_2,\dots)$ satisfy $LR=I$, but
+$RLx=(0,x_2,x_3,\dots)$, so $RL\ne I$. Neither is invertible: $L$ is not
+injective, and $R$ is not onto. For square matrices, $AB=I$ implies $BA=I$.
+\end{esspitfall}
+
+\esssection{Spectrum and spectral radius}
 
 \begin{essdef}[3]{Spectrum, resolvent, spectral radius}{spectrum:def:spectrum}
-Let $\mathcal A$ be a complex unital Banach algebra. For $a\in\mathcal A$,
-the spectrum is $\sigma(a)=\{\lambda\in\C:\lambda1-a\text{ is not
-invertible}\}$; its complement $\rho(a)$ is the resolvent set, $R(\lambda)=
-(\lambda1-a)^{-1}$, $\lambda\in\rho(a)$, the resolvent, and
-$r(a)=\sup\{\abs\lambda:\lambda\in \sigma(a)\}$ the spectral radius. For
-$\lambda,\mu\in\rho(a)$, $R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)
-R(\mu)$; $\lambda\mapsto\phi(R(\lambda))$ is holomorphic on $\rho(a)$ for
-every $\phi\in\dual{\mathcal A}$; and $R(\lambda)=\sum_na^n/\lambda^{n+1}$
-for $\abs\lambda>\norm a$ (\bk{spectrum:lem:resolvent}).
+Let $\mathcal A$ be a complex unital Banach algebra and $a\in\mathcal A$.
+\begin{itemize}
+  \item The \emph{spectrum} of $a$ is
+        $\sigma(a)=\{\lambda\in\C:\lambda1-a\text{ is not invertible}\}$.
+  \item The \emph{resolvent set} is $\rho(a)=\C\setminus\sigma(a)$, and the
+        \emph{resolvent} is $R(\lambda)=(\lambda1-a)^{-1}$ for
+        $\lambda\in\rho(a)$.
+  \item The \emph{spectral radius} is
+        $r(a)=\sup\{\abs\lambda:\lambda\in\sigma(a)\}$.
+\end{itemize}
+The spectrum of an operator $T\in\Lin(X)$, $X\ne\{0\}$ a complex Banach space,
+is its spectrum in the algebra $\Lin(X)$. By the bounded inverse theorem,
+$\lambda\in\sigma(T)$ if and only if $\lambda I-T$ is not injective or not onto.
+For a matrix, $\sigma(A)$ is the set of the eigenvalues.
 \end{essdef}
 
-\begin{essthm}[3]{The spectrum is non-empty and compact}{spectrum:thm:spectrum}
-For every $a$ in a complex unital Banach algebra $\mathcal A$, the
-spectrum $\sigma(a)$ is a non-empty compact subset of
-$\{\lambda\in\C:\abs\lambda\le\norm a\}$.
+\bookroom{12\baselineskip}
+\begin{essex}[2]{Three spectra from the definition}{spectrum:par:first}
+\begin{itemize}
+  \item A multiple $c1$ of the unit, $c\in\C$: $\sigma(c1)=\{c\}$.
+  \item In $\Cont[0,1]$: $\sigma(f)=f([0,1])$, the range of $f$, because
+        $\lambda-f$ is invertible if and only if it has no zero. For
+        $f(t)=t^2$, $\sigma(f)=[0,1]$.
+  \item $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$: $\sigma(N)=\{0\}$ and
+        $r(N)=0$, although $\norm N=1$ for the Euclidean operator norm. As
+        $N^2=0$, the resolvent is
+        $R(\lambda)=\frac1\lambda I+\frac1{\lambda^2}N$ for $\lambda\ne0$.
+\end{itemize}
+\end{essex}
 
-Consequently (Gelfand--Mazur) a
-complex unital Banach algebra in which every non-zero element is invertible is
-$\C1$ (\bk{spectrum:cor:gelfand-mazur}).
+\begin{essthm}[2]{Properties of the resolvent}{spectrum:lem:resolvent}
+Let $a$ be an element of a complex unital Banach algebra $\mathcal A$, with the
+resolvent $R(\lambda)=(\lambda1-a)^{-1}$ on the resolvent set $\rho(a)$.
+\begin{enumerate}
+  \item The set $\rho(a)$ is open, and $R$ is continuous on it.
+  \item \emph{Resolvent identity:}
+        $R(\lambda)-R(\mu)=(\mu-\lambda)\,R(\lambda)R(\mu)$ for
+        $\lambda,\mu\in\rho(a)$.
+  \item For every $\phi\in\dual{\mathcal A}$ the function
+        $\lambda\mapsto\phi(R(\lambda))$ is holomorphic on $\rho(a)$.
+  \item Every $\lambda$ with $\abs\lambda>\norm a$ is in $\rho(a)$, and then
+        \[
+          R(\lambda)=\sum_{n=0}^\infty\frac{a^n}{\lambda^{n+1}},\qquad
+          \norm{R(\lambda)}\le\frac1{\abs\lambda-\norm a} .
+        \]
+\end{enumerate}
 \end{essthm}
 
-\begin{essproof}[3]{Liouville}{spectrum:thm:spectrum}
-Let $a$ be an element of a complex unital Banach algebra $\mathcal A$, with
-resolvent $R(\lambda)=(\lambda1-a)^{-1}$. That
-$\sigma(a)$ is closed and bounded follows from the Neumann series. If
-$\sigma(a)$ were empty, $\lambda\mapsto\phi(R(\lambda))$ would be an entire
-function that tends to $0$
-at infinity, hence $0$ by Liouville, for every $\phi\in\dual{\mathcal A}$;
-by Hahn--Banach $R(\lambda)=0$ for every $\lambda$, which is impossible for an
-inverse.
+\begin{essthm}[3]{The spectrum is non-empty and compact}{spectrum:thm:spectrum}
+Let $\mathcal A$ be a complex unital Banach algebra. For every $a\in\mathcal A$,
+the spectrum $\sigma(a)$ is a non-empty compact subset of the disc
+\[
+  \{\lambda\in\C:\abs\lambda\le\norm a\} .
+\]
+In particular $r(a)\le\norm a$.
+\end{essthm}
+
+\begin{essproof}[2]{Neumann, Liouville and Hahn--Banach}{spectrum:thm:spectrum}
+Let $a$ be an element of a complex unital Banach algebra $\mathcal A$, with the
+resolvent $R(\lambda)=(\lambda1-a)^{-1}$.
+
+\emph{Step 1: compact.} By the Neumann series, every $\lambda$ with
+$\abs\lambda>\norm a$ is in the resolvent set, and the resolvent set is open. So
+$\sigma(a)$ is bounded and closed.
+
+\emph{Step 2: an entire function.} Suppose that $\sigma(a)=\varnothing$. For
+every $\phi\in\dual{\mathcal A}$ the function $f(\lambda)=\phi(R(\lambda))$ is
+holomorphic on $\C$, and it tends to $0$ as $\abs\lambda\to\infty$, because
+$\abs{f(\lambda)}\le\norm\phi/(\abs\lambda-\norm a)$. Therefore, by Liouville's
+theorem, $f=0$.
+
+\emph{Step 3: contradiction.} So $\phi(R(0))=0$ for all
+$\phi\in\dual{\mathcal A}$; hence, by the Hahn--Banach theorem, $R(0)=0$. But
+$R(0)$ is an inverse, and $0$ is not invertible since $1\ne0$.
 \end{essproof}
 
-\begin{essthm}[2]{Spectral radius formula}{spectrum:thm:radius}
-For every $a$ in a complex unital Banach algebra $\mathcal A$,
-with spectral radius $r(a)=\sup\{\abs\lambda:\lambda\in\sigma(a)\}$,
-$r(a)=\lim_n\norm{a^n}^{1/n}=\inf_{n\ge1}\norm{a^n}^{1/n}$.
+\bookroom{11\baselineskip}
+\begin{essthm}[2]{Gelfand--Mazur theorem}{spectrum:cor:gelfand-mazur}
+Let $\mathcal A$ be a complex unital Banach algebra in which every non-zero
+element is invertible. Then
+\[
+  \mathcal A=\{\lambda1:\lambda\in\C\} .
+\]
+\emph{Reason.} For $a\in\mathcal A$ there is a $\lambda\in\sigma(a)$. The
+element $\lambda1-a$ is not invertible, so it is $0$, that is $a=\lambda1$.
 
-Consequently $a^n\to0$ if and only if $r(a)<1$; and for every $\eps>0$ there is
-a constant $C_\eps$ with $\norm{a^n}\le C_\eps(r(a)+\eps)^n$ for all $n\ge1$
-(\bk{spectrum:cor:growth}).
-
-In particular
-$r(a)\le\norm a$, possibly strictly: $N=\begin{bsmallmatrix}0&1\\0&0
-\end{bsmallmatrix}$ has $\norm N=1$, $r(N)=0$; the Volterra operator
-$(Vf)(s)=\int_0^sf$ on $\Cont[0,1]$ has $\norm{V^n}\le\frac1{n!}$, so
-$r(V)=0$ (it is quasinilpotent).
+Over $\R$ the statement is false: $\C$ is a real Banach algebra in which every
+non-zero element is invertible.
 \end{essthm}
 
-\begin{essthm}[2]{Polynomials and inverses}{spectrum:prop:polynomial}
-Let $a$ be an element of a complex unital Banach algebra $\mathcal A$.
-For a polynomial $p$, $\sigma(p(a))=p(\sigma(a))$. If $a$ is invertible,
-$\sigma(a^{-1})=\{\lambda^{-1}:\lambda\in\sigma(a)\}$.
+\begin{esspitfall}
+\begin{itemize}
+  \item \emph{Over $\R$ the spectrum can be empty.} The rotation
+        $J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ of $\R^2$ has
+        $\det(\lambda I-J)=\lambda^2+1\ne0$ for all $\lambda\in\R$. Over $\C$ it
+        has the eigenvalues $\pm i$.
+  \item \emph{Without completeness the spectrum can be unbounded.} In the
+        algebra of the polynomial functions on $[0,1]$, with the supremum norm,
+        only the non-zero constants are invertible. So the spectrum of $p(t)=t$
+        in this algebra is $\C$, although $\norm p_\infty=1$. In the Banach
+        algebra $\Cont[0,1]$ the spectrum of $p$ is $[0,1]$.
+\end{itemize}
+\end{esspitfall}
+
+\begin{essthm}[3]{Spectral radius formula}{spectrum:thm:radius}
+Let $a$ be an element of a complex unital Banach algebra. Its spectral radius
+$r(a)=\sup\{\abs\lambda:\lambda\in\sigma(a)\}$ is
+\[
+  r(a)=\lim_{n\to\infty}\norm{a^n}^{1/n}=\inf_{n\ge1}\norm{a^n}^{1/n} .
+\]
+\inwords{the spectral radius is the exponential growth rate of the powers of
+$a$.}
 \end{essthm}
 
-\esssection{Spectra of operators}
+\begin{essproof}[1]{Two inequalities}{spectrum:thm:radius}
+Let $a$ be an element of a complex unital Banach algebra $\mathcal A$, with the
+resolvent $R(\lambda)=(\lambda1-a)^{-1}$.
+
+\emph{Step 1: $r(a)\le\inf_n\norm{a^n}^{1/n}$.} If $\lambda\in\sigma(a)$, then
+$\lambda^n\in\sigma(a^n)$, because $\lambda1-a$ is a factor of $\lambda^n1-a^n$
+that commutes with the other factor. So $\abs\lambda^n\le\norm{a^n}$.
+
+\emph{Step 2: a power series.} Let $\phi\in\dual{\mathcal A}$. The function
+\[
+  z\mapsto\phi\bigl(R(1/z)\bigr)=\sum_{n=0}^\infty\phi(a^n)z^{n+1}
+\]
+is holomorphic on the whole disc $\abs z<1/r(a)$ (on $\C$ if $r(a)=0$), with the
+value $0$ at $0$. So the series converges on this disc, not only for
+$\abs z<1/\norm a$.
+
+\emph{Step 3: $\limsup_n\norm{a^n}^{1/n}\le r(a)$.} Let $\abs\mu>r(a)$. For
+every $\phi$ the numbers $\phi(a^n/\mu^{n+1})$ are bounded. Therefore, by the
+uniform boundedness principle, $\norm{a^n}\le C\abs\mu^{n+1}$ for some $C$ and
+all $n$, and $\limsup_n\norm{a^n}^{1/n}\le\abs\mu$.
+\end{essproof}
+
+\bookroom{11\baselineskip}
+\begin{essthm}[2]{Growth of the powers}{spectrum:cor:growth}
+Let $a$ be an element of a complex unital Banach algebra, with the spectral
+radius $r(a)$.
+\begin{enumerate}
+  \item $\norm{a^n}\ge r(a)^n$ for all $n\ge1$.
+  \item For every $\eps>0$ there is a constant $C_\eps$ with
+        $\norm{a^n}\le C_\eps\,(r(a)+\eps)^n$ for all $n\ge1$.
+  \item $a^n\to0$ if and only if $r(a)<1$. If $r(a)>1$, then
+        $\norm{a^n}\to\infty$.
+\end{enumerate}
+\end{essthm}
+
+\begin{essex}[1]{Norm large, spectral radius small}{spectrum:par:transient}
+Let $A=\begin{bmatrix}\frac12&10\\0&\frac12\end{bmatrix}$. Its only eigenvalue
+is $\frac12$, so $r(A)=\frac12$, while $\norm A>10$. Its powers are
+\[
+  A^n=\begin{bmatrix}2^{-n}&20n\,2^{-n}\\0&2^{-n}\end{bmatrix} .
+\]
+For $n=1,\dots,5$ the corner entry is $10$, $10$, $7.5$, $5$, $3.125$, and for
+$n=20$ it is about $3.8\times10^{-4}$.
+
+The powers tend to $0$ because $r(A)<1$, but the first ones are large. The
+spectral radius says nothing about them.
+\end{essex}
+
+\begin{essex}[2]{Quasinilpotent operators}{spectrum:par:quasinilpotent}
+An element $a$ of a complex unital Banach algebra is \emph{quasinilpotent} if
+$r(a)=0$, that is, if $\sigma(a)=\{0\}$.
+\begin{itemize}
+  \item The matrix $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$: $N^2=0$.
+  \item The Volterra operator $(Vf)(s)=\int_0^sf(t)\,dt$ on $\Cont[0,1]$, no
+        power of which is $0$: $\norm{V^n}\le\frac1{n!}$ and $n!\ge(n/e)^n$, so
+        $\norm{V^n}^{1/n}\le\frac en\to0$.
+\end{itemize}
+Hence $(I-\mu V)f=g$ has exactly one solution $f\in\Cont[0,1]$ for all
+$\mu\in\C$ and $g\in\Cont[0,1]$.
+\end{essex}
+
+\begin{essthm}[1]{Spectral radius of commuting
+elements}{spectrum:prop:commuting}
+Let $a$, $b$ be elements of a complex unital Banach algebra with $ab=ba$. Then
+\[
+  r(ab)\le r(a)\,r(b)\qquad\text{and}\qquad r(a+b)\le r(a)+r(b) .
+\]
+Both are false without $ab=ba$. For
+$N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ and its transpose $N\tp$,
+$r(N)=r(N\tp)=0$, but
+\[
+  r(N+N\tp)=1\qquad\text{and}\qquad r(NN\tp)=1 .
+\]
+So the spectral radius is not a norm.
+\end{essthm}
+
+\bookroom{15\baselineskip}
+\begin{essthm}[2]{Spectrum of polynomials and
+inverses}{spectrum:prop:polynomial}
+Let $a$ be an element of a complex unital Banach algebra.
+\begin{enumerate}
+  \item For a polynomial $p(z)=\sum_{k=0}^nc_kz^k$ with complex coefficients and
+        $p(a)=\sum_{k=0}^nc_ka^k$ (with $a^0=1$),
+        \[
+          \sigma(p(a))=p(\sigma(a))=\{p(\lambda):\lambda\in\sigma(a)\} .
+        \]
+  \item If $a$ is invertible, then
+        $\sigma(a^{-1})=\{\lambda^{-1}:\lambda\in\sigma(a)\}$.
+\end{enumerate}
+\emph{Example.} $T=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ has the spectrum
+$\{1,3\}$; so $\sigma(T^2)=\{1,9\}$ and $\sigma(T^{-1})=\{1,\frac13\}$.
+
+\emph{Use.} If $e^2=e$, then $\sigma(e)\subseteq\{0,1\}$: take $p(z)=z^2-z$.
+\end{essthm}
+
+\esssection{The spectrum of an operator}
 
 \begin{essdef}[2]{Point, approximate point and compression
-spectra}{spectrum:def:parts}
-For $T\in\Lin(X)$, $X\ne\{0\}$ a complex Banach space: the point spectrum
-$\sigma_p(T)$ consists of the eigenvalues ($\lambda-T$ not injective); the
-approximate point spectrum $\sigma_{ap}(T)$ of the $\lambda$ with unit vectors
-$x_n$, $\norm{(\lambda-T)x_n}\to0$ ($\lambda-T$ not bounded below); the
-compression spectrum of the $\lambda$ for which $\lambda-T$ does not have
-dense range.
+spectrum}{spectrum:def:parts}
+Let $X\ne\{0\}$ be a complex Banach space and $T\in\Lin(X)$.
+\begin{itemize}
+  \item The \emph{point spectrum} $\sigma_p(T)$ is the set of the eigenvalues:
+        $\lambda I-T$ is not injective.
+  \item The \emph{approximate point spectrum} $\sigma_{ap}(T)$ is the set of the
+        $\lambda\in\C$ for which $\lambda I-T$ is not bounded below: there is no
+        $c>0$ with $\norm{(\lambda I-T)x}\ge c\norm x$ for all $x\in X$.
+  \item The \emph{compression spectrum} is the set of the $\lambda\in\C$ for
+        which the range of $\lambda I-T$ is not dense.
+\end{itemize}
 \end{essdef}
 
 \begin{essthm}[2]{The parts cover the spectrum}{spectrum:prop:parts}
-Let $X\ne\{0\}$ be a complex Banach space and $T\in\Lin(X)$, with point spectrum
-$\sigma_p(T)$ (the eigenvalues) and approximate point spectrum
-$\sigma_{ap}(T)$ (the $\lambda$ for which $\lambda-T$ is not bounded below).
-Then $\lambda\in\sigma(T)$ if and only if $\lambda\in\sigma_{ap}(T)$ or
-$\lambda-T$ does not have dense range; and $\sigma_p(T)\subseteq
-\sigma_{ap}(T)$. The parts may overlap.
+Let $X\ne\{0\}$ be a complex Banach space, $T\in\Lin(X)$ and $\lambda\in\C$.
+\begin{enumerate}
+  \item $\lambda I-T$ is not bounded below if and only if there are unit vectors
+        $x_n$ with $\norm{(\lambda I-T)x_n}\to0$, called \emph{approximate
+        eigenvectors}. In particular every eigenvalue is an approximate
+        eigenvalue: $\sigma_p(T)\subseteq\sigma_{ap}(T)$.
+  \item $\lambda I-T$ is invertible if and only if it is bounded below and has
+        dense range. So $\lambda\in\sigma(T)$ if and only if $\lambda$ is an
+        approximate eigenvalue or the range of $\lambda I-T$ is not dense.
+  \item If $\dim X<\infty$, the eigenvalues are the whole spectrum.
+\end{enumerate}
+\end{essthm}
 
-Every boundary point of $\sigma(T)$ is in $\sigma_{ap}(T)$
-(\bk{spectrum:prop:boundary}). For the adjoint between the dual spaces,
-$\sigma(T\tp)=\sigma(T)$;
-for the Hilbert adjoint, $\sigma(T^*)=\{\overline\lambda:\lambda\in\sigma(T)\}$
-(\bk{spectrum:prop:adjoint}).
+\begin{essex}[1]{Three ways of not being invertible}{spectrum:ex:three-ways}
+On $\ell^2$ let $Lx=(x_2,x_3,\dots)$, $Rx=(0,x_1,x_2,\dots)$ and
+$Dx=(\frac1kx_k)_k$. The number $0$ is in the three spectra, each time for
+another reason.
+\begin{itemize}
+  \item $L$ is not injective: $Le_1=0$. So $0$ is an eigenvalue of $L$.
+  \item $D$ is injective with dense range, but not bounded below:
+        $\norm{De_k}=\frac1k\to0$. So $0$ is an approximate eigenvalue of $D$
+        and not an eigenvalue.
+  \item $R$ is bounded below, $\norm{Rx}=\norm x$, but its range
+        $\{x:x_1=0\}$ is not dense.
+\end{itemize}
+\end{essex}
+
+\bookroom{12\baselineskip}
+\begin{essthm}[1]{The boundary of the spectrum}{spectrum:prop:boundary}
+Let $a$ be an element of a complex unital Banach algebra, with the resolvent
+$R(\mu)=(\mu1-a)^{-1}$. The resolvent blows up near the spectrum:
+\[
+  \norm{R(\mu)}\ge\frac1{\dist(\mu,\sigma(a))}\qquad\text{for all }
+  \mu\in\rho(a) .
+\]
+For an operator $T\in\Lin(X)$ on a complex Banach space $X\ne\{0\}$, every
+boundary point of $\sigma(T)$ is therefore an approximate eigenvalue: there are
+unit vectors $x_n$ with $\norm{(\lambda I-T)x_n}\to0$. In particular $T$ has at
+least one approximate eigenvalue.
+\end{essthm}
+
+\begin{essthm}[2]{The spectrum of the adjoint}{spectrum:prop:adjoint}
+\begin{enumerate}
+  \item Let $X\ne\{0\}$ be a complex Banach space, $T\in\Lin(X)$, and
+        $T\tp\in\Lin(\dual X)$ its adjoint, $T\tp\phi=\phi\circ T$. Then
+        $\sigma(T\tp)=\sigma(T)$.
+  \item Let $H\ne\{0\}$ be a complex Hilbert space, $T\in\Lin(H)$, and $T^*$ its
+        Hilbert adjoint. Then
+        $\sigma(T^*)=\{\overline\lambda:\lambda\in\sigma(T)\}$.
+\end{enumerate}
+The conjugates in (ii) come from $(\lambda T)^*=\overline\lambda\,T^*$, while
+$(\lambda T)\tp=\lambda\,T\tp$.
+
+\emph{Example.} For $Tx=(ix_1,2x_2)$ on $\C^2$, $T^*y=(-iy_1,2y_2)$. So
+$\sigma(T)=\sigma(T\tp)=\{i,2\}$ and $\sigma(T^*)=\{-i,2\}$.
 \end{essthm}
 
 \begin{essex}[3]{Spectra of operators}{spectrum:ex:operators}
-\begin{tight}
-  \item On $\ell^2$, the diagonal operator $D$ with bounded entries
-        $(\lambda_k)$ has spectrum the closure of $\{\lambda_k\}$; for
+\begin{itemize}
+  \item \emph{Diagonal operators.} On $\ell^2$, $Dx=(\lambda_kx_k)_k$ with
+        bounded $\lambda_k$: $\sigma(D)$ is the closure of
+        $\{\lambda_k:k\ge1\}$, and the eigenvalues are the $\lambda_k$. For
         $\lambda_k=\frac1k$, $0\in\sigma(D)$ is not an eigenvalue.
-  \item On $\Cont[0,1]$, multiplication by $\varphi\in\Cont[0,1]$ has
-        spectrum $\varphi([0,1])$.
-  \item On $\ell^2$, the left and right shifts have $\sigma(L)=\sigma(R)$
-        the closed unit disc; every $\abs\lambda<1$ is an eigenvalue of
-        $L$ (eigenvector $(1,\lambda,\lambda^2,\dots)$), while $R$ has no
-        eigenvalues.
-  \item The Volterra operator $(Vf)(s)=\int_0^sf$ on $\Cont[0,1]$ has
-        $\sigma(V)=\{0\}$, and $0$ is not an eigenvalue.
-\end{tight}
-All spaces are over $\C$.
+  \item \emph{Multiplication operators.} On $\Cont[0,1]$, the multiplication by
+        $\varphi\in\Cont[0,1]$ has the spectrum $\varphi([0,1])$.
+  \item \emph{Shifts.} On $\ell^2$, $Lx=(x_2,x_3,\dots)$ and
+        $Rx=(0,x_1,x_2,\dots)$ have
+        \[
+          \sigma(L)=\sigma(R)=\{\lambda\in\C:\abs\lambda\le1\} .
+        \]
+        Every $\lambda$ with $\abs\lambda<1$ is an eigenvalue of $L$, with the
+        eigenvector $(1,\lambda,\lambda^2,\dots)$. The operator $R$ has no
+        eigenvalue.
+  \item \emph{Volterra operator.} On $\Cont[0,1]$, $(Vf)(s)=\int_0^sf(t)\,dt$
+        has $\sigma(V)=\{0\}$, and $0$ is not an eigenvalue.
+\end{itemize}
 \end{essex}
+
+\bookroom{15\baselineskip}
+\begin{essex}[1]{Which part of the spectrum?}{spectrum:ex:operators}
+Let $L$ and $R$ be the left and the right shift on $\ell^2$, $D$ the diagonal
+operator on $\ell^2$ with the entries $\frac1k$, and $(Vf)(s)=\int_0^sf(t)\,dt$
+on $\Cont[0,1]$. The table says how $\lambda I-T$ fails to be invertible.
+\begin{center}
+\small
+\begin{tabular}{llccc}
+\toprule
+operator $T$ & $\lambda$ & eigenvalue & approximate eigenvalue &
+range of $\lambda I-T$ dense \\
+\midrule
+$L$ & $\abs\lambda<1$ & yes & yes & yes \\
+$L$ & $\abs\lambda=1$ & no & yes & yes \\
+$R$ & $\abs\lambda<1$ & no & no & no \\
+$R$ & $\abs\lambda=1$ & no & yes & yes \\
+$D$ & $0$ & no & yes & yes \\
+$V$ & $0$ & no & yes & no \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{essex}
+
+\begin{essmethod}[2]{find the spectrum of an operator $T$ on a complex Banach
+space $X\ne\{0\}$}
+\begin{steps}
+  \item Bound the spectrum: $\abs\lambda\le r(T)\le\norm{T^n}^{1/n}$ for all
+        $\lambda\in\sigma(T)$ and $n\ge1$. For a self-adjoint operator on a
+        Hilbert space, $\sigma(T)\subseteq[m,M]$, where $m$ and $M$ are the
+        infimum and the supremum of $\inner{Tx}x$ for $\norm x=1$.
+  \item Find the eigenvalues: solve $Tx=\lambda x$.
+  \item Find approximate eigenvalues: look for unit vectors $x_n$ with
+        $\norm{(\lambda I-T)x_n}\to0$.
+  \item Look at the range: $\lambda\in\sigma(T)$ if $\lambda I-T$ is not onto.
+        On a Hilbert space, use $T^*$: an eigenvalue $\overline\lambda$ of $T^*$
+        gives $\lambda\in\sigma(T)$.
+  \item Close the set: $\sigma(T)$ contains the closure of what has been found.
+  \item For the other $\lambda$, write down the inverse of $\lambda I-T$ and
+        show that it is bounded.
+\end{steps}
+\emph{Example.} For the left shift $L$ on $\ell^2$: $\norm L=1$, every $\lambda$
+with $\abs\lambda<1$ is an eigenvalue, and the spectrum is closed; so
+$\sigma(L)$ is the closed unit disc.
+\end{essmethod}
 
 \begin{essthm}[3]{Spectra of Hilbert space operators}{spectrum:thm:hilbert}
 Let $H\ne\{0\}$ be a complex Hilbert space and $T\in\Lin(H)$.
-
-If $T$ is normal,
-$r(T)=\norm T$ and $\sigma(T)=\sigma_{ap}(T)$, the approximate point spectrum
-(the $\lambda$ for which $\lambda-T$ is not bounded below); and
-$\norm{(\lambda-T)^{-1}}=1/\dist(\lambda,\sigma(T))$ for $\lambda\in\rho(T)$
-(\bk{spectrum:prop:normal-resolvent}).
-
-If $T$ is
-self-adjoint, $\sigma(T)\subseteq[m,M]$ with $m=\inf_{\norm x=1}\inner{Tx}x$,
-$M= \sup_{\norm x=1}\inner{Tx}x$, and $m,M\in\sigma(T)$; so a self-adjoint $T$
-satisfies $T\ge0$ if and only if $\sigma(T)\subseteq[0,\infty)$.
-
-If $T$ is unitary, $\sigma(T)$ lies in
-the unit circle.
+\begin{enumerate}
+  \item If $T$ is normal, then $r(T)=\norm T$, and every point of $\sigma(T)$ is
+        an approximate eigenvalue.
+  \item If $T$ is self-adjoint, then $\sigma(T)\subseteq[m,M]$ with
+        \[
+          m=\inf_{\norm x=1}\inner{Tx}x,\qquad M=\sup_{\norm x=1}\inner{Tx}x ,
+        \]
+        and $m,M\in\sigma(T)$. In particular a self-adjoint $T$ is positive if
+        and only if $\sigma(T)\subseteq[0,\infty)$.
+  \item If $T$ is unitary, then $\sigma(T)$ is contained in the unit circle
+        $\{\abs\lambda=1\}$.
+\end{enumerate}
+\emph{Example.} $T=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ on $\C^2$ has $m=1$,
+$M=3$, $\sigma(T)=\{1,3\}$ and $\norm T=3$. The unitary matrix
+$\frac15\begin{bmatrix}3&-4\\4&3\end{bmatrix}$ has the eigenvalues
+$\frac35\pm\frac45i$, of modulus $1$.
 \end{essthm}
 
-\bookroom{10\baselineskip}
-\esssection{Commutative algebras}
+\bookroom{19\baselineskip}
+\begin{essproof}[2]{Norm and bounds by the adjoint}{spectrum:thm:hilbert}
+Let $T\in\Lin(H)$, $H\ne\{0\}$ a complex Hilbert space.
 
-\bookroom{7\baselineskip}
-\begin{essthm}[2]{Spectrum through characters}{spectrum:thm:characters}
-A character of a complex commutative unital Banach algebra $\mathcal A$ is
-a non-zero linear $\chi\colon\mathcal A\to\C$ with
-$\chi(ab)=\chi(a)\chi(b)$ (\bk{spectrum:def:character}). For every
-$a\in\mathcal A$, $\sigma(a)=\{\chi(a):\chi\text{ a character}\}$: $a$ is
-invertible if and only if no character vanishes on it. The characters of
-$\Cont(K)$, $K$ non-empty compact metric, are the evaluations $f\mapsto f(x)$,
-$x\in
-K$, and $\sigma(f)=f(K)$ (\bk{spectrum:ex:characters}).
+\emph{Normal: $r(T)=\norm T$.} As $\norm{Ty}=\norm{T^*y}$ for all $y$,
+$\norm{T^2}=\norm{T^*T}=\norm T^2$. The powers of $T$ are normal, so
+$\norm{T^{2^k}}=\norm T^{2^k}$ for all $k$, and the spectral radius formula
+gives $r(T)=\lim_k\norm{T^{2^k}}^{1/2^k}=\norm T$.
+
+\emph{Normal: $\sigma(T)$ consists of approximate eigenvalues.} If
+$S=\lambda I-T$ is bounded below, its range is closed. The operator $S$ is
+normal, so $\Ker S^*=\Ker S=\{0\}$ and the range is dense. Therefore $S$ is
+invertible.
+
+\emph{Self-adjoint: $\sigma(T)\subseteq[m,M]$.} For $\lambda\notin[m,M]$ there
+is $c>0$ with $\norm{(\lambda I-T)x}\ge\abs{\lambda-\inner{Tx}x}\ge c$ for all
+unit vectors $x$. So $\lambda$ is not an approximate eigenvalue.
+
+\emph{Self-adjoint: $m\in\sigma(T)$.} The operator $A=T-mI$ is positive, and
+there are unit vectors $x_n$ with $\inner{Ax_n}{x_n}\to0$. By the
+Cauchy--Schwarz inequality for $A$, $Ax_n\to0$. For $M$ use $MI-T$.
+
+\emph{Unitary.} $\norm T=\norm{T^{-1}}=1$. So every $\lambda\in\sigma(T)$ has
+$\abs\lambda\le1$ and $\abs{\lambda^{-1}}\le1$.
+\end{essproof}
+
+\begin{essthm}[1]{The resolvent of a normal
+operator}{spectrum:prop:normal-resolvent}
+Let $T$ be a normal operator on a complex Hilbert space $H\ne\{0\}$ and
+$\lambda\notin\sigma(T)$. Then
+\[
+  \norm{(\lambda I-T)^{-1}}=\frac1{\dist(\lambda,\sigma(T))} .
+\]
+\emph{Without normality} the resolvent can be much larger:
+$N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has $\sigma(N)=\{0\}$, but
+$\norm{(\lambda I-N)^{-1}}\ge\abs\lambda^{-2}$, because
+$\frac1{\lambda^2}$ is an entry of the matrix $(\lambda I-N)^{-1}$.
 \end{essthm}
-
-\begin{essthm}[2]{Wiener}{spectrum:thm:wiener}
-If $f(t)=\sum_{n\in\Z}a_ne^{int}$ with $a_n\in\C$,
-$\sum_n\abs{a_n}<\infty$ and $f(t)\ne0$ for all $t\in\R$, then
-$1/f(t)=\sum_{n\in\Z}b_ne^{int}$ with $\sum_n\abs{b_n}<\infty$.
-\end{essthm}
-
-\begin{essmethod}[3]{compute the spectrum of an operator}
-\begin{steps}
-  \item Bound it: for $T\in\Lin(X)$, $X$ a complex Banach space,
-        $\sigma(T)\subseteq\{\abs\lambda\le r(T)\}$, with
-        $r(T)\le\norm{T^n}^{1/n}$; for self-adjoint $T$ on a Hilbert
-        space, $\sigma(T)\subseteq[m,M]$ with $m$, $M$ the infimum and
-        supremum of $\inner{Tx}x$ over unit vectors.
-  \item Find eigenvalues by solving $Tx=\lambda x$, approximate eigenvalues
-        with unit vectors $x_n$, $\norm{(\lambda-T)x_n}\to0$.
-  \item For other $\lambda$, invert $\lambda-T$ explicitly (diagonal,
-        multiplication operators) or use closedness of the spectrum.
-\end{steps}
-\end{essmethod}
 
 \begin{esspitfall}
-\begin{tight}
-  \item The spectrum is not the set of eigenvalues: the right shift $R$ on
-        $\ell^2$ has none, yet $\sigma(R)$ is the closed unit disc; the
-        Volterra operator $V$ on $\Cont[0,1]$ has $\sigma(V)=\{0\}$ with
-        $0$ not an eigenvalue.
-  \item $r(T)$ can be strictly smaller than $\norm T$ for non-normal
-        operators: $r(N)=0<1=\norm N$ for the nilpotent matrix
-        $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$.
-  \item In a complex unital Banach algebra, $\sigma(ab)$ and $\sigma(ba)$
-        can differ, but only at $0$: for the left and right shifts on
-        $\ell^2$, $LR=I$ has spectrum $\{1\}$, while $RL$ is the
-        projection onto $\{x_1=0\}$, with spectrum $\{0,1\}$
+\begin{itemize}
+  \item \emph{The spectrum is not the set of the eigenvalues.} The right shift
+        on $\ell^2$ has no eigenvalue, and its spectrum is the closed unit disc.
+        The Volterra operator on $\Cont[0,1]$ has the spectrum $\{0\}$, and $0$
+        is not an eigenvalue.
+  \item \emph{For operators that are not normal, the spectrum does not give the
+        norm, nor positivity.} The matrix
+        $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has $r(N)=0$ and $\norm N=1$.
+        Its spectrum $\{0\}$ is in $[0,\infty)$, but $N$ is not positive:
+        $\inner{Nx}x=\frac i2$ for $x=\frac1{\sqrt2}(1,i)$.
+  \item \emph{$ST$ and $TS$ need not have the same spectrum.} The non-zero
+        points are the same, but $0$ can be in only one of the two sets. For the
+        shifts on $\ell^2$, $LR=I$ has the spectrum $\{1\}$, and $RL$, the
+        projection onto $\{x:x_1=0\}$, has the spectrum $\{0,1\}$
         (\exr{spectrum:exr:jacobson}).
-\end{tight}
+\end{itemize}
+\end{esspitfall}
+
+\bookroom{14\baselineskip}
+\esssection{Commutative Banach algebras}
+
+\begin{essdef}[2]{Character}{spectrum:def:character}
+Let $\mathcal A$ be a complex commutative unital Banach algebra. A
+\emph{character} of $\mathcal A$ is a non-zero linear map
+$\chi\colon\mathcal A\to\C$ with
+\[
+  \chi(ab)=\chi(a)\,\chi(b)\qquad\text{for all }a,b\in\mathcal A .
+\]
+Then $\chi(1)=1$, $\chi(a)\in\sigma(a)$ and $\abs{\chi(a)}\le r(a)\le\norm a$
+for every $a\in\mathcal A$. So a character is continuous, with norm $1$
+(\bk{spectrum:prop:character}).
+
+\emph{Example.} In $\C^3$, with multiplication coordinate by coordinate and the
+maximum norm, the characters are the three maps $a\mapsto a_i$.
+\end{essdef}
+
+\begin{essthm}[2]{Spectrum through characters}{spectrum:thm:characters}
+Let $\mathcal A$ be a complex commutative unital Banach algebra. For every
+$a\in\mathcal A$,
+\[
+  \sigma(a)=\{\chi(a):\chi\text{ a character of }\mathcal A\} .
+\]
+In particular, $a$ is invertible if and only if $\chi(a)\ne0$ for every
+character $\chi$.
+
+\emph{Example.} In $\C^3$ with multiplication coordinate by coordinate,
+$a=(2,-1,2)$ has $\sigma(a)=\{2,-1\}$, the set of its coordinates.
+\inwords{a character plays the role of ``evaluation at a point''; an element is
+invertible exactly when it vanishes at no point.}
+\end{essthm}
+
+\begin{essproof}[1]{Maximal ideals and
+Gelfand--Mazur}{spectrum:thm:characters}
+Let $\mathcal A$ be a complex commutative unital Banach algebra and
+$\lambda\in\sigma(a)$. We construct a character $\chi$ with $\chi(a)=\lambda$.
+
+\emph{Step 1: a maximal ideal.} The multiples of $\lambda1-a$ form an ideal that
+does not contain $1$. By Zorn's lemma it is contained in a maximal ideal
+$\mathcal M$, that is, a maximal element among the ideals different from
+$\mathcal A$.
+
+\emph{Step 2: the quotient.} $\mathcal M$ is closed, because it contains no
+invertible element and the invertible elements form an open set. So
+$\mathcal A/\mathcal M$ is a unital Banach algebra, and by maximality every
+non-zero element of it is invertible.
+
+\emph{Step 3: the character.} By the Gelfand--Mazur theorem
+$\mathcal A/\mathcal M=\C\bar1$, where $\bar b$ is the class of $b$. The number
+$\chi(b)$ with $\bar b=\chi(b)\bar1$ defines a character, and
+$\lambda1-a\in\mathcal M$ gives $\chi(a)=\lambda$.
+\end{essproof}
+
+\begin{essex}[2]{Characters of two algebras}{spectrum:ex:characters}
+\begin{itemize}
+  \item \emph{Continuous functions.} For a non-empty compact metric space $K$,
+        the characters of $\Cont(K)$ are the evaluations $f\mapsto f(x)$,
+        $x\in K$. So $\sigma(f)=f(K)$.
+  \item \emph{The Wiener algebra.} In $\ell^1(\Z)$ with the convolution
+        $(a*b)_n=\sum_ka_kb_{n-k}$, the characters are the maps
+        \[
+          a\mapsto f_a(t)=\sum_{n\in\Z}a_ne^{int},\qquad t\in\R .
+        \]
+        So $\sigma(a)=\{f_a(t):t\in\R\}$, the range of the function $f_a$.
+\end{itemize}
+\end{essex}
+
+\bookroom{13\baselineskip}
+\begin{essthm}[2]{Wiener's theorem}{spectrum:thm:wiener}
+Let $f(t)=\sum_{n\in\Z}a_ne^{int}$ with $a_n\in\C$ and
+$\sum_n\abs{a_n}<\infty$. If $f(t)\ne0$ for all $t\in\R$, then
+\[
+  \frac1{f(t)}=\sum_{n\in\Z}b_ne^{int}\quad\text{for all }t\in\R,
+  \qquad\text{with}\qquad\sum_{n\in\Z}\abs{b_n}<\infty .
+\]
+\emph{Reason.} In the algebra $\ell^1(\Z)$ with convolution, every character
+sends $a=(a_n)_n$ to a value $f(t)\ne0$; therefore $a$ is invertible, and $b$ is
+its inverse.
+
+\emph{Example.} For $f(t)=1+\frac12e^{it}$, $b_n=(-\frac12)^n$ for $n\ge0$,
+$b_n=0$ for $n<0$, and $\sum_n\abs{b_n}=2$. For $1+e^{it}$, which vanishes at
+$t=\pi$, the reciprocal is not even bounded.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Characters need commutativity.} On the matrix algebra $\C^{2\times2}$
+there is no non-zero multiplicative linear functional. Let $\chi$ be one, and
+$N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$. As $N^2=0$ and $(N\tp)^2=0$,
+$\chi(N)=\chi(N\tp)=0$; but $NN\tp+N\tp N=I$ and $\chi(I)=1$.
 \end{esspitfall}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{spectrum:exr:iteration}: for $A\in\Lin(X)$, $X$ a complex
-        Banach space, with $r(A)<1$, and $b\in X$, the iteration
-        $x_{k+1}=Ax_k+b$ converges to $(I-A)^{-1}b$ from every $x_0$. In
-        $\C^n$ the condition $r(A)<1$ is also necessary; in infinite dimension
-        it is not (\stars{3}).
-  \item \exr{spectrum:exr:multiplication}: on $\Cont[0,1]$,
-        $\sigma(M_\varphi)=\varphi([0,1])$, and $\lambda$ is an eigenvalue
-        if and only if $\varphi=\lambda$ on a non-trivial interval (\stars{2}).
-  \item \exr{spectrum:exr:jacobson}: for $a$, $b$ in a complex unital
-        Banach algebra, $\sigma(ab)\cup\{0\}=\sigma(ba)\cup \{0\}$
-        (\stars{2}).
-  \item \exr{spectrum:exr:positive}: for $A$ positive on a complex
-        Hilbert space, $\norm A\in\sigma(A)$, and $\norm{(A+\alpha I)^{-1}}=
-        1/(m+\alpha)$ for $\alpha>0$, with $m=\min\sigma(A)$.
-  \item \exr{spectrum:exr:CK}: the characters of $\Cont(K)$, $K$ a compact
-        metric space, are the point evaluations.
-\end{tight}
+\begin{itemize}
+  \item \exr{spectrum:exr:iteration}: let $X\ne\{0\}$ be a complex Banach space,
+        $A\in\Lin(X)$ with $r(A)<1$ and $b\in X$. The iteration $x_{k+1}=Ax_k+b$
+        converges to $(I-A)^{-1}b$ from every $x_0$.
+
+        In $\C^n$ the condition $r(A)<1$ is also necessary for the convergence
+        from all $x_0$ and for all $b$. In infinite dimension it is not: the
+        diagonal operator on $\ell^2$ with the entries $-1+\frac1j$, $j\ge1$,
+        has the spectral radius $1$, and the iteration converges for all $x_0$
+        and $b$ (\stars{3}).
+  \item \exr{spectrum:exr:multiplication}: for $\varphi\in\Cont[0,1]$, $\lambda$
+        is an eigenvalue of the multiplication by $\varphi$ on $\Cont[0,1]$ if
+        and only if $\varphi=\lambda$ on a non-trivial interval. For
+        $\varphi(t)=\max(0,t-\frac12)$ the spectrum is $[0,\frac12]$, and the
+        only eigenvalue is $0$ (\stars{2}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
+  \item \exr{spectrum:exr:jacobson}: in a unital algebra, if $1-ab$ is
+        invertible, so is $1-ba$, with the inverse $1+b(1-ab)^{-1}a$. Hence, in
+        a complex unital Banach algebra,
+        $\sigma(ab)\cup\{0\}=\sigma(ba)\cup\{0\}$ (\stars{2}).
+  \item \exr{spectrum:exr:positive}: for a positive operator $A$ on a complex
+        Hilbert space $H\ne\{0\}$, $\norm A\in\sigma(A)$. For $\alpha>0$ and
+        $m=\min\sigma(A)$, $\norm{(A+\alpha I)^{-1}}=\frac1{m+\alpha}$
+        (\stars{1}).
+  \item \exr{spectrum:exr:CK}: for a non-empty compact metric space $K$, every
+        character of $\Cont(K)$ is an evaluation $f\mapsto f(x)$ at a point
+        $x\in K$ (\stars{1}).
+\end{itemize}
 \end{essexercises}
