@@ -1270,6 +1270,57 @@ compact operator on such a space is never
 bounded below; so the equations $Kf=g$ are ill-posed.
 \end{example}
 
+The range of $T$ tells which equations $Tx=y$ have a solution; the range of
+$T\tp$ tells which functionals on $X$ have the form $x\mapsto\psi(Tx)$. Such a
+functional vanishes on $\Ker T$. If the range of $T$ is closed, this necessary
+condition is sufficient.
+
+\bookroom{9\baselineskip}
+\begin{corollary}[Range of the adjoint]
+\label{completeness-consequences:cor:range-adjoint}
+Let $X$, $Y$ be Banach spaces and $T\in\Lin(X,Y)$ with closed range. Then
+\[
+  \Ran T\tp=(\Ker T)^\perp .
+\]
+That is, a functional $\phi\in\dual X$ has the form $\phi=\psi\circ T$ with
+$\psi\in\dual Y$ if and only if $\phi$ vanishes on $\Ker T$.
+\end{corollary}
+
+\begin{proof}
+\emph{$\subseteq$.} For $\psi\in\dual Y$ and $x\in\Ker T$,
+$(T\tp\psi)(x)=\psi(Tx)=0$.
+
+\emph{$\supseteq$.} Let $\phi\in(\Ker T)^\perp$. Define $\psi_0$ on $\Ran T$ by
+$\psi_0(Tx)=\phi(x)$. This is well defined: if $Tx=Tz$, then $x-z\in\Ker T$, and
+so $\phi(x)=\phi(z)$. As $T$ and $\phi$ are linear, $\psi_0$ is linear.
+
+\emph{$\psi_0$ is bounded.} By
+\cref{completeness-consequences:thm:closed-range} there is $c>0$ with
+$\dist(x,\Ker T)\le c\norm{Tx}$ for all $x$. For $x\in X$ and $z\in\Ker T$,
+\[
+  \abs{\psi_0(Tx)}=\abs{\phi(x)}=\abs{\phi(x-z)}\le\norm\phi\norm{x-z} .
+\]
+Taking the infimum over $z\in\Ker T$ gives
+$\abs{\psi_0(Tx)}\le\norm\phi\dist(x,\Ker T)\le c\norm\phi\norm{Tx}$.
+
+\emph{Extension.} By Hahn--Banach (\cref{hahn-banach:cor:normed}), $\psi_0$
+extends to some $\psi\in\dual Y$. Then $(T\tp\psi)(x)=\psi(Tx)=\phi(x)$ for all
+$x\in X$; thus $\phi=T\tp\psi\in\Ran T\tp$.
+\end{proof}
+
+For example, let $T\colon\R^3\to\R^2$, $Tx=(x_1-x_2,\ x_2-x_3)$. Its kernel is
+$\R\,(1,1,1)$. So a functional $\phi(x)=a_1x_1+a_2x_2+a_3x_3$ depends only on
+$Tx$ if and only if $a_1+a_2+a_3=0$. With $a=(1,1,-2)$,
+$\phi(x)=x_1+x_2-2x_3=(x_1-x_2)+2(x_2-x_3)$; so $\phi=\psi\circ T$ with
+$\psi(y)=y_1+2y_2$.
+
+The closed range is needed. The diagonal operator $D$ of
+\cref{completeness-consequences:ex:ill-posed} is injective, hence
+$(\Ker D)^\perp=\dual{(\ell^2)}$. But the functional
+$\phi(x)=\sum_{k=1}^\infty\frac{x_k}k$ is not of the form $\psi\circ D$ with
+$\psi$ bounded: $\psi(De_k)=\phi(e_k)$ would give $\psi(e_k)=1$ for every $k$,
+and then $\psi(e_1+\dots+e_n)=n$, while $\norm{e_1+\dots+e_n}_2=\sqrt n$.
+
 \begin{mlthread}[Inverse problems and stability]
 Many learning and imaging tasks are inverse problems: recover $x$ from
 noisy data $y=Tx+\eps$, where $T$ models blurring, a tomographic scan, or
@@ -1310,8 +1361,8 @@ theorem (Corollary~2.5).
 sets (Theorems~4.12, 4.14), Banach--Steinhaus (Theorems~4.15, 4.16), the
 divergence of Fourier series and the Fejér kernel (Example~4.17 and
 Lemmas~4.21--4.22, Proposition~4.23), the open mapping and bounded inverse
-theorems (Theorem~4.29, Corollary~4.30), the closed graph theorem
-(Theorem~4.35), the Riemann--Lebesgue lemma (Theorem~4.37), the
+theorems (Theorem~4.29, Corollary~4.30), the range of the adjoint of an operator
+onto its target (Lemma~4.33), the closed graph theorem (Theorem~4.35), the Riemann--Lebesgue lemma (Theorem~4.37), the
 non-surjectivity of the Fourier transform (Proposition~4.38), and projections
 and complemented subspaces (Definition~4.41, Theorem~4.42). Their
 Example~4.32 (every separable Banach space is a quotient of $\ell^1$) is
@@ -1339,7 +1390,8 @@ Exercises~4.3--4.5 are \cref{completeness-consequences:exr:homeomorphic}.
   \item Between Banach spaces, $T$ has closed range if and only if
         $\dist(x,\Ker T)\le c\norm{Tx}$ for some $c>0$ and all $x$; an
         injective operator whose range is not closed has an unbounded
-        inverse, and the equation $Tx=y$ is ill-posed.
+        inverse, and the equation $Tx=y$ is ill-posed; if the range is
+        closed, $\Ran T\tp=(\Ker T)^\perp$.
 \end{itemize}
 \end{chaptersummary}
 
