@@ -423,13 +423,13 @@ linear maps that preserve norms preserve inner products.
 
 \begin{corollary}[Linear isometries preserve inner products]
 \label{inner-products:cor:isometry}
-Let $H$, $L$ be inner product spaces over the same field and $T\colon H\to L$
+Let $H$, $G$ be inner product spaces over the same field and $T\colon H\to G$
 linear with $\norm{Tx}=\norm x$ for all $x\in H$. Then
 $\inner{Tx}{Ty}=\inner xy$ for all $x,y\in H$.
 \end{corollary}
 
 \begin{proof}
-Over $\C$, by \cref{inner-products:prop:parallelogram}~(ii) in $L$ and then
+Over $\C$, by \cref{inner-products:prop:parallelogram}~(ii) in $G$ and then
 in $H$,
 \[
   \inner{Tx}{Ty}=\frac14\sum_{k=0}^3i^k\norm{Tx+i^kTy}^2
@@ -441,8 +441,8 @@ $\inner{Tx}{Ty}=\frac14(\norm{T(x+y)}^2-\norm{T(x-y)}^2)
 =\frac14(\norm{x+y}^2-\norm{x-y}^2)=\inner xy$.
 \end{proof}
 
-For instance, the right shift $S(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ on $\ell^2$
-satisfies $\norm{Sx}_2=\norm x_2$; therefore $\inner{Sx}{Sy}=\inner xy$ for all
+For instance, the right shift $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ on $\ell^2$
+satisfies $\norm{Rx}_2=\norm x_2$; therefore $\inner{Rx}{Ry}=\inner xy$ for all
 $x,y\in\ell^2$.
 
 The
@@ -518,14 +518,14 @@ In this section $H$ is an inner product space.
 Let $H$ be an inner product space.
 \begin{enumerate}
   \item Vectors $x,y\in H$ are \emph{orthogonal}, $x\perp y$, if $\inner xy=0$.
-  \item For $x\in H$ and sets $A,B\subset H$, $x\perp A$ means $x\perp a$ for
+  \item For $x\in H$ and sets $A,B\subseteq H$, $x\perp A$ means $x\perp a$ for
         every $a\in A$, and $A\perp B$ means $a\perp b$ for all $a\in A$,
         $b\in B$.
   \item A family $(u_i)_{i\in I}$ in $H$ is \emph{orthonormal} if its
         vectors are pairwise orthogonal and of norm $1$, that is,
         $\inner{u_i}{u_j}=\delta_{ij}$, where $\delta_{ij}=1$ if $i=j$ and
         $\delta_{ij}=0$ if $i\ne j$.
-  \item The \emph{orthogonal complement} of $A\subset H$ is
+  \item The \emph{orthogonal complement} of $A\subseteq H$ is
         \[
           A^\perp=\{x\in H:\inner xa=0\text{ for all }a\in A\}.
         \]
@@ -568,17 +568,17 @@ satisfy $\abs{1+i}^2=2=\abs1^2+\abs i^2$, but $\inner 1i=\overline i=-i\ne0$.
 \pagelabel{inner-products:par:perp-rules}
 Let $A$, $B$ be subsets of an inner product space $H$, and
 $A^{\perp\perp}=(A^\perp)^\perp$.
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}
   \item $A^\perp$ is a closed subspace of $H$, whatever $A$ is.
-  \item If $A\subset B$, then $B^\perp\subset A^\perp$.
-  \item $A\cap A^\perp\subset\{0\}$.
-  \item $A\subset A^{\perp\perp}$.
+  \item If $A\subseteq B$, then $B^\perp\subseteq A^\perp$.
+  \item $A\cap A^\perp\subseteq\{0\}$.
+  \item $A\subseteq A^{\perp\perp}$.
   \item $A^\perp=(\spn A)^\perp=(\cl{\spn A})^\perp$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(a) For
+(i) For
 $a\in A$, the functional $\phi_a$, $\phi_a(x)=\inner xa$, is linear and
 continuous (\cref{inner-products:cor:cs-uses}~(i)), so $\Ker\phi_a$ is a
 closed subspace
@@ -586,17 +586,17 @@ closed subspace
 $A^\perp=\bigcap_{a\in A}\Ker\phi_a$, an intersection of closed
 subspaces, is a closed subspace (for $A=\varnothing$, $A^\perp=H$).
 
-(b) A vector
+(ii) A vector
 orthogonal to all of $B$ is orthogonal to all of $A$.
 
-(c) If $x\in A\cap A^\perp$, then $\inner xx=0$, so $x=0$.
+(iii) If $x\in A\cap A^\perp$, then $\inner xx=0$, so $x=0$.
 
-(d) If $a\in A$ and $x\in A^\perp$,
+(iv) If $a\in A$ and $x\in A^\perp$,
 then $\inner ax=\overline{\inner xa}=0$; so $a\in(A^\perp)^\perp$.
 
-(e) The inclusions
-$(\cl{\spn A})^\perp\subset(\spn A)^\perp\subset A^\perp$ follow
-from (b). Conversely let $x\in A^\perp$. For a finite combination,
+(v) The inclusions
+$(\cl{\spn A})^\perp\subseteq(\spn A)^\perp\subseteq A^\perp$ follow
+from (ii). Conversely let $x\in A^\perp$. For a finite combination,
 $\inner x{\sum_j\lambda_ja_j}=\sum_j\overline{\lambda_j}\inner x{a_j}
 =0$, so $x\in(\spn A)^\perp$. And if $y=\lim_ny_n$ with
 $y_n\in\spn A$, then $\inner xy=\lim_n\inner x{y_n}=0$ by the
@@ -606,8 +606,8 @@ continuity of the inner product
 
 \Cref{inner-products:fig:perp} shows a case where $A$ is a single vector. There
 $A^{\perp\perp}$ is the line $\spn A$, which is
-larger than $A$. By (a), $A^{\perp\perp}$ is always a closed subspace; so
-equality in (d) can only hold for closed subspaces. In a Hilbert space it
+larger than $A$. By (i), $A^{\perp\perp}$ is always a closed subspace; so
+equality in (iv) can only hold for closed subspaces. In a Hilbert space it
 does hold for them (\cref{inner-products:thm:projection}).
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
@@ -1156,7 +1156,7 @@ Therefore $\inner qm=0$.
 
 \emph{Uniqueness of the decomposition.} If $x=r+s$ with $r\in M$ and
 $s\in M^\perp$, then $p-r=s-q$ belongs to $M\cap M^\perp=\{0\}$
-(\cref{inner-products:prop:perp-rules}~(c)), so $r=p$ and
+(\cref{inner-products:prop:perp-rules}~(iii)), so $r=p$ and
 $s=q$.
 
 In particular, a point $r\in M$ with $x-r\perp M$ is the nearest
@@ -1170,7 +1170,7 @@ subspaces. By uniqueness, $P_M(x_1+\lambda x_2)=p_1+\lambda p_2
 =P_Mx_1+\lambda P_Mx_2$.
 
 \emph{Range, kernel, $P_M^2=P_M$.} If $x\in M$, then $x=x+0$ is the
-decomposition and $P_Mx=x$; hence $M\subset\Ran P_M\subset M$ and
+decomposition and $P_Mx=x$; hence $M\subseteq\Ran P_M\subseteq M$ and
 $P_M(P_Mx)=P_Mx$ for every $x$.
 
 If $x\in M^\perp$, then $x=0+x$ and
@@ -1188,12 +1188,12 @@ M^\perp$. As $P_Mx$ and $P_My$ are in $M$,
 \norm{P_Mx}^2$, so $\norm{P_M}\le1$. If $M\ne\{0\}$, a non-zero $x\in M$ has
 $P_Mx=x$, so $\norm{P_M}\ge1$.
 
-\emph{$M^{\perp\perp}=M$.} We know that $M\subset M^{\perp\perp}$
-(\cref{inner-products:prop:perp-rules}~(d)).
+\emph{$M^{\perp\perp}=M$.} We know that $M\subseteq M^{\perp\perp}$
+(\cref{inner-products:prop:perp-rules}~(iv)).
 Let $x\in M^{\perp\perp}$. The vector $x-P_Mx$ is in $M^\perp$; it is
 also in the subspace $M^{\perp\perp}$, since $x\in M^{\perp\perp}$ and
-$P_Mx\in M\subset M^{\perp\perp}$. By
-\cref{inner-products:prop:perp-rules}~(c),
+$P_Mx\in M\subseteq M^{\perp\perp}$. By
+\cref{inner-products:prop:perp-rules}~(iii),
 applied to $A=M^\perp$,
 $x-P_Mx\in M^\perp\cap M^{\perp\perp}=\{0\}$; hence $x=P_Mx\in M$.
 \end{proof}
@@ -1218,7 +1218,8 @@ $x=p+q$ of
     node[pos=0.45, left] {$q$};
   \draw[thick, bookaccent, -{Stealth}] (O) -- (X)
     node[pos=0.55, above left] {$x$};
-  \draw[gray, dashed] (X) -- (Mm) node[pos=0.25, right, xshift=2pt] {$\norm{x-m}$};
+  \draw[gray, dashed] (X) -- (Mm)
+    node[pos=0.25, right, xshift=2pt] {$\norm{x-m}$};
   \fill (Mm) circle (1.3pt) node[below, yshift=-1pt] {$m$};
   \draw (P) ++(-0.22,-0.034) -- ++(0,0.22) -- ++(0.22,0.034);
   \fill (O) circle (1.4pt) node[below left] {$0$};
@@ -1241,7 +1242,7 @@ Three forms of the theorem come back constantly.
 Let $M$ be a closed subspace of a Hilbert space $H$ and $x\in H$.
 \begin{enumerate}
   \item \emph{The orthogonality condition:} $p=P_Mx$ if and only if $p\in M$
-        and $x-p\perp M$. If $M=\cl{\spn A}$ for a set $A\subset M$, it is
+        and $x-p\perp M$. If $M=\cl{\spn A}$ for a set $A\subseteq M$, it is
         enough to check $p\in M$ and $\inner{x-p}a=0$ for every $a\in A$.
   \item \emph{Distance:} $\dist(x,M)=\norm{x-P_Mx}$, and
         $\norm x^2=\norm{P_Mx}^2+\dist(x,M)^2$.
@@ -1253,7 +1254,7 @@ Let $M$ be a closed subspace of a Hilbert space $H$ and $x\in H$.
 (i) If $p\in M$ and $x-p\perp M$, then $x=p+(x-p)$ is the decomposition of
 \cref{inner-products:thm:projection}; therefore $p=P_Mx$, by its uniqueness.
 The converse is part of that theorem. And $x-p\perp A$ implies $x-p\perp M$
-when $M=\cl{\spn A}$, by \cref{inner-products:prop:perp-rules}~(e).
+when $M=\cl{\spn A}$, by \cref{inner-products:prop:perp-rules}~(v).
 
 (ii) $P_Mx$ is the point of $M$ nearest to $x$, which is the first equality.
 The second is Pythagoras for $x=P_Mx+(x-P_Mx)$.
@@ -1337,7 +1338,7 @@ space is complemented.
 \end{corollary}
 
 \begin{proof}
-By \cref{inner-products:prop:perp-rules}~(e), $M^\perp=(\cl M)^\perp$. The
+By \cref{inner-products:prop:perp-rules}~(v), $M^\perp=(\cl M)^\perp$. The
 subspace $\cl M$ is closed; therefore, by
 \cref{inner-products:thm:projection},
 $M^{\perp\perp}=(\cl M)^{\perp\perp}=\cl M$.
@@ -1349,7 +1350,7 @@ $\cl M=M^{\perp\perp}=\{0\}^\perp=H$.
 
 Finally, if $M$ is closed, then
 $H=M\oplus M^\perp$ with $M^\perp$ closed
-(\cref{inner-products:prop:perp-rules}~(a)); thus $M$ is
+(\cref{inner-products:prop:perp-rules}~(i)); thus $M$ is
 complemented in the sense of
 \cref{completeness-consequences:def:complemented}.
 \end{proof}
@@ -1446,7 +1447,7 @@ $x-Px,y-Py\in\Ker P$,
 orthogonal. We
 have just seen that $P$ is bounded, so $M=\Ran P=\Ker(I-P)$ is a closed
 subspace. The decomposition $x=Px+(x-Px)$ has $Px\in M$ and
-$x-Px\in\Ker P\subset M^\perp$; by the uniqueness in
+$x-Px\in\Ker P\subseteq M^\perp$; by the uniqueness in
 \cref{inner-products:thm:projection}, $Px=P_Mx$.
 
 (ii)$\Rightarrow$(i). If $x\in\Ran P$ and $y\in\Ker P$, then $x=Px$ and
@@ -1721,12 +1722,12 @@ linear bijection onto $\Ran A$.
 \end{lemma}
 
 \begin{proof}
-Write $N=(\Ker A)^\perp$. The restriction $A|_N$ is injective: if $x\in N$
-and $Ax=0$, then $x\in N\cap\Ker A=\{0\}$. It maps $N$ onto $\Ran A$: let
+Write $M=(\Ker A)^\perp$. The restriction $A|_M$ is injective: if $x\in M$
+and $Ax=0$, then $x\in M\cap\Ker A=\{0\}$. It maps $M$ onto $\Ran A$: let
 $y=Ax$ with $x\in\K^n$. By \cref{inner-products:thm:projection} applied to
-the closed subspace $N$, $x=P_Nx+(x-P_Nx)$ with
-$x-P_Nx\in N^\perp=(\Ker A)^{\perp\perp}=\Ker A$. Hence
-$A(P_Nx)=Ax-A(x-P_Nx)=Ax=y$, with $P_Nx\in N$.
+the closed subspace $M$, $x=P_Mx+(x-P_Mx)$ with
+$x-P_Mx\in M^\perp=(\Ker A)^{\perp\perp}=\Ker A$. Hence
+$A(P_Mx)=Ax-A(x-P_Mx)=Ax=y$, with $P_Mx\in M$.
 \end{proof}
 
 \begin{definition}[Pseudoinverse]

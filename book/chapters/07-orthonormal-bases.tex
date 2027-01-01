@@ -86,7 +86,7 @@ The index set $I$ may be finite, countable or uncountable.
 Two facts follow at once from the definition.
 \begin{itemize}
   \item \emph{Orthonormal vectors are linearly independent.} If
-        $\sum_{i\in F}c_ie_i=0$ with $F\subset I$ finite, then for each
+        $\sum_{i\in F}c_ie_i=0$ with $F\subseteq I$ finite, then for each
         $j\in F$,
         $0=\inner{\sum_{i\in F}c_ie_i}{e_j}=\sum_{i\in F}c_i\delta_{ij}=c_j$.
   \item \emph{Two of them are at distance $\sqrt2$.} For $i\ne j$,
@@ -98,7 +98,7 @@ Two facts follow at once from the definition.
 \paragraph{Sums over an arbitrary index set.} The index set may be
 uncountable, so we say what a sum over $I$ is. For a family $(a_i)_{i\in I}$
 of non-negative numbers, $\sum_{i\in I}a_i$ is the supremum in $[0,\infty]$ of
-the finite partial sums $\sum_{i\in F}a_i$, $F\subset I$ finite.
+the finite partial sums $\sum_{i\in F}a_i$, $F\subseteq I$ finite.
 
 For $I=\N$ this is the sum of the series, since every finite $F$ is contained
 in some $\{1,\dots,n\}$. For $I=\R$, the family with $a_i=2^{-i}$ for
@@ -112,7 +112,7 @@ We first answer it for finitely many vectors $e_i$.
 \label{orthonormal-bases:thm:bessel}
 Let $(e_i)_{i\in I}$ be orthonormal in $H$ and $x\in H$.
 \begin{enumerate}
-  \item For every finite $F\subset I$, the vector
+  \item For every finite $F\subseteq I$, the vector
         $\sum_{i\in F}\inner x{e_i}e_i$ is the point of
         $\spn\{e_i:i\in F\}$ nearest to $x$, and
         \[
@@ -155,11 +155,11 @@ $\norm{x-y}^2=\norm x^2-\sum_{i\in F}\abs{c_i}^2$.
 
 \emph{Bessel's inequality.} The left side of the identity in (i) is
 non-negative, so $\sum_{i\in F}\abs{c_i}^2\le\norm x^2$ for every finite
-$F\subset I$. Taking the supremum over $F$, we get
+$F\subseteq I$. Taking the supremum over $F$, we get
 $\sum_{i\in I}\abs{c_i}^2\le\norm x^2$.
 
 \emph{Countably many non-zero coefficients.} For $n\ge1$ let
-$I_n=\{i\in I:\abs{c_i}^2\ge\frac1n\}$. If $F\subset I_n$ is finite with
+$I_n=\{i\in I:\abs{c_i}^2\ge\frac1n\}$. If $F\subseteq I_n$ is finite with
 $N$ elements, then $\frac Nn\le\sum_{i\in F}\abs{c_i}^2\le\norm x^2$, so
 $N\le n\norm x^2$: the set $I_n$ is finite. Therefore
 $\{i:c_i\ne0\}=\bigcup_{n\ge1}I_n$ is a countable union of finite sets, hence
@@ -234,7 +234,7 @@ It remains to show that $x=y$. Let $M=\cspan\{e_k\}$. Both $x$ and $y$ are
 limits of elements of $\spn\{e_k\}$, so $x-y\in M$. And
 $\inner{x-y}{e_j}=c_j-c_j=0$ for all $j$, so
 $x-y\in\{e_j:j\ge1\}^\perp=M^\perp$
-(\cref{inner-products:prop:perp-rules}~(e)). Hence
+(\cref{inner-products:prop:perp-rules}~(v)). Hence
 $x-y\in M\cap M^\perp=\{0\}$, that is $x=y$.
 \end{proof}
 
@@ -319,7 +319,7 @@ an element of the span or a limit of elements of the span.
 For every
 $j\in I$, $\inner p{e_j}=\inner x{e_j}$ (\cref{orthonormal-bases:prop:series};
 for a finite sum, by linearity), so $\inner{x-p}{e_j}=0$. Hence
-$x-p\perp M$ (\cref{inner-products:prop:perp-rules}~(e)); therefore, by the
+$x-p\perp M$ (\cref{inner-products:prop:perp-rules}~(v)); therefore, by the
 orthogonality condition (\cref{inner-products:cor:projection-uses}~(i)),
 $p=P_Mx$.
 
@@ -400,7 +400,7 @@ $p_x=\sum_k\inner x{e_k}e_k$. By \cref{orthonormal-bases:prop:projection},
 the series converges and $p_x=P_Mx$; so $x-p_x\perp M$, and in particular
 $\inner{x-p_x}{e_k}=0$ for every $k$.
 
-(i)$\Leftrightarrow$(ii). By \cref{inner-products:prop:perp-rules}~(e),
+(i)$\Leftrightarrow$(ii). By \cref{inner-products:prop:perp-rules}~(v),
 $\{e_k\}^\perp=(\spn\{e_k\})^\perp$.
 Condition (ii) says that $\{e_k\}^\perp=\{0\}$; by
 \cref{inner-products:cor:density}, applied to the subspace $\spn\{e_k\}$,
@@ -559,7 +559,7 @@ to every partial sum of the series, and $\inner x{e_j}=0$ by the definition of
 $I_x$. Hence $\inner{x-s_x}{e_j}=0$ for every $j\in I$.
 
 (i)$\Leftrightarrow$(ii). Condition (ii) says that $\{e_i\}^\perp=\{0\}$. By
-\cref{inner-products:prop:perp-rules}~(e),
+\cref{inner-products:prop:perp-rules}~(v),
 $\{e_i\}^\perp=(\spn\{e_i\})^\perp$, and by \cref{inner-products:cor:density}
 this complement is $\{0\}$ if and only if $\spn\{e_i\}$ is dense, which is (i).
 
@@ -608,7 +608,7 @@ and show that it is a basis.
 Let $\mathcal E$ be the set of orthonormal subsets of $H$, ordered by
 inclusion. It is not empty: $\{x/\norm x\}\in\mathcal E$ for any $x\ne0$.
 
-\emph{Every chain has an upper bound.} Let $\mathcal C\subset\mathcal E$ be a
+\emph{Every chain has an upper bound.} Let $\mathcal C\subseteq\mathcal E$ be a
 non-empty chain, that is, of any two members of $\mathcal C$ one contains the
 other, and let $E_0$ be the union of its members. Every element of $E_0$
 belongs to an orthonormal set, so it has norm $1$. Let $e\ne u$ be in $E_0$,
@@ -815,7 +815,7 @@ and $-\pi$.
 
 \paragraph{The coefficients.} By the Cauchy--Schwarz inequality,
 $\norm f_1=\inner{\abs f}1\le\norm f_2\norm 1_2=\norm f_2$, so
-$L^2(\mathbb T)\subset L^1(\mathbb T)$, and the coefficients
+$L^2(\mathbb T)\subseteq L^1(\mathbb T)$, and the coefficients
 \[
   \inner f{e_n}=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt=\hat f(n)
 \]

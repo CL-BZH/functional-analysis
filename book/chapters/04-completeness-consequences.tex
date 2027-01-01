@@ -56,7 +56,7 @@ Theorem~10.23.
 
 \begin{theorem}[Uniform boundedness principle]
 \label{completeness-consequences:thm:ubp}
-Let $X$ be a Banach space, $Y$ a normed space, and $\mathcal T\subset
+Let $X$ be a Banach space, $Y$ a normed space, and $\mathcal T\subseteq
 \Lin(X,Y)$ a non-empty family such that $\sup_{T\in\mathcal T}\norm{Tx}<\infty$
 for every $x\in X$. Then $\sup_{T\in\mathcal T}\norm T<\infty$.
 \end{theorem}
@@ -106,7 +106,7 @@ corollary.
 
 \begin{corollary}[Weakly bounded sets are bounded]
 \label{completeness-consequences:cor:weakly-bounded}
-Let $X$ be a normed space and $A\subset X$ such that $\sup_{a\in A}
+Let $X$ be a normed space and $A\subseteq X$ such that $\sup_{a\in A}
 \abs{\phi(a)}<\infty$ for every $\phi\in\dual X$. Then $A$ is bounded.
 \end{corollary}
 
@@ -130,7 +130,7 @@ $\dual X$, which is always complete.
 In the other direction, a subset $B$ of $\dual X$ with $\sup_{\phi\in B}
 \abs{\phi(x)}<\infty$ for all $x\in X$ is bounded when $X$ is a Banach
 space: this is \cref{completeness-consequences:thm:ubp} itself, for the
-family $\mathcal T=B\subset\Lin(X,\K)$. In this statement the completeness of
+family $\mathcal T=B\subseteq\Lin(X,\K)$. In this statement the completeness of
 $X$ is needed, as the pitfall ``Completeness of $X$ is essential''
 (p.~\pageref{completeness-consequences:box:completeness}) shows.
 
@@ -550,7 +550,7 @@ continuous periodic $h_k$ with $\norm{h_k-s}_1\to0$
 (\cref{completeness-consequences:lem:periodic-dense}); passing
 to a subsequence, $h_k\to s$ almost everywhere (the Riesz--Fischer theorem,
 \measurebook{}, Theorem~12.11, in the complex form of
-\cref{normed-spaces:sec:holder}).
+\cref{normed-spaces:lem:complex-lp}~(iii)).
 
 The map
 $r(z)=z$ for $\abs z\le1$, $r(z)=z/\abs z$ for $\abs z>1$, is continuous on
@@ -564,7 +564,7 @@ everywhere.
 
 So $\mathcal F\colon L^1(\mathbb T)\to c_0(\Z)$ is injective. Is it onto?
 
-\begin{proposition}[Not every null sequence is a Fourier transform]
+\begin{proposition}[Fourier coefficients do not fill $c_0(\Z)$]
 \label{completeness-consequences:prop:fourier-not-onto}
 $\mathcal F\colon L^1(\mathbb T)\to c_0(\Z)$ is not onto.
 \end{proposition}
@@ -606,7 +606,7 @@ $Y$. For a linear map it is enough to look at the image of $B_X$.
 \begin{lemma}[Open linear maps]
 \label{completeness-consequences:lem:open-linear}
 Let $T\colon X\to Y$ be a linear map between normed spaces. Then $T$ is open if
-and only if $T(B_X)\supset\delta B_Y$ for some $\delta>0$. An open linear map
+and only if $T(B_X)\supseteq\delta B_Y$ for some $\delta>0$. An open linear map
 is onto.
 \end{lemma}
 
@@ -614,15 +614,16 @@ is onto.
 If $T$ is open, $T(B_X)$ is an open set containing $T0=0$, so $T(B_X)$ contains
 some ball $\delta B_Y$.
 
-Conversely, let $T(B_X)\supset\delta B_Y$, let $U\subset X$ be open and
-$x\in U$. Choose $\eps>0$ with $\ball x\eps\subset U$. As
+Conversely, let $T(B_X)\supseteq\delta B_Y$, let $U\subseteq X$ be open and
+$x\in U$. Choose $\eps>0$ with $\ball x\eps\subseteq U$. As
 $\ball x\eps=x+\eps B_X$, linearity gives
 \[
-  T(U)\supset Tx+\eps T(B_X)\supset Tx+\eps\delta B_Y=\ball{Tx}{\eps\delta} .
+  T(U)\supseteq Tx+\eps T(B_X)\supseteq Tx+\eps\delta B_Y=\ball{Tx}{\eps\delta}
+    .
 \]
 Hence every point $Tx$ of $T(U)$ is interior to $T(U)$: the set $T(U)$ is open.
 
-Finally, let $T(B_X)\supset\delta B_Y$ and $y\in Y$, $y\ne0$. The vector
+Finally, let $T(B_X)\supseteq\delta B_Y$ and $y\in Y$, $y\ne0$. The vector
 $\frac{\delta y}{2\norm y}$ has norm $\frac\delta2$, so it is $Tx$ for some
 $x\in B_X$; therefore $y=T\bigl(\frac{2\norm y}\delta x\bigr)$, and $T$ is onto.
 \end{proof}
@@ -689,7 +690,7 @@ sets. By Baire's theorem (\topobook{}, Chapter~10), applied in the
 complete space $Y$, one of these sets has non-empty interior. This set is
 $\cl{T(nB_X)}=\cl{n\,T(B_X)}=nC$, and multiplication by $\frac1n$ is a
 homeomorphism of $Y$; so $C$ has non-empty interior too. Let
-$\ball{y_0}r\subset C$ with $r>0$.
+$\ball{y_0}r\subseteq C$ with $r>0$.
 
 \emph{Step 2: $C$ contains the ball $rB_Y$ about $0$.} The set $T(B_X)$ is
 convex and symmetric, as the
@@ -699,12 +700,12 @@ symmetric.
 
 \begin{keeptogether}
 Let $\norm y<r$. The points $y_0+y$ and $y_0-y$ are in
-$\ball{y_0}r\subset C$. By symmetry $-y_0+y=-(y_0-y)$ is in $C$ too. By
+$\ball{y_0}r\subseteq C$. By symmetry $-y_0+y=-(y_0-y)$ is in $C$ too. By
 convexity, the midpoint of $y_0+y$ and $-y_0+y$ is in $C$:
 \[
   y=\tfrac12(y_0+y)+\tfrac12(-y_0+y)\in C .
 \]
-So $rB_Y\subset C$ (\cref{completeness-consequences:fig:midpoint}).
+So $rB_Y\subseteq C$ (\cref{completeness-consequences:fig:midpoint}).
 
 \medskip
 \centering
@@ -736,7 +737,7 @@ so $C$ contains the ball $rB_Y$ about $0$ (red).}
 
 Multiplying by $s>0$, we get the scaled form that Step~3 uses:
 \[
-  srB_Y\subset sC=\cl{T(sB_X)}\qquad\text{for every }s>0 .
+  srB_Y\subseteq sC=\cl{T(sB_X)}\qquad\text{for every }s>0 .
 \]
 In words: every $y$ with $\norm y<sr$ can be approximated, as closely as
 we like, by some $Tx$ with $\norm x<s$.
@@ -763,7 +764,7 @@ it converges in the Banach space $X$
 By continuity of $T$,
 $Tx=\lim_kT(x_1+\dots+x_k)=y$, since the error after $k$ steps is less than
 $r2^{-k-1}$. So $y\in T(B_X)$. We have shown that
-$\delta B_Y\subset T(B_X)$; therefore, by
+$\delta B_Y\subseteq T(B_X)$; therefore, by
 \cref{completeness-consequences:lem:open-linear}, $T$ is open.
 \end{proof}
 
@@ -784,7 +785,7 @@ theorem; therefore $T^{-1}$ is continuous.
 
 Quantitatively, for the $\delta$ of
 \cref{completeness-consequences:lem:open-linear}, the inclusion
-$\delta B_Y\subset T(B_X)$ says that $\norm y<\delta$ implies
+$\delta B_Y\subseteq T(B_X)$ says that $\norm y<\delta$ implies
 $\norm{T^{-1}y}<1$; by homogeneity $\norm{T^{-1}y}\le\frac1\delta\norm y$
 for all $y$, that is $\norm{T^{-1}}\le\frac1\delta$.
 \end{proof}
@@ -811,7 +812,7 @@ with $\norm x_a\le C\norm x_b$ for all $x$, the two norms are equivalent.
 \begin{proof}
 The identity $(X,\norm\cdot_b)\to(X,\norm\cdot_a)$ is a bounded bijection
 between Banach spaces. By \cref{completeness-consequences:cor:inverse} its
-inverse is bounded: there is $C'$ with $\norm x_b\le C'\norm x_a$ for all
+inverse is bounded: there is $C_1$ with $\norm x_b\le C_1\norm x_a$ for all
 $x$.
 \end{proof}
 
@@ -880,7 +881,7 @@ domain is not.
 \label{completeness-consequences:sec:closed-graph}
 % =====================================================================
 
-The \emph{graph} of a map $T\colon X\to Y$ is $G(T)=\{(x,Tx):x\in X\}\subset
+The \emph{graph} of a map $T\colon X\to Y$ is $G(T)=\{(x,Tx):x\in X\}\subseteq
 X\times Y$. For a linear map the graph is a subspace of $X\times Y$.
 
 When is the graph closed? A sequence of points of $G(T)$ is $(x_n,Tx_n)_n$, and
@@ -952,7 +953,7 @@ fact that $D$ is defined on all of the Banach space $\ell^2$.
 
 \begin{example}[Differentiation again]
 \label{completeness-consequences:ex:differentiation}
-$D\colon f\mapsto f'$ from $\Cont^1[0,1]\subset\Cont[0,1]$ to $\Cont[0,1]$,
+$D\colon f\mapsto f'$ from $\Cont^1[0,1]\subseteq\Cont[0,1]$ to $\Cont[0,1]$,
 with the supremum norm on both, has closed graph: if $f_n\to f$ and
 $f_n'\to g$ uniformly, then $f(s)-f(0)=\lim(f_n(s)-f_n(0))=\lim\int_0^s
 f_n'=\int_0^sg$, so $f\in\Cont^1$ and $f'=g$.
@@ -1392,7 +1393,7 @@ of the unit ball and use \cref{completeness-consequences:cor:weakly-bounded}.}
 Let $P$ be a bounded projection on a normed space $X$, $P\ne0$. Show that
 $\norm P\ge1$, that $I-P$ is a bounded projection with range $\Ker P$, and
 that $\norm P=1$ when $P$ is the operator on $\ell^p$, $1\le p\le\infty$, that
-sets to $0$ the coordinates outside a fixed non-empty set $A\subset\N$. Give a
+sets to $0$ the coordinates outside a fixed non-empty set $A\subseteq\N$. Give a
 projection on $\R^2$ with $\norm\cdot_2$ whose norm is larger than $1$.
 \end{exercise}
 
@@ -1422,17 +1423,17 @@ are homeomorphic (\topobook{}, Chapter~7).
 This exercise shows that it is one
 for normed spaces.
 \begin{enumerate}[label=(\alph*)]
-  \item Let $M$ be a complete metric space, $E$ a metric space and
-        $h\colon M\to E$ a homeomorphism onto $h(M)$. Show that $h(M)$ is a
+  \item Let $S$ be a complete metric space, $E$ a metric space and
+        $h\colon S\to E$ a homeomorphism onto $h(S)$. Show that $h(S)$ is a
         $G_\delta$ set in $E$.
-  \item Let $L$ be a dense linear subspace of a Banach space $X$. Show that if
-        $L$ is a $G_\delta$ set in $X$, then $L=X$.
+  \item Let $M$ be a dense linear subspace of a Banach space $X$. Show that if
+        $M$ is a $G_\delta$ set in $X$, then $M=X$.
   \item Deduce that a normed space homeomorphic to a complete metric space is
         a Banach space.
 \end{enumerate}
-\hint{(a) for $y\in\cl{h(M)}$ consider the oscillation
-$\omega(y)=\inf_{r>0}\diam h^{-1}(\ball yr\cap h(M))$ and show that
-$h(M)=\{y\in\cl{h(M)}:\omega(y)=0\}$. (b) if $x\notin L$, then $x+L$ is another
-dense $G_\delta$, disjoint from $L$. (c) apply (a) and (b) in the completion of
+\hint{(a) for $y\in\cl{h(S)}$ consider the oscillation
+$\omega(y)=\inf_{r>0}\diam h^{-1}(\ball yr\cap h(S))$ and show that
+$h(S)=\{y\in\cl{h(S)}:\omega(y)=0\}$. (b) if $x\notin M$, then $x+M$ is another
+dense $G_\delta$, disjoint from $M$. (c) apply (a) and (b) in the completion of
 the normed space.}
 \end{exercise}
