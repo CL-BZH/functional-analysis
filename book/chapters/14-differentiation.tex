@@ -1227,19 +1227,19 @@ the derivative of $\theta\mapsto f_l(x_{l-1};\theta)$. It is computed along
 the way from the same vectors $g_l$: this is backpropagation.
 
 \emph{A linear layer.} For $f(x;W)=Wx$ with $W\in\R^{m\times n}$, put the
-Frobenius inner product $\inner PQ_F=\operatorname{tr}(P^\top Q)=
+Frobenius inner product $\inner PQ_F=\operatorname{tr}(P\tp Q)=
 \sum_{i,j}P_{ij}Q_{ij}$ on matrices. The map $W\mapsto Wx$ is linear, so its
 derivative is $H\mapsto Hx$. We look for its adjoint. For $g\in\R^m$ and every
 matrix $H$,
 \[
-  \inner g{Hx}=\sum_{i,j}g_iH_{ij}x_j=\sum_{i,j}(gx^\top)_{ij}H_{ij}
-  =\inner{gx^\top}H_F .
+  \inner g{Hx}=\sum_{i,j}g_iH_{ij}x_j=\sum_{i,j}(gx\tp)_{ij}H_{ij}
+  =\inner{gx\tp}H_F .
 \]
 Here, as in every product with a matrix, the letters $g$ and $x$ stand for the
 columns of the vectors.
 
 Therefore the adjoint of $H\mapsto Hx$ sends $g$ to the
-$m\times n$ matrix $gx^\top$: the gradient with respect to $W$ is $g\,x^\top$,
+$m\times n$ matrix $gx\tp$: the gradient with respect to $W$ is $g\,x\tp$,
 where $g$ is the
 backpropagated vector at the output of the layer and $x$ is the input of
 the layer.
@@ -1258,10 +1258,10 @@ $\ell(x_2)=\frac12(1^2+1^2)=1$.
 $f_2$ at $u$ is the diagonal matrix $\operatorname{diag}(2u_1,2u_2)$, equal
 to its transpose; at $u=x_1$ it is $\operatorname{diag}(-2,4)$, so
 $g_1=(-2\cdot1,\,4\cdot1)=(-2,4)$. The derivative of $f_1$ is $W$, with
-adjoint $W^\top=\begin{bmatrix}1&2\\-1&0\end{bmatrix}$, so
+adjoint $W\tp=\begin{bmatrix}1&2\\-1&0\end{bmatrix}$, so
 \[
-  g_0=W^\top g_1=(-2+8,\ 2+0)=(6,2),\qquad
-  \nabla_W=g_1x_0^\top=\begin{bmatrix}-2\\4\end{bmatrix}
+  g_0=W\tp g_1=(-2+8,\ 2+0)=(6,2),\qquad
+  \nabla_W=g_1x_0\tp=\begin{bmatrix}-2\\4\end{bmatrix}
   \begin{bmatrix}1&2\end{bmatrix}=\begin{bmatrix}-2&-4\\4&8\end{bmatrix}.
 \]
 \emph{Check.} Directly, for an input $(a,b)$, $f_1(a,b)=(a-b,2a)$ and
@@ -2417,11 +2417,11 @@ the other norm, $\norm x=\sqrt{\norm x^2}$.}
 \label{differentiation:exr:inverse}
 For invertible real $n\times n$ matrices $A$ and fixed vectors $x,y\in\R^n$,
 compute the derivative
-of $A\mapsto x^\top A^{-1}y$ (\cref{differentiation:prop:inversion}),
+of $A\mapsto x\tp A^{-1}y$ (\cref{differentiation:prop:inversion}),
 and its gradient for the Frobenius inner product. Check the result for
 $A=\begin{bmatrix}2&0\\0&1\end{bmatrix}$ and $x=y=(1,1)$, where
-$x^\top A^{-1}y$ is the sum of the entries of $A^{-1}$.
-\hint{$x^\top Pz=\operatorname{tr}(zx^\top P)$ for an $n\times n$ matrix $P$.}
+$x\tp A^{-1}y$ is the sum of the entries of $A^{-1}$.
+\hint{$x\tp Pz=\operatorname{tr}(zx\tp P)$ for an $n\times n$ matrix $P$.}
 \end{exercise}
 
 \begin{exercise}[Backpropagation by hand]

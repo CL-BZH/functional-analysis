@@ -105,30 +105,30 @@ vector.
 
 % ---------------------------------------------------------------------
 \solution{differentiation:exr:inverse}
-\emph{The derivative.} For $g(A)=x^\top A^{-1}y$, the chain rule, with the
+\emph{The derivative.} For $g(A)=x\tp A^{-1}y$, the chain rule, with the
 derivative
 $H\mapsto-A^{-1}HA^{-1}$ of inversion
 (Proposition~\ref*{book-differentiation:prop:inversion}) and the linear map
-$B\mapsto x^\top By$, gives $g'(A)H=-x^\top A^{-1}HA^{-1}y$.
+$B\mapsto x\tp By$, gives $g'(A)H=-x\tp A^{-1}HA^{-1}y$.
 
 \emph{The gradient.} To read off the gradient, write this
 number as a trace: a number is the trace of the $1\times1$ matrix it forms,
 and $\operatorname{tr}(PQ)=\operatorname{tr}(QP)$, so
 \[
-  x^\top A^{-1}HA^{-1}y=\operatorname{tr}\bigl(x^\top A^{-1}H\,A^{-1}y\bigr)
-  =\operatorname{tr}\bigl(A^{-1}yx^\top A^{-1}\,H\bigr)
-  =\operatorname{tr}(G^\top H),
+  x\tp A^{-1}HA^{-1}y=\operatorname{tr}\bigl(x\tp A^{-1}H\,A^{-1}y\bigr)
+  =\operatorname{tr}\bigl(A^{-1}yx\tp A^{-1}\,H\bigr)
+  =\operatorname{tr}(G\tp H),
 \]
-where $G^\top=A^{-1}yx^\top A^{-1}$.
-Transposing, $G=A^{-\top}xy^\top A^{-\top}$, where
-$A^{-\top}=(A^{-1})^\top$. So $g'(A)H=-\inner GH_F$ for the Frobenius inner
-product $\inner PQ_F=\operatorname{tr}(P^\top Q)$, and the gradient is
+where $G\tp=A^{-1}yx\tp A^{-1}$.
+Transposing, $G=A^{-\top}xy\tp A^{-\top}$, where
+$A^{-\top}=(A^{-1})\tp$. So $g'(A)H=-\inner GH_F$ for the Frobenius inner
+product $\inner PQ_F=\operatorname{tr}(P\tp Q)$, and the gradient is
 \[
-  \nabla g(A)=-A^{-\top}xy^\top A^{-\top} .
+  \nabla g(A)=-A^{-\top}xy\tp A^{-\top} .
 \]
 
 \emph{Check.} Let $A=\begin{bmatrix}2&0\\0&1\end{bmatrix}$ and $x=y=(1,1)$. Then
-$A^{-\top}x=(\frac12,1)$ and $y^\top A^{-\top}$ is the row
+$A^{-\top}x=(\frac12,1)$ and $y\tp A^{-\top}$ is the row
 $\begin{bmatrix}\frac12&1\end{bmatrix}$, so
 \[
   \nabla g(A)=-\begin{bmatrix}\frac12\\1\end{bmatrix}
@@ -158,20 +158,20 @@ respect
 to $o$, $a$ and $z$.
 \begin{itemize}
   \item The derivative of $\frac12(o-y)^2$ is $g_o=o-y$.
-  \item The map $a\mapsto W_2a$ has the adjoint $W_2^\top$, so
-        $g_a=W_2^\top g_o$. The map $W_2\mapsto W_2a$ has the adjoint
-        $g\mapsto ga^\top$ (the linear layer of the book), so
+  \item The map $a\mapsto W_2a$ has the adjoint $W_2\tp$, so
+        $g_a=W_2\tp g_o$. The map $W_2\mapsto W_2a$ has the adjoint
+        $g\mapsto ga\tp$ (the linear layer of the book), so
         \[
-          \nabla_{W_2}L=g_oa^\top=(o-y)a^\top .
+          \nabla_{W_2}L=g_oa\tp=(o-y)a\tp.
         \]
   \item The derivative of $z\mapsto\sigma(z)$, entry by entry, is the diagonal
         matrix with the entries $\sigma'(z_i)$, which is equal to its transpose.
         So
         $g_z=\sigma'(z)\odot g_a$, where $\odot$ is the entrywise product.
-  \item The map $W_1\mapsto W_1x$ has the adjoint $g\mapsto gx^\top$, so
+  \item The map $W_1\mapsto W_1x$ has the adjoint $g\mapsto gx\tp$, so
         \[
-          \nabla_{W_1}L=g_zx^\top
-          =\bigl((o-y)\,\sigma'(W_1x)\odot W_2^\top\bigr)x^\top .
+          \nabla_{W_1}L=g_zx\tp
+          =\bigl((o-y)\,\sigma'(W_1x)\odot W_2\tp\bigr)x\tp.
         \]
 \end{itemize}
 Each step applies the adjoint of the derivative of one layer to the incoming
