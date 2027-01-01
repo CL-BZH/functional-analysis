@@ -9,8 +9,8 @@ coordinates $\inner x{e_k}$ in which lengths and inner products are computed
 as in $\K^n$. In a Hilbert space, an orthonormal basis does the same with
 infinitely many coordinates: every vector is the sum of a convergent series
 $\sum_k\inner x{e_k}e_k$, and $\norm x^2=\sum_k\abs{\inner x{e_k}}^2$
-(Parseval). The basis is not a basis in the sense of linear algebra, since
-infinite sums are needed. Every Hilbert space has an orthonormal basis, and
+(Parseval). In infinite dimension this is not a basis in the sense of linear
+algebra, since infinite sums are needed. Every Hilbert space has an orthonormal basis, and
 every infinite-dimensional separable Hilbert space is a copy of $\ell^2$.
 The central example is the trigonometric system $e^{int}$ in $L^2$ of the
 circle, which turns functions into sequences of Fourier coefficients. In
@@ -28,7 +28,9 @@ You will learn:
   \item $L^2$ convergence of Fourier series, and other bases: Legendre
         polynomials and the Haar wavelets.
 \end{itemize}
-\prerequisites{\cref{ch:inner-products}; Zorn's lemma (\topobook{},
+\prerequisites{\cref{ch:inner-products}; the Dirichlet kernel of
+\cref{completeness-consequences:sec:fourier}; weak convergence
+(\cref{ch:weak-topologies}) for one exercise; Zorn's lemma (\topobook{},
 Appendix~A).}
 \end{chapterintro}
 
@@ -54,6 +56,12 @@ once.
 \end{itemize}
 For $x\in H$, the numbers $\inner x{e_i}$ are the \emph{coefficients} of $x$
 with respect to the family.
+
+The index set may be uncountable, so we say what a sum over $I$ is. For a
+family $(a_i)_{i\in I}$ of non-negative numbers, $\sum_{i\in I}a_i$ is the
+supremum in $[0,\infty]$ of the finite partial sums $\sum_{i\in F}a_i$,
+$F\subseteq I$ finite. For $I=\N$ this is the sum of the series, since every
+finite $F$ is contained in some $\{1,\dots,n\}$.
 
 \begin{theorem}[Bessel's inequality]
 \label{orthonormal-bases:thm:bessel}
@@ -94,8 +102,7 @@ $\norm{x-y}^2=\norm x^2-\sum_{i\in F}\abs{c_i}^2$.
 
 \emph{Bessel's inequality.} The left side of the identity is non-negative,
 so $\sum_{i\in F}\abs{c_i}^2\le\norm x^2$ for every finite $F\subseteq I$.
-The sum over $I$ of a family of non-negative numbers is by definition the
-supremum of its finite partial sums; therefore
+Taking the supremum over $F$, we get
 $\sum_{i\in I}\abs{c_i}^2\le\norm x^2$.
 
 \emph{Countably many non-zero coefficients.} For $n\ge1$ let
@@ -172,26 +179,48 @@ $c_{00}$ with the inner product of $\ell^2$, the partial sums of
 $\sum_k\frac1ke_k$ form a Cauchy sequence that has no limit in $c_{00}$.
 \end{pitfall}
 
-\paragraph{The expansion is the projection onto the closed span.} Let
-$(e_k)_{k\ge1}$ be an orthonormal sequence in a Hilbert space $H$,
-$M=\cspan\{e_k:k\ge1\}$ and $x\in H$. By Bessel's inequality,
-$\sum_k\abs{\inner x{e_k}}^2\le\norm x^2<\infty$; therefore, by
-\cref{orthonormal-bases:prop:series}, the series $\sum_k\inner x{e_k}e_k$
-converges. Call its sum $p$. Then $p\in M$, as a limit of elements of the
-span, and $\inner{x-p}{e_j}=\inner x{e_j}-\inner x{e_j}=0$ for every $j$, so
-$x-p\perp M$ (rule (e) for orthogonal complements,
-p.~\pageref{inner-products:par:perp-rules}). By the
-orthogonality condition (``How the projection theorem is used'',
-p.~\pageref{inner-products:par:projection-uses}),
-$p=P_Mx$:
+\begin{proposition}[The expansion is the projection onto the closed span]
+\label{orthonormal-bases:prop:projection}
+Let $(e_k)_{k\in I}$ be a finite or infinite orthonormal sequence
+($I=\{1,\dots,n\}$ or $I=\N$) in a Hilbert space $H$, and
+$M=\cspan\{e_k:k\in I\}$. For every $x\in H$ the series
+$\sum_k\inner x{e_k}e_k$ converges (a finite sum if $I$ is finite), and
 \[
   P_Mx=\sum_k\inner x{e_k}e_k,\qquad
   \norm{P_Mx}^2=\sum_k\abs{\inner x{e_k}}^2,\qquad
   \dist(x,M)^2=\norm x^2-\sum_k\abs{\inner x{e_k}}^2 .
 \]
+In particular equality holds in Bessel's inequality if and only if
+$x\in M$.
+\end{proposition}
+
+\begin{proof}
+\emph{Convergence.} For $I=\N$, Bessel's inequality gives
+$\sum_k\abs{\inner x{e_k}}^2\le\norm x^2<\infty$; therefore, by
+\cref{orthonormal-bases:prop:series}, the series $\sum_k\inner x{e_k}e_k$
+converges.
+
+\emph{The sum is $P_Mx$.} Let $p=\sum_k\inner x{e_k}e_k$. Then $p\in M$, as
+an element of the span or a limit of elements of the span. For every
+$j\in I$, $\inner p{e_j}=\inner x{e_j}$ (\cref{orthonormal-bases:prop:series};
+for a finite sum, by linearity), so $\inner{x-p}{e_j}=0$. Hence
+$x-p\perp M$ (rule (e) for orthogonal complements,
+p.~\pageref{inner-products:par:perp-rules}). By the orthogonality condition
+(``How the projection theorem is used'',
+p.~\pageref{inner-products:par:projection-uses}), $p=P_Mx$.
+
+\emph{Norm and distance.} \Cref{orthonormal-bases:prop:series} (Pythagoras
+for a finite sum) gives $\norm p^2=\sum_k\abs{\inner x{e_k}}^2$. As
+$x-p\perp p$, Pythagoras gives $\norm x^2=\norm p^2+\norm{x-p}^2$, and
+$\norm{x-p}=\dist(x,M)$.
+
+\emph{Equality.} By the formula for the distance, equality holds in Bessel's
+inequality if and only if $\dist(x,M)=0$, that is $x\in M$, since $M$ is
+closed.
+\end{proof}
+
 Thus the deficit in Bessel's inequality is the squared distance from $x$ to
-$M$, and equality holds in Bessel's inequality exactly when $x\in M$.
-Whether the expansion gives back $x$ itself depends on whether $M=H$. For
+$M$. Whether the expansion gives back $x$ itself depends on whether $M=H$. For
 instance, in $\ell^2$ the orthonormal sequence $(e_2,e_3,\dots)$ has
 $M=\{x:x_1=0\}$, and $\sum_{k\ge2}\inner x{e_k}e_k=(0,x_2,x_3,\dots)$, which
 is $x$ only when $x_1=0$.
@@ -207,6 +236,9 @@ An orthonormal family $(e_i)_{i\in I}$ in a Hilbert space $H$ is an
 \emph{orthonormal basis} (or \emph{complete orthonormal set}, or
 \emph{Hilbert basis}) if its closed linear span is $H$.
 \end{definition}
+
+The empty family is an orthonormal basis of the space $\{0\}$, since the span
+of the empty set is $\{0\}$.
 
 \begin{theorem}[Characterisations of orthonormal bases]
 \label{orthonormal-bases:thm:onb}
@@ -226,10 +258,9 @@ $I=\N$) in a Hilbert space $H$. The following are equivalent:
 
 \begin{proof}
 Let $M=\cspan\{e_k\}$, and for $x\in H$ let
-$p_x=\sum_k\inner x{e_k}e_k$. As shown at the end of
-\cref{orthonormal-bases:sec:bessel} (or in the proof of
-\cref{orthonormal-bases:thm:bessel} when $I$ is finite), the series
-converges and $\inner{x-p_x}{e_k}=0$ for every $k$.
+$p_x=\sum_k\inner x{e_k}e_k$. By \cref{orthonormal-bases:prop:projection},
+the series converges and $p_x=P_Mx$; so $x-p_x\perp M$, and in particular
+$\inner{x-p_x}{e_k}=0$ for every $k$.
 
 (i)$\Leftrightarrow$(ii). By rule (e) for orthogonal complements
 (p.~\pageref{inner-products:par:perp-rules}),
@@ -337,7 +368,8 @@ Fix $x\in H$ and enumerate $I_x$ as $i_1,i_2,\dots$ (a finite or infinite
 list). By Bessel's inequality,
 $\sum_k\abs{\inner x{e_{i_k}}}^2\le\norm x^2$; therefore, by
 \cref{orthonormal-bases:prop:series}, the series
-$s_x=\sum_k\inner x{e_{i_k}}e_{i_k}$ converges, its sum does not depend on
+$s_x=\sum_k\inner x{e_{i_k}}e_{i_k}$ converges (if $I_x$ is finite, this is a
+finite sum, and the next three statements hold by linearity and Pythagoras), its sum does not depend on
 the enumeration,
 $\norm{s_x}^2=\sum_{i\in I_x}\abs{\inner x{e_i}}^2
 =\sum_{i\in I}\abs{\inner x{e_i}}^2$, and
@@ -376,15 +408,17 @@ orthonormal basis is separable.
 \emph{Existence.} Let $\mathcal E$ be the set of orthonormal subsets of
 $H$, ordered by inclusion. It is not empty: $\{x/\norm x\}\in\mathcal E$ for
 any $x\ne0$. Let $\mathcal C\subseteq\mathcal E$ be a chain and $E_0$ the
-union of its members. If $e\ne e'$ are in $E_0$, then $e\in E$ and
-$e'\in E'$ for some $E,E'\in\mathcal C$; one of the two contains the other,
-say $E\subseteq E'$, so $e$ and $e'$ both belong to the orthonormal set
-$E'$, and $\inner e{e'}=0$. Thus $E_0\in\mathcal E$ is an upper bound of
+union of its members. Every element of $E_0$ belongs to an orthonormal set,
+so it has norm $1$. If $e\ne u$ are in $E_0$, then $e\in E_1$ and
+$u\in E_2$ for some $E_1,E_2\in\mathcal C$; one of the two contains the other,
+say $E_1\subseteq E_2$ (the other case is the same with the names
+exchanged), so $e$ and $u$ both belong to the orthonormal set
+$E_2$, and $\inner eu=0$. Thus $E_0\in\mathcal E$ is an upper bound of
 $\mathcal C$. By Zorn's lemma (\topobook{}, Appendix~A), $\mathcal E$ has
 a maximal element $E$. This $E$ satisfies (ii) of
 \cref{orthonormal-bases:cor:uncountable}: if some $x\ne0$ were orthogonal
-to every element of $E$, then $x/\norm x\notin E$ and $E\cup\{x/\norm x\}$
-would be an orthonormal set strictly larger than $E$. Therefore $E$ is an
+to every element of $E$, then $x/\norm x\notin E$ (a unit vector is not
+orthogonal to itself) and $E\cup\{x/\norm x\}$ would be an orthonormal set strictly larger than $E$. Therefore $E$ is an
 orthonormal basis.
 
 \emph{A separable space has a countable basis, obtained by Gram--Schmidt.}
@@ -423,7 +457,8 @@ Let $(e_k)_{k\ge1}$ be an orthonormal basis of a Hilbert space $H$. Then
 $Ux=(\inner x{e_k})_k$ is a linear isometry of $H$ onto $\ell^2$ preserving
 inner products. Consequently every infinite-dimensional separable Hilbert
 space is isometrically isomorphic to $\ell^2$, and every $n$-dimensional
-inner product space to $\K^n$.
+inner product space to $\K^n$ with its usual inner product
+$\sum_{k\le n}x_k\overline{y_k}$.
 \end{theorem}
 
 \begin{proof}
@@ -442,11 +477,16 @@ An infinite-dimensional separable Hilbert space has a countable orthonormal
 basis (\cref{orthonormal-bases:thm:existence}). This basis is infinite:
 otherwise $H$ would be the closed span of finitely many vectors, which is
 their span (a finite-dimensional subspace is closed), and $H$ would be
-finite-dimensional. So the first part applies. An $n$-dimensional inner
-product space has an orthonormal basis $e_1,\dots,e_n$ (Gram--Schmidt
-applied to a basis), and the same argument, with $I=\{1,\dots,n\}$ in
-\cref{orthonormal-bases:thm:onb}, shows that $Ux=(\inner
-x{e_k})_{k\le n}$ is an isometry of $H$ onto $\K^n$ preserving inner products.
+finite-dimensional. So the first part applies.
+
+Let now $H$ be an $n$-dimensional inner product space. It is complete
+(\cref{normed-spaces:thm:finite-dim}~(i)), so it is a Hilbert space, and
+Gram--Schmidt applied to a basis in the sense of linear algebra gives
+orthonormal vectors $e_1,\dots,e_n$ that span $H$. By
+\cref{orthonormal-bases:thm:onb} with $I=\{1,\dots,n\}$, parts~(iv) and~(v),
+the linear map $Ux=(\inner x{e_k})_{k\le n}$ from $H$ to $\K^n$ preserves
+norms and inner products. It is onto, since $U(\sum_{k\le n}c_ke_k)=
+(c_1,\dots,c_n)$.
 \end{proof}
 
 The map $U$ sends a vector to its sequence of coordinates (\emph{analysis});
@@ -457,16 +497,19 @@ convergence in $H$ to convergence in $\ell^2$. A linear bijection between
 Hilbert spaces preserving inner products is a
 \emph{unitary} operator (\cref{ch:hilbert-operators}). The theorem says that
 up to unitary equivalence there is only one infinite-dimensional separable
-Hilbert space. What differs between its incarnations ($\ell^2$, $L^2[0,1]$,
-$L^2(\R)$, Sobolev spaces, reproducing kernel Hilbert spaces) is which
-operators are natural on them.
+Hilbert space over $\K$. What differs between its incarnations ($\ell^2$,
+$L^2[0,1]$, $L^2(\R)$, Hilbert--Sobolev spaces, the infinite-dimensional
+separable spaces among the reproducing kernel Hilbert spaces of
+\cref{ch:rkhs}) is what their elements are, and which operators are natural on
+them.
 
 % =====================================================================
 \section{Fourier series}
 \label{orthonormal-bases:sec:fourier}
 % =====================================================================
 
-Let $L^2(\mathbb T)$ be the space of $2\pi$-periodic functions $\R\to\C$
+In this section the scalars are complex. Let $L^2(\mathbb T)$ be the space of
+measurable $2\pi$-periodic functions $\R\to\C$
 that are square integrable on $(-\pi,\pi)$, two functions equal almost
 everywhere being identified. A periodic function is determined by its
 restriction to $(-\pi,\pi)$, so $L^2(\mathbb T)$ is $L^2(-\pi,\pi)$, a Hilbert
@@ -487,9 +530,8 @@ $L^2(\mathbb T)\subseteq L^1(\mathbb T)$, and the coefficients
   \inner f{e_n}=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt=\hat f(n)
 \]
 are the Fourier coefficients of
-\cref{completeness-consequences:sec:fourier}. By the formula for the
-projection onto the span of finitely many orthonormal vectors
-(\cref{inner-products:sec:least-squares}), the partial sum
+\cref{completeness-consequences:sec:fourier}. By
+\cref{orthonormal-bases:prop:projection}, the partial sum
 $S_Nf=\sum_{\abs n\le N}\hat f(n)e_n$ is the orthogonal projection of $f$
 onto $\spn\{e_n:\abs n\le N\}$, the space of trigonometric polynomials of
 degree at most $N$: \emph{$S_Nf$ is the trigonometric polynomial of degree at
@@ -531,7 +573,7 @@ For $t\notin2\pi\Z$,
 \[
   F_N(t)=\frac1{N+1}\biggl(\frac{\sin\frac{(N+1)t}2}{\sin\frac t2}\biggr)^2 ,
 \]
-and $F_N(0)=\frac1{N+1}\sum_{n\le N}(2n+1)=N+1$. Hence $F_N\ge0$,
+and $F_N(0)=\frac1{N+1}\sum_{n=0}^N(2n+1)=N+1$. Hence $F_N\ge0$,
 $\frac1{2\pi}\int_{-\pi}^\pi F_N=1$, and for $0<\delta<\pi$,
 $\sup_{\delta\le\abs t\le\pi}F_N(t)\le\frac1{(N+1)\sin^2(\delta/2)}\to0$.
 \end{lemma}
@@ -576,7 +618,7 @@ $\sigma_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(x-t)F_N(t)\,dt$ is a weighted
 average of the values of $f$, with non-negative weights of total mass $1$
 that concentrate near $t=0$ as $N$ grows: an average of the values of $f$
 at points closer and closer to $x$. The Dirichlet kernel $D_N$ also has
-mean $1$ and also peaks at $0$, but it changes sign, and its absolute mass
+mean $1$ and also peaks at $0$, but for $N\ge1$ it changes sign, and its absolute mass
 $\norm{D_N}_1=L_N$ tends to infinity
 (\cref{completeness-consequences:lem:lebesgue}): $S_Nf(x)$ is not an average
 of values of $f$ (\cref{orthonormal-bases:fig:kernels}).
@@ -613,7 +655,8 @@ scale. Left: the Dirichlet kernel $D_8$ (blue) has peak $D_8(0)=17$ and
 oscillates between positive and negative values all the way to $\pm\pi$.
 Right: the Fejér kernels $F_8$ (light orange, peak $9$) and $F_{16}$ (orange,
 peak $17$) of \cref{orthonormal-bases:lem:fejer-kernel} are non-negative,
-and away from $0$ they are small and decrease as $N$ grows.}
+and away from $0$ they stay under a bound that tends to $0$ as $N$ grows: on
+$\delta\le\abs t\le\pi$, $F_N(t)\le\frac1{(N+1)\sin^2(\delta/2)}$.}
 \label{orthonormal-bases:fig:kernels}
 \end{minipage}\medskip
 
@@ -650,14 +693,16 @@ $f(x)=\frac1{2\pi}\int_{-\pi}^\pi f(x)F_N(t)\,dt$. Subtracting,
 where the second integral was bounded by the supremum of its integrand,
 its domain having length at most $2\pi$, and the last step is
 \cref{orthonormal-bases:lem:fejer-kernel}. This bound does not depend on
-$x$, and its second term is less than $\eps$ for $N\ge N_0$. Hence
+$x$, and its second term tends to $0$ as $N\to\infty$; so there is $N_0$ such
+that this term is less than $\eps$ for $N\ge N_0$. Hence
 $\norm{\sigma_Nf-f}_\infty\le2\eps$ for $N\ge N_0$. Finally each $\sigma_Nf$
 is a trigonometric polynomial.
 \end{proof}
 
 Positivity of the kernel is what makes the first term small: it lets
-$\abs{f(x-t)-f(x)}<\eps$ be integrated against $F_N$ without loss. The same
-proof with $D_N$ in place of $F_N$ would give $\eps\,\norm{D_N}_1=\eps L_N$,
+$\abs{f(x-t)-f(x)}<\eps$ be integrated against $F_N$ without loss (a bound on
+$\norm{F_N}_1$ independent of $N$ would be enough). With $D_N$ in place of
+$F_N$, the bound of the first term would be $\eps\,\norm{D_N}_1=\eps L_N$,
 which is useless since $L_N\to\infty$; and indeed $S_Nf$ need not converge
 to $f$ uniformly, nor even at every point, for a continuous $f$
 (\cref{completeness-consequences:thm:du-bois-reymond}).
@@ -728,9 +773,14 @@ $\hat f(n)e^{int}+\hat f(-n)e^{-int}=\frac{i(-1)^n}n(e^{int}-e^{-int})
 \[
   S_Nf(t)=\sum_{n=1}^N\frac{2(-1)^{n+1}}n\sin(nt) .
 \]
-The Fourier series of $f$ converges to $f$ in $L^2$, but not uniformly: every
-$S_Nf$ vanishes at $t=\pm\pi$, since $\sin(\pm n\pi)=0$, while
-$f(t)\to\pi$ as $t\to\pi^-$ (\cref{orthonormal-bases:fig:sawtooth}).
+The Fourier series of $f$ converges to $f$ in $L^2$, but not uniformly on
+$(-\pi,\pi)$. Every $S_Nf$ is continuous and vanishes at $t=\pm\pi$, since
+$\sin(\pm n\pi)=0$, while $f(t)\to\pi$ as $t\to\pi^-$; so
+$f(t)-S_Nf(t)\to\pi$ as $t\to\pi^-$ (\cref{orthonormal-bases:fig:sawtooth}),
+and
+\[
+  \sup_{\abs t<\pi}\abs{S_Nf(t)-f(t)}\ge\pi\qquad\text{for every }N .
+\]
 \end{example}
 
 \begin{figure}[ht]
@@ -788,19 +838,22 @@ absolutely and uniformly (\cref{orthonormal-bases:exr:smooth}).
 \begin{example}[Legendre polynomials]
 \label{orthonormal-bases:ex:legendre}
 The orthonormalised Legendre polynomials $u_n=\sqrt{n+\frac12}P_n$ of
-\cref{inner-products:ex:legendre} form an orthonormal basis of $L^2[-1,1]$.
-Indeed their span is the space of all polynomials
+\cref{inner-products:ex:legendre} form an orthonormal basis of $L^2[-1,1]$:
+they are orthonormal, their span is the space of all polynomials
 (\cref{inner-products:prop:gram-schmidt}), and polynomials are dense in
-$L^2[-1,1]$: given $f\in L^2[-1,1]$ and $\eps>0$, there is a continuous $g$
+$L^2[-1,1]$. To see the density, given $f\in L^2[-1,1]$ and $\eps>0$, there is a continuous $g$
 with $\norm{f-g}_2<\frac\eps2$ (\measurebook{}, Chapter~12), then a
 polynomial $q$ with $\norm{g-q}_\infty<\frac\eps{2\sqrt2}$ by Weierstrass's
-theorem (\topobook{}, Chapter~22), and
+theorem (\topobook{}, Chapter~22, applied to the real and imaginary parts of
+$g$ if $\K=\C$), and
 $\norm{g-q}_2=(\int_{-1}^1\abs{g-q}^2)^{1/2}\le\sqrt2\norm{g-q}_\infty
-<\frac\eps2$. Truncating the Legendre expansion of $f$ after $u_n$ gives
+<\frac\eps2$; hence $\norm{f-q}_2<\eps$.
+
+Truncating the Legendre expansion of $f$ after $u_n$ gives
 the polynomial of degree at most $n$ nearest to $f$ in the mean square
-sense (\cref{inner-products:exr:legendre} does it for $\abs t$ and $n=2$);
-it is the basis of spectral methods for differential equations and of
-Gauss--Legendre quadrature.
+sense (\cref{inner-products:exr:legendre} does it for $\abs t$ and $n=2$).
+Legendre expansions are used in spectral methods for differential equations,
+and the zeros of $P_n$ are the nodes of Gauss--Legendre quadrature.
 \end{example}
 
 \begin{example}[The Haar basis]
@@ -813,11 +866,12 @@ form an orthonormal basis of $L^2[0,1]$.
 
 \emph{Orthonormality.} $\abs{h_{j,k}}^2=2^j$ on an interval of length
 $2^{-j}$, so $\norm{h_{j,k}}=1$, and $\int h_{j,k}=0$, so $h_{j,k}\perp\ind$.
-Two functions of the same level $j$ have disjoint supports. If $j<j'$, the
-support of $h_{j',k'}$ is a dyadic interval of length $2^{-j'}\le2^{-j-1}$, so
+Two different functions of the same level $j$ have disjoint supports. If
+$j<l$, the
+support of $h_{l,m}$ is a dyadic interval of length $2^{-l}\le2^{-j-1}$, so
 it lies inside one half of the support of $h_{j,k}$, where $h_{j,k}$ is
-constant, or outside that support; in both cases $\inner{h_{j',k'}}{h_{j,k}}$
-is a constant times $\int h_{j',k'}=0$.
+constant, or outside that support; in both cases $\inner{h_{l,m}}{h_{j,k}}$
+is a constant times $\int h_{l,m}=0$.
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}
@@ -844,8 +898,9 @@ has integral $0$.}
 \label{orthonormal-bases:fig:haar}
 \end{minipage}\medskip
 
-\emph{Span.} Let $V_J$ be the space of functions constant on each interval
-$[k2^{-J},(k+1)2^{-J})$, of dimension $2^J$. The functions $\ind$ and
+\emph{Span.} For $J\ge0$ let $V_J$ be the space of functions on $[0,1)$
+constant on each interval
+$[k2^{-J},(k+1)2^{-J})$, $0\le k<2^J$, of dimension $2^J$. The functions $\ind$ and
 $h_{j,k}$ with $j<J$ lie in $V_J$, and there are $1+\sum_{j<J}2^j=2^J$ of
 them; being orthonormal, they are linearly independent, so they span $V_J$.
 
@@ -858,7 +913,10 @@ which is the span of the family, is dense: the family is an orthonormal basis.
 $2^{J/2}\ind_{[k2^{-J},(k+1)2^{-J})}$, $0\le k<2^J$, form another orthonormal
 basis of $V_J$. Computing the projection $P_{V_J}f$ of $f\in L^2[0,1]$ in
 that basis shows that on each interval $I=[k2^{-J},(k+1)2^{-J})$,
-$P_{V_J}f$ is the constant $2^J\int_If$, the mean of $f$ over $I$. So the
+$P_{V_J}f$ is the constant $2^J\int_If$, the mean of $f$ over $I$.
+
+\begin{keeptogether}
+So the
 sum of the terms of the Haar expansion of $f$ with $j<J$, together with
 the constant term, replaces $f$ by its averages over the dyadic intervals
 of length $2^{-J}$ (\cref{orthonormal-bases:fig:haar-projection}).
@@ -885,7 +943,8 @@ the mean of $f$ there, which is the value of $f$ at the midpoint: four
 steps for $J=2$ (blue), eight for $J=3$ (orange). The dashed grey line is
 $f$.}
 \label{orthonormal-bases:fig:haar-projection}
-\end{minipage}\medskip
+\end{minipage}
+\end{keeptogether}
 
 \emph{With numbers.} Let $f(t)=t$. Then $\inner f\ind=\frac12$. On the
 support $[a,a+\ell)$ of $h_{j,k}$, where $\ell=2^{-j}$, the function
@@ -904,37 +963,45 @@ there are $2^j$ functions at level $j$, so
 
 Unlike the trigonometric system, the
 Haar functions are localised in space: a coefficient $\inner f{h_{j,k}}$
-only depends on $f$ near the interval of $h_{j,k}$, and is small where $f$ is
-nearly constant. This is the simplest \emph{wavelet} basis; smoother
-wavelets (Daubechies) underlie image compression standards such as
-JPEG~2000.
+depends only on the values of $f$ on the interval of $h_{j,k}$, and it is
+small if $f$ is nearly constant there. This is the simplest \emph{wavelet}
+basis. Daubechies constructed orthonormal bases of smoother wavelets with
+bounded support; the image compression standard JPEG~2000 uses related
+families of wavelets, which are biorthogonal instead of orthonormal.
 \end{example}
 
 \begin{mlthread}[Fourier features and compression]
 Orthonormal expansions convert functions into coefficient sequences in which
 the geometry of $L^2$ becomes that of $\ell^2$. Several machine learning
-techniques are direct applications. \emph{Fourier features}: mapping an
+techniques use this idea.
+
+\emph{Fourier features}: mapping an
 input $t$ to $(\cos(\omega_jt),\sin(\omega_jt))_j$ lets a linear model, or a
 network, represent high-frequency functions it would otherwise learn slowly
 (networks trained by gradient descent fit low frequencies first, the
 ``spectral bias''); the sinusoidal positional encodings of transformers are
 features of this kind, and random Fourier features (\cref{ch:rkhs})
-approximate kernels with them. \emph{Compression}: by Parseval, truncating
-an expansion to its largest coefficients minimises the $L^2$ error for a
-given number of terms; smooth signals have rapidly decaying Fourier or
-cosine coefficients (JPEG uses the discrete cosine transform), piecewise
-smooth ones sparse wavelet coefficients. \emph{Learned bases}: principal
-component analysis and its infinite-dimensional version, the
-Karhunen--Loève expansion (\cref{ch:spectral-theorem}), choose the
-orthonormal basis adapted to a dataset or a random process, in which the
-fewest coefficients capture the most variance.
+approximate kernels with them.
+
+\emph{Compression}: by Parseval, among the approximations with a given number
+of terms in a fixed orthonormal basis, keeping the largest coefficients of the
+expansion minimises the $L^2$ error. Smooth periodic signals have rapidly
+decaying Fourier coefficients; the jump of \cref{orthonormal-bases:ex:basel}
+slows the decay down to $\frac1n$. JPEG uses the discrete cosine transform,
+and piecewise smooth signals have few large wavelet coefficients.
+
+\emph{Learned bases}: principal component analysis and its
+infinite-dimensional version, the Karhunen--Loève expansion
+(\cref{ch:spectral-theorem}), choose an orthonormal basis adapted to a dataset
+or a random process: for every $n$, its first $n$ coefficients capture as much
+variance as $n$ coefficients can.
 \end{mlthread}
 
 % =====================================================================
 \begin{sources}
 \textbf{Sasane.} His Section~4.4: orthonormal bases with $\ell^2$, Legendre
-and trigonometric examples (Examples~4.10--4.12), the characterisation of
-orthonormal bases (Theorem~4.9, stated for a countable basis), Bessel's
+and trigonometric examples (Examples~4.10--4.12), the expansion and
+Parseval's identity (Theorem~4.9, for a countable orthonormal basis), Bessel's
 inequality (Exercise~4.15, in 4.2), the isoperimetric theorem as an application
 (Exercise~4.29), and non-separable Hilbert spaces (Exercise~4.32).
 
@@ -952,14 +1019,18 @@ Lemma~4.21, Proposition~4.23).
 \begin{chaptersummary}
 \begin{itemize}
   \item Bessel: $\sum\abs{\inner x{e_i}}^2\le\norm x^2$; an orthogonal series
-        $\sum c_ke_k$ converges iff $\sum\abs{c_k}^2<\infty$.
-  \item An orthonormal family is a basis iff it is maximal iff every $x$ is
-        $\sum\inner x{e_k}e_k$ iff Parseval holds.
+        $\sum c_ke_k$ in a Hilbert space converges if and only if
+        $\sum\abs{c_k}^2<\infty$.
+  \item $\sum\inner x{e_k}e_k$ is the projection of $x$ onto the closed span of
+        the $e_k$.
+  \item For an orthonormal family in a Hilbert space, each of the following is
+        equivalent to being a basis: it is maximal; every $x$ is
+        $\sum\inner x{e_k}e_k$; Parseval's identity holds for every $x$.
   \item Every Hilbert space has an orthonormal basis (Zorn); separable ones
         have countable bases and are isometric to $\ell^2$ or $\K^n$.
   \item Fejér means of continuous functions converge uniformly; the
-        trigonometric system is a basis of $L^2(\mathbb T)$, and Fourier
-        series converge in $L^2$.
+        trigonometric system is a basis of $L^2(\mathbb T)$, and the Fourier
+        series of every $f\in L^2(\mathbb T)$ converges to $f$ in $L^2$.
   \item Legendre polynomials and Haar wavelets are other bases, adapted to
         approximation by polynomials and to localisation.
 \end{itemize}

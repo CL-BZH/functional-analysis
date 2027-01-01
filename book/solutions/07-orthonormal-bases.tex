@@ -11,7 +11,8 @@ set where $x$ or $y$ is non-zero). It is an inner product with
 $\inner xx=\sum_i\abs{x(i)}^2$.
 
 \emph{Completeness.} Let $(x_n)$ be Cauchy. For each $i$,
-$\abs{x_n(i)-x_m(i)}\le\norm{x_n-x_m}$, so $x_n(i)\to x(i)$. Given $\eps$, take
+$\abs{x_n(i)-x_m(i)}\le\norm{x_n-x_m}$, so $(x_n(i))_n$ is a Cauchy sequence
+in $\K$; let $x(i)$ be its limit. Given $\eps$, take
 $N$ with $\norm{x_n-x_m}\le\eps$ for $m,n\ge N$. For finite $F\subseteq I$,
 $\sum_{i\in F}\abs{x_n(i)-x_m(i)}^2\le\eps^2$; letting $m\to\infty$ and then
 taking the supremum over $F$, $\norm{x_n-x}\le\eps$ for $n\ge N$. So
@@ -23,8 +24,9 @@ hence a basis (Corollary~\ref*{book-orthonormal-bases:cor:uncountable},
 (ii)$\Rightarrow$(i)).
 
 \emph{Not separable.} $\norm{\ind_{\{i\}}-\ind_{\{j\}}}=\sqrt2$ for $i\ne j$,
-so the uncountably many balls $\ball{\ind_{\{i\}}}{1/\sqrt2}$ are disjoint and
-no countable set meets them all.
+so the uncountably many balls $\ball{\ind_{\{i\}}}{1/\sqrt2}$ are pairwise
+disjoint. A dense set contains a point of each ball, and these points are
+distinct; so a dense set is uncountable.
 
 % ---------------------------------------------------------------------
 \solution{orthonormal-bases:exr:zeta4}
@@ -59,9 +61,11 @@ f(t)e^{-int}\,dt=in\hat f(n)$. By Cauchy--Schwarz and Bessel for $f'$,
 \]
 where $\sum_{n\ne0}\frac1{n^2}=\frac{\pi^2}3$ by
 Example~\ref*{book-orthonormal-bases:ex:basel}. As
-$\abs{\hat f(n)e^{int}}=\abs{\hat f(n)}$ for all $t$, the
-Weierstrass M-test shows that $S_Nf$ converges uniformly to a continuous
-$g$.
+$\norm{\hat f(n)e_n}_\infty=\abs{\hat f(n)}$, where $e_n(t)=e^{int}$, the series
+$\hat f(0)+\sum_{n\ge1}(\hat f(n)e_n+\hat f(-n)e_{-n})$ converges absolutely
+in the Banach space $\Cont(\mathbb T)$; hence it converges there
+(Theorem~\ref*{book-normed-spaces:thm:series}): its partial sums $S_Nf$
+converge uniformly to some $g\in\Cont(\mathbb T)$.
 Uniform convergence implies $L^2$ convergence, and $S_Nf\to f$ in $L^2$
 (Theorem~\ref*{book-orthonormal-bases:thm:trig}); so $g=f$ almost everywhere,
 hence everywhere since both are continuous.
@@ -76,19 +80,22 @@ Example~\ref*{book-orthonormal-bases:ex:basel},
 \]
 Comparing with integrals, $\frac1{N+1}=\int_{N+1}^\infty\frac{dt}{t^2}\le
 \sum_{n>N}\frac1{n^2}\le\int_N^\infty\frac{dt}{t^2}=\frac1N$. So the squared
-distance lies between $\frac2{N+1}$ and $\frac2N$, and the distance is
-asymptotic to $\sqrt{2/N}$. The slow rate reflects the jump of the periodic
+distance lies between $\frac2{N+1}$ and $\frac2N$. Hence the quotient of the
+distance by $\sqrt{2/N}$ lies between $\sqrt{N/(N+1)}$ and $1$, and tends to
+$1$: the distance is asymptotic to $\sqrt{2/N}$. The slow rate reflects the jump of the periodic
 extension of $f$ at $\pm\pi$.
 
 % ---------------------------------------------------------------------
 \solution{orthonormal-bases:exr:perturb}
-Let $x\perp f_k$ for every $k$. By Parseval for $(e_k)$ and Cauchy--Schwarz,
+Let $x\perp f_k$ for every $k$; then $\inner x{e_k}=\inner x{e_k-f_k}$. By
+Parseval for $(e_k)$ and Cauchy--Schwarz,
 \[
   \norm x^2=\sum_k\abs{\inner x{e_k}}^2=\sum_k\abs{\inner x{e_k-f_k}}^2
   \le\norm x^2\sum_k\norm{e_k-f_k}^2 .
 \]
-As the last sum is less than $1$, $x=0$. So $(f_k)$ is maximal, hence a
-basis.
+As the last sum is less than $1$, this is possible only for $x=0$. So
+$(f_k)$ is maximal, hence a basis
+(Theorem~\ref*{book-orthonormal-bases:thm:onb}, (ii)$\Rightarrow$(i)).
 
 % ---------------------------------------------------------------------
 \solution{orthonormal-bases:exr:weak}
@@ -104,8 +111,9 @@ is not sequentially compact, hence not compact.
 % ---------------------------------------------------------------------
 \solution{orthonormal-bases:exr:countable}
 In an orthonormal family, distinct elements are at distance $\sqrt2$, so the
-balls of radius $1/\sqrt2$ about them are disjoint; a countable dense set
-meets each of them, so the family is countable.
+balls of radius $1/\sqrt2$ about them are pairwise disjoint. A countable dense
+set $D$ contains a point of each ball, and these points are distinct; so the
+family has at most as many elements as $D$: it is countable.
 
 Let $(f_k)$ be orthonormal in a separable Hilbert space $H$, and
 $M=\cspan\{f_k\}$. If $M^\perp=\{0\}$, $(f_k)$ is already a basis
@@ -117,4 +125,6 @@ orthonormal basis $(g_j)$
 The union of $(f_k)$ and
 $(g_j)$ is orthonormal, since $g_j\in M^\perp$. If $x$ is orthogonal to all
 these vectors, then $x\perp M$, so $x\in M^\perp$, and $x\perp g_j$ for all $j$
-gives $x=0$. So the union is a basis.
+gives $x=0$. So the union is a basis
+(Corollary~\ref*{book-orthonormal-bases:cor:uncountable},
+(ii)$\Rightarrow$(i)).
