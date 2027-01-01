@@ -40,23 +40,26 @@ $\Ker K$ is not changed.}
 \begin{essex}[2]{A kernel with two
 eigenvalues}{integral-equations:par:two-eigenvalues}
 On $L^2[-1,1]$ let $(Kf)(s)=\int_{-1}^1(1+st)f(t)\,dt$. The non-zero eigenvalues
-are $2$, with the eigenfunction $1$, and $\frac23$, with the eigenfunction $s$.
+are $2$, with the constant eigenfunction $1$, and $\frac23$, with the
+eigenfunction $s\mapsto s$.
 
-\emph{Solve $f-\mu Kf=s^2$.} Write $s^2=(s^2-\frac13)+\frac13$. The first term
-is in $\Ker K$, and the constant is divided by $1-2\mu$. So, for
-$\mu\ne\frac12$ and $\mu\ne\frac32$,
+\emph{Solve $f-\mu Kf=g$ for $g(s)=s^2$.} Write $s^2=(s^2-\frac13)+\frac13$. The
+function $s\mapsto s^2-\frac13$ is in $\Ker K$ and is not changed; the constant
+$\frac13$ is divided by $1-2\mu$. So, for $\mu\ne\frac12$ and $\mu\ne\frac32$,
 \[
   f(s)=s^2-\frac13+\frac1{3(1-2\mu)} .
 \]
 
-\emph{Exceptional values.} For $\mu=\frac12$ there is no solution, since $s^2$
-is not orthogonal to $1$. For $\mu=\frac32$ there are infinitely many, since
-$s^2$ is orthogonal to $s$: $f(s)=s^2-\frac12+\beta s$ with $\beta\in\K$.
+\emph{Exceptional values.} For $\mu=\frac12$ there is no solution, since $g$ is
+not orthogonal to the constant $1$. For $\mu=\frac32$ there are infinitely many,
+since $g$ is orthogonal to $s\mapsto s$:
+$f(s)=s^2-\frac12+\beta s$ with $\beta\in\K$.
 \end{essex}
 
 \begin{essthm}[2]{Picard's criterion}{integral-equations:prop:picard}
 Let $K\colon H\to Y$ be a compact operator between Hilbert spaces, with the
-singular value decomposition $Kf=\sum_n\sigma_n\inner f{v_n}w_n$, and let
+singular value decomposition $Kf=\sum_n\sigma_n\inner f{v_n}w_n$, where
+$\sigma_n>0$ and $(v_n)$, $(w_n)$ are orthonormal families in $H$ and $Y$. Let
 $g\in Y$. The equation of the first kind $Kf=g$ has a solution $f\in H$ if and
 only if
 \[
@@ -216,7 +219,7 @@ solve the same problem $Lu=f$.
 \begin{itemize}
   \item For $Lu=-u''-u$ on $[0,\pi]$ with $u(0)=u(\pi)=0$, take $u_0=\sin$.
   \item For $Lu=-u''$ on $[0,\pi]$ with the \emph{Neumann conditions}
-        $u'(0)=u'(\pi)=0$, take a constant. With $-u''+u$ in place of $-u''$,
+        $u'(0)=u'(\pi)=0$, take $u_0=1$. With $-u''+u$ in place of $-u''$,
         the only such $u_0$ is $0$, and there is a Green's function.
 \end{itemize}
 \end{esspitfall}
@@ -266,15 +269,21 @@ These functions $h$ are dense in $L^2[a,b]$
 \emph{Steps 3 and 4: from $T$ to $L$.} By the spectral theorem $L^2[a,b]$ has an
 orthonormal basis of eigenfunctions of $T$, with eigenvalues $\mu_n>0$. The
 operator $T$ maps $L^2[a,b]$ into the continuous functions; so an eigenfunction
-$e$ is continuous, $e=T(e/\mu_n)$ is $\Cont^2$, and $Le=\frac1{\mu_n}e$.
+$e$ is continuous, $e=T(e/\mu_n)$ is $\Cont^2$ and vanishes at $a$ and $b$, and
+$Le=\frac1{\mu_n}e$.
+
+Conversely, if $Le=\lambda e$ with $e\ne0$ and $e(a)=e(b)=0$, then
+$e=T(Le)=\lambda Te$. So $L$ has no other eigenvalues than the real numbers
+$\frac1{\mu_n}$.
 
 \emph{Step 5: simple eigenvalues.} Two eigenfunctions $u$, $v$ for the same
 $\lambda$ vanish at $a$. The function $w=v'(a)u-u'(a)v$ satisfies $Lw=\lambda w$
 and $w(a)=w'(a)=0$; so $w=0$, by uniqueness for initial value problems. As
 $u'(a)\ne0$ for the same reason, $v$ is a multiple of $u$.
 
-\emph{Step 6: conclusion.} There are infinitely many $\mu_n$, and $\mu_n\to0$.
-So $\lambda_n=\frac1{\mu_n}\to\infty$.
+\emph{Step 6: conclusion.} The eigenspaces are one-dimensional, and $L^2[a,b]$
+is infinite-dimensional; so there are infinitely many eigenvalues $\mu_n$. As
+$T$ is compact, $\mu_n\to0$; hence $\lambda_n=\frac1{\mu_n}\to\infty$.
 \end{essproof}
 
 \begin{essex}[2]{Fourier sine series}{integral-equations:ex:sine}
@@ -458,7 +467,10 @@ $\norm{\tilde f}_{H^1_0}\le(b-a)\norm f_2$.
 
 \emph{Conclusion.} The Lax--Milgram theorem gives a unique $u$ with
 $a_L(u,v)=\inner{\tilde f}v_{H^1_0}$ for all $v$, and
-$\norm{u'}_2\le\frac1{\min p}\norm{\tilde f}_{H^1_0}$.
+\[
+  \norm{u'}_2\le\frac1{\min p}\norm{\tilde f}_{H^1_0}
+  \le\frac{b-a}{\min p}\norm f_2 .
+\]
 \end{essproof}
 
 \begin{essex}[2]{A weak solution that is not
@@ -530,12 +542,14 @@ $u=0$.
   \item The solution is $u(s)=\int_a^bG(s,t)f(t)\,dt$; cut the integral at
         $t=s$.
 \end{steps}
-\emph{By expansion}, for $-(pu')'+qu-\mu u=f$ with $f$ continuous.
+\emph{By expansion}, for $-(pu')'+qu-\mu u=f$ with $f$ continuous and $\mu$ not
+an eigenvalue.
 \begin{steps}
   \item Find the eigenvalues $\lambda_n$ and the normalised eigenfunctions $e_n$
         of $u\mapsto-(pu')'+qu$ with the boundary conditions.
-  \item Compute the coefficients $\inner f{e_n}$ and divide them by
-        $\lambda_n-\mu$.
+  \item Compute the coefficients $\inner f{e_n}$ in $L^2[a,b]$ and divide them
+        by $\lambda_n-\mu$: the solution is
+        $u=\sum_n\frac{\inner f{e_n}}{\lambda_n-\mu}e_n$, in $L^2[a,b]$.
 \end{steps}
 \end{essmethod}
 
@@ -568,6 +582,11 @@ Let $p\in\Cont^1[a,b]$, $p>0$, $q\in\Cont[a,b]$, $q\ge0$, and $f\in L^2[a,b]$.
         eigenfunctions $\cos(nx)$. The constants solve $-u''=0$, so $-u''$ has
         no Green's function with these conditions, while $-u''+u$ has one
         (\stars{2}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
   \item \exr{integral-equations:exr:energy-norm}: for $p\in\Cont^1[a,b]$, $p>0$,
         and $q\in\Cont[a,b]$, $q\ge0$, the energy norm
         $(\int_a^b(p\abs{u'}^2+q\abs u^2))^{1/2}$ is equivalent to $\norm{u'}_2$

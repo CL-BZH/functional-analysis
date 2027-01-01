@@ -196,7 +196,8 @@ $f\colon U\to Y$ differentiable on $U$.
         \]
   \item \emph{Composition with a bounded linear map.} For $T\in\Lin(Y,Z)$,
         $(T\circ f)'(x)=Tf'(x)$. With a functional $\phi\in\dual Y$ in place of
-        $T$, questions on $f$ become questions on real functions.
+        $T$, and along a line, questions on $f$ become questions on real
+        functions of one variable.
   \item \emph{Product rule.} If $Y_1$, $Y_2$ are real normed spaces,
         $u\colon U\to Y_1$ and $v\colon U\to Y_2$ are differentiable at $x$, and
         $B\colon Y_1\times Y_2\to Z$ is bounded bilinear, then
@@ -247,7 +248,8 @@ smallest in the opposite direction.
 
 \begin{essthm}[2]{Gradients for another inner
 product}{differentiation:prop:M-gradient}
-Let $H$ be a real Hilbert space and $M\in\Lin(H)$ positive and invertible. Then
+Let $H$ be a real Hilbert space and $M\in\Lin(H)$ positive (self-adjoint, with
+$\inner{Mx}x\ge0$ for all $x$) and invertible. Then
 $\inner xy_M=\inner{Mx}y$ is an inner product on $H$, whose norm is equivalent
 to $\norm\cdot$. If $f$ is a real function on an open set $U\subseteq H$,
 differentiable at $x\in U$, with the gradient $\nabla f(x)$ for
@@ -266,8 +268,9 @@ minimiser. Replacing $\nabla f$ by $M^{-1}\nabla f$ is called
 
 \begin{essdef}[1]{Gradient in a larger Hilbert
 space}{differentiation:def:H-gradient}
-Let the normed space $X_0$ be a dense subspace of a real Hilbert space $H$, and
-let $f$ be a real function on an open subset of $X_0$, differentiable at $x$ for
+Let $X_0$ be a dense subspace of a real Hilbert space $H$, with a norm of its
+own, such as $\Cont[a,b]$ with the supremum norm in $L^2[a,b]$. Let $f$ be a
+real function on an open subset of $X_0$, differentiable at $x$ for
 the norm of $X_0$. A vector $g\in H$ is the \emph{$H$-gradient} of $f$ at $x$ if
 \[
   f'(x)h=\inner gh\qquad\text{for all }h\in X_0 .
@@ -393,8 +396,8 @@ differentiable on $U$.
 \begin{itemize}
   \item \emph{Lipschitz maps.} If $C\subseteq U$ is convex and
         $\norm{f'(z)}\le L$ for all $z\in C$, then
-        $\norm{f(y)-f(x)}\le L\norm{y-x}$ for all $x,y\in C$. If moreover $L<1$
-        and $f(C)\subseteq C$, $f$ is a contraction of $C$.
+        $\norm{f(y)-f(x)}\le L\norm{y-x}$ for all $x,y\in C$. If moreover $Y=X$,
+        $L<1$ and $f(C)\subseteq C$, then $f$ is a contraction of $C$.
   \item \emph{Error of the linear approximation.} If $[x,x+h]\subseteq U$, then
         \[
           \norm{f(x+h)-f(x)-f'(x)h}
@@ -406,15 +409,16 @@ differentiable on $U$.
 
 \emph{Example.} The map $f(x_1,x_2)=(\frac12\sin x_2,\frac12\cos x_1)$ of the
 Euclidean plane has $\norm{f'(x)}\le\frac12$ for all $x$. So it is a
-contraction, and the system $x_1=\frac12\sin x_2$, $x_2=\frac12\cos x_1$ has
-exactly one solution.
+contraction; by Banach's fixed point theorem the system $x_1=\frac12\sin x_2$,
+$x_2=\frac12\cos x_1$ has exactly one solution.
 \end{essthm}
 
 \begin{esspitfall}
 \begin{itemize}
   \item \emph{There is no mean value equality for vector-valued maps.}
         $\gamma(t)=(\cos t,\sin t)$ from $\R$ to $\R^2$ has
-        $\gamma(2\pi)-\gamma(0)=0$, but $\norm{\gamma'(t)}=1$ for all $t$.
+        $\gamma(2\pi)-\gamma(0)=0$, but $\norm{\gamma'(t)}=1$ for all $t$. So no
+        $\tau$ satisfies $\gamma(2\pi)-\gamma(0)=2\pi\gamma'(\tau)$.
   \item \emph{The segment must lie in $U$, and $U$ must be connected for the
         constancy.} On $U=(0,1)\cup(2,3)$ the function equal to $0$ on $(0,1)$
         and to $1$ on $(2,3)$ has derivative $0$ everywhere, and is not
@@ -513,13 +517,20 @@ $\norm{f'(x)-I}\le\frac12$ for $\norm x\le r$.
 A fixed point of $\Phi_y$ is a solution of $f(x)=y$. By the mean value
 inequality, $\Phi_y$ is a contraction with constant $\frac12$, and it maps
 $\cball0r$ into itself. As $X$ is complete, Banach's fixed point theorem gives
-exactly one solution $x=g(y)$ in $\cball0r$.
+exactly one solution $x=g(y)$ in $\cball0r$, and $\norm{g(y)}<r$.
 
-\emph{Step 2: $g$ is Lipschitz.} The same estimate gives
-$\norm{x_1-x_2}\le2\norm{f(x_1)-f(x_2)}$ on $\cball0r$.
+\emph{The open sets} are $W=\ball0{r/2}$ and $V=\ball0r\cap f^{-1}(W)$: $f$ maps
+$V$ bijectively onto $W$, with the inverse $g$.
+
+\emph{Step 2: $g$ is Lipschitz.} The map $p(x)=x-f(x)$ is $\frac12$-Lipschitz on
+$\cball0r$. As $x_1-x_2=p(x_1)-p(x_2)+f(x_1)-f(x_2)$,
+\[
+  \norm{x_1-x_2}\le2\norm{f(x_1)-f(x_2)}\qquad\text{for }x_1,x_2\in\cball0r .
+\]
 
 \emph{Step 3: $g$ is $\Cont^1$.} By the Neumann series $f'(x)$ is invertible
-with $\norm{f'(x)^{-1}}\le2$. For $x=g(y)$, $h=g(y+k)-g(y)$ and the remainder
+for $x\in V$, with $\norm{f'(x)^{-1}}\le2$. For $x=g(y)$, $h=g(y+k)-g(y)$
+and the remainder
 $\rho(h)=f(x+h)-f(x)-f'(x)h$,
 \[
   g(y+k)-g(y)-f'(x)^{-1}k=-f'(x)^{-1}\rho(h) ,
@@ -600,14 +611,14 @@ $\partial_yF=0$, and near this point the circle is not the graph of a function
 of $x$.
 
 \emph{An output defined by an equation.} For $x\in\R$ let $y=\varphi(x)$ be the
-only solution of $y=\frac12\sin y+x$. With $F(x,y)=y-\frac12\sin y-x$,
+only solution of $y=\frac12\sin y+x$ (the right-hand side is a contraction in
+$y$, with constant $\frac12$). With $F(x,y)=y-\frac12\sin y-x$,
 $\partial_yF=1-\frac12\cos y\ge\frac12$; so $\varphi$ is $\Cont^1$, and
 \[
   \varphi'(x)=\frac1{1-\frac12\cos\varphi(x)} ,
 \]
-for example $\varphi(0)=0$ and $\varphi'(0)=2$. There is no formula for
-$\varphi$ in terms of elementary functions at hand, but its derivative is known
-as soon as the value $\varphi(x)$ is.
+for example $\varphi(0)=0$ and $\varphi'(0)=2$. To compute $\varphi'(x)$ one
+needs only the value $\varphi(x)$, not a formula for $\varphi$.
 \end{essex}
 
 \begin{essexercises}
@@ -640,8 +651,9 @@ as soon as the value $\varphi(x)$ is.
 \begin{itemize}
   \item \exr{differentiation:exr:backprop}: for
         $L(W_1,W_2)=\frac12(W_2\sigma(W_1x)-y)^2$ with $W_1\in\R^{m\times d}$,
-        $W_2\in\R^{1\times m}$, $x\in\R^d$, $y\in\R$, and $\sigma$ applied
-        entrywise, put $z=W_1x$, $a=\sigma(z)$ and $o=W_2a$. The Frobenius
+        $W_2\in\R^{1\times m}$, $x\in\R^d$, $y\in\R$, and $\sigma$
+        differentiable and applied entrywise, put $z=W_1x$, $a=\sigma(z)$ and
+        $o=W_2a$. The Frobenius
         gradients are
         \[
           \nabla_{W_2}L=(o-y)\,a\tp,\qquad

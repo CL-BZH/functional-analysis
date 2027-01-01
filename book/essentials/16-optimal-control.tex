@@ -81,11 +81,14 @@ $W_T=L_TL_T^*$.
 subspace of $\R^n$ and $(\Ran L_T)^\perp=\Ker L_T^*$, it is equivalent to
 $\Ker L_T^*=\{0\}$.
 
-\emph{Gramian.} From $z\tp W_Tz=\norm{L_T^*z}_2^2$, $\Ker W_T=\Ker L_T^*$.
+\emph{Gramian.} From $W_T=L_TL_T^*$ and $z\tp W_Tz=\norm{L_T^*z}_2^2$,
+$\Ker W_T=\Ker L_T^*$. So the square matrix $W_T$ is invertible if and only if
+$\Ker L_T^*=\{0\}$.
 
 \emph{Rank.} $L_T^*z=0$ means $z\tp e^{tA}B=0$ for all $t\in[0,T]$.
-Differentiating at $t=0$, this means $z\tp A^kB=0$ for all $k\ge0$; by the
-Cayley--Hamilton theorem it is enough to have this for $k\le n-1$. So
+Differentiating at $t=0$, this implies $z\tp A^kB=0$ for all $k\ge0$; the
+converse holds, since $z\tp e^{tA}B=\sum_k\frac{t^k}{k!}z\tp A^kB$. By the
+Cayley--Hamilton theorem it is enough to have $z\tp A^kB=0$ for $k\le n-1$. So
 $\Ker L_T^*$ is the orthogonal complement of the range of
 $[\,B\ \ AB\ \cdots\ A^{n-1}B\,]$, and it is $\{0\}$ if and only if this matrix
 has rank $n$.
@@ -210,8 +213,9 @@ $F$ is real and continuous, with continuous partial derivatives $F_x$ and $F_u$.
 Put $H(x,u,p,t)=F(x,u,t)+p\tp f(x,u)$.
 
 If $u_\star$ is an \emph{optimal control}, that is, a minimiser of $I$ over all
-continuous controls $[0,T]\to\R^m$, with state $x_\star$ and costate $p_\star$,
-then on $[0,T]$
+continuous controls $[0,T]\to\R^m$, with state $x_\star$, and if the costate
+$p_\star$ is the solution of $p'=-\partial_xH$, $p(T)=0$ for this control, then
+on $[0,T]$
 \[
   x_\star'=\partial_pH,\qquad p_\star'=-\partial_xH,\qquad
   \partial_uH(x_\star,u_\star,p_\star,t)=0 ,
@@ -311,7 +315,8 @@ $\tau$, as an infimum:
   V(\xi,\tau)=\inf_u\int_\tau^TF\bigl(x(t),u(t),t\bigr)\,dt ,
 \]
 over the continuous controls $u$ on $[\tau,T]$, with $x'=f(x,u)$,
-$x(\tau)=\xi$. In particular $V(\xi,T)=0$. A control whose cost is $V(\xi,\tau)$
+$x(\tau)=\xi$ (the value $-\infty$ is possible). In particular $V(\xi,T)=0$. A
+control whose cost is $V(\xi,\tau)$
 is \emph{optimal from $(\xi,\tau)$}.
 
 \emph{Example} (\bk{optimal-control:ex:value}). For $x'=u$ and the cost
@@ -372,9 +377,9 @@ Integrate from $\tau$ to $T$.
 gradient}{optimal-control:prop:costate}
 Let $f\colon\R^n\times\R^m\to\R^n$ be of class $\Cont^1$ with
 $\sup\norm{f_x}<\infty$, and $F$ continuous with continuous partial derivatives
-$F_x$ and $F_u$. Let $W$ be a continuous function on $\R^n\times[0,T]$, $\Cont^2$
-on $\R^n\times(0,T)$, with $W(\xi,T)=0$ for all $\xi$, that satisfies there the
-Hamilton--Jacobi--Bellman equation
+$F_x$ and $F_u$. Let $W$ be a continuous function on $\R^n\times[0,T]$,
+$\Cont^2$ on $\R^n\times(0,T)$, with $W(\xi,T)=0$ for all $\xi$, that satisfies
+there the Hamilton--Jacobi--Bellman equation
 $\partial_tW+\min_\nu(\nabla_\xi W\tp f(\xi,\nu)+F(\xi,\nu,t))=0$, the minimum
 being attained. Suppose that $\nabla_\xi W$, extended by $0$ for $t=T$, is
 continuous on $\R^n\times(0,T]$.
@@ -494,7 +499,8 @@ $0$.
 \emph{Without $Q\ge0$ the Riccati equation may have no solution on $[0,T]$.} For
 $x'=u$ and the cost $\frac12\int_0^T(u^2-x^2)\,dt$, that is, $A=0$, $B=R=1$ and
 $Q=-1$, the equation is $P'=P^2+1$, $P(T)=0$. Its solution $P(t)=-\tan(T-t)$
-exists only for $T-t<\frac\pi2$.
+exists only for $T-t<\frac\pi2$: there is no solution on $[0,T]$ if
+$T\ge\frac\pi2$.
 \end{esspitfall}
 
 \begin{essmethod}[2]{solve an optimal control problem}
@@ -523,8 +529,9 @@ controls.
 A \emph{Markov decision process} has finitely many states $s$ and actions $a$,
 rewards $r(s,a)$ and transition probabilities $P(\tilde s\mid s,a)$ to the next
 state $\tilde s$. Let $0\le\gamma<1$ be the discount factor: a reward received
-$k$ steps later is multiplied by $\gamma^k$. The value $V(s)$, the largest
-expected sum of the discounted rewards from the state $s$, satisfies
+$k$ steps later is multiplied by $\gamma^k$. Over an infinite horizon, the value
+$V(s)$, the largest expected sum of the discounted rewards from the state $s$,
+satisfies
 \[
   V(s)=\max_a\Bigl(r(s,a)+\gamma\sum_{\tilde s}P(\tilde s\mid s,a)\,V(\tilde s)
   \Bigr) .
