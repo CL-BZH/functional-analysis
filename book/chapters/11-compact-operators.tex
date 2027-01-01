@@ -85,9 +85,10 @@ For example, the interval $A=(0,1)$ is relatively compact in $\R$, because its
 closure $[0,1]$ is compact. The points $\frac14,\frac12,\frac34$ form a
 $\frac14$-net of $A$.
 
-Now take $(0,1)$ itself as the metric space; it is not complete. The same points
-show that $A=(0,1)$ has a $\frac14$-net, and $A$ is totally bounded. But $A$ is
-not relatively compact in this space: the sequence $(\frac1n)_{n\ge2}$ has no
+Now take $(0,1)$ itself as the metric space; it is not complete. Still,
+$A=(0,1)$ is totally bounded: for $\eps>0$ choose an integer $N\ge2$ with
+$\frac1N\le\eps$; the points $\frac1N,\frac2N,\dots,\frac{N-1}N$ form an
+$\eps$-net of $A$. But $A$ is not relatively compact in this space: the sequence $(\frac1n)_{n\ge2}$ has no
 subsequence that converges to a point of $(0,1)$. So completeness is needed in
 the second fact.
 
@@ -541,7 +542,8 @@ of finite-rank operators; therefore, by
           xtick={1}, xticklabel style={below right=-1pt}, ytick={-1,0,1},
           domain=0:1, samples=241, trig format plots=rad, title={$Vf_n$},
           legend style={draw=none, fill=none, font=\small, at={(0.97,0.02)},
-          anchor=south east}, legend columns=3]
+          anchor=south east, /tikz/every even column/.append style={column
+          sep=5pt}}, legend image post style={xscale=0.6}, legend columns=3]
           \addplot[thick, bookaccent] {sin(2*pi*x)/(2*pi)};
           \addplot[thick, bookexample, dashed] {sin(4*pi*x)/(4*pi)};
           \addplot[thin, bookpitfall] {sin(16*pi*x)/(16*pi)};
@@ -789,7 +791,8 @@ $\ell^q$ (\cref{hahn-banach:ex:adjoint-shift}); both are compact if and only if
 $\lambda_k\to0$, as Schauder's theorem requires (for $1<p<\infty$;
 \cref{compact-operators:ex:compact}~(a)).
 
-The completeness of $Y$ is needed in Step~2. Take the operator $D\colon E\to E$
+The proof does not use the completeness of $X$. The completeness of $Y$ is
+needed in Step~2. Take the operator $D\colon E\to E$
 of the example ``A norm limit of finite-rank operators that is not compact''
 (p.~\pageref{compact-operators:ex:incomplete}). The space $E$ is dense in
 $\ell^2$, so $\dual E$ is $\dual{(\ell^2)}\cong\ell^2$, and $D'$ is the diagonal
@@ -1474,10 +1477,8 @@ spectrum (\cref{spectrum:ex:operators}~(c)), an uncountable set, so they
 are not compact.
 
 The proof used complex scalars only through the word ``spectrum''. What the
-proof
-says
-about eigenvalues holds for real scalars too, and \cref{ch:spectral-theorem}
-needs this.
+proof says about eigenvalues holds for real scalars too, and
+\cref{ch:spectral-theorem} needs this.
 
 \begin{proposition}[Real scalars]
 \label{compact-operators:prop:real}%
@@ -1610,8 +1611,8 @@ $K$.
 For $\mu=1$ this is $f(s)=\frac32s$. Check:
 $\int_0^1t\cdot\frac32t\,dt=\frac12$ and $\frac32s-1\cdot s\cdot\frac12=s$.
 
-As $\mu\to3$ the slope of the solution tends to infinity, and for $\mu=3$ there
-is no solution, since $\int_0^1tg(t)\,dt=\frac13\ne0$.
+As $\mu\to3$ the slope $\frac3{3-\mu}$ of the solution tends to infinity in
+absolute value, and for $\mu=3$ there is no solution, since $\int_0^1tg(t)\,dt=\frac13\ne0$.
 
 \emph{With $\mu=3$ and $g(s)=2-3s$.} The condition holds:
 $\int_0^1t(2-3t)\,dt=1-1=0$. Every function $f(s)=2-3s+\alpha s$,
