@@ -37,8 +37,9 @@ You will learn:
   \item principal component analysis, kernel PCA and the Karhunen--Loève
         expansion.
 \end{itemize}
-\prerequisites{\cref{ch:inner-products,ch:orthonormal-bases,ch:hilbert-operators,%
-ch:rkhs,ch:compact-operators}; Fubini's theorem, convergence theorems and the
+\prerequisites{\cref{ch:inner-products,ch:orthonormal-bases,%
+ch:hilbert-operators,ch:rkhs,ch:spectrum,ch:compact-operators}; Fubini's
+theorem, convergence theorems and the
 spaces $L^p$ (\measurebook{}, Chapters~6, 8 and~12;
 \cref{background:sec:measure}).}
 \end{chapterintro}
@@ -566,7 +567,9 @@ self-adjoint may have no eigenvector at all (the Volterra operator).
 
 But if $T$ is compact, $T^*T$ is compact and
 self-adjoint, and its spectral decomposition yields a decomposition of
-$T$ with \emph{two} orthonormal sequences, one in each space.
+$T$ with \emph{two} orthonormal sequences, one in each space. The numbers in
+this decomposition are written $\sigma_n$, always with an index; $\sigma(T)$
+remains the spectrum.
 
 \bookroom{13\baselineskip}
 \begin{theorem}[Singular value decomposition]
@@ -810,12 +813,12 @@ $\sigma_{n+1}$, that is, if $T$ has rank at most $n$, then $T-T_n=0$.
 
 \emph{Step 2: no operator of rank at most $n$ does better.} The idea is to find
 a unit vector that $F$ kills and that $T$ does not shorten too much. Let $F$
-have rank at most $n$, and let $V=\spn\{v_1,\dots,v_{n+1}\}$, of
+have rank at most $n$, and let $M=\spn\{v_1,\dots,v_{n+1}\}$, of
 dimension $n+1$.
 
-The restriction of $F$ to $V$ maps a space of dimension
+The restriction of $F$ to $M$ maps a space of dimension
 $n+1$ into a space of dimension at most $n$, so it is not injective
-(rank--nullity): there is a unit vector $x\in V$ with $Fx=0$.
+(rank--nullity): there is a unit vector $x\in M$ with $Fx=0$.
 
 Write
 $x=\sum_{k\le n+1}\inner x{v_k}v_k$, with
@@ -1179,9 +1182,9 @@ is square integrable and $k(s,t)=\overline{k(t,s)}$ almost everywhere.
 \label{spectral-theorem:sec:mercer}
 % =====================================================================
 
-For a positive semidefinite matrix $K$, the spectral theorem reads entry by
-entry: $K=\sum_n\lambda_nu_nu_n\tp$ means
-$K_{ij}=\sum_n\lambda_nu_n(i)u_n(j)$, where $u_n(i)$ is the $i$-th coordinate of
+For a positive semidefinite matrix $A$, the spectral theorem reads entry by
+entry: $A=\sum_n\lambda_nu_nu_n\tp$ means
+$A_{ij}=\sum_n\lambda_nu_n(i)u_n(j)$, where $u_n(i)$ is the $i$-th coordinate of
 $u_n$. For example
 \[
   \begin{bmatrix}2&1\\1&2\end{bmatrix}
@@ -1205,11 +1208,9 @@ support is $E$ (every non-empty open set has positive measure), for example
 Lebesgue measure on $[a,b]$. Let $k$ be a continuous, real, positive definite
 kernel on $E$ (\cref{rkhs:def:kernel}). We use the real space $L^2(\mu)$.
 
-\emph{Continuous functions are dense in $L^2(\mu)$.} A finite Borel measure on a
-compact metric space is a Radon measure, and continuous functions are dense in
-$L^p$ of a Radon measure (Rudin, \emph{Real and Complex Analysis}, 3rd edition,
-Theorems~2.18 and~3.14; for Lebesgue measure on $[a,b]$, \measurebook{},
-Chapter~12). Moreover $\Cont(E)$ is separable
+\emph{Continuous functions are dense in $L^2(\mu)$.} This is quoted in
+\cref{background:sec:measure} (for Lebesgue measure on $[a,b]$ it is
+\measurebook{}, Proposition~12.12). Moreover $\Cont(E)$ is separable
 (\cref{normed-spaces:prop:separable-ck}), so $L^2(\mu)$ is separable.
 
 \emph{The operator $T_k$ is compact and self-adjoint.} The kernel $k$ is bounded
@@ -1543,20 +1544,21 @@ $H_k$ consists of the functions
   f_w(s)=\inner w{\Phi(s)}_{\ell^2}=\sum_nw_n\sqrt{\lambda_n}e_n(s),
   \qquad w\in\ell^2,
 \]
-with $\norm{f_w}_{H_k}=\norm{P_Nw}$, where $N=\cspan\Phi(E)$.
+with $\norm{f_w}_{H_k}=\norm{P_Mw}$, where $M=\cspan\Phi(E)$.
 
 The series converges uniformly in $s$: by Cauchy--Schwarz,
 \[
-  \sum_{n\ge M}\abs{w_n}\sqrt{\lambda_n}\abs{e_n(s)}\le
-  \Bigl(\sum_{n\ge M}w_n^2\Bigr)^{1/2}
-  \Bigl(\sum_{n\ge M}\lambda_ne_n(s)^2\Bigr)^{1/2}
-  \le C^{1/2}\Bigl(\sum_{n\ge M}w_n^2\Bigr)^{1/2}\longrightarrow0 .
+  \sum_{n\ge N}\abs{w_n}\sqrt{\lambda_n}\abs{e_n(s)}\le
+  \Bigl(\sum_{n\ge N}w_n^2\Bigr)^{1/2}
+  \Bigl(\sum_{n\ge N}\lambda_ne_n(s)^2\Bigr)^{1/2}
+  \le C^{1/2}\Bigl(\sum_{n\ge N}w_n^2\Bigr)^{1/2}\longrightarrow0
+  \quad(N\to\infty).
 \]
 
-\emph{Step 3: $N=\ell^2$.} Let $w\perp\Phi(s)$ for all $s$, that is
+\emph{Step 3: $M=\ell^2$.} Let $w\perp\Phi(s)$ for all $s$, that is
 $f_w=0$. Taking the $L^2(\mu)$ inner product of the uniformly convergent
 series $f_w=\sum_nw_n\sqrt{\lambda_n}e_n$ with $e_m$ gives
-$0=w_m\sqrt{\lambda_m}$, so $w=0$. Hence $N^\perp=\{0\}$, $P_N=I$, and
+$0=w_m\sqrt{\lambda_m}$, so $w=0$. Hence $M^\perp=\{0\}$, $P_M=I$, and
 $w\mapsto f_w$ is an isometry of $\ell^2$ onto $H_k$.
 
 \emph{Step 4: coordinates.} Writing $a_n=\sqrt{\lambda_n}w_n$, the
@@ -1612,6 +1614,12 @@ are orthonormal in $L^2[0,1]$. As $\cos\omega_n=0$,
 The sum of these numbers is infinite; so $\ind\notin H_k$, although $\ind$ is
 in $L^2[0,1]$. There is a simpler reason: every function of $H_k$ vanishes at
 $0$, because every $e_n$ does.
+
+\emph{The same space without eigenvalues.} In \cref{rkhs:ex:rkhs}~(c), $H_k$ is
+the space of the absolutely continuous $f$ with $f(0)=0$ and $f'\in L^2[0,1]$,
+with $\norm f_{H_k}^2=\int_0^1f'^2$. For $f(s)=s$ this gives
+$\int_0^11\,ds=1$ again, and for $e_n$ it gives
+$\int_0^12\omega_n^2\cos^2(\omega_nt)\,dt=\omega_n^2$.
 \end{example*}
 
 For the kernel $\min$ the eigenvalues decay like $n^{-2}$. For the Gaussian
@@ -1688,12 +1696,12 @@ $\lambda_1\ge\dots\ge\lambda_d\ge0$;
 the $u_n$ are the \emph{principal directions}.
 
 For orthonormal
-$v_1,\dots,v_q$, with $V=\spn\{v_j\}$, the \emph{captured variance} is
+$v_1,\dots,v_q$, with $M=\spn\{v_j\}$, the \emph{captured variance} is
 \[
   \sum_{j\le q}v_j\tp Cv_j=\frac1m\sum_i\sum_{j\le q}(v_j\tp x_i)^2
-  =\frac1m\sum_i\norm{P_Vx_i}^2 .
+  =\frac1m\sum_i\norm{P_Mx_i}^2 .
 \]
-Which subspace $V$ captures the most variance?
+Which subspace $M$ captures the most variance?
 
 \begin{proposition}[Ky Fan's maximum principle]
 \label{spectral-theorem:prop:ky-fan}
@@ -1708,11 +1716,11 @@ with equality for $v_j=u_j$.
 \end{proposition}
 
 \begin{proof}
-Let $V=\spn\{v_j\}$. By the expansion of $v_j$ in the basis $(u_n)$,
+Let $M=\spn\{v_j\}$. By the expansion of $v_j$ in the basis $(u_n)$,
 $v_j\tp Cv_j=\sum_n\lambda_n(v_j\tp u_n)^2$. Hence
 \[
   \sum_{j\le q}v_j\tp Cv_j=\sum_n\lambda_nc_n\qquad\text{with}\qquad
-  c_n=\sum_{j\le q}(v_j\tp u_n)^2=\norm{P_Vu_n}^2\in[0,1] ,
+  c_n=\sum_{j\le q}(v_j\tp u_n)^2=\norm{P_Mu_n}^2\in[0,1] ,
 \]
 and, by Parseval for each $v_j$ in the basis $(u_n)$,
 $\sum_nc_n=\sum_{j\le q}\norm{v_j}^2=q$.
@@ -1740,12 +1748,12 @@ approximation in the Frobenius norm too.
 Let $x_1,\dots,x_m\in\R^d$, $C=\frac1m\sum_ix_ix_i\tp$, with $u_n$ and
 $\lambda_n$ as above, and $1\le q<d$.
 \begin{enumerate}
-  \item For every subspace $V$ of $\R^d$ of dimension $q$,
+  \item For every subspace $M$ of $\R^d$ of dimension $q$,
         \[
-          \frac1m\sum_i\norm{x_i-P_Vx_i}^2\ge\lambda_{q+1}+\dots+\lambda_d ,
+          \frac1m\sum_i\norm{x_i-P_Mx_i}^2\ge\lambda_{q+1}+\dots+\lambda_d ,
         \]
-        with equality for $V=\spn\{u_1,\dots,u_q\}$. If
-        $\lambda_q>\lambda_{q+1}$, equality holds only for this $V$.
+        with equality for $M=\spn\{u_1,\dots,u_q\}$. If
+        $\lambda_q>\lambda_{q+1}$, equality holds only for this $M$.
   \item Let $X\in\R^{m\times d}$ be the matrix whose $i$-th row contains the
         coordinates of $x_i$, with singular values $\sigma_n$ (put $\sigma_n=0$
         if there are fewer than $n$). For every $B\in\R^{m\times d}$ of rank at
@@ -1758,35 +1766,35 @@ $\lambda_n$ as above, and $1\le q<d$.
 \end{proposition}
 
 \begin{proof}
-(i) By Pythagoras, $\norm{x_i-P_Vx_i}^2=\norm{x_i}^2-\norm{P_Vx_i}^2$. Let
-$v_1,\dots,v_q$ be an orthonormal basis of $V$. As
+(i) By Pythagoras, $\norm{x_i-P_Mx_i}^2=\norm{x_i}^2-\norm{P_Mx_i}^2$. Let
+$v_1,\dots,v_q$ be an orthonormal basis of $M$. As
 $\frac1m\sum_i\norm{x_i}^2=\tr C=\lambda_1+\dots+\lambda_d$,
 \[
-  \frac1m\sum_i\norm{x_i-P_Vx_i}^2
+  \frac1m\sum_i\norm{x_i-P_Mx_i}^2
   =\sum_{n\le d}\lambda_n-\sum_{j\le q}v_j\tp Cv_j .
 \]
 By \cref{spectral-theorem:prop:ky-fan} the last sum is at most
 $\lambda_1+\dots+\lambda_q$, with equality for $v_j=u_j$. This gives the
 inequality and the case of equality.
 
-\emph{Uniqueness.} Let $\lambda_q>\lambda_{q+1}$ and let $V$ give equality. In
+\emph{Uniqueness.} Let $\lambda_q>\lambda_{q+1}$ and let $M$ give equality. In
 the notation of the proof of \cref{spectral-theorem:prop:ky-fan}, with
-$c_n=\norm{P_Vu_n}^2$ and $\sum_nc_n=q$, equality means
+$c_n=\norm{P_Mu_n}^2$ and $\sum_nc_n=q$, equality means
 \[
   0=\sum_{n\le q}\lambda_n-\sum_n\lambda_nc_n
   =\sum_{n\le q}(\lambda_n-\lambda_q)(1-c_n)+\sum_{n>q}(\lambda_q-\lambda_n)c_n
   .
 \]
 All the terms on the right are non-negative, so they are $0$. For $n>q$,
-$\lambda_q-\lambda_n>0$; hence $c_n=0$, that is, $u_n\perp V$. So
-$V\subseteq\{u_{q+1},\dots,u_d\}^\perp=\spn\{u_1,\dots,u_q\}$, and the two
+$\lambda_q-\lambda_n>0$; hence $c_n=0$, that is, $u_n\perp M$. So
+$M\subseteq\{u_{q+1},\dots,u_d\}^\perp=\spn\{u_1,\dots,u_q\}$, and the two
 subspaces are equal, because both have dimension $q$.
 
 (ii) The rows of $B$ contain the coordinates of points $b_i$ of a subspace of
-dimension at most $q$; let $V$ be a subspace of dimension $q$ that contains it.
-As $P_Vx_i$ is the point of $V$ closest to $x_i$, (i) gives
+dimension at most $q$; let $M$ be a subspace of dimension $q$ that contains it.
+As $P_Mx_i$ is the point of $M$ closest to $x_i$, (i) gives
 \[
-  \norm{X-B}_{HS}^2=\sum_i\norm{x_i-b_i}^2\ge\sum_i\norm{x_i-P_Vx_i}^2
+  \norm{X-B}_{HS}^2=\sum_i\norm{x_i-b_i}^2\ge\sum_i\norm{x_i-P_Mx_i}^2
   \ge m\sum_{n>q}\lambda_n .
 \]
 Moreover $X\tp X=\sum_ix_ix_i\tp=mC$. So the numbers $m\lambda_n$ are the
@@ -1870,8 +1878,10 @@ $k_{x_i}=k(x_i,\cdot)\in H$, and the covariance matrix by the operator
 features when they are centred, $\sum_ik_{x_i}=0$. Otherwise one first subtracts
 their mean: the centred features are
 $k_{x_i}-\frac1m\sum_jk_{x_j}=\sum_jP_{ij}k_{x_j}$, where
-$P=I-\frac1m[1]_{i,j}$ is a symmetric matrix. The Gram matrix
-$K=[k(x_i,x_j)]_{i,j}$ of the features is then replaced by the Gram matrix of
+$P=I-\frac1m[1]_{i,j}$ is the matrix of the orthogonal projection of $\R^m$ onto
+the vectors whose coordinates have the sum $0$. The Gram matrix
+$K=[k(x_i,x_j)]_{i,j}$ of the features ($K$ is now a matrix, as in
+\cref{ch:rkhs}) is then replaced by the Gram matrix of
 the
 centred features, $PKP\tp=PKP$.
 
@@ -2203,7 +2213,7 @@ Exercises~5.6, 5.7.
 on separable Hilbert spaces (Theorem~7.30, Lemmas~7.32, 7.34), and their
 Section~7.3 on Hilbert--Schmidt integral operators (Definitions~7.35, 7.36,
 Propositions~7.37, 7.38) with the identity
-$\iint\abs K^2=\sum_n\abs{\lambda_n}^2$ for Hermitian
+$\iint\abs k^2=\sum_n\abs{\lambda_n}^2$ for Hermitian
 kernels (Theorem~7.39).
 
 \textbf{Jacob \& Evans.} Their Chapter~8 (an extreme eigenvalue, Theorem~8.44;
@@ -2270,7 +2280,8 @@ $\alpha>0$. Show that the Tikhonov solution of
 \cref{hilbert-operators:prop:tikhonov} is
 $x_\alpha=\sum_n\frac{\sigma_n}{\sigma_n^2+\alpha}\inner y{w_n}v_n$,
 compare with
-the truncated SVD solution $\sum_{n\le N}\sigma_n^{-1}\inner y{w_n}v_n$, and
+the truncated singular value decomposition
+$\sum_{n\le N}\sigma_n^{-1}\inner y{w_n}v_n$, and
 interpret for kernel ridge regression.
 \hint{how does $T^*T+\alpha I$ act on $v_n$, and on the vectors orthogonal to
 all
