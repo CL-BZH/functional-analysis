@@ -7,7 +7,7 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.42\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Sasane & Topic & The book \\
 \midrule
@@ -15,21 +15,31 @@ Sasane & Topic & The book \\
       (Theorem~6.1), $\delta$, principal value &
   Definitions~\bookref{distributions:def:test},
   \bookref{distributions:def:distribution},
-  Example~\bookref{distributions:ex:examples},
+  Examples~\bookref{distributions:ex:examples},
+  \bookref{distributions:ex:pv},
   Proposition~\bookref{distributions:prop:identify} \\
-6.2 & derivatives; Heaviside, dipole, jump rule (Proposition~6.1), $\abs x'$ &
+6.2 & derivatives; Heaviside function, dipole, jump rule (Proposition~6.1), derivative of
+      $\abs x$ &
   Definition~\bookref{distributions:def:derivative},
   Example~\bookref{distributions:ex:derivatives},
   Proposition~\bookref{distributions:prop:jump} \\
+ & Sobolev spaces (Remark~6.5) &
+  Definition~\bookref{distributions:def:h1},
+  Theorem~\bookref{distributions:thm:h1} (for $H^1$) \\
 6.3 & weak solutions of partial differential equations &
   Definition~\bookref{distributions:def:weak},
   Example~\bookref{distributions:ex:weak} \\
 6.4 & multiplication by smooth functions; product rule (Theorem~6.2);
       $\alpha\delta_a=\alpha(a)\delta_a$ (Theorem~6.3) &
-  Section~\bookref{distributions:sec:derivatives} \\
+  Definition~\bookref{distributions:def:multiplication},
+  Proposition~\bookref{distributions:prop:product},
+  Example~\bookref{distributions:ex:products} \\
 6.5 & Schwartz space, tempered distributions,
-Fourier transform; $\hat\delta=1$ &
+  Fourier transform; $\hat\delta=1$ &
   Section~\bookref{distributions:sec:fourier} \\
+ & fundamental solutions (Definition~6.11) &
+  Definition~\bookref{distributions:def:fundamental},
+  Example~\bookref{distributions:ex:fundamental} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -38,36 +48,35 @@ Fourier transform; $\hat\delta=1$ &
 \section{What Sasane does differently}
 % =====================================================================
 
-\paragraph{Sequential continuity.} Sasane
-defines distributions as linear functionals
-that are continuous along convergent sequences
-of test functions. The book uses the
-equivalent local estimates
-(Definition~\bookref{distributions:def:distribution}):
-one direction is the remark after that definition, the other is
+\paragraph{Sequential continuity.} Sasane defines distributions as linear functionals
+that are continuous along convergent sequences of test functions. The book uses
+estimates on each compact set (Definition~\bookref{distributions:def:distribution}).
+
+The two definitions are equivalent: that the estimates imply sequential continuity is
+shown after this definition, and the converse is
 Exercise~\bookref{distributions:exr:sequential}.
 
-\paragraph{Partial differential equations
-in two variables.} His examples of weak
-solutions are mostly in $\R^2$ (the transport
-and wave equations in his Section~6.3,
-Exercise~6.21; the Laplacian in the plane in Exercise~6.15).
-The book has the transport equation
-(Example~\bookref{distributions:ex:weak}), stays otherwise mostly in one
-variable, and connects
+\paragraph{Partial differential equations in two variables.} His examples of weak
+solutions are mostly in $\R^2$: the transport and wave equations in his Section~6.3, and
+Exercise~6.21. The Laplacian in the plane is in Exercise~6.15.
+
+The book has the transport equation (Example~\bookref{distributions:ex:weak}~(c)) and
+stays otherwise mostly in one variable. It connects
 distributions with the Sobolev space $H^1$ and the weak solutions of
 \bookch{ch:integral-equations} (Theorem~\bookref{distributions:thm:h1}).
 
-\paragraph{Fourier analysis stated, not proved.} Sasane admits that the Fourier
-transform maps $\mathcal S$ continuously into
-itself (his Proposition~6.4) and does not
-state inversion or Plancherel, which the book admits
-(Theorem~\bookref{distributions:thm:plancherel}). His transform is
-$\hat f(\xi)=\int f(x)e^{-2\pi i\xi x}\,dx$, the one of the book has
-$e^{-ix\xi}$: so $\hat\delta=1$ in both, but $\hat1=\delta$ with his
-convention and $\hat1=2\pi\delta$ in the book.
-The full theory is the subject of
-the series' book on distributions.
+\paragraph{The Fourier transform.} Sasane states without proof that the Fourier
+transform maps $\mathcal S(\R)$ continuously into itself (his Proposition~6.4); the book
+proves it (Proposition~\bookref{distributions:prop:schwartz}). He does not state the
+inversion formula nor Plancherel's theorem, which the book quotes without proof
+(Theorem~\bookref{distributions:thm:plancherel}).
+
+His transform is $\hat f(\xi)=\int f(x)e^{-2\pi i\xi x}\,dx$; the one of the book has
+$e^{-ix\xi}$ in place of $e^{-2\pi i\xi x}$. So $\hat\delta=1$ in both, but $\hat1=\delta$
+with his convention and $\hat1=2\pi\delta$ in the book. The transform of $T'$ is
+$2\pi i\xi\,\hat T$ with his convention and $i\xi\,\hat T$ in the book.
+
+The full theory is the subject of the companion book \distribbook{}.
 
 % =====================================================================
 \section{Points to watch}
@@ -75,72 +84,121 @@ the series' book on distributions.
 
 \begin{pitfall}[Products of distributions]
 Only products with smooth functions are
-defined. Sasane's Exercise~6.22 shows that no
-associative product of arbitrary distributions can extend this one; the classic
-obstruction is $(\delta\cdot x)\cdot\operatorname{pv}\frac1x=0$ versus
-$\delta\cdot(x\cdot\operatorname{pv}\frac1x)=\delta$.
+defined. Sasane's Exercise~6.22 shows that no associative and commutative
+product of arbitrary distributions extends them.
+
+The reason is the same as in the book (Section~\bookref{distributions:sec:derivatives},
+pitfall on products):
+\[
+  (\delta\cdot x)\cdot\operatorname{pv}\tfrac1x=0,\qquad\text{whereas}\qquad
+  \delta\cdot\bigl(x\cdot\operatorname{pv}\tfrac1x\bigr)=\delta\cdot1=\delta .
+\]
+\end{pitfall}
+
+\begin{pitfall}[The norm of $H^n(a,b)$]
+In Remark~6.5 the sums that define the norm and the inner product of $H^n(a,b)$ must start
+at $k=0$:
+\[
+  \norm f_n^2=\sum_{k=0}^n\norm{f^{(k)}}_2^2 .
+\]
+The sum is printed from $k=1$. This would give $0$ for a constant function, so it would
+not be a norm. The formula for $H^1(a,b)$ on the next page has the term with $k=0$.
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item P.~255: the derivative of a tempered distribution is a map
+        $T'\colon\mathcal S(\R)\to\C$ (printed: $\mathcal S'(\R)\to\C$).
+  \item Exercise~6.27: the bounded function $f$ must also be measurable, so that the
+        integral $\int f\varphi$ makes sense. The title of the exercise says it with
+        $L^\infty(\R)$.
+\end{itemize}
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
+Here $H$ is the Heaviside function, equal to $1$ for $x\ge0$ and to $0$ for $x<0$.
+
 {\small
-\begin{longtable}{@{}lp{0.47\linewidth}p{0.32\linewidth}@{}}
+\begin{longtable}{@{}lP{0.47\linewidth}P{0.36\linewidth}@{}}
 \toprule
 No. & What is asked & In the book \\
 \midrule
 \endhead
-6.1 ($\ast$) & a $\Cont^\infty$ function that is not analytic &
-  Lemma~\bookref{distributions:lem:bump} \\
-6.2 & the only test function on $\R^2$ with $\partial_xu=0$
-is $0$ & Definition~\bookref{distributions:def:test} \\
-6.3--6.4 & test functions with zero integral
-are derivatives of test functions; the
-  primitive depends continuously on the function &
+6.1 ($\ast$) & the function equal to $e^{-1/x}$ for $x>0$ and to $0$ for $x\le0$ is
+  $\Cont^\infty$ &
+  Lemma~\bookref{distributions:lem:bump}~(i) \\
+6.2 & all test functions on $\R^2$ with $\partial_xu=0$ & --- \\
+6.3--6.4 & the derivatives of test functions on $\R$ are the test functions of integral
+  $0$; the primitive in $\mathcal D(\R)$ is unique and depends continuously on the
+  function &
+  Proposition~\bookref{distributions:prop:constant} (its proof) \\
+6.5 & no Riemann integrable function $\delta$ satisfies
+  $\int_{-a}^a\delta(x)\varphi(x)\,dx=\varphi(0)$ for all smooth $\varphi$ that vanish outside
+  $[-a,a]$ &
+  Section~\bookref{distributions:sec:definition}, pitfall ``What distributions are
+  not'' \\
+6.6 & $\varphi\mapsto\sum_{n\in\Z}\varphi(n)$ is a distribution; test functions that tend to
+  $0$ uniformly with all their derivatives need not tend to $0$ in $\mathcal D(\R)$ &
+  Examples~\bookref{distributions:ex:examples}~(b),
+  \bookref{distributions:ex:test-convergence} \\
+\addlinespace
+6.7 & the derivatives of $H(x)\cos x$ and $H(x)\sin x$ &
+  Proposition~\bookref{distributions:prop:jump} \\
+6.8 & $E=\frac12\abs x$ satisfies $E''=\delta$ &
+  Example~\bookref{distributions:ex:fundamental}~(c) \\
+6.9 & if $T'=0$, then $T$ is a constant function &
   Proposition~\bookref{distributions:prop:constant} \\
-6.5 & no function behaves like $\delta$ &
-Section~\bookref{distributions:sec:definition} \\
-6.6 & the Dirac comb $\sum_n\delta_n$ is a distribution
-& Example~\bookref{distributions:ex:examples} \\
-6.7 & derivatives of $H(x)\cos x$ and $H(x)\sin x$
-& Proposition~\bookref{distributions:prop:jump} \\
-6.8 & the fundamental solution $\frac12\abs x$ of $\frac{d^2}{dx^2}$ &
-  Exercise~\bookref{distributions:exr:fundamental} \\
-6.9 & zero derivative implies constant &
-Proposition~\bookref{distributions:prop:constant} \\
 6.10 & every distribution on $\R$ has a primitive, unique up to a constant &
-  Proposition~\bookref{distributions:prop:constant} \\
-6.11--6.12 & $\delta^{(n)}\ne0$; the
-$\delta^{(n)}$ are linearly independent & --- \\
-6.13 & mixed partial derivatives commute &
-Proposition~\bookref{distributions:prop:derivative} \\
-6.14 & the Heaviside function of two variables & --- \\
-6.15 & the fundamental solution $\frac1{2\pi}\log\abs x$
-of the Laplacian in the plane & --- \\
-6.16 & a weak solution without classical solution
-& Example~\bookref{distributions:ex:weak} \\
-6.17 & Exercise 6.7 again with the product rule &
-Proposition~\bookref{distributions:prop:product} \\
-6.18 & fundamental solutions of some ordinary differential operators &
-  Exercise~\bookref{distributions:exr:yukawa} \\
-6.19 & $\alpha\delta'=\alpha(0)\delta'-\alpha'(0)\delta$
-& Example~\bookref{distributions:ex:products} \\
-6.20 & a commutation rule between $\frac d{dx}$
-and multiplication by $x$ & --- \\
-6.21 & a weak solution of a first-order equation in two variables & --- \\
-6.22 & no associative product extends
-multiplication by smooth functions & --- \\
-6.23 & distributional solutions of $T'=\lambda T$ are classical &
-  Example~\bookref{distributions:ex:first-order} (same method) \\
-6.24 & solutions of $xT=0$ are multiples of $\delta$ & --- \\
+  uniqueness: Proposition~\bookref{distributions:prop:constant}; existence:
+  \distribbook{}, Theorem~4.15 \\
+6.11--6.12 & $\delta^{(n)}\ne0$ for every $n$; $\delta,\delta',\delta'',\dots$ are linearly
+  independent & --- (formula for $\delta^{(n)}$:
+  Example~\bookref{distributions:ex:derivatives}~(b)) \\
+6.13 & partial derivatives commute &
+  Proposition~\bookref{distributions:prop:derivative}~(ii) \\
+6.14 & $\partial_x\partial_y$ of the indicator function of $[0,\infty)^2$ is $\delta$ &
+  --- \\
+6.15 & $\frac1{2\pi}\log\sqrt{x^2+y^2}$ is a fundamental solution of the Laplacian in the
+  plane & --- (\distribbook{}, Theorem~9.6) \\
+\addlinespace
+6.16 & $u(x)=c$ for $x<0$, $u(x)=x+c$ for $x>0$ is a weak solution of $u'=H$ and not a
+  classical one & Example~\bookref{distributions:ex:derivatives}~(d) ($c=0$) \\
+6.17 & Exercise~6.7 again, with the product rule &
+  Proposition~\bookref{distributions:prop:product}~(iii) \\
+6.18 & fundamental solutions, zero for $x<0$: $He^{\lambda x}$ for $\frac d{dx}-\lambda$,
+  $H\frac{x^{n-1}}{(n-1)!}$ for $\frac{d^n}{dx^n}$, $H\frac{\sin\omega x}\omega$ for
+  $\frac{d^2}{dx^2}+\omega^2$ &
+  Example~\bookref{distributions:ex:jump}~(a) ($\lambda=-1$); \distribbook{},
+  Theorem~9.3 \\
+6.19 & $\alpha\delta'=\alpha(0)\delta'-\alpha'(0)\delta$, and $x\delta'=-\delta$ &
+  Example~\bookref{distributions:ex:products}~(b) \\
+6.20 & $x\,T'-(xT)'=-T$ for every distribution $T$ on $\R$ &
+  Proposition~\bookref{distributions:prop:product}~(iii) \\
+6.21 & $u(x,y)=e^{-3yx}H(y)$ is a weak solution of $\partial_xu+3yu=0$ for $x>0$, with
+  $u(0,y)=H(y)$ & --- (another example in $\R^2$:
+  Example~\bookref{distributions:ex:weak}~(c)) \\
+6.22 & no associative and commutative product on $\mathcal D'(\R)$ extends the
+  multiplication by smooth functions &
+  Section~\bookref{distributions:sec:derivatives}, pitfall on products \\
+6.23 & (1) the solutions of $T'=\lambda T$ are the functions $ce^{\lambda x}$; (2), (3) for a
+  smooth right-hand side, the distributional solutions of a linear equation with constant
+  coefficients are smooth; (4) all fundamental solutions of such an operator &
+  Example~\bookref{distributions:ex:first-order} (same method); \distribbook{},
+  Theorems~6.7, 6.8 \\
+6.24 & the solutions of $xT=0$ are the multiples of $\delta$ &
+  --- (\distribbook{}, Theorem~6.11) \\
+\addlinespace
 6.25 & $e^{-x^2}$ is in $\mathcal S(\R)$ &
-Example~\bookref{distributions:ex:schwartz} \\
-6.26 & convergence in $\mathcal D$ implies convergence in $\mathcal S$ &
-  Definition~\bookref{distributions:def:schwartz} \\
-6.27 & bounded functions are tempered &
-Proposition~\bookref{distributions:prop:tempered} \\
-6.28 & for $f\in L^1$, the Fourier transform of $T_f$ is $T_{\hat f}$ &
-  Proposition~\bookref{distributions:prop:tempered-fourier} \\
+  Example~\bookref{distributions:ex:schwartz}~(b) \\
+6.26 & convergence to $0$ in $\mathcal D(\R)$ implies convergence to $0$ in
+  $\mathcal S(\R)$ &
+  Proposition~\bookref{distributions:prop:tempered}~(ii) (its proof) \\
+6.27 & bounded functions define tempered distributions &
+  Proposition~\bookref{distributions:prop:tempered}~(i) \\
+6.28 & for $f\in L^1(\R)$, the Fourier transform of $T_f$ is $T_{\hat f}$ &
+  Proposition~\bookref{distributions:prop:tempered-fourier}~(ii) \\
 \bottomrule
 \end{longtable}}
