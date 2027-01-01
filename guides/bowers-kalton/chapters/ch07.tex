@@ -117,8 +117,8 @@ complex linear. In a complex space the conclusion is that $T$ is \emph{real} lin
 
 \begin{pitfall}[The conditions in Exercise 7.18]
 The printed conditions $y(0)=1$, $y(2\pi)=1$ do not select the integers $\lambda$: there is a
-solution for every $\lambda$ such that $2\lambda$ is not an odd integer. The conditions that belong to the circle are periodic:
-$y(0)=y(2\pi)$ and $y'(0)=y'(2\pi)$.
+solution for every $\lambda$ such that $2\lambda$ is not an odd integer. The conditions that belong to
+the circle are periodic: $y(0)=y(2\pi)$ and $y'(0)=y'(2\pi)$.
 \end{pitfall}
 
 \begin{pitfall}[The projection onto the zero subspace]
@@ -341,18 +341,25 @@ If $T=T^*$, this says $(Tx,x)=\overline{(Tx,x)}$, so $(Tx,x)$ is real. Conversel
 $(Tx,x)$ are real, then $(T^*x,x)=(Tx,x)$ for all $x$. Therefore, by Exercise~7.6~(b), $T^*=T$.
 
 \begin{bkexercise}{7.9}{The norm of $T^*T$}
-Let $T$ be a bounded operator on an inner product space that has an adjoint. Show that
-$\norm{T^*T}=\norm T^2$.
+Let $T$ be a bounded operator on an inner product space $H$. Suppose that $T$ has an adjoint, an
+operator $T^*$ with $(Tx,y)=(x,T^*y)$ for all $x,y\in H$. (In a Hilbert space there is always one,
+by Lemma~7.17.) Show that $\norm{T^*T}=\norm T^2$.
 \end{bkexercise}
 \solutionhead
-For every $x\in H$,
+\emph{Step 1: $T^*$ is bounded, and $\norm{T^*}\le\norm T$.} For every $y\in H$, the relation
+that defines $T^*$, with $x=T^*y$, gives
 \[
-  \norm{Tx}^2=(Tx,Tx)=(T^*Tx,x)\le\norm{T^*T}\,\norm x^2 .
+  \norm{T^*y}^2=(T^*y,T^*y)=(TT^*y,y)\le\norm T\,\norm{T^*y}\,\norm y .
 \]
-So $\norm T^2\le\norm{T^*T}\le\norm{T^*}\,\norm T$. If $T\ne0$, division by $\norm T$ gives
-$\norm T\le\norm{T^*}$. The same inequality for $T^*$, whose adjoint is $T$, gives
-$\norm{T^*}\le\norm T$. Therefore $\norm{T^*}=\norm T$, and all the terms above are equal. For
-$T=0$ both sides are $0$.
+Hence $\norm{T^*y}\le\norm T\,\norm y$.
+
+\emph{Step 2: $\norm{T^*T}\le\norm T^2$.} By Step~1, $\norm{T^*T}\le\norm{T^*}\,\norm T\le\norm T^2$.
+
+\emph{Step 3: $\norm T^2\le\norm{T^*T}$.} For every $x\in H$, the same relation
+with $y=Tx$ gives
+\[
+  \norm{Tx}^2=(Tx,Tx)=(x,T^*Tx)\le\norm x\,\norm{T^*Tx}\le\norm{T^*T}\,\norm x^2 .
+\]
 
 \begin{bkexercise}{7.10}{Isometries that fix $0$ are linear}
 Let $H$ be a real inner product space and $T\colon H\to H$ a map with $T(0)=0$ and
@@ -500,8 +507,9 @@ second condition is
   \item If $\lambda\in\Z$, the condition is $1=1$: for every $B$,
         $y=\cos\lambda\theta+B\sin\lambda\theta$ is a solution.
 \end{itemize}
-Only for integers $\lambda$ are the solutions $2\pi$-periodic on $\R$. They are then combinations of $e^{i\lambda\theta}$ and $e^{-i\lambda\theta}$. This is why the
-exponentials with integer frequencies belong to the circle.
+Only for integers $\lambda$ are the solutions $2\pi$-periodic on $\R$. They are then combinations of
+$e^{i\lambda\theta}$ and $e^{-i\lambda\theta}$. This is why the exponentials with integer
+frequencies belong to the circle.
 
 \emph{Step 2: orthonormal.} This is the computation of Example~7.29.
 
@@ -511,6 +519,8 @@ $\sin nx$, $n\ge1$, are an orthogonal basis of $L_2(0,\pi)$. So, by Theorem~7.25
   F\in L_2(0,\pi),\quad\int_0^\pi F(x)\sin nx\,dx=0\text{ for all }n\ge1\quad\text{implies}\quad
   F=0 .\label{bk7:eq:sines}
 \end{equation}
+In Section~7.4 the scalars are real. For a complex-valued $F$ we apply~\eqref{bk7:eq:sines} to the real
+and to the imaginary part of $F$; this is possible because the functions $\sin nx$ are real.
 
 \emph{Step 3: the same for the cosines.} Let $f\in L_2(0,\pi)$ with $\int_0^\pi f(x)\cos nx\,dx=0$ for
 all $n\ge0$. We show $f=0$. Let $F(x)=\int_0^xf(t)\,dt$. Then $F(0)=0$, and $F(\pi)=0$ by the case
@@ -744,7 +754,7 @@ In words: if the midpoint $\frac{x+y}2$ of two points of the unit ball is close 
 points are close to each other (\cref{bk7:fig:convex}).
 
 \begin{center}
-\noindent\hspace*{1.2cm}\begin{tikzpicture}[scale=1.7]
+\noindent\begin{tikzpicture}[scale=1.7]
   \fill[bookaccent!12] (0,0) circle (1);
   \draw[thick,bookaccent] (0,0) circle (1);
   \coordinate (x) at (0.82,0.5724);
@@ -760,8 +770,8 @@ points are close to each other (\cref{bk7:fig:convex}).
   \fill[bookexample] (1,0.8) circle (1.2pt) node[right] {$x$};
   \fill[bookexample] (1,-0.8) circle (1.2pt) node[right] {$y$};
   \fill[bookpitfall] (1,0) circle (1.2pt) node[left] {$\frac{x+y}2$};
-\end{tikzpicture}\hspace*{1.2cm}
-\captionof{figure}{Two points $x$, $y$ of the unit ball (orange) and their midpoint (red) in $\R^2$.
+\end{tikzpicture}
+\captionof{figure}{Two points $x$, $y$ of norm $1$ (orange) and their midpoint (red) in $\R^2$.
 Left: for the Euclidean norm the midpoint is inside the disc, farther from the circle if $x$ and $y$
 are farther from each other. Right: for the norm $\norm\cdot_\infty$ the midpoint can stay on the
 sphere although $\norm{x-y}_\infty=1.6$; this norm is not uniformly convex.}
