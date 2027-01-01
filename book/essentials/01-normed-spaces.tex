@@ -1,241 +1,666 @@
-% Essentials of Chapter 1: Normed Spaces
+% Essentials of Chapter 1: Normed and Banach Spaces
 \esschapter{ch:normed-spaces}{Normed and Banach Spaces}{A norm turns a
 vector space into a metric space with continuous operations and convex
-balls. The spaces $\ell^p$, $c_0$, $\Bnd(S)$ and $\Cont(K)$ are complete;
-completeness is tested on absolutely convergent series. Finite-dimensional
-spaces are complete, with compact closed balls; in infinite dimension the
-closed unit ball is never compact.}
+balls. The spaces $\ell^p$, $c_0$, $\Bnd(S)$ and $\Cont(K)$ are complete.
+A normed space is complete if and only if its absolutely convergent series
+converge. Finite-dimensional spaces are complete, with compact closed balls; in
+infinite dimension the closed unit ball is never compact.}
 
 \esssection{Norms}
 
-\begin{essdef}[3]{Norm, seminorm, normed space}{normed-spaces:def:norm}
-A norm on a vector space $X$ over $\K$ is a map $\norm\cdot\colon
-X\to[0,\infty)$ such that, for all $x,y\in X$ and $\lambda\in\K$, $\norm
-x=0$ only if $x=0$, $\norm{\lambda x}=\abs\lambda\norm x$, and $\norm{x+y}
-\le\norm x+\norm y$. A normed space is a vector space with a norm. A map
-with the last two properties only is a seminorm.
-\end{essdef}
+\begin{essdef}[3]{Norm, normed space, seminorm}{normed-spaces:def:norm}
+A \emph{norm} on a vector space $X$ over $\K$ is a map
+$\norm\cdot\colon X\to[0,\infty)$ such that, for all $x,y\in X$ and
+$\lambda\in\K$,
+\begin{itemize}
+  \item $\norm x=0$ only if $x=0$;
+  \item $\norm{\lambda x}=\abs\lambda\norm x$ (homogeneity);
+  \item $\norm{x+y}\le\norm x+\norm y$ (triangle inequality).
+\end{itemize}
+A \emph{normed space} is a vector space with a norm. A map $X\to[0,\infty)$
+with the last two properties, and perhaps not the first, is a \emph{seminorm}.
 
-\begin{essthm}[3]{The metric of a norm}{normed-spaces:prop:metric}
-In a normed space $X$, $d(x,y)=\norm{x-y}$ is a metric, translation
-invariant and homogeneous; $\abs{\norm x-\norm y}\le\norm{x-y}$, so the
-norm is $1$-Lipschitz; addition and scalar multiplication are continuous;
-open and closed balls are convex, with $\ball xr=x+r\,\ball01$; closures of
-convex sets are convex, and closures of symmetric sets ($-A=A$) are
-symmetric.
-\end{essthm}
+\emph{Example.} The map $p(x)=\abs{x_1}$ is a seminorm on $\R^2$. It is not a
+norm, because $p((0,1))=0$.
+\end{essdef}
 
 \begin{essex}[2]%
-  {One vector, one function, several norms}{normed-spaces:ex:three-norms}
-For $x=(4,3)\in\R^2$: $\norm x_1=7$, $\norm
-x_2=5$, $\norm x_\infty=4$.
-
-For $f(t)=t$ and $g(t)=t^2$ on $[0,1]$: $\norm{f-g}_\infty=\frac14$ is the
-largest gap between the graphs, and $\norm{f-g}_1=\int_0^1\abs{f-g}=\frac16$
-the area between them (\bk{normed-spaces:ex:two-functions}).
+  {One vector, three norms}{normed-spaces:ex:three-norms}
+For the vector $x=(4,3)$ of $\R^2$,
+\[
+  \norm x_1=4+3=7,\qquad\norm x_2=\sqrt{16+9}=5,\qquad
+  \norm x_\infty=\max\{4,3\}=4 .
+\]
+The number $\norm x_1$ is the length of the way from $0$ to $x$ along the axes,
+$\norm x_2$ that of the straight way, and $\norm x_\infty$ that of the longer
+side.
 \end{essex}
 
-\begin{essex}[3]{First examples}{normed-spaces:ex:first}
-\begin{tight}
-  \item On $\K^n$: $\norm x_p=(\sum_k\abs{x_k}^p)^{1/p}$ for $1\le p<\infty$
-        and $\norm x_\infty=\max_k\abs{x_k}$.
-  \item $\Bnd(S)$, the bounded functions on a non-empty set $S$, and
-        $\Cont(K)$, the continuous functions on a non-empty compact space
-        $K$, with $\norm
-        f_\infty=\sup_s\abs{f(s)}$.
-  \item $\Cont^1[a,b]$ with $\norm f_{1,\infty}=\norm f_\infty+\norm
-        {f'}_\infty$; $\Cont[a,b]$ with $\norm f_1=\int_a^b\abs f$.
-\end{tight}
+\begin{essex}[2]{First examples of norms}{normed-spaces:ex:first}
+\begin{itemize}
+  \item On $\K^n$: $\norm x_p=\bigl(\sum_{k=1}^n\abs{x_k}^p\bigr)^{1/p}$ for
+        $1\le p<\infty$, and $\norm x_\infty=\max_k\abs{x_k}$.
+  \item On the space $\Bnd(S)$ of the bounded functions $f\colon S\to\K$ on a
+        non-empty set $S$: $\norm f_\infty=\sup_{s\in S}\abs{f(s)}$. On the
+        space $\Cont(K)$ of the continuous functions on a non-empty compact
+        space $K$: the same norm, which is then a maximum.
+  \item On the space $\Cont^1[a,b]$ of the continuously differentiable
+        functions, $a<b$: $\norm f_{1,\infty}=\norm f_\infty+\norm{f'}_\infty$.
+  \item On $\Cont[a,b]$, $a<b$: $\norm f_1=\int_a^b\abs f$.
+\end{itemize}
 \end{essex}
 
-\begin{essthm}[3]{Young, Hölder and Minkowski}{normed-spaces:thm:holder}
-The conjugate exponent of $p\in(1,\infty)$ is $q=\frac p{p-1}$, so that
-$\frac1p+\frac1q=1$; the exponents $1$ and $\infty$ are conjugate to each other
-(\bk{normed-spaces:def:conjugate}).
-
-Young (\bk{normed-spaces:lem:young}): for $1<p<\infty$ and $a,b\ge0$,
-$ab\le\frac{a^p}p+\frac{b^q}q$.
-
-H\"older: for $1\le p\le\infty$ and sequences $x$, $y$ with $\norm x_p$ and
-$\norm y_q$ finite, $\sum_k\abs{x_ky_k}\le\norm x_p\norm y_q$.
-
-Minkowski (\bk{normed-spaces:thm:minkowski}): for $1\le p\le\infty$,
-$\norm{x+y}_p\le\norm x_p+\norm y_p$.
+\begin{essthm}[2]{The metric of a norm}{normed-spaces:prop:metric}
+In a normed space $X$, $d(x,y)=\norm{x-y}$ is a metric; so $x_n\to x$ means
+$\norm{x_n-x}\to0$.
+\begin{enumerate}
+  \item The metric is translation invariant, $d(x+z,y+z)=d(x,y)$, and
+        homogeneous, $d(\lambda x,\lambda y)=\abs\lambda d(x,y)$.
+  \item The norm is $1$-Lipschitz: $\abs{\norm x-\norm y}\le\norm{x-y}$.
+  \item Addition $X\times X\to X$ and scalar multiplication $\K\times X\to X$
+        are continuous.
+  \item Open and closed balls are convex, and $\ball xr=x+r\,\ball01$: every
+        open ball is a translated and rescaled copy of the open unit ball.
+  \item The closure of a convex set is convex. The closure of a symmetric set
+        $A$ (a set with $-A=A$) is symmetric.
+\end{enumerate}
+By (ii), $x_n\to x$ implies $\norm{x_n}\to\norm x$.
 \end{essthm}
 
-\begin{essdef}[3]{Sequence spaces}{normed-spaces:def:lp}
-For $1\le p\le\infty$, $\ell^p$ is the space of sequences of scalars with
-$\norm x_p<\infty$, normed by $\norm\cdot_p$ (\bk{normed-spaces:lem:lp}).
-$c_0$ (sequences tending to $0$), $c$ (convergent sequences) and $c_{00}$
-(finitely many non-zero terms) carry $\norm\cdot_\infty$, with
-$c_{00}\subseteq c_0\subseteq c\subseteq\ell^\infty$.
+\begin{essex}[1]{Distances between two functions}{normed-spaces:ex:two-functions}
+Let $f(t)=t$ and $g(t)=t^2$ on $[0,1]$. Then
+\[
+  \norm{f-g}_\infty=\max_{0\le t\le1}(t-t^2)=\tfrac14,\qquad
+  \norm{f-g}_1=\int_0^1(t-t^2)\,dt=\tfrac16 :
+\]
+the largest gap between the two graphs, and the area between them.
+
+A function can be small for one norm and not for the other. For $h_n(t)=t^n$ on
+$[0,1]$, $\norm{h_n}_1=\frac1{n+1}\to0$, while $\norm{h_n}_\infty=1$ for every
+$n$.
+\end{essex}
+
+\begin{essdef}[2]{Equivalent norms}{normed-spaces:def:equivalent}
+Two norms $\norm\cdot_a$ and $\norm\cdot_b$ on a vector space $X$ are
+\emph{equivalent} if there are constants $0<c\le C$ with
+\[
+  c\norm x_a\le\norm x_b\le C\norm x_a\qquad\text{for all }x\in X .
+\]
+Equivalent norms have the same open sets, the same convergent sequences with the
+same limits, and the same Cauchy sequences.
 \end{essdef}
 
-\begin{essthm}[2]%
-  {Inclusions; comparing norms on $\K^n$}{normed-spaces:prop:inclusions}
-If $1\le p<q\le\infty$, then
-$\ell^p\subseteq\ell^q$, strictly, with $\norm x_q\le\norm x_p$. On $\K^n$ the
-inequalities reverse up to constants: $\norm x_1\le n^{1/2}\norm x_2$ and $\norm
-x_2\le n^{1/2}\norm x_\infty$, with equality for $x=(1,\dots,1)$
-(\bk{normed-spaces:ex:compare}).
+\begin{essex}[2]{Equivalent on $\K^n$, not on
+$c_{00}$}{normed-spaces:ex:compare}
+For $x\in\K^n$,
+\[
+  \norm x_\infty\le\norm x_2\le\norm x_1\le n^{1/2}\norm x_2
+  \le n\norm x_\infty .
+\]
+So the three norms are equivalent on $\K^n$. The constants are the best ones:
+for $x=(1,\dots,1)$, $\norm x_1=n$, $\norm x_2=n^{1/2}$ and $\norm x_\infty=1$.
+
+These constants grow with $n$, and in infinite dimension the equivalence is
+lost. On the space $c_{00}$ of the sequences with finitely many non-zero terms,
+$u^{(n)}=(1,\dots,1,0,0,\dots)$, with $n$ terms equal to $1$, has
+$\norm{u^{(n)}}_\infty=1$ and $\norm{u^{(n)}}_1=n$; so no constant $C$ satisfies
+$\norm x_1\le C\norm x_\infty$ for all $x\in c_{00}$
+(\bk{normed-spaces:ex:not-equivalent}).
+\end{essex}
+
+\esssection{H\"older, Minkowski and the sequence spaces}
+
+\begin{essdef}[2]{Conjugate exponent}{normed-spaces:def:conjugate}
+The \emph{conjugate exponent} of $p\in(1,\infty)$ is $q=\frac p{p-1}$, so that
+\[
+  \frac1p+\frac1q=1 .
+\]
+The exponents $1$ and $\infty$ are conjugate to each other.
+
+\emph{Example.} $2$ is its own conjugate; $3$ and $\frac32$ are conjugate.
+\end{essdef}
+
+\begin{essthm}[1]{Young's inequality}{normed-spaces:lem:young}
+Let $1<p<\infty$, let $q=\frac p{p-1}$ be the conjugate exponent of $p$, and let
+$a,b\ge0$. Then
+\[
+  ab\le\frac{a^p}p+\frac{b^q}q .
+\]
+For $p=q=2$ this is $ab\le\frac12(a^2+b^2)$, that is $(a-b)^2\ge0$.
 \end{essthm}
+
+\begin{essthm}[3]{H\"older's inequality}{normed-spaces:thm:holder}
+For a sequence $x=(x_k)_{k\ge1}$ of scalars, let
+$\norm x_p=\bigl(\sum_k\abs{x_k}^p\bigr)^{1/p}$ for $1\le p<\infty$, and
+$\norm x_\infty=\sup_k\abs{x_k}$; these numbers may be $\infty$.
+
+Let $1\le p\le\infty$, and let $q$ be the conjugate exponent of $p$
+($\frac1p+\frac1q=1$, with $q=\infty$ for $p=1$ and $q=1$ for $p=\infty$). If
+$\norm x_p$ and $\norm y_q$ are finite, then
+\[
+  \sum_k\abs{x_ky_k}\le\norm x_p\norm y_q .
+\]
+For $p=q=2$ this is the Cauchy--Schwarz inequality.
+
+\emph{Example.} For $x=(1,2,2)$ and $y=(2,1,2)$ the sum is $8$. The bound is
+$3\cdot3=9$ for $p=2$, and $5\cdot2=10$ for $p=1$, $q=\infty$
+(\bk{normed-spaces:ex:holder}).
+\end{essthm}
+
+\begin{essthm}[3]{Minkowski's inequality}{normed-spaces:thm:minkowski}
+For $1\le p\le\infty$ and sequences $x$, $y$ of scalars,
+\[
+  \norm{x+y}_p\le\norm x_p+\norm y_p ,
+\]
+where $\norm x_p=\bigl(\sum_k\abs{x_k}^p\bigr)^{1/p}$ for $p<\infty$ and
+$\norm x_\infty=\sup_k\abs{x_k}$. This is the triangle inequality for
+$\norm\cdot_p$.
+\end{essthm}
+
+\begin{essproof}[2]{Young gives H\"older, H\"older gives
+Minkowski}{normed-spaces:thm:minkowski}
+Let $1<p<\infty$ and $q=\frac p{p-1}$. We prove the inequalities of H\"older,
+$\sum_k\abs{x_ky_k}\le\norm x_p\norm y_q$, and of Minkowski,
+$\norm{x+y}_p\le\norm x_p+\norm y_p$, for sequences of scalars.
+
+\emph{Step 1: Young.} For $a,b>0$ write $a=e^{s/p}$ and $b=e^{t/q}$. The
+exponential function is convex and $\frac1p+\frac1q=1$; therefore
+\[
+  ab=e^{\frac1ps+\frac1qt}\le\tfrac1pe^s+\tfrac1qe^t
+  =\tfrac1pa^p+\tfrac1qb^q .
+\]
+
+\emph{Step 2: H\"older.} If $x=0$ or $y=0$, both sides are $0$. Otherwise divide
+each sequence by its norm: $u_k=\abs{x_k}/\norm x_p$ and
+$v_k=\abs{y_k}/\norm y_q$. By Young's inequality, summed over $k$,
+\[
+  \sum_ku_kv_k\le\tfrac1p\sum_ku_k^p+\tfrac1q\sum_kv_k^q
+  =\tfrac1p+\tfrac1q=1 .
+\]
+Multiply by $\norm x_p\norm y_q$.
+
+\emph{Step 3: Minkowski.} Let $S=\sum_{k\le n}\abs{x_k+y_k}^p$. Split off one
+factor: $\abs{x_k+y_k}^p\le(\abs{x_k}+\abs{y_k})\abs{x_k+y_k}^{p-1}$. Apply
+H\"older's inequality to the two sums; as $(p-1)q=p$,
+\[
+  S\le(\norm x_p+\norm y_p)\,S^{1/q} .
+\]
+If $S>0$, divide by $S^{1/q}$: $S^{1/p}\le\norm x_p+\norm y_p$, which also holds
+for $S=0$. Let $n\to\infty$.
+\end{essproof}
+
+\begin{essdef}[3]{The sequence spaces $\ell^p$, $c_0$, $c$,
+$c_{00}$}{normed-spaces:def:lp}
+For $1\le p\le\infty$, $\ell^p$ is the space of the sequences $x=(x_k)_{k\ge1}$
+of scalars with $\norm x_p<\infty$, with the norm
+\[
+  \norm x_p=\Bigl(\sum_k\abs{x_k}^p\Bigr)^{1/p}\quad(p<\infty),\qquad
+  \norm x_\infty=\sup_k\abs{x_k} .
+\]
+Three subspaces of $\ell^\infty$ have the norm $\norm\cdot_\infty$:
+\begin{itemize}
+  \item $c$, the convergent sequences;
+  \item $c_0$, the sequences that converge to $0$;
+  \item $c_{00}$, the sequences with finitely many non-zero terms.
+\end{itemize}
+So $c_{00}\subseteq c_0\subseteq c\subseteq\ell^\infty$.
+\end{essdef}
+
+\begin{essex}[1]{Which sequence is in which space}{normed-spaces:ex:membership}
+A tick means that the sequence $x=(x_k)_{k\ge1}$ is in the space.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $c_{00}$ & $\ell^1$ & $\ell^2$ & $c_0$ & $c$ & $\ell^\infty$\\
+\midrule
+$x_k=2^{-k}$ & -- & $\checkmark$ & $\checkmark$ & $\checkmark$
+  & $\checkmark$ & $\checkmark$\\
+$x_k=\frac1k$ & -- & -- & $\checkmark$ & $\checkmark$ & $\checkmark$
+  & $\checkmark$\\
+$x_k=\frac1{\sqrt k}$ & -- & -- & -- & $\checkmark$ & $\checkmark$
+  & $\checkmark$\\
+$x_k=1$ & -- & -- & -- & -- & $\checkmark$ & $\checkmark$\\
+$x_k=(-1)^k$ & -- & -- & -- & -- & -- & $\checkmark$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{essex}
+
+\begin{essthm}[2]{Inclusions of the spaces
+$\ell^p$}{normed-spaces:prop:inclusions}
+If $1\le p<q\le\infty$, then $\ell^p\subseteq\ell^q$, and
+\[
+  \norm x_q\le\norm x_p\qquad\text{for all }x\in\ell^p .
+\]
+The inclusion is strict: the sequence $(k^{-1/p})_k$ is in $\ell^q$ and not in
+$\ell^p$.
+\end{essthm}
+
+\begin{essdef}[2]{The function spaces $L^p(\mu)$}{normed-spaces:lem:complex-lp}
+Let $\mu$ be a measure. For $1\le p<\infty$, $L^p(\mu)$ is the space of the
+measurable functions $f$ with
+\[
+  \norm f_p=\Bigl(\int\abs f^p\,d\mu\Bigr)^{1/p}<\infty ,
+\]
+where functions equal almost everywhere are identified. The space
+$L^\infty(\mu)$ is that of the essentially bounded functions, with
+$\norm f_\infty=\esssup\abs f$.
+
+Let $1\le p\le\infty$, with conjugate exponent $q$. For real and for complex
+functions:
+\begin{itemize}
+  \item H\"older: $\int\abs{fg}\,d\mu\le\norm f_p\norm g_q$;
+  \item Minkowski: $\norm{f+g}_p\le\norm f_p+\norm g_p$;
+  \item $L^p(\mu)$ is complete;
+  \item for $p<\infty$, a sequence that converges to $f$ in $L^p(\mu)$ has a
+        subsequence that converges to $f$ almost everywhere.
+\end{itemize}
+The space $\ell^p$ is $L^p$ of the counting measure on $\N$.
+\end{essdef}
+
+\begin{esspitfall}
+\emph{Exponents below one give no norm.} For $0<p<1$, the formula
+$\norm x_p=(\abs{x_1}^p+\abs{x_2}^p)^{1/p}$ does not define a norm on $\R^2$. For
+$p=\frac12$, $\norm{(1,0)}_p=\norm{(0,1)}_p=1$, but $\norm{(1,1)}_p=2^2=4>2$.
+
+\emph{On $[0,1]$ the inclusions go the other way.} For sequences,
+$\ell^1\subseteq\ell^2$. For functions, $L^2[0,1]\subseteq L^1[0,1]$: if
+$1\le p<q<\infty$, then $\norm f_p\le\norm f_q$ for $f\in L^q[0,1]$. The
+function $f(t)=t^{-1/2}$ is in $L^1[0,1]$ and not in $L^2[0,1]$.
+
+On $\R$, for $p\ne q$ neither of $L^p(\R)$ and $L^q(\R)$ contains the other.
+\end{esspitfall}
 
 \esssection{Banach spaces}
 
 \begin{essdef}[3]{Banach space}{normed-spaces:def:banach}
-A Banach space is a normed space that is complete for the metric of its
-norm.
+A \emph{Banach space} is a normed space that is complete for the metric
+$d(x,y)=\norm{x-y}$ of its norm: every Cauchy sequence converges to an element
+of the space.
 \end{essdef}
 
-\begin{essthm}[3]{Complete spaces and subspaces}{normed-spaces:thm:lp-complete}
-For $1\le p\le\infty$, $\ell^p$ is a Banach space. A subspace of a Banach
-space is a Banach space if and only if it is closed; in every normed space,
-the closure of a subspace is a subspace
-(\bk{normed-spaces:prop:closed-subspace}); so $c_0$ and $c$, closed in
-$\ell^\infty$, are Banach spaces. Further Banach spaces: $\Bnd(S)$ for a
-non-empty set $S$ and $\Cont(K)$ for a non-empty compact space $K$, with the
-supremum norm, $\K^n$ with any norm, and $L^p(\mu)$ for a measure $\mu$ and
-$1\le p\le\infty$ (\bk{normed-spaces:ex:banach}).
+\begin{essthm}[3]{The spaces $\ell^p$ are
+complete}{normed-spaces:thm:lp-complete}
+For $1\le p\le\infty$, $\ell^p$ with the norm $\norm\cdot_p$ is a Banach space.
 \end{essthm}
 
-\begin{essex}[3]%
-  {Normed spaces that are not complete}{normed-spaces:ex:incomplete}
-$(c_{00},\norm\cdot_\infty)$ is not
-closed in $\ell^\infty$: $(1,\frac12,\dots,\frac1n,0,\dots)$ tends to
-$(\frac1k)_k\notin c_{00}$. $\Cont[0,1]$ with $\norm\cdot_1$ is not complete:
-the functions equal to $0$ on $[0,\frac12]$, $1$ on $[\frac12+\frac1n,1]$ and
-linear in between form a Cauchy sequence whose limit would have to jump at
-$\frac12$; its completion is $L^1[0,1]$.
+\begin{essproof}[2]{Candidate, then convergence in
+norm}{normed-spaces:thm:lp-complete}
+Let $1\le p\le\infty$ and let $(x^{(n)})_n$ be a Cauchy sequence in $\ell^p$. We
+look for its limit.
 
-Cauchy in one norm, not in another: the sequences
-$(1,\frac12,\dots,\frac1n,0,\dots)$ tend to $(\frac1k)_k$ in $\ell^2$, and do
-not form a Cauchy sequence in $\ell^1$ (\bk{normed-spaces:ex:truncations}).
-\end{essex}
+\emph{Step 1: a candidate.} For each $k$,
+$\abs{x^{(n)}_k-x^{(m)}_k}\le\norm{x^{(n)}-x^{(m)}}_p$. So $(x^{(n)}_k)_n$ is a
+Cauchy sequence of scalars, and it has a limit $x_k$. Let $x=(x_k)_k$.
 
-\begin{essthm}[3]{The series criterion}{normed-spaces:thm:series}
-A normed space $X$ is complete if and only if every absolutely convergent
-series ($\sum_k\norm{x_k}<\infty$) converges in $X$. In every normed space, an
-absolutely convergent series that converges satisfies $\norm{\sum_k
-x_k}\le\sum_k\norm{x_k}$.
+\emph{Step 2: the distance to the candidate.} Let $\eps>0$, and choose $N$ with
+$\norm{x^{(n)}-x^{(m)}}_p<\eps$ for $m,n\ge N$. Let $p<\infty$. For every $K$,
+let $m\to\infty$ in a sum of $K$ terms:
+\[
+  \sum_{k=1}^K\abs{x^{(n)}_k-x_k}^p\le\eps^p\qquad\text{for }n\ge N .
+\]
+Let $K\to\infty$: $\norm{x^{(n)}-x}_p\le\eps$ for $n\ge N$. For $p=\infty$, let
+$m\to\infty$ in $\abs{x^{(n)}_k-x^{(m)}_k}<\eps$, for each $k$.
 
-Example: $\sum_k\frac{\sin(k^2t)}{k^2}$ converges
-in $\Cont[0,1]$ (\bk{normed-spaces:ex:series}).
-
-The converse of ``absolutely convergent implies convergent'' fails:
-$\sum_k\frac1ke_k$ converges in $\ell^2$, but
-$\sum_k\norm{\frac1ke_k}_2=\infty$ (\bk{normed-spaces:ex:not-absolutely}).
-\end{essthm}
-
-\begin{essproof}[3]%
-  {Series converge $\Rightarrow$ complete}{normed-spaces:thm:series}
-Let $X$ be a normed space in which every
-absolutely convergent series converges. Given a Cauchy sequence $(y_n)$ in $X$,
-choose $n_1<n_2<\cdots$ with $\norm{y_m-y_n}<2^{-j}$ for $m,n\ge n_j$. The
-series with terms $x_1=y_{n_1}$ and $x_{j+1}=y_{n_{j+1}}-y_{n_j}$ is absolutely
-convergent; its partial sums are $y_{n_j}$, so this subsequence converges, and a
-Cauchy sequence with a convergent subsequence converges. (Conversely, in any
-normed space the partial sums of an absolutely convergent series are Cauchy.)
+\emph{Step 3: conclusion.} $x=x^{(N)}-(x^{(N)}-x)$ is in $\ell^p$, as a
+difference of two elements of $\ell^p$, and $\norm{x^{(n)}-x}_p\to0$ by Step 2.
 \end{essproof}
 
-\begin{essthm}[2]{Products}{normed-spaces:prop:products}
-If $X$ and $Y$ are normed spaces, then $\norm x+\norm y$,
-$\max\{\norm x,\norm y\}$ and $(\norm x^2+\norm y^2)^{1/2}$ define equivalent
-norms of $(x,y)\in X\times Y$. For each of them, $(x_n,y_n)\to(x,y)$ if and
-only if $x_n\to x$ and $y_n\to y$. If $X$ and $Y$ are Banach spaces, so is
-$X\times Y$.
+\begin{essthm}[2]{Closed subspaces}{normed-spaces:prop:closed-subspace}
+A subspace $M$ of a Banach space $X$, with the norm of $X$, is a Banach space if
+and only if $M$ is closed in $X$.
+
+In every normed space, complete or not, the closure of a subspace is a subspace.
+
+\emph{Example.} $c_0$ and $c$ are closed in $\ell^\infty$; hence they are Banach
+spaces for $\norm\cdot_\infty$. $c_{00}$ is not closed in $\ell^\infty$; hence it
+is not complete for this norm.
 \end{essthm}
 
-\begin{essthm}[3]{Quotient spaces}{normed-spaces:thm:quotient}
-Let $M$ be a subspace of a normed space $X$ and $\pi\colon X\to X/M$ the
-quotient map. $\norm{x+M}=\dist(x,M)$ defines a seminorm on $X/M$, and a norm
-if and only if $M$ is closed. $\norm{\pi(x)}\le\norm x$, and $\pi$ maps the
-open unit ball of $X$ onto that of $X/M$. If $X$ is Banach and $M$ closed,
-$X/M$ is Banach.
+\begin{essex}[2]{Banach spaces}{normed-spaces:ex:banach}
+The following normed spaces are complete:
+\begin{itemize}
+  \item $\K^n$ with any norm;
+  \item $\ell^p$ for $1\le p\le\infty$, and $c_0$, $c$ with
+        $\norm\cdot_\infty$;
+  \item $\Bnd(S)$, the bounded functions on a non-empty set $S$, and
+        $\Cont(K)$, the continuous functions on a non-empty compact space $K$,
+        both with $\norm f_\infty=\sup\abs f$;
+  \item $L^p(\mu)$ for a measure $\mu$ and $1\le p\le\infty$.
+\end{itemize}
+\end{essex}
 
-Examples: in the real space $\Cont[0,1]$ modulo the constants $M$,
-$\norm{f+M}=\frac12(\max f-\min f)$ (\bk{normed-spaces:ex:constants}); in
-$\ell^\infty/c_0$, $\norm{x+c_0}=\limsup_k \abs{x_k}$
-(\exr{normed-spaces:exr:quotient}).
-\end{essthm}
+\begin{essex}[2]%
+  {Normed spaces that are not complete}{normed-spaces:ex:incomplete}
+\emph{$c_{00}$ with $\norm\cdot_\infty$.} The sequences
+$x^{(n)}=(1,\frac12,\dots,\frac1n,0,0,\dots)$ are in $c_{00}$. In $\ell^\infty$
+they tend to $x=(\frac1k)_k$, because
+$\norm{x^{(n)}-x}_\infty=\frac1{n+1}$. So they form a Cauchy sequence; its limit
+$x$ is not in $c_{00}$.
 
-\bookroom{9\baselineskip}
-\esssection{Finite dimension and separability}
+\emph{$\Cont[0,1]$ with $\norm f_1=\int_0^1\abs f$.} For $n\ge2$ let $f_n$ be
+$0$ on $[0,\frac12]$, $1$ on $[\frac12+\frac1n,1]$ and linear in between. For
+$m\ge n$, $\norm{f_m-f_n}_1\le\frac1n$: this is a Cauchy sequence. A continuous
+limit $f$ would be $0$ on $[0,\frac12]$ and $1$ on $(\frac12,1]$, which is
+impossible.
 
-\begin{essthm}[3]{Finite dimension}{normed-spaces:thm:finite-dim}
-Let $X$ be a normed space. If $X$ is finite-dimensional, all norms on $X$
-are equivalent and $X$ is complete. Every finite-dimensional subspace of
-$X$ is closed. (Riesz) The closed unit ball of $X$ is compact if and only
-if $X$ is finite-dimensional. In $\ell^p$, $1\le p\le\infty$, the unit
-vectors $e_n=(0,\dots,0,1,0,\dots)$ satisfy $\norm{e_n-e_m}_p=2^{1/p}$ for
-$n\ne m$ ($1$ for $p=\infty$): no subsequence converges
-(\bk{normed-spaces:ex:ball}).
-\end{essthm}
+The missing limits are in $L^1[0,1]$, which is complete and contains $\Cont[0,1]$
+as a dense subspace.
+\end{essex}
 
-\begin{essdef}[3]{Separable space}{normed-spaces:def:separable}
-A normed space is separable if it has a countable dense subset. $\ell^p$
-($1\le p<\infty$) and $c_0$ are separable, and $c_{00}$ is dense in them;
-$\ell^\infty$ is not separable (\bk{normed-spaces:prop:separable},
-\bk{normed-spaces:cor:c00-dense}). For a compact metric space $K$,
-$\Cont(K)$ is separable (\bk{normed-spaces:prop:separable-ck}).
-\end{essdef}
+\begin{essex}[1]{Cauchy in one norm, not in another}{normed-spaces:ex:truncations}
+Let $x^{(n)}=(1,\frac12,\dots,\frac1n,0,0,\dots)$.
 
-\begin{essmethod}[3]{prove that a normed space is complete}
+In $\ell^2$ this sequence converges to $x=(\frac1k)_k$, with
+$\norm{x^{(n)}-x}_2\le n^{-1/2}$.
+
+In $\ell^1$ it is not a Cauchy sequence, because, for every $n$,
+\[
+  \norm{x^{(2n)}-x^{(n)}}_1=\sum_{k=n+1}^{2n}\frac1k\ge n\cdot\frac1{2n}
+  =\frac12 .
+\]
+\end{essex}
+
+\begin{essmethod}[2]{prove that a normed space $X$ is complete}
+Try the following ways, in this order.
 \begin{steps}
-  \item Show it is a closed subspace of a known Banach space ($\ell^p$,
-        $\Bnd(S)$, $\Cont(K)$, $L^p$).
-  \item Otherwise take a Cauchy sequence, find a candidate limit
-        coordinatewise or pointwise, prove convergence in norm, then show
-        the limit lies in the space.
-  \item Or show that every absolutely convergent series converges.
+  \item Show that $X$ is a closed subspace of a known Banach space: $\ell^p$,
+        $\Bnd(S)$, $\Cont(K)$, $L^p(\mu)$.
+  \item Otherwise take a Cauchy sequence. Find a candidate for its limit, for
+        instance coordinate by coordinate or point by point. Prove that the
+        candidate is in $X$ and that the sequence converges to it in the norm
+        of $X$.
+  \item Or show that every absolutely convergent series of $X$ converges in $X$.
 \end{steps}
 \end{essmethod}
 
 \begin{esspitfall}
-\begin{tight}
-  \item Exponents below one: for $0<p<1$, $\norm x_p$ is not a norm; with
-        $p=\frac12$, $\norm{(1,0)}_p=\norm{(0,1)}_p=1$ but
-        $\norm{(1,1)}_p=4>2$, and the ``unit ball'' is not convex.
-  \item A norm on a space does not make it complete: in $c_{00}$ with
-        $\norm\cdot_\infty$, $(1,\frac12,\dots,\frac1n,0,\dots)$ is Cauchy
-        without limit in $c_{00}$; $\Cont[0,1]$ with $\norm\cdot_1$ is not
-        complete either.
-  \item The infimum $\norm{x+M}=\inf\{\norm z:z\in x+M\}$ need not be
-        attained: in $c_0$, for $M=\{z:\sum_k2^{-k}z_k=0\}$ and
-        $x=(2,0,0,\dots)$, $\norm{x+M}=1$, but no $z\in x+M$ has norm $1$
-        (p.~\pageref*{book-normed-spaces:ex:quotient-not-attained}).
-  \item In infinite dimension, a closed bounded set need not be compact: the
-        closed unit ball of $\ell^p$ contains the unit vectors $e_n$, which
-        have no convergent subsequence.
-  \item Convergence of every coordinate is not convergence in norm: in
-        $\ell^p$ the unit vectors $e_n$ tend to $0$ coordinatewise, but
-        $\norm{e_n}_p=1$.
-  \item $\ell^p\subseteq\ell^q$ for $p<q$, but on $[0,1]$ the inclusion is
-        reversed: $L^q[0,1]\subseteq L^p[0,1]$, with $\norm f_p\le\norm f_q$
-        (H\"older against the constant $1$).
-  \item Without completeness an absolutely convergent series may diverge:
-        $\sum_k\frac1{k^2}e_k$ in $(c_{00},\norm\cdot_\infty)$.
-\end{tight}
+\emph{Convergence of every coordinate is not convergence in norm.} In $\ell^p$,
+$1\le p\le\infty$, the unit vectors $e_n$ tend to $0$ coordinate by coordinate:
+the $k$-th coordinate of $e_n$ is $0$ for $n>k$. But $\norm{e_n}_p=1$ for every
+$n$, so $(e_n)$ does not converge to $0$ in $\ell^p$.
+
+The converse is true: convergence in $\ell^p$ implies convergence of every
+coordinate.
 \end{esspitfall}
 
+\esssection{Series}
+
+\begin{essdef}[2]{Convergent and absolutely convergent
+series}{normed-spaces:def:series}
+Let $(x_k)_{k\ge1}$ be a sequence in a normed space $X$.
+
+The series $\sum_kx_k$ \emph{converges} in $X$ if its partial sums
+$s_n=\sum_{k=1}^nx_k$ converge in $X$. The limit is the \emph{sum} of the
+series.
+
+The series $\sum_kx_k$ is \emph{absolutely convergent} if
+\[
+  \sum_k\norm{x_k}<\infty .
+\]
+\end{essdef}
+
+\begin{essthm}[3]{The series criterion}{normed-spaces:thm:series}
+A normed space $X$ is complete if and only if every absolutely convergent series
+in $X$ (every series with $\sum_k\norm{x_k}<\infty$) converges in $X$.
+
+In every normed space, an absolutely convergent series that converges satisfies
+\[
+  \Bigl\|\sum_kx_k\Bigr\|\le\sum_k\norm{x_k} .
+\]
+\end{essthm}
+
+\begin{essproof}[2]{A Cauchy sequence as a telescoping
+series}{normed-spaces:thm:series}
+Let $X$ be a normed space. We prove that $X$ is complete if and only if every
+series in $X$ with $\sum_k\norm{x_k}<\infty$ converges in $X$.
+
+\emph{Complete $\Rightarrow$ series converge.} For the partial sums $s_n$ and
+$m>n$,
+\[
+  \norm{s_m-s_n}\le\sum_{k>n}\norm{x_k}\to0\qquad(n\to\infty).
+\]
+So $(s_n)$ is a Cauchy sequence; as $X$ is complete, it converges.
+
+\emph{Series converge $\Rightarrow$ complete.} Let $(y_n)$ be a Cauchy sequence.
+Choose $n_1<n_2<\cdots$ with $\norm{y_m-y_n}<2^{-j}$ for $m,n\ge n_j$, and let
+\[
+  x_1=y_{n_1},\qquad x_{j+1}=y_{n_{j+1}}-y_{n_j}\quad(j\ge1).
+\]
+As $\norm{x_{j+1}}<2^{-j}$, the series $\sum_jx_j$ is absolutely convergent;
+by assumption it converges. Its partial sums are
+$x_1+\dots+x_j=y_{n_j}$; so the subsequence $(y_{n_j})_j$ converges.
+
+A Cauchy sequence with a convergent subsequence converges; therefore $(y_n)$
+converges, and $X$ is complete.
+\end{essproof}
+
+\begin{essex}[1]{A continuous sum of sines}{normed-spaces:ex:series}
+In $\Cont[0,1]$ with $\norm\cdot_\infty$, let
+$g_k(t)=\frac{\sin(k^2t)}{k^2}$. As $\norm{g_k}_\infty\le\frac1{k^2}$ and
+$\sum_k\frac1{k^2}<\infty$, the series $\sum_kg_k$ is absolutely convergent. The
+space $\Cont[0,1]$ is complete; therefore the series converges, and its sum $g$
+is a continuous function.
+
+The error of a partial sum is at most the sum of the norms of the other terms:
+\[
+  \Bigl\|g-\sum_{k=1}^ng_k\Bigr\|_\infty\le\sum_{k>n}\frac1{k^2} .
+\]
+\end{essex}
+
+\begin{esspitfall}
+\emph{Without completeness an absolutely convergent series may diverge.} In the
+space $c_{00}$ of the sequences with finitely many non-zero terms, with
+$\norm\cdot_\infty$, let $x_k=\frac1{k^2}e_k$. Then
+$\sum_k\norm{x_k}_\infty=\sum_k\frac1{k^2}<\infty$. The sum could only be
+$(\frac1{k^2})_k$, which is not in $c_{00}$; so the series does not converge in
+$c_{00}$.
+
+\emph{A convergent series need not be absolutely convergent.} In $\ell^2$ the
+series $\sum_k\frac1ke_k$ converges to $(\frac1k)_k$, but
+$\sum_k\norm{\frac1ke_k}_2=\sum_k\frac1k=\infty$
+(\bk{normed-spaces:ex:not-absolutely}).
+\end{esspitfall}
+
+\esssection{Products and quotients}
+
+\begin{essthm}[1]{Products}{normed-spaces:prop:products}
+Let $X$ and $Y$ be normed spaces. Each of the formulas
+\[
+  \norm x+\norm y,\qquad\max\{\norm x,\norm y\},\qquad
+  (\norm x^2+\norm y^2)^{1/2}
+\]
+defines a norm of $(x,y)$ on $X\times Y$. The three norms are equivalent, and
+they define the product topology.
+
+A sequence $(x_n,y_n)$ converges to $(x,y)$ if and only if $x_n\to x$ and
+$y_n\to y$.
+
+If $X$ and $Y$ are Banach spaces, so is $X\times Y$.
+\end{essthm}
+
+\begin{essdef}[2]{Quotient norm}{normed-spaces:def:quotient-norm}
+Let $M$ be a subspace of a normed space $X$. The quotient space $X/M$ consists
+of the cosets $x+M=\{x+m:m\in M\}$. For a coset $x+M$,
+\[
+  \norm{x+M}=\inf\{\norm z:z\in x+M\}=\inf_{m\in M}\norm{x-m}=\dist(x,M).
+\]
+So $\norm{x+M}$ is the distance from $x$ to $M$. It is a norm on $X/M$ if $M$ is
+closed (\bk{normed-spaces:thm:quotient}).
+
+\emph{Example.} Let $X=\R^2$ with the Euclidean norm and $M$ the line spanned by
+$(2,1)$. The coset $(-1,2)+M$ has the norm $\norm{(-1,2)}_2=\sqrt5$, because
+$(-1,2)$ is orthogonal to $M$ (\bk{normed-spaces:ex:quotient-plane}).
+\end{essdef}
+
+\begin{essthm}[2]{Quotient spaces}{normed-spaces:thm:quotient}
+Let $M$ be a subspace of a normed space $X$ and
+$\pi\colon X\to X/M$, $\pi(x)=x+M$, the quotient map. Let
+$\norm{x+M}=\dist(x,M)$.
+\begin{enumerate}
+  \item $x+M\mapsto\norm{x+M}$ is a seminorm on $X/M$. It is a norm if and only
+        if $M$ is closed.
+  \item $\norm{\pi(x)}\le\norm x$ for all $x\in X$, and $\pi$ maps the open unit
+        ball of $X$ onto that of $X/M$.
+  \item If $X$ is a Banach space and $M$ is closed, then $X/M$ is a Banach
+        space.
+\end{enumerate}
+\end{essthm}
+
+\begin{essproof}[1]{A quotient of a Banach space is
+complete}{normed-spaces:thm:quotient}
+Let $M$ be a closed subspace of a Banach space $X$, and
+$\norm{x+M}=\dist(x,M)$. We use the series criterion: $X/M$ is complete if every
+series in $X/M$ with $\sum_k\norm{\xi_k}<\infty$ converges.
+
+\emph{Step 1: lift the series.} The norm of the coset $\xi_k$ is the infimum of
+the norms of its elements; so there is $x_k\in\xi_k$ with
+$\norm{x_k}<\norm{\xi_k}+2^{-k}$. Hence $\sum_k\norm{x_k}<\infty$. As $X$ is
+complete, $\sum_kx_k$ converges in $X$ to some $x$.
+
+\emph{Step 2: come back.} The quotient map $\pi(x)=x+M$ is linear and continuous,
+so
+\[
+  \sum_{k=1}^n\xi_k=\pi\Bigl(\sum_{k=1}^nx_k\Bigr)\to\pi(x).
+\]
+Therefore the series $\sum_k\xi_k$ converges in $X/M$.
+\end{essproof}
+
+\begin{essex}[1]{Functions up to a constant}{normed-spaces:ex:constants}
+Let $X$ be the real space $\Cont[0,1]$ with $\norm\cdot_\infty$, and $M$ the
+subspace of the constant functions. Then
+\[
+  \norm{f+M}=\tfrac12(\max f-\min f) .
+\]
+For $f(t)=t^2$, $\norm f_\infty=1$ and $\norm{f+M}=\frac12$; the element of
+smallest norm in the coset is $t\mapsto t^2-\frac12$.
+\end{essex}
+
+\begin{esspitfall}
+\emph{The norm of a coset need not be attained.} In the space $c_0$ of the
+sequences that tend to $0$, with $\norm\cdot_\infty$, let
+$M=\{z\in c_0:\sum_k2^{-k}z_k=0\}$, a closed subspace, and $x=(2,0,0,\dots)$.
+
+Then $\norm{x+M}=1$, but no element of the coset $x+M$ has the norm $1$
+(p.~\pageref*{book-normed-spaces:ex:quotient-not-attained}): such a $z$ would
+have $\abs{z_k}=1$ for every $k$, and would not tend to $0$. So $x$ has no
+nearest point in $M$.
+\end{esspitfall}
+
+\esssection{Finite dimension and separability}
+
+\begin{essthm}[3]{Finite dimension}{normed-spaces:thm:finite-dim}
+Let $X$ be a normed space.
+\begin{enumerate}
+  \item If $X$ is finite-dimensional, all norms on $X$ are equivalent, and $X$ is
+        complete.
+  \item Every finite-dimensional subspace of $X$ is closed.
+  \item (Riesz) The closed unit ball $\{x\in X:\norm x\le1\}$ is compact if and
+        only if $X$ is finite-dimensional.
+\end{enumerate}
+\end{essthm}
+
+\begin{essex}[2]{Two closed unit balls that are not
+compact}{normed-spaces:ex:ball}
+\emph{The ball of $\ell^p$.} For $n\ne m$, the unit vectors satisfy
+$\norm{e_n-e_m}_p=2^{1/p}$ if $1\le p<\infty$, and $\norm{e_n-e_m}_\infty=1$. So
+no subsequence of $(e_n)$ is a Cauchy sequence, and none converges.
+
+\emph{The ball of $\Cont[0,1]$.} Let $f_n$ be the tent of height $1$ over the
+interval $[\frac1{n+1},\frac1n]$, and $0$ elsewhere. For $n\ne m$,
+$\norm{f_n-f_m}_\infty=1$; so no subsequence of $(f_n)$ converges
+(\bk{normed-spaces:ex:tents}).
+\end{essex}
+
+\begin{esspitfall}
+\emph{What fails in infinite dimension.}
+\begin{itemize}
+  \item Two norms need not be equivalent: $\norm\cdot_1$ and $\norm\cdot_\infty$
+        on the space $c_{00}$ of the sequences with finitely many non-zero terms.
+  \item A subspace need not be closed: the closure of $c_{00}$ in $\ell^\infty$
+        is $c_0$.
+  \item A closed and bounded set need not be compact. The closed unit ball of an
+        infinite-dimensional normed space never is.
+\end{itemize}
+\end{esspitfall}
+
+\begin{essdef}[2]{Separable space}{normed-spaces:def:separable}
+A normed space is \emph{separable} if it has a countable dense subset.
+
+\emph{Example.} $\R^n$ is separable, with the dense subset $\Q^n$. Every
+finite-dimensional space is separable.
+\end{essdef}
+
+\begin{essthm}[2]{Separability of the usual
+spaces}{normed-spaces:prop:separable}
+\begin{itemize}
+  \item $\ell^p$ for $1\le p<\infty$, and $c_0$, are separable.
+  \item $\ell^\infty$ is not separable.
+  \item $\Cont(K)$ is separable for every non-empty compact metric space $K$
+        (\bk{normed-spaces:prop:separable-ck}). On $[a,b]$, the polynomials with
+        rational coefficients are dense in the real space $\Cont[a,b]$.
+\end{itemize}
+\end{essthm}
+
+\begin{essproof}[1]{$\ell^\infty$ is not
+separable}{normed-spaces:prop:separable}
+\emph{Step 1: many elements, far from each other.} For $A\subseteq\N$ let
+$\ind_A$ be the sequence with the term $1$ at the positions $k\in A$ and $0$ at
+the others. For $A\ne B$, $\norm{\ind_A-\ind_B}_\infty=1$. So the balls
+$\ball{\ind_A}{\frac12}$ of $\ell^\infty$ are pairwise disjoint. There are
+uncountably many of them, because $\N$ has uncountably many subsets.
+
+\emph{Step 2: a dense set meets every ball.} If $\{z_1,z_2,\dots\}$ were dense in
+$\ell^\infty$, each ball $\ball{\ind_A}{\frac12}$ would contain some $z_n$; let
+$n(A)$ be the smallest such $n$. As the balls are disjoint, $A\mapsto n(A)$ would
+be injective, and $\N$ would have only countably many subsets: a contradiction.
+\end{essproof}
+
+\begin{essthm}[2]{Finitely supported sequences are
+dense}{normed-spaces:cor:c00-dense}
+The space $c_{00}$ of the sequences with finitely many non-zero terms is dense in
+$\ell^p$ for $1\le p<\infty$, and in $c_0$.
+
+More precisely, if $x=(x_k)_k$ is in one of these spaces, then its truncations
+\[
+  x^{(n)}=(x_1,\dots,x_n,0,0,\dots)
+\]
+tend to $x$ in the norm of the space.
+
+In $\ell^\infty$ this fails: for $x=(1,1,1,\dots)$,
+$\norm{x-x^{(n)}}_\infty=1$ for every $n$.
+\end{essthm}
+
 \begin{essexercises}
-\begin{tight}
-  \item \exr{normed-spaces:exr:c00-dense}: the closure of $c_{00}$ in
-        $\ell^\infty$ is $c_0$; truncating $(\frac1k)_k$ with an error at most
-        $\frac1{10}$ takes $9$ terms in $\ell^\infty$ and $100$ in $\ell^2$
-        (\stars{3}).
+\begin{itemize}
   \item \exr{normed-spaces:exr:c1}: $\Cont^1[0,1]$ is a Banach space for
-        $\norm f_\infty+\norm{f'}_\infty$, not for $\norm f_\infty$
-        (\stars{3}).
-  \item \exr{normed-spaces:exr:p-limit}: $\norm x_p\to\norm x_\infty$ as
-        $p\to\infty$ for $x\in\ell^{p_0}$ with $p_0<\infty$ (\stars{2}).
-  \item \exr{normed-spaces:exr:quotient}: $\norm{x+c_0}=\limsup_k
-        \abs{x_k}$ in $\ell^\infty/c_0$ (\stars{2}).
-  \item \exr{normed-spaces:exr:c-closed}: a linear bijection $T\colon c\to
-        c_0$ with $\frac12\norm x_\infty\le\norm{Tx}_\infty\le2\norm
-        x_\infty$.
+        $\norm f_\infty+\norm{f'}_\infty$; for $\norm f_\infty$ alone it is not
+        complete (\stars{3}).
+  \item \exr{normed-spaces:exr:c00-dense}: the closure of $c_{00}$ in
+        $\ell^\infty$ is $c_0$. To approximate $(\frac1k)_k$ by a truncation with
+        an error at most $\frac1{10}$, $9$ terms are needed in $\ell^\infty$ and
+        $100$ in $\ell^2$ (\stars{3}).
+  \item \exr{normed-spaces:exr:quotient}: in $\ell^\infty/c_0$,
+        $\norm{x+c_0}=\limsup_k\abs{x_k}$ (\stars{2}).
+  \item \exr{normed-spaces:exr:p-limit}: if $x\in\ell^{p_0}$ for some
+        $p_0<\infty$, then $\norm x_p\to\norm x_\infty$ as $p\to\infty$
+        (\stars{2}).
+  \item \exr{normed-spaces:exr:metric-from-norm}: a metric $d$ on a vector space
+        is $d(x,y)=\norm{x-y}$ for some norm if and only if $d$ is translation
+        invariant and homogeneous. The discrete metric on $\R$ does not come from
+        a norm (\stars{1}).
+  \item \exr{normed-spaces:exr:p-less-one}: for $0<p<1$, the set
+        $\{x\in\R^2:\abs{x_1}^p+\abs{x_2}^p\le1\}$ is not convex, but
+        $d_p(x,y)=\abs{x_1-y_1}^p+\abs{x_2-y_2}^p$ is a metric on $\R^2$,
+        translation invariant and not homogeneous (\stars{1}).
+  \item \exr{normed-spaces:exr:c-closed}: with $L=\lim_kx_k$,
+        $T(x)=(L,x_1-L,x_2-L,\dots)$ is a linear bijection from $c$ onto $c_0$,
+        and $\frac12\norm x_\infty\le\norm{Tx}_\infty\le2\norm x_\infty$
+        (\stars{1}).
   \item \exr{normed-spaces:exr:abs-fourier}: if $\sum_{k\ge1}\abs{a_k}<\infty$
-        ($a_k\in\C$), then $f(t)=\sum_{k\ge1}a_ke^{ikt}$ is continuous and
-        $2\pi$-periodic, with $\norm f_\infty\le\sum_k\abs{a_k}$ and
-        $\int_0^{2\pi}\abs f^2=2\pi\sum_k\abs{a_k}^2$.
-\end{tight}
+        with $a_k\in\C$, then $f(t)=\sum_{k\ge1}a_ke^{ikt}$ defines a continuous
+        $2\pi$-periodic function, with $\norm f_\infty\le\sum_k\abs{a_k}$ and
+        $\int_0^{2\pi}\abs f^2=2\pi\sum_k\abs{a_k}^2$ (\stars{2}).
+\end{itemize}
 \end{essexercises}
