@@ -233,8 +233,9 @@ are well-posed.
 \begin{example*}[Differentiation is ill-posed]
 \pagelabel{integral-equations:par:differentiation}
 Let $(Vf)(s)=\int_0^sf(t)\,dt$ on $L^2[0,1]$. Solving $Vf=g$ means
-differentiating $g$: a solution $f$ satisfies $f=g'$ almost everywhere. With $\omega_n=(n-\frac12)\pi$, the singular value
-decomposition of $V$ is
+differentiating $g$: a solution $f$ satisfies $f=g'$ almost everywhere
+(\measurebook{}, Theorem~10.31). With $\omega_n=(n-\frac12)\pi$, the singular
+value decomposition of $V$ is
 \[
   \sigma_n=\frac1{\omega_n},\qquad v_n(t)=\sqrt2\cos(\omega_nt),\qquad
   w_n(s)=\sqrt2\sin(\omega_ns)
@@ -497,20 +498,25 @@ $u(s)=\int_0^1G(s,t)f(t)
 \end{example}
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[name=L, width=7.2cm, height=5.4cm, axis lines=left, xmin=0,
-  xmax=1.02, ymin=0, ymax=0.3, xtick={0,0.25,0.5,0.75,1}, ytick={0,0.1,0.2},
-  xlabel={$s$}, title={$G(s,t)=\min(s,t)-st$}, legend style={draw=none,
-  font=\small, at={(0.5,-0.3)}, anchor=north}, legend columns=3,
-  legend cell align=left]
-  \addplot[thick, bookaccent!45] coordinates {(0,0) (0.25,0.1875) (1,0)};
-  \addplot[thick, bookaccent!75] coordinates {(0,0) (0.5,0.25) (1,0)};
-  \addplot[thick, bookaccent] coordinates {(0,0) (0.8,0.16) (1,0)};
-  \legend{{$t=0.25$},{$t=0.5$},{$t=0.8$}}
+\noindent
+\begin{tikzpicture}[baseline=(L.south)]
+\begin{axis}[name=L, width=7.8cm, height=5.6cm, axis lines=left, xmin=0,
+  xmax=1.02, ymin=0, ymax=0.3, xtick={0,0.25,0.5,0.8,1}, ytick={0,0.1,0.2},
+  xlabel={$s$}, title={$G(s,t)=\min(s,t)-st$}, clip=false]
+  \addplot[thick, bookaccent] coordinates {(0,0) (0.25,0.1875) (1,0)};
+  \node[bookaccent, above left, inner sep=2pt, font=\small]
+    at (axis cs:0.25,0.1875) {$t=0.25$};
+  \addplot[thick, bookpitfall] coordinates {(0,0) (0.5,0.25) (1,0)};
+  \node[bookpitfall, above, inner sep=3pt, font=\small]
+    at (axis cs:0.5,0.25) {$t=0.5$};
+  \addplot[thick, bookdef] coordinates {(0,0) (0.8,0.16) (1,0)};
+  \node[bookdef, above right, inner sep=2pt, font=\small]
+    at (axis cs:0.8,0.16) {$t=0.8$};
 \end{axis}
-\begin{axis}[at={(L.east)}, anchor=west, xshift=1cm, width=7.2cm,
-  height=5.4cm, axis lines=left, xmin=0, xmax=1.02, ymin=0, ymax=0.3,
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(R.south)]
+\begin{axis}[name=R, width=7.8cm,
+  height=5.6cm, axis lines=left, xmin=0, xmax=1.02, ymin=0, ymax=0.3,
   xtick={0,0.5,1}, ytick={0,0.1,0.2}, samples=100, domain=0:1,
   xlabel={$s$}, title={$u=\int_0^1G(\cdot,t)\,dt$ for $f=1$}]
   \addplot[thick, bookexample] {x*(1-x)/2};
@@ -518,8 +524,8 @@ $u(s)=\int_0^1G(s,t)f(t)
 \end{tikzpicture}
 \captionof{figure}{The Green's function of $-u''$ with $u(0)=u(1)=0$
 (\cref{integral-equations:ex:green}), plotted from the formulas. Left:
-$s\mapsto G(s,t)$ is the solution for a unit point load at $t$: linear on
-each side of $t$, with a kink of slope jump $-1$ there, and peak value
+$s\mapsto G(s,t)$ for $t=0.25$ (blue), $t=0.5$ (red) and $t=0.8$ (green) is the
+solution for a unit point load at $t$: linear on each side of $t$, with a kink of slope jump $-1$ there, and peak value
 $t(1-t)$. Right: superposing these responses with the constant load $f=1$
 gives $u(s)=\int_0^1G(s,t)\,dt=\frac{s(1-s)}2$, which satisfies $-u''=1$.}
 \label{integral-equations:fig:green}
@@ -601,7 +607,8 @@ The functions $h\in\Cont^2[a,b]$ with $h(a)=h(b)=0$ are dense in $L^2[a,b]$.
 
 \begin{proof}
 \emph{Step 1: reduction to continuous functions vanishing at the
-endpoints.} Continuous functions are dense in $L^2[a,b]$ (\measurebook{}, Chapter~12). For continuous $g$ and $0<\delta<\frac{b-a}2$, let
+endpoints.} Continuous functions are dense in $L^2[a,b]$
+(\cref{inner-products:ex:spaces}). For continuous $g$ and $0<\delta<\frac{b-a}2$, let
 $\chi_\delta$ be the piecewise linear function equal to $0$ at $a$ and
 $b$ and to $1$ on $[a+\delta,b-\delta]$. The functions $g$ and
 $g\chi_\delta$ differ only on two intervals of length $\delta$, where
@@ -611,7 +618,7 @@ continuous and vanishes at $a$ and $b$.
 
 \emph{Step 2: approximation by polynomials.} Let $g$ be continuous with
 $g(a)=g(b)=0$ and $\eps>0$. The Weierstrass theorem (\topobook{},
-Chapter~22) gives a polynomial $P$ with $\norm{g-P}_\infty<\eps$; in
+Corollary~22.21~(i)), applied to the real and imaginary parts of $g$, gives a polynomial $P$ with $\norm{g-P}_\infty<\eps$; in
 particular $\abs{P(a)}<\eps$ and $\abs{P(b)}<\eps$. Let $\ell$ be the
 affine function with $\ell(a)=P(a)$, $\ell(b)=P(b)$; each of its values is a
 convex combination of $P(a)$ and $P(b)$, so $\norm\ell_\infty<\eps$. Then
@@ -740,10 +747,14 @@ $c\ne0$ gives $\omega=n\in\N$.
 The theorem shows that these sines form an
 orthonormal basis of $L^2[0,\pi]$, without Fejér's theorem. Other boundary
 conditions give other bases: the Neumann conditions $u'(0)=u'(\pi)=0$ give the
-cosines (\cref{integral-equations:exr:neumann}); Legendre polynomials are the
-eigenfunctions of the singular Sturm--Liouville operator
-$-((1-x^2)u')'$ on $[-1,1]$ (a classical fact, which this theorem does not
-cover).
+cosines (\cref{integral-equations:exr:neumann}).
+
+Here is an operator that the theorem does not cover. The Legendre polynomial
+$P_n$ of \cref{inner-products:ex:legendre} satisfies $-((1-x^2)P_n')'=n(n+1)P_n$
+on $[-1,1]$ (quoted: P.~G.~Ciarlet, \emph{Linear and Nonlinear Functional
+Analysis with Applications}, Problem~4.8-2); for instance $P_1=x$ gives
+$-(1-x^2)'=2x$. This operator is \emph{singular}: $p(x)=1-x^2$ vanishes at the
+endpoints.
 \end{example}
 
 \begin{example*}[The Green's function as a series]
@@ -776,8 +787,9 @@ The theorem holds also for the general separated boundary conditions
 with real coefficients, $(\alpha_1,\alpha_2)\ne(0,0)$ and
 $(\beta_1,\beta_2)\ne(0,0)$. The proof is the same, with $\varphi$ and $\psi$
 adapted to these conditions, once one shows that $L+c$ is positive for large
-$c$ (we do not need this case; see Jacob \& Evans, Chapter~18. Bowers \&
-Kalton, Theorem~7.41, treat the Dirichlet case with $p=1$).
+$c$. We do not need this case; see Jacob \& Evans, Proposition~18.2 (a lower
+bound for $\inner{Lu}u$) and Theorem~18.10 (the orthonormal basis, when $0$ is
+not an eigenvalue). Bowers \& Kalton, Theorem~7.41, treat the Dirichlet case with $p=1$.
 
 \paragraph{Solving $Lu-\mu u=f$ by eigenfunction expansion.}
 \label{integral-equations:par:expansion}
@@ -855,7 +867,7 @@ extends to functions of several variables. Let
 \]
 with $\inner uv_{H^1_0}=\int_a^bu'\overline{v'}$. (An absolutely
 continuous function is differentiable almost everywhere and is the
-integral of its derivative, \measurebook{}, Chapter~10; every
+integral of its derivative, \measurebook{}, Theorem~10.31; every
 $\Cont^1$ function is absolutely continuous, and so is every continuous
 piecewise $\Cont^1$ function, such as $s\mapsto G(s,t)$.)
 
@@ -867,7 +879,7 @@ $L_0=\{g\in L^2[a,b]:\int_a^bg=0\}$; so $H^1_0(a,b)$ is a Hilbert space.
 
 \begin{proof}
 An absolutely continuous $u$ with $u(a)=0$ satisfies $u(t)=\int_a^tu'$
-for all $t$ (\measurebook{}, Chapter~10). There are two consequences. The
+for all $t$ (\measurebook{}, Theorem~10.31). There are two consequences. The
 condition $u(b)=0$ means $\int_a^bu'=0$, that is $u'\in L_0$; and
 $u'=0$ almost everywhere forces $u=0$. So
 $\inner uu_{H^1_0}=\norm{u'}_2^2$ vanishes only for $u=0$: the form is
@@ -875,7 +887,8 @@ an inner product, and $u\mapsto u'$ is a linear isometry of $H^1_0$ into
 $L_0$.
 
 It is onto: for $g\in L_0$ the function $u(t)=\int_a^tg$ is
-absolutely continuous with $u'=g$ almost everywhere (\measurebook{}, Chapter~10), $u(a)=0$ and $u(b)=\int_a^bg=0$; so $u\in H^1_0$.
+absolutely continuous with $u'=g$ almost everywhere (\measurebook{},
+Theorem~10.31), $u(a)=0$ and $u(b)=\int_a^bg=0$; so $u\in H^1_0$.
 Finally $L_0=\{\ind\}^\perp$ is a closed subspace of $L^2[a,b]$, hence
 complete; therefore $H^1_0$, isometric to $L_0$, is complete.
 \end{proof}
@@ -910,14 +923,60 @@ second inequality the two norms are equivalent:
   \le\bigl((b-a)^2+1\bigr)\norm{u'}_2^2 .
 \]
 
+\bookroom{8\baselineskip}
 \begin{pitfall}[The boundary condition is essential]
 The inequality bounds a function by its derivative. It fails without a
 boundary condition: the constant function $\ind$ has derivative $0$ and
 $\norm\ind_2=(b-a)^{1/2}\ne0$. In the proof, $u(a)=0$ is what allows
-writing $u(s)=\int_a^su'$. (Only $u(a)=0$ was used. The constants are not
-optimal: for $u\in H^1_0(a,b)$ the best constant in the second inequality is
-$\frac{b-a}\pi$, a classical fact that we do not need.)
+writing $u(s)=\int_a^su'$. Only $u(a)=0$ was used.
 \end{pitfall}
+
+The constant $b-a$ of the second inequality is not the best one. The sine basis
+of \cref{integral-equations:ex:sine}, moved to $[a,b]$, gives the best constant.
+
+\begin{proposition}[The best constant in the Poincaré inequality]
+\label{integral-equations:prop:poincare-constant}
+For $u\in H^1_0(a,b)$, $\norm u_2\le\frac{b-a}\pi\norm{u'}_2$, with equality for
+$u(s)=\sin\bigl(\frac{\pi(s-a)}{b-a}\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Let $\ell=b-a$ and $\omega_n=\frac{n\pi}\ell$ for $n\ge1$. The functions
+\[
+  e_n(s)=\sqrt{\tfrac2\ell}\,\sin(\omega_n(s-a)),\qquad
+  c_n(s)=\sqrt{\tfrac2\ell}\,\cos(\omega_n(s-a))
+\]
+satisfy $e_n'=\omega_nc_n$ and $c_n'=-\omega_ne_n$, and $(e_n)$ is an
+orthonormal basis of $L^2[a,b]$ (\cref{integral-equations:ex:sine}, after the
+change of variable $x=\pi(s-a)/\ell$).
+
+\emph{Step 1: coefficients of the derivative.} Let $u\in H^1_0(a,b)$.
+Integrating by parts (\measurebook{}, Exercise~10.6), with $u(a)=u(b)=0$,
+\[
+  \inner{u'}{c_n}=-\int_a^bu\,c_n'=\omega_n\inner u{e_n} .
+\]
+For $u=e_m$ this reads $\omega_m\inner{c_m}{c_n}=\omega_n\inner{e_m}{e_n}$; hence
+$(c_n)$ is an orthonormal family.
+
+\emph{Step 2: the inequality.} As $\omega_n\ge\omega_1=\frac\pi\ell$, Parseval's
+identity for $u$ and Bessel's inequality for $u'$ give
+\[
+  \frac{\pi^2}{\ell^2}\norm u_2^2
+  =\sum_n\omega_1^2\abs{\inner u{e_n}}^2
+  \le\sum_n\omega_n^2\abs{\inner u{e_n}}^2
+  =\sum_n\abs{\inner{u'}{c_n}}^2\le\norm{u'}_2^2 .
+\]
+
+\emph{Step 3: equality.} For $u=e_1$, $u'=\omega_1c_1$; so $\norm u_2=1$ and
+$\norm{u'}_2=\omega_1$, and there is equality. The function of the statement is a
+multiple of $e_1$.
+\end{proof}
+
+For example, on $[0,1]$ the function $u(s)=s(1-s)$ has
+$\norm u_2^2=\int_0^1s^2(1-s)^2\,ds=\frac1{30}$ and
+$\norm{u'}_2^2=\int_0^1(1-2s)^2\,ds=\frac13$; the quotient
+$\norm u_2/\norm{u'}_2=\frac1{\sqrt{10}}\approx0.316$ is just below
+$\frac1\pi\approx0.318$.
 
 Let $L$ be a Sturm--Liouville operator as in \cref{integral-equations:sec:green},
 with $p\in\Cont^1[a,b]$, $p>0$, and $q\in\Cont[a,b]$ real.
@@ -933,6 +992,7 @@ $u(a)=u(b)=0$. (In this section the letter $a$ denotes both the left endpoint an
 form $a(\cdot,\cdot)$; the form always appears with its two arguments.)
 Only one derivative of $u$ appears, and $f$ need only be in $L^2$.
 
+\bookroom{6\baselineskip}
 \begin{proposition}[Classical and weak solutions]
 \label{integral-equations:prop:classical-weak}
 Let $f\in\Cont[a,b]$. A classical solution of $Lu=f$, $u(a)=u(b)=0$ is a weak
@@ -943,7 +1003,7 @@ solution.
 \begin{proof}
 For $u\in\Cont^2$ with $u(a)=u(b)=0$ and $v\in
 H^1_0$, integration by parts (valid for $pu'\in\Cont^1$ and $v$ absolutely
-continuous, \measurebook{}, Chapter~10) gives
+continuous, \measurebook{}, Exercise~10.6) gives
 \[
   \int_a^b\bigl(-(pu')'\bigr)\overline v
   =\int_a^bpu'\overline{v'}-\bigl[pu'\overline v\bigr]_a^b
@@ -1034,9 +1094,9 @@ $\norm{u'}_2^2=\int_0^{1/2}(\frac38-s)^2\,ds+\frac12\cdot\frac1{64}
 $\frac{b-a}{\min p}\norm f_2=\frac1{\sqrt2}\approx0.707$.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[name=L, width=7.2cm, height=5.2cm, axis lines=left, xmin=0,
+\noindent
+\begin{tikzpicture}[baseline=(L.south)]
+\begin{axis}[name=L, width=7.6cm, height=5.4cm, axis lines=left, xmin=0,
   xmax=1.04, ymin=0, ymax=0.085, xtick={0,0.5,1},
   ytick={0,0.0625}, yticklabels={$0$,$\frac1{16}$},
   scaled y ticks=false, xlabel={$s$}, title={$u$}]
@@ -1044,8 +1104,10 @@ $\frac{b-a}{\min p}\norm f_2=\frac1{\sqrt2}\approx0.707$.
   \addplot[thick, bookaccent, domain=0.5:1, samples=2] {0.125*(1-x)};
   \draw[dashed, gray] (axis cs:0.5,0) -- (axis cs:0.5,0.0625);
 \end{axis}
-\begin{axis}[at={(L.east)}, anchor=west, xshift=1.3cm, width=7.2cm,
-  height=5.2cm, axis lines=left, xmin=0, xmax=1.04, ymin=-0.2, ymax=0.45,
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(R.south)]
+\begin{axis}[name=R, width=7.6cm,
+  height=5.4cm, axis lines=left, xmin=0, xmax=1.04, ymin=-0.2, ymax=0.45,
   xtick={0,0.5,1}, ytick={-0.125,0,0.375},
   yticklabels={$-\frac18$,$0$,$\frac38$},
   extra y ticks={0}, extra y tick labels={},
@@ -1090,13 +1152,19 @@ kernel is the Green's function of $L$.
 Minimising $\sum_i(y_i-f(x_i))^2+\lambda\int(f^{(m)})^2$ produces the
 \emph{smoothing splines} of statistics (Suzuki, Section~4.4, for $m=2$). This is
 kernel ridge regression with an energy as penalty, except that the polynomials
-of degree less than $m$, for which $f^{(m)}=0$, are not penalised. Up to a
-constant factor, the Matérn
-kernels of Gaussian process regression are Green's functions of powers,
-possibly fractional, of $\kappa^2-\Delta$ on $\R^d$.
+of degree less than $m$, for which $f^{(m)}=0$, are not penalised.
 
-\emph{Physics-informed} networks learn
+Up to a constant factor, the Matérn kernel with parameter $\nu$ of Gaussian
+process regression is the Green's function of the power
+$(\kappa^2-\Delta)^{\nu+d/2}$, possibly fractional, on $\R^d$, $\kappa>0$: its
+spectral density is a multiple of $(\kappa^2+\norm\omega^2)^{-(\nu+d/2)}$
+(Rasmussen and Williams, equation~(4.15); F.~Lindgren, H.~Rue and J.~Lindström,
+\emph{J.\ R.\ Stat.\ Soc.\ Ser.\ B}~73, 2011).
+
+\emph{Physics-informed} networks (M.~Raissi, P.~Perdikaris and
+G.~E.~Karniadakis, \emph{J.\ Comput.\ Phys.}~378, 2019) learn
 solutions of $Lu=f$ by penalising the residual $Lu-f$. \emph{Neural operators}
+(N.~Kovachki et al., \emph{J.\ Mach.\ Learn.\ Res.}~24, 2023)
 learn the solution map $f\mapsto u$; when the equation is linear, this map is
 the integral operator whose kernel is the Green's function. Their
 integral layers mirror the representation $u=\int Gf$ of this chapter.
@@ -1115,7 +1183,8 @@ inverts the differential operator by an integral operator with a continuous
 kernel.
 
 \textbf{Jacob \& Evans.} Their Chapter~15 (some integral operators) and
-Chapter~18 (regular Sturm--Liouville problems), with Chapters~19--20 for the
+Chapter~18 (regular Sturm--Liouville problems; the orthonormal basis of
+eigenfunctions is their Theorem~18.10), with Chapters~19--20 for the
 Sobolev space approach.
 \end{sources}
 
