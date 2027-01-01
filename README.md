@@ -47,9 +47,6 @@ their results instead of proving them again:
 - [*Measure theory*](https://github.com/CL-BZH/measure-theory): the
   Lebesgue integral and the spaces $L^p$.
 
-**Status.** All chapters, the solutions and both reading guides are
-complete (*drafted* in the table below). The text may still be revised.
-
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/functional-analysis/releases/download/latest/Functional_Analysis.pdf)
@@ -66,32 +63,32 @@ sections of the kernel books.
 A dash means that the textbook does not treat the topic; (\*) marks
 sections that Sasane flags as optional.
 
-| | Chapter | Status | Sasane | Bowers & Kalton | Jacob & Evans | Other |
-|---|---|---|---|---|---|---|
-| | **Part I — Banach Spaces and Operators** | | | | | |
-| 1 | Normed and Banach Spaces | drafted | 1.1–1.5 | 1, 2.1–2.3 | 2, 3 | — |
-| 2 | Bounded Linear Operators | drafted | 2.1–2.4 | 1 | 4 | — |
-| 3 | The Hahn–Banach Theorems and Duality | drafted | 2.7 (\*) | 3.1–3.8 | 5 | — |
-| 4 | Consequences of Completeness | drafted | 2.5 (\*) | 4.1–4.4 | 6 | — |
-| 5 | Weak Topologies and Convexity | drafted | — | 5.1–5.8 | 12, 13 | — |
-| | **Part II — Hilbert Spaces** | | | | | |
-| 6 | Inner Products and Orthogonal Projections | drafted | 4.1–4.3, 4.5 | 7.1 | 8 | — |
-| 7 | Orthonormal Bases and Fourier Series | drafted | 4.4 | 7.1 | 8 | — |
-| 8 | Operators on Hilbert Spaces | drafted | 4.6–4.7 | 7.2 | 8 | — |
-| 9 | Reproducing Kernel Hilbert Spaces | drafted | — | — | — | Suzuki 1, 3.1, 4.1–4.3, 4.5; Schölkopf & Smola 2, 4.1–4.2, 7 |
-| | **Part III — Spectral Theory** | | | | | |
-| 10 | Spectrum and Banach Algebras | drafted | 2.6 | 8.1–8.3 | 10 | — |
-| 11 | Compact Operators and Fredholm Theory | drafted | 5.1–5.3 | 6.1–6.2, 8 (Fredholm alternative) | 7 | — |
-| 12 | The Spectral Theorem for Compact Self-adjoint Operators | drafted | 5.4 (\*) | 7.3 | 8, 11 | Suzuki 3.3, 4.2, 6.4 |
-| 13 | Integral and Differential Equations | drafted | — | 7.4 | 15, 18 | — |
-| | **Part IV — Calculus and Optimisation** | | | | | |
-| 14 | Differentiation in Normed Spaces | drafted | 3.1 | — | — | MA305 1 |
-| 15 | Optimisation in Function Spaces | drafted | 3.2–3.4 | 5.6 (Mazur) | — | MA305 2; Schölkopf & Smola 6 |
-| 16 | Optimal Control | drafted | — | — | — | MA305 3–5 |
-| | **Part V — Towards Distributions** | | | | | |
-| 17 | A First Look at Distributions | drafted | 6.1–6.5 | — | 22–25 | — |
-| | **Appendix** | | | | | |
-| A | Results Used from Topology and Measure Theory | drafted | Lebesgue integral appendix | Appendices A–B | Appendices I–III | — |
+| | Chapter | Sasane | Bowers & Kalton | Jacob & Evans | Other |
+|---|---|---|---|---|---|
+| | **Part I — Banach Spaces and Operators** | | | | |
+| 1 | Normed and Banach Spaces | 1.1–1.5 | 1, 2.1–2.3 | 2, 3 | — |
+| 2 | Bounded Linear Operators | 2.1–2.4 | 1 | 4 | — |
+| 3 | The Hahn–Banach Theorems and Duality | 2.7 (\*) | 3.1–3.8 | 5 | — |
+| 4 | Consequences of Completeness | 2.5 (\*) | 4.1–4.4 | 6 | — |
+| 5 | Weak Topologies and Convexity | — | 5.1–5.8 | 12, 13 | — |
+| | **Part II — Hilbert Spaces** | | | | |
+| 6 | Inner Products and Orthogonal Projections | 4.1–4.3, 4.5 | 7.1 | 8 | — |
+| 7 | Orthonormal Bases and Fourier Series | 4.4 | 7.1 | 8 | — |
+| 8 | Operators on Hilbert Spaces | 4.6–4.7 | 7.2 | 8 | — |
+| 9 | Reproducing Kernel Hilbert Spaces | — | — | — | Suzuki 1, 3.1, 4.1–4.3, 4.5; Schölkopf & Smola 2, 4.1–4.2, 7 |
+| | **Part III — Spectral Theory** | | | | |
+| 10 | Spectrum and Banach Algebras | 2.6 | 8.1–8.3 | 10 | — |
+| 11 | Compact Operators and Fredholm Theory | 5.1–5.3 | 6.1–6.2, 8 (Fredholm alternative) | 7 | — |
+| 12 | The Spectral Theorem for Compact Self-adjoint Operators | 5.4 (\*) | 7.3 | 8, 11 | Suzuki 3.3, 4.2, 6.4 |
+| 13 | Integral and Differential Equations | — | 7.4 | 15, 18 | — |
+| | **Part IV — Calculus and Optimisation** | | | | |
+| 14 | Differentiation in Normed Spaces | 3.1 | — | — | MA305 1 |
+| 15 | Optimisation in Function Spaces | 3.2–3.4 | 5.6 (Mazur) | — | MA305 2; Schölkopf & Smola 6 |
+| 16 | Optimal Control | — | — | — | MA305 3–5 |
+| | **Part V — Towards Distributions** | | | | |
+| 17 | A First Look at Distributions | 6.1–6.5 | — | 22–25 | — |
+| | **Appendix** | | | | |
+| A | Results Used from Topology and Measure Theory | Lebesgue integral appendix | Appendices A–B | Appendices I–III | — |
 
 ## What each chapter contains
 
@@ -162,7 +159,7 @@ sections that Sasane flags as optional.
 ```
 book/
   main.tex            the book
-  chapters.tex        one \include per chapter (generated)
+  chapters.tex        one \include per chapter
   chapters/           one file per chapter
   solutions.tex       the solutions volume
   solutions/          one file of solutions per chapter
@@ -170,9 +167,7 @@ book/
   essentials/         one file of Essentials per chapter
 guides/               the reading guides (see guides/README.md)
 tex/                  packages and macros shared by all documents
-tools/
-  make_placeholders.py  the plan of the book; writes the files of the
-                        chapters that are not written yet
+tools/                the scripts that compute the data of figures
 STYLE.md              conventions
 ```
 

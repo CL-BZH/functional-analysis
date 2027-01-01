@@ -12,10 +12,10 @@ does not explain the theory again (that is the job of the book in
 4. **Exercises** — each exercise restated in our own words and referred to
    by its number in the textbook.
 
-| Guide | Textbook | Exercises | Status |
-| --- | --- | --- | --- |
-| `sasane/` | Sasane, *A Friendly Approach to Functional Analysis*, World Scientific, 2017 | Sasane solves all his exercises at the end of his book; the guide lists every exercise, says what it asks and where the material is in the book, and points to his solutions | Chapters 1–6, drafted |
-| `bowers-kalton/` | Bowers & Kalton, *An Introductory Course in Functional Analysis*, Springer, 2014 | Bowers and Kalton give hints only; the guide solves every exercise in full | Chapters 1–8, drafted |
+| Guide | Textbook | Exercises |
+| --- | --- | --- |
+| `sasane/` | Sasane, *A Friendly Approach to Functional Analysis*, World Scientific, 2017 | Sasane solves all his exercises at the end of his book; the guide lists every exercise, says what it asks and where the material is in the book, and points to his solutions |
+| `bowers-kalton/` | Bowers & Kalton, *An Introductory Course in Functional Analysis*, Springer, 2014 | Bowers and Kalton give hints only; the guide solves every exercise in full |
 
 A guide reads the chapter and result numbers of the book from
 `book/main.aux`; its Makefile builds the book first.
