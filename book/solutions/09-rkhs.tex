@@ -3,111 +3,230 @@
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:not-rkhs}
+\emph{Evaluation is not continuous.}
 For $n\ge2$, let $f_n$ be the continuous tent function equal to $1$ at
 $\frac12$, to $0$
-outside $(\frac12-\frac1n,\frac12+\frac1n)$, and linear in between. Then
-$f_n(\frac12)=1$ while $\norm{f_n}_2^2\le\frac2n\to0$, because
-$0\le f_n\le1$ and $f_n$ vanishes outside an interval of length $\frac2n$. So
-evaluation at
-$\frac12$ is not bounded for the $L^2$ norm on $\Cont[0,1]$. If an RKHS on
-$[0,1]$ with the $L^2$ norm contained $\Cont[0,1]$, the restriction of the
-continuous evaluation at $\frac12$ to $\Cont[0,1]$ would be continuous.
+outside $(\frac12-\frac1n,\frac12+\frac1n)$, and linear in between:
+\[
+  f_n(x)=\max\bigl(0,1-n\abs{x-\tfrac12}\bigr) .
+\]
+Then $0\le f_n\le1$, and $f_n$ vanishes outside an interval of length
+$\frac2n$; hence $\norm{f_n}_2^2=\int_0^1f_n^2\le\frac2n\to0$. But
+$f_n(\frac12)=1$ for all $n$. If $f\mapsto f(\frac12)$ were continuous for the
+$L^2$ norm, $f_n\to0$ would give $f_n(\frac12)\to0$. So this functional is not
+continuous on $\Cont[0,1]$.
+
+\emph{Consequence for an RKHS.}
+Suppose that an RKHS $H$ on
+$[0,1]$ has the $L^2$ norm and contains $\Cont[0,1]$. Evaluation at $\frac12$ is
+continuous on $H$; therefore its restriction to the subspace $\Cont[0,1]$ is
+continuous for the same norm, which contradicts the first part. There is no such
+RKHS.
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:uniform}
+\emph{The bound.}
 The number $C=\sup_x\sqrt{k(x,x)}$ is finite, because $x\mapsto k(x,x)$ is
-continuous on the compact space $E$. Each $k_x=k(x,\cdot)$ is continuous, so
-every $f\in H_0=
-\spn\{k_x\}$ is continuous. For $f\in H_k$,
-$\abs{f(x)}=\abs{\inner f{k_x}}\le\norm f\sqrt{k(x,x)}\le C\norm f$, so
-$\norm f_\infty\le C\norm f_{H_k}$. If $f_n\in H_0$ and $f_n\to f$ in $H_k$
-(possible as $H_0$ is dense), then $\norm{f_n-f}_\infty\le C\norm{f_n-f}\to0$,
-so $f$ is a uniform limit of continuous functions, hence continuous. The
-inclusion $H_k\to\Cont(E)$ is then linear with norm at most $C$.
+continuous on the compact space $E$. Let $f\in H_k$. By the reproducing property
+and the Cauchy--Schwarz inequality,
+\[
+  \abs{f(x)}=\abs{\inner f{k_x}}\le\norm f\,\norm{k_x}=\norm f\sqrt{k(x,x)}
+  \le C\norm f_{H_k}\qquad\text{for all }x\in E .
+\]
+Therefore $\norm f_\infty\le C\norm f_{H_k}$.
+
+\emph{Every $f\in H_k$ is continuous.} Each function $k_x=k(x,\cdot)$ is
+continuous, because $k$ is continuous on $E\times E$. So every function of
+$H_0=\spn\{k_x:x\in E\}$ is continuous.
+
+Let $f\in H_k$. As $H_0$ is dense in $H_k$ (Moore--Aronszajn theorem), there are
+$f_n\in H_0$ with $f_n\to f$ in $H_k$. By the bound, applied to $f_n-f$,
+\[
+  \norm{f_n-f}_\infty\le C\norm{f_n-f}_{H_k}\to0 .
+\]
+So $f$ is a uniform limit of continuous functions; hence $f$ is continuous.
+
+\emph{The inclusion.} We have shown that $H_k\subseteq\Cont(E)$. The
+inclusion $H_k\to\Cont(E)$ is linear and, by the bound, its norm is at most $C$.
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:ridge}
+\emph{The predictor of the theorem.}
 Write $\mathbf x=(x_1,\dots,x_n)$; in products of matrices the letter stands
-for the column of $\mathbf x$. Then $K=\mathbf x\mathbf x^\top$ and
-$\kappa(x)=x\mathbf x$, so
-$f(x)=x\,\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda I)^{-1}y$. From
-$\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda I)=(\mathbf x^\top\mathbf x+
-\lambda)\mathbf x^\top$ we get $\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda
-I)^{-1}=(\mathbf x^\top\mathbf x+\lambda)^{-1}\mathbf x^\top$, so
+for the column of $\mathbf x$. The Gram matrix has the entries $x_ix_j$, so
+$K=\mathbf x\mathbf x^\top$; and $\kappa(x)=(x_ix)_i=x\,\mathbf x$. Hence, by
+Theorem~\ref*{book-rkhs:thm:krr},
+\[
+  f(x)=\kappa(x)^\top(K+\lambda I)^{-1}y
+  =x\,\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda I)^{-1}y .
+\]
+
+\emph{A smaller inverse.} The number $\mathbf x^\top\mathbf x=\sum_ix_i^2$
+satisfies
+\[
+  \mathbf x^\top(\mathbf x\mathbf x^\top+\lambda I)
+  =(\mathbf x^\top\mathbf x)\,\mathbf x^\top+\lambda\mathbf x^\top
+  =(\mathbf x^\top\mathbf x+\lambda)\,\mathbf x^\top .
+\]
+Multiplying on the right by $(\mathbf x\mathbf x^\top+\lambda I)^{-1}$ and
+dividing by the positive number $\mathbf x^\top\mathbf x+\lambda$, we get
+$\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda
+I)^{-1}=(\mathbf x^\top\mathbf x+\lambda)^{-1}\mathbf x^\top$. Therefore
 \[
   f(x)=\frac{\mathbf x^\top y}{\mathbf x^\top\mathbf x+\lambda}\,x
   =\frac{\sum_ix_iy_i}{\sum_ix_i^2+\lambda}\,x .
 \]
-This is the minimiser of $\sum_i(y_i-wx_i)^2+\lambda w^2$ over $w\in\R$
-(differentiate in $w$), as it must be: the RKHS of $k(x,y)=xy$ consists of the
-functions $wx$ with norm $\abs w$.
+
+\emph{Ridge regression through the origin.} The ridge regression line $wx$
+minimises $\sum_i(y_i-wx_i)^2+\lambda w^2$ over $w\in\R$. This convex function
+of $w$ has its minimum where its derivative vanishes:
+\[
+  -2\sum_ix_i(y_i-wx_i)+2\lambda w=0,\qquad\text{that is}\qquad
+  w=\frac{\sum_ix_iy_i}{\sum_ix_i^2+\lambda} .
+\]
+The two lines are the same, as they must be: the RKHS of $k(x,y)=xy$ consists of
+the functions $x\mapsto wx$ with norm $\abs w$
+(Example~\ref*{book-rkhs:ex:small}~(a)).
+
+\emph{With numbers.} For the data $(1,1)$, $(2,3)$ and $\lambda=2$,
+$\sum_ix_iy_i=1+6=7$ and $\sum_ix_i^2+\lambda=5+2=7$: the predictor is $f(x)=x$.
+Without the penalty the slope would be $\frac75$.
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:schur}
-With the Frobenius inner product $\inner PQ=\operatorname{tr}(P^\top Q)$,
+\emph{$A\circ B$ is a Gram matrix.}
+With the Frobenius inner product $\inner PQ_F=\operatorname{tr}(P^\top Q)$, and
+since $a_i^\top a_j$ is a number,
 \[
-  \inner{a_ib_i^\top}{a_jb_j^\top}=\operatorname{tr}(b_ia_i^\top a_jb_j^\top)
+  \inner{a_ib_i^\top}{a_jb_j^\top}_F=\operatorname{tr}(b_ia_i^\top a_jb_j^\top)
   =(a_i^\top a_j)\operatorname{tr}(b_ib_j^\top)=(a_i^\top a_j)(b_i^\top b_j)
-  =(A\circ B)_{ij},
+  =(A\circ B)_{ij} .
 \]
-so $A\circ B$ is a Gram matrix, hence positive semidefinite (the computation
+For the trace we used $\operatorname{tr}(b_ib_j^\top)=\operatorname{tr}(b_j^\top
+b_i)=b_i^\top b_j$.
+So $A\circ B$ is a Gram matrix, hence positive semidefinite (the computation
 of Proposition~\ref*{book-rkhs:prop:feature}).
 
-Let $k_1$, $k_2$ be positive definite kernels and $x_1,\dots,x_n$ points. Their
+\emph{The product of two kernels.} Let $k_1$, $k_2$ be positive
+definite kernels and $x_1,\dots,x_n$ points. Their
 matrices $[k_1(x_i,x_j)]$ and $[k_2(x_i,x_j)]$ are positive semidefinite, hence
 Gram matrices of vectors $a_i$ and $b_i$, as recalled in the exercise; so their
 entrywise product is positive semidefinite, and the kernel $k_1k_2$ is positive
 definite.
 
-By induction, $(x^\top y)^m$ is positive definite
-for every $m\ge0$ (for $m=0$ it is the constant kernel $1$); so is $\exp(2\gamma
-x^\top y)=\sum_m\frac{(2\gamma)^m}{m!}(x^\top
-y)^m$ as a pointwise limit of combinations with coefficients $\ge0$, and so is
-$e^{-\gamma\norm x^2}e^{2\gamma x^\top y}e^{-\gamma\norm y^2}=e^{-\gamma
-\norm{x-y}^2}$ (Proposition~\ref*{book-rkhs:prop:closure}~(iv)).
+\emph{The Gaussian kernel.} The linear kernel $x^\top y$ is positive definite.
+Therefore, by induction on $m$, the kernel $(x^\top y)^m$ is positive definite
+for every $m\ge0$ (for $m=0$ it is the constant kernel $1$).
+
+For $\gamma>0$ the function
+\[
+  \exp(2\gamma x^\top y)=\sum_{m=0}^\infty\frac{(2\gamma)^m}{m!}(x^\top y)^m
+\]
+is the pointwise limit of its partial sums, which are combinations of positive
+definite kernels with non-negative coefficients; so it is a positive definite
+kernel (Proposition~\ref*{book-rkhs:prop:closure}~(i) and~(ii)).
+
+Finally $\norm{x-y}^2=\norm x^2-2x^\top y+\norm y^2$, so
+\[
+  e^{-\gamma\norm{x-y}^2}
+  =e^{-\gamma\norm x^2}\,e^{2\gamma x^\top y}\,e^{-\gamma\norm y^2} .
+\]
+This has the form $f(x)k(x,y)f(y)$ with $f(x)=e^{-\gamma\norm x^2}$; therefore,
+by Proposition~\ref*{book-rkhs:prop:closure}~(iv), it is a positive definite
+kernel.
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:rff}
-For $\omega\sim N(0,\sigma^{-2}I_d)$ the coordinates $\omega_j$ are
-independent $N(0,\sigma^{-2})$, so
-$\mathbb Ee^{i\omega^\top z}=\prod_j\mathbb Ee^{iz_j\omega_j}$ (\measurebook{},
+\emph{The characteristic function of $\omega$.}
+For $\omega\sim N(0,\sigma^{-2}I_d)$ the coordinates $\omega_1,\dots,\omega_d$
+are independent, each with the law $N(0,\sigma^{-2})$. The expectation of a
+product of independent bounded factors is the product of the expectations
+(\measurebook{},
 Theorem~14.21~(i), applied to real and imaginary parts and by
-induction on $d$), and $\mathbb Ee^{iz_j\omega_j}=e^{-z_j^2/2\sigma^2}$, the
-characteristic function of $N(0,\sigma^{-2})$ at $z_j$ (\measurebook{},
-Proposition~14.32). So
-$\mathbb E e^{i\omega^\top z}=e^{-\norm z^2/2\sigma^2}$, which is real; so
-$\mathbb E\cos(\omega^\top z)=\operatorname{Re}\mathbb Ee^{i\omega^\top z}=
-e^{-\norm z^2/2\sigma^2}$. Next,
-$2\cos(u+b)\cos(v+b)=\cos(u-v)+\cos(u+v+2b)$, and for $b$ uniform on
-$[0,2\pi]$, independent of $\omega$, $\mathbb E\cos(u+v+2b)=0$ for every fixed
-$u,v$. With $u=\omega^\top x$, $v=\omega^\top y$, conditioning on $\omega$
-gives $\mathbb E[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)]=\mathbb E
-\cos(\omega^\top(x-y))=e^{-\norm{x-y}^2/2\sigma^2}$.
+induction on $d$). Hence
+\[
+  \mathbb Ee^{i\omega^\top z}=\mathbb E\prod_{j=1}^de^{iz_j\omega_j}
+  =\prod_{j=1}^d\mathbb Ee^{iz_j\omega_j} .
+\]
+The factor $j$ is the
+characteristic function of $N(0,\sigma^{-2})$ at $z_j$, which is
+$e^{-z_j^2/2\sigma^2}$ (\measurebook{},
+Proposition~14.32). Multiplying,
+\[
+  \mathbb E e^{i\omega^\top z}=\prod_{j=1}^de^{-z_j^2/2\sigma^2}
+  =e^{-\norm z^2/2\sigma^2} .
+\]
+Taking real parts,
+$\mathbb E\cos(\omega^\top z)=e^{-\norm z^2/2\sigma^2}$.
+
+\emph{The random phase.} The identity
+$2\cos u\cos v=\cos(u-v)+\cos(u+v)$, with $u=\omega^\top x+b$ and
+$v=\omega^\top y+b$, gives
+\[
+  2\cos(\omega^\top x+b)\cos(\omega^\top y+b)
+  =\cos\bigl(\omega^\top(x-y)\bigr)+\cos\bigl(\omega^\top(x+y)+2b\bigr) .
+\]
+For a fixed $\omega$, put $c=\omega^\top(x+y)$. The expectation over $b$ of the
+last term is
+\[
+  \frac1{2\pi}\int_0^{2\pi}\cos(c+2b)\,db
+  =\frac1{4\pi}\bigl(\sin(c+4\pi)-\sin c\bigr)=0 .
+\]
+As $b$ and $\omega$ are independent, Fubini's theorem allows us to take first
+the expectation over $b$ and then over $\omega$: the last term has the
+expectation $0$. Therefore, by the first part with $z=x-y$,
+\[
+  \mathbb E[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)]
+  =\mathbb E\cos\bigl(\omega^\top(x-y)\bigr)=e^{-\norm{x-y}^2/2\sigma^2} .
+\]
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:mmd}
-Let $m_P=\mathbb E_PX$, $M_P=\mathbb E_PXX^\top$, and similarly for $Q$. Both
+Let $X\sim P$ and $Y\sim Q$. Write $m_P=\mathbb E X$ for the mean and
+$M_P=\mathbb E[XX^\top]$ for the matrix of second moments of $P$, and
+$m_Q=\mathbb EY$, $M_Q=\mathbb E[YY^\top]$ for those of $Q$.
+
+\emph{Step 1: the MMD from a feature map.} Both
 kernels have the form $k(x,y)=\inner{\Phi(x)}{\Phi(y)}$ with a feature map
-$\Phi$ into some $\R^N$ whose entries are polynomials of degree at most $2$,
+$\Phi$ into some $\R^N$ (given in Steps 2 and 3) whose coordinates are
+polynomials of degree at most $2$,
 hence $P$- and $Q$-integrable. As $k$ is unbounded,
 Proposition~\ref*{book-rkhs:prop:mmd} does not apply as stated; we use the
-definition directly. By the description of $H_k$ through a feature map
-(Proposition~\ref*{book-rkhs:prop:feature-rkhs}), the functions with $\norm
-f_H\le1$ are the $f_w=\inner w{\Phi(\cdot)}$ with $\norm w\le1$. For these,
-$\mathbb E_Pf_w-\mathbb E_Qf_w=\inner w{\mathbb E\Phi(X)-\mathbb E\Phi(Y)}$,
-whose supremum over $\norm w\le1$ is $\norm{\mathbb E\Phi(X)-\mathbb
-E\Phi(Y)}$. So $\operatorname{MMD}(P,Q)=\norm{\mathbb E\Phi(X)-\mathbb
-E\Phi(Y)}$, with $X\sim P$, $Y\sim Q$.
-\begin{itemize}
-  \item Linear kernel, $\Phi(x)=x$: $\operatorname{MMD}(P,Q)=\norm{m_P-m_Q}$.
-        Two distributions with the same mean, such as $N(0,1)$ and
-        $N(0,4)$, have MMD zero.
-  \item $(1+x^\top y)^2=1+2x^\top y+(x^\top y)^2$, and $(x^\top y)^2=
-        \inner{xx^\top}{yy^\top}_F$; so $\Phi(x)=(1,\sqrt2x,xx^\top)$ and
-        \[
-          \operatorname{MMD}(P,Q)^2=2\norm{m_P-m_Q}^2+\norm{M_P-M_Q}_F^2 .
-        \]
-        It vanishes if and only if the means and the second moments agree. For
-        instance, on $\R$, $N(0,1)$ and $N(0,4)$ have $M_P=1$ and $M_Q=4$, and
-        $\operatorname{MMD}(P,Q)=3$.
-\end{itemize}
+definition directly.
+
+By Proposition~\ref*{book-rkhs:prop:feature-rkhs}, every $f\in H_k$ is
+$f_w=\inner w{\Phi(\cdot)}$ for a vector $w$ of norm $\norm w=\norm f_{H_k}$
+(the shortest one), and $\norm{f_w}_{H_k}\le\norm w$ for all $w$. So the
+functions with $\norm f_{H_k}\le1$ are the $f_w$ with $\norm w\le1$. For these,
+\[
+  \mathbb E_Pf_w-\mathbb E_Qf_w
+  =\inner w{\mathbb E\Phi(X)-\mathbb E\Phi(Y)} ,
+\]
+and the supremum over $\norm w\le1$ is the norm of the second vector. Therefore
+\[
+  \operatorname{MMD}(P,Q)=\norm{\mathbb E\Phi(X)-\mathbb E\Phi(Y)} .
+\]
+
+\emph{Step 2: the linear kernel.} Here $\Phi(x)=x$, so
+$\operatorname{MMD}(P,Q)=\norm{m_P-m_Q}$: the MMD vanishes if and only if the
+means agree.
+Two distributions with the same mean, such as $N(0,1)$ and
+$N(0,4)$, have MMD zero.
+
+\emph{Step 3: the kernel $(1+x^\top y)^2$.} We have
+\[
+  (1+x^\top y)^2=1+2x^\top y+(x^\top y)^2,\qquad
+  (x^\top y)^2=\sum_{i,j}x_iy_ix_jy_j=\sum_{i,j}(x_ix_j)(y_iy_j)
+  =\inner{xx^\top}{yy^\top}_F .
+\]
+So $\Phi(x)=(1,\sqrt2\,x,xx^\top)$ is a feature map into
+$\R\times\R^d\times\R^{d\times d}$, a space $\R^N$ with $N=1+d+d^2$. Its
+expectation under $P$ is $(1,\sqrt2\,m_P,M_P)$; therefore
+\[
+  \operatorname{MMD}(P,Q)^2=2\norm{m_P-m_Q}^2+\norm{M_P-M_Q}_F^2 .
+\]
+It vanishes if and only if the means and the second moments agree.
+
+\emph{With numbers.} On $\R$, $N(0,1)$ and $N(0,4)$ have the means $0$ and the
+second moments $1$ and $4$. So $\operatorname{MMD}(P,Q)^2=0+(1-4)^2=9$ and
+$\operatorname{MMD}(P,Q)=3$: this kernel separates the two distributions.
