@@ -675,6 +675,7 @@ $s_n\in\spn\{u_1,\dots,u_{n-1}\}$, so $x_n\in\spn\{u_1,\dots,u_n\}$. With the
 induction hypothesis, $\spn\{u_1,\dots,u_n\}=\spn\{x_1,\dots,x_n\}$.
 \end{proof}
 
+\bookroom{7\baselineskip}
 \begin{intuition}
 At step $n$, the sum $s_n=\sum_{k<n}\inner{x_n}{u_k}u_k$ is the part of $x_n$
 that lies in the span of the earlier vectors (it is the orthogonal
@@ -1108,9 +1109,10 @@ $\norm{P_Kx-P_Ky}=\frac25\sqrt5\approx0.89$
   \node[bookpitfall, font=\small] at (1.32,-0.22) {$P_Ky$};
 \end{tikzpicture}
 \captionof{figure}{The metric projection onto the closed unit disc $K$ (blue)
-moves $x=(\frac32,2)$ and $y=(2,0)$ (orange) along the dashed radii to $P_Kx$
-and $P_Ky$ (red). The red segment is shorter than the orange one: projecting
-does not increase distances (\cref{inner-products:cor:metric-projection}~(i)).}
+moves $x=(\frac32,2)$ and $y=(2,0)$ (orange) along the dashed segments, towards
+$0$, to $P_Kx$ and $P_Ky$ (red). The red segment is shorter than the orange one:
+projecting does not increase distances
+(\cref{inner-products:cor:metric-projection}~(i)).}
 \label{inner-products:fig:disc}
 \end{minipage}\medskip
 
@@ -1620,9 +1622,9 @@ orthogonal to $\mathbf 1$ (its entries add up to $0$) and to $t=(0,1,2)$
   ymin=0, ymax=3.4, xtick={0,1,2}, ytick={1,2,3}, xlabel={$t$}, ylabel={$s$},
   tick label style={font=\small}]
   \addplot[thick, bookaccent, domain=-0.15:2.35, samples=2] {2/3+x};
-  \addplot[thick, bookpitfall] coordinates {(0,1) (0,0.6667)};
-  \addplot[thick, bookpitfall] coordinates {(1,1) (1,1.6667)};
-  \addplot[thick, bookpitfall] coordinates {(2,3) (2,2.6667)};
+  \addplot[very thick, bookpitfall] coordinates {(0,1) (0,0.6667)};
+  \addplot[very thick, bookpitfall] coordinates {(1,1) (1,1.6667)};
+  \addplot[very thick, bookpitfall] coordinates {(2,3) (2,2.6667)};
   \addplot[only marks, mark=*, mark size=1.8pt, black]
     coordinates {(0,1) (1,1) (2,3)};
   \node[bookpitfall, font=\small, anchor=west] at (axis cs:1.02,1.25)
@@ -2268,9 +2270,8 @@ operators).
         point $p$ nearest to a given $x$, characterised by
         $\operatorname{Re}\inner{x-p}{k-p}\le0$ for all $k\in K$.
   \item $H=M\oplus M^\perp$ for every closed subspace $M$ of a Hilbert space
-        $H$; the non-zero orthogonal
-        projections are the projections of norm $1$, or equivalently the
-        symmetric ones.
+        $H$; a projection $P\ne0$ is orthogonal if and only if $\norm P=1$, if
+        and only if $P$ is symmetric.
   \item Least squares is projection; the normal equations use the Gram
         matrix; $A^+y$ is the least squares solution of minimal norm.
   \item Riesz--Fréchet: $\dual H\cong H$ (conjugate-linearly); Hilbert spaces
