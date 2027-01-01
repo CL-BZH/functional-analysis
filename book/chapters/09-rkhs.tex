@@ -780,9 +780,9 @@ Let $E=\R$.
 \caption{The functions $f=k_0+k_1$ (blue) and $g=k_0-k_1$ (orange) of
 \cref{rkhs:ex:small}~(c), for the Gaussian kernel with $\sigma=1$. The dashed
 lines are at the heights $\norm f\approx1.79$ (blue) and $\pm\norm
-g\approx\pm0.89$ (orange): a function of $H_k$ never exceeds its norm, because
-$k(x,x)=1$. The two bumps are close to each other, so they nearly cancel in
-$g$, and $g$ has the smaller norm.}
+g\approx\pm0.89$ (orange): the modulus of a function $h$ of $H_k$ never exceeds
+$\norm h$, because $k(x,x)=1$. The two bumps overlap, so they
+partly cancel in $g$, and $g$ has the smaller norm.}
 \label{rkhs:fig:bumps}
 \end{figure}
 
@@ -1048,11 +1048,11 @@ $P_Mf$. If $g\ne0$, the two steps give $J(P_Mf)<J(f)$, which contradicts
 minimality. Hence $g=0$ and $f=P_Mf\in M$.
 \end{proof}
 
-
 If $\Omega$ is only non-decreasing, the proof shows that $P_Mf$ is a minimiser
 whenever $f$ is one, so that some minimiser lies in $M$ if there is any. But a
-minimiser need not be in $M$: for a constant $\Omega$, adding to a minimiser a
-function $g\perp M$ changes no value $f(x_i)$, and gives another minimiser.
+minimiser need not be in $M$. Let $\Omega$ be constant and $M\ne H$, and take
+$g\perp M$ with $g\ne0$. Adding $g$ to a minimiser in $M$ changes no value
+$f(x_i)$, and gives a minimiser outside $M$.
 
 The theorem says where the minimisers are, not that there is one. Existence
 needs hypotheses on $L$ and $\Omega$.
@@ -1180,6 +1180,7 @@ $\alpha=(K+\lambda I)^{-1}y$, and
 $f(x)=\sum_i\alpha_ik(x_i,x)=\kappa(x)^\top\alpha$.
 \end{proof}
 
+\bookroom{6cm}
 \begin{example}[Kernel ridge regression with two points]
 \label{rkhs:ex:krr-two}
 Take $E=\R$, the kernel $k(x,y)=1+xy$, the data $(0,1)$ and $(1,2)$, and
@@ -1651,8 +1652,9 @@ a combination of averages of $k$ over pairs of points. This estimate of
 $\operatorname{MMD}(P,Q)^2$ is used for two-sample tests and as a training
 objective for generative models.
 
-\emph{The estimate is too large on average.} Let the
-$a_i$ be independent with law $P$. Of the $m^2$ pairs $(i,j)$ of the first sum,
+\emph{The estimate is, in general, too large on average.} Let the
+$a_i$ be independent with law $P$ and the $b_j$ independent with law $Q$. Of the
+$m^2$ pairs $(i,j)$ of the first sum,
 $m$ have $i=j$ and contribute $k(a_i,a_i)$, and $m^2-m$ have $i\ne j$ and
 contribute the value of $k$ at two independent points. As
 $\mathbb E\,k(X,\tilde X)=\norm{\mu_P}^2$, the first average has the expectation
@@ -1668,10 +1670,16 @@ $\mathbb E\,\mu_P(X)=\inner{\mu_P}{\mu_P}=\norm{\mu_P}^2$; therefore
   =\mathbb E\,k(X,X)-2\norm{\mu_P}^2+\norm{\mu_P}^2
   =\mathbb E\,k(X,X)-\norm{\mu_P}^2 .
 \]
-The second average has the same property. For the fair coin $P$ of
-\cref{rkhs:ex:mmd}~(a) and
-$m=2$, the expectation is $\frac12\cdot1+\frac12\cdot\frac12=\frac34$, instead
-of $\norm{\mu_P}^2=\frac12$.
+The second average has the same property, and the third one,
+$\frac1{mn}\sum_{i,j}k(a_i,b_j)$, has the expectation $\mathbb E\,k(X,Y)$ when
+the two samples are independent of each other. So the expectation of the
+estimate is at least $\operatorname{MMD}(P,Q)^2$.
+
+The expectation is equal to $\operatorname{MMD}(P,Q)^2$ when $P$ and $Q$ are
+point masses, and larger as soon as $\mathbb E\norm{k_X-\mu_P}^2>0$. For the
+fair coin $P$ of \cref{rkhs:ex:mmd}~(a) and $m=2$, the first average has the
+expectation $\frac12\cdot1+\frac12\cdot\frac12=\frac34$, instead of
+$\norm{\mu_P}^2=\frac12$.
 
 \emph{An unbiased estimate.} For $m,n\ge2$ and two samples independent of each
 other, one leaves out the pairs with $i=j$ in the first two sums:
@@ -1847,7 +1855,8 @@ kernel on $\R$ with $\sigma=1$, where $\omega_j\sim N(0,1)$.}
 $\sigma=1$, computed by \texttt{tools/random\_features.py}. Blue: the function
 $x\mapsto k(x,0)=e^{-x^2/2}$. Orange: its estimate $x\mapsto z(x)^\top z(0)$
 with one random draw of $D=10$ features (left) and of $D=1000$ features (right).
-The errors are of the order of $1/\sqrt D$.}
+The largest error on $[-4,4]$ is about $0.75$ on the left and $0.035$ on the
+right.}
 \label{rkhs:fig:rff}
 \end{figure}
 
@@ -1870,7 +1879,7 @@ Kernel methods and neural networks meet in two ways. A network with a
 random, frozen first layer and a trained linear last layer is a random
 feature model; with the usual scaling $1/\sqrt D$ of its $D$ features, the
 kernel of these features converges, as the width $D$ grows, to the expectation
-of the product of two features.
+of the product $\psi(x)\psi(y)$, where $\psi$ is one random feature.
 
 More strikingly, with a suitable scaling of the parameters,
 a very wide network $x\mapsto f(x;\theta)$ trained by gradient descent with a
