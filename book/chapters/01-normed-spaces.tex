@@ -207,8 +207,9 @@ for every $n$, and by (iii) these points tend to $(1-t)y+tz$; therefore
 $(1-t)y+tz\in\cl A$, and $\cl A$ is convex.
 
 Let $-A=A$ and $y\in\cl A$. Choose $y_n\in A$ with $y_n\to y$. Then $-y_n\in A$
-and $-y_n\to-y$; therefore $-y\in\cl A$. So $-\cl A\subset\cl A$, and applying
-this inclusion to $-y$ in place of $y$ gives $\cl A\subset-\cl A$.
+and $-y_n\to-y$; therefore $-y\in\cl A$. This shows that $-\cl A\subset\cl A$.
+Moreover $y=-(-y)$ is the opposite of an element of $\cl A$, that is
+$y\in-\cl A$; this shows that $\cl A\subset-\cl A$. Hence $-\cl A=\cl A$.
 \end{proof}
 
 \begin{intuition}
@@ -344,7 +345,7 @@ and $\norm\cdot_1$ the area between them
   \addplot[thick, bookaccent] {x};
   \addplot[thick, bookexample] {x^2};
   \addplot[very thick, bookpitfall] coordinates {(0.5,0.25) (0.5,0.5)};
-  \node[bookpitfall, right] at (axis cs:0.5,0.33) {$\frac14$};
+  \node[bookpitfall, above] at (axis cs:0.47,0.5) {$\frac14$};
   \node[bookaccent] at (axis cs:0.68,0.83) {$f$};
   \node[bookexample] at (axis cs:0.86,0.58) {$g$};
 \end{axis}
@@ -771,7 +772,6 @@ For $x=(1,\dots,1)$, $\norm x_1=n$, $\norm x_2=n^{1/2}$ and
 $\norm x_\infty=1$, so $\norm x_1=n^{1/2}\norm x_2$ and
 $\norm x_2=n^{1/2}\norm x_\infty$: the constants cannot be improved. With
 numbers, for $n=100$ the three norms of this $x$ are $100$, $10$ and $1$.
-
 \end{example}
 
 \figureintro{\Cref{normed-spaces:fig:balls} shows unit spheres of norms
@@ -1563,7 +1563,7 @@ smallest norm in the coset is $t^2-\frac12$
   xmin=0, xmax=1.12, ymin=-0.7, ymax=1.65, xtick={1},
   xticklabel style={below right}, ytick={-0.5,0,0.5,1},
   yticklabels={$-\frac12$,$0$,$\frac12$,$1$}, xlabel={$t$},
-  xlabel style={right}, domain=0:1, samples=61, clip=false]
+  xlabel style={right}, domain=0:1, samples=61, clip=false, axis on top]
   \addplot[draw=none, name path=U, forget plot] {0.5};
   \addplot[draw=none, name path=L, forget plot] {-0.5};
   \addplot[bookaccent!12, forget plot] fill between[of=U and L];
@@ -1584,6 +1584,7 @@ its graph just fits into the band $\abs v\le\frac12$ (light blue).}
 \end{keeptogether}
 \end{example}
 
+\bookroom{14\baselineskip}
 \begin{theorem}[Quotient spaces]
 \label{normed-spaces:thm:quotient}
 Let $M$ be a subspace of a normed space $X$.
