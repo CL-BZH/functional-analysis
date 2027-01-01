@@ -21,7 +21,7 @@ continuous and coercive on a reflexive space (\cref{ch:weak-topologies}).
 rates that depend on two constants, one for smoothness and one for strong
 convexity, exactly as in $\R^n$.
 
-This chapter puts these steps together and illustrates them with classical
+This chapter answers these questions and illustrates the answers with classical
 variational problems and with the optimisation of learning objectives.
 
 You will learn:
@@ -542,15 +542,25 @@ condition is needed, and the difficulty of
         global minimum, with the value $f(0)=1$.
 
         The sufficient condition of \cref{optimisation:thm:conditions} says
-        nothing here. The second derivative at $0$, computed as in (c) on
-        p.~\pageref{differentiation:ex:second}, is
-        $f''(0)(h,h)=\int_0^1e^0h(t)^2\,dt$. The functions $h_n(t)=t^n$
+        nothing here. To find the second derivative at $0$, write, for an
+        increment $k$ with $\norm k_\infty\le1$,
+        \[
+          f'(k)h-f'(0)h=\int_0^1\bigl(e^{k(t)}-1\bigr)h(t)\,dt
+          =\int_0^1k(t)h(t)\,dt+\int_0^1\bigl(e^{k(t)}-1-k(t)\bigr)h(t)\,dt .
+        \]
+        As $\abs{e^s-1-s}\le s^2$ for $\abs s\le1$, the last integral is at most
+        $\norm k_\infty^2\norm h_\infty$ in absolute value; so
+        $f''(0)(k,h)=\int_0^1k(t)h(t)\,dt$.
+
+        The functions $h_n(t)=t^n$
         have $\norm{h_n}_\infty=1$ and
         $f''(0)(h_n,h_n)=\int_0^1t^{2n}\,dt=\frac1{2n+1}\to0$: there is no
         $c>0$ with $f''(0)(h,h)\ge c\norm h_\infty^2$.
   \item \emph{Convex, not strictly: many minima.} The function
-        $f(u)=\max(0,\abs u-1)^2$ on $\R$ is convex and differentiable, and it is
-        $0$ at every point of $[-1,1]$: all these points are global minima.
+        $f(u)=\max(0,\abs u-1)^2$ on $\R$ is differentiable, with the derivative
+        $2(u+1)$ for $u<-1$, $0$ on $[-1,1]$ and $2(u-1)$ for $u>1$. This
+        derivative is increasing; hence $f$ is convex. As $f\ge0$ and $f=0$ on
+        $[-1,1]$, all the points of $[-1,1]$ are global minima.
 \end{enumerate}
 \end{example}
 
@@ -1478,7 +1488,7 @@ $F=\frac12\eta^2+\xi$ this never holds, since $F_\xi=1$.
 \bookroom{14cm}
 \begin{example*}[The cycloid against the straight line]
 \pagelabel{optimisation:ex:cycloid}
-In \cref{optimisation:ex:classical}~(b) let the end point be $(\pi,2)$, which
+In \cref{optimisation:ex:classical}~(b) let the endpoint be $(\pi,2)$, which
 the cycloid with $r=1$ reaches for $\theta=\pi$
 (\cref{optimisation:fig:brachistochrone}).
 
@@ -1760,9 +1770,10 @@ $2$, at $(1,1)$. The theorem gives candidates; which of them is a minimum
 must be decided separately. \Cref{optimisation:fig:lagrange} shows the
 circle, the level sets of $f$ and the two candidates.
 
-\emph{The proof on this example.} At $x_0=(-1,-1)$ the kernel of
-$g'(x_0)=-2h_1-2h_2$ consists of the multiples of $h=(1,-1)$, the direction of
-the tangent to the circle, and indeed $f'(x_0)h=1-1=0$.
+\emph{The proof on this example.} At the point $(-1,-1)$ the derivative of $g$
+is the functional $h\mapsto-2h_1-2h_2$. Its kernel consists of the multiples of
+$(1,-1)$, the direction of the tangent to the circle. The derivative of $f$ is
+the functional $h\mapsto h_1+h_2$; its value at $(1,-1)$ is indeed $1-1=0$.
 \end{example*}
 
 \medskip\noindent\begin{minipage}{\linewidth}\centering
@@ -1838,7 +1849,9 @@ satisfies the Euler--Lagrange equation of $F-\lambda G$.
 Minimise the energy $\int_0^\pi x'^2$ over the $x\in\Cont^1[0,\pi]$ with
 $x(0)=x(\pi)=0$, subject to $\int_0^\pi x^2=1$.
 
-\emph{The equation.} The integrand $F-\lambda G=\eta^2-\lambda\xi^2$ gives
+\emph{The equation.} Let $x$ be a minimiser and $J(x)=\int_0^\pi x^2$. Then
+$J'(x)x=2\int_0^\pi x^2=2\ne0$, so $J'(x)$ does not vanish on $\Cont^1_0$ and the
+rule above applies. The integrand $F-\lambda G=\eta^2-\lambda\xi^2$ gives
 $2x''=-2\lambda x$, that is, the eigenvalue equation
 \[
   -x''=\lambda x,\qquad x(0)=x(\pi)=0 .
