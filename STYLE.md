@@ -79,8 +79,11 @@ section numbers for the kernel books.
 
 ## Cross-references to the other books of the series
 
-Results of *Topology* and *Measure Theory* are cited by name and chapter,
-in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
+Results of the other books are cited by the title of the book and, in
+general, the number of the result or of its chapter, in the form "Baire's
+theorem (*Topology*, Theorem 10.17)", never re-proved. The titles have macros
+(`\topobook{}`, `\measurebook{}`, ...), which link to the latest version of
+the book. The page "The companion books" says what is used from each book.
 
 ## Environments
 
@@ -133,11 +136,14 @@ in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
 | $B(x; r)$, $B[x; r]$ | `\ball{x}{r}`, `\cball{x}{r}` | open and closed balls |
 | $\mathcal L(X, Y)$, $\mathcal L(X)$ | `\Lin` | bounded linear operators |
 | $X^*$, $\langle x, x^*\rangle$ | `\dual{X}`, `\pair` | dual space and pairing (Ch. 17: $\langle T,\varphi\rangle$) |
-| $T^*$ | `T^*` | adjoint of an operator between Hilbert spaces; conjugate transpose of a matrix |
+| $T^*$ | `T^*` | adjoint ("Hilbert adjoint" where the two adjoints meet) of an operator between Hilbert spaces; conjugate transpose of a matrix |
 | $T^{\mathsf T}$, $A^{\mathsf T}$, $T^{\mathsf{TT}}$ | `T\tp`, `A\tp`, `T\bitp` | adjoint of an operator between normed spaces, transposed matrix, bi-adjoint |
 | $\operatorname{Ker} T$, $\operatorname{Ran} T$ | `\Ker`, `\Ran` | kernel and range |
 | $\operatorname{span} S$ | `\spn`, `\cspan` | linear span, closed linear span |
 | $C(K)$, $\mathcal B(X)$ | `\Cont`, `\Bnd` | continuous functions, bounded functions |
+| $M$, $P_M$, $M^\perp$ | `P_M`, `M^\perp` | closed subspace, orthogonal projection onto it, orthogonal complement (in a normed space: annihilator) |
+| $H$, $G$ | | Hilbert spaces ($G$ is the second one) |
+| $A\subseteq B$ | `\subseteq` | inclusion, equality allowed |
 
 Where the textbooks use other symbols, the chapter that introduces a notion
 gives the translation once.
@@ -177,8 +183,8 @@ gives the translation once.
   index or a tilde.
 - "if and only if" is written out; "endpoint" is one word; British spelling
   with -ise.
-- The parts of a statement are numbered (i), (ii), (iii) by default, as they
-  are cited. Inside a box or a list, where `\bookroom` has no effect, a
+- The parts of a statement are numbered (i), (ii), (iii) by default, those of
+  an example or an exercise (a), (b), (c), as they are cited. Inside a box or a list, where `\bookroom` has no effect, a
   figure and its text go into the environment `keeptogether`.
 - A proof separated from its theorem by an example or a figure says whose
   proof it is: `\begin{proof}[Proof of \cref{...}]`.

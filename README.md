@@ -44,8 +44,13 @@ their results instead of proving them again:
 - [*Topology*](https://github.com/CL-BZH/topology): metric and topological
   spaces, completeness and Baire's theorem, compactness, nets, Tychonoff's
   theorem, Zorn's lemma, Arzelà–Ascoli and Stone–Weierstrass;
-- [*Measure theory*](https://github.com/CL-BZH/measure-theory): the
+- [*Measure Theory*](https://github.com/CL-BZH/measure-theory): the
   Lebesgue integral and the spaces $L^p$.
+
+Finite-dimensional linear algebra is taken from
+[*Linear and Multilinear Algebra*](https://github.com/CL-BZH/linear-algebra). The page "The
+companion books" at the front of the book lists everything that is used from
+the series.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
@@ -108,7 +113,7 @@ sections that Sasane flags as optional.
 5. The geometric Hahn–Banach theorem and separation of convex sets in
    normed spaces; weak and weak\* topologies; Mazur; Banach–Alaoglu (by
    Tychonoff); weak compactness in reflexive spaces and existence of
-   minimizers; extreme points and Krein–Milman (stated).
+   minimisers; extreme points and Krein–Milman (stated).
 
 **Part II.**
 
@@ -142,7 +147,7 @@ sections that Sasane flags as optional.
 14. Fréchet and Gateaux derivatives; the chain rule (and backpropagation as
     its reverse-mode evaluation); the mean value inequality; higher
     derivatives; the inverse and implicit function theorems.
-15. Necessary conditions for extrema; convexity; existence of minimizers by
+15. Necessary conditions for extrema; convexity; existence of minimisers by
     weak compactness and lower semicontinuity; the Euler–Lagrange equation;
     gradient descent in Hilbert space.
 16. Controllability; the Pontryagin maximum principle and the adjoint
