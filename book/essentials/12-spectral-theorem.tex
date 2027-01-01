@@ -1,9 +1,12 @@
 % Essentials of Chapter 12: The Spectral Theorem for Compact Operators
 \esschapter{ch:spectral-theorem}{The Spectral Theorem for Compact Self-adjoint
-Operators}{A compact self-adjoint operator is diagonal in an orthonormal
-basis of eigenvectors, with real eigenvalues tending to $0$; every compact
-operator has a singular value decomposition, whose truncations are the
-best low-rank approximations. Integral operators with square-integrable
+Operators}{A compact self-adjoint operator on a Hilbert space is diagonal in an
+orthonormal basis of eigenvectors; its non-zero eigenvalues are real, finitely
+many
+or tending to $0$. Every compact
+operator between Hilbert spaces has a singular value decomposition, whose
+truncations are best low-rank approximations. Integral operators with
+square-integrable
 kernels are Hilbert--Schmidt, and Mercer's theorem expands continuous
 positive definite kernels.}
 
@@ -21,10 +24,13 @@ with $\abs{\lambda_1}\ge\abs{\lambda_2}\ge\cdots$ and $\lambda_n\to0$ if there
 are infinitely many, such that $Ku_n=\lambda_nu_n$ and $Kx=\sum_n
 \lambda_n\inner x{u_n}u_n$ for all $x$. $H=\Ker K\oplus\cspan\{u_n\}$; with an
 orthonormal basis of $\Ker K$ the $u_n$ form an orthonormal basis of
-eigenvectors, and $\norm K=\abs{\lambda_1}$.
+eigenvectors, and $\norm K=\abs{\lambda_1}$ if $K\ne0$. Every non-zero
+eigenvalue
+appears among the $\lambda_n$ as many times as the dimension of its eigenspace.
 \end{essthm}
 
-\begin{essproof}[2]{Eigenvectors, then $K=0$ on the complement}{spectral-theorem:thm:spectral}
+\begin{essproof}[2]{Eigenvectors, then $K=0$ on the
+complement}{spectral-theorem:thm:spectral}
 Let $K$ be a compact self-adjoint operator on a Hilbert space $H$.
 The non-zero eigenvalues are real, finitely many or a sequence tending to
 $0$, with orthogonal finite-dimensional eigenspaces; take an orthonormal
@@ -55,16 +61,20 @@ orthonormal sequences $(v_n)$ in $H$ and $(w_n)$ in $G$ and
 $\sigma_1\ge\sigma_2\ge\dots>0$, tending to $0$ if infinitely many, with
 $Tx=\sum_n\sigma_n\inner x{v_n}w_n$, $Tv_n=\sigma_n w_n$ and
 $T^*w_n=\sigma_nv_n$. The singular values $\sigma_n$ are the square roots of
-the non-zero eigenvalues of $T^*T$, with multiplicity, and $\norm T=\sigma_1$.
+the non-zero eigenvalues of $T^*T$, with multiplicity, and $\norm T=\sigma_1$ if
+$T\ne0$.
 \end{essthm}
 
 \begin{essthm}[2]{Eckart--Young--Schmidt}{spectral-theorem:thm:eckart-young}
 Let $T\in\Lin(H,G)$ be compact between Hilbert spaces, with singular
 value decomposition $(\sigma_k,v_k,w_k)$ (\bk{spectral-theorem:thm:svd}),
-and $T_n=\sum_{k\le n}\sigma_k\inner \cdot{v_k}w_k$. Then
-$\norm{T-T_n}= \sigma_{n+1}$ (or $0$ if the rank of $T$ is at most $n$),
+and $T_n=\sum_{k\le n}\sigma_k\inner \cdot{v_k}w_k$. If the rank of $T$ is at
+most
+$n$, $T_n=T$. Otherwise $\norm{T-T_n}= \sigma_{n+1}$,
 and $\norm{T-F}\ge \sigma_{n+1}$ for every $F\in\Lin(H,G)$ of rank at
-most $n$. The truncated SVD is the best rank-$n$ approximation.
+most $n$. So the truncated SVD is a best approximation of rank at most $n$; it
+need
+not be the only one.
 \end{essthm}
 
 \begin{essex}[3]{Principal components and kernel PCA}{spectral-theorem:par:pca}
@@ -72,17 +82,25 @@ For centred data $x_1,\dots,x_m\in\R^d$, the covariance $C=\frac1m\sum_i
 x_ix_i^\top=\sum_n\lambda_nu_nu_n^\top$ with orthonormal eigenvectors $u_n$
 and eigenvalues $\lambda_1\ge\lambda_2\ge\cdots$ (spectral theorem). The first
 $q$ eigenvectors capture the most variance, $\lambda_1+\dots+\lambda_q$, and
-span the $q$-dimensional subspace closest to the data in mean square. Kernel
+span a $q$-dimensional subspace closest to the data in mean square
+(\bk{spectral-theorem:prop:ky-fan}). Kernel
 PCA, for points $x_i$ of a set $E$, replaces $x_i$ by $k_{x_i}=k(x_i,\cdot)$
 in an RKHS $H$ on $E$ with kernel $k$, assuming the features centred: the
 covariance operator $Cf=\frac1m\sum_if(x_i)k_{x_i}$ on $H$ is positive of
-finite rank, and an eigenfunction for $\lambda>0$ is $f=\sum_j\alpha_j
-k_{x_j}$ with $K\alpha=m\lambda\alpha$, $K=[k(x_i,x_j)]$ the Gram matrix; then
-$\norm f_H=1$ means $\norm\alpha^2=1/(m\lambda)$. For a centred random
-process $(X_t)_{t\in E}$ with continuous covariance $k$, the Mercer
+finite rank, and its eigenfunctions for $\lambda>0$ are the $f=\sum_j\alpha_j
+k_{x_j}$ with $K\alpha=m\lambda\alpha$, $\alpha\ne0$, $K=[k(x_i,x_j)]$ the Gram
+matrix (\bk{spectral-theorem:prop:kernel-pca}); then
+$\norm f_H=1$ means $\norm\alpha^2=1/(m\lambda)$.
+
+For a centred real random
+process $(X_t)_{t\in E}$ on a compact metric space $E$, measurable in
+$(t,\omega)$,
+with continuous covariance $k$, and a finite Borel measure with support $E$, the
+Mercer
 eigenpairs $(\lambda_n,e_n)$ of $k$ give the Karhunen--Loève expansion
 $X_t=\sum_n\sqrt{\lambda_n}\xi_ne_n(t)$ in $L^2(\Omega)$, uniformly in $t$,
-with uncorrelated $\xi_n$ of variance $1$; for Brownian motion on $[0,1]$,
+with uncorrelated $\xi_n$ of variance $1$
+(\bk{spectral-theorem:thm:karhunen-loeve}); for Brownian motion on $[0,1]$,
 $e_n(t)=\sqrt2\sin((n-\frac12)\pi t)$, $\lambda_n=((n-\frac12)\pi)^{-2}$.
 \end{essex}
 
@@ -93,7 +111,8 @@ Let $H$, $G$ be Hilbert spaces. An operator $T\in\Lin(H,G)$ is
 Hilbert--Schmidt if $\norm T_{HS}^2=\sum_i\norm{Te_i}^2 <\infty$ for an
 orthonormal basis $(e_i)$ of $H$. The sum equals $\sum_j\norm{T^*f_j}^2$ for
 any orthonormal basis $(f_j)$ of $G$, so it does not depend on the basis; it
-bounds $\norm T^2$, and for compact $T$ equals $\sum_n\sigma_n^2$, the sum of
+bounds $\norm T^2$ from above, and for compact $T$ equals $\sum_n\sigma_n^2$,
+the sum of
 the squares of the singular values (\bk{spectral-theorem:lem:hs}).
 \end{essdef}
 
@@ -102,7 +121,9 @@ Let $\mu$ be a $\sigma$-finite measure with $L^2(\mu)$ separable, and $k\in
 L^2(\mu \times\mu)$. The operator $(T_kf)(s)=\int k(s,t)f(t)\,d\mu(t)$ is
 Hilbert--Schmidt on $L^2(\mu)$ with $\norm{T_k}_{HS}=\norm k_{L^2}$, and
 $T_k^*=T_{k^*}$ with $k^*(s,t)=\overline{k(t,s)}$. So $T_k$ is compact, and
-self-adjoint if and only if $k^*=k$ almost everywhere.
+self-adjoint if and only if $k^*=k$ almost everywhere. Conversely, every
+Hilbert--Schmidt operator on $L^2(\mu)$ is an operator $T_k$
+(\bk{spectral-theorem:prop:hs-kernel}).
 \end{essthm}
 
 \begin{essthm}[3]{Mercer}{spectral-theorem:thm:mercer}
@@ -168,9 +189,9 @@ $\sqrt{\lambda_n}e_n$ (\bk{spectral-theorem:cor:mercer-rkhs}).
   \item \exr{spectral-theorem:exr:no-eigen}: $(Mf)(t)=tf(t)$ on
         $L^2[0,1]$ is self-adjoint and positive, without eigenvalues, with
         spectrum $[0,1]$.
-  \item \exr{spectral-theorem:exr:kpca}: if the Gram matrix $K$ is
-        invertible, every eigenfunction of the kernel covariance operator
-        for $\lambda>0$ is $\sum_j\alpha_jk_{x_j}$ with $K\alpha=m\lambda
-        \alpha$.
+  \item \exr{spectral-theorem:exr:kpca}: every eigenfunction $f$ of the
+        kernel covariance operator of $m$ points $x_j$ for an eigenvalue
+        $\lambda>0$ is $\sum_j\alpha_jk_{x_j}$ with $\alpha_j=f(x_j)/(m\lambda)$
+        and $K\alpha=m\lambda\alpha$, $K$ the Gram matrix.
 \end{tight}
 \end{essexercises}

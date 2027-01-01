@@ -12,9 +12,11 @@ For $f\in L^2$ both terms are absolutely continuous, and differentiating,
 almost everywhere. So $Kf$ is the integral of the continuous function
 $s\mapsto\int_s^1f$, hence $\Cont^1$ with this derivative everywhere;
 $(Kf)'$ is again absolutely continuous, with $(Kf)''=-f$ almost
-everywhere, and $(Kf)(0)=0$, $(Kf)'(1)=0$. If $Kf=\lambda f$ with $\lambda\ne0$, then $f=Kf/\lambda$ is
+everywhere, and $(Kf)(0)=0$, $(Kf)'(1)=0$. If $Kf=\lambda f$ with
+$\lambda\ne0$, then $f=Kf/\lambda$ is
 continuous, hence $Kf$ is $\Cont^2$, and $\lambda f''=-f$, $f(0)=0$, $f'(1)=0$.
-($\lambda=0$ is not an eigenvalue: $Kf=0$ gives $f=-(Kf)''=0$.) The operator $K$ is positive: since
+($\lambda=0$ is not an eigenvalue: $Kf=0$ gives $f=-(Kf)''=0$.) The operator
+$K$ is positive: since
 $\min(s,t)=\int_0^1\ind_{u\le s}\ind_{u\le t}\,du$, Fubini gives
 $\inner{Kf}f=\int_0^1\bigl|\int_u^1f(t)\,dt\bigr|^2du\ge0$. So
 $\lambda=\inner{Kf}f/\norm f^2>0$; write $\lambda=\omega^{-2}$ with
@@ -63,7 +65,8 @@ by $\sigma_n^2+\alpha$ on $v_n$ and by $\alpha$ on $\Ker T=\{v_n\}^\perp$. As
 $T^*y\in\cspan\{v_n\}$,
 \[
   x_\alpha=(T^*T+\alpha I)^{-1}T^*y=\sum_n\frac{\sigma_n}{\sigma_n^2+\alpha}
-  \inner y{w_n}v_n=\sum_n\frac{\sigma_n^2}{\sigma_n^2+\alpha}\cdot\frac1{\sigma_n}
+  \inner
+  y{w_n}v_n=\sum_n\frac{\sigma_n^2}{\sigma_n^2+\alpha}\cdot\frac1{\sigma_n}
   \inner y{w_n}v_n .
 \]
 Both Tikhonov and truncated SVD multiply the terms of the unbounded
@@ -81,13 +84,22 @@ plays the role of $\alpha$.
 
 % ---------------------------------------------------------------------
 \solution{spectral-theorem:exr:kpca}
-$f=\lambda^{-1}Cf$ lies in the range of $C$, contained in
-$\spn\{k_{x_i}\}$, so $f=\sum_j\alpha_jk_{x_j}$ for some $\alpha$. Then
-$f(x_i)=(K\alpha)_i$ and $Cf=\frac1m\sum_i(K\alpha)_ik_{x_i}$, so $Cf=\lambda f$
-reads $\sum_i\bigl(\frac1m(K\alpha)_i-\lambda\alpha_i\bigr)k_{x_i}=0$. The
-$k_{x_i}$ are linearly independent: if $\sum_ic_ik_{x_i}=0$, its value at
-$x_j$ is $(Kc)_j=0$ for all $j$, so $c=0$ as $K$ is invertible. Hence
-$K\alpha=m\lambda\alpha$.
+As $Cf=\lambda f$ and $Cf=\frac1m\sum_if(x_i)k_{x_i}$,
+\[
+  f=\frac1\lambda Cf=\sum_i\frac{f(x_i)}{m\lambda}k_{x_i}=\sum_i\alpha_ik_{x_i}
+  .
+\]
+Taking the value at $x_i$, $f(x_i)=\sum_j\alpha_jk(x_j,x_i)=(K\alpha)_i$; and
+$f(x_i)=m\lambda\alpha_i$ by the definition of $\alpha$. So
+$K\alpha=m\lambda\alpha$. If $\alpha$ were $0$, then
+$f=\sum_i\alpha_ik_{x_i}=0$,
+which is not an eigenvector; so $\alpha\ne0$.
+
+If the features are centred, $\sum_jk_{x_j}=0$, and the value of this function
+at
+$x_i$ is $\sum_jk(x_j,x_i)=0$. So $K$ maps the non-zero vector $(1,\dots,1)$ to
+$0$,
+and $K$ is not invertible.
 
 % ---------------------------------------------------------------------
 \solution{spectral-theorem:exr:no-eigen}
@@ -101,6 +113,7 @@ inverts $\lambda-M$. For $\lambda\in[0,1]$, the normalised indicators $f_n$ of
 $[\lambda-\frac1n,\lambda+\frac1n]\cap[0,1]$
 satisfy $\norm{(M-\lambda)f_n}\le\frac1n$ (on this interval
 $\abs{t-\lambda}\le\frac1n$, and $\norm{f_n}_2=1$),
-so $\lambda-M$ is not bounded below and $\lambda\in\sigma(M)$. So $\sigma(M)=[0,1]$. There is no
-contradiction: $M$ is not compact, since its non-zero spectrum is not made of
-eigenvalues (Theorem~\ref*{book-compact-operators:thm:spectrum}).
+so $\lambda-M$ is not bounded below and $\lambda\in\sigma(M)$. So
+$\sigma(M)=[0,1]$. There is no
+contradiction: the spectral theorem shows that a compact self-adjoint operator
+different from $0$ has an eigenvalue, so $M$ is not compact.
