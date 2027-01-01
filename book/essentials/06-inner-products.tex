@@ -1,7 +1,8 @@
 % Essentials of Chapter 6: Inner Product and Hilbert Spaces
 \esschapter{ch:inner-products}{Inner Products and Orthogonal Projections}{An
 inner product gives Cauchy--Schwarz, the parallelogram law and orthogonality.
-In a Hilbert space every closed convex set has a unique nearest point, every
+In a Hilbert space every non-empty closed convex set has a unique point nearest
+to a given point, every
 closed subspace has an orthogonal complement, and every continuous functional
 is an inner product with a fixed vector (Riesz--Fréchet), which gives
 Lax--Milgram.}
@@ -20,9 +21,12 @@ complete inner product space (\bk{inner-products:def:hilbert}).
 For $x$, $y$ in an inner product space $H$ over $\K$, with $\norm x=\inner
 xx^{1/2}$, $\abs{\inner xy}\le\norm x\norm y$, with equality if and only if
 $x$ and $y$ are linearly dependent; so $\norm\cdot$ is a norm. The inner
-product is continuous, and expanding $\norm{x\pm y}^2$ gives the parallelogram
+product is continuous (\bk{inner-products:prop:continuity}).
+
+Expanding $\norm{x\pm y}^2$ gives the parallelogram
 law $\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$ and polarisation
-($\inner xy=\frac14(\norm{x+y}^2-\norm{x-y}^2)$ over $\R$). The parallelogram
+($\inner xy=\frac14(\norm{x+y}^2-\norm{x-y}^2)$ over $\R$)
+(\bk{inner-products:prop:parallelogram}). The parallelogram
 law fails in $\ell^p$ for $p\ne2$ and in $\Cont[0,1]$ with the supremum norm
 (\exr{inner-products:exr:lp}).
 \end{essthm}
@@ -90,15 +94,18 @@ $M\ne\{0\}$. So $H=M\oplus M^\perp$ and $M^{\perp\perp}=M$.
 \begin{essthm}[3]{Density and complements}{inner-products:cor:density}
 For any subspace $M$ of a Hilbert space $H$, with $M^\perp$ the set of vectors
 orthogonal to $M$, $M^{\perp\perp}=\cl M$, and $M$ is dense if and only if
-$M^\perp=\{0\}$. Every closed subspace of a Hilbert space is complemented. A
-projection $P\ne0$ on $H$ (linear, $P^2=P$) is orthogonal ($P=P_M$ for a
-closed subspace $M$, \bk{inner-products:thm:projection}) if and only if
-$\inner{Px}y=\inner x{Py}$ for all $x,y$, if and only if $\norm P=1$
-(\bk{inner-products:prop:orthogonal-projections}).
+$M^\perp=\{0\}$. Every closed subspace of a Hilbert space is complemented.
+
+A
+projection $P\ne0$ on $H$ (linear, $P^2=P$) is orthogonal ($P=P_M$ for the
+closed subspace $M=\Ran P$, \bk{inner-products:thm:projection}) if and only if
+$\inner{Px}y=\inner x{Py}$ for all $x,y$, if and only if $P$ is bounded with
+$\norm P=1$ (\bk{inner-products:prop:orthogonal-projections}).
 \end{essthm}
 
 \begin{essex}[3]{Linear regression}{inner-products:ex:regression}
-The least squares line $s=a+bt$ for data $(t_i,s_i)$, $i=1,\dots,m$,
+The least squares line $s=a+bt$ for data $(t_i,s_i)$, $i=1,\dots,m$, with at
+least two different $t_i$,
 minimises $\norm{s-a\mathbf 1-bt}^2$ in $\R^m$, where $\mathbf
 1=(1,\dots,1)$: $a\mathbf 1+bt$ is the orthogonal projection of $s$ onto
 $\spn\{\mathbf 1,t\}$, given by the normal equations $am+b\sum t_i
@@ -137,9 +144,13 @@ $H$ onto $\dual H$.
 
 \begin{essthm}[3]{Consequences}{inner-products:cor:reflexive}
 Let $H$ be a Hilbert space. $\dual H$ is a Hilbert space and $H$ is
-reflexive. $x_n\rightharpoonup x$ if and only if $\inner{x_n}y\to\inner xy$
+reflexive.
+
+$x_n\rightharpoonup x$ if and only if $\inner{x_n}y\to\inner xy$
 for every $y\in H$, and every bounded sequence has a weakly convergent
-subsequence. Every continuous linear functional on a subspace of $H$ has a
+subsequence.
+
+Every continuous linear functional on a subspace of $H$ has a
 unique norm-preserving extension to $H$.
 \end{essthm}
 
@@ -184,7 +195,7 @@ $H$. Take $u=A^{-1}f$.
         Hilbert space. Without completeness the projection theorem fails:
         in $c_{00}$ with the inner product of $\ell^2$, the closed subspace
         $M=\{x:\sum_kx_k/k=0\}\ne c_{00}$ has $M^\perp=\{0\}$.
-  \item An orthogonal projection has norm $1$ and is symmetric; the
+  \item An orthogonal projection $P\ne0$ has norm $1$ and is symmetric; the
         projection $P(x_1,x_2)=(x_1+x_2,0)$ of $\R^2$ is neither
         ($\norm P=\sqrt2$).
   \item Positivity is not coercivity: on $\ell^2$,
@@ -207,7 +218,8 @@ $H$. Take $u=A^{-1}f$.
   \item \exr{inner-products:exr:legendre}: the polynomial $q$ of degree
         at most $2$ minimising $\int_{-1}^1(\abs t-q(t))^2\,dt$ is
         $q(t)=\frac{15t^2+3}{16}$ (\stars{2}).
-  \item \exr{inner-products:exr:convex-projections}: for $K$ closed convex,
+  \item \exr{inner-products:exr:convex-projections}: for $K$ non-empty, closed
+        and convex in a Hilbert space,
         $\norm{P_Kx-x}^2+\norm{P_Kx-k}^2\le\norm{x-k}^2$ for $k\in K$; the
         projection onto the non-negative cone of real $\ell^2$ is
         $(\max(x_k,0))_k$ (\stars{2}).
