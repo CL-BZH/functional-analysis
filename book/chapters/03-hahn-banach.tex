@@ -1287,9 +1287,15 @@ optimisation (\cref{ch:weak-topologies,ch:optimisation}).
 \label{hahn-banach:def:adjoint}
 Let $X$ and $Y$ be normed spaces. The \emph{adjoint} (or \emph{transpose}) of
 $T\in\Lin(X,Y)$ is the map
-$T'\colon\dual Y\to\dual X$, $T'\psi=\psi\circ T$; that is,
-$\pair x{T'\psi}=\pair{Tx}\psi$.
+$T\tp\colon\dual Y\to\dual X$, $T\tp\psi=\psi\circ T$; that is,
+$\pair x{T\tp\psi}=\pair{Tx}\psi$.
 \end{definition}
+
+The sign is the one of the transposed matrix, because on $\K^n$ the adjoint of
+the operator given by a matrix $A$ is given by the transpose $A\tp$
+(\cref{hahn-banach:exr:transpose}). The sign $T^*$ is kept for the adjoint of an
+operator between Hilbert spaces (\cref{ch:hilbert-operators}), which is given by
+the conjugate transpose.
 
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
@@ -1298,11 +1304,11 @@ $\pair x{T'\psi}=\pair{Tx}\psi$.
   \node (K) at (3.6,-1.7) {$\K$};
   \draw[->] (X) -- node[above] {$T$} (Y);
   \draw[->] (Y) -- node[right] {$\psi$} (K);
-  \draw[->] (X) -- node[pos=0.4, below left=1pt and 4pt] {$T'\psi=\psi\circ T$} (K);
+  \draw[->] (X) -- node[pos=0.4, below left=1pt and 4pt] {$T\tp\psi=\psi\circ T$} (K);
 \end{tikzpicture}
 \end{center}
-In words: $T$ pushes vectors forward from $X$ to $Y$, and $T'$ pulls
-functionals back from $Y$ to $X$. To measure $x$ with $T'\psi$, first
+In words: $T$ pushes vectors forward from $X$ to $Y$, and $T\tp$ pulls
+functionals back from $Y$ to $X$. To measure $x$ with $T\tp\psi$, first
 apply $T$, then measure the result with $\psi$.
 
 \begin{example*}[Two adjoints]
@@ -1311,11 +1317,11 @@ apply $T$, then measure the result with $\psi$.
 matrix $A=\begin{bmatrix}1&2\\0&3\end{bmatrix}$, and let
 $\psi(z)=z_1+z_2$ on the target. Then
 \[
-  (T'\psi)(x)=\psi(Tx)=(x_1+2x_2)+3x_2=x_1+5x_2 .
+  (T\tp\psi)(x)=\psi(Tx)=(x_1+2x_2)+3x_2=x_1+5x_2 .
 \]
-So $T'$ maps the functional with coefficients $(1,1)$ to the functional with
+So $T\tp$ maps the functional with coefficients $(1,1)$ to the functional with
 coefficients $(1,5)$. In matrix form, this is
-$A^\top\begin{bmatrix}1\\1\end{bmatrix}
+$A\tp\begin{bmatrix}1\\1\end{bmatrix}
 =\begin{bmatrix}1&0\\2&3\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}
 =\begin{bmatrix}1\\5\end{bmatrix}$: for matrices, the adjoint is the transpose
 (\cref{hahn-banach:exr:transpose}).
@@ -1324,55 +1330,55 @@ $A^\top\begin{bmatrix}1\\1\end{bmatrix}
 $Tf=(f(t_1),\dots,f(t_n))$, take the values of a real function at $n$ given
 points. For $\psi(z)=\sum_ky_kz_k$ on $\R^n$,
 \[
-  (T'\psi)(f)=\psi(Tf)=\sum_{k=1}^ny_kf(t_k),\qquad\text{that is}\qquad
-  T'\psi=\sum_{k=1}^ny_k\,\delta_{t_k} .
+  (T\tp\psi)(f)=\psi(Tf)=\sum_{k=1}^ny_kf(t_k),\qquad\text{that is}\qquad
+  T\tp\psi=\sum_{k=1}^ny_k\,\delta_{t_k} .
 \]
 The adjoint maps $n$ numbers to a combination of evaluations, a measure
 concentrated at the points $t_k$. For $n=2$, $(t_1,t_2)=(0,1)$ and $y=(-1,1)$ we
-get $T'\psi=\delta_1-\delta_0$, the functional of \cref{hahn-banach:ex:CK}~(b).
+get $T\tp\psi=\delta_1-\delta_0$, the functional of \cref{hahn-banach:ex:CK}~(b).
 \end{example*}
 
 \begin{proposition}[Properties of the adjoint]
 \label{hahn-banach:prop:adjoint}
 Let $X$, $Y$, $Z$ be normed spaces, $T\in\Lin(X,Y)$ and $S\in\Lin(Y,Z)$. Then
-$T'\in\Lin(\dual Y,\dual X)$ and $\norm{T'}=\norm T$. The map $T\mapsto T'$
-is linear, $(ST)'=T'S'$, and $I_X'=I_{\dual X}$. The bi-adjoint
-$T''=(T')'\colon X^{**}\to Y^{**}$ satisfies $T''J_X=J_YT$.
+$T\tp\in\Lin(\dual Y,\dual X)$ and $\norm{T\tp}=\norm T$. The map $T\mapsto T\tp$
+is linear, $(ST)\tp=T\tp S\tp$, and $I_X\tp=I_{\dual X}$. The bi-adjoint
+$T\bitp=(T\tp)\tp\colon X^{**}\to Y^{**}$ satisfies $T\bitp J_X=J_YT$.
 \end{proposition}
 
 \begin{proof}
-\emph{The inequality $\norm{T'}\le\norm T$.}
-$T'\psi=\psi\circ T$ is a composition of continuous linear maps, so
-$T'\psi\in\dual X$, and $\norm{T'\psi}\le\norm\psi\norm T$
-(\cref{operators:prop:submult}). The map $T'$ is linear:
+\emph{The inequality $\norm{T\tp}\le\norm T$.}
+$T\tp\psi=\psi\circ T$ is a composition of continuous linear maps, so
+$T\tp\psi\in\dual X$, and $\norm{T\tp\psi}\le\norm\psi\norm T$
+(\cref{operators:prop:submult}). The map $T\tp$ is linear:
 $(\psi_1+\lambda\psi_2)\circ T=\psi_1\circ T+\lambda\,\psi_2\circ T$. Hence
-$T'\in\Lin(\dual Y,\dual X)$ and $\norm{T'}\le\norm T$.
+$T\tp\in\Lin(\dual Y,\dual X)$ and $\norm{T\tp}\le\norm T$.
 
-\emph{The inequality $\norm T\le\norm{T'}$.} For $x\in X$, by
+\emph{The inequality $\norm T\le\norm{T\tp}$.} For $x\in X$, by
 \cref{hahn-banach:cor:norming} applied to the vector $Tx$ of $Y$,
 \[
   \norm{Tx}=\sup_{\norm\psi\le1}\abs{\psi(Tx)}
-  =\sup_{\norm\psi\le1}\abs{(T'\psi)(x)}\le\norm{T'}\norm x ,
+  =\sup_{\norm\psi\le1}\abs{(T\tp\psi)(x)}\le\norm{T\tp}\norm x ,
 \]
-because $\abs{(T'\psi)(x)}\le\norm{T'}\norm\psi\norm x$. So
-$\norm T\le\norm{T'}$.
+because $\abs{(T\tp\psi)(x)}\le\norm{T\tp}\norm\psi\norm x$. So
+$\norm T\le\norm{T\tp}$.
 
 \emph{Algebraic rules.} For $\chi\in\dual Z$,
-$(ST)'\chi=\chi\circ(ST)=(\chi\circ S)\circ T=T'(S'\chi)$. For
+$(ST)\tp\chi=\chi\circ(ST)=(\chi\circ S)\circ T=T\tp(S\tp\chi)$. For
 $T_1,T_2\in\Lin(X,Y)$ and $\psi\in\dual Y$, the linearity of $\psi$ gives
 $\psi\circ(T_1+\lambda T_2)=\psi\circ T_1+\lambda\,\psi\circ T_2$, that is
-$(T_1+\lambda T_2)'=T_1'+\lambda T_2'$. And $\phi\circ I_X=\phi$ for
+$(T_1+\lambda T_2)\tp=T_1\tp+\lambda T_2\tp$. And $\phi\circ I_X=\phi$ for
 $\phi\in\dual X$.
 
 \emph{The bi-adjoint.} For $x\in X$ and $\psi\in\dual Y$,
-$(T''J_Xx)(\psi)=(J_Xx)(T'\psi)=(T'\psi)(x)=\psi(Tx)=(J_YTx)(\psi)$.
+$(T\bitp J_Xx)(\psi)=(J_Xx)(T\tp\psi)=(T\tp\psi)(x)=\psi(Tx)=(J_YTx)(\psi)$.
 \end{proof}
 
-The last formula says that $T''$ extends $T$: if we regard $X$ and $Y$ as
-subspaces of their biduals, by means of $J_X$ and $J_Y$, then $T''x=Tx$ for
+The last formula says that $T\bitp$ extends $T$: if we regard $X$ and $Y$ as
+subspaces of their biduals, by means of $J_X$ and $J_Y$, then $T\bitp x=Tx$ for
 $x\in X$.
 
-The Banach space adjoint is linear: $(\lambda T)'=\lambda T'$. The Hilbert
+The Banach space adjoint is linear: $(\lambda T)\tp=\lambda T\tp$. The Hilbert
 space adjoint $T^*$ of \cref{ch:hilbert-operators} is conjugate-linear in
 $T$; the difference comes from identifying a Hilbert space with its dual by
 a conjugate-linear map.
@@ -1388,14 +1394,14 @@ $\ell^p$ and $y\in\ell^q$,
   \pair{Rx}{\phi_y}=\sum_{k\ge2}x_{k-1}y_k=\sum_{j\ge1}x_jy_{j+1}
   =\pair x{\phi_{Ly}} ,
 \]
-so $R'\phi_y=\phi_{Ly}$: under the identification, $R'$ is the left shift
+so $R\tp\phi_y=\phi_{Ly}$: under the identification, $R\tp$ is the left shift
 $L(y_1,y_2,\dots)=(y_2,y_3,\dots)$ on $\ell^q$. For the left shift on
 $\ell^p$,
 \[
   \pair{Lx}{\phi_y}=\sum_{k\ge1}x_{k+1}y_k=\sum_{j\ge2}x_jy_{j-1}
   =\pair x{\phi_{Ry}} ,
 \]
-so $L'$ is the right shift on $\ell^q$.
+so $L\tp$ is the right shift on $\ell^q$.
 
 \emph{Diagonal operators.} For the diagonal operator $D$ with entries
 $\lambda_k$ (a bounded sequence),
@@ -1461,28 +1467,28 @@ for the closed subspace $M$.
 \label{hahn-banach:prop:ker-ran}
 Let $X$, $Y$ be normed spaces. For $T\in\Lin(X,Y)$:
 \[
-  \Ker T'=(\Ran T)^\perp,\qquad \cl{\Ran T}={}^\perp(\Ker T'),\qquad
-  \Ker T={}^\perp(\Ran T') .
+  \Ker T\tp=(\Ran T)^\perp,\qquad \cl{\Ran T}={}^\perp(\Ker T\tp),\qquad
+  \Ker T={}^\perp(\Ran T\tp) .
 \]
-In particular $T$ has dense range if and only if $T'$ is injective.
+In particular $T$ has dense range if and only if $T\tp$ is injective.
 \end{proposition}
 
 \begin{proof}
-\emph{First formula.} Let $\psi\in\dual Y$. Then $T'\psi=0$ means that
+\emph{First formula.} Let $\psi\in\dual Y$. Then $T\tp\psi=0$ means that
 $\psi(Tx)=0$ for all $x\in X$, that is, $\psi$ vanishes on $\Ran T$.
 
 \emph{Second formula.} By \cref{hahn-banach:lem:annihilators} for the subspace
 $M=\Ran T$, whose closed linear span is $\cl M$, we have
 $\cl{\Ran T}={}^\perp\bigl((\Ran T)^\perp\bigr)$; and
-$(\Ran T)^\perp=\Ker T'$ by the first formula.
+$(\Ran T)^\perp=\Ker T\tp$ by the first formula.
 
 \emph{Third formula.} By \cref{hahn-banach:cor:norming}, $Tx=0$ if and only if
-$\psi(Tx)=0$ for all $\psi\in\dual Y$. As $\psi(Tx)=(T'\psi)(x)$, this says that
-every functional of $\Ran T'$ vanishes at $x$, that is $x\in{}^\perp(\Ran T')$.
+$\psi(Tx)=0$ for all $\psi\in\dual Y$. As $\psi(Tx)=(T\tp\psi)(x)$, this says that
+every functional of $\Ran T\tp$ vanishes at $x$, that is $x\in{}^\perp(\Ran T\tp)$.
 
 \emph{Dense range.} By the second formula, $T$ has dense range if and only if
-${}^\perp(\Ker T')=Y$, that is, if and only if every $\psi\in\Ker T'$ vanishes on
-all of $Y$. The only such $\psi$ is $0$; so the condition is $\Ker T'=\{0\}$.
+${}^\perp(\Ker T\tp)=Y$, that is, if and only if every $\psi\in\Ker T\tp$ vanishes on
+all of $Y$. The only such $\psi$ is $0$; so the condition is $\Ker T\tp=\{0\}$.
 \end{proof}
 
 \begin{example*}[The four subspaces of a $2\times2$ matrix]
@@ -1490,17 +1496,17 @@ all of $Y$. The only such $\psi$ is $0$; so the condition is $\Ker T'=\{0\}$.
 Let $T$ be the operator on $\R^2$ with the matrix
 $A=\begin{bmatrix}1&2\\3&6\end{bmatrix}$, and write a functional on $\R^2$ as the
 vector of its two coefficients. The adjoint has the matrix
-$A^\top=\begin{bmatrix}1&3\\2&6\end{bmatrix}$. We find
+$A\tp=\begin{bmatrix}1&3\\2&6\end{bmatrix}$. We find
 \begin{align*}
-  \Ran T&=\R\,(1,3), & \Ker T'&=\{y:y_1+3y_2=0\}=\R\,(3,-1),\\
-  \Ker T&=\R\,(2,-1), & \Ran T'&=\R\,(1,2) .
+  \Ran T&=\R\,(1,3), & \Ker T\tp&=\{y:y_1+3y_2=0\}=\R\,(3,-1),\\
+  \Ker T&=\R\,(2,-1), & \Ran T\tp&=\R\,(1,2) .
 \end{align*}
-Indeed $\Ker T'=(\Ran T)^\perp$, since $3\cdot1+(-1)\cdot3=0$, and
-$\Ker T={}^\perp(\Ran T')$, since $2\cdot1+(-1)\cdot2=0$.
+Indeed $\Ker T\tp=(\Ran T)^\perp$, since $3\cdot1+(-1)\cdot3=0$, and
+$\Ker T={}^\perp(\Ran T\tp)$, since $2\cdot1+(-1)\cdot2=0$.
 
 \begin{keeptogether}
 The range of $T$ is closed, because its dimension is finite; so the second
-formula reads $\Ran T={}^\perp(\Ker T')$, and it is a test for the equation
+formula reads $\Ran T={}^\perp(\Ker T\tp)$, and it is a test for the equation
 $Tx=b$: there is a solution if and only if $3b_1-b_2=0$. So $b=(1,3)$ is in the
 range, and $b=(1,1)$ is not, since $3-1=2\ne0$ (\cref{hahn-banach:fig:four-subspaces}).
 
@@ -1510,7 +1516,7 @@ range, and $b=(1,1)$ is not, since $3-1=2\ne0$ (\cref{hahn-banach:fig:four-subsp
   \draw[->, gray] (0,-2.3) -- (0,2.6);
   \draw[thick, bookexample] (-2.4,1.2) -- (2.4,-1.2) node[below] {$\Ker T$};
   \draw[thick, bookaccent] (-1.1,-2.2) -- (1.2,2.4)
-    node[right] {$\Ran T'$};
+    node[right] {$\Ran T\tp$};
   \fill (0,0) circle (1.5pt);
 \end{tikzpicture}
 \hfill
@@ -1518,7 +1524,7 @@ range, and $b=(1,1)$ is not, since $3-1=2\ne0$ (\cref{hahn-banach:fig:four-subsp
   \draw[->, gray] (-2.6,0) -- (3,0);
   \draw[->, gray] (0,-2.3) -- (0,2.6);
   \draw[thick, bookexample] (-2.6,0.867) -- (2.9,-0.967)
-    node[below] {$\Ker T'$};
+    node[below] {$\Ker T\tp$};
   \draw[thick, bookaccent] (-0.733,-2.2) -- (0.8,2.4) node[right] {$\Ran T$};
   \fill (1,1) circle (1.8pt) node[right=2pt] {$b=(1,1)$};
   \fill (0,0) circle (1.5pt);
@@ -1526,7 +1532,7 @@ range, and $b=(1,1)$ is not, since $3-1=2\ne0$ (\cref{hahn-banach:fig:four-subsp
 \captionof{figure}{The operator $T$ on $\R^2$ with the matrix
 $\begin{bsmallmatrix}1&2\\3&6\end{bsmallmatrix}$; functionals are drawn as the
 vectors of their coefficients. Left, the domain: $\Ker T$ (orange) is the set of
-zeros of the functionals of $\Ran T'$ (blue). Right, the target: $\Ker T'$
+zeros of the functionals of $\Ran T\tp$ (blue). Right, the target: $\Ker T\tp$
 (orange) contains the functionals that vanish on $\Ran T$ (blue). The point
 $b=(1,1)$ is not on $\Ran T$: the equation $Tx=b$ has no solution.}
 \label{hahn-banach:fig:four-subspaces}
@@ -1535,22 +1541,22 @@ $b=(1,1)$ is not on $\Ran T$: the equation $Tx=b$ has no solution.}
 
 \begin{intuition}
 For a matrix $A\in\R^{m\times n}$ these are the facts of linear algebra
-$\Ker A^\top=(\Ran A)^\perp$ and $\Ran A=(\Ker A^\top)^\perp$: the system
+$\Ker A\tp=(\Ran A)^\perp$ and $\Ran A=(\Ker A\tp)^\perp$: the system
 $Ax=b$ has a solution if and only if $b$ is orthogonal to every solution
-$y$ of $A^\top y=0$.
+$y$ of $A\tp y=0$.
 
 In infinite dimension the same test, $\psi(b)=0$ for
-all $\psi\in\Ker T'$, only says that $b$ is in the \emph{closure} of
+all $\psi\in\Ker T\tp$, only says that $b$ is in the \emph{closure} of
 $\Ran T$: the equation $Tx=b$ can then be solved approximately, to any
 accuracy, but perhaps not exactly.
 
 For the diagonal operator $D$ with
-entries $\frac1k$ on $\ell^2$, $D'$ is the same diagonal operator
+entries $\frac1k$ on $\ell^2$, $D\tp$ is the same diagonal operator
 (\cref{hahn-banach:ex:adjoint-shift}), which is injective; so $\Ran D$ is
 dense, although $\Ran D\ne\ell^2$ (\cref{operators:ex:range-not-closed}).
 \end{intuition}
 
-The symmetric formula $\cl{\Ran T'}=(\Ker T)^\perp$ is false in general; the
+The symmetric formula $\cl{\Ran T\tp}=(\Ker T)^\perp$ is false in general; the
 correct statement uses the weak$^*$ closure
 (\cref{weak-topologies:exr:range-adjoint}).
 
@@ -1561,13 +1567,13 @@ $\norm x_2\le\norm x_1$ (\cref{normed-spaces:prop:inclusions}). The operator $T$
 is injective, so $(\Ker T)^\perp=\{0\}^\perp=\dual{(\ell^1)}$, which is
 identified with $\ell^\infty$ (\cref{hahn-banach:thm:lp-dual}).
 
-The adjoint $T'$ restricts the functional $x\mapsto\sum_kx_ky_k$ from $\ell^2$
-to $\ell^1$. So $T'$ is the inclusion of $\ell^2$ in $\ell^\infty$, and
-$\Ran T'$ is the subspace $\ell^2$ of $\ell^\infty$. All its elements tend to
+The adjoint $T\tp$ restricts the functional $x\mapsto\sum_kx_ky_k$ from $\ell^2$
+to $\ell^1$. So $T\tp$ is the inclusion of $\ell^2$ in $\ell^\infty$, and
+$\Ran T\tp$ is the subspace $\ell^2$ of $\ell^\infty$. All its elements tend to
 $0$, and $c_0$ is closed in $\ell^\infty$
-(\cref{normed-spaces:ex:banach}~(c)); therefore $\cl{\Ran T'}\subseteq c_0$. The
+(\cref{normed-spaces:ex:banach}~(c)); therefore $\cl{\Ran T\tp}\subseteq c_0$. The
 constant sequence $(1,1,1,\dots)$ is in $(\Ker T)^\perp$ and not in
-$\cl{\Ran T'}$.
+$\cl{\Ran T\tp}$.
 \end{example*}
 
 % =====================================================================
@@ -1746,8 +1752,8 @@ norm-preserving extension, biduals) and Chapter~7 (adjoints and annihilators).
         onto; $\ell^p$ ($1<p<\infty$) is reflexive, $c_0$ and $\ell^1$ are
         not. Every normed space has a completion, unique up to isometric
         isomorphism.
-  \item $\norm{T'}=\norm T$; $\Ker T'=(\Ran T)^\perp$, so $T$ has dense
-        range if and only if $T'$ is injective.
+  \item $\norm{T\tp}=\norm T$; $\Ker T\tp=(\Ran T)^\perp$, so $T$ has dense
+        range if and only if $T\tp$ is injective.
   \item $\dual M\cong\dual X/M^\perp$ and $\dual{(X/M)}\cong M^\perp$.
 \end{itemize}
 \end{chaptersummary}
@@ -1822,7 +1828,8 @@ $J(X)$.}
 Identify the dual of $(\K^n,\norm\cdot_1)$ with $(\K^n,\norm\cdot_\infty)$ by
 $\pair xy=\sum_kx_ky_k$. Show that the adjoint of the operator on
 $(\K^n,\norm\cdot_1)$ given by a matrix $A\in\K^{n\times n}$ is given by the
-transpose $A^\top$, and use $\norm{A'}=\norm A$ to relate the two formulas
+transposed matrix $A\tp$, and use the equality of the norms of an operator and of
+its adjoint to relate the two formulas
 of \cref{operators:ex:matrices} (largest column sum and largest row sum).
 \end{exercise}
 

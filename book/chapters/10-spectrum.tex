@@ -151,10 +151,10 @@ needed in the definition of an invertible element.
 
         It is not commutative for $n=2$: with
         $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$
-        and its transpose $N^\top$,
+        and its transpose $N\tp$,
         \[
-          NN^\top=\begin{bmatrix}1&0\\0&0\end{bmatrix}
-          \ne\begin{bmatrix}0&0\\0&1\end{bmatrix}=N^\top N .
+          NN\tp=\begin{bmatrix}1&0\\0&0\end{bmatrix}
+          \ne\begin{bmatrix}0&0\\0&1\end{bmatrix}=N\tp N .
         \]
 
         More generally $\Lin(X)$ is not commutative if $\dim X\ge2$. Let $x$,
@@ -896,15 +896,15 @@ $\lambda^{-1}\notin\sigma(V)$.
 
 \begin{pitfall}[The spectral radius is not a norm]
 Let $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$, with
-transpose $N^\top$. Then $r(N)=r(N^\top)=0$ although neither matrix is $0$.
+transpose $N\tp$. Then $r(N)=r(N\tp)=0$ although neither matrix is $0$.
 
 The triangle inequality fails:
-$N+N^\top=\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$ has
-the eigenvalues $\pm1$, so $r(N+N^\top)=1>0=r(N)+r(N^\top)$.
+$N+N\tp=\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$ has
+the eigenvalues $\pm1$, so $r(N+N\tp)=1>0=r(N)+r(N\tp)$.
 
 The product inequality fails:
-$NN^\top=\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$ has
-$r(NN^\top)=1>0=r(N)\,r(N^\top)$.
+$NN\tp=\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$ has
+$r(NN\tp)=1>0=r(N)\,r(N\tp)$.
 \end{pitfall}
 
 For \emph{commuting} elements both inequalities hold.
@@ -1257,8 +1257,8 @@ instance a point of largest modulus).
 \begin{proposition}[The spectrum of the adjoint]
 \label{spectrum:prop:adjoint}\pagelabel{spectrum:par:adjoint}
 \begin{enumerate}[label=(\roman*)]
-  \item For $T\in\Lin(X)$ and its Banach adjoint $T'\in\Lin(\dual X)$,
-        $\sigma(T')=\sigma(T)$.
+  \item For $T\in\Lin(X)$ and its Banach adjoint $T\tp\in\Lin(\dual X)$,
+        $\sigma(T\tp)=\sigma(T)$.
   \item For $T\in\Lin(H)$, $H\ne\{0\}$ a complex Hilbert space, and its
         Hilbert adjoint $T^*$, $\sigma(T^*)=\{\overline\lambda:\lambda\in
         \sigma(T)\}$.
@@ -1266,28 +1266,31 @@ instance a point of largest modulus).
 \end{proposition}
 
 \begin{proof}
-(i) We have $(\lambda-T)'=\lambda-T'$, because $S\mapsto S'$
-is linear and $I'=I$ (\cref{hahn-banach:prop:adjoint}). So it is enough
-to show that an operator $S\in\Lin(X)$ is invertible if and only if $S'$ is.
+(i) We have $(\lambda-T)\tp=\lambda-T\tp$, because $S\mapsto S\tp$
+is linear and $I\tp=I$ (\cref{hahn-banach:prop:adjoint}). So it is enough
+to show that an operator $S\in\Lin(X)$ is invertible if and only if $S\tp$ is.
 
 If $S$ is invertible, taking adjoints in $S^{-1}S=I$ and $SS^{-1}=I$ with
-the rule $(AB)'=B'A'$ gives $S'(S^{-1})'=I$ and $(S^{-1})'S'=I$; so $S'$
-is invertible, with inverse $(S^{-1})'$.
+the rule $(AB)\tp=B\tp A\tp$ gives $S\tp(S^{-1})\tp=I$ and
+$(S^{-1})\tp S\tp=I$; so $S\tp$ is invertible, with inverse $(S^{-1})\tp$.
 
-Conversely, let $S'$ be invertible. By what was just proved, applied to
-$S'$, the bi-adjoint $S''$ is invertible. With the canonical embedding
+Conversely, let $S\tp$ be invertible. By what was just proved, applied to
+$S\tp$, the bi-adjoint $S\bitp$ is invertible. With the canonical embedding
 $J_X\colon X\to X^{**}$, which is isometric
-(\cref{hahn-banach:thm:embedding}) and satisfies $S''J_X=J_XS$
+(\cref{hahn-banach:thm:embedding}) and satisfies $S\bitp J_X=J_XS$
 (\cref{hahn-banach:prop:adjoint}), we get for $x\in X$
 \[
-  \norm x=\norm{J_Xx}=\norm{(S'')^{-1}S''J_Xx}
-  \le\norm{(S'')^{-1}}\norm{S''J_Xx}=\norm{(S'')^{-1}}\norm{J_XSx}
-  =\norm{(S'')^{-1}}\norm{Sx} ,
+  \begin{aligned}
+  \norm x&=\norm{J_Xx}=\norm{(S\bitp)^{-1}S\bitp J_Xx}
+  \le\norm{(S\bitp)^{-1}}\norm{S\bitp J_Xx}\\
+  &=\norm{(S\bitp)^{-1}}\norm{J_XSx}
+  =\norm{(S\bitp)^{-1}}\norm{Sx} ,
+  \end{aligned}
 \]
 so $S$ is bounded below. The range of $S$ is dense: otherwise
 \cref{hahn-banach:cor:density} gives a functional $\psi\ne0$ vanishing
-on $\Ran S$, and then $S'\psi=\psi\circ S=0$, contradicting the
-injectivity of $S'$. Bounded below and with dense range, $S$
+on $\Ran S$, and then $S\tp\psi=\psi\circ S=0$, contradicting the
+injectivity of $S\tp$. Bounded below and with dense range, $S$
 is invertible by \cref{spectrum:prop:parts}~(iii), applied to the operator
 $-S$ and $\lambda=0$.
 
@@ -1308,7 +1311,7 @@ $\inner{Tx}y=ix_1\overline{y_1}+2x_2\overline{y_2}
 =x_1\overline{(-iy_1)}+x_2\overline{2y_2}$ we get $T^*y=(-iy_1,2y_2)$, so
 $\sigma(T^*)=\{-i,2\}$. The Banach adjoint sends the functional
 $\psi(x)=c_1x_1+c_2x_2$ to $\psi\circ T$, that is $x\mapsto ic_1x_1+2c_2x_2$: it
-multiplies the coefficients by $i$ and $2$, and $\sigma(T')=\{i,2\}$.
+multiplies the coefficients by $i$ and $2$, and $\sigma(T\tp)=\{i,2\}$.
 
 \begin{example}[Spectra of operators]
 \label{spectrum:ex:operators}
@@ -2001,9 +2004,9 @@ Gelfand--Mazur.
 
 Commutativity is essential: the matrix algebra
 $\C^{2\times2}$ has no non-zero multiplicative linear functional $\chi$ at
-all. Indeed $N^2=0$ gives $\chi(N)^2=0$, and $(N^\top)^2=0$ gives
-$\chi(N^\top)=0$. Hence
-$\chi(NN^\top+N^\top N)=0$. But $NN^\top+N^\top N=I$ and $\chi(I)=1$.
+all. Indeed $N^2=0$ gives $\chi(N)^2=0$, and $(N\tp)^2=0$ gives
+$\chi(N\tp)=0$. Hence
+$\chi(NN\tp+N\tp N)=0$. But $NN\tp+N\tp N=I$ and $\chi(I)=1$.
 \end{intuition}
 
 \begin{example}[Characters]
@@ -2158,7 +2161,7 @@ $P$ a stochastic matrix, $0\le\gamma<1$ and $r(A)\le\gamma<1$.
 
 A linear recurrent network
 $h_{t+1}=Wh_t+Ux_t$ propagates perturbations by $W^t$, and its gradients
-through $(W^\top)^t$. By the spectral radius formula the norms of these powers
+through $(W\tp)^t$. By the spectral radius formula the norms of these powers
 behave like
 $r(W)^t$ up to subexponential factors: if $r(W)<1$, all gradients vanish
 exponentially in time; if $r(W)>1$, some explode. In echo state networks a

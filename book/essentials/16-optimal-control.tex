@@ -14,25 +14,25 @@ $B\in\R^{n\times m}$, state $x(t)\in\R^n$ and control $u(t)\in\R^m$; its
 solution is given by the variation of constants formula
 $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu(s)\,ds$. It is controllable on $[0,T]$ if
 for all $x_0,x_f\in\R^n$ some $u\in L^2([0,T],\R^m)$ gives $x(T)=x_f$. The
-controllability Gramian is $W_T=\int_0^Te^{(T-s)A}BB^\top e^{(T-s) A^\top}ds$.
+controllability Gramian is $W_T=\int_0^Te^{(T-s)A}BB\tp e^{(T-s) A\tp}ds$.
 \end{essdef}
 
 \begin{essthm}[3]{Kalman's criterion}{optimal-control:thm:kalman}
 For the linear system $x'=Ax+Bu$ with $A\in\R^{n\times n}$,
 $B\in\R^{n\times m}$, and every $T>0$, the following are equivalent: it is
 controllable on $[0,T]$ (every state can be steered to every state by a
-control in $L^2([0,T],\R^m)$); the Gramian $W_T=\int_0^Te^{(T-s)A}BB^\top
-e^{(T-s)A^\top}ds$ is invertible; the $n\times nm$ matrix $[B\ AB\ \cdots\
+control in $L^2([0,T],\R^m)$); the Gramian $W_T=\int_0^Te^{(T-s)A}BB\tp
+e^{(T-s)A\tp}ds$ is invertible; the $n\times nm$ matrix $[B\ AB\ \cdots\
 A^{n-1}B]$ has rank $n$. So controllability does not depend on $T$.
 \end{essthm}
 
 \begin{essthm}[3]{Minimum-energy control}{optimal-control:prop:min-energy}
 Let $A\in\R^{n\times n}$, $B\in\R^{n\times m}$, $T>0$ and
-$W_T=\int_0^Te^{(T-s)A}BB^\top e^{(T-s)A^\top}ds$. If $x'=Ax+Bu$ is
+$W_T=\int_0^Te^{(T-s)A}BB\tp e^{(T-s)A\tp}ds$. If $x'=Ax+Bu$ is
 controllable, the control $u\in L^2([0,T],\R^m)$ steering $x_0$ to $x_f$
-in time $T$ with the smallest energy $\int_0^T\norm u^2$ is $u(s)=B^\top
-e^{(T-s)A^\top}W_T^{-1}y$, with $y=x_f-e^{TA}x_0$, and its energy is
-$y^\top W_T^{-1}y$. (It is the minimum-norm solution of $L_Tu=y$, where
+in time $T$ with the smallest energy $\int_0^T\norm u^2$ is $u(s)=B\tp
+e^{(T-s)A\tp}W_T^{-1}y$, with $y=x_f-e^{TA}x_0$, and its energy is
+$y\tp W_T^{-1}y$. (It is the minimum-norm solution of $L_Tu=y$, where
 $L_Tu=\int_0^Te^{(T-s)A}Bu(s)\,ds$ and $W_T=L_TL_T^*$.)
 \end{essthm}
 
@@ -64,12 +64,12 @@ $\Cont^1$ and $\sup\norm{f_x}<\infty$, continuous controls
 $u\colon[0,T]\to\R^m$ with states $x_u$, and $I(u)=\int_0^TF(x_u,u,t)\,dt$
 with $F$ real, continuous with continuous partial derivatives $F_x$, $F_u$, to
 be minimised over continuous controls. The Hamiltonian is
-$H(x,u,p,t)=F(x,u,t)+p^\top f(x,u)$.
+$H(x,u,p,t)=F(x,u,t)+p\tp f(x,u)$.
 
 For a control $u$
 with state $x$, let $p$ solve the adjoint equation $p'=-\partial_xH$,
 $p(T)=0$, backwards in time. Then $I'(u)v=\int_0^T\partial_uH\,v\,dt$: the
-$L^2$ gradient of $I$ is $\partial_uH(x,u,p,t)^\top$.
+$L^2$ gradient of $I$ is $\partial_uH(x,u,p,t)\tp$.
 
 If $u_\star$ is optimal (a minimiser of $I$ over the continuous controls),
 with state $x_\star$ and costate $p_\star$, then $x_\star'=\partial_pH$, $p_\star'=
@@ -84,7 +84,7 @@ derivatives $F_x$, $F_u$
 (\bk{optimal-control:thm:pontryagin}). Let $W\colon\R^n\times[0,T]\to\R$
 be continuous, $\Cont^1$ on $\R^n\times(0,T)$, with $W(\xi,T)=0$ for all
 $\xi$ and, on $\R^n\times(0,T)$,
-$\partial_tW+\min_{v\in\R^m}(\nabla_\xi W^\top f(\xi,v)+ F(\xi,v,t))=0$,
+$\partial_tW+\min_{v\in\R^m}(\nabla_\xi W\tp f(\xi,v)+ F(\xi,v,t))=0$,
 the minimum attained everywhere. Then $\int_\tau^TF(x,u,t) \,dt\ge
 W(x(\tau),\tau)$ for every continuous control $u$ on $[\tau,T]$ with state
 $x$, with equality if $u(t)$ attains the minimum at $(x(t),t)$ for every
@@ -93,21 +93,21 @@ $t$; such a control is optimal.
 
 \begin{essthm}[3]{The linear--quadratic regulator}{optimal-control:prop:lqr}
 For $x'=Ax+Bu$, $x(0)=x_0$, with $A\in\R^{n\times n}$, $B\in\R^{n\times
-m}$, and $I(u)=\frac12\int_0^T(x^\top Qx+u^\top Ru)\,dt$ over continuous
+m}$, and $I(u)=\frac12\int_0^T(x\tp Qx+u\tp Ru)\,dt$ over continuous
 controls, with $Q\in\R^{n\times n}$, $R\in\R^{m\times m}$ symmetric,
 $Q\ge0$, $R>0$, Pontryagin (\bk{optimal-control:thm:pontryagin}) gives
-$u=-R^{-1}B^\top p$, with the costate $p$ solving $p'=-A^\top p-Qx$,
-$p(T)=0$; with $p=Px$, $P$ solves the Riccati equation $P'=-PA-A^\top
-P+PBR^{-1}B^\top
+$u=-R^{-1}B\tp p$, with the costate $p$ solving $p'=-A\tp p-Qx$,
+$p(T)=0$; with $p=Px$, $P$ solves the Riccati equation $P'=-PA-A\tp
+P+PBR^{-1}B\tp
 P-Q$, $P(T)=0$. It has a unique solution, symmetric; the feedback
-$u=-R^{-1}B^\top P(t)x(t)$ is the unique optimal continuous control, and
-the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
+$u=-R^{-1}B\tp P(t)x(t)$ is the unique optimal continuous control, and
+the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi\tp P(\tau)\xi$.
 \end{essthm}
 
 \begin{essmethod}[3]{solve an optimal control problem}
 \begin{steps}
   \item For $x'=f(x,u)$, $x(0)=x_0$, and the cost $\int_0^TF(x,u,t)\,dt$,
-        write the Hamiltonian $H=F+p^\top f$.
+        write the Hamiltonian $H=F+p\tp f$.
   \item Write the state equation forwards, the adjoint equation $p'=
         -\partial_xH$, $p(T)=0$, backwards, and $\partial_uH=0$.
   \item Eliminate $u$ and solve the two-point boundary value problem; for
@@ -154,8 +154,8 @@ the optimal cost from $\xi$ at time $\tau$ is $\frac12\xi^\top P(\tau)\xi$.
         $\nabla I(0)(t)=e^{t-1}-1$ (\stars{2}).
   \item \exr{optimal-control:exr:riccati}: in the linear--quadratic
         regulator, if $P$ solves the Riccati equation and
-        $x'=(A-BR^{-1}B^\top P)x$, then $p=Px$ is the costate of
-        $u=-R^{-1}B^\top Px$; for $n=m=1$, $A=0$, $B=R=1$, $Q=4$:
+        $x'=(A-BR^{-1}B\tp P)x$, then $p=Px$ is the costate of
+        $u=-R^{-1}B\tp Px$; for $n=m=1$, $A=0$, $B=R=1$, $Q=4$:
         $P(t)=2\tanh(2(T-t))$.
   \item \exr{optimal-control:exr:discrete}: for $x_{k+1}=x_k+u_k$
         ($k<N$) and the cost $\sum_{k<N}(x_k^2+u_k^2)+x_N^2$, the optimal

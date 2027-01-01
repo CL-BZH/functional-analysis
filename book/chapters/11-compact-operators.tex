@@ -716,7 +716,7 @@ constructed a separable Banach space without it. The spaces $\ell^p$,
 $L^p(\mu)$ and $\Cont(K)$ have the approximation property (quoted).
 
 \paragraph{Compactness of the adjoint.} The conditions under which an equation
-with a compact operator can be solved will involve the adjoint $T'\psi=\psi\circ
+with a compact operator can be solved will involve the adjoint $T\tp\psi=\psi\circ
 T$ (\cref{hahn-banach:sec:adjoint}). We need to know that the adjoint is compact
 as well.
 
@@ -725,16 +725,16 @@ as well.
 \begin{theorem}[Schauder]
 \label{compact-operators:thm:schauder}
 Let $X$, $Y$ be Banach spaces. $T\in\Lin(X,Y)$ is compact if and only if
-$T'\in\Lin(\dual Y,\dual X)$ is compact.
+$T\tp\in\Lin(\dual Y,\dual X)$ is compact.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: $T$ compact implies $T'$ compact.}
+\emph{Step 1: $T$ compact implies $T\tp$ compact.}
 Suppose $T$ compact and let $C=\cl{T(B_X)}$, a compact metric space that
 contains $0$; every $y\in C$ has $\norm y\le\norm T$.
 
 Let $(\psi_n)$ be a sequence in
-$B_{\dual Y}$; we look for a subsequence along which $(T'\psi_n)$
+$B_{\dual Y}$; we look for a subsequence along which $(T\tp\psi_n)$
 converges. The restrictions $\psi_n|_C$ are continuous functions on $C$,
 and they form a set that is
 \begin{itemize}
@@ -750,22 +750,22 @@ uniformly Cauchy.
 
 Since $Tx\in C$ for $x\in B_X$,
 \[
-  \norm{T'\psi_{n_k}-T'\psi_{n_l}}
+  \norm{T\tp\psi_{n_k}-T\tp\psi_{n_l}}
   =\sup_{x\in B_X}\abs{\psi_{n_k}(Tx)-\psi_{n_l}(Tx)}
   \le\sup_{y\in C}\abs{\psi_{n_k}(y)-\psi_{n_l}(y)}\to0
   \qquad(k,l\to\infty).
 \]
-So $(T'\psi_{n_k})_k$ is a Cauchy sequence in the Banach space $\dual X$,
-hence convergent. By \cref{compact-operators:lem:sequential}, $T'$ is
+So $(T\tp\psi_{n_k})_k$ is a Cauchy sequence in the Banach space $\dual X$,
+hence convergent. By \cref{compact-operators:lem:sequential}, $T\tp$ is
 compact.
 
-\emph{Step 2: $T'$ compact implies $T$ compact.}
-By Step~1 applied to $T'$, the bi-adjoint
-$T''\colon X^{**}\to Y^{**}$ is compact. The canonical embeddings
-satisfy $T''J_X=J_YT$ (\cref{hahn-banach:prop:adjoint}), and
+\emph{Step 2: $T\tp$ compact implies $T$ compact.}
+By Step~1 applied to $T\tp$, the bi-adjoint
+$T\bitp\colon X^{**}\to Y^{**}$ is compact. The canonical embeddings
+satisfy $T\bitp J_X=J_YT$ (\cref{hahn-banach:prop:adjoint}), and
 $J_X(B_X)\subseteq B_{X^{**}}$ because $J_X$ is an isometry. Hence
 \[
-  J_Y\bigl(T(B_X)\bigr)=T''\bigl(J_X(B_X)\bigr)\subseteq T''(B_{X^{**}}),
+  J_Y\bigl(T(B_X)\bigr)=T\bitp\bigl(J_X(B_X)\bigr)\subseteq T\bitp(B_{X^{**}}),
 \]
 a relatively compact set. Hence the set $J_Y(T(B_X))$ is totally bounded. We
 show that $T(B_X)$ is totally bounded too.
@@ -795,8 +795,8 @@ The proof does not use the completeness of $X$. The completeness of $Y$ is
 needed in Step~2. Take the operator $D\colon E\to E$
 of the example ``A norm limit of finite-rank operators that is not compact''
 (p.~\pageref{compact-operators:ex:incomplete}). The space $E$ is dense in
-$\ell^2$, so $\dual E$ is $\dual{(\ell^2)}\cong\ell^2$, and $D'$ is the diagonal
-operator with entries $\frac1k$ on $\ell^2$. Thus $D'$ is compact, and $D$ is
+$\ell^2$, so $\dual E$ is $\dual{(\ell^2)}\cong\ell^2$, and $D\tp$ is the diagonal
+operator with entries $\frac1k$ on $\ell^2$. Thus $D\tp$ is compact, and $D$ is
 not.
 
 % =====================================================================
@@ -1039,18 +1039,18 @@ contradiction, only the conclusion that $I-R$ is not compact.
 
 If $I-K$ is not injective, its range is not $X$. How large are the kernel and
 the gap between the range and $X$, and which $y$ are in the range? We write
-$K'$ for the adjoint on $\dual X$, $K'\phi=\phi\circ K$.
+$K\tp$ for the adjoint on $\dual X$, $K\tp\phi=\phi\circ K$.
 
 \bookroom{7.2cm}
 \begin{theorem}[Rank--nullity for $I-K$]
 \label{compact-operators:thm:index}
 Let $K$ be a compact operator on a Banach space $X$. Then
 \[
-  \dim\Ker(I-K)=\operatorname{codim}\Ran(I-K)=\dim\Ker(I-K')<\infty ,
+  \dim\Ker(I-K)=\operatorname{codim}\Ran(I-K)=\dim\Ker(I-K\tp)<\infty ,
 \]
 and
 \[
-  \Ran(I-K)=\{y\in X:\phi(y)=0\text{ for all }\phi\in\Ker(I-K')\} .
+  \Ran(I-K)=\{y\in X:\phi(y)=0\text{ for all }\phi\in\Ker(I-K\tp)\} .
 \]
 \end{theorem}
 
@@ -1093,7 +1093,7 @@ The equation $x-Kx=y$ behaves like a square linear system.
   \item The inhomogeneous equation is solvable exactly when $y$ satisfies $n$
         independent linear conditions $\phi_1(y)=\dots=\phi_n(y)=0$, where
         $\phi_1,\dots,\phi_n$ is a basis of the solutions of the adjoint
-        homogeneous equation $\phi-K'\phi=0$.
+        homogeneous equation $\phi-K\tp\phi=0$.
   \item When a solution exists, the solutions form an affine space of dimension
         $n$: one solution plus $\Ker S$.
 \end{itemize}
@@ -1109,8 +1109,8 @@ On $\R^2$ let $Kx=(x_1+x_2,\,0)$. Then $Sx=x-Kx=(-x_2,\,x_2)$.
 $Sx=y$ is solvable if and only if $\phi(y)=0$, where $\phi(y)=y_1+y_2$.
 
 \emph{The adjoint equation.} The theorem says that the functional $\phi$ solves
-$\phi-K'\phi=0$. Indeed
-$(K'\phi)(x)=\phi(Kx)=(x_1+x_2)+0=\phi(x)$ for every $x$.
+$\phi-K\tp\phi=0$. Indeed
+$(K\tp\phi)(x)=\phi(Kx)=(x_1+x_2)+0=\phi(x)$ for every $x$.
 
 \begin{keeptogether}
 \emph{The solutions.} For $y=(-1,1)$ the equation says $x_2=1$: the solutions
@@ -1173,34 +1173,34 @@ every $k$, and $\dual E$ is infinite-dimensional.
 
 \begin{proof}[Proof of \cref{compact-operators:thm:index}]
 The proof compares two numbers, $n=\dim\Ker S$ and $m=\operatorname{codim}
-\Ran S$, where $S=I-K$. Step~1 shows that $m=\dim\Ker S'$. Step~2 shows
-$n\ge m$. Applied to $K'$, Step~2 gives $m\ge n$, once Step~3 has computed
-$\operatorname{codim}\Ran S'$.
+\Ran S$, where $S=I-K$. Step~1 shows that $m=\dim\Ker S\tp$. Step~2 shows
+$n\ge m$. Applied to $K\tp$, Step~2 gives $m\ge n$, once Step~3 has computed
+$\operatorname{codim}\Ran S\tp$.
 
 By \cref{compact-operators:thm:riesz}, $n$ is finite and $\Ran S$ is closed.
-The adjoint is $S'=I-K'$, and $K'$ is compact
+The adjoint is $S\tp=I-K\tp$, and $K\tp$ is compact
 (\cref{compact-operators:thm:schauder}); so
-\cref{compact-operators:thm:riesz} also applies to $K'$ on the Banach
+\cref{compact-operators:thm:riesz} also applies to $K\tp$ on the Banach
 space $\dual X$.
 
-\emph{Step 1: $m=\dim\Ker S'$, and $\Ran S$ is described by $\Ker S'$.}
+\emph{Step 1: $m=\dim\Ker S\tp$, and $\Ran S$ is described by $\Ker S\tp$.}
 
-By \cref{hahn-banach:prop:ker-ran}, $\cl{\Ran S}={}^\perp(\Ker S')$ and
-$(\Ran S)^\perp=\Ker S'$. As $\Ran S$ is closed, the first identity is
+By \cref{hahn-banach:prop:ker-ran}, $\cl{\Ran S}={}^\perp(\Ker S\tp)$ and
+$(\Ran S)^\perp=\Ker S\tp$. As $\Ran S$ is closed, the first identity is
 the last statement of the theorem:
 \[
-  \Ran S={}^\perp(\Ker S')=\{y\in X:\phi(y)=0\text{ for all }
-  \phi\in\Ker S'\} .
+  \Ran S={}^\perp(\Ker S\tp)=\{y\in X:\phi(y)=0\text{ for all }
+  \phi\in\Ker S\tp\} .
 \]
 For the dimensions, consider the quotient $X/\Ran S$, a normed space because
 $\Ran S$ is closed. Its dual $\dual{(X/\Ran S)}$ is isomorphic to
-$(\Ran S)^\perp=\Ker S'$ (\cref{hahn-banach:thm:sub-quot}~(ii)), and
-$\Ker S'=\Ker(I-K')$ is finite-dimensional
-(\cref{compact-operators:thm:riesz}~(i) for $K'$). Therefore, by
+$(\Ran S)^\perp=\Ker S\tp$ (\cref{hahn-banach:thm:sub-quot}~(ii)), and
+$\Ker S\tp=\Ker(I-K\tp)$ is finite-dimensional
+(\cref{compact-operators:thm:riesz}~(i) for $K\tp$). Therefore, by
 \cref{compact-operators:lem:dual-dimension}, $X/\Ran S$ is finite-dimensional
 and
 \[
-  m=\dim X/\Ran S=\dim\dual{(X/\Ran S)}=\dim\Ker S' .
+  m=\dim X/\Ran S=\dim\dual{(X/\Ran S)}=\dim\Ker S\tp .
 \]
 
 \emph{Step 2: $n\ge m$.} Suppose $n<m$. The idea is to correct $S$ on its kernel
@@ -1242,15 +1242,15 @@ a non-trivial linear relation between $y_1,\dots,y_{n+1}$ (the
 coefficient of $y_{n+1}$ is $1$). This contradicts their linear
 independence. Hence $n\ge m$.
 
-\emph{Step 3: $\operatorname{codim}\Ran S'=n$.}
-We show $\Ran S'=(\Ker S)^\perp$. Then, by
+\emph{Step 3: $\operatorname{codim}\Ran S\tp=n$.}
+We show $\Ran S\tp=(\Ker S)^\perp$. Then, by
 \cref{hahn-banach:thm:sub-quot}~(i) with $M=\Ker S$, the quotient
-$\dual X/\Ran S'=\dual X/(\Ker S)^\perp$ is isomorphic to
+$\dual X/\Ran S\tp=\dual X/(\Ker S)^\perp$ is isomorphic to
 $\dual{(\Ker S)}$, of dimension $n$ by
 \cref{compact-operators:lem:dual-dimension}.
 
 \emph{$\subseteq$.} For $\psi\in\dual X$ and $x\in\Ker S$,
-$(S'\psi)(x)=\psi(Sx)=0$.
+$(S\tp\psi)(x)=\psi(Sx)=0$.
 
 \emph{$\supseteq$.} Let $\phi\in(\Ker S)^\perp$. Define $\psi_0$ on
 $\Ran S$ by $\psi_0(Sx)=\phi(x)$; this is well defined, because
@@ -1267,12 +1267,12 @@ $z=x$; otherwise $2c\norm{Sx}>\dist(x,\Ker S)$. Then
   \le2c\norm\phi\norm{Sx} .
 \]
 \emph{Extension.} By Hahn--Banach (\cref{hahn-banach:cor:normed}), $\psi_0$
-extends to some $\psi\in\dual X$, and $(S'\psi)(x)=\psi(Sx)=\phi(x)$ for all
+extends to some $\psi\in\dual X$, and $(S\tp\psi)(x)=\psi(Sx)=\phi(x)$ for all
 $x$: thus
-$\phi=S'\psi\in\Ran S'$.
+$\phi=S\tp\psi\in\Ran S\tp$.
 
-\emph{Conclusion.} Step~2, applied to the compact operator $K'$ on
-$\dual X$, gives $\dim\Ker S'\ge\operatorname{codim}\Ran S'$. By Step~1
+\emph{Conclusion.} Step~2, applied to the compact operator $K\tp$ on
+$\dual X$, gives $\dim\Ker S\tp\ge\operatorname{codim}\Ran S\tp$. By Step~1
 the left side is $m$, and by Step~3 the right side is $n$; so $m\ge n$.
 With Step~2, $n=m$.
 \end{proof}
@@ -1318,12 +1318,12 @@ $\Ran(I-K)$ is closed; hence $\Ran(I-K)=\Ker(I-K^*)^\perp$.
 
 \emph{The dimensions.} Let $\Phi\colon y\mapsto\inner\cdot y$ be the
 conjugate-linear isometry of $H$ onto $\dual H$ (Riesz--Fréchet). Then
-$\Phi K^*=K'\Phi$ (\cref{hilbert-operators:sec:adjoint}), so
-$\Phi(I-K^*)=(I-K')\Phi$. Consequently $(I-K^*)y=0$ if and only if
-$(I-K')\Phi y=0$: the bijection $\Phi$ maps $\Ker(I-K^*)$ onto
-$\Ker(I-K')$. A conjugate-linear bijection maps linearly independent
+$\Phi K^*=K\tp\Phi$ (\cref{hilbert-operators:sec:adjoint}), so
+$\Phi(I-K^*)=(I-K\tp)\Phi$. Consequently $(I-K^*)y=0$ if and only if
+$(I-K\tp)\Phi y=0$: the bijection $\Phi$ maps $\Ker(I-K^*)$ onto
+$\Ker(I-K\tp)$. A conjugate-linear bijection maps linearly independent
 sets to linearly independent sets, so
-$\dim\Ker(I-K^*)=\dim\Ker(I-K')$, which equals $\dim\Ker(I-K)$ by
+$\dim\Ker(I-K^*)=\dim\Ker(I-K\tp)$, which equals $\dim\Ker(I-K)$ by
 \cref{compact-operators:thm:index}.
 \end{proof}
 
@@ -1528,7 +1528,7 @@ $\Cont[a,b]$, and $\mu\in\K$. Exactly one of the following holds.
         independent solutions. Then the equation $f-\mu Kf=g$ is solvable if and
         only if $g$ satisfies $n$ independent linear conditions
         $\phi_1(g)=\dots=\phi_n(g)=0$, where $\phi_1,\dots,\phi_n$ is a basis of
-        $\Ker(I-\mu K')$; and when $g$
+        $\Ker(I-\mu K\tp)$; and when $g$
         satisfies them, the solutions form an affine space of dimension $n$.
 \end{enumerate}
 The second case occurs if and only if $\mu\ne0$ and $\frac1\mu$ is an eigenvalue
@@ -1545,8 +1545,8 @@ If $n=0$, then $I-\mu K$ is injective, hence invertible
 case (i).
 
 If $n\ge1$, then \cref{compact-operators:thm:index} says that
-$\Ker(I-\mu K')$ has dimension $n$ and that $g\in\Ran(I-\mu K)$ if and only if
-$\phi(g)=0$ for all $\phi\in\Ker(I-\mu K')$. If $f_0$ is a solution, the set of
+$\Ker(I-\mu K\tp)$ has dimension $n$ and that $g\in\Ran(I-\mu K)$ if and only if
+$\phi(g)=0$ for all $\phi\in\Ker(I-\mu K\tp)$. If $f_0$ is a solution, the set of
 all solutions is $f_0+\Ker(I-\mu K)$, of dimension $n$: this is case (ii).
 
 Case (ii) means that $f=\mu Kf$ for some $f\ne0$. Then $\mu\ne0$ and
@@ -1787,13 +1787,13 @@ theory).
         the bounded operators; they map weakly
         convergent sequences to norm convergent ones.
   \item On Hilbert spaces, compact means norm limit of finite-rank
-        operators; between Banach spaces, $T$ is compact if and only if $T'$ is
+        operators; between Banach spaces, $T$ is compact if and only if $T\tp$ is
         (Schauder).
   \item For $K$ compact on a Banach space, $I-K$ has finite-dimensional kernel
   and closed range,
         and is injective if and only if surjective;
         $\dim\Ker(I-K)=\operatorname{codim}
-        \Ran(I-K)=\dim\Ker(I-K')$.
+        \Ran(I-K)=\dim\Ker(I-K\tp)$.
   \item On a complex Banach space, the non-zero spectrum of a compact operator
         consists of eigenvalues of finite multiplicity, which can accumulate
         only at $0$.

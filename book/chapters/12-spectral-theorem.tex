@@ -534,9 +534,9 @@ $K=\begin{bsmallmatrix}2&1\\1&2\end{bsmallmatrix}$, with
 $\lambda_1=3$, $\lambda_2=1$, $\Ker K=\{0\}$; so $P_0=0$, and the value $f(0)$
 plays no role. The matrices of the projections onto the two eigenlines are
 \[
-  P_1=u_1u_1^\top=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}
+  P_1=u_1u_1\tp=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}
   \qquad\text{and}\qquad
-  P_2=u_2u_2^\top=\frac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix},
+  P_2=u_2u_2\tp=\frac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix},
 \]
 and $f(K)=f(3)P_1+f(1)P_2$. With $f(\lambda)=\sqrt\lambda$ and with
 $f(\lambda)=\frac1\lambda$ for $\lambda\ne0$,
@@ -647,7 +647,7 @@ eigenvectors, are not determined by $T$.
 Let $A=\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$ (a shear).
 
 \emph{The singular values.}
-$A^\top A=\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}$ has
+$A\tp A=\begin{bsmallmatrix}1&1\\1&2\end{bsmallmatrix}$ has
 characteristic polynomial $\lambda^2-3\lambda+1$, with roots
 $\frac{3\pm\sqrt5}2$, that is $2.618$ and $0.382$ to three decimals. As
 $\bigl(\frac{1\pm\sqrt5}2\bigr)^2=\frac{3\pm\sqrt5}2$, the singular values are
@@ -656,7 +656,7 @@ $\bigl(\frac{1\pm\sqrt5}2\bigr)^2=\frac{3\pm\sqrt5}2$, the singular values are
   \sigma_2=\frac{\sqrt5-1}2\approx0.618 .
 \]
 \emph{The singular vectors.} An eigenvector of
-$A^\top A$ for $\sigma_1^2$ is $(1,\sigma_1)$, since
+$A\tp A$ for $\sigma_1^2$ is $(1,\sigma_1)$, since
 $1+\sigma_1=\sigma_1^2$. Normalised, $v_1\approx(0.526,0.851)$, at angle
 $58.3^\circ$, and
 \[
@@ -1180,7 +1180,7 @@ is square integrable and $k(s,t)=\overline{k(t,s)}$ almost everywhere.
 % =====================================================================
 
 For a positive semidefinite matrix $K$, the spectral theorem reads entry by
-entry: $K=\sum_n\lambda_nu_nu_n^\top$ means
+entry: $K=\sum_n\lambda_nu_nu_n\tp$ means
 $K_{ij}=\sum_n\lambda_nu_n(i)u_n(j)$, where $u_n(i)$ is the $i$-th coordinate of
 $u_n$. For example
 \[
@@ -1676,9 +1676,9 @@ or which subspace of a given dimension, describes the data best? In products of
 matrices a vector stands for its column.
 
 The empirical covariance matrix
-$C=\frac1m\sum_ix_ix_i^\top$ is symmetric and positive semidefinite:
+$C=\frac1m\sum_ix_ix_i\tp$ is symmetric and positive semidefinite:
 \[
-  v^\top Cv=\frac1m\sum_i(v^\top x_i)^2\ge0 ,
+  v\tp Cv=\frac1m\sum_i(v\tp x_i)^2\ge0 ,
 \]
 the variance of the data in the direction $v$ when $\norm v=1$.
 
@@ -1690,7 +1690,7 @@ the $u_n$ are the \emph{principal directions}.
 For orthonormal
 $v_1,\dots,v_q$, with $V=\spn\{v_j\}$, the \emph{captured variance} is
 \[
-  \sum_{j\le q}v_j^\top Cv_j=\frac1m\sum_i\sum_{j\le q}(v_j^\top x_i)^2
+  \sum_{j\le q}v_j\tp Cv_j=\frac1m\sum_i\sum_{j\le q}(v_j\tp x_i)^2
   =\frac1m\sum_i\norm{P_Vx_i}^2 .
 \]
 Which subspace $V$ captures the most variance?
@@ -1702,17 +1702,17 @@ basis of $\R^d$ with $Cu_n=\lambda_nu_n$ and $\lambda_1\ge\dots\ge\lambda_d$,
 and
 $1\le q\le d$. For all orthonormal vectors $v_1,\dots,v_q$ of $\R^d$,
 \[
-  \sum_{j\le q}v_j^\top Cv_j\le\lambda_1+\dots+\lambda_q ,
+  \sum_{j\le q}v_j\tp Cv_j\le\lambda_1+\dots+\lambda_q ,
 \]
 with equality for $v_j=u_j$.
 \end{proposition}
 
 \begin{proof}
 Let $V=\spn\{v_j\}$. By the expansion of $v_j$ in the basis $(u_n)$,
-$v_j^\top Cv_j=\sum_n\lambda_n(v_j^\top u_n)^2$. Hence
+$v_j\tp Cv_j=\sum_n\lambda_n(v_j\tp u_n)^2$. Hence
 \[
-  \sum_{j\le q}v_j^\top Cv_j=\sum_n\lambda_nc_n\qquad\text{with}\qquad
-  c_n=\sum_{j\le q}(v_j^\top u_n)^2=\norm{P_Vu_n}^2\in[0,1] ,
+  \sum_{j\le q}v_j\tp Cv_j=\sum_n\lambda_nc_n\qquad\text{with}\qquad
+  c_n=\sum_{j\le q}(v_j\tp u_n)^2=\norm{P_Vu_n}^2\in[0,1] ,
 \]
 and, by Parseval for each $v_j$ in the basis $(u_n)$,
 $\sum_nc_n=\sum_{j\le q}\norm{v_j}^2=q$.
@@ -1737,7 +1737,7 @@ approximation in the Frobenius norm too.
 
 \begin{proposition}[Principal components and best approximation]
 \label{spectral-theorem:prop:pca}
-Let $x_1,\dots,x_m\in\R^d$, $C=\frac1m\sum_ix_ix_i^\top$, with $u_n$ and
+Let $x_1,\dots,x_m\in\R^d$, $C=\frac1m\sum_ix_ix_i\tp$, with $u_n$ and
 $\lambda_n$ as above, and $1\le q<d$.
 \begin{enumerate}
   \item For every subspace $V$ of $\R^d$ of dimension $q$,
@@ -1763,7 +1763,7 @@ $v_1,\dots,v_q$ be an orthonormal basis of $V$. As
 $\frac1m\sum_i\norm{x_i}^2=\tr C=\lambda_1+\dots+\lambda_d$,
 \[
   \frac1m\sum_i\norm{x_i-P_Vx_i}^2
-  =\sum_{n\le d}\lambda_n-\sum_{j\le q}v_j^\top Cv_j .
+  =\sum_{n\le d}\lambda_n-\sum_{j\le q}v_j\tp Cv_j .
 \]
 By \cref{spectral-theorem:prop:ky-fan} the last sum is at most
 $\lambda_1+\dots+\lambda_q$, with equality for $v_j=u_j$. This gives the
@@ -1789,13 +1789,13 @@ As $P_Vx_i$ is the point of $V$ closest to $x_i$, (i) gives
   \norm{X-B}_{HS}^2=\sum_i\norm{x_i-b_i}^2\ge\sum_i\norm{x_i-P_Vx_i}^2
   \ge m\sum_{n>q}\lambda_n .
 \]
-Moreover $X^\top X=\sum_ix_ix_i^\top=mC$. So the numbers $m\lambda_n$ are the
+Moreover $X\tp X=\sum_ix_ix_i\tp=mC$. So the numbers $m\lambda_n$ are the
 squares $\sigma_n^2$, and the inequality is proved.
 
 \emph{Equality.} The $u_n$ with $\lambda_n>0$ are the vectors $v_n$ of a
 singular
-value decomposition $X=\sum_n\sigma_nw_nu_n^\top$. Its truncation
-$X_q=\sum_{n\le q}\sigma_nw_nu_n^\top$ has rank at most $q$, and by
+value decomposition $X=\sum_n\sigma_nw_nu_n\tp$. Its truncation
+$X_q=\sum_{n\le q}\sigma_nw_nu_n\tp$ has rank at most $q$, and by
 \cref{spectral-theorem:lem:hs}~(iii)
 $\norm{X-X_q}_{HS}^2=\sum_{n>q}\sigma_n^2$.
 \end{proof}
@@ -1873,7 +1873,7 @@ $k_{x_i}-\frac1m\sum_jk_{x_j}=\sum_jP_{ij}k_{x_j}$, where
 $P=I-\frac1m[1]_{i,j}$ is a symmetric matrix. The Gram matrix
 $K=[k(x_i,x_j)]_{i,j}$ of the features is then replaced by the Gram matrix of
 the
-centred features, $PKP^\top=PKP$.
+centred features, $PKP\tp=PKP$.
 
 The operator $C$ acts on a space that may have infinite dimension. The next
 result reduces its eigenvectors to those of an $m\times m$ matrix.
@@ -1901,7 +1901,7 @@ in $\spn\{k_{x_i}\}$.
 $f(x_i)=\sum_j\alpha_jk(x_j,x_i)=(K\alpha)_i=m\lambda\alpha_i$. Hence
 $Cf=\frac1m\sum_im\lambda\alpha_ik_{x_i}=\lambda f$. Moreover
 \[
-  \norm f_H^2=\sum_{i,j}\alpha_i\alpha_jk(x_i,x_j)=\alpha^\top K\alpha
+  \norm f_H^2=\sum_{i,j}\alpha_i\alpha_jk(x_i,x_j)=\alpha\tp K\alpha
   =m\lambda\norm\alpha^2>0 ,
 \]
 so $f\ne0$.

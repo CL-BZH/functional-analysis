@@ -62,8 +62,8 @@ multiplies the second vector of an inner product is conjugated.
 % =====================================================================
 
 Many methods of statistics use the inputs $x,y\in\R^d$ only through their inner
-products $x^\top y$. To apply such a method to other inputs (words, graphs,
-points that no line separates), we replace $x^\top y$ by another number
+products $x\tp y$. To apply such a method to other inputs (words, graphs,
+points that no line separates), we replace $x\tp y$ by another number
 $k(x,y)$. For which functions $k$ is $k(x,y)$ still an inner product, of some
 vectors attached to $x$ and $y$?
 
@@ -218,13 +218,13 @@ The linear kernel $k(x,y)=xy$ on $\R$ is positive definite, since
 $\sum_{i,j}c_ic_jx_ix_j=(\sum_ic_ix_i)^2\ge0$; but $k(1,-1)=-1$. For
 the points $1,2$ its Gram matrix is
 $K=\begin{bmatrix}1&2\\2&4\end{bmatrix}$, with
-$c^\top Kc=(c_1+2c_2)^2$.
+$c\tp Kc=(c_1+2c_2)^2$.
 
 \emph{Non-negative values, and yet no kernel.} The symmetric function
 $k(x,y)=\abs{x-y}$ on $\R$ is not a positive definite
 kernel: $k(0,1)^2=1$ while $k(0,0)\,k(1,1)=0$, against
 \cref{rkhs:prop:cs}. For the points $0,1$ its Gram matrix
-$K=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ gives $c^\top Kc=2c_1c_2$, which is
+$K=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ gives $c\tp Kc=2c_1c_2$, which is
 $-2$ for $c=(1,-1)$.
 \end{pitfall}
 
@@ -265,17 +265,17 @@ entrywise product $A\circ B=[A_{ij}B_{ij}]$ is positive semidefinite. The idea
 is to write $A$ as a sum of matrices for which this is easy.
 
 By the spectral theorem for real symmetric matrices,
-$A=\sum_{l=1}^n\lambda_lu_lu_l^\top$ with orthonormal eigenvectors $u_l\in\R^n$
+$A=\sum_{l=1}^n\lambda_lu_lu_l\tp$ with orthonormal eigenvectors $u_l\in\R^n$
 and eigenvalues $\lambda_l\ge0$. Write $u_l(i)$ for the $i$th coordinate of
 $u_l$; then $A_{ij}=\sum_l\lambda_lu_l(i)u_l(j)$. Hence
 \[
-  c^\top(A\circ B)c=\sum_{i,j}c_ic_jA_{ij}B_{ij}
+  c\tp(A\circ B)c=\sum_{i,j}c_ic_jA_{ij}B_{ij}
   =\sum_l\lambda_l\sum_{i,j}\bigl(c_iu_l(i)\bigr)B_{ij}\bigl(c_ju_l(j)\bigr) .
 \]
 For a fixed $l$, let $d_l\in\R^n$ be the vector with the coordinates
-$c_iu_l(i)$. The inner sum is $d_l^\top Bd_l\ge0$, because $B$ is positive
+$c_iu_l(i)$. The inner sum is $d_l\tp Bd_l\ge0$, because $B$ is positive
 semidefinite. As $\lambda_l\ge0$ for all $l$, we conclude that
-$c^\top(A\circ B)c\ge0$.
+$c\tp(A\circ B)c\ge0$.
 
 (iv) Let $b_i=c_if(x_i)$. Then
 \[
@@ -298,7 +298,7 @@ Gram matrices and their entrywise product are
   B=\begin{bmatrix}1&1\\1&2\end{bmatrix},\qquad
   A\circ B=\begin{bmatrix}1&2\\2&8\end{bmatrix} ,
 \]
-and $c^\top(A\circ B)c=(c_1+2c_2)^2+4c_2^2\ge0$. The entrywise product is not
+and $c\tp(A\circ B)c=(c_1+2c_2)^2+4c_2^2\ge0$. The entrywise product is not
 the product of matrices: $AB=\begin{bmatrix}3&5\\6&10\end{bmatrix}$ is not even
 symmetric.
 
@@ -310,33 +310,33 @@ positive definite kernels on $\R$, but $k(x,y)=1-xy$ has $k(2,2)=-3<0$, against
 \label{rkhs:ex:kernels}
 Here $\sigma>0$ is a fixed number.
 \begin{enumerate}[label=(\alph*)]
-  \item The \emph{linear kernel} $x^\top y$ on $\R^d$, by
+  \item The \emph{linear kernel} $x\tp y$ on $\R^d$, by
         \cref{rkhs:prop:feature} with the feature map $x\mapsto x$.
 
         For a number $c\ge0$, the constant kernel $c$, since
         $\sum_{i,j}c_ic_jc=c(\sum_ic_i)^2\ge0$. Hence, by
         \cref{rkhs:prop:closure}~(i), the kernel
-        $c+x^\top y$, and by (iii), the
-        \emph{polynomial kernels} $(c+x^\top y)^m$, $m\in\N$, on $\R^d$.
+        $c+x\tp y$, and by (iii), the
+        \emph{polynomial kernels} $(c+x\tp y)^m$, $m\in\N$, on $\R^d$.
 
         A feature map can be written down. For instance, on $\R^2$ and for
         $c=0$, $m=2$,
         \[
-          (x^\top y)^2=x_1^2y_1^2+2x_1x_2y_1y_2+x_2^2y_2^2
+          (x\tp y)^2=x_1^2y_1^2+2x_1x_2y_1y_2+x_2^2y_2^2
           =\inner{\Phi(x)}{\Phi(y)},\quad
           \Phi(x)=(x_1^2,\sqrt2\,x_1x_2,x_2^2)\in\R^3 .
         \]
-        With numbers: for $x=(1,2)$ and $y=(3,1)$, $(x^\top y)^2=5^2=25$, and
+        With numbers: for $x=(1,2)$ and $y=(3,1)$, $(x\tp y)^2=5^2=25$, and
         $\Phi(x)=(1,2\sqrt2,4)$, $\Phi(y)=(9,3\sqrt2,1)$ have the inner product
         $9+12+4=25$. The kernel needs one product in $\R^2$ and a square; the
         features are never computed.
   \item The \emph{Gaussian kernel} $k(x,y)=\exp(-\norm{x-y}^2/2\sigma^2)$ on
-        $\R^d$. As $\norm{x-y}^2=\norm x^2-2x^\top y+\norm y^2$,
+        $\R^d$. As $\norm{x-y}^2=\norm x^2-2x\tp y+\norm y^2$,
         \[
-          k(x,y)=f(x)\exp\bigl(x^\top y/\sigma^2\bigr)f(y),\qquad
+          k(x,y)=f(x)\exp\bigl(x\tp y/\sigma^2\bigr)f(y),\qquad
           f(x)=\exp(-\norm x^2/2\sigma^2) .
         \]
-        The function $(x,y)\mapsto x^\top y/\sigma^2$ is a positive definite
+        The function $(x,y)\mapsto x\tp y/\sigma^2$ is a positive definite
         kernel by (i) of \cref{rkhs:prop:closure}, its
         exponential is one by (v), and then $k$ is one by (iv).
 
@@ -501,8 +501,8 @@ so $f$ is the zero function; therefore, by
         the kernel is $k(i,j)=\delta_{ij}$.
 
         Now take the inner product
-        $\inner fg=f^\top Ag$, with $A$ symmetric positive definite. The
-        reproducing property $f(i)=f^\top Ak_i$ for all
+        $\inner fg=f\tp Ag$, with $A$ symmetric positive definite. The
+        reproducing property $f(i)=f\tp Ak_i$ for all
         $f$ means $Ak_i=e_i$, so the column of $k_i$ is the $i$th column of
         $A^{-1}$. Hence the kernel is $k(i,j)=(A^{-1})_{ij}$.
 
@@ -909,7 +909,7 @@ means: representable with small weights.
 \begin{enumerate}[label=(\alph*)]
   \item \emph{One weight for each function.} For the linear kernel on $\R^d$,
         $\Phi(x)=x$ and $N=\R^d$. So
-        $H_k$ is the space of linear functions $x\mapsto w^\top x$ with norm
+        $H_k$ is the space of linear functions $x\mapsto w\tp x$ with norm
         $\norm w$.
   \item \emph{A redundant feature map.} On $E=\R$, let
         $\Phi(x)=(x,x)\in\R^2$. Then $k(x,y)=2xy$, $N=\spn\{(1,1)\}$ and
@@ -1104,12 +1104,12 @@ For $f=\sum_j\alpha_jk_{x_j}\in M$, the values and the norm are computed
 from the Gram matrix $K=[k(x_i,x_j)]$:
 \[
   f(x_i)=\sum_j\alpha_jk(x_j,x_i)=(K\alpha)_i,\qquad
-  \norm f_H^2=\sum_{i,j}\alpha_i\alpha_jk(x_i,x_j)=\alpha^\top K\alpha .
+  \norm f_H^2=\sum_{i,j}\alpha_i\alpha_jk(x_i,x_j)=\alpha\tp K\alpha .
 \]
 So the infinite-dimensional problem becomes a problem in $\R^n$,
 \[
   \min_{\alpha\in\R^n}\ L(K\alpha)
-  +\Omega\bigl((\alpha^\top K\alpha)^{1/2}\bigr) ,
+  +\Omega\bigl((\alpha\tp K\alpha)^{1/2}\bigr) ,
 \]
 in which the inputs only appear through $K$.
 
@@ -1119,7 +1119,7 @@ dependent. For instance, if $x_1=x_2$, then $\alpha_1$ and $\alpha_2$ only
 count through their sum.
 
 \emph{The kernel trick.} A linear method on $\R^d$ that uses the inputs only
-through the inner products $x_i^\top x_j$ becomes a method on $E$ when these
+through the inner products $x_i\tp x_j$ becomes a method on $E$ when these
 numbers are replaced by $k(x_i,x_j)$. This amounts to running the linear method
 on the features $k_{x_i}$, which are never computed.
 
@@ -1131,7 +1131,7 @@ For $\lambda>0$, the problem
 \]
 has a unique solution, $f=\sum_i\alpha_ik_{x_i}$ with
 $\alpha=(K+\lambda I)^{-1}y$. Its prediction at $x\in E$ is
-$f(x)=\kappa(x)^\top(K+\lambda I)^{-1}y$, with $\kappa(x)=(k(x_i,x))_i$.
+$f(x)=\kappa(x)\tp(K+\lambda I)^{-1}y$, with $\kappa(x)=(k(x_i,x))_i$.
 Here $K=[k(x_i,x_j)]$ is the Gram matrix and $y=(y_1,\dots,y_n)$.
 \end{theorem}
 
@@ -1166,7 +1166,7 @@ $f=(S^*S+\lambda I)^{-1}S^*y$.
   =S^*(K+\lambda I) .
 \]
 The matrix $K+\lambda I$ is invertible, since $K$ is
-positive semidefinite: $c^\top(K+\lambda I)c\ge\lambda\norm c^2$, so
+positive semidefinite: $c\tp(K+\lambda I)c\ge\lambda\norm c^2$, so
 $(K+\lambda I)c=0$ only for $c=0$. Multiplying
 the identity by $(S^*S+\lambda I)^{-1}$ on the left and by
 $(K+\lambda I)^{-1}$ on the right,
@@ -1177,7 +1177,7 @@ $(K+\lambda I)^{-1}$ on the right,
 \emph{Conclusion.} Applied to $y$, the right side is the solution $f$.
 Therefore $f=S^*\alpha=\sum_i\alpha_ik_{x_i}$ with
 $\alpha=(K+\lambda I)^{-1}y$, and
-$f(x)=\sum_i\alpha_ik(x_i,x)=\kappa(x)^\top\alpha$.
+$f(x)=\sum_i\alpha_ik(x_i,x)=\kappa(x)\tp\alpha$.
 \end{proof}
 
 \bookroom{6cm}
@@ -1262,7 +1262,7 @@ $X$ be the $n\times d$ matrix whose $i$th row contains the coordinates of
 $x_i$. The identity is then
 the familiar equality of the primal ridge solution and the dual one:
 \[
-  (X^\top X+\lambda I)^{-1}X^\top y=X^\top(XX^\top+\lambda I)^{-1}y .
+  (X\tp X+\lambda I)^{-1}X\tp y=X\tp(XX\tp+\lambda I)^{-1}y .
 \]
 The left side needs a $d\times d$ matrix, the right side an $n\times n$ matrix.
 
@@ -1318,7 +1318,7 @@ variable $\xi_i$ per data point, subject to the two linear constraints
   \xi_i\ge0\qquad\text{and}\qquad\xi_i\ge1-y_i(f(x_i)+b) :
 \]
 the smallest such $\xi_i$ is the hinge loss. The problem is then to minimise
-$\frac1n\sum_i\xi_i+\lambda\,\alpha^\top K\alpha$ under these constraints, a
+$\frac1n\sum_i\xi_i+\lambda\,\alpha\tp K\alpha$ under these constraints, a
 convex quadratic program in $(\alpha,b,\xi)$.
 
 \emph{Support vectors.} Its Lagrangian dual
@@ -1729,7 +1729,7 @@ Let $\varphi\colon\R^d\to\R$ be continuous with $\varphi(-z)=\varphi(z)$ for all
 $z$. The function $k(x,y)=\varphi(x-y)$ is a positive definite kernel on $\R^d$
 if and only if there is a finite positive Borel measure $\Lambda$ on $\R^d$ with
 \[
-  \varphi(z)=\int_{\R^d}e^{i\omega^\top z}\,d\Lambda(\omega)
+  \varphi(z)=\int_{\R^d}e^{i\omega\tp z}\,d\Lambda(\omega)
   \qquad\text{for all }z\in\R^d .
 \]
 \end{theorem}
@@ -1742,15 +1742,15 @@ Suzuki, Proposition~5 (proved in the appendix of his Chapter~1).
 Let $\varphi$ have this form. Then $k$ is symmetric because $\varphi$ is even.
 Let $x_1,\dots,x_n\in\R^d$ and $c_1,\dots,c_n\in\R$. For every $\omega$,
 \[
-  e^{i\omega^\top(x_l-x_j)}=e^{i\omega^\top x_l}\,
-  \overline{e^{i\omega^\top x_j}} .
+  e^{i\omega\tp(x_l-x_j)}=e^{i\omega\tp x_l}\,
+  \overline{e^{i\omega\tp x_j}} .
 \]
 The sum over $l$ and $j$ is finite, so it can be exchanged with the integral:
 \[
   \sum_{l,j}c_lc_j\varphi(x_l-x_j)
-  =\int\sum_{l,j}c_le^{i\omega^\top x_l}\,\overline{c_je^{i\omega^\top x_j}}
+  =\int\sum_{l,j}c_le^{i\omega\tp x_l}\,\overline{c_je^{i\omega\tp x_j}}
   \,d\Lambda(\omega)
-  =\int\Bigl|\sum_lc_le^{i\omega^\top x_l}
+  =\int\Bigl|\sum_lc_le^{i\omega\tp x_l}
   \Bigr|^2d\Lambda(\omega)\ge0 .
 \]
 Therefore $k$ is a positive definite kernel.
@@ -1785,25 +1785,25 @@ $k(x,y)$.
 \emph{Step 1: the kernel as an expectation of cosines.}
 Suppose $\varphi(0)=1$, so that
 $\Lambda$ is a probability measure and
-$\varphi(z)=\mathbb E_\omega e^{i\omega^\top z}$ for $\omega\sim\Lambda$. As
+$\varphi(z)=\mathbb E_\omega e^{i\omega\tp z}$ for $\omega\sim\Lambda$. As
 $\varphi$ is real, taking real parts gives
 \[
-  \varphi(x-y)=\mathbb E_\omega\cos\bigl(\omega^\top(x-y)\bigr) .
+  \varphi(x-y)=\mathbb E_\omega\cos\bigl(\omega\tp(x-y)\bigr) .
 \]
 
 \emph{Step 2: a product of a function of $x$ and a function of $y$.} Let $b$ be
 uniform on $[0,2\pi]$ and independent of $\omega$. By the identity
-$2\cos u\cos v=\cos(u-v)+\cos(u+v)$ with $u=\omega^\top x+b$ and
-$v=\omega^\top y+b$,
+$2\cos u\cos v=\cos(u-v)+\cos(u+v)$ with $u=\omega\tp x+b$ and
+$v=\omega\tp y+b$,
 \[
-  2\cos(\omega^\top x+b)\cos(\omega^\top y+b)
-  =\cos\bigl(\omega^\top(x-y)\bigr)+\cos\bigl(\omega^\top(x+y)+2b\bigr) ,
+  2\cos(\omega\tp x+b)\cos(\omega\tp y+b)
+  =\cos\bigl(\omega\tp(x-y)\bigr)+\cos\bigl(\omega\tp(x+y)+2b\bigr) ,
 \]
 and the average over $b$ of the last term is
 $\frac1{2\pi}\int_0^{2\pi}\cos(c+2b)\,db=0$ for every constant $c$.
 Therefore
 \[
-  \varphi(x-y)=\mathbb E\bigl[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)\bigr].
+  \varphi(x-y)=\mathbb E\bigl[2\cos(\omega\tp x+b)\cos(\omega\tp y+b)\bigr].
 \]
 
 \emph{Step 3: a sample.}
@@ -1811,20 +1811,20 @@ Therefore
 $j=1,\dots,D$, and use
 the explicit feature map
 \[
-  z(x)=\sqrt{\frac2D}\,\bigl(\cos(\omega_1^\top x+b_1),\dots,
-  \cos(\omega_D^\top x+b_D)\bigr)\in\R^D .
+  z(x)=\sqrt{\frac2D}\,\bigl(\cos(\omega_1\tp x+b_1),\dots,
+  \cos(\omega_D\tp x+b_D)\bigr)\in\R^D .
 \]
 Then
 \[
-  z(x)^\top z(y)=\frac1D\sum_{j=1}^D2\cos(\omega_j^\top x+b_j)
-  \cos(\omega_j^\top y+b_j)
+  z(x)\tp z(y)=\frac1D\sum_{j=1}^D2\cos(\omega_j\tp x+b_j)
+  \cos(\omega_j\tp y+b_j)
 \]
 is an unbiased Monte Carlo estimate of $k(x,y)$:
 it is the mean of $D$ independent terms, each of expectation $k(x,y)$.
 
 \emph{The error.} Each term is bounded by $2$ in absolute value, hence of
 variance at most $4$. So the
-variance of $z(x)^\top z(y)$ is at most $\frac4D$, and its standard
+variance of $z(x)\tp z(y)$ is at most $\frac4D$, and its standard
 deviation at most
 $\frac2{\sqrt D}$: for $D=400$, at most $0.1$.
 
@@ -1853,7 +1853,7 @@ kernel on $\R$ with $\sigma=1$, where $\omega_j\sim N(0,1)$.}
 \end{tikzpicture}
 \caption{Random Fourier features for the Gaussian kernel on $\R$ with
 $\sigma=1$, computed by \texttt{tools/random\_features.py}. Blue: the function
-$x\mapsto k(x,0)=e^{-x^2/2}$. Orange: its estimate $x\mapsto z(x)^\top z(0)$
+$x\mapsto k(x,0)=e^{-x^2/2}$. Orange: its estimate $x\mapsto z(x)\tp z(0)$
 with one random draw of $D=10$ features (left) and of $D=1000$ features (right).
 The largest error on $[-4,4]$ is about $0.75$ on the left and $0.035$ on the
 right.}
@@ -1864,7 +1864,7 @@ right.}
 method. For
 ridge regression on $n$ data points, let $Z$ be the $n\times D$ matrix whose
 rows contain the coordinates of the vectors $z(x_i)$. The matrix
-$Z^\top Z+\lambda I$ of size
+$Z\tp Z+\lambda I$ of size
 $D\times D$ costs of the order of $nD^2$ operations to form and
 $D^3$ to solve with.
 
@@ -1887,7 +1887,7 @@ small learning rate stays
 close to its linearisation around the initialisation $\theta_0$, and its
 training dynamics for the squared loss approach those of kernel regression with
 the \emph{neural tangent
-kernel} $k(x,y)=\nabla_\theta f(x;\theta_0)^\top\nabla_\theta f(y;\theta_0)$,
+kernel} $k(x,y)=\nabla_\theta f(x;\theta_0)\tp\nabla_\theta f(y;\theta_0)$,
 a feature-map kernel in the sense of \cref{rkhs:prop:feature} (Jacot, Gabriel
 and Hongler, \emph{Neural Tangent Kernel}, NeurIPS 2018). Networks as they are
 used in practice need not be in this regime.
@@ -1996,21 +1996,21 @@ regression predictor from \cref{rkhs:thm:krr} and check that it is
 $f(x)=\frac{\sum_ix_iy_i}{\sum_ix_i^2+\lambda}x$, the ridge regression
 line through the origin. Compute it for the data $(1,1)$, $(2,3)$ and
 $\lambda=2$.
-\hint{the Gram matrix is $\mathbf x\mathbf x^\top$ with
-$\mathbf x=(x_1,\dots,x_n)$; compare $\mathbf x^\top(\mathbf x\mathbf
-x^\top+\lambda I)$ with $(\mathbf x^\top\mathbf x+\lambda)\mathbf x^\top$.}
+\hint{the Gram matrix is $\mathbf x\mathbf x\tp$ with
+$\mathbf x=(x_1,\dots,x_n)$; compare $\mathbf x\tp(\mathbf x\mathbf
+x\tp+\lambda I)$ with $(\mathbf x\tp\mathbf x+\lambda)\mathbf x\tp$.}
 \end{exercise}
 
 \begin{exercise}[Exponentiated kernels]
 \label{rkhs:exr:schur}
-Let $A=[a_i^\top a_j]$ and $B=[b_i^\top b_j]$ be the Gram matrices of vectors
+Let $A=[a_i\tp a_j]$ and $B=[b_i\tp b_j]$ be the Gram matrices of vectors
 $a_1,\dots,a_n\in\R^p$ and $b_1,\dots,b_n\in\R^q$. Show that the entrywise
-product $A\circ B$ is the Gram matrix of the matrices $a_ib_i^\top$ for the
-Frobenius inner product $\inner PQ_F=\tr(P^\top Q)$.
+product $A\circ B$ is the Gram matrix of the matrices $a_ib_i\tp$ for the
+Frobenius inner product $\inner PQ_F=\tr(P\tp Q)$.
 
 Every positive semidefinite matrix is a Gram
-matrix: it has the form $C^\top C$ (\linalgbook{},
-Theorem~10.13(iv)), whose entry $(i,j)$ is $c_i^\top c_j$ for the vectors
+matrix: it has the form $C\tp C$ (\linalgbook{},
+Theorem~10.13(iv)), whose entry $(i,j)$ is $c_i\tp c_j$ for the vectors
 $c_i$ with the same coordinates as the columns of $C$. So this proves Schur's
 product theorem without the eigenvectors used in \cref{rkhs:prop:closure}.
 
@@ -2018,15 +2018,15 @@ Deduce from it and the power series
 of $\exp$ that $\exp(-\gamma\norm{x-y}^2)$ is a positive definite kernel on
 $\R^d$ for $\gamma>0$.
 \hint{$\tr(MN)=\tr(NM)$; then write
-$\norm{x-y}^2=\norm x^2-2x^\top y+\norm y^2$.}
+$\norm{x-y}^2=\norm x^2-2x\tp y+\norm y^2$.}
 \end{exercise}
 
 \begin{exercise}[Random features for the Gaussian kernel]
 \label{rkhs:exr:rff}
 Let $\omega\sim N(0,\sigma^{-2}I_d)$ and $b$ uniform on $[0,2\pi]$,
 independent. Show that
-$\mathbb E\cos(\omega^\top z)=e^{-\norm z^2/2\sigma^2}$ and
-that $\mathbb E[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)]=
+$\mathbb E\cos(\omega\tp z)=e^{-\norm z^2/2\sigma^2}$ and
+that $\mathbb E[2\cos(\omega\tp x+b)\cos(\omega\tp y+b)]=
 e^{-\norm{x-y}^2/2\sigma^2}$.
 \hint{the characteristic function of $N(0,\tau^2)$ at $s$ is
 $e^{-\tau^2s^2/2}$; for the second formula, the identity for $2\cos u\cos v$.}
@@ -2036,10 +2036,10 @@ $e^{-\tau^2s^2/2}$; for the second formula, the identity for $2\cos u\cos v$.}
 \label{rkhs:exr:mmd}
 For distributions $P$, $Q$ on $\R^d$ with finite second moments (the
 boundedness of $k$ can be relaxed here), compute $\operatorname{MMD}(P,Q)$
-for the linear kernel and for the kernel $(1+x^\top y)^2$. Show that the
+for the linear kernel and for the kernel $(1+x\tp y)^2$. Show that the
 first only detects differences of means, and the second differences of
 means and of second moments.
 \hint{find a feature map $\Phi$ into some $\R^N$ for each kernel, and
 describe the unit ball of $H_k$ with \cref{rkhs:prop:feature-rkhs}; for
-$(x^\top y)^2$, use the matrices $xx^\top$ and $yy^\top$.}
+$(x\tp y)^2$, use the matrices $xx\tp$ and $yy\tp$.}
 \end{exercise}

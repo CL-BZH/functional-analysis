@@ -54,26 +54,26 @@ inclusion $H_k\to\Cont(E)$ is linear and, by the bound, its norm is at most $C$.
 \emph{The predictor of the theorem.}
 Write $\mathbf x=(x_1,\dots,x_n)$; in products of matrices the letter stands
 for the column of $\mathbf x$. The Gram matrix has the entries $x_ix_j$, so
-$K=\mathbf x\mathbf x^\top$; and $\kappa(x)=(x_ix)_i=x\,\mathbf x$. Hence, by
+$K=\mathbf x\mathbf x\tp$; and $\kappa(x)=(x_ix)_i=x\,\mathbf x$. Hence, by
 Theorem~\ref*{book-rkhs:thm:krr},
 \[
-  f(x)=\kappa(x)^\top(K+\lambda I)^{-1}y
-  =x\,\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda I)^{-1}y .
+  f(x)=\kappa(x)\tp(K+\lambda I)^{-1}y
+  =x\,\mathbf x\tp(\mathbf x\mathbf x\tp+\lambda I)^{-1}y .
 \]
 
-\emph{A smaller inverse.} The number $\mathbf x^\top\mathbf x=\sum_ix_i^2$
+\emph{A smaller inverse.} The number $\mathbf x\tp\mathbf x=\sum_ix_i^2$
 satisfies
 \[
-  \mathbf x^\top(\mathbf x\mathbf x^\top+\lambda I)
-  =(\mathbf x^\top\mathbf x)\,\mathbf x^\top+\lambda\mathbf x^\top
-  =(\mathbf x^\top\mathbf x+\lambda)\,\mathbf x^\top .
+  \mathbf x\tp(\mathbf x\mathbf x\tp+\lambda I)
+  =(\mathbf x\tp\mathbf x)\,\mathbf x\tp+\lambda\mathbf x\tp
+  =(\mathbf x\tp\mathbf x+\lambda)\,\mathbf x\tp.
 \]
-Multiplying on the right by $(\mathbf x\mathbf x^\top+\lambda I)^{-1}$ and
-dividing by the positive number $\mathbf x^\top\mathbf x+\lambda$, we get
-$\mathbf x^\top(\mathbf x\mathbf x^\top+\lambda
-I)^{-1}=(\mathbf x^\top\mathbf x+\lambda)^{-1}\mathbf x^\top$. Therefore
+Multiplying on the right by $(\mathbf x\mathbf x\tp+\lambda I)^{-1}$ and
+dividing by the positive number $\mathbf x\tp\mathbf x+\lambda$, we get
+$\mathbf x\tp(\mathbf x\mathbf x\tp+\lambda
+I)^{-1}=(\mathbf x\tp\mathbf x+\lambda)^{-1}\mathbf x\tp$. Therefore
 \[
-  f(x)=\frac{\mathbf x^\top y}{\mathbf x^\top\mathbf x+\lambda}\,x
+  f(x)=\frac{\mathbf x\tp y}{\mathbf x\tp\mathbf x+\lambda}\,x
   =\frac{\sum_ix_iy_i}{\sum_ix_i^2+\lambda}\,x .
 \]
 
@@ -95,15 +95,15 @@ Without the penalty the slope would be $\frac75$.
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:schur}
 \emph{$A\circ B$ is a Gram matrix.}
-With the Frobenius inner product $\inner PQ_F=\operatorname{tr}(P^\top Q)$, and
-since $a_i^\top a_j$ is a number,
+With the Frobenius inner product $\inner PQ_F=\operatorname{tr}(P\tp Q)$, and
+since $a_i\tp a_j$ is a number,
 \[
-  \inner{a_ib_i^\top}{a_jb_j^\top}_F=\operatorname{tr}(b_ia_i^\top a_jb_j^\top)
-  =(a_i^\top a_j)\operatorname{tr}(b_ib_j^\top)=(a_i^\top a_j)(b_i^\top b_j)
+  \inner{a_ib_i\tp}{a_jb_j\tp}_F=\operatorname{tr}(b_ia_i\tp a_jb_j\tp)
+  =(a_i\tp a_j)\operatorname{tr}(b_ib_j\tp)=(a_i\tp a_j)(b_i\tp b_j)
   =(A\circ B)_{ij} .
 \]
-For the trace we used $\operatorname{tr}(b_ib_j^\top)=\operatorname{tr}(b_j^\top
-b_i)=b_i^\top b_j$.
+For the trace we used $\operatorname{tr}(b_ib_j\tp)=\operatorname{tr}(b_j\tp
+b_i)=b_i\tp b_j$.
 So $A\circ B$ is a Gram matrix, hence positive semidefinite (the computation
 of Proposition~\ref*{book-rkhs:prop:feature}).
 
@@ -114,22 +114,22 @@ Gram matrices of vectors $a_i$ and $b_i$, as recalled in the exercise; so their
 entrywise product is positive semidefinite, and the kernel $k_1k_2$ is positive
 definite.
 
-\emph{The Gaussian kernel.} The linear kernel $x^\top y$ is positive definite.
-Therefore, by induction on $m$, the kernel $(x^\top y)^m$ is positive definite
+\emph{The Gaussian kernel.} The linear kernel $x\tp y$ is positive definite.
+Therefore, by induction on $m$, the kernel $(x\tp y)^m$ is positive definite
 for every $m\ge0$ (for $m=0$ it is the constant kernel $1$).
 
 For $\gamma>0$ the function
 \[
-  \exp(2\gamma x^\top y)=\sum_{m=0}^\infty\frac{(2\gamma)^m}{m!}(x^\top y)^m
+  \exp(2\gamma x\tp y)=\sum_{m=0}^\infty\frac{(2\gamma)^m}{m!}(x\tp y)^m
 \]
 is the pointwise limit of its partial sums, which are combinations of positive
 definite kernels with non-negative coefficients; so it is a positive definite
 kernel (Proposition~\ref*{book-rkhs:prop:closure}~(i) and~(ii)).
 
-Finally $\norm{x-y}^2=\norm x^2-2x^\top y+\norm y^2$, so
+Finally $\norm{x-y}^2=\norm x^2-2x\tp y+\norm y^2$, so
 \[
   e^{-\gamma\norm{x-y}^2}
-  =e^{-\gamma\norm x^2}\,e^{2\gamma x^\top y}\,e^{-\gamma\norm y^2} .
+  =e^{-\gamma\norm x^2}\,e^{2\gamma x\tp y}\,e^{-\gamma\norm y^2} .
 \]
 This has the form $f(x)k(x,y)f(y)$ with $f(x)=e^{-\gamma\norm x^2}$; therefore,
 by Proposition~\ref*{book-rkhs:prop:closure}~(iv), it is a positive definite
@@ -145,7 +145,7 @@ product of independent bounded factors is the product of the expectations
 Theorem~14.21~(i), applied to real and imaginary parts and by
 induction on $d$). Hence
 \[
-  \mathbb Ee^{i\omega^\top z}=\mathbb E\prod_{j=1}^de^{iz_j\omega_j}
+  \mathbb Ee^{i\omega\tp z}=\mathbb E\prod_{j=1}^de^{iz_j\omega_j}
   =\prod_{j=1}^d\mathbb Ee^{iz_j\omega_j} .
 \]
 The factor $j$ is the
@@ -153,20 +153,20 @@ characteristic function of $N(0,\sigma^{-2})$ at $z_j$, which is
 $e^{-z_j^2/2\sigma^2}$ (\measurebook{},
 Proposition~14.32). Multiplying,
 \[
-  \mathbb E e^{i\omega^\top z}=\prod_{j=1}^de^{-z_j^2/2\sigma^2}
+  \mathbb E e^{i\omega\tp z}=\prod_{j=1}^de^{-z_j^2/2\sigma^2}
   =e^{-\norm z^2/2\sigma^2} .
 \]
 Taking real parts,
-$\mathbb E\cos(\omega^\top z)=e^{-\norm z^2/2\sigma^2}$.
+$\mathbb E\cos(\omega\tp z)=e^{-\norm z^2/2\sigma^2}$.
 
 \emph{The random phase.} The identity
-$2\cos u\cos v=\cos(u-v)+\cos(u+v)$, with $u=\omega^\top x+b$ and
-$v=\omega^\top y+b$, gives
+$2\cos u\cos v=\cos(u-v)+\cos(u+v)$, with $u=\omega\tp x+b$ and
+$v=\omega\tp y+b$, gives
 \[
-  2\cos(\omega^\top x+b)\cos(\omega^\top y+b)
-  =\cos\bigl(\omega^\top(x-y)\bigr)+\cos\bigl(\omega^\top(x+y)+2b\bigr) .
+  2\cos(\omega\tp x+b)\cos(\omega\tp y+b)
+  =\cos\bigl(\omega\tp(x-y)\bigr)+\cos\bigl(\omega\tp(x+y)+2b\bigr) .
 \]
-For a fixed $\omega$, put $c=\omega^\top(x+y)$. The expectation over $b$ of the
+For a fixed $\omega$, put $c=\omega\tp(x+y)$. The expectation over $b$ of the
 last term is
 \[
   \frac1{2\pi}\int_0^{2\pi}\cos(c+2b)\,db
@@ -176,15 +176,15 @@ As $b$ and $\omega$ are independent, Fubini's theorem allows us to take first
 the expectation over $b$ and then over $\omega$: the last term has the
 expectation $0$. Therefore, by the first part with $z=x-y$,
 \[
-  \mathbb E[2\cos(\omega^\top x+b)\cos(\omega^\top y+b)]
-  =\mathbb E\cos\bigl(\omega^\top(x-y)\bigr)=e^{-\norm{x-y}^2/2\sigma^2} .
+  \mathbb E[2\cos(\omega\tp x+b)\cos(\omega\tp y+b)]
+  =\mathbb E\cos\bigl(\omega\tp(x-y)\bigr)=e^{-\norm{x-y}^2/2\sigma^2} .
 \]
 
 % ---------------------------------------------------------------------
 \solution{rkhs:exr:mmd}
 Let $X\sim P$ and $Y\sim Q$. Write $m_P=\mathbb E X$ for the mean and
-$M_P=\mathbb E[XX^\top]$ for the matrix of second moments of $P$, and
-$m_Q=\mathbb EY$, $M_Q=\mathbb E[YY^\top]$ for those of $Q$.
+$M_P=\mathbb E[XX\tp]$ for the matrix of second moments of $P$, and
+$m_Q=\mathbb EY$, $M_Q=\mathbb E[YY\tp]$ for those of $Q$.
 
 \emph{Step 1: the MMD from a feature map.} Both
 kernels have the form $k(x,y)=\inner{\Phi(x)}{\Phi(y)}$ with a feature map
@@ -213,13 +213,13 @@ means agree.
 Two distributions with the same mean, such as $N(0,1)$ and
 $N(0,4)$, have MMD zero.
 
-\emph{Step 3: the kernel $(1+x^\top y)^2$.} We have
+\emph{Step 3: the kernel $(1+x\tp y)^2$.} We have
 \[
-  (1+x^\top y)^2=1+2x^\top y+(x^\top y)^2,\qquad
-  (x^\top y)^2=\sum_{i,j}x_iy_ix_jy_j=\sum_{i,j}(x_ix_j)(y_iy_j)
-  =\inner{xx^\top}{yy^\top}_F .
+  (1+x\tp y)^2=1+2x\tp y+(x\tp y)^2,\qquad
+  (x\tp y)^2=\sum_{i,j}x_iy_ix_jy_j=\sum_{i,j}(x_ix_j)(y_iy_j)
+  =\inner{xx\tp}{yy\tp}_F .
 \]
-So $\Phi(x)=(1,\sqrt2\,x,xx^\top)$ is a feature map into
+So $\Phi(x)=(1,\sqrt2\,x,xx\tp)$ is a feature map into
 $\R\times\R^d\times\R^{d\times d}$, a space $\R^N$ with $N=1+d+d^2$. Its
 expectation under $P$ is $(1,\sqrt2\,m_P,M_P)$; therefore
 \[

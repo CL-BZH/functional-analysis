@@ -133,6 +133,8 @@ in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
 | $B(x; r)$, $B[x; r]$ | `\ball{x}{r}`, `\cball{x}{r}` | open and closed balls |
 | $\mathcal L(X, Y)$, $\mathcal L(X)$ | `\Lin` | bounded linear operators |
 | $X^*$, $\langle x, x^*\rangle$ | `\dual{X}`, `\pair` | dual space and pairing (Ch. 17: $\langle T,\varphi\rangle$) |
+| $T^*$ | `T^*` | adjoint of an operator between Hilbert spaces; conjugate transpose of a matrix |
+| $T^{\mathsf T}$, $A^{\mathsf T}$, $T^{\mathsf{TT}}$ | `T\tp`, `A\tp`, `T\bitp` | adjoint of an operator between normed spaces, transposed matrix, bi-adjoint |
 | $\operatorname{Ker} T$, $\operatorname{Ran} T$ | `\Ker`, `\Ran` | kernel and range |
 | $\operatorname{span} S$ | `\spn`, `\cspan` | linear span, closed linear span |
 | $C(K)$, $\mathcal B(X)$ | `\Cont`, `\Bnd` | continuous functions, bounded functions |

@@ -105,28 +105,28 @@ the final condition $p(1)=0$ is the natural boundary condition $x'(1)=0$.
 \solution{optimal-control:exr:riccati}
 \emph{The costate equation.} Let $P$ solve the Riccati equation
 \[
-  P'=-PA-A^\top P+PBR^{-1}B^\top P-Q,\qquad P(T)=0 ,
+  P'=-PA-A\tp P+PBR^{-1}B\tp P-Q,\qquad P(T)=0 ,
 \]
-let $x$ solve $x'=(A-BR^{-1}B^\top P)x$, and let $p=Px$. By the product
+let $x$ solve $x'=(A-BR^{-1}B\tp P)x$, and let $p=Px$. By the product
 rule, and then the two differential equations,
 \begin{align*}
   p'&=P'x+Px'\\
-  &=\bigl(-PA-A^\top P+PBR^{-1}B^\top P-Q\bigr)x
-    +\bigl(PA-PBR^{-1}B^\top P\bigr)x\\
-  &=-A^\top Px-Qx=-A^\top p-Qx ,
+  &=\bigl(-PA-A\tp P+PBR^{-1}B\tp P-Q\bigr)x
+    +\bigl(PA-PBR^{-1}B\tp P\bigr)x\\
+  &=-A\tp Px-Qx=-A\tp p-Qx ,
 \end{align*}
-since the terms $\mp PAx$ and $\pm PBR^{-1}B^\top Px$ cancel. At the final
+since the terms $\mp PAx$ and $\pm PBR^{-1}B\tp Px$ cancel. At the final
 time, $p(T)=P(T)x(T)=0$.
 
-\emph{The conditions of the regulator.} Let $u=-R^{-1}B^\top p
-=-R^{-1}B^\top Px$, a continuous control. Then:
+\emph{The conditions of the regulator.} Let $u=-R^{-1}B\tp p
+=-R^{-1}B\tp Px$, a continuous control. Then:
 \begin{itemize}
-  \item $x'=Ax-BR^{-1}B^\top Px=Ax+Bu$, so $x$ is the state of the control
+  \item $x'=Ax-BR^{-1}B\tp Px=Ax+Bu$, so $x$ is the state of the control
         $u$;
-  \item $p'=-A^\top p-Qx$ and $p(T)=0$, so $p$ is the costate of $u$ (here
-        $f_x=A$ and $F_x^\top=Qx$);
-  \item $Ru+B^\top p=-B^\top p+B^\top p=0$, that is,
-        $\partial_uH=(Ru+B^\top p)^\top=0$.
+  \item $p'=-A\tp p-Qx$ and $p(T)=0$, so $p$ is the costate of $u$ (here
+        $f_x=A$ and $F_x\tp=Qx$);
+  \item $Ru+B\tp p=-B\tp p+B\tp p=0$, that is,
+        $\partial_uH=(Ru+B\tp p)\tp=0$.
 \end{itemize}
 These are the three conditions written in
 Section~\ref*{book-optimal-control:sec:regulator}. By
@@ -158,7 +158,7 @@ solution.
 
 \emph{The feedback law and the state.} The feedback law is
 \[
-  u(t)=-R^{-1}B^\top P(t)x(t)=-2\tanh\bigl(2(T-t)\bigr)\,x(t) .
+  u(t)=-R^{-1}B\tp P(t)x(t)=-2\tanh\bigl(2(T-t)\bigr)\,x(t) .
 \]
 The closed-loop equation $x'=-2\tanh(2(T-t))\,x$, $x(0)=x_0$, has the solution
 \[
