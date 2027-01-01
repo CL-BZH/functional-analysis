@@ -55,8 +55,8 @@ and calculus break down for this reason. A compact operator repairs the failure:
 the \emph{images} of the vectors of a bounded sequence have a convergent
 subsequence.
 
-Throughout, $B_X=\{x\in X:\norm x\le1\}$ denotes the closed unit ball of a
-normed space $X$.
+In this chapter $B_X=\{x\in X:\norm x\le1\}$ is the \emph{closed} unit ball of a
+normed space $X$ (in \cref{ch:completeness-consequences} it was the open one).
 
 \begin{definition}[Relatively compact, totally bounded]
 \label{compact-operators:def:totally-bounded}
@@ -88,9 +88,9 @@ $\frac14$-net of $A$.
 Now take $(0,1)$ itself as the metric space; it is not complete. Still,
 $A=(0,1)$ is totally bounded: for $\eps>0$ choose an integer $N\ge2$ with
 $\frac1N\le\eps$; the points $\frac1N,\frac2N,\dots,\frac{N-1}N$ form an
-$\eps$-net of $A$. But $A$ is not relatively compact in this space: the sequence $(\frac1n)_{n\ge2}$ has no
-subsequence that converges to a point of $(0,1)$. So completeness is needed in
-the second fact.
+$\eps$-net of $A$. But $A$ is not relatively compact in this space: the sequence
+$(\frac1n)_{n\ge2}$ has no subsequence that converges to a point of $(0,1)$. So
+completeness is needed in the second fact.
 
 \begin{definition}[Compact operator]
 \label{compact-operators:def:compact}
@@ -716,9 +716,9 @@ constructed a separable Banach space without it. The spaces $\ell^p$,
 $L^p(\mu)$ and $\Cont(K)$ have the approximation property (quoted).
 
 \paragraph{Compactness of the adjoint.} The conditions under which an equation
-with a compact operator can be solved will involve the adjoint $T\tp\psi=\psi\circ
-T$ (\cref{hahn-banach:sec:adjoint}). We need to know that the adjoint is compact
-as well.
+with a compact operator can be solved will involve the adjoint
+$T\tp\psi=\psi\circ T$ (\cref{hahn-banach:sec:adjoint}). We need to know that
+the adjoint is compact as well.
 
 \bookroom{6\baselineskip}
 
@@ -795,9 +795,9 @@ The proof does not use the completeness of $X$. The completeness of $Y$ is
 needed in Step~2. Take the operator $D\colon E\to E$
 of the example ``A norm limit of finite-rank operators that is not compact''
 (p.~\pageref{compact-operators:ex:incomplete}). The space $E$ is dense in
-$\ell^2$, so $\dual E$ is $\dual{(\ell^2)}\cong\ell^2$, and $D\tp$ is the diagonal
-operator with entries $\frac1k$ on $\ell^2$. Thus $D\tp$ is compact, and $D$ is
-not.
+$\ell^2$, so $\dual E$ is $\dual{(\ell^2)}\cong\ell^2$, and $D\tp$ is the
+diagonal operator with entries $\frac1k$ on $\ell^2$. Thus $D\tp$ is compact,
+and $D$ is not.
 
 % =====================================================================
 \section{The Riesz--Schauder theory}
@@ -1204,12 +1204,12 @@ and
 \]
 
 \emph{Step 2: $n\ge m$.} Suppose $n<m$. The idea is to correct $S$ on its kernel
-by an operator $F$ of finite rank with values outside $\Ran S$. The kernel
+by an operator $T$ of finite rank with values outside $\Ran S$. The kernel
 disappears, but, as $n<m$, there is not enough room in the kernel to fill the
-gap between $\Ran S$ and $X$. So $S-F$ is injective and not surjective, which
+gap between $\Ran S$ and $X$. So $S-T$ is injective and not surjective, which
 the Fredholm alternative forbids.
 
-\emph{Construction of $F$.} Choose a basis $x_1,\dots,x_n$ of
+\emph{Construction of $T$.} Choose a basis $x_1,\dots,x_n$ of
 $\Ker S$ and functionals $\phi_1,\dots,\phi_n\in\dual X$ with
 $\phi_i(x_j)=\delta_{ij}$
 (\cref{completeness-consequences:prop:finite}); then every $x\in\Ker S$
@@ -1220,20 +1220,20 @@ vectors $y_1,\dots,y_{n+1}$ whose classes in $X/\Ran S$ are linearly
 independent. This means that the $y_i$ are linearly independent and
 $\Ran S\cap\spn\{y_1,\dots,y_{n+1}\}=\{0\}$. Define
 \[
-  Fx=\sum_{i=1}^n\phi_i(x)y_i ,
+  Tx=\sum_{i=1}^n\phi_i(x)y_i ,
 \]
-a bounded operator of finite rank. Then $K+F$ is compact, and
-$S-F=I-(K+F)$.
+a bounded operator of finite rank. Then $K+T$ is compact, and
+$S-T=I-(K+T)$.
 
-\emph{$S-F$ is injective.} If $(S-F)x=0$, then
-$Sx=Fx\in\Ran S\cap\spn\{y_1,\dots,y_{n+1}\}=\{0\}$. So $Sx=0$, and $Fx=0$,
+\emph{$S-T$ is injective.} If $(S-T)x=0$, then
+$Sx=Tx\in\Ran S\cap\spn\{y_1,\dots,y_{n+1}\}=\{0\}$. So $Sx=0$, and $Tx=0$,
 which gives
 $\phi_i(x)=0$ for all $i\le n$ by the independence of the $y_i$. As
 $x\in\Ker S$, $x=\sum_i\phi_i(x)x_i=0$.
 
 \emph{Contradiction.} By the Fredholm alternative
 (\cref{compact-operators:thm:riesz}~(iii)) for the compact operator
-$K+F$, $S-F$ is onto. So $y_{n+1}=Sx-Fx$ for some $x$, that is
+$K+T$, $S-T$ is onto. So $y_{n+1}=Sx-Tx$ for some $x$, that is
 \[
   y_{n+1}+\sum_{i=1}^n\phi_i(x)y_i=Sx\in\Ran S\cap\spn\{y_1,\dots,
   y_{n+1}\}=\{0\} ,
@@ -1546,8 +1546,8 @@ case (i).
 
 If $n\ge1$, then \cref{compact-operators:thm:index} says that
 $\Ker(I-\mu K\tp)$ has dimension $n$ and that $g\in\Ran(I-\mu K)$ if and only if
-$\phi(g)=0$ for all $\phi\in\Ker(I-\mu K\tp)$. If $f_0$ is a solution, the set of
-all solutions is $f_0+\Ker(I-\mu K)$, of dimension $n$: this is case (ii).
+$\phi(g)=0$ for all $\phi\in\Ker(I-\mu K\tp)$. If $f_0$ is a solution, the set
+of all solutions is $f_0+\Ker(I-\mu K)$, of dimension $n$: this is case (ii).
 
 Case (ii) means that $f=\mu Kf$ for some $f\ne0$. Then $\mu\ne0$ and
 $Kf=\frac1\mu f$; conversely, if $Kf=\frac1\mu f$, then $f=\mu Kf$. By
@@ -1612,7 +1612,8 @@ For $\mu=1$ this is $f(s)=\frac32s$. Check:
 $\int_0^1t\cdot\frac32t\,dt=\frac12$ and $\frac32s-1\cdot s\cdot\frac12=s$.
 
 As $\mu\to3$ the slope $\frac3{3-\mu}$ of the solution tends to infinity in
-absolute value, and for $\mu=3$ there is no solution, since $\int_0^1tg(t)\,dt=\frac13\ne0$.
+absolute value, and for $\mu=3$ there is no solution, since
+$\int_0^1tg(t)\,dt=\frac13\ne0$.
 
 \emph{With $\mu=3$ and $g(s)=2-3s$.} The condition holds:
 $\int_0^1t(2-3t)\,dt=1-1=0$. Every function $f(s)=2-3s+\alpha s$,
@@ -1787,8 +1788,8 @@ theory).
         the bounded operators; they map weakly
         convergent sequences to norm convergent ones.
   \item On Hilbert spaces, compact means norm limit of finite-rank
-        operators; between Banach spaces, $T$ is compact if and only if $T\tp$ is
-        (Schauder).
+        operators; between Banach spaces, $T$ is compact if and only if $T\tp$
+        is (Schauder).
   \item For $K$ compact on a Banach space, $I-K$ has finite-dimensional kernel
   and closed range,
         and is injective if and only if surjective;
