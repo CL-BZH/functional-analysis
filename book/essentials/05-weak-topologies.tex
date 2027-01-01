@@ -3,7 +3,7 @@
 infinite-dimensional normed space the closed unit ball is not compact for the
 norm. The weak topology has fewer open sets: a sequence converges weakly if
 every continuous linear functional converges along it. In a reflexive space,
-bounded sequences then have convergent subsequences again. Closed convex sets
+every bounded sequence has a weakly convergent subsequence. Closed convex sets
 stay closed for the weak topology, because they can be separated from the points
 outside them by continuous functionals. Together, these facts give minimisers of
 convex functions. On a dual space, the weak$^*$ topology makes the closed unit
@@ -288,7 +288,15 @@ the squares need not be the square of the weak limit.}
 topology}{weak-topologies:par:sequences}
 In $\ell^2$ let $A=\{\sqrt n\,e_n:n\ge1\}$, where $e_n$ are the unit vectors.
 
-Every weak neighbourhood of $0$ meets $A$, so $0$ is in the weak closure of $A$.
+The point $0$ is in the weak closure of $A$, because every weak neighbourhood of
+$0$ meets $A$. Such a neighbourhood tests $x$ with finitely many
+$y_i=(y_{i,n})_n\in\ell^2$, $i=1,\dots,m$, up to some $\eps>0$. The series
+\[
+  \sum_{n=1}^\infty\,\sum_{i=1}^m\abs{y_{i,n}}^2
+\]
+converges; so its terms cannot all be $\ge\frac{\eps^2}n$. Hence some $n$ has
+$\sqrt n\,\abs{y_{i,n}}<\eps$ for every $i$, and $\sqrt n\,e_n$ is in the
+neighbourhood.
 
 But no sequence in $A$ converges weakly to $0$. A weakly convergent sequence is
 bounded, and $\norm{\sqrt n\,e_n}_2=\sqrt n$; so a weakly convergent sequence in
@@ -600,8 +608,8 @@ isomorphic to the dual of a normed space.
         $\norm{(e_1+e_n)-e_1}_\infty=1$ (\stars{3}).
   \item \exr{weak-topologies:exr:weak-continuity}: a linear functional on a
         normed space is weakly continuous if and only if it is continuous; a
-        bounded operator $T\colon X\to Y$ is continuous for the weak topologies
-        of $X$ and $Y$ (\stars{2}).
+        bounded operator $T\colon X\to Y$ between normed spaces is continuous
+        for the weak topologies of $X$ and $Y$ (\stars{2}).
   \item \exr{weak-topologies:exr:no-nearest}: for $\phi\in\dual X$, $\phi\ne0$,
         $\dist(x_0,\Ker\phi)=\abs{\phi(x_0)}/\norm\phi$; and the closed convex
         set $\{x\in c_0:\sum_k2^{-k}x_k=1\}$ has no point of minimal norm
@@ -619,8 +627,8 @@ isomorphic to the dual of a normed space.
         of a compact convex set $K\subseteq\R^n$ is a convex combination of
         extreme points of $K$ (\stars{2}).
   \item \exr{weak-topologies:exr:probability}: for a compact metric space $K$,
-        the $\phi\in\dual{\Cont(K)}$ with $\phi(\ind)=1$ and $\phi(f)\ge0$ for
-        all $f\ge0$ form a weak$^*$ compact set. They are the integrals against
+        the $\phi\in\dual{\Cont(K)}$ with $\phi(f)\ge0$ for all $f\ge0$ and the
+        value $1$ at the constant function $1$ form a weak$^*$ compact set. They are the integrals against
         the Borel probability measures; so every sequence of Borel probability
         measures on $K$ has a subsequence that converges in distribution
         (\stars{2}).
@@ -629,8 +637,8 @@ isomorphic to the dual of a normed space.
         of $\ell^2$ is strictly convex; $\norm\cdot_1$ and $\norm\cdot_\infty$
         on $\R^2$ are not. In a reflexive strictly convex space, every non-empty
         closed convex set has exactly one point of minimal norm (\stars{2}).
-  \item \exr{weak-topologies:exr:range-adjoint}: for $T\in\Lin(X,Y)$ with the
-        adjoint $T\tp\psi=\psi\circ T$, the weak$^*$ closure of $\Ran T\tp$ is
+  \item \exr{weak-topologies:exr:range-adjoint}: for normed spaces $X$, $Y$
+        and $T\in\Lin(X,Y)$ with the adjoint $T\tp\psi=\psi\circ T$, the weak$^*$ closure of $\Ran T\tp$ is
         the annihilator
         $(\Ker T)^\perp=\{\phi\in\dual X:\phi=0\text{ on }\Ker T\}$
         (\stars{1}).

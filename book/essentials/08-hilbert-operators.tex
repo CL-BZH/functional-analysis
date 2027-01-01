@@ -358,10 +358,14 @@ $Sx_\alpha=T^*y$. Expanding the squares,
 which is positive for $h\ne0$.
 
 \emph{Step 3: the bound.} The inner product of $Sx_\alpha=T^*y$ with $x_\alpha$
-gives, with $u=\norm{Tx_\alpha}$,
+gives
 \[
-  \alpha\norm{x_\alpha}^2\le u\norm y-u^2\le\tfrac14\norm y^2 .
+  \norm{Tx_\alpha}^2+\alpha\norm{x_\alpha}^2=\inner y{Tx_\alpha}
+  \le\norm y\norm{Tx_\alpha} .
 \]
+With $u=\norm{Tx_\alpha}$, this reads
+$\alpha\norm{x_\alpha}^2\le u\norm y-u^2
+=\frac14\norm y^2-\bigl(u-\frac12\norm y\bigr)^2\le\frac14\norm y^2$.
 \end{essproof}
 
 \begin{essex}[1]{Tikhonov regularisation of a diagonal
@@ -386,7 +390,7 @@ and $A\in\Lin(H)$ self-adjoint (an \emph{observable}). The \emph{expected value}
 of $A$ in the state $\psi$ is the real number $\inner{A\psi}\psi$, and its
 \emph{variance} is
 \[
-  \operatorname{Var}_\psi(A)=\norm{(A-\inner{A\psi}\psi)\psi}^2
+  \operatorname{Var}_\psi(A)=\norm{A\psi-\inner{A\psi}\psi\,\psi}^2
   =\inner{A^2\psi}\psi-\inner{A\psi}\psi^2 .
 \]
 For two self-adjoint operators $A,B\in\Lin(H)$ and $[A,B]=AB-BA$,
@@ -405,7 +409,8 @@ $\psi=(\frac35,\frac45)$. The expected value of $\sigma_z$ is
 $\frac9{25}-\frac{16}{25}=-\frac7{25}$ and, as $\sigma_z^2=I$, its variance is
 $1-\frac{49}{625}=\frac{576}{625}$.
 
-\emph{Evolution.} For a bounded self-adjoint $H_0$ (the energy), the operators
+\emph{Evolution.} Let $H_0$ be a bounded self-adjoint operator (the energy) on a
+complex Hilbert space, and $\hbar>0$ the reduced Planck constant. The operators
 $U(t)=e^{-itH_0/\hbar}$, $t\in\R$, are unitary, and $\psi(t)=U(t)\psi(0)$ solves
 the Schrödinger equation $i\hbar\psi'(t)=H_0\psi(t)$. So
 $\norm{\psi(t)}=\norm{\psi(0)}$ for all $t$.
@@ -415,12 +420,17 @@ $\psi(t)=(\frac35e^{-it},\frac45e^{it})$.
 \end{essex}
 
 \begin{esspitfall}
-\emph{Position and momentum are not bounded.} They satisfy $QP-PQ=i\hbar I$ on
-smooth functions with bounded support, where $(Q\psi)(x)=x\psi(x)$ and
-$P\psi=-i\hbar\psi'$. But no bounded operators $A$, $B$ on a normed space
-$X\ne\{0\}$ satisfy $AB-BA=I$ (\exr{hilbert-operators:exr:commutator}). So the
-uncertainty principle for bounded operators gives Heisenberg's inequality only
-formally.
+\emph{Position and momentum are not bounded.} In $L^2(\R)$ they are given by
+$(Q\psi)(x)=x\psi(x)$ and $P\psi=-i\hbar\psi'$, with a constant $\hbar>0$. On
+smooth functions with bounded support, $QP-PQ=i\hbar I$. But no bounded
+operators $A$, $B$ on a normed space $X\ne\{0\}$ satisfy $AB-BA=I$
+(\exr{hilbert-operators:exr:commutator}).
+
+So the uncertainty principle for bounded operators gives Heisenberg's inequality
+\[
+  \operatorname{Var}_\psi(Q)\operatorname{Var}_\psi(P)\ge\tfrac14\hbar^2
+\]
+for unit vectors $\psi$ only formally.
 \end{esspitfall}
 
 \begin{essexercises}
