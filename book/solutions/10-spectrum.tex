@@ -3,76 +3,96 @@
 
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:iteration}
-Choose $q$ with $r(A)<q<1$. By the spectral radius formula
-(Theorem~\ref*{book-spectrum:thm:radius}), $\norm{A^n}^{1/n}\to r(A)<q$, so
-there is $N$ with $\norm{A^n}^{1/n}<q$, that is $\norm{A^n}\le q^n$, for
-$n\ge N$. Hence
-$\sum_n\norm{A^n}\le\sum_{n<N}\norm{A^n}+\sum_{n\ge N}q^n<\infty$. By the
+(a) \emph{The series.} Choose $q$ with $r(A)<q<1$. By
+Corollary~\ref*{book-spectrum:cor:growth}~(ii) with $\eps=q-r(A)$, there is a
+constant $C$ with $\norm{A^n}\le Cq^n$ for all $n\ge1$. Hence
+\[
+  \sum_{n\ge0}\norm{A^n}\le1+C\sum_{n\ge1}q^n<\infty .
+\]
+Therefore, by the
 Neumann series
 (Theorem~\ref*{book-operators:thm:neumann}, whose hypothesis is exactly
 $\sum_n\norm{A^n}<\infty$), $I-A$ is invertible with inverse
 $\sum_nA^n$.
 
-We show by induction that $x_k=A^kx_0+\sum_{j=0}^{k-1}A^jb$. For $k=0$
+\emph{A formula for $x_k$.} We show by induction that
+$x_k=A^kx_0+\sum_{j=0}^{k-1}A^jb$. For $k=0$
 this reads $x_0=x_0$. If it holds for $k$, then
 \[
   x_{k+1}=Ax_k+b=A^{k+1}x_0+\sum_{j=0}^{k-1}A^{j+1}b+b
   =A^{k+1}x_0+\sum_{j=0}^kA^jb .
 \]
-As $k\to\infty$, $\norm{A^kx_0}\le\norm{A^k}\norm{x_0}\to0$ (the terms of a
-convergent series tend to $0$), and
+
+\emph{The limit.} As $k\to\infty$, $\norm{A^kx_0}\le\norm{A^k}\norm{x_0}\to0$
+(the terms of a convergent series tend to $0$), and
 $\sum_{j=0}^{k-1}A^jb\to\bigl(\sum_jA^j\bigr)b=(I-A)^{-1}b$. Therefore
 $x_k\to(I-A)^{-1}b$.
 
-If $X=\C^n$ and $r(A)\ge1$, the spectrum of $A$ is its set of
-eigenvalues, so there is an eigenvalue $\lambda$ with $\abs\lambda=r(A)
-\ge1$; let $v\ne0$ be an eigenvector. If $\lambda=1$, take $x_0=0$ and
-$b=v$: then $x_1=v$, $x_2=Av+v=2v$, and by induction
-$x_k=kv$, which diverges. Otherwise take $b=0$ and $x_0=v$: then
-$x_k=\lambda^kv$, and
-$(\lambda^k)$ does not converge when $\abs\lambda\ge1$, $\lambda\ne1$ (if
-$\lambda^k\to c$ then $c=\lambda c$, so
-$c=0$, impossible as $\abs{\lambda^k}\ge1$).
+(b) For a matrix, the spectrum is the finite set of the
+eigenvalues. So there is an eigenvalue $\lambda$ with $\abs\lambda=r(A)
+\ge1$. Let $v\ne0$ be an eigenvector.
 
-\emph{The example in infinite dimension.} For $\lambda_j=-1+\frac1j$,
+\emph{If $\lambda=1$,} take $x_0=0$ and
+$b=v$. Then $x_1=v$, $x_2=Av+v=2v$, and by induction
+$x_k=kv$; this sequence is unbounded, so it does not converge.
+
+\emph{If $\lambda\ne1$,} take $b=0$ and $x_0=v$. Then
+$x_k=\lambda^kv$. Suppose that $(\lambda^k)$ converged to a number $c$. Then
+$\lambda^{k+1}=\lambda\lambda^k$ would give $c=\lambda c$, hence $c=0$; this is
+impossible, as $\abs{\lambda^k}\ge1$. So $(x_k)$ does not converge.
+
+(c) \emph{The spectral radius.} For $\lambda_j=-1+\frac1j$,
 $\sigma(D)$ is the closure of $\{\lambda_j:j\ge1\}$
 (Example~\ref*{book-spectrum:ex:operators}~(a)), that is
 $\{\lambda_j:j\ge1\}\cup\{-1\}$; since $\abs{\lambda_j}=1-\frac1j<1$, we get
 $r(D)=1$.
 
-Let $x_0,b\in\ell^2$, with coordinates $x_0(j)$ and $b(j)$. By the formula for
+\emph{The iteration.} Let $x_0,b\in\ell^2$, with coordinates $x_0(j)$ and
+$b(j)$. By the formula for
 $x_k$ and the geometric sum, the coordinate $j$ of $x_k$ is
 \[
   x_k(j)=\lambda_j^kx_0(j)+\frac{1-\lambda_j^k}{1-\lambda_j}\,b(j) .
 \]
-Let $x(j)=b(j)/(1-\lambda_j)$. As $1-\lambda_j=2-\frac1j\ge1$, the sequence $x$
-is in $\ell^2$, and
+Let $x(j)=b(j)/(1-\lambda_j)$. As $1-\lambda_j=2-\frac1j\ge1$, we have
+$\abs{x(j)}\le\abs{b(j)}$, so the sequence $x$
+is in $\ell^2$. Moreover $x_k(j)-x(j)=\lambda_j^k\bigl(x_0(j)-x(j)\bigr)$; hence
 \[
   \norm{x_k-x}^2=\sum_j\abs{\lambda_j}^{2k}\abs{x_0(j)-x(j)}^2 .
 \]
-Each term tends to $0$ as $k\to\infty$ and is at most $\abs{x_0(j)-x(j)}^2$,
+
+\emph{The limit.} Each term tends to $0$ as $k\to\infty$ and is at most
+$\abs{x_0(j)-x(j)}^2$,
 which has a finite sum; therefore, by dominated convergence for series,
 $x_k\to x$.
+
+Why is there no contradiction with (b)? Each coordinate has its own rate
+$\abs{\lambda_j}<1$, but there is no common rate: $\norm{D^k}=1$ for all $k$.
+
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:multiplication}
-If $\lambda\notin\varphi([0,1])$, then $1/(\lambda-\varphi)$ is continuous and
-$M_{1/(\lambda-\varphi)}$ is a bounded inverse of $\lambda-M_\varphi$. If
-$\lambda=\varphi(t_0)$, every function in
-the range of $\lambda-M_\varphi$ vanishes
-at $t_0$, so the constant $1$ is not in it and $\lambda\in\sigma(M_\varphi)$.
-
+\emph{An eigenvalue is a value taken on an interval.}
 Let $\lambda$ be an eigenvalue: $(\lambda-\varphi)f=0$ with $f\ne0$
-continuous. Choose $t_1$ with $f(t_1)\ne0$; by continuity $f\ne0$ on a
-non-trivial interval around $t_1$, and on this interval
+continuous. Choose $t_1$ with $f(t_1)\ne0$. By continuity, $f\ne0$ on a
+non-trivial interval around $t_1$. On this interval
 $(\lambda-\varphi(t))f(t)=0$ forces $\varphi(t)=\lambda$.
-Conversely, if $\varphi=\lambda$ on $[c,d]$
-with $c<d$, the function $f(t)=\max\{0,(t-c)(d-t)\}$ is continuous,
-non-zero, and vanishes outside $[c,d]$; so $(\lambda-\varphi(t))f(t)=0$
-for every $t$ (one of the two factors vanishes), that is
-$M_\varphi f=\lambda f$.
+
+\emph{Conversely,} let $\varphi=\lambda$ on $[c,d]$
+with $c<d$. The function $f(t)=\max\{0,(t-c)(d-t)\}$ is continuous,
+not the zero function, and vanishes outside $[c,d]$. So
+$(\lambda-\varphi(t))f(t)=0$
+for every $t$: the first factor vanishes on $[c,d]$, the second outside. That
+is, $M_\varphi f=\lambda f$, and $\lambda$ is an eigenvalue.
+
+\emph{The example.} For $\varphi(t)=\max(0,t-\frac12)$, the spectrum is the
+range
+$\varphi([0,1])=[0,\frac12]$. The function $\varphi$ is $0$ on $[0,\frac12]$ and
+strictly increasing on $[\frac12,1]$; so $0$ is the only value taken on a
+non-trivial interval, and $0$ is the only eigenvalue. An eigenvector is
+$f(t)=\max(0,\frac12-t)$.
 
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:jacobson}
+\emph{The inverse of $1-ba$.}
 Let $c=(1-ab)^{-1}$,
 so that $(1-ab)c=c(1-ab)=1$. Then
 \[
@@ -82,17 +102,21 @@ and, in the other order,
 \[
   (1+bca)(1-ba)=1-ba+bca-bcaba=1-ba+bc(1-ab)a=1-ba+ba=1 .
 \]
-Exchanging the roles of $a$ and $b$, $1-ab$ is invertible if and only if $1-ba$
-is.
+So $1-ba$ is invertible. Exchanging the roles of $a$ and $b$, we get that
+$1-ab$ is invertible if and only if $1-ba$ is.
+
+\emph{The spectra.}
 For $\lambda\ne0$, apply this to $\lambda^{-1}a$ and $b$:
 $\lambda-ab=\lambda(1-(\lambda^{-1}a)b)$ is invertible if and only if
 $\lambda-ba=\lambda(1-b(\lambda^{-1}a))$ is. So a non-zero $\lambda$
 belongs to $\sigma(ab)$ if and only if it belongs to $\sigma(ba)$, that is
 $\sigma(ab)\cup\{0\}=\sigma(ba)\cup\{0\}$.
 
+\emph{Two different spectra.}
 On $\ell^2$, $LR=I$ has spectrum $\{1\}$, while $RL$ is the orthogonal
 projection $P$ onto $\{x:x_1=0\}$: $RL(x_1,x_2,\dots)=(0,x_2,x_3,\dots)$.
-Its spectrum is
+
+The spectrum of $P$ is
 $\{0,1\}$: $0$ and $1$ are
 eigenvalues, with eigenvectors $e_1$ ($Pe_1=0$) and $e_2$ ($Pe_2=e_2$);
 and for $\lambda\ne0,1$, $\lambda-P$ is invertible, with inverse
@@ -107,35 +131,57 @@ only at $0$.
 
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:positive}
+\emph{$\norm A$ is in the spectrum.}
 A positive operator is self-adjoint by definition, and by
 Proposition~\ref*{book-hilbert-operators:prop:positive-cs} its norm is
 $\norm A=\sup_{\norm x=1}\inner{Ax}x$, which belongs to $\sigma(A)$ by
 Theorem~\ref*{book-spectrum:thm:hilbert}~(ii).
-Also $\sigma(A)\subseteq[0,\norm A]$
-is compact and non-empty, so $m=\min\sigma(A)\ge0$ exists. For $\alpha>0$,
-$\sigma(A+\alpha I)=\sigma(A)+\alpha\subseteq[m+\alpha,\infty)$
-(Proposition~\ref*{book-spectrum:prop:polynomial}~(i) with
-$p(z)=z+\alpha$), which does not contain $0$; so $A+\alpha I$
-is invertible. Its inverse is self-adjoint (the adjoint of the inverse
-is the inverse of the adjoint,
-Proposition~\ref*{book-hilbert-operators:prop:ker-ran}), hence normal,
-with spectrum
-$\{(\lambda+\alpha)^{-1}:\lambda\in\sigma(A)\}$ by
-Proposition~\ref*{book-spectrum:prop:polynomial}~(ii). By
-Theorem~\ref*{book-spectrum:thm:hilbert}~(i),
-$\norm{(A+\alpha I)^{-1}}=r((A+\alpha I)^{-1})=\max_{\lambda\in\sigma(A)}
-\frac1{\lambda+\alpha}=\frac1{m+\alpha}$, the maximum being attained at
-the smallest $\lambda$, which is $m$.
+
+\emph{The number $m$.} By the same theorem and $\inner{Ax}x\ge0$,
+$\sigma(A)\subseteq[0,\norm A]$. The spectrum
+is compact and non-empty, so $m=\min\sigma(A)$ exists, and $m\ge0$.
+
+\emph{The norm of the inverse.} Let $\alpha>0$. The number $-\alpha$ is not in
+$\sigma(A)\subseteq[0,\infty)$, so $-\alpha\in\rho(A)$, and
+\[
+  (A+\alpha I)^{-1}=-(-\alpha I-A)^{-1}=-R(-\alpha) .
+\]
+The self-adjoint operator $A$ is normal; therefore, by
+Proposition~\ref*{book-spectrum:prop:normal-resolvent},
+\[
+  \norm{(A+\alpha I)^{-1}}=\norm{R(-\alpha)}
+  =\frac1{\dist(-\alpha,\sigma(A))} .
+\]
+For $\lambda\in\sigma(A)$ we have $\lambda\ge m\ge0$, so the distance from
+$-\alpha$ to $\lambda$ is $\lambda+\alpha\ge m+\alpha$, with equality for
+$\lambda=m$. Therefore $\dist(-\alpha,\sigma(A))=m+\alpha$ and
+$\norm{(A+\alpha I)^{-1}}=1/(m+\alpha)$.
+
+\emph{With numbers.} The matrix $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ is
+positive, with $\sigma(A)=\{1,3\}$. So $\norm A=3$, $m=1$ and
+$\norm{(A+I)^{-1}}=\frac12$. Indeed $(A+I)^{-1}=\frac18\begin{bmatrix}3&-1\\-1&3
+\end{bmatrix}$ has the eigenvalues $\frac12$ and $\frac14$.
 
 % ---------------------------------------------------------------------
 \solution{spectrum:exr:CK}
 Suppose, for contradiction, that for every $x\in K$ there is
 $f\in\Cont(K)$ with $\chi(f)\ne f(x)$. Then
-$f_x=f-\chi(f)\ind$ satisfies $\chi(f_x)=0$ and $f_x(x)\ne0$. The open sets
-$\{f_x\ne0\}$ cover $K$; choose a finite subcover indexed by $x_1,\dots,x_m$
-and let $g=\sum_jf_{x_j}\overline{f_{x_j}}=\sum_j\abs{f_{x_j}}^2$.
-Every $y\in K$ lies in some $\{f_{x_j}\ne0\}$, so $g(y)>0$.
-Then $g>0$ on $K$, so $1/g\in\Cont(K)$
-and $g$ is invertible, whence $\chi(g)\ne0$. But
-$\chi(g)=\sum_j\chi(f_{x_j})\chi(\overline{f_{x_j}})=0$, a contradiction.
+$f_x=f-\chi(f)\ind$ satisfies $\chi(f_x)=\chi(f)-\chi(f)\chi(\ind)=0$ and
+$f_x(x)=f(x)-\chi(f)\ne0$.
+
+\emph{A function without zero.} The set $U_x=\{y\in K:f_x(y)\ne0\}$ is open and
+contains $x$. These sets cover the compact space $K$; choose finitely many
+points $x_1,\dots,x_m$ such that $U_{x_1},\dots,U_{x_m}$ cover $K$, and let
+\[
+  g=\sum_{j=1}^mf_{x_j}\overline{f_{x_j}}=\sum_{j=1}^m\abs{f_{x_j}}^2 .
+\]
+Every $y\in K$ lies in some $U_{x_j}$, so $g(y)>0$.
+
+\emph{The contradiction.} As $g$ has no zero, $1/g\in\Cont(K)$
+and $g$ is invertible; therefore $\chi(g)\ne0$
+(Proposition~\ref*{book-spectrum:prop:character}~(i)). But
+\[
+  \chi(g)=\sum_{j=1}^m\chi(f_{x_j})\,\chi\bigl(\overline{f_{x_j}}\bigr)=0 ,
+\]
+because $\chi(f_{x_j})=0$ for every $j$. This is a contradiction.
 Therefore there is $x\in K$ with $\chi(f)=f(x)$ for all $f\in\Cont(K)$.

@@ -4,20 +4,25 @@
 \chaptersubtitle{Eigenvalues beyond finite dimension}
 
 \begin{chapterintro}
-A complex matrix $A$ is invertible unless $\lambda=0$ is an eigenvalue, and
-$\lambda I-A$ fails to be invertible exactly at the eigenvalues. For an
-operator on an infinite-dimensional space, $\lambda I-T$ can fail to be
-invertible without $\lambda$ being an eigenvalue: the right shift $R$ on
+For a complex square matrix $A$, the matrix $\lambda I-A$ fails to be invertible
+exactly when $\lambda$ is an eigenvalue. For an
+operator $T$ on an infinite-dimensional space, $\lambda I-T$ can fail to be
+invertible without $\lambda$ being an eigenvalue. The right shift
+$R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ on
 $\ell^2$ has no
 eigenvalues at all, yet $\lambda I-R$ is not invertible for $\abs\lambda\le1$.
 
 The \emph{spectrum} $\sigma(T)$ is the set of $\lambda$ where invertibility
 fails. For a bounded operator on a complex Banach space $X\ne\{0\}$ it is a
-non-empty compact subset of $\C$, and its size is measured by
+non-empty compact subset of $\C$. The largest modulus of its points is
 the \emph{spectral radius} $r(T)=\lim\norm{T^n}^{1/n}$, which governs the
-long-term behaviour of the powers $T^n$. These facts only use the algebraic
+long-term behaviour of the powers $T^n$.
+
+These facts only use the algebraic
 structure of $\Lin(X)$ together with its complete norm, so they hold in every
-complex unital \emph{Banach algebra}. In commutative Banach algebras, the
+complex unital \emph{Banach algebra}.
+
+In commutative Banach algebras, the
 spectrum is
 described by multiplicative linear functionals, and this gives a short proof
 of Wiener's theorem: the reciprocal of a nowhere-vanishing function with an
@@ -58,6 +63,13 @@ matrix has the eigenvalues $\pm i$.
 \section{Banach algebras}
 \label{spectrum:sec:algebras}
 % =====================================================================
+
+The bounded operators on a Banach space can be added, multiplied by scalars and
+composed, and $\norm{ST}\le\norm S\norm T$. The continuous functions on
+$[0,1]$ can be added, multiplied by scalars and multiplied, and
+$\norm{fg}_\infty\le\norm f_\infty\norm g_\infty$. The arguments about inverses
+in \cref{ch:operators} use nothing more than such rules and completeness. We
+collect them in a definition.
 
 \begin{definition}[Banach algebra]
 \label{spectrum:def:algebra}
@@ -119,7 +131,9 @@ In $\Lin(\ell^2)$ the shifts $L(x_1,x_2,\dots)=(x_2,x_3,\dots)$ and
 $R(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ satisfy $LR=I$, but
 $RL(x_1,x_2,\dots)=(0,x_2,x_3,\dots)$, so $RL\ne I$. Neither $L$ nor $R$ is
 invertible: $L$ is not injective ($Le_1=0$) and $R$ is not onto ($e_1$ is
-not in its range). In finite dimension this cannot happen: for square
+not in its range).
+
+In finite dimension this cannot happen: for square
 matrices, $AB=I$ forces $BA=I$. Both equations $ab=1$ and $ba=1$ are
 needed in the definition of an invertible element.
 \end{pitfall}
@@ -128,17 +142,20 @@ needed in the definition of an invertible element.
 \label{spectrum:ex:algebras}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-  \item $\Lin(X)$ for a Banach space $X\ne\{0\}$, with composition: it is
+  \item \emph{Operators.}
+        $\Lin(X)$ for a Banach space $X\ne\{0\}$, with composition: it is
         a Banach space (\cref{operators:thm:LXY}),
         $\norm{ST}\le\norm S\norm T$ (\cref{operators:prop:submult}), and
         the identity operator has norm $1$. In particular the matrices
         $\C^{n\times n}$ with an operator norm form a Banach algebra.
-        For $2\times2$ matrices, with
+
+        It is not commutative for $n=2$: with
         $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$
         and its transpose $N^\top$,
-        $NN^\top=\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}
-        \ne\begin{bsmallmatrix}0&0\\0&1\end{bsmallmatrix}
-        =N^\top N$.
+        \[
+          NN^\top=\begin{bmatrix}1&0\\0&0\end{bmatrix}
+          \ne\begin{bmatrix}0&0\\0&1\end{bmatrix}=N^\top N .
+        \]
 
         More generally $\Lin(X)$ is not commutative if $\dim X\ge2$. Let $x$,
         $y$ be linearly independent. By \cref{hahn-banach:cor:distance},
@@ -146,17 +163,26 @@ needed in the definition of an invertible element.
         multiplication by a scalar, a $\phi\in\dual X$ with $\phi(x)=1$ and
         $\phi(y)=0$. Let $Sz=\phi(z)y$ and $Pz=\phi(z)x$. Then
         $SPx=Sx=y\ne0$, while $PSx=Py=0$.
-  \item $\Cont(K)$ for a non-empty compact space $K$, $\ell^\infty$, and
+  \item \emph{Functions.}
+        $\Cont(K)$ for a non-empty compact space $K$, $\ell^\infty$, and
         $L^\infty(\mu)$ for a measure $\mu\ne0$, with pointwise multiplication
         and the supremum
         norm (essential supremum for $L^\infty(\mu)$): $\abs{f(x)g(x)}\le\norm
         f_\infty\norm g_\infty$ for (almost)
         every $x$, so $\norm{fg}_\infty\le\norm f_\infty\norm g_\infty$.
         The unit is the constant function $1$. These algebras are
-        commutative. A function $f\in\Cont(K)$ is invertible if and only if it
+        commutative.
+
+        A function $f\in\Cont(K)$ is invertible if and only if it
         has no zero: if it has none, $1/f$ is continuous, and conversely
-        $fg=1$ forces $f(x)\ne0$ for all $x$.
-  \item The \emph{Wiener algebra} $\ell^1(\Z)$, the space of
+        $fg=1$ forces $f(x)\ne0$ for all $x$. For instance, in $\Cont[0,1]$
+        the function $2-t$ is invertible and the function $t$ is not.
+  \item \emph{An algebra without unit.} The space $c_0$ of the sequences that
+        tend to $0$, with multiplication coordinate by coordinate, is a Banach
+        algebra. A unit $u$ would satisfy $ue_k=e_k$, that is $u_k=1$, for all
+        $k$; but $(1,1,\dots)\notin c_0$.
+  \item \emph{Sequences with convolution.}
+        The \emph{Wiener algebra} $\ell^1(\Z)$, the space of
         $a=(a_n)_{n\in\Z}$ with $\norm a_1=\sum_{n\in\Z}\abs{a_n}<\infty$,
         with the convolution $(a*b)_n=\sum_{k\in\Z}a_kb_{n-k}$ and unit
         $e_0$ (\cref{spectrum:lem:wiener}). Here $e_m$ denotes the sequence
@@ -186,16 +212,23 @@ $\sum_n\abs{b_{n-k}}=\norm b_1$; hence
   =\sum_k\abs{a_k}\norm b_1=\norm a_1\norm b_1<\infty .
 \]
 In particular, for each $n$ the inner sum $\sum_k\abs{a_kb_{n-k}}$ is
-finite, so the series defining $(a*b)_n$ converges absolutely; and
-$\norm{a*b}_1=\sum_n\bigl|\sum_ka_kb_{n-k}\bigr|\le\sum_n\sum_k
-\abs{a_k}\abs{b_{n-k}}=\norm a_1\norm b_1$.
+finite, so the series defining $(a*b)_n$ converges absolutely. Moreover
+\[
+  \norm{a*b}_1=\sum_n\Bigl|\sum_ka_kb_{n-k}\Bigr|\le\sum_n\sum_k
+  \abs{a_k}\abs{b_{n-k}}=\norm a_1\norm b_1 .
+\]
 
 \emph{Step 2: the algebra axioms.} The space $\ell^1(\Z)$ is a Banach
 space (it is $\ell^1$ after enumerating $\Z$ as $0,1,-1,2,-2,\dots$;
-\cref{normed-spaces:thm:lp-complete}). The substitution $j=n-k$ gives
-$(a*b)_n=\sum_ja_{n-j}b_j=(b*a)_n$. Each $(a*b)_n$ is linear in $a$ and
+\cref{normed-spaces:thm:lp-complete}).
+
+The substitution $j=n-k$ gives
+$(a*b)_n=\sum_ja_{n-j}b_j=(b*a)_n$: the multiplication is commutative. Each
+$(a*b)_n$ is linear in $a$ and
 in $b$, so $*$ is bilinear. For the unit, $(e_0*b)_n=\sum_k(e_0)_kb_{n-k}
-=b_n$, and $\norm{e_0}_1=1$. For associativity,
+=b_n$, and $\norm{e_0}_1=1$.
+
+For associativity,
 \[
   ((a*b)*c)_n=\sum_l(a*b)_{n-l}\,c_l=\sum_l\sum_ja_jb_{n-l-j}c_l
   \quad\text{and}\quad
@@ -243,13 +276,22 @@ which has positive measure. Hence $f=f_a$.
 \begin{intuition}
 An element $a$ of the Wiener algebra is a list of Fourier coefficients,
 and $f_a$ is the function that has these coefficients. Convolution of
-the lists is multiplication of the functions. For instance
+the lists is multiplication of the functions.
+
+For instance
 $f_{e_m}(t)=e^{imt}$, and $e_m*e_k=e_{m+k}$ because
-$e^{imt}e^{ikt}=e^{i(m+k)t}$; in particular $e_1*e_{-1}=e_0$, so $e_1$ is
-invertible with inverse $e_{-1}$. With numbers: for $a=e_0+\frac12e_1$,
-$a*a=e_0+2\cdot\frac12e_1+\frac14e_2=e_0+e_1+\frac14e_2$, which matches
-$(1+\frac12e^{it})^2=1+e^{it}+\frac14e^{2it}$.
+$e^{imt}e^{ikt}=e^{i(m+k)t}$. In particular $e_1*e_{-1}=e_0$, so $e_1$ is
+invertible with inverse $e_{-1}$.
+
+With numbers: for $a=e_0+\frac12e_1$,
+\[
+  a*a=e_0+2\cdot\tfrac12e_1+\tfrac14e_2=e_0+e_1+\tfrac14e_2 ,
+\]
+which matches $(1+\frac12e^{it})^2=1+e^{it}+\frac14e^{2it}$.
 \end{intuition}
+
+When is an element invertible? The geometric series answers for the elements
+close to $1$, and then for those close to any invertible element.
 
 \begin{lemma}[Neumann series in a Banach algebra]
 \label{spectrum:lem:neumann}
@@ -313,10 +355,13 @@ An element close to an invertible one is invertible, and the more
 comfortably invertible $a$ is (the smaller $\norm{a^{-1}}$), the larger
 the ball around $a$ that stays inside $G$. The radius $1/\norm{a^{-1}}$
 cannot be improved in general: for $a=1$ it equals $1$, and $b=0$, at
-distance exactly $1$ from $a$, is not invertible. In $\Cont[0,1]$ the
-statement is visible: if $\abs{f}\ge\delta>0$ on $[0,1]$, then
-$\norm{1/f}_\infty\le1/\delta$, and every $g$ with $\norm{g-f}_\infty<
-\delta$ satisfies $\abs{g(x)}\ge\abs{f(x)}-\abs{g(x)-f(x)}>0$, so $g$ has
+distance exactly $1$ from $a$, is not invertible.
+
+In $\Cont[0,1]$ the
+statement is visible. Let $\delta=\min\abs f>0$; then
+$\norm{1/f}_\infty=1/\delta$, so the radius is $\delta$. Every $g$ with
+$\norm{g-f}_\infty<\delta$ satisfies
+$\abs{g(x)}\ge\abs{f(x)}-\abs{g(x)-f(x)}>0$ for all $x$, so $g$ has
 no zero.
 \end{intuition}
 
@@ -324,6 +369,10 @@ no zero.
 \section{Spectrum and spectral radius}
 \label{spectrum:sec:spectrum}
 % =====================================================================
+
+The eigenvalues of a matrix $A$ are the numbers $\lambda$ for which
+$\lambda I-A$ is not invertible. Invertibility makes sense in every unital
+algebra, so we can use this property as a definition.
 
 \begin{definition}[Spectrum, resolvent]
 \label{spectrum:def:spectrum}
@@ -341,12 +390,14 @@ $T\in\Lin(X)$, where $X\ne\{0\}$ is a complex Banach space, is its spectrum in
 the algebra $\Lin(X)$. (For $X=\{0\}$ the only operator is invertible, with
 $\norm I=0$: this space is excluded.)
 
+\paragraph{Operators and matrices.}
 The operator $\lambda-T$ is invertible in $\Lin(X)$ if and only if it is
 bijective: an
 invertible operator is bijective, and a bounded bijection of a Banach
 space has a bounded inverse by the bounded inverse theorem
 (\cref{completeness-consequences:cor:inverse}). Therefore
 $\lambda\in\sigma(T)$ if and only if $\lambda-T$ is not injective or not onto.
+
 For a
 matrix $A\in\C^{n\times n}$, injective and onto are equivalent, so
 $\sigma(A)$ is the set of eigenvalues, the roots of
@@ -356,7 +407,7 @@ $\det(\lambda I-A)$.
 and the spectral radius of an element $a$.}
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.25]
+\begin{tikzpicture}[scale=0.97]
   \draw[-{Stealth}] (-2.5,0) -- (2.7,0);
   \draw[-{Stealth}] (0,-2.25) -- (0,2.35);
   \draw[dashed] (0,0) circle (2.1);
@@ -414,25 +465,37 @@ Three computations straight from the definition.
         blows up as $\lambda\to0$, the point of the spectrum.
 \end{enumerate}
 
+To study the spectrum we look at its complement: how does the resolvent
+$R(\lambda)$ depend on $\lambda$? For a number $a$ the answer is familiar:
+$R(\lambda)=\frac1{\lambda-a}$ is a holomorphic function of $\lambda\ne a$, and
+\[
+  \frac1{\lambda-a}-\frac1{\mu-a}=\frac{\mu-\lambda}{(\lambda-a)(\mu-a)} .
+\]
+The same formulas hold in an algebra.
+
+\bookroom{5cm}
 \begin{lemma}[The resolvent]
 \label{spectrum:lem:resolvent}
 Let $a$ be an element of a complex unital Banach algebra $\mathcal A$.
-The resolvent set $\rho(a)$ is open, and $R$ is continuous on $\rho(a)$.
-For $\lambda,\mu\in\rho(a)$,
-$R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)R(\mu)$
-(the \emph{resolvent identity}). For every
-$\phi\in\dual{\mathcal A}$ the function
-$\lambda\mapsto\phi(R(\lambda))$ is holomorphic on $\rho(a)$, with
-derivative $-\phi(R(\lambda)^2)$. For $\abs\lambda>\norm a$, the number
-$\lambda$ belongs to $\rho(a)$, and
-\[
-  R(\lambda)=\sum_{n=0}^\infty\frac{a^n}{\lambda^{n+1}},\qquad
-  \norm{R(\lambda)}\le\frac1{\abs\lambda-\norm a} .
-\]
+\begin{enumerate}
+  \item The resolvent set $\rho(a)$ is open, and $R$ is continuous on $\rho(a)$.
+  \item \emph{(Resolvent identity)} For $\lambda,\mu\in\rho(a)$,
+        $R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)R(\mu)$.
+  \item For every
+        $\phi\in\dual{\mathcal A}$ the function
+        $\lambda\mapsto\phi(R(\lambda))$ is holomorphic on $\rho(a)$, with
+        derivative $-\phi(R(\lambda)^2)$.
+  \item For $\abs\lambda>\norm a$, the number
+        $\lambda$ belongs to $\rho(a)$, and
+        \[
+          R(\lambda)=\sum_{n=0}^\infty\frac{a^n}{\lambda^{n+1}},\qquad
+          \norm{R(\lambda)}\le\frac1{\abs\lambda-\norm a} .
+        \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-\emph{Open set, continuity.} Let $h(\lambda)=\lambda1-a$. The map
+(i) Let $h(\lambda)=\lambda1-a$. The map
 $h\colon\C\to\mathcal A$ is continuous, since
 $\norm{h(\lambda)-h(\mu)}=\abs{\lambda-\mu}$. The resolvent set is
 $\rho(a)=h^{-1}(G)$, the preimage of the open set $G$
@@ -441,7 +504,7 @@ $\rho(a)$, $R$ is the composition of $h$ with the inversion
 $b\mapsto b^{-1}$, which is continuous on $G$
 (\cref{spectrum:lem:neumann}~(iii)); thus $R$ is continuous.
 
-\emph{Resolvent identity.} Since $(\mu-a)-(\lambda-a)=(\mu-\lambda)1$,
+(ii) Since $(\mu-a)-(\lambda-a)=(\mu-\lambda)1$,
 \begin{align*}
   (\mu-\lambda)R(\lambda)R(\mu)
   &=R(\lambda)\bigl((\mu-a)-(\lambda-a)\bigr)R(\mu)\\
@@ -449,7 +512,8 @@ $b\mapsto b^{-1}$, which is continuous on $G$
   =R(\lambda)-R(\mu).
 \end{align*}
 
-\emph{Holomorphy.} Fix $\lambda\in\rho(a)$. For $\mu\in\rho(a)$,
+(iii) A function is holomorphic on an open set if it has a complex derivative at
+each point. Fix $\lambda\in\rho(a)$. For $\mu\in\rho(a)$,
 $\mu\ne\lambda$, the resolvent identity and the linearity of $\phi$ give
 \[
   \frac{\phi(R(\mu))-\phi(R(\lambda))}{\mu-\lambda}
@@ -461,7 +525,7 @@ and $\phi(R(\lambda)R(\mu))\to\phi(R(\lambda)^2)$ by continuity of $\phi$.
 Hence $\lambda\mapsto\phi(R(\lambda))$ is complex differentiable at every
 point of the open set $\rho(a)$, with derivative $-\phi(R(\lambda)^2)$.
 
-\emph{Large $\lambda$.} Let $\abs\lambda>\norm a$. Then
+(iv) Let $\abs\lambda>\norm a$. Then
 $\lambda-a=\lambda(1-a/\lambda)$ with $\norm{a/\lambda}=\norm a/
 \abs\lambda<1$. By \cref{spectrum:lem:neumann}~(i), $1-a/\lambda$ is
 invertible; hence $\lambda\in\rho(a)$, and
@@ -475,12 +539,17 @@ invertible; hence $\lambda\in\rho(a)$, and
 \]
 \end{proof}
 
-For the nilpotent matrix $N$ of p.~\pageref{spectrum:par:first}, the series
-stops after
+For the nilpotent matrix $N$ of p.~\pageref{spectrum:par:first}, the series in
+(iv) stops after
 two terms, $R(\lambda)=\frac1\lambda I+\frac1{\lambda^2}N$, and is valid
 for all $\lambda\ne0$, not only for $\abs\lambda>\norm N=1$. How far
 inside the disc of radius $\norm a$ the series still converges is the
 subject of \cref{spectrum:thm:radius}.
+
+Is the spectrum ever empty? For a matrix, $\det(\lambda I-A)$ is a polynomial in
+$\lambda$, which has a root by the fundamental theorem of algebra. In general
+there is no determinant; Liouville's theorem, from which the fundamental theorem
+of algebra can be deduced, takes its place.
 
 \begin{theorem}[The spectrum is non-empty and compact]
 \label{spectrum:thm:spectrum}
@@ -490,11 +559,14 @@ of $\{\lambda:\abs\lambda\le\norm a\}$.
 \end{theorem}
 
 \begin{proof}
+Step~1 is a consequence of the lemma. Steps~2 and~3 show, by contradiction, that
+the spectrum is not empty.
+
 \emph{Step 1: compact.} By \cref{spectrum:lem:resolvent}, $\rho(a)$ is
 open, so its complement $\sigma(a)$ is closed; and every $\lambda$ with
 $\abs\lambda>\norm a$ is in $\rho(a)$, so $\sigma(a)$ is contained in the
 disc $\{\abs\lambda\le\norm a\}$. A closed bounded subset of $\C$ is
-compact.
+compact; therefore $\sigma(a)$ is compact.
 
 \emph{Step 2: if $\sigma(a)$ were empty, every $\phi\circ R$ would be a
 bounded entire function.} Suppose $\sigma(a)=\varnothing$, that is
@@ -506,7 +578,9 @@ holomorphic on all of $\C$. For $\abs\lambda\ge\norm a+1$,
   \le\frac{\norm\phi}{\abs\lambda-\norm a}\le\norm\phi ,
 \]
 and on the compact disc $\{\abs\lambda\le\norm a+1\}$ the continuous
-function $f$ is bounded. So $f$ is a bounded entire function; therefore,
+function $f$ is bounded.
+
+So $f$ is a bounded entire function; therefore,
 by Liouville's theorem (\complexanbook{}, Chapter~6), $f$ is
 constant. The displayed bound also shows $f(\lambda)\to0$ as
 $\abs\lambda\to\infty$; hence the constant is $0$.
@@ -528,25 +602,36 @@ $1=(-a)R(0)=(-a)0=0$, which contradicts $\norm1=1$.
         $\R^{2\times2}$, the rotation $J$ of the beginning of the
         chapter has $\lambda I-J$ invertible for every $\lambda\in\R$:
         its ``real spectrum'' is empty.
-  \item \emph{Completeness} is needed for boundedness and closedness: the
-        proof uses the Neumann series. In the algebra $\mathcal P$ of
+  \item \emph{Completeness} is needed for boundedness: the
+        proof uses the Neumann series. Let $\mathcal P$ be the algebra of
         polynomial functions on $[0,1]$ with the supremum norm (all
-        axioms hold except completeness), a product of two polynomials is
+        axioms hold except completeness). A product of two polynomials is
         the constant $1$ only if both are constant. So for $p(t)=t$ the
         polynomial $\lambda-p$ is invertible in $\mathcal P$ for
         \emph{no} $\lambda\in\C$: its spectrum in $\mathcal P$ is all of
-        $\C$, although $\norm p_\infty=1$. In the Banach algebra
+        $\C$, although $\norm p_\infty=1$.
+
+        In the Banach algebra
         $\Cont[0,1]$ the same function has spectrum $[0,1]$
         (p.~\pageref{spectrum:par:first}): the spectrum depends on the
         algebra in which inverses are sought.
 
-        Nor need the spectrum be closed. Let $\mathcal Q\subseteq\Cont[0,1]$
+  \item \emph{Completeness} is also needed for closedness. Let
+        $\mathcal Q\subseteq\Cont[0,1]$
         be the algebra of the functions $q(t)/(2-t)^k$, $q$ a polynomial and
-        $k\ge0$, with the supremum norm. In $\mathcal Q$ the function $2-p$
-        has the inverse $t\mapsto1/(2-t)$. If $\lambda-p$ is invertible in
-        $\mathcal Q$, then $(\lambda-t)q(t)=(2-t)^k$ for some $q$ and $k$, for
-        all $t\in[0,1]$, hence for all $t\in\C$; for $t=\lambda$ this gives
-        $0=(2-\lambda)^k$, so $k\ge1$ and $\lambda=2$. Thus the spectrum
+        $k\ge0$, with the supremum norm, and again $p(t)=t$. In $\mathcal Q$ the
+        function $2-p$ has the inverse $t\mapsto1/(2-t)$.
+
+        Conversely, let $\lambda-p$ be invertible in $\mathcal Q$. Then there
+        are $q$ and $k$ with
+        \[
+          (\lambda-t)\,q(t)=(2-t)^k
+        \]
+        for all $t\in[0,1]$, hence for all $t\in\C$, since two polynomials that
+        agree at infinitely many points are equal. For $t=\lambda$ this gives
+        $0=(2-\lambda)^k$, so $k\ge1$ and $\lambda=2$.
+
+        Thus the spectrum
         of $p$ in $\mathcal Q$ is $\C\setminus\{2\}$, neither bounded nor
         closed.
   \item \emph{Why the functionals $\phi$?} Liouville's theorem is a
@@ -575,30 +660,48 @@ onto $\mathcal A$, since $\norm{\lambda1}=\abs\lambda$. Over $\R$ the
 statement fails: $\C$ itself is a real Banach algebra in which every
 non-zero element is invertible, and $\C\ne\R1$.
 
+The theorem bounds the spectrum by $r(a)\le\norm a$, and the nilpotent matrix
+$N$ shows that $r(a)$ can be much smaller. How can $r(a)$ be computed without
+knowing the spectrum? Take the norm of a high power.
+
 \begin{theorem}[Spectral radius formula]
 \label{spectrum:thm:radius}
 For every $a$ in a complex unital Banach algebra $\mathcal A$,
-$r(a)=\lim_n\norm{a^n}^{1/n}=\inf_n\norm{a^n}^{1/n}$.
+\[
+  r(a)=\lim_{n\to\infty}\norm{a^n}^{1/n}=\inf_{n\ge1}\norm{a^n}^{1/n} .
+\]
 \end{theorem}
 
 \begin{proof}
+We show two inequalities: $r(a)\le\inf_n\norm{a^n}^{1/n}$ (Step~1) and
+$\limsup_n\norm{a^n}^{1/n}\le r(a)$ (Steps~2 and~3). The first one is algebra.
+For the second, the series $\sum_na^nz^{n+1}$ for $R(1/z)$ is known to converge
+for $\abs z<1/\norm a$; Step~2 shows, by complex analysis, that it converges, in
+a weak sense, as long as $\abs z<1/r(a)$, and Step~3 deduces a bound of the
+norms $\norm{a^n}$.
+
 \emph{Step 1: $r(a)\le\inf_{n\ge1}\norm{a^n}^{1/n}$.}
-Let $\lambda\in\sigma(a)$ and $n\ge1$. We show $\lambda^n\in\sigma(a^n)$.
-Let $b=\sum_{k=0}^{n-1}\lambda^{n-1-k}a^k$. The sum telescopes:
+Let $\lambda\in\sigma(a)$ and $n\ge1$. We first show that
+$\lambda^n\in\sigma(a^n)$.
+Let $b=\sum_{k=0}^{n-1}\lambda^{n-1-k}a^k$ (for $n=2$, $b=\lambda+a$). The sum
+telescopes:
 \[
   (\lambda-a)b=\sum_{k=0}^{n-1}\lambda^{n-k}a^k
-  -\sum_{k=0}^{n-1}\lambda^{n-1-k}a^{k+1}=\lambda^n-a^n ,
+  -\sum_{k=0}^{n-1}\lambda^{n-1-k}a^{k+1}=\lambda^n-a^n .
 \]
-and $b(\lambda-a)=\lambda^n-a^n$ in the same way, because $b$ and
-$\lambda-a$ are polynomials in $a$ and commute. If $\lambda^n-a^n$ were
-invertible, with inverse $d$, then $(\lambda-a)(bd)=1$ and
+Also $b(\lambda-a)=\lambda^n-a^n$, because $b$ and
+$\lambda-a$ are polynomials in $a$ and commute.
+
+Suppose that $\lambda^n-a^n$ were
+invertible, with inverse $d$. Then $(\lambda-a)(bd)=1$ and
 $(db)(\lambda-a)=1$, so $\lambda-a$ would have a right and a left
 inverse and be invertible (\cref{spectrum:lem:rules}~(iii)), which is
-false. Hence $\lambda^n\in\sigma(a^n)$, and
-\cref{spectrum:thm:spectrum} applied to $a^n$ gives
+false. Hence $\lambda^n\in\sigma(a^n)$.
+
+Therefore, by \cref{spectrum:thm:spectrum} applied to $a^n$,
 $\abs\lambda^n\le\norm{a^n}$, that is
 $\abs\lambda\le\norm{a^n}^{1/n}$. Taking the supremum over
-$\lambda\in\sigma(a)$ and the infimum over $n$ gives
+$\lambda\in\sigma(a)$ and then the infimum over $n$ gives
 $r(a)\le\inf_n\norm{a^n}^{1/n}$.
 
 \emph{Step 2: a power series that converges further than expected.}
@@ -608,11 +711,13 @@ we have $\abs{1/z}>r(a)$, so $1/z\in\rho(a)$, and we may define
 \[
   g(z)=\phi\bigl(R(1/z)\bigr)\quad(z\in D,\ z\ne0),\qquad g(0)=0 .
 \]
-On $D\setminus\{0\}$, $g$ is holomorphic, as the composition of
+\emph{$g$ is holomorphic on $D$.}
+On $D\setminus\{0\}$, $g$ is the composition of
 $z\mapsto1/z$ with the holomorphic function $\phi\circ R$
-(\cref{spectrum:lem:resolvent}). On the smaller disc $\abs z<1/\norm a$
+(\cref{spectrum:lem:resolvent}~(iii)); so $g$ is holomorphic there. On the
+smaller disc $\abs z<1/\norm a$
 (all of $\C$ if $a=0$),
-the series of \cref{spectrum:lem:resolvent} with $\lambda=1/z$, and the
+the series of \cref{spectrum:lem:resolvent}~(iv) with $\lambda=1/z$, and the
 continuity and linearity of $\phi$, give
 \[
   g(z)=\phi\Bigl(\sum_{n=0}^\infty a^nz^{n+1}\Bigr)
@@ -620,7 +725,9 @@ continuity and linearity of $\phi$, give
 \]
 and the formula also holds at $z=0$. A convergent power series is
 holomorphic, so $g$ is holomorphic near $0$ as well; therefore $g$ is
-holomorphic on the whole disc $D$. A function holomorphic on a disc
+holomorphic on the whole disc $D$.
+
+\emph{The series converges on $D$.} A function holomorphic on a disc
 about $0$ is the sum of its Taylor series at $0$ on the \emph{whole}
 disc (\complexanbook{}, Chapter~6), and its Taylor coefficients
 are those of any power series that represents it near $0$. Thus
@@ -651,20 +758,38 @@ $\abs\mu>r(a)$; hence $\limsup_n\norm{a^n}^{1/n}\le r(a)$.
 so the limit exists and equals both $r(a)$ and the infimum.
 \end{proof}
 
-\begin{intuition}
-The spectral radius is the exact exponential growth rate of the powers
-of $a$. The useful form is: \emph{for every $\eps>0$ there is a
-constant $C_\eps$ with}
-\[
-  \norm{a^n}\le C_\eps\,(r(a)+\eps)^n\quad\text{for all }n\ge0,
-  \qquad\text{while}\qquad\norm{a^n}\ge r(a)^n .
-\]
-(The first bound holds for $n\ge n_0$ with $C_\eps=1$, because
-$\norm{a^n}^{1/n}\to r(a)$; enlarge $C_\eps$ to cover $n<n_0$. The second
-is the theorem: $r(a)$ is the infimum of the $\norm{a^n}^{1/n}$.) In particular,
-if $r(a)<1$ then $a^n\to0$ geometrically,
-even when $\norm a$ is large; and if $r(a)>1$ then $\norm{a^n}\to\infty$.
-\end{intuition}
+The spectral radius is the exponential growth rate of the powers
+of $a$. This is the form in which the theorem is used most often.
+
+\begin{corollary}[Growth of the powers]
+\label{spectrum:cor:growth}
+Let $a$ be an element of a complex unital Banach algebra.
+\begin{enumerate}
+  \item $\norm{a^n}\ge r(a)^n$ for all $n\ge1$.
+  \item For every $\eps>0$ there is a constant $C_\eps$ with
+        $\norm{a^n}\le C_\eps\,(r(a)+\eps)^n$ for all $n\ge1$.
+  \item $a^n\to0$ if and only if $r(a)<1$. If $r(a)>1$, then
+        $\norm{a^n}\to\infty$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) By the theorem, $r(a)\le\norm{a^n}^{1/n}$ for every $n\ge1$.
+
+(ii) As $\norm{a^n}^{1/n}\to r(a)$, there is $n_0$ such that
+$\norm{a^n}^{1/n}\le r(a)+\eps$ for $n\ge n_0$. So the bound holds for these $n$
+with the constant $1$. For the finitely many $n<n_0$, it holds with the largest
+of the numbers $\norm{a^n}/(r(a)+\eps)^n$. Take for $C_\eps$ the larger of the
+two constants.
+
+(iii) If $r(a)<1$, choose $\eps>0$ with $q=r(a)+\eps<1$. By (ii),
+$\norm{a^n}\le C_\eps q^n\to0$. If $r(a)\ge1$, then $\norm{a^n}\ge1$ for all $n$
+by (i), so $a^n\not\to0$. If $r(a)>1$, then $r(a)^n\to\infty$, and so does
+$\norm{a^n}$ by (i).
+\end{proof}
+
+So for $r(a)<1$ the powers tend to $0$ geometrically, even when $\norm a$ is
+large. But (ii) says nothing about the first powers, as the next example shows.
 
 \begin{example*}[Norm large, spectral radius small]
 \pagelabel{spectrum:par:transient}
@@ -681,7 +806,9 @@ commute and $N^2=0$, the binomial formula has two terms:
 The corner entry $20n\,2^{-n}$ takes the values $10$, $10$, $7.5$, $5$,
 $3.125$ for $n=1,\dots,5$, then $200/1024\approx0.195$ for $n=10$ and
 $400/2^{20}\approx3.8\times10^{-4}$ for $n=20$: the powers first stay of
-size $10$, then decay like $n2^{-n}$. The Euclidean operator norm of a matrix
+size $10$, then decay like $n2^{-n}$.
+
+The Euclidean operator norm of a matrix
 is at least
 the modulus of each entry and at most the sum of the moduli of all
 entries, so
@@ -690,39 +817,127 @@ $20n\,2^{-n}\le\norm{A^n}\le(20n+2)2^{-n}$, and
   \tfrac12(20n)^{1/n}\le\norm{A^n}^{1/n}\le\tfrac12(20n+2)^{1/n}
   \to\tfrac12=r(A),
 \]
-as the formula predicts ($(20n)^{1/n}=e^{\log(20n)/n}\to1$).
+as the formula predicts ($(20n)^{1/n}=e^{\log(20n)/n}\to1$). The convergence is
+slow: $\norm{A^n}^{1/n}\approx1.26$ for $n=5$ and $0.67$ for $n=20$.
+
+\emph{The exact norm.} Let $\sigma\ge\tau$ be the singular values of $A^n$, with
+$\sigma=\norm{A^n}$. The sum of their squares is the sum of the squares of the
+entries, and their product is $\det A^n=4^{-n}$; hence
+\[
+  (\sigma-\tau)^2=(20n\,2^{-n})^2,\qquad
+  (\sigma+\tau)^2=(20n\,2^{-n})^2+4\cdot4^{-n},
+\]
+and $\norm{A^n}=\sigma=2^{-n}\bigl(10n+\sqrt{100n^2+1}\bigr)$.
 \end{example*}
+
+\bookroom{9cm}
+\figureintro{\Cref{spectrum:fig:transient} shows the norms of this example.}
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=7.4cm, height=5.6cm, axis lines=left, xmin=0,
+  xmax=21, ymin=0.0000003, ymax=3000, xtick={0,5,10,15,20},
+  ytick={0.000001,0.0001,0.01,1}, xlabel={$n$}, title={norms of the powers},
+  samples at={1,2,...,20},
+  legend style={draw=none, fill=none, font=\small, at={(0.98,1)},
+  anchor=north east}, legend cell align=left]
+  \addplot[only marks, mark=*, mark size=1.3pt, bookaccent]
+    {2^(-x)*(10*x+sqrt(100*x^2+1))};
+  \addplot[only marks, mark=square*, mark size=1.1pt, bookpitfall] {2^(-x)};
+  \legend{{$\norm{A^n}$},{$r(A)^n=2^{-n}$}}
+\end{semilogyaxis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.4cm, height=5.6cm, axis lines=left, xmin=0,
+  xmax=63, ymin=0, ymax=11.5, xtick={0,20,40,60},
+  ytick={0.5,5,10}, xlabel={$n$}, title={their $n$th roots},
+  samples at={1,2,...,60},
+  legend style={draw=none, fill=none, font=\small, at={(0.98,0.9)},
+  anchor=north east}, legend cell align=left]
+  \addplot[only marks, mark=*, mark size=1.1pt, bookaccent]
+    {0.5*(10*x+sqrt(100*x^2+1))^(1/x)};
+  \addplot[thick, dashed, bookpitfall, domain=0:60, samples at={0,60}]
+    {0.5};
+  \legend{{$\norm{A^n}^{1/n}$},{$r(A)=\frac12$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The matrix $A$ of the example ``Norm large, spectral radius small''.
+Left, with a logarithmic vertical scale: the norms $\norm{A^n}$ (blue) start near
+$10$, far above the numbers $r(A)^n=2^{-n}$ (red squares), and then decrease at
+almost the same rate. Right: the roots $\norm{A^n}^{1/n}$ (blue) decrease to
+$r(A)=\frac12$ (dashed red line).}
+\label{spectrum:fig:transient}
+\end{figure}
 
 \begin{example*}[Two quasinilpotent operators: a nilpotent matrix and the
 Volterra operator]
 \pagelabel{spectrum:ex:quasinilpotent}
-The nilpotent matrix $N$ is the extreme case: $\norm N=1$ but $r(N)=0$.
 An element $a$ with $r(a)=0$ is \emph{quasinilpotent}; its spectrum is
 $\{0\}$, the only non-empty subset of the disc of radius $0$.
 
+The nilpotent matrix $N$ is quasinilpotent, since $N^2=0$; its norm is $1$.
+
 The Volterra operator $(Vf)(s)=\int_0^sf(t)\,dt$ on $\Cont[0,1]$ is
-quasinilpotent. Indeed $\norm{V^n}\le\frac1{n!}$
-(\cref{operators:ex:volterra}), and $n!\ge(n/e)^n$ because
+quasinilpotent, although no power of $V$ is $0$. Recall that
+$\norm{V^n}\le\frac1{n!}$
+(\cref{operators:ex:volterra}). Moreover $n!\ge(n/e)^n$, because
 $e^n=\sum_kn^k/k!\ge n^n/n!$; therefore
 \[
   \norm{V^n}^{1/n}\le\Bigl(\frac1{n!}\Bigr)^{1/n}\le\frac en\to0,
 \]
-so $r(V)=0$ and $\sigma(V)=\{0\}$. This explains why $(I-\lambda V)f=g$
+so $r(V)=0$ and $\sigma(V)=\{0\}$.
+
+This explains why $(I-\lambda V)f=g$
 was solvable for every $\lambda$ in \cref{operators:ex:volterra}: for
 $\lambda\ne0$, $I-\lambda V=\lambda(\lambda^{-1}-V)$, and
 $\lambda^{-1}\notin\sigma(V)$.
 \end{example*}
 
 \begin{pitfall}[The spectral radius is not a norm]
-For $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ and its
-transpose, $r(N)=r(N^\top)=0$ although neither matrix is $0$; and
+Let $N=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$, with
+transpose $N^\top$. Then $r(N)=r(N^\top)=0$ although neither matrix is $0$.
+
+The triangle inequality fails:
 $N+N^\top=\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$ has
-the eigenvalues $\pm1$, so $r(N+N^\top)=1>r(N)+r(N^\top)$. Likewise
+the eigenvalues $\pm1$, so $r(N+N^\top)=1>0=r(N)+r(N^\top)$.
+
+The product inequality fails:
 $NN^\top=\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$ has
-$r(NN^\top)=1>r(N)r(N^\top)$. For \emph{commuting} elements one does
-have $r(a+b)\le r(a)+r(b)$ and $r(ab)\le r(a)r(b)$; we shall not need
-this.
+$r(NN^\top)=1>0=r(N)\,r(N^\top)$.
 \end{pitfall}
+
+For \emph{commuting} elements both inequalities hold.
+
+\begin{proposition}[Spectral radius of commuting elements]
+\label{spectrum:prop:commuting}
+Let $a$, $b$ be elements of a complex unital Banach algebra with $ab=ba$. Then
+$r(ab)\le r(a)\,r(b)$ and $r(a+b)\le r(a)+r(b)$.
+\end{proposition}
+
+\begin{proof}
+\emph{The product.} As $ab=ba$, $(ab)^n=a^nb^n$. Hence
+\[
+  \norm{(ab)^n}^{1/n}\le\norm{a^n}^{1/n}\,\norm{b^n}^{1/n} ,
+\]
+and the limit $n\to\infty$ gives $r(ab)\le r(a)r(b)$.
+
+\emph{The sum.} Let $\eps>0$, $s=r(a)+\eps$ and $t=r(b)+\eps$. By
+\cref{spectrum:cor:growth}~(ii) there is a constant $C\ge1$ with
+$\norm{a^k}\le Cs^k$ and $\norm{b^k}\le Ct^k$ for all $k\ge0$. As $ab=ba$, the
+binomial formula holds, and
+\[
+  \norm{(a+b)^n}\le\sum_{k=0}^n\binom nk\norm{a^k}\norm{b^{n-k}}
+  \le C^2\sum_{k=0}^n\binom nks^kt^{n-k}=C^2(s+t)^n .
+\]
+Therefore $\norm{(a+b)^n}^{1/n}\le C^{2/n}(s+t)\to s+t$, and
+$r(a+b)\le s+t=r(a)+r(b)+2\eps$. This holds for every $\eps>0$; hence
+$r(a+b)\le r(a)+r(b)$.
+\end{proof}
+
+How does the spectrum change when $a$ is replaced by $a^2$, by $a+1$ or by
+$a^{-1}$? In the best possible way: one applies the same operation to the points
+of the spectrum.
 
 \begin{proposition}[Polynomials and inverses]
 \label{spectrum:prop:polynomial}
@@ -737,6 +952,9 @@ Let $a$ be an element of a complex unital Banach algebra $\mathcal A$.
 \end{proposition}
 
 \begin{proof}
+The idea is to factor $p(z)-\mu$ into factors $z-z_j$ and to ask which of the
+factors $a-z_j$ are invertible.
+
 \emph{Step 1: a product of commuting elements $u_1,\dots,u_k$ is
 invertible if and only if each $u_j$ is.} Let $P=u_1\cdots u_k$. If each $u_j$
 is
@@ -754,7 +972,9 @@ can be put in first position, so each $u_j$ is invertible.
 \emph{Step 2: (i).} If $p$ is the constant $c$, then $p(a)=c1$, and both
 sides equal $\{c\}$: $\sigma(c1)=\{c\}$
 (p.~\pageref{spectrum:par:first}), and $p(\sigma(a))=\{c\}$ because $\sigma(a)$
-is non-empty. Otherwise let
+is non-empty.
+
+Otherwise let
 $d\ge1$ be the degree of $p$, fix $\mu\in\C$, and factor the polynomial
 $p(z)-\mu$ over $\C$:
 \[
@@ -762,7 +982,9 @@ $p(z)-\mu$ over $\C$:
 \]
 The same identity holds with $a$ in place of $z$, since expanding the
 product only uses the rules of a commutative algebra, and the powers of
-$a$ commute: $p(a)-\mu=c\prod_j(a-z_j)$. By Step~1, $p(a)-\mu$ is
+$a$ commute: $p(a)-\mu=c\prod_j(a-z_j)$.
+
+By Step~1, $p(a)-\mu$ is
 \emph{not} invertible if and only if some $a-z_j$ is not invertible, that is
 some $z_j\in\sigma(a)$. The $z_j$ are exactly the solutions of
 $p(z)=\mu$. Therefore $\mu\in\sigma(p(a))$ if and only if there is
@@ -780,6 +1002,16 @@ $\lambda-a$ is; that is, $\lambda^{-1}\in\sigma(a^{-1})$ if and only if
 $\lambda\in\sigma(a)$. Every non-zero complex number is of the form
 $\lambda^{-1}$, which proves (ii).
 \end{proof}
+
+With numbers: $T=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ has the spectrum
+$\{1,3\}$ ($T(1,-1)=(1,-1)$ and $T(1,1)=(3,3)$). The proposition predicts
+$\sigma(T^2)=\{1,9\}$ and $\sigma(T^{-1})=\{1,\frac13\}$. Indeed
+\[
+  T^2=\begin{bmatrix}5&4\\4&5\end{bmatrix},\qquad
+  T^{-1}=\frac13\begin{bmatrix}2&-1\\-1&2\end{bmatrix}
+\]
+have the same eigenvectors $(1,-1)$ and $(1,1)$, with the eigenvalues $1$, $9$
+and $1$, $\frac13$.
 
 \paragraph{How the spectral mapping is used.}\label{spectrum:par:mapping}
 Three typical uses of \cref{spectrum:prop:polynomial}~(i).
@@ -805,8 +1037,11 @@ Three typical uses of \cref{spectrum:prop:polynomial}~(i).
 % =====================================================================
 
 In this section $X\ne\{0\}$ is a complex Banach space and $T\in\Lin(X)$. There
-are several ways in which $\lambda-T$ can fail to be invertible.
+are several ways in which $\lambda-T$ can fail to be invertible. It may send a
+non-zero vector to $0$. It may send unit vectors to vectors as small as we like.
+Its range may be too small. Each of these defects has a name.
 
+\bookroom{5cm}
 \begin{definition}[Parts of the spectrum]
 \label{spectrum:def:parts}
 Let $T\in\Lin(X)$.
@@ -820,6 +1055,29 @@ Let $T\in\Lin(X)$.
         which the range of $\lambda-T$ is not dense.
 \end{itemize}
 \end{definition}
+
+\begin{example}[Three ways of not being invertible]
+\label{spectrum:ex:three-ways}
+On $\ell^2$ take $\lambda=0$, so that the question is whether $T$ itself is
+invertible, and three operators: the shifts $L$ and $R$, and the diagonal
+operator $D(x_k)_k=(\frac1kx_k)_k$.
+\begin{itemize}
+  \item \emph{$L$ is not injective:} $Le_1=0$. So $0\in\sigma_p(L)$. The range
+        of $L$ is the whole space.
+  \item \emph{$D$ is injective, but not bounded below:} $\norm{e_k}=1$ and
+        $\norm{De_k}=\frac1k\to0$. So $0\in\sigma_{ap}(D)$, and
+        $0\notin\sigma_p(D)$. The range of $D$ is dense, since it contains every
+        $e_k=D(ke_k)$; but $D$ is not onto: $Dx=(\frac1k)_k$ would
+        need $x=(1,1,\dots)\notin\ell^2$.
+  \item \emph{$R$ is bounded below, but its range is not dense:}
+        $\norm{Rx}=\norm x$, and the range $\{x\in\ell^2:x_1=0\}$ is a closed
+        proper subspace. So $0$ is in the compression spectrum of $R$, and
+        $0\notin\sigma_{ap}(R)$.
+\end{itemize}
+The number $0$ belongs to the three spectra, each time for another reason.
+\end{example}
+
+The next proposition shows that there is no other reason.
 
 \begin{proposition}[The parts cover the spectrum]
 \label{spectrum:prop:parts}
@@ -868,12 +1126,20 @@ spectrum and the compression spectrum are equal to $\sigma(T)$; and by (ii) and
 \end{proof}
 
 The three parts may overlap. In infinite
-dimension they can all differ (the table on
-p.~\pageref{spectrum:tab:parts}). Other books divide the spectrum into three
-disjoint parts: the point spectrum; the \emph{continuous spectrum}, where
-$\lambda-T$ is injective with a dense range different from $X$; and the
-\emph{residual spectrum}, where $\lambda-T$ is injective and its range is not
-dense.
+dimension they can all differ (\cref{spectrum:ex:three-ways}, and the table on
+p.~\pageref{spectrum:tab:parts}).
+
+\paragraph{Another division of the spectrum.} Other books divide the spectrum
+into three disjoint parts:
+\begin{itemize}
+  \item the point spectrum, as here;
+  \item the \emph{continuous spectrum}, where
+        $\lambda-T$ is injective with a dense range different from $X$;
+  \item the \emph{residual spectrum}, where $\lambda-T$ is injective and its
+        range is not dense.
+\end{itemize}
+In \cref{spectrum:ex:three-ways}, $0$ is in the point spectrum of $L$, in the
+continuous spectrum of $D$ and in the residual spectrum of $R$.
 
 A \emph{boundary point} of $\sigma(T)$ is a point $\lambda\in\sigma(T)$
 that is a limit of points of the resolvent set $\rho(T)$ (the spectrum is
@@ -881,10 +1147,13 @@ closed, so its boundary is contained in it).
 
 \begin{proposition}[The boundary of the spectrum]
 \label{spectrum:prop:boundary}
-Let $a$ be an element of a complex unital Banach algebra and
-$\lambda\in\rho(a)$. Then the resolvent of $a$ satisfies
-$\norm{R(\lambda)}\ge1/\dist(\lambda,\sigma(a))$. For $T\in\Lin(X)$, every
-boundary point of $\sigma(T)$ is in $\sigma_{ap}(T)$.
+\leavevmode
+\begin{enumerate}
+  \item Let $a$ be an element of a complex unital Banach algebra. Then
+        $\norm{R(\mu)}\ge1/\dist(\mu,\sigma(a))$ for every $\mu\in\rho(a)$.
+  \item For $T\in\Lin(X)$, every boundary point of $\sigma(T)$ is in
+        $\sigma_{ap}(T)$.
+\end{enumerate}
 \end{proposition}
 
 \figureintro{\Cref{spectrum:fig:boundary} illustrates the argument of the
@@ -922,30 +1191,37 @@ $\norm{R(\lambda_n)}\to\infty$.}
 \end{figure}
 
 \begin{proof}[Proof of \cref{spectrum:prop:boundary}]
-\emph{Step 1: the resolvent bound.} Let $\lambda\in\rho(a)$ and
-$\abs{\mu-\lambda}<1/\norm{R(\lambda)}$. Since
-$(\lambda-a)R(\lambda)=1$,
+(i) Let $\mu\in\rho(a)$, and let $\nu\in\C$ with
+$\abs{\nu-\mu}<1/\norm{R(\mu)}$. We show that $\nu\in\rho(a)$. Since
+$(\mu-a)R(\mu)=1$,
 \[
-  (\lambda-a)\bigl(1-(\lambda-\mu)R(\lambda)\bigr)
-  =(\lambda-a)-(\lambda-\mu)1=\mu-a .
+  (\mu-a)\bigl(1-(\mu-\nu)R(\mu)\bigr)
+  =(\mu-a)-(\mu-\nu)1=\nu-a .
 \]
-The first factor is invertible, and so is the second, by
+The first factor is invertible. The second factor is invertible by
 \cref{spectrum:lem:neumann}~(i), because
-$\norm{(\lambda-\mu)R(\lambda)}=\abs{\lambda-\mu}\norm{R(\lambda)}<1$.
-Thus $\mu-a$ is invertible, that is $\mu\in\rho(a)$. Hence the open disc
-of radius $1/\norm{R(\lambda)}$ about $\lambda$ contains no point of
-$\sigma(a)$; therefore $\dist(\lambda,\sigma(a))\ge1/\norm{R(\lambda)}$,
+$\norm{(\mu-\nu)R(\mu)}=\abs{\mu-\nu}\norm{R(\mu)}<1$.
+Thus $\nu-a$ is invertible, that is $\nu\in\rho(a)$.
+
+Hence the open disc
+of radius $1/\norm{R(\mu)}$ about $\mu$ contains no point of
+$\sigma(a)$; therefore $\dist(\mu,\sigma(a))\ge1/\norm{R(\mu)}$,
 which is the bound stated.
 
-\emph{Step 2: approximate eigenvectors.} Let $\lambda$ be a boundary point
+(ii) Let $\lambda$ be a boundary point
 of $\sigma(T)$: $\lambda\in\sigma(T)$, and there are
-$\lambda_n\in\rho(T)$ with $\lambda_n\to\lambda$. As
+$\lambda_n\in\rho(T)$ with $\lambda_n\to\lambda$. We construct approximate
+eigenvectors for $\lambda$.
+
+\emph{The resolvent is large at $\lambda_n$.} As
 $\lambda\in\sigma(T)$, $\dist(\lambda_n,\sigma(T))\le\abs{\lambda_n-
-\lambda}$, and Step~1 gives
+\lambda}$, and (i) gives
 \[
   \norm{R(\lambda_n)}\ge\frac1{\dist(\lambda_n,\sigma(T))}
   \ge\frac1{\abs{\lambda_n-\lambda}}\to\infty .
 \]
+
+\emph{Unit vectors $x_n$ with $(\lambda_n-T)x_n$ small.}
 By the definition of the operator norm there are unit vectors $y_n$ with
 $\norm{R(\lambda_n)y_n}\ge\frac12\norm{R(\lambda_n)}$. Let
 \[
@@ -954,7 +1230,9 @@ $\norm{R(\lambda_n)y_n}\ge\frac12\norm{R(\lambda_n)}$. Let
   (\lambda_n-T)x_n=\frac{y_n}{\norm{R(\lambda_n)y_n}} .
 \]
 Then $\norm{(\lambda_n-T)x_n}=1/\norm{R(\lambda_n)y_n}\le
-2/\norm{R(\lambda_n)}\le2\abs{\lambda_n-\lambda}$. Finally
+2/\norm{R(\lambda_n)}\le2\abs{\lambda_n-\lambda}$.
+
+\emph{From $\lambda_n$ to $\lambda$.} We have
 $(\lambda-T)x_n=(\lambda_n-T)x_n+(\lambda-\lambda_n)x_n$, so
 \[
   \norm{(\lambda-T)x_n}\le\norm{(\lambda_n-T)x_n}+\abs{\lambda-\lambda_n}
@@ -969,7 +1247,9 @@ The resolvent blows up when $\lambda$ approaches the spectrum, at least
 like one over the distance. An operator with a huge norm must send some
 unit vector $y_n$ to a huge vector; read backwards, $\lambda_n-T$ sends
 the normalised image $x_n$ to a tiny vector, and $x_n$ is an approximate
-eigenvector. The proposition also shows that $\sigma_{ap}(T)$ is never
+eigenvector.
+
+The proposition also shows that $\sigma_{ap}(T)$ is never
 empty: a non-empty compact subset of $\C$ has boundary points (for
 instance a point of largest modulus).
 \end{intuition}
@@ -1023,6 +1303,13 @@ $\overline{\sigma(T)}$, to avoid confusion with a closure. Why conjugates in
 (ii) and none in (i)? The Banach adjoint is linear in $T$, whereas
 $(\lambda T)^*=\overline\lambda T^*$.
 
+For instance, on $\C^2$ let $Tx=(ix_1,2x_2)$, so $\sigma(T)=\{i,2\}$. From
+$\inner{Tx}y=ix_1\overline{y_1}+2x_2\overline{y_2}
+=x_1\overline{(-iy_1)}+x_2\overline{2y_2}$ we get $T^*y=(-iy_1,2y_2)$, so
+$\sigma(T^*)=\{-i,2\}$. The Banach adjoint sends the functional
+$\psi(x)=c_1x_1+c_2x_2$ to $\psi\circ T$, that is $x\mapsto ic_1x_1+2c_2x_2$: it
+multiplies the coefficients by $i$ and $2$, and $\sigma(T')=\{i,2\}$.
+
 \begin{example}[Spectra of operators]
 \label{spectrum:ex:operators}
 \leavevmode
@@ -1047,18 +1334,25 @@ $(\lambda T)^*=\overline\lambda T^*$.
         (\cref{spectrum:prop:parts}).
 
         Finally, $m=0$ if and only if $\lambda$ is in the closure of
-        $\{\lambda_k\}$. The eigenvalues are exactly the $\lambda_k$
+        $\{\lambda_k\}$; therefore $\sigma(D)$ is this closure.
+
+        \emph{The eigenvalues} are exactly the $\lambda_k$
         ($De_k=\lambda_ke_k$; and if $Dx=\lambda x$ with
         $\lambda\ne\lambda_k$ for all $k$, then $(\lambda_k-\lambda)x_k=0$
-        forces $x=0$). For $\lambda_k=\frac1k$,
+        forces $x=0$).
+
+        \emph{With numbers:} for $\lambda_k=\frac1k$,
         $\sigma(D)=\{\frac1k:k\ge1\}\cup\{0\}$, and $0$ is in the
         spectrum without being an eigenvalue.
   \item \emph{Multiplication operators.} On $\Cont[0,1]$,
         $M_\varphi f=\varphi f$, $\varphi$ continuous, has
-        $\sigma(M_\varphi)=\varphi([0,1])$. If
+        $\sigma(M_\varphi)=\varphi([0,1])$.
+
+        If
         $\lambda\notin\varphi([0,1])$, the function
         $\frac1{\lambda-\varphi}$ is continuous, and
         $M_{1/(\lambda-\varphi)}$ is the inverse of $\lambda-M_\varphi$.
+
         If $\lambda=\varphi(x)$ for some $x\in[0,1]$, every function
         $(\lambda-\varphi)g$ in the range of $\lambda-M_\varphi$
         vanishes at $x$; the constant function $1$ does not, so
@@ -1067,15 +1361,23 @@ $(\lambda T)^*=\overline\lambda T^*$.
   \item \emph{Shifts.} On $\ell^2$, $\sigma(L)=\sigma(R)=\{\lambda:
         \abs\lambda\le1\}$;
         every $\abs\lambda<1$ is an eigenvalue of $L$, while $R$ has no
-        eigenvalues. For $\abs\lambda<1$, $x=(1,\lambda,\lambda^2,\dots)\in
+        eigenvalues.
+
+        \emph{The left shift.} For $\abs\lambda<1$,
+        $x=(1,\lambda,\lambda^2,\dots)\in
         \ell^2$ (a geometric series) and
-        $Lx=(\lambda,\lambda^2,\dots)=\lambda x$. Since $\norm L=1$,
+        $Lx=(\lambda,\lambda^2,\dots)=\lambda x$. For instance
+        $L(1,\frac12,\frac14,\dots)=\frac12(1,\frac12,\frac14,\dots)$. So
+        $\sigma(L)$ contains the open unit disc. Since $\norm L=1$,
         $\sigma(L)$ lies in the
-        closed unit disc (\cref{spectrum:thm:spectrum}); $\sigma(L)$
-        contains the open disc and is closed, so $\sigma(L)$ is the
-        closed disc. As $R=L^*$,
+        closed unit disc (\cref{spectrum:thm:spectrum}). As $\sigma(L)$
+        is closed, it is the closed disc.
+
+        \emph{The right shift.} As $R=L^*$,
         $\sigma(R)=\{\overline\lambda:\lambda\in\sigma(L)\}$ is the closed
-        disc too (\cref{spectrum:prop:adjoint}~(ii)). If
+        disc too (\cref{spectrum:prop:adjoint}~(ii)).
+
+        \emph{$R$ has no eigenvalue.} If
         $Rx=\lambda x$, the first coordinate gives $0=\lambda x_1$ and the
         others $x_k=\lambda x_{k+1}$. If $\lambda=0$, then $x_k=0$ for
         all $k$; if
@@ -1133,10 +1435,15 @@ an eigenvalue.}
 The table records, for the operators of \cref{spectrum:ex:operators},
 how $\lambda-T$ fails to be invertible. An eigenvalue is always an
 approximate eigenvalue (\cref{spectrum:prop:parts}~(ii)); the table shows that
-there is no other implication between the three failures. An approximate
-eigenvalue need not be an eigenvalue ($L$, $\abs\lambda=1$), a range that is not
-dense can go with an operator that is bounded below ($R$, $\abs\lambda<1$), and
-an eigenvalue with a dense range ($L$, $\abs\lambda<1$).
+there is no other implication between the three failures:
+\begin{itemize}
+  \item an approximate
+        eigenvalue need not be an eigenvalue ($L$, $\abs\lambda=1$);
+  \item a range that is not
+        dense can go with an operator that is bounded below
+        ($R$, $\abs\lambda<1$);
+  \item an eigenvalue can go with a dense range ($L$, $\abs\lambda<1$).
+\end{itemize}
 \nopagebreak
 \begin{center}
 \small
@@ -1165,18 +1472,28 @@ $(\Ran(\lambda-R))^\perp=\Ker(\overline\lambda-L)$, which contains the
 non-zero vector $(1,\overline\lambda,\overline\lambda^2,\dots)$. So the
 open disc belongs to $\sigma(R)$ only through the compression spectrum.
 
-\emph{Both shifts, $\abs\lambda=1$.} The unit circle is the boundary of
-the closed disc; therefore, by \cref{spectrum:prop:boundary}, its points
-are approximate eigenvalues of $L$ and of $R$. They are not eigenvalues
-of $L$: $Lx=\lambda x$ forces $x_{k+1}=\lambda x_k$, so
-$x=x_1(1,\lambda,\lambda^2,\dots)$, which is in $\ell^2$ only if $x_1=0$
-when $\abs\lambda=1$. Consequently
-$(\Ran(\lambda-R))^\perp=\Ker(\overline\lambda-L)=\{0\}$ and
-$(\Ran(\lambda-L))^\perp=\Ker(\overline\lambda-R)=\{0\}$: both ranges are
-dense (\cref{inner-products:cor:density}). The formula
-$(\Ran(\lambda-L))^\perp=\Ker(\overline\lambda-R)=\{0\}$ holds for every
-$\lambda$, because $R$ has no eigenvalue; so the range of $\lambda-L$ is dense
-for $\abs\lambda<1$ too.
+\emph{Both shifts, $\abs\lambda=1$: approximate eigenvalues.} The unit circle is
+the boundary of
+the closed disc; therefore, by \cref{spectrum:prop:boundary}~(ii), its points
+are approximate eigenvalues of $L$ and of $R$. Approximate eigenvectors can be
+written down: for the unit vector
+$x_n=\frac1{\sqrt n}(1,\lambda,\dots,\lambda^{n-1},0,0,\dots)$, the
+vectors $Lx_n$ and $\lambda x_n$ differ only in the coordinate $n$, which is $0$
+in $Lx_n$ and $\lambda^n/\sqrt n$ in $\lambda x_n$. So
+$\norm{(\lambda-L)x_n}=\frac1{\sqrt n}\to0$.
+
+\emph{They are not eigenvalues
+of $L$.} The equation $Lx=\lambda x$ forces $x_{k+1}=\lambda x_k$, so
+$x=x_1(1,\lambda,\lambda^2,\dots)$. When $\abs\lambda=1$ all the coordinates
+have the modulus $\abs{x_1}$, and $x\in\ell^2$ only if $x_1=0$.
+
+\emph{Dense ranges.} For $\abs\lambda=1$ also $\abs{\overline\lambda}=1$, so
+$(\Ran(\lambda-R))^\perp=\Ker(\overline\lambda-L)=\{0\}$, and the range of
+$\lambda-R$ is dense (\cref{inner-products:cor:density}). For every
+$\lambda\in\C$,
+$(\Ran(\lambda-L))^\perp=\Ker(\overline\lambda-R)=\{0\}$,
+because $R$ has no eigenvalue; so the range of $\lambda-L$ is dense for
+$\abs\lambda=1$ and for $\abs\lambda<1$.
 
 \emph{Diagonal operator, $\lambda=0$.} $\norm{De_k}=\frac1k\to0$, and the
 range of $D$ contains every $e_k=D(ke_k)$, hence $c_{00}$, which is dense
@@ -1187,6 +1504,13 @@ $f_n(t)=\cos(n\pi t)$ have $\norm{f_n}_\infty=1$ and
 $(Vf_n)(s)=\frac{\sin(n\pi s)}{n\pi}$, so $\norm{Vf_n}_\infty\le
 \frac1{n\pi}\to0$. Every function $Vf$ vanishes at $s=0$, so $\Ran V$ is
 contained in the closed proper subspace $\{g:g(0)=0\}$ and is not dense.
+
+\paragraph{Hilbert space operators.}
+On a Hilbert space, an operator can be compared with its adjoint, and the
+classes defined by such comparisons (\cref{hilbert-operators:def:classes}) have
+spectra of a special kind. The model is a diagonal operator $D$ on $\ell^2$: its
+entries are real if $D$ is self-adjoint, have modulus $1$ if $D$ is unitary, and
+$\norm D$ is the largest modulus (the supremum) of its entries.
 
 \begin{theorem}[Spectra of Hilbert space operators]
 \label{spectrum:thm:hilbert}
@@ -1253,10 +1577,13 @@ $x$. Taking the supremum over unit vectors $x$,
 \[
   \norm{T^2}=\norm{T^*T}=\norm T^2
 \]
-(\cref{hilbert-operators:thm:adjoint} for the second equality). Every
+(\cref{hilbert-operators:thm:adjoint} for the second equality).
+
+Every
 power $T^n$ is normal, since $(T^n)^*=(T^*)^n$ commutes with $T^n$ when
 $T^*$ commutes with $T$. Applying the identity to $T$, $T^2$, $T^4$,
-\dots\ gives by induction $\norm{T^{2^k}}=\norm T^{2^k}$ for all $k$.
+\dots\ gives by induction $\norm{T^{2^k}}=\norm T^{2^k}$ for all $k$: for
+instance $\norm{T^4}=\norm{T^2}^2=\norm T^4$.
 The limit in the spectral radius formula can be computed along the
 subsequence $n=2^k$:
 \[
@@ -1267,7 +1594,9 @@ subsequence $n=2^k$:
 $\sigma_{ap}(T)\subseteq\sigma(T)$ always holds. Conversely let
 $\lambda\notin\sigma_{ap}(T)$, that is, $S=\lambda-T$ is bounded below.
 Then $S$ is injective with closed range
-(\cref{operators:prop:kernel-range}~(ii)). The operator $S$ is normal,
+(\cref{operators:prop:kernel-range}~(ii)).
+
+The operator $S$ is normal,
 because $S^*=\overline\lambda-T^*$ commutes with $S$; therefore, by
 \cref{hilbert-operators:prop:quadratic}~(iii),
 $\Ker S^*=\Ker S=\{0\}$. By \cref{hilbert-operators:prop:ker-ran},
@@ -1280,9 +1609,15 @@ $\lambda=\alpha+i\beta$,
 \[
   \inner{(\lambda-T)x}x=\lambda-q=(\alpha-q)+i\beta .
 \]
-If $\beta\ne0$, then $\abs{\lambda-q}\ge\abs\beta$. If $\lambda$ is real
-and $\lambda<m$, then $\abs{\lambda-q}=q-\lambda\ge m-\lambda>0$; if
-$\lambda>M$, then $\abs{\lambda-q}=\lambda-q\ge\lambda-M>0$. So for
+This number stays away from $0$ when $\lambda\notin[m,M]$:
+\begin{itemize}
+  \item if $\beta\ne0$, then $\abs{\lambda-q}\ge\abs\beta>0$;
+  \item if $\lambda$ is real
+        and $\lambda<m$, then $\abs{\lambda-q}=q-\lambda\ge m-\lambda>0$;
+  \item if $\lambda$ is real and
+        $\lambda>M$, then $\abs{\lambda-q}=\lambda-q\ge\lambda-M>0$.
+\end{itemize}
+So for
 every $\lambda\notin[m,M]$ there is $c>0$ with
 $\abs{\inner{(\lambda-T)x}x}\ge c$ for all unit vectors $x$, and by
 Cauchy--Schwarz
@@ -1294,8 +1629,10 @@ Thus $\lambda-T$ is bounded below, $\lambda\notin\sigma_{ap}(T)$, and
 since the self-adjoint operator $T$ is normal, (i) gives
 $\lambda\notin\sigma(T)$.
 
-\emph{The endpoints belong to the spectrum.} Let $A=T-m$; then
-$\inner{Ax}x=\inner{Tx}x-m\norm x^2\ge0$, so $A\ge0$. By the definition
+\emph{The endpoint $m$ belongs to the spectrum.} Let $A=T-m$; then
+$\inner{Ax}x=\inner{Tx}x-m\norm x^2\ge0$, so $A\ge0$.
+
+By the definition
 of $m$ there are unit vectors $x_n$ with $\inner{Tx_n}{x_n}\to m$, that
 is $\inner{Ax_n}{x_n}\to0$. The Cauchy--Schwarz inequality for the
 positive operator $A$ (\cref{hilbert-operators:prop:positive-cs}),
@@ -1308,7 +1645,8 @@ applied to the vectors $x_n$ and $Ax_n$, gives
 where $\inner{A(Ax_n)}{Ax_n}\le\norm{A^2x_n}\norm{Ax_n}\le\norm A^3$.
 So $(m-T)x_n=-Ax_n\to0$: $m\in\sigma_{ap}(T)\subseteq\sigma(T)$.
 
-For $M$, let $B=M-T$; then $\inner{Bx}x=M\norm x^2-\inner{Tx}x\ge0$, so
+\emph{The endpoint $M$ belongs to the spectrum.} Let $B=M-T$; then
+$\inner{Bx}x=M\norm x^2-\inner{Tx}x\ge0$, so
 $B\ge0$. Choose unit vectors $y_n$ with $\inner{Ty_n}{y_n}\to M$, that is
 $\inner{By_n}{y_n}\to0$. The estimate above, for $B$ and $y_n$ in place of $A$
 and $x_n$, reads
@@ -1321,14 +1659,15 @@ $\sigma(T)\subseteq[m,M]\subseteq[0,\infty)$. Conversely, if
 $\sigma(T)\subseteq[0,\infty)$, then $m\ge0$ because $m\in\sigma(T)$.
 
 (iii) A unitary $U$ is invertible with $U^{-1}=U^*$, and $U$ and $U^*$
-are isometries, so $\norm U=\norm{U^{-1}}=1$. Let $\lambda\in\sigma(U)$.
+are isometries, so $\norm U=\norm{U^{-1}}=1$.
+
+Let $\lambda\in\sigma(U)$.
 Then $\abs\lambda\le\norm U=1$ (\cref{spectrum:thm:spectrum}). Also
 $\lambda\ne0$ and $\lambda^{-1}\in\sigma(U^{-1})$
 (\cref{spectrum:prop:polynomial}~(ii)), so
 $\abs{\lambda^{-1}}\le\norm{U^{-1}}=1$, that is $\abs\lambda\ge1$. Hence
 $\abs\lambda=1$.
 \end{proof}
-
 
 \begin{example*}[The numerical range of a symmetric matrix]
 \pagelabel{spectrum:ex:numerical-range}
@@ -1345,6 +1684,11 @@ $x=\frac1{\sqrt2}(1,\pm1)$. So $m=1$ and $M=3$; these are the two
 eigenvalues ($T(1,-1)=(1,-1)$ and $T(1,1)=(3,3)$), $\sigma(T)=\{1,3\}
 \subseteq[1,3]$, and $\norm T=r(T)=3$.
 \end{example*}
+
+For (iii): the unitary matrix
+$U=\frac15\begin{bmatrix}3&-4\\4&3\end{bmatrix}$ has
+$\det(\lambda I-U)=\lambda^2-\frac65\lambda+1$, so its eigenvalues are
+$\frac35\pm\frac45i$, two points of the unit circle.
 
 \begin{pitfall}[Without normality]
 The nilpotent matrix
@@ -1365,6 +1709,10 @@ for $N$ or for the right shift:
         p.~\pageref{spectrum:tab:parts}).
 \end{itemize}
 \end{pitfall}
+
+\Cref{spectrum:prop:boundary} says that the resolvent is large near the
+spectrum: $\norm{R(\lambda)}\ge1/\dist(\lambda,\sigma(T))$. For normal operators
+it is not larger than that.
 
 \begin{proposition}[The resolvent of a normal operator]
 \label{spectrum:prop:normal-resolvent}
@@ -1391,13 +1739,43 @@ modulus of these numbers is
 the minimum being attained because $\sigma(T)$ is compact and non-empty.
 \end{proof}
 
-So for normal operators the bound of \cref{spectrum:prop:boundary} is an
-equality. For
-non-normal operators the resolvent can be much larger: for the
-nilpotent $N$, $R(\lambda)=\frac1\lambda I+\frac1{\lambda^2}N$
+For instance, $T=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ has
+$\sigma(T)=\{1,3\}$. For $\lambda=0$ the distance to the spectrum is $1$, and
+$\norm{T^{-1}}=1$. For $\lambda=2$ the distance is $1$ again, and indeed
+$2I-T=\begin{bmatrix}0&-1\\-1&0\end{bmatrix}$ is its own inverse, of norm $1$.
+
+\bookroom{9cm}
+\paragraph{Without normality.} For
+non-normal operators the resolvent can be much larger. The
+nilpotent $N$ and the zero matrix, which is normal, have the same spectrum
+$\{0\}$, and $\dist(\lambda,\{0\})=\abs\lambda$. For the zero matrix,
+$R(\lambda)=\frac1\lambda I$ has the norm $1/\abs\lambda$. For $N$,
+$R(\lambda)=\frac1\lambda I+\frac1{\lambda^2}N$
 (p.~\pageref{spectrum:par:first}) has an entry $\lambda^{-2}$, so
 $\norm{R(\lambda)}\ge\abs\lambda^{-2}$, far above
-$1/\dist(\lambda,\sigma(N))=\abs\lambda^{-1}$ when $\abs\lambda$ is small.
+$\abs\lambda^{-1}$ when $\abs\lambda$ is small
+(\cref{spectrum:fig:resolvent}).
+
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=5cm, axis lines=left, xmin=0, xmax=2.1,
+  ymin=0, ymax=13, xtick={0,0.5,1,1.5,2}, ytick={0,5,10}, xlabel={$\lambda$},
+  samples=200, legend style={draw=none, font=\small, at={(1.02,0.7)},
+  anchor=west}, legend cell align=left]
+  \addplot[thick, bookpitfall, domain=0.29:2]
+    {(1+sqrt(1+4*x^2))/(2*x^2)};
+  \addplot[thick, bookaccent, domain=0.08:2] {1/x};
+  \legend{{$\norm{(\lambda I-N)^{-1}}$},{$1/\lambda$, the zero matrix}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The norm of the resolvent for $\lambda\in(0,2]$ and two
+matrices with the spectrum $\{0\}$: the nilpotent matrix $N$ (red) and the zero
+matrix (blue), for which the norm is exactly the inverse of the distance to the
+spectrum. The red curve is the graph of $(1+\sqrt{1+4\lambda^2})/(2\lambda^2)$,
+computed from the singular values as in the example ``Norm large, spectral
+radius small'' (p.~\pageref{spectrum:par:transient}).}
+\label{spectrum:fig:resolvent}
+\end{minipage}
 
 % =====================================================================
 \section{Commutative Banach algebras and Wiener's theorem}
@@ -1411,6 +1789,10 @@ $\sigma(f)=f(K)$ is the set of values of these evaluations. The
 evaluations are linear and multiplicative. This section shows that every
 complex commutative unital Banach algebra has enough such functionals to
 describe spectra in the same way.
+
+We first define these functionals, then look for them in two small algebras.
+For every non-invertible element, a theorem will provide one that vanishes on
+it.
 
 \begin{definition}[Character]
 \label{spectrum:def:character}
@@ -1446,15 +1828,76 @@ $\chi(a)\chi(1)-\chi(a)=0$; therefore, by (i), $\chi(a)1-a$ is not invertible.
 $\norm\chi\ge\abs{\chi(1)}/\norm1=1$.
 \end{proof}
 
-An \emph{ideal} of a commutative algebra $\mathcal A$ is a linear
-subspace $I$ such that $ab\in I$ whenever $a\in I$ and $b\in\mathcal A$.
-An ideal is \emph{proper} if $I\ne\mathcal A$, equivalently $1\notin I$
-(if $1\in I$ then $b=1b\in I$ for all $b$); a proper ideal contains no
-invertible element (if $a\in I$ is invertible, $1=aa^{-1}\in I$). A
-\emph{maximal ideal} is a proper ideal that is contained in no other
-proper ideal. The kernel of a character is a proper ideal, and the proof
+\begin{example}[The characters of two small algebras]
+\label{spectrum:ex:small-characters}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{The algebra $\C^3$} with multiplication coordinate by coordinate
+        and the maximum norm. Its unit is $1=(1,1,1)=e_1+e_2+e_3$, and
+        $a\mapsto a_i$ is a character for $i=1,2,3$.
+
+        There are no others. Let $\chi$ be a character. As $e_i^2=e_i$, the
+        number $\chi(e_i)$ satisfies $\chi(e_i)^2=\chi(e_i)$, so it is $0$ or
+        $1$. As $\chi(e_1)+\chi(e_2)+\chi(e_3)=\chi(1)=1$, exactly one of the
+        three numbers is $1$, say $\chi(e_i)$. By linearity,
+        $\chi(a)=\sum_ja_j\chi(e_j)=a_i$.
+
+        For $a=(2,-1,2)$, the element $\lambda-a$ has an inverse if and only if
+        none of its coordinates is $0$; so $\sigma(a)=\{2,-1\}$, the set of the
+        values of the three characters at $a$.
+  \item \emph{The algebra $\mathcal B=\{\alpha I+\beta N:\alpha,\beta\in\C\}$}
+        of $2\times2$ matrices, with $N=\begin{bsmallmatrix}0&1\\0&0
+        \end{bsmallmatrix}$. Since $N^2=0$,
+        \[
+          (\alpha I+\beta N)(\gamma I+\delta N)
+          =\alpha\gamma I+(\alpha\delta+\beta\gamma)N ;
+        \]
+        so $\mathcal B$ is a commutative algebra, and $\alpha
+        I+\beta N\mapsto\alpha$ is a character. It is the only one: every
+        character $\chi$ satisfies $\chi(N)^2=\chi(N^2)=0$, so
+        $\chi(N)=0$.
+
+        The element $N$ is not $0$, but all characters vanish on it. The
+        characters know the spectrum of an element, here $\sigma(N)=\{0\}$; they
+        do not always know the element.
+\end{enumerate}
+\end{example}
+
+In $\C^3$, the element $\lambda-a$ is not invertible when it vanishes at some
+coordinate $i$; then all its multiples vanish there too. The next definition
+describes such sets of multiples without speaking of coordinates.
+
+\begin{definition}[Ideals]
+\label{spectrum:def:ideal}
+Let $\mathcal A$ be a commutative unital algebra.
+\begin{itemize}
+  \item An \emph{ideal} of $\mathcal A$ is a linear
+        subspace $I$ such that $ab\in I$ whenever $a\in I$ and
+        $b\in\mathcal A$.
+  \item An ideal is \emph{proper} if $I\ne\mathcal A$.
+  \item A \emph{maximal ideal} is a proper ideal that is contained in no other
+        proper ideal.
+\end{itemize}
+\end{definition}
+
+\emph{A proper ideal contains no invertible element}, in particular $1\notin I$.
+For if $a\in I$ is invertible, then $1=aa^{-1}\in I$, so $b=1b\in I$ for all
+$b\in\mathcal A$, and $I=\mathcal A$.
+
+The kernel of a character $\chi$ is a proper ideal: if $\chi(a)=0$, then
+$\chi(ab)=\chi(a)\chi(b)=0$; and $\chi(1)=1\ne0$. The proof
 below
-shows how characters arise from maximal ideals.
+shows how characters arise from maximal ideals. In $\C^3$ one can follow the
+proof by hand. For $a=(2,-1,2)$ and $\lambda=-1$:
+\begin{itemize}
+  \item $\lambda-a=(-3,0,-3)$, and its multiples form the ideal
+        $\mathcal M=\{b\in\C^3:b_2=0\}$;
+  \item $\mathcal M$ is maximal, because a strictly larger subspace has
+        dimension $3$;
+  \item two elements $b$, $c$ are equal modulo $\mathcal M$ if and only if
+        $b_2=c_2$, so the class of $b$ is known by the number $b_2$;
+  \item the map $\chi(b)=b_2$ is the character wanted: $\chi(a)=-1=\lambda$.
+\end{itemize}
 
 \begin{theorem}[Spectrum through characters]
 \label{spectrum:thm:characters}
@@ -1467,25 +1910,35 @@ invertible if and only if $\chi(a)\ne0$ for every character $\chi$.
 The inclusion $\supseteq$ is \cref{spectrum:prop:character}~(ii). For
 $\subseteq$, let
 $\lambda\in\sigma(a)$; we construct a character $\chi$ with
-$\chi(a)=\lambda$.
+$\chi(a)=\lambda$. The path: put $\lambda-a$ into a maximal ideal $\mathcal M$
+(Step~1), show that the quotient $\mathcal A/\mathcal M$ is a Banach algebra in
+which every non-zero element is invertible (Steps~2 to~4), and deduce from
+Gelfand--Mazur that the quotient is $\C$ (Step~5).
 
 \emph{Step 1: a maximal ideal containing $\lambda-a$.}
 The set $I=(\lambda-a)\mathcal A=\{(\lambda-a)b:b\in\mathcal A\}$ is an
 ideal (here commutativity is used), and $I$ contains
 $\lambda-a=(\lambda-a)1$. The ideal $I$ is proper: if $1\in I$, then
 $(\lambda-a)b=b(\lambda-a)=1$ for some $b$, and $\lambda-a$ would be
-invertible. By Zorn's lemma, applied to the set of proper ideals
-containing $I$, ordered by inclusion, $I$ is contained in a maximal
-ideal $\mathcal M$. (The hypothesis of Zorn's lemma holds. The empty chain has
-the upper bound $I$. The union of a non-empty
-chain of proper ideals containing $I$ is an ideal, because two elements of the
-union lie in a common member of the chain; and the union is proper
-because it does not contain $1$.)
+invertible.
+
+We apply Zorn's lemma to the set of proper ideals
+containing $I$, ordered by inclusion. Its hypothesis is that every chain has an
+upper bound in the set. The empty chain has
+the upper bound $I$. For a non-empty
+chain, take the union $U$ of its members. The set $U$ is an ideal, because two
+elements of $U$ lie in a common member of the chain; and $U$ is proper
+because it does not contain $1$. So $U$ is an upper bound.
+
+Therefore, by Zorn's lemma, the set has a maximal element $\mathcal M$. An ideal
+that contains $\mathcal M$ contains $I$; so $\mathcal M$ is a maximal ideal.
 
 \emph{Step 2: the maximal ideal $\mathcal M$ is closed.}
 The closure $\cl{\mathcal M}$ is an ideal: if $a_n\to a$ with
 $a_n\in\mathcal M$, then $a_nb\to ab$ and $a_nb\in\mathcal M$, so
-$ab\in\cl{\mathcal M}$; and the closure of a subspace is a subspace. The
+$ab\in\cl{\mathcal M}$; and the closure of a subspace is a subspace.
+
+The
 closure is proper: $\mathcal M$ contains no invertible
 element, so $\mathcal M\subseteq\mathcal A\setminus G$, which is closed
 because $G$ is open (\cref{spectrum:lem:neumann}); therefore
@@ -1504,13 +1957,18 @@ an ideal: for $m,n\in\mathcal M$,
   (a+m)(b+n)=ab+(an+mb+mn)\in ab+\mathcal M .
 \]
 This makes $\mathcal A/\mathcal M$ a commutative algebra with unit
-$\bar1$. The same identity gives
+$\bar1$.
+
+\emph{The norm of a product.} The same identity gives
 $\norm{\bar a\,\bar b}\le\norm{(a+m)(b+n)}\le\norm{a+m}\norm{b+n}$;
 taking the infimum over $m$ and $n$,
-$\norm{\bar a\,\bar b}\le\norm{\bar a}\norm{\bar b}$. Finally
-$\norm{\bar1}\le\norm1=1$, and $\norm{\bar1}<1$ is impossible: it would
-give $m\in\mathcal M$ with $\norm{1-m}<1$, and then $m=1-(1-m)$ would be
-invertible by \cref{spectrum:lem:neumann}~(i). So $\norm{\bar1}=1$.
+$\norm{\bar a\,\bar b}\le\norm{\bar a}\norm{\bar b}$.
+
+\emph{The norm of the unit.} We have
+$\norm{\bar1}\le\norm1=1$. If $\norm{\bar1}<1$, there would be
+$m\in\mathcal M$ with $\norm{1-m}<1$, and then $m=1-(1-m)$ would be
+invertible by \cref{spectrum:lem:neumann}~(i), which is impossible in a proper
+ideal. So $\norm{\bar1}=1$.
 
 \emph{Step 4: every non-zero element of the quotient is invertible.}
 Let $\bar b\ne0$, that is $b\notin\mathcal M$. The set
@@ -1539,36 +1997,50 @@ algebra does not consist of functions. The theorem says: an element is
 invertible exactly when it vanishes at no point. One direction is
 elementary; the other needs a point at which a given non-invertible
 element vanishes, and that point is produced by Zorn's lemma and
-Gelfand--Mazur. Commutativity is essential: the matrix algebra
-$\C^{2\times2}$ has no non-zero multiplicative linear functional at
-all. (Such a $\chi$ would give
-$\chi(N)^2=\chi(N^2)=0$ and likewise $\chi(N^\top)=0$, hence
-$\chi(NN^\top+N^\top N)=0$; but $NN^\top+N^\top N=I$ and $\chi(I)=1$.)
+Gelfand--Mazur.
+
+Commutativity is essential: the matrix algebra
+$\C^{2\times2}$ has no non-zero multiplicative linear functional $\chi$ at
+all. Indeed $N^2=0$ gives $\chi(N)^2=0$, and $(N^\top)^2=0$ gives
+$\chi(N^\top)=0$. Hence
+$\chi(NN^\top+N^\top N)=0$. But $NN^\top+N^\top N=I$ and $\chi(I)=1$.
 \end{intuition}
 
 \begin{example}[Characters]
 \label{spectrum:ex:characters}
+\emph{Continuous functions.}
 The characters of $\Cont(K)$, $K$ non-empty compact metric, are the
 evaluations
 $f\mapsto f(x)$, $x\in K$ (\cref{spectrum:exr:CK}; not used in what
-follows). Directly, $\sigma(f)=
-f(K)$: if $\lambda\notin f(K)$, then $1/(\lambda-f)$ is continuous and inverts
-$\lambda-f$; if $\lambda=f(x)$, every multiple $(\lambda-f)g$ vanishes at $x$,
-so $\lambda-f$ is not invertible.
+follows). So the theorem gives $\sigma(f)=f(K)$, which can also be seen
+directly:
+\begin{itemize}
+  \item if $\lambda\notin f(K)$, then $1/(\lambda-f)$ is continuous and inverts
+        $\lambda-f$;
+  \item if $\lambda=f(x)$, every multiple $(\lambda-f)g$ vanishes at $x$,
+        so $\lambda-f$ is not invertible.
+\end{itemize}
 
-The characters of the Wiener algebra $\ell^1(\Z)$ are the maps
+\emph{The Wiener algebra.}
+The characters of $\ell^1(\Z)$ are the maps
 \[
   \chi_t(a)=\sum_na_ne^{int}=f_a(t),\qquad t\in\R .
 \]
 Each $\chi_t$ is a character: it is linear, $\chi_t(a*b)=f_{a*b}(t)
 =f_a(t)f_b(t)$ by \cref{spectrum:lem:wiener}, and $\chi_t(e_0)=1$.
-Conversely, let $\chi$ be a character and $z=\chi(e_1)$. The element
+
+\emph{There are no other characters.}
+Let $\chi$ be a character and $z=\chi(e_1)$. The element
 $e_1$ is invertible with inverse $e_{-1}$ (as $e_1*e_{-1}=e_0$), so
 $z\ne0$ and $\chi(e_{-1})=z^{-1}$. Since $\norm{e_1}_1=\norm{e_{-1}}_1=1$
 and $\norm\chi=1$, we get $\abs z\le1$ and $\abs{z^{-1}}\le1$; hence
-$\abs z=1$, that is $z=e^{it}$ for some $t\in\R$. Then
+$\abs z=1$, that is $z=e^{it}$ for some $t\in\R$.
+
+Then
 $\chi(e_n)=z^n=e^{int}$ for every $n\in\Z$, because $e_n$ is the $n$-fold
-convolution power of $e_1$ for $n\ge0$ and of $e_{-1}$ for $n<0$.
+convolution power of $e_1$ for $n\ge0$ and the $\abs n$-fold power of $e_{-1}$
+for $n<0$.
+
 Finally every $a\in\ell^1(\Z)$ is the limit in $\ell^1(\Z)$ of the
 finite sums $\sum_{\abs n\le N}a_ne_n$ (the remainder has norm
 $\sum_{\abs n>N}\abs{a_n}\to0$), and $\chi$ is continuous; therefore
@@ -1599,22 +2071,31 @@ $1/f(t)=f_b(t)=\sum_nb_ne^{int}$, with $\sum_n\abs{b_n}=\norm b_1<\infty$.
 
 \begin{example*}[Wiener's theorem for $f(t)=1+\frac12e^{it}$]
 \pagelabel{spectrum:ex:wiener-numbers}
+\emph{A function without zero.}
 Let $f(t)=1+\frac12e^{it}$, that is $f=f_a$ with
 $a=e_0+\frac12e_1$. Then $\abs{f(t)}\ge1-\frac12>0$, and Wiener's theorem
-promises an absolutely convergent Fourier series for $1/f$. Here it can
-be written down: $a=e_0-c$ with $c=-\frac12e_1$, $\norm c_1=\frac12<1$,
-so the Neumann series (\cref{spectrum:lem:neumann}) gives
+promises an absolutely convergent Fourier series for $1/f$.
+
+Here it can
+be written down. We have $a=e_0-c$ with $c=-\frac12e_1$ and
+$\norm c_1=\frac12<1$. Write $c^{*n}$ for the $n$-fold convolution power, here
+$c^{*n}=(-\frac12)^ne_n$. The Neumann series (\cref{spectrum:lem:neumann}) gives
 \[
   b=a^{-1}=\sum_{n\ge0}c^{*n}=\sum_{n\ge0}\bigl(-\tfrac12\bigr)^ne_n,
-  \qquad
-  \frac1{1+\frac12e^{it}}=\sum_{n\ge0}\bigl(-\tfrac12\bigr)^ne^{int},
-  \qquad\norm b_1=\sum_{n\ge0}2^{-n}=2 .
+  \qquad\norm b_1=\sum_{n\ge0}2^{-n}=2 ,
+\]
+and for the functions
+\[
+  \frac1{1+\frac12e^{it}}=\sum_{n\ge0}\bigl(-\tfrac12\bigr)^ne^{int} .
 \]
 The spectrum of $a$ is the range of $f$, the circle of centre $1$ and
-radius $\frac12$, which does not contain $0$. By contrast,
+radius $\frac12$, which does not contain $0$.
+
+\emph{A function with a zero.} By contrast,
 $g(t)=1+e^{it}$ vanishes at $t=\pi$: the element $e_0+e_1$ is not
-invertible, its spectrum (the circle of centre $1$ and radius $1$)
-passes through $0$, and $1/g$, defined where $g\ne0$, is not even bounded. A
+invertible. Its spectrum, the circle of centre $1$ and radius $1$,
+passes through $0$ (\cref{spectrum:fig:wiener}); and $1/g$, defined where
+$g\ne0$, is not even bounded. A
 single zero of $f$ is enough to spoil the conclusion.
 
 The strength of the theorem
@@ -1623,6 +2104,36 @@ instance when $\norm{e_0-a}_1\ge1$ and the Neumann series of $e_0-a$ need not
 converge.
 \end{example*}
 
+\figureintro{\Cref{spectrum:fig:wiener} shows the two spectra of the example.}
+\begin{figure}[H]
+\noindent\hspace*{1cm}%
+\begin{tikzpicture}[scale=1.15]
+  \draw[-{Stealth}] (-0.8,0) -- (2.5,0);
+  \draw[-{Stealth}] (0,-1.25) -- (0,1.35);
+  \draw[thick, bookpitfall] (1,0) circle (0.5);
+  \fill (1,0) circle (1.2pt) node[below, font=\small] {$1$};
+  \fill (0,0) circle (1.6pt) node[below left, font=\small] {$0$};
+  \node[font=\small] at (0.9,-1.65) {$\sigma(e_0+\frac12e_1)$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.15]
+  \draw[-{Stealth}] (-0.8,0) -- (2.5,0);
+  \draw[-{Stealth}] (0,-1.25) -- (0,1.35);
+  \draw[thick, bookpitfall] (1,0) circle (1);
+  \fill (1,0) circle (1.2pt) node[below, font=\small] {$1$};
+  \fill (0,0) circle (1.6pt) node[below left, font=\small] {$0$};
+  \node[font=\small] at (0.9,-1.65) {$\sigma(e_0+e_1)$};
+\end{tikzpicture}%
+\hspace*{1cm}
+\caption{The ranges of two functions of the Wiener algebra, drawn in the complex
+plane (red circles): they are the spectra of the corresponding elements. Left:
+$f(t)=1+\frac12e^{it}$; the circle avoids $0$, and $e_0+\frac12e_1$ is
+invertible. Right: $g(t)=1+e^{it}$; the circle passes through $0$, and
+$e_0+e_1$ is not invertible.}
+\label{spectrum:fig:wiener}
+\end{figure}
+
+\paragraph{History and outlook.}
 Wiener's original proof (1932) was a delicate piece of harmonic analysis;
 the proof above, due to Gelfand (1941), was an early success of his theory of
 commutative Banach algebras. The map $a\mapsto\hat a$, $\hat a(\chi)=\chi(a)$,
@@ -1670,6 +2181,7 @@ eigenvector of the eigenvalue $1$: this is the ``over-smoothing'' phenomenon.
 \end{mlthread}
 
 % =====================================================================
+\bookroom{6cm}
 \begin{sources}
 \textbf{Sasane.} His Section~2.6 (spectral theory): the spectrum, the
 eigenvalues of the shifts (Examples~2.18, 2.19), the compactness and
@@ -1680,23 +2192,28 @@ spectral radius (Exercise~2.31), the spectrum of diagonal operators
 operator (Exercise~2.35). He works in $\mathrm{CL}(X)$, not in general Banach
 algebras.
 
-\textbf{Bowers \& Kalton.} Their Chapter~8:
-Banach algebras (Definitions~8.1, 8.2, 8.4, 8.5,
-Examples~8.3, 8.6), invertible elements and the Neumann series
-(Propositions~8.10, 8.12), the spectrum (Definitions~8.13, 8.17,
-Examples~8.14--8.16, 8.18, Theorem~8.19), Gelfand--Mazur
-(Theorem~8.20), the spectral radius formula
-(Lemma~8.22, Theorem~8.23, proved through a power series as here),
-quasinilpotent operators (Definition~8.24, the Volterra operator in
-Example~8.26) and shifts (Example~8.27); commutative algebras, ideals,
-characters and the Gelfand transform (8.2: Propositions~8.32, 8.38, 8.39,
-8.44, Theorems~8.35, 8.40, 8.42, 8.47); and the
-Wiener algebra (8.3, Theorem~8.52).
+\textbf{Bowers \& Kalton.} Their Chapter~8.
+\begin{itemize}
+  \item Section~8.1:
+        Banach algebras (Definitions~8.1, 8.2, 8.4, 8.5,
+        Examples~8.3, 8.6), invertible elements and the Neumann series
+        (Propositions~8.10, 8.12), the spectrum (Definitions~8.13, 8.17,
+        Examples~8.14--8.16, 8.18, Theorem~8.19), Gelfand--Mazur
+        (Theorem~8.20), the spectral radius formula
+        (Lemma~8.22, Theorem~8.23, proved through a power series as here),
+        quasinilpotent operators (Definition~8.24, the Volterra operator in
+        Example~8.26) and shifts (Example~8.27).
+  \item Section~8.2: commutative algebras, ideals,
+        characters and the Gelfand transform (Propositions~8.32, 8.38, 8.39,
+        8.44, Theorems~8.35, 8.40, 8.42, 8.47).
+  \item Section~8.3: the Wiener algebra (Theorem~8.52).
+\end{itemize}
 
 \textbf{Jacob \& Evans.} Their Chapter~10 (spectral theory in Banach
 algebras and the Gelfand--Naimark theorem).
 \end{sources}
 
+\bookroom{9cm}
 \begin{chaptersummary}
 \begin{itemize}
   \item In a unital Banach algebra, invertible elements form an open set and
@@ -1705,7 +2222,8 @@ algebras and the Gelfand--Naimark theorem).
         non-empty (Liouville) and compact, inside the closed disc
         of radius $\norm a$; Gelfand--Mazur: if every non-zero element is
         invertible, the algebra is $\C1$.
-  \item $r(a)=\lim\norm{a^n}^{1/n}$; quasinilpotent elements, such as the
+  \item $r(a)=\lim\norm{a^n}^{1/n}$, so $a^n\to0$ if and only if $r(a)<1$;
+        quasinilpotent elements, such as the
         Volterra operator, have spectrum $\{0\}$.
   \item The spectrum of an operator consists of the approximate eigenvalues,
         among which are the eigenvalues, and of the $\lambda$ for which the
@@ -1726,22 +2244,35 @@ algebras and the Gelfand--Naimark theorem).
 
 \begin{exercise}[Iterations]
 \label{spectrum:exr:iteration}
-Let $A\in\Lin(X)$, $X\ne\{0\}$ a complex Banach space, with $r(A)<1$. Show
-that
-$\sum_n\norm{A^n}<\infty$, that $I-A$ is invertible, and that $x_{k+1}=Ax_k+b$
-converges to $(I-A)^{-1}b$ from every $x_0$. Show that if $X=\C^n$ and
-$r(A)\ge1$, there are $x_0$ and $b$ for which $(x_k)$ does not converge. Show
-that this last statement fails in infinite dimension: for the diagonal operator
-$D$ on $\ell^2$ with entries $\lambda_j=-1+\frac1j$, $j\ge1$, $r(D)=1$, and yet
-$x_{k+1}=Dx_k+b$ converges for all $x_0$ and $b$.
+Let $X\ne\{0\}$ be a complex Banach space, $A\in\Lin(X)$ and $b\in X$.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $r(A)<1$. Show that
+        $\sum_n\norm{A^n}<\infty$, that $I-A$ is invertible, and that
+        $x_{k+1}=Ax_k+b$
+        converges to $(I-A)^{-1}b$ from every $x_0$.
+  \item Let $X=\C^n$ and
+        $r(A)\ge1$. Show that there are $x_0$ and $b$ for which $(x_k)$ does not
+        converge.
+  \item Show
+        that (b) fails in infinite dimension: for the diagonal operator
+        $D$ on $\ell^2$ with entries $\lambda_j=-1+\frac1j$, $j\ge1$, $r(D)=1$,
+        and yet
+        $x_{k+1}=Dx_k+b$ converges for all $x_0$ and $b$.
+\end{enumerate}
+\hint{(a) \cref{spectrum:cor:growth}; (b) start from an eigenvector; (c) write a
+formula for the coordinate $j$ of $x_k$.}
 \end{exercise}
 
 \begin{exercise}[Multiplication operators]
 \label{spectrum:exr:multiplication}
-For $\varphi\in\Cont[0,1]$ and $M_\varphi f=\varphi f$ on $\Cont[0,1]$, show
-that $\sigma(M_\varphi)=\varphi([0,1])$, and that $\lambda$ is an eigenvalue if
+Let $\varphi\in\Cont[0,1]$ and $M_\varphi f=\varphi f$ on $\Cont[0,1]$. By
+\cref{spectrum:ex:operators}~(b), $\sigma(M_\varphi)=\varphi([0,1])$. Show
+that $\lambda$ is an eigenvalue of $M_\varphi$ if
 and only if
-$\varphi=\lambda$ on some non-trivial interval.
+$\varphi=\lambda$ on some non-trivial interval. Find the spectrum and the
+eigenvalues for $\varphi(t)=\max(0,t-\frac12)$.
+\hint{if $(\lambda-\varphi)f=0$ and $f(t_1)\ne0$, look at an interval around
+$t_1$ where $f$ does not vanish.}
 \end{exercise}
 
 \begin{exercise}[$AB$ and $BA$]
@@ -1750,6 +2281,9 @@ In a unital algebra, show that if $1-ab$ is invertible, so is $1-ba$, with
 inverse $1+b(1-ab)^{-1}a$. Deduce $\sigma(ab)\cup\{0\}=\sigma(ba)\cup\{0\}$ in a
 complex unital Banach algebra, and
 find operators with $\sigma(ab)\ne\sigma(ba)$.
+\hint{multiply $1-ba$ by the proposed inverse; for $\lambda\ne0$,
+$\lambda-ab=\lambda(1-(\lambda^{-1}a)b)$; for the last question, the shifts of
+$\ell^2$.}
 \end{exercise}
 
 \begin{exercise}[Positive operators]
@@ -1758,6 +2292,9 @@ Let $A$ be a positive operator on a complex Hilbert space $H\ne\{0\}$. Show
 that
 $\norm A\in\sigma(A)$, and that $\norm{(A+\alpha I)^{-1}}=1/(m+\alpha)$ for
 $\alpha>0$, where $m=\min\sigma(A)$.
+\hint{\cref{spectrum:thm:hilbert}~(ii) and
+\cref{hilbert-operators:prop:positive-cs}; then
+\cref{spectrum:prop:normal-resolvent} at a negative number.}
 \end{exercise}
 
 \begin{exercise}[Characters of $\Cont(K)$]
